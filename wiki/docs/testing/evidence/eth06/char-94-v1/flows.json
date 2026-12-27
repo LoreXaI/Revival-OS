@@ -1,0 +1,6384 @@
+[
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975213395,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 79831525,
+        "nas_ticks": [
+          52,
+          0,
+          118,
+          627,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "7cfa17ca05a355be7d3b62ba03b8f7ce905c2aa4946d76d56bdcf2b121982daa",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40115661,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 14133500,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 665
+      },
+      {
+        "nas_elapsed_ns": 7976190445,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 207303090,
+        "nas_ticks": [
+          52,
+          0,
+          118,
+          626,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "55d9b00b7211328df0cedc28ba6292143420ed3c6a409196a5faed684205063c",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 39496215,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11777,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 150822,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 1,
+          "TCPDSACKRecv": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 1,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 376,
+          "data_segs_out": 11777,
+          "dsack_dups": 1,
+          "reord_seen": 0,
+          "total_retrans": 1,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 826
+      }
+    ],
+    "guard_context_switches": 29199,
+    "guard_cpu_ticks": [
+      1097,
+      0,
+      1463,
+      1656,
+      0,
+      0,
+      23,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4248,
+    "guard_irq": 4103,
+    "guard_softirq": [
+      17845,
+      0,
+      1237,
+      0,
+      5253,
+      0,
+      0,
+      294,
+      0,
+      0,
+      11061
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9991896572255029,
+    "path": null,
+    "phase": "cost",
+    "position": 1,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7973215815,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 78021555,
+        "nas_ticks": [
+          53,
+          0,
+          127,
+          619,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "1da6647450b3156174627fc19813777613aea719122737b3f76f79417af8e2b8",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40436136,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 13528835,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 701
+      },
+      {
+        "nas_elapsed_ns": 7976678675,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 199091735,
+        "nas_ticks": [
+          53,
+          0,
+          127,
+          619,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "857fdfa78ebe5f5a6f8bd07205f96289c372c67eed1a91a414943e108b164291",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 36347285,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11780,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 146675,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 4,
+          "TCPDSACKRecv": 4,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 4,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1504,
+          "data_segs_out": 11780,
+          "dsack_dups": 4,
+          "reord_seen": 0,
+          "total_retrans": 4,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 911
+      }
+    ],
+    "guard_context_switches": 32673,
+    "guard_cpu_ticks": [
+      1189,
+      0,
+      1679,
+      1641,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4533,
+    "guard_irq": 4805,
+    "guard_softirq": [
+      20037,
+      0,
+      1281,
+      0,
+      5778,
+      0,
+      0,
+      301,
+      0,
+      0,
+      12677
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9994795383598656,
+    "path": null,
+    "phase": "cost",
+    "position": 2,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7976081260,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 82693820,
+        "nas_ticks": [
+          38,
+          0,
+          162,
+          596,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "ade1b4022bd03dd3b285b00499b134d56f5c7106558ab770ee8e5b197dd5ca1a",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40081992,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 10189545,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 607
+      },
+      {
+        "nas_elapsed_ns": 7975309780,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 209049555,
+        "nas_ticks": [
+          38,
+          0,
+          161,
+          595,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "8f0a8305f5ce931a57af0d879d8c05614907d5fb4db8fc4fabfb02f98d927491",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 37369090,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11779,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148035,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 3,
+          "TCPDSACKRecv": 3,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 3,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1128,
+          "data_segs_out": 11779,
+          "dsack_dups": 3,
+          "reord_seen": 0,
+          "total_retrans": 3,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 796
+      }
+    ],
+    "guard_context_switches": 27597,
+    "guard_cpu_ticks": [
+      1084,
+      0,
+      1434,
+      1670,
+      0,
+      0,
+      18,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4213,
+    "guard_irq": 4459,
+    "guard_softirq": [
+      17625,
+      0,
+      1217,
+      0,
+      5427,
+      0,
+      0,
+      297,
+      0,
+      0,
+      10684
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9990792442092249,
+    "path": null,
+    "phase": "cost",
+    "position": 3,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7973044625,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 80485030,
+        "nas_ticks": [
+          88,
+          0,
+          157,
+          538,
+          0,
+          0,
+          16,
+          0
+        ],
+        "pair_sha256": "755509f72b49a381e3b92258d7d932eb9393b45c4ee0f2cb2acb6a9e552cab6b",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 44644390,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 14789120,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 669
+      },
+      {
+        "nas_elapsed_ns": 7975352420,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 212558840,
+        "nas_ticks": [
+          88,
+          0,
+          157,
+          537,
+          0,
+          0,
+          16,
+          0
+        ],
+        "pair_sha256": "238ebfe1e60daa538851b0a6be745343791d7ece1893077b2425df46b2d2d76b",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 41458785,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11784,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 156154,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 8,
+          "TCPDSACKRecv": 8,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 8,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 3008,
+          "data_segs_out": 11784,
+          "dsack_dups": 8,
+          "reord_seen": 0,
+          "total_retrans": 8,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 845
+      }
+    ],
+    "guard_context_switches": 30797,
+    "guard_cpu_ticks": [
+      1105,
+      0,
+      1552,
+      1613,
+      0,
+      0,
+      37,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4326,
+    "guard_irq": 5606,
+    "guard_softirq": [
+      19664,
+      0,
+      1248,
+      0,
+      6577,
+      0,
+      0,
+      292,
+      0,
+      0,
+      11547
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.999483806141134,
+    "path": null,
+    "phase": "cost",
+    "position": 4,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7970162395,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 75799135,
+        "nas_ticks": [
+          79,
+          0,
+          153,
+          567,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "13bb09a9c4aa7d8cb7d61c29fc165682d3ad45bb3c1dc3ac7da7faae8e0d165f",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 44171395,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 17609380,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 644
+      },
+      {
+        "nas_elapsed_ns": 7975495725,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 214715350,
+        "nas_ticks": [
+          79,
+          0,
+          153,
+          566,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "4ef0a9aa49c348347fea1880e439ebc3c5e74bd0b07fbb75f64671ed405cf5dc",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38008095,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11779,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148005,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 3,
+          "TCPDSACKRecv": 3,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 3,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1128,
+          "data_segs_out": 11779,
+          "dsack_dups": 3,
+          "reord_seen": 0,
+          "total_retrans": 3,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 788
+      }
+    ],
+    "guard_context_switches": 30770,
+    "guard_cpu_ticks": [
+      1181,
+      0,
+      1554,
+      1600,
+      0,
+      0,
+      18,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4362,
+    "guard_irq": 4716,
+    "guard_softirq": [
+      18996,
+      0,
+      1281,
+      0,
+      5710,
+      0,
+      0,
+      295,
+      0,
+      0,
+      11710
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      4,
+      4
+    ],
+    "overlap": 0.9995279145501219,
+    "path": null,
+    "phase": "cost",
+    "position": 5,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7970216730,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 74628560,
+        "nas_ticks": [
+          44,
+          0,
+          159,
+          591,
+          0,
+          0,
+          6,
+          0
+        ],
+        "pair_sha256": "a33e66fb6c3ca4d56ce7fdf0a3f52d37fe267faded235c7efb4a92cd32476a29",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 48278817,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 18208595,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 601
+      },
+      {
+        "nas_elapsed_ns": 7966689805,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 195051775,
+        "nas_ticks": [
+          44,
+          0,
+          159,
+          589,
+          0,
+          0,
+          6,
+          0
+        ],
+        "pair_sha256": "2d12bbc6a7cc5f8d2581e4de4dcf7cebeb875f5c13d539cd6696122e5c9e9087",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 43991235,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11783,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 163302,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 7,
+          "TCPDSACKRecv": 7,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 7,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 2632,
+          "data_segs_out": 11783,
+          "dsack_dups": 7,
+          "reord_seen": 0,
+          "total_retrans": 7,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 929
+      }
+    ],
+    "guard_context_switches": 32087,
+    "guard_cpu_ticks": [
+      1203,
+      0,
+      1645,
+      1670,
+      0,
+      0,
+      36,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4562,
+    "guard_irq": 4803,
+    "guard_softirq": [
+      19789,
+      0,
+      1230,
+      0,
+      5910,
+      0,
+      0,
+      312,
+      0,
+      0,
+      12337
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9990642320119619,
+    "path": null,
+    "phase": "cost",
+    "position": 6,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7971881975,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 73957275,
+        "nas_ticks": [
+          34,
+          0,
+          144,
+          619,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "94dc6eaf3af23a9822b1f1b04cc7d1221607e0829f04b87bfef56a4908b00c98",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 45982587,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 14977270,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 620
+      },
+      {
+        "nas_elapsed_ns": 7974219415,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 194669110,
+        "nas_ticks": [
+          34,
+          0,
+          143,
+          619,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "fccfc71c9196a03909dcfb9610336d45ea83ae119bdf9509082c466d0d070771",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38946505,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11780,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 147114,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 4,
+          "TCPDSACKRecv": 4,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 4,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1504,
+          "data_segs_out": 11780,
+          "dsack_dups": 4,
+          "reord_seen": 0,
+          "total_retrans": 4,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 775
+      }
+    ],
+    "guard_context_switches": 33251,
+    "guard_cpu_ticks": [
+      1215,
+      0,
+      1720,
+      1574,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4545,
+    "guard_irq": 5153,
+    "guard_softirq": [
+      20665,
+      0,
+      1239,
+      0,
+      6261,
+      0,
+      0,
+      303,
+      0,
+      0,
+      12862
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.998858597253822,
+    "path": null,
+    "phase": "cost",
+    "position": 8,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7978706570,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 75918030,
+        "nas_ticks": [
+          50,
+          0,
+          165,
+          579,
+          0,
+          0,
+          5,
+          0
+        ],
+        "pair_sha256": "78a7022bf9a1a652e92562f41ab50c2dda0b8397ce12d64bc15b2af2ed58531d",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 46272854,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 16436800,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 661
+      },
+      {
+        "nas_elapsed_ns": 7974301435,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 217914680,
+        "nas_ticks": [
+          51,
+          0,
+          165,
+          577,
+          0,
+          0,
+          5,
+          0
+        ],
+        "pair_sha256": "6505121f3e0f95a3f1bdf0fab010daf66501bb33cec439fef03457f7e8021e8c",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38827260,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11780,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 186074,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 4,
+          "TCPDSACKRecv": 4,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 4,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1504,
+          "data_segs_out": 11780,
+          "dsack_dups": 4,
+          "reord_seen": 0,
+          "total_retrans": 4,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 793
+      }
+    ],
+    "guard_context_switches": 32548,
+    "guard_cpu_ticks": [
+      1202,
+      0,
+      1648,
+      1694,
+      1,
+      0,
+      24,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4577,
+    "guard_irq": 4684,
+    "guard_softirq": [
+      19829,
+      0,
+      1347,
+      0,
+      5681,
+      0,
+      0,
+      320,
+      0,
+      0,
+      12481
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      6,
+      6
+    ],
+    "overlap": 0.9987625582412544,
+    "path": null,
+    "phase": "cost",
+    "position": 9,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7976834225,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 79940125,
+        "nas_ticks": [
+          37,
+          0,
+          123,
+          637,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "f69eafd63fa2c045434d95e5bcd9874a6d27f3deb8a5a9b69c9ded25c05ddede",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40611834,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 9655840,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 594
+      },
+      {
+        "nas_elapsed_ns": 7975435180,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 208666950,
+        "nas_ticks": [
+          37,
+          0,
+          123,
+          635,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "f5cd2e1cf86cc0636f6c7c5f02cca5a8d7f1897614b0c9a2a9aef4f7f8821d99",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38501735,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11778,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 151830,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 2,
+          "TCPDSACKRecv": 2,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 2,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 752,
+          "data_segs_out": 11778,
+          "dsack_dups": 2,
+          "reord_seen": 0,
+          "total_retrans": 2,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 908
+      }
+    ],
+    "guard_context_switches": 32418,
+    "guard_cpu_ticks": [
+      1241,
+      0,
+      1665,
+      1623,
+      0,
+      0,
+      25,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4571,
+    "guard_irq": 5074,
+    "guard_softirq": [
+      20287,
+      0,
+      1291,
+      0,
+      6184,
+      0,
+      0,
+      319,
+      0,
+      0,
+      12493
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9990381282863587,
+    "path": null,
+    "phase": "cost",
+    "position": 10,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7974186935,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 79097875,
+        "nas_ticks": [
+          54,
+          0,
+          142,
+          593,
+          0,
+          0,
+          10,
+          0
+        ],
+        "pair_sha256": "4dd4b5c531d2223e0979602fa2549906faef5db4f793b5279c9aaea759bf1170",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40200463,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 11459215,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 620
+      },
+      {
+        "nas_elapsed_ns": 7975504410,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 212587645,
+        "nas_ticks": [
+          55,
+          0,
+          142,
+          591,
+          0,
+          0,
+          10,
+          0
+        ],
+        "pair_sha256": "af292db1af2c905305783a2f838247680491ec9193a5516c358042bee1ac2799",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 39992280,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11782,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148544,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 6,
+          "TCPDSACKRecv": 6,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 6,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 2256,
+          "data_segs_out": 11782,
+          "dsack_dups": 6,
+          "reord_seen": 0,
+          "total_retrans": 6,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 725
+      }
+    ],
+    "guard_context_switches": 30773,
+    "guard_cpu_ticks": [
+      1125,
+      0,
+      1540,
+      1676,
+      0,
+      0,
+      43,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4391,
+    "guard_irq": 4952,
+    "guard_softirq": [
+      19381,
+      0,
+      1297,
+      0,
+      6092,
+      0,
+      0,
+      296,
+      0,
+      0,
+      11696
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      2,
+      2
+    ],
+    "overlap": 0.9992971946482015,
+    "path": null,
+    "phase": "cost",
+    "position": 11,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7969922460,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 72293725,
+        "nas_ticks": [
+          32,
+          0,
+          114,
+          650,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "7dc161c2810ecf9180ae7a0e7259e1cb6c62a5f877fb27443b467fa3df596f95",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40236416,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 15361190,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 521
+      },
+      {
+        "nas_elapsed_ns": 7975189920,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 210954180,
+        "nas_ticks": [
+          32,
+          0,
+          115,
+          648,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "8ea37dff93400fe741c971928eaf200a9ad227d49221c10be559a61c4f81f1f8",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38060750,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11779,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 147527,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 3,
+          "TCPDSACKRecv": 3,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 3,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1128,
+          "data_segs_out": 11779,
+          "dsack_dups": 3,
+          "reord_seen": 0,
+          "total_retrans": 3,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 846
+      }
+    ],
+    "guard_context_switches": 31768,
+    "guard_cpu_ticks": [
+      1136,
+      0,
+      1612,
+      1708,
+      0,
+      0,
+      21,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4485,
+    "guard_irq": 4915,
+    "guard_softirq": [
+      19591,
+      0,
+      1286,
+      0,
+      5889,
+      0,
+      0,
+      298,
+      0,
+      0,
+      12118
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9996106274579892,
+    "path": null,
+    "phase": "cost",
+    "position": 12,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975812885,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 71290345,
+        "nas_ticks": [
+          33,
+          0,
+          170,
+          571,
+          0,
+          0,
+          25,
+          0
+        ],
+        "pair_sha256": "e7e860298ff83efae972d3b7e86af47b641cd223f65c7a88c5116abe2a97a160",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 50110663,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 19704395,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 563
+      },
+      {
+        "nas_elapsed_ns": 7975428425,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 215171040,
+        "nas_ticks": [
+          33,
+          0,
+          169,
+          570,
+          0,
+          0,
+          25,
+          0
+        ],
+        "pair_sha256": "d5f79c782da74be8587e9bbaa5aba8a999cfcaaed4d30acde51e79d1aca5c8bb",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38803600,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11785,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148583,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 9,
+          "TCPDSACKRecv": 9,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 9,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 3384,
+          "data_segs_out": 11785,
+          "dsack_dups": 9,
+          "reord_seen": 0,
+          "total_retrans": 9,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 773
+      }
+    ],
+    "guard_context_switches": 31208,
+    "guard_cpu_ticks": [
+      1179,
+      0,
+      1582,
+      1706,
+      0,
+      0,
+      40,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4517,
+    "guard_irq": 5108,
+    "guard_softirq": [
+      19318,
+      0,
+      1275,
+      0,
+      5793,
+      0,
+      0,
+      304,
+      0,
+      0,
+      11946
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      3,
+      3
+    ],
+    "overlap": 0.9991723627184751,
+    "path": null,
+    "phase": "cost",
+    "position": 13,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7977403165,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 81437105,
+        "nas_ticks": [
+          106,
+          0,
+          171,
+          520,
+          1,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "be9366c4447a316da37cc8a0cd2abd0920d7582ac98301674fd052be7125ef8f",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 46207068,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 15689915,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 589
+      },
+      {
+        "nas_elapsed_ns": 7976212435,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 195317125,
+        "nas_ticks": [
+          107,
+          0,
+          171,
+          518,
+          1,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "f1177ba8727ebe16f2ce004754eca0f957c8768ec47f4b3b85af48269bf912a8",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 39872775,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11783,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 147056,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 7,
+          "TCPDSACKRecv": 7,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 7,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 2632,
+          "data_segs_out": 11783,
+          "dsack_dups": 7,
+          "reord_seen": 0,
+          "total_retrans": 7,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 863
+      }
+    ],
+    "guard_context_switches": 31265,
+    "guard_cpu_ticks": [
+      1113,
+      0,
+      1616,
+      1590,
+      1,
+      0,
+      15,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4342,
+    "guard_irq": 5011,
+    "guard_softirq": [
+      19564,
+      0,
+      1262,
+      0,
+      5997,
+      0,
+      0,
+      310,
+      0,
+      0,
+      11995
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.99928288813911,
+    "path": null,
+    "phase": "cost",
+    "position": 14,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7971536145,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 73590595,
+        "nas_ticks": [
+          50,
+          0,
+          145,
+          602,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "d0b769651ae730f8c820bbf1e8115ce4849db44f15aa38be93b8cbe7db532212",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 48771025,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 18672050,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 678
+      },
+      {
+        "nas_elapsed_ns": 7977038965,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 220395455,
+        "nas_ticks": [
+          50,
+          0,
+          145,
+          601,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "901b6294b42f6f3a71181f7f0db0fe436fe30f0e16b28cf778ced46171af2146",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 40023725,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11779,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 150712,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 3,
+          "TCPDSACKRecv": 3,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 3,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1128,
+          "data_segs_out": 11779,
+          "dsack_dups": 3,
+          "reord_seen": 0,
+          "total_retrans": 3,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 891
+      }
+    ],
+    "guard_context_switches": 32903,
+    "guard_cpu_ticks": [
+      1188,
+      0,
+      1712,
+      1677,
+      0,
+      0,
+      17,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4611,
+    "guard_irq": 4692,
+    "guard_softirq": [
+      19998,
+      0,
+      1352,
+      0,
+      5646,
+      0,
+      0,
+      317,
+      0,
+      0,
+      12683
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9996576820176928,
+    "path": null,
+    "phase": "cost",
+    "position": 15,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7970531640,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 75884215,
+        "nas_ticks": [
+          75,
+          0,
+          276,
+          423,
+          0,
+          0,
+          25,
+          0
+        ],
+        "pair_sha256": "eed7dea203ffc552a8c0106a5336dec088b4d58c079106de1517a137bcf2f94a",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 46475835,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 16553095,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 555
+      },
+      {
+        "nas_elapsed_ns": 7976224885,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 200314055,
+        "nas_ticks": [
+          75,
+          0,
+          276,
+          422,
+          0,
+          0,
+          25,
+          0
+        ],
+        "pair_sha256": "0bdb85b71e32782c557aa87932c46ced7620e5d34863e6458b4878c1bbf2eeb1",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 45150845,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11789,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148330,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 13,
+          "TCPDSACKRecv": 13,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 13,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 4888,
+          "data_segs_out": 11789,
+          "dsack_dups": 13,
+          "reord_seen": 0,
+          "total_retrans": 13,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 936
+      }
+    ],
+    "guard_context_switches": 32130,
+    "guard_cpu_ticks": [
+      1189,
+      0,
+      1740,
+      1494,
+      0,
+      0,
+      43,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4474,
+    "guard_irq": 4914,
+    "guard_softirq": [
+      20092,
+      0,
+      1248,
+      0,
+      5802,
+      0,
+      0,
+      324,
+      0,
+      0,
+      12718
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      4,
+      4
+    ],
+    "overlap": 0.999452610097483,
+    "path": null,
+    "phase": "cost",
+    "position": 16,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975018135,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 79646670,
+        "nas_ticks": [
+          101,
+          0,
+          140,
+          558,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "c442de4fc853662610daf22366fd6a87e8946b35e513ed8ec16313f8e25ef4dc",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40097074,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 16822255,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 628
+      },
+      {
+        "nas_elapsed_ns": 7976279030,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 211980815,
+        "nas_ticks": [
+          101,
+          0,
+          140,
+          557,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "2d4425ec8e05770c2f9381c45c82452645dd357fda355d11a0f40568ccdfe846",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 40505045,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11781,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148314,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 5,
+          "TCPDSACKRecv": 5,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 5,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1880,
+          "data_segs_out": 11781,
+          "dsack_dups": 5,
+          "reord_seen": 0,
+          "total_retrans": 5,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 885
+      }
+    ],
+    "guard_context_switches": 33786,
+    "guard_cpu_ticks": [
+      1242,
+      0,
+      1790,
+      1664,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4717,
+    "guard_irq": 4540,
+    "guard_softirq": [
+      20512,
+      0,
+      1336,
+      0,
+      5574,
+      0,
+      0,
+      310,
+      0,
+      0,
+      13292
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.999218531109009,
+    "path": null,
+    "phase": "cost",
+    "position": 17,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975787495,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 74577570,
+        "nas_ticks": [
+          49,
+          0,
+          143,
+          575,
+          0,
+          0,
+          32,
+          0
+        ],
+        "pair_sha256": "fc50a148fcc5a491840ce98701067ce1bb452179f344edb773851ee410f36dec",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 41289173,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 11525090,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 616
+      },
+      {
+        "nas_elapsed_ns": 7975434095,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 217551545,
+        "nas_ticks": [
+          49,
+          0,
+          143,
+          573,
+          0,
+          0,
+          32,
+          0
+        ],
+        "pair_sha256": "2b3dc2aae19144f40ad69ff9e608dc6837308cd89d16badd4fe8a39ef37a00db",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 39585025,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11782,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 146795,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 6,
+          "TCPDSACKRecv": 6,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 6,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 2256,
+          "data_segs_out": 11782,
+          "dsack_dups": 6,
+          "reord_seen": 0,
+          "total_retrans": 6,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 893
+      }
+    ],
+    "guard_context_switches": 31916,
+    "guard_cpu_ticks": [
+      1127,
+      0,
+      1632,
+      1616,
+      0,
+      0,
+      52,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4436,
+    "guard_irq": 5136,
+    "guard_softirq": [
+      20054,
+      0,
+      1272,
+      0,
+      6204,
+      0,
+      0,
+      301,
+      0,
+      0,
+      12277
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      2,
+      2
+    ],
+    "overlap": 0.9991235233076315,
+    "path": null,
+    "phase": "cost",
+    "position": 18,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7974499745,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 72589530,
+        "nas_ticks": [
+          44,
+          0,
+          169,
+          583,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "d0a98b6e6425c481a3c3c4bfb21042ce6e77d794d5f5b59ce8df244389a990d5",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40042521,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 10128225,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 670
+      },
+      {
+        "nas_elapsed_ns": 7970411225,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 204708270,
+        "nas_ticks": [
+          44,
+          0,
+          169,
+          582,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "0ca2158afa4119dd82b394af2e90c08b95a60244d09277ac13b85f6618c9d4df",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 40177090,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11783,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 146624,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 7,
+          "TCPDSACKRecv": 7,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 7,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 2632,
+          "data_segs_out": 11783,
+          "dsack_dups": 7,
+          "reord_seen": 0,
+          "total_retrans": 7,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 770
+      }
+    ],
+    "guard_context_switches": 33216,
+    "guard_cpu_ticks": [
+      1205,
+      0,
+      1751,
+      1705,
+      0,
+      0,
+      25,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4694,
+    "guard_irq": 4762,
+    "guard_softirq": [
+      20201,
+      0,
+      1301,
+      0,
+      5694,
+      0,
+      0,
+      308,
+      0,
+      0,
+      12898
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9992883773237249,
+    "path": null,
+    "phase": "cost",
+    "position": 19,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7972749975,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 78764750,
+        "nas_ticks": [
+          114,
+          0,
+          188,
+          497,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "ddb0740c80595f837a84ab1885275b30301077967a4cc9dc9e829bd003e95709",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 41915960,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 16281055,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 553
+      },
+      {
+        "nas_elapsed_ns": 7975354720,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 213195800,
+        "nas_ticks": [
+          114,
+          0,
+          188,
+          496,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "3e6f60fe29dc7be2c773c54d35adac3bd9018a57d07c20e18e08b9ae01cf8c8e",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 42441045,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11783,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148738,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 7,
+          "TCPDSACKRecv": 7,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 7,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 2632,
+          "data_segs_out": 11783,
+          "dsack_dups": 7,
+          "reord_seen": 0,
+          "total_retrans": 7,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 802
+      }
+    ],
+    "guard_context_switches": 31496,
+    "guard_cpu_ticks": [
+      1177,
+      0,
+      1619,
+      1690,
+      1,
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4515,
+    "guard_irq": 5190,
+    "guard_softirq": [
+      19799,
+      0,
+      1309,
+      0,
+      6022,
+      0,
+      0,
+      309,
+      0,
+      0,
+      12159
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9994966493448718,
+    "path": null,
+    "phase": "cost",
+    "position": 20,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7978923235,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 72811985,
+        "nas_ticks": [
+          47,
+          0,
+          136,
+          610,
+          0,
+          0,
+          6,
+          0
+        ],
+        "pair_sha256": "1d33b69fb81e0933ad4d431d4aae2adbab44bf7975c100048859eee147fed230",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40492366,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 13940935,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 614
+      },
+      {
+        "nas_elapsed_ns": 7974367430,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 209130000,
+        "nas_ticks": [
+          47,
+          0,
+          137,
+          608,
+          0,
+          0,
+          6,
+          0
+        ],
+        "pair_sha256": "d9f531d0bf3715312573b40b9717335a086418d7ff4324726b271bc3f3298f64",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38834405,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11778,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 156091,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 2,
+          "TCPDSACKRecv": 2,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 2,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 752,
+          "data_segs_out": 11778,
+          "dsack_dups": 2,
+          "reord_seen": 0,
+          "total_retrans": 2,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 800
+      }
+    ],
+    "guard_context_switches": 30324,
+    "guard_cpu_ticks": [
+      1157,
+      0,
+      1498,
+      1688,
+      0,
+      0,
+      29,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4381,
+    "guard_irq": 4903,
+    "guard_softirq": [
+      19132,
+      0,
+      1321,
+      0,
+      5934,
+      0,
+      0,
+      299,
+      0,
+      0,
+      11578
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      4,
+      4
+    ],
+    "overlap": 0.998773973251184,
+    "path": null,
+    "phase": "cost",
+    "position": 21,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7970036020,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 75238270,
+        "nas_ticks": [
+          76,
+          0,
+          153,
+          569,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "89325fc21d1e0b242d87ade2903f72a3fb5f5457fefb202dcc7c89d909515eb8",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40751080,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 10592355,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 675
+      },
+      {
+        "nas_elapsed_ns": 7975452325,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 215441455,
+        "nas_ticks": [
+          76,
+          0,
+          153,
+          568,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "47a2c1ec73c58b018f5bf26f4f6cc308329051520c20a7fdbadf75d6265b60c5",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38631130,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11780,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 147281,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 4,
+          "TCPDSACKRecv": 4,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 4,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1504,
+          "data_segs_out": 11780,
+          "dsack_dups": 4,
+          "reord_seen": 0,
+          "total_retrans": 4,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 831
+      }
+    ],
+    "guard_context_switches": 30910,
+    "guard_cpu_ticks": [
+      1155,
+      0,
+      1545,
+      1736,
+      0,
+      0,
+      17,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4463,
+    "guard_irq": 4745,
+    "guard_softirq": [
+      18986,
+      0,
+      1290,
+      0,
+      5735,
+      0,
+      0,
+      296,
+      0,
+      0,
+      11665
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9995341239214195,
+    "path": null,
+    "phase": "cost",
+    "position": 22,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7974155570,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 82525565,
+        "nas_ticks": [
+          77,
+          0,
+          154,
+          561,
+          0,
+          0,
+          7,
+          0
+        ],
+        "pair_sha256": "e1fdcbbdfd8c421e30fc91fd3a33ef71e1852bd7eeba8ee02c96485e0dc732b7",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 49973382,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 18879325,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 648
+      },
+      {
+        "nas_elapsed_ns": 7975397405,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 209506140,
+        "nas_ticks": [
+          77,
+          0,
+          154,
+          560,
+          0,
+          0,
+          7,
+          0
+        ],
+        "pair_sha256": "cd037679b4dfdf402c3b867c2e9d262042858e6be1e9b064d98cae08e105b0df",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38860505,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11783,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 147760,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 7,
+          "TCPDSACKRecv": 7,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 7,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 2632,
+          "data_segs_out": 11783,
+          "dsack_dups": 7,
+          "reord_seen": 0,
+          "total_retrans": 7,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 911
+      }
+    ],
+    "guard_context_switches": 30996,
+    "guard_cpu_ticks": [
+      1163,
+      0,
+      1605,
+      1685,
+      0,
+      0,
+      23,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4489,
+    "guard_irq": 4672,
+    "guard_softirq": [
+      19311,
+      0,
+      1269,
+      0,
+      5632,
+      0,
+      0,
+      297,
+      0,
+      0,
+      12113
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      2,
+      2
+    ],
+    "overlap": 0.9993075230613052,
+    "path": null,
+    "phase": "cost",
+    "position": 23,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975910660,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 69780740,
+        "nas_ticks": [
+          44,
+          0,
+          175,
+          557,
+          0,
+          0,
+          22,
+          0
+        ],
+        "pair_sha256": "db4f8e769829bce48ef8c7a0b579557994b72e4d83ebd82cdf0de7e1c360084e",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40246446,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 14891930,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 557
+      },
+      {
+        "nas_elapsed_ns": 7975296430,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 211527530,
+        "nas_ticks": [
+          44,
+          0,
+          175,
+          557,
+          0,
+          0,
+          22,
+          0
+        ],
+        "pair_sha256": "c1313ec8d25fcffd00b39fa21fdeac7aa1b1b8b4783227db7ece24689cac4ed2",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 40092470,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11783,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 146421,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 7,
+          "TCPDSACKRecv": 7,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 7,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 2632,
+          "data_segs_out": 11783,
+          "dsack_dups": 7,
+          "reord_seen": 0,
+          "total_retrans": 7,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 762
+      }
+    ],
+    "guard_context_switches": 31452,
+    "guard_cpu_ticks": [
+      1192,
+      0,
+      1585,
+      1669,
+      0,
+      0,
+      47,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4501,
+    "guard_irq": 5118,
+    "guard_softirq": [
+      19506,
+      0,
+      1293,
+      0,
+      5852,
+      0,
+      0,
+      296,
+      0,
+      0,
+      12065
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9991087402423934,
+    "path": null,
+    "phase": "cost",
+    "position": 24,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7974642120,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 78835660,
+        "nas_ticks": [
+          76,
+          0,
+          174,
+          550,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "e28c51fb06751a244d11db01024fcb5f6101eea86ad1f014bede33e26bd07dda",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 43274866,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 14482115,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 669
+      },
+      {
+        "nas_elapsed_ns": 7970480270,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 203875365,
+        "nas_ticks": [
+          76,
+          0,
+          174,
+          548,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_sha256": "9135095373889014addaf5d4dbf316e39e49860852cb282e25f75850a1e51a6e",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38740855,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11781,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 147148,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 5,
+          "TCPDSACKRecv": 5,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 5,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1880,
+          "data_segs_out": 11781,
+          "dsack_dups": 5,
+          "reord_seen": 0,
+          "total_retrans": 5,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 829
+      }
+    ],
+    "guard_context_switches": 30210,
+    "guard_cpu_ticks": [
+      1137,
+      0,
+      1519,
+      1729,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4418,
+    "guard_irq": 4541,
+    "guard_softirq": [
+      18681,
+      0,
+      1232,
+      0,
+      5657,
+      0,
+      0,
+      311,
+      0,
+      0,
+      11481
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9985711012156065,
+    "path": null,
+    "phase": "cost",
+    "position": 25,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7976735630,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 70602925,
+        "nas_ticks": [
+          72,
+          0,
+          215,
+          506,
+          0,
+          0,
+          6,
+          0
+        ],
+        "pair_sha256": "24cd8319dcd64f9e87892fd7a93e38b2039441770d8bda57494b90b4d74f04c3",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 42851832,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 13411120,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 544
+      },
+      {
+        "nas_elapsed_ns": 7971533505,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 201836215,
+        "nas_ticks": [
+          72,
+          0,
+          216,
+          504,
+          0,
+          0,
+          6,
+          0
+        ],
+        "pair_sha256": "8a0032af3cbbf4fa4b4c16607e0c4a7225197085b2a0c9076e4f4ae367aeb6b9",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 41129775,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11784,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 147247,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 8,
+          "TCPDSACKRecv": 8,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 8,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 3008,
+          "data_segs_out": 11784,
+          "dsack_dups": 8,
+          "reord_seen": 0,
+          "total_retrans": 8,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 903
+      }
+    ],
+    "guard_context_switches": 31153,
+    "guard_cpu_ticks": [
+      1127,
+      0,
+      1604,
+      1654,
+      0,
+      0,
+      22,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4415,
+    "guard_irq": 5095,
+    "guard_softirq": [
+      19399,
+      0,
+      1294,
+      0,
+      5909,
+      0,
+      0,
+      301,
+      0,
+      0,
+      11895
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      4,
+      4
+    ],
+    "overlap": 0.9989111056773031,
+    "path": null,
+    "phase": "cost",
+    "position": 26,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7972963230,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 79529975,
+        "nas_ticks": [
+          42,
+          0,
+          163,
+          587,
+          0,
+          0,
+          7,
+          0
+        ],
+        "pair_sha256": "e17367d3cc5b674b580da0d08f1e78f2a0182023281b116f85e5e0ebdb4c5b71",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 44885973,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 13863575,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 555
+      },
+      {
+        "nas_elapsed_ns": 7975471310,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 217160295,
+        "nas_ticks": [
+          42,
+          0,
+          163,
+          586,
+          0,
+          0,
+          7,
+          0
+        ],
+        "pair_sha256": "e692ab8d2b5d2b87ea586e47d501937a7fa01ffa7ee5b59f089b750d0e44f4da",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 41000045,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11785,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 145860,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 9,
+          "TCPDSACKRecv": 9,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 9,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 3384,
+          "data_segs_out": 11785,
+          "dsack_dups": 9,
+          "reord_seen": 0,
+          "total_retrans": 9,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 722
+      }
+    ],
+    "guard_context_switches": 31808,
+    "guard_cpu_ticks": [
+      1194,
+      0,
+      1658,
+      1656,
+      1,
+      0,
+      26,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4543,
+    "guard_irq": 5080,
+    "guard_softirq": [
+      19687,
+      0,
+      1279,
+      0,
+      5774,
+      0,
+      0,
+      311,
+      0,
+      0,
+      12323
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9995301121528017,
+    "path": null,
+    "phase": "cost",
+    "position": 27,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7976968495,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 73524790,
+        "nas_ticks": [
+          68,
+          0,
+          183,
+          547,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "3bc45af159a8fda643847c6f78d99db844ee16cdfe0acda025ed82bcc31a8be8",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40169597,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 10169895,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 579
+      },
+      {
+        "nas_elapsed_ns": 7974253525,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 201269240,
+        "nas_ticks": [
+          68,
+          0,
+          184,
+          545,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "ee9883df79389933fe17d0b532f1fecc6156a66761f64a1fed3ba0764e5e1638",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38753850,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11780,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 145657,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 4,
+          "TCPDSACKRecv": 4,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 4,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1504,
+          "data_segs_out": 11780,
+          "dsack_dups": 4,
+          "reord_seen": 0,
+          "total_retrans": 4,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 938
+      }
+    ],
+    "guard_context_switches": 31284,
+    "guard_cpu_ticks": [
+      1162,
+      0,
+      1608,
+      1660,
+      0,
+      0,
+      32,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4471,
+    "guard_irq": 4963,
+    "guard_softirq": [
+      19718,
+      0,
+      1306,
+      0,
+      5984,
+      0,
+      0,
+      307,
+      0,
+      0,
+      12121
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      1,
+      1
+    ],
+    "overlap": 0.9988968846680382,
+    "path": null,
+    "phase": "cost",
+    "position": 29,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7973307195,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 200659045,
+        "nas_ticks": [
+          87,
+          0,
+          316,
+          384,
+          0,
+          0,
+          11,
+          0
+        ],
+        "pair_sha256": "f352b5527e8ec465e422a70da18b4bd2edb451262c6d4118b7d888488f1bd349",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 40323070,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11788,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 375786,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 12,
+          "TCPDSACKRecv": 12,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 12,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 4512,
+          "data_segs_out": 11788,
+          "dsack_dups": 12,
+          "reord_seen": 0,
+          "total_retrans": 12,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 992
+      },
+      {
+        "nas_elapsed_ns": 7973951275,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 218249690,
+        "nas_ticks": [
+          87,
+          0,
+          316,
+          384,
+          0,
+          0,
+          11,
+          0
+        ],
+        "pair_sha256": "612bef3e92b1cf320f5fe51271a626bf77b94cabace44e01bd9aaebe7845f2c2",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 43980025,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11795,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 191051,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 19,
+          "TCPDSACKRecv": 19,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 19,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 7144,
+          "data_segs_out": 11795,
+          "dsack_dups": 19,
+          "reord_seen": 0,
+          "total_retrans": 19,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 1104
+      }
+    ],
+    "guard_context_switches": 28173,
+    "guard_cpu_ticks": [
+      1021,
+      0,
+      1483,
+      1426,
+      0,
+      0,
+      31,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 3980,
+    "guard_irq": 4287,
+    "guard_softirq": [
+      15967,
+      0,
+      987,
+      0,
+      4136,
+      0,
+      0,
+      57,
+      0,
+      0,
+      10787
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9998226644293348,
+    "path": null,
+    "phase": "both-off",
+    "position": 30,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "RX/RX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7973178115,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 224977490,
+        "nas_ticks": [
+          34,
+          0,
+          146,
+          616,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "32b4f4153f3b3cd0d4f5a6bce06311c394cad326b7a3e76171075e2c0aa93314",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 37850265,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11780,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 344458,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 4,
+          "TCPDSACKRecv": 4,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 4,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1504,
+          "data_segs_out": 11780,
+          "dsack_dups": 4,
+          "reord_seen": 0,
+          "total_retrans": 4,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 972
+      },
+      {
+        "nas_elapsed_ns": 7973718450,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 222053380,
+        "nas_ticks": [
+          34,
+          0,
+          146,
+          616,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "0bead996ce3a9f74e25d22df145dc345c04684a274dce8b475e16d6bf50f6831",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38995420,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11779,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 184176,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 3,
+          "TCPDSACKRecv": 3,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 3,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1128,
+          "data_segs_out": 11779,
+          "dsack_dups": 3,
+          "reord_seen": 0,
+          "total_retrans": 3,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 1244
+      }
+    ],
+    "guard_context_switches": 28632,
+    "guard_cpu_ticks": [
+      1069,
+      0,
+      1507,
+      1656,
+      0,
+      0,
+      24,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4264,
+    "guard_irq": 4398,
+    "guard_softirq": [
+      16405,
+      0,
+      1059,
+      0,
+      4310,
+      0,
+      0,
+      47,
+      0,
+      0,
+      10989
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9998721366679074,
+    "path": null,
+    "phase": "both-off",
+    "position": 31,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "RX/RX",
+    "selectors": "100/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7973326800,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 211401385,
+        "nas_ticks": [
+          61,
+          0,
+          157,
+          546,
+          0,
+          0,
+          33,
+          0
+        ],
+        "pair_sha256": "0a18a30eda0502253131775c3dccd4ac1e31f094d61a6bf479bc83aeb660485c",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 36473965,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11777,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 383548,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 1,
+          "TCPDSACKRecv": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 1,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 376,
+          "data_segs_out": 11777,
+          "dsack_dups": 1,
+          "reord_seen": 0,
+          "total_retrans": 1,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 1148
+      },
+      {
+        "nas_elapsed_ns": 7973696415,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 213915095,
+        "nas_ticks": [
+          61,
+          0,
+          158,
+          546,
+          0,
+          0,
+          33,
+          0
+        ],
+        "pair_sha256": "6f8919c5ed8d95e777dff5e5491827ada163fa5da372fb461a564825e1d28a5e",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 37767175,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11777,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 146777,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 1,
+          "TCPDSACKRecv": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 1,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 376,
+          "data_segs_out": 11777,
+          "dsack_dups": 1,
+          "reord_seen": 0,
+          "total_retrans": 1,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 1110
+      }
+    ],
+    "guard_context_switches": 28710,
+    "guard_cpu_ticks": [
+      1069,
+      0,
+      1501,
+      1641,
+      0,
+      0,
+      47,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4267,
+    "guard_irq": 4242,
+    "guard_softirq": [
+      16130,
+      0,
+      1052,
+      0,
+      4029,
+      0,
+      0,
+      45,
+      0,
+      0,
+      11004
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9999043669580208,
+    "path": null,
+    "phase": "both-off",
+    "position": 32,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "RX/RX",
+    "selectors": "000/100"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7972087450,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 79387535,
+        "nas_ticks": [
+          48,
+          0,
+          143,
+          590,
+          0,
+          0,
+          18,
+          0
+        ],
+        "pair_sha256": "a3cc99bab8bc4def2dfd6238226676e9871d62a5ddd8674f41a1026c899c4ff7",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 46835499,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 15790030,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 664
+      },
+      {
+        "nas_elapsed_ns": 7975758750,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 219294105,
+        "nas_ticks": [
+          48,
+          0,
+          143,
+          589,
+          0,
+          0,
+          18,
+          0
+        ],
+        "pair_sha256": "09cc5c0dc93ca2167840cfdf7a0194b6cee9324ae8a06fc99fbaefdf2a0a20d2",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38640640,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11778,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148493,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 2,
+          "TCPDSACKRecv": 2,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 2,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 752,
+          "data_segs_out": 11778,
+          "dsack_dups": 2,
+          "reord_seen": 0,
+          "total_retrans": 2,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 982
+      }
+    ],
+    "guard_context_switches": 26107,
+    "guard_cpu_ticks": [
+      973,
+      0,
+      1273,
+      1688,
+      1,
+      0,
+      30,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 3972,
+    "guard_irq": 4430,
+    "guard_softirq": [
+      16477,
+      0,
+      1198,
+      0,
+      5430,
+      0,
+      0,
+      313,
+      0,
+      0,
+      9536
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9995368821471461,
+    "path": null,
+    "phase": "both-off",
+    "position": 33,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7977328950,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 76565455,
+        "nas_ticks": [
+          24,
+          0,
+          155,
+          619,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "430dc3fe1bb125aa1a4ec02ab1ee8ee13d8090190cba7b96d53799536b4ab61e",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 45117358,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 14626940,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 607
+      },
+      {
+        "nas_elapsed_ns": 7976233275,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 216826520,
+        "nas_ticks": [
+          24,
+          0,
+          155,
+          617,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "2e6d2a4bb4352ec36dbe52e49b714f5a065f782b96d6ab97f281314781ac11b4",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38864440,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11778,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148726,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 2,
+          "TCPDSACKRecv": 2,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 2,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 752,
+          "data_segs_out": 11778,
+          "dsack_dups": 2,
+          "reord_seen": 0,
+          "total_retrans": 2,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 805
+      }
+    ],
+    "guard_context_switches": 28243,
+    "guard_cpu_ticks": [
+      1033,
+      0,
+      1431,
+      1731,
+      0,
+      0,
+      23,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4227,
+    "guard_irq": 4623,
+    "guard_softirq": [
+      17714,
+      0,
+      1224,
+      0,
+      5617,
+      0,
+      0,
+      293,
+      0,
+      0,
+      10580
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.998919932668826,
+    "path": null,
+    "phase": "both-off",
+    "position": 34,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975900900,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 70541140,
+        "nas_ticks": [
+          36,
+          0,
+          151,
+          579,
+          0,
+          0,
+          33,
+          0
+        ],
+        "pair_sha256": "bd493b1e760dba62ce62bb1aaf7ae642d68d44b0cda1713c1bb77f14b3870068",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 42282586,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 11821530,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 550
+      },
+      {
+        "nas_elapsed_ns": 7975301345,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 207166640,
+        "nas_ticks": [
+          36,
+          0,
+          151,
+          577,
+          0,
+          0,
+          33,
+          0
+        ],
+        "pair_sha256": "6594130388ed113aac6276f867cb1a0285c59ae95409f2b9e0405f619493c947",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38822375,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11781,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 148227,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 5,
+          "TCPDSACKRecv": 5,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 5,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1880,
+          "data_segs_out": 11781,
+          "dsack_dups": 5,
+          "reord_seen": 0,
+          "total_retrans": 5,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 802
+      }
+    ],
+    "guard_context_switches": 29002,
+    "guard_cpu_ticks": [
+      1181,
+      0,
+      1477,
+      1691,
+      0,
+      0,
+      61,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4418,
+    "guard_irq": 4756,
+    "guard_softirq": [
+      18541,
+      0,
+      1254,
+      0,
+      5502,
+      0,
+      0,
+      320,
+      0,
+      0,
+      11465
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9991002060867278,
+    "path": null,
+    "phase": "both-off",
+    "position": 35,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "000/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7977528640,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 76684560,
+        "nas_ticks": [
+          105,
+          0,
+          186,
+          505,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "4725df62816d54c14a3f9a2aa2417ab36f1c7996ad7f6d40da54f2af066d6cc5",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 46057895,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 15652860,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 534
+      },
+      {
+        "nas_elapsed_ns": 7975472160,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 208528795,
+        "nas_ticks": [
+          105,
+          0,
+          186,
+          503,
+          0,
+          0,
+          4,
+          0
+        ],
+        "pair_sha256": "b1c55e8012e73f03befd70c40dd73e0f1bae4da540975657c94056a13f4b99a0",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 40685435,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11784,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 152393,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 8,
+          "TCPDSACKRecv": 8,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 8,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 3008,
+          "data_segs_out": 11784,
+          "dsack_dups": 8,
+          "reord_seen": 0,
+          "total_retrans": 8,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 882
+      }
+    ],
+    "guard_context_switches": 30132,
+    "guard_cpu_ticks": [
+      1099,
+      0,
+      1553,
+      1539,
+      0,
+      0,
+      25,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4224,
+    "guard_irq": 4890,
+    "guard_softirq": [
+      18682,
+      0,
+      1228,
+      0,
+      5596,
+      0,
+      0,
+      308,
+      0,
+      0,
+      11550
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9989180138391447,
+    "path": null,
+    "phase": "both-off",
+    "position": 36,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975205040,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 218889575,
+        "nas_ticks": [
+          68,
+          0,
+          187,
+          542,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "8fa34d44785dd21861697f1b881e82f0e4549167912b0d2a7fb13dc310120db2",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 40487485,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11781,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 291244,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 5,
+          "TCPDSACKRecv": 5,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 5,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1880,
+          "data_segs_out": 11781,
+          "dsack_dups": 5,
+          "reord_seen": 0,
+          "total_retrans": 5,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 633
+      },
+      {
+        "nas_elapsed_ns": 7972919335,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 78110120,
+        "nas_ticks": [
+          68,
+          0,
+          187,
+          543,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "0c8ce39830fe8e26df8bb26d3e0f2fcf45bf1487bc42beb1bba4329b27363992",
+        "port": 1,
+        "role": "tx",
+        "rx_gap_ns": 40253943,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 12456585,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 822
+      }
+    ],
+    "guard_context_switches": 26683,
+    "guard_cpu_ticks": [
+      1055,
+      0,
+      1277,
+      1611,
+      0,
+      0,
+      24,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 3975,
+    "guard_irq": 4693,
+    "guard_softirq": [
+      17028,
+      0,
+      1199,
+      0,
+      5603,
+      0,
+      0,
+      300,
+      0,
+      0,
+      9926
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.99954828836021,
+    "path": null,
+    "phase": "both-off",
+    "position": 37,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "RX/TX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975717905,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 216548060,
+        "nas_ticks": [
+          93,
+          0,
+          154,
+          548,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "8d7247229161788112a137346fcb53ea86a14d73cb64a1fcf9dbd182dca71442",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 40386460,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11782,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 464256,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 6,
+          "TCPDSACKRecv": 6,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 6,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 2256,
+          "data_segs_out": 11782,
+          "dsack_dups": 6,
+          "reord_seen": 0,
+          "total_retrans": 6,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 514
+      },
+      {
+        "nas_elapsed_ns": 7975432570,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 79695305,
+        "nas_ticks": [
+          93,
+          0,
+          154,
+          549,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pair_sha256": "4afaa5688a7bbed2bd2f54f9f9902ecb637b8ae36016ae0e50577a537c8a8562",
+        "port": 1,
+        "role": "tx",
+        "rx_gap_ns": 46955263,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 15854340,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 904
+      }
+    ],
+    "guard_context_switches": 29163,
+    "guard_cpu_ticks": [
+      1080,
+      0,
+      1470,
+      1545,
+      0,
+      0,
+      31,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4135,
+    "guard_irq": 4746,
+    "guard_softirq": [
+      18170,
+      0,
+      1223,
+      0,
+      5537,
+      0,
+      0,
+      295,
+      0,
+      0,
+      11115
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9992341651029721,
+    "path": null,
+    "phase": "both-off",
+    "position": 38,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "RX/TX",
+    "selectors": "010/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7974962360,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 228094800,
+        "nas_ticks": [
+          46,
+          0,
+          164,
+          583,
+          0,
+          0,
+          4,
+          0
+        ],
+        "pair_sha256": "313664b4bd28b7ebc779b56f91ee0b387327bacb79169a4db1c653faf797a9dc",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 37521105,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11779,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 345167,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 3,
+          "TCPDSACKRecv": 3,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 3,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1128,
+          "data_segs_out": 11779,
+          "dsack_dups": 3,
+          "reord_seen": 0,
+          "total_retrans": 3,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 619
+      },
+      {
+        "nas_elapsed_ns": 7974527945,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 85725335,
+        "nas_ticks": [
+          46,
+          0,
+          164,
+          585,
+          0,
+          0,
+          4,
+          0
+        ],
+        "pair_sha256": "2433133713373b7256a2b4304b57daf5485fca4e83a7db7ea1788fc19e929308",
+        "port": 1,
+        "role": "tx",
+        "rx_gap_ns": 44982936,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 14445310,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 713
+      }
+    ],
+    "guard_context_switches": 29400,
+    "guard_cpu_ticks": [
+      1058,
+      0,
+      1506,
+      1681,
+      1,
+      0,
+      24,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4278,
+    "guard_irq": 4798,
+    "guard_softirq": [
+      18388,
+      0,
+      1274,
+      0,
+      5723,
+      0,
+      0,
+      294,
+      0,
+      0,
+      11097
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9993410616261088,
+    "path": null,
+    "phase": "both-off",
+    "position": 39,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "RX/TX",
+    "selectors": "000/001"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975784700,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 204498455,
+        "nas_ticks": [
+          59,
+          0,
+          158,
+          563,
+          0,
+          0,
+          18,
+          0
+        ],
+        "pair_sha256": "6ad153e9c91e604cbf13ff2508ff5c7828afc4ad38625269c40faa7d5024d97a",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 39596055,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11781,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 344700,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 5,
+          "TCPDSACKRecv": 5,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 5,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1880,
+          "data_segs_out": 11781,
+          "dsack_dups": 5,
+          "reord_seen": 0,
+          "total_retrans": 5,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 564
+      },
+      {
+        "nas_elapsed_ns": 7977828710,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 78955435,
+        "nas_ticks": [
+          59,
+          0,
+          158,
+          565,
+          0,
+          0,
+          17,
+          0
+        ],
+        "pair_sha256": "15e62781459b56979123fcd602a536d3dbeda5675c796cebc644a32f5c5b8dd7",
+        "port": 1,
+        "role": "tx",
+        "rx_gap_ns": 40995194,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 16317890,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 786
+      }
+    ],
+    "guard_context_switches": 28015,
+    "guard_cpu_ticks": [
+      1059,
+      0,
+      1401,
+      1683,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4182,
+    "guard_irq": 4755,
+    "guard_softirq": [
+      17748,
+      0,
+      1208,
+      0,
+      5596,
+      0,
+      0,
+      296,
+      0,
+      0,
+      10648
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9989196638648159,
+    "path": null,
+    "phase": "both-off",
+    "position": 40,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "RX/TX",
+    "selectors": "010/001"
+  },
+  {
+    "MiB": 32,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7991003195,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 121449850,
+        "nas_ticks": [
+          111,
+          0,
+          221,
+          467,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "e7a0539e3e1860e2fa99de814cb0c1339336870b3d7945295db189def388651b",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 29379714,
+        "rx_socket": {
+          "bytes_received": 33554432,
+          "data_segs_in": 23551,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 17820040,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 33554432,
+          "bytes_retrans": 0,
+          "data_segs_out": 23551,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 536
+      }
+    ],
+    "guard_context_switches": 26949,
+    "guard_cpu_ticks": [
+      1009,
+      0,
+      1345,
+      1566,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 3944,
+    "guard_irq": 6395,
+    "guard_softirq": [
+      17779,
+      0,
+      1241,
+      0,
+      5521,
+      0,
+      0,
+      534,
+      0,
+      0,
+      10483
+    ],
+    "ipv4_namespace": null,
+    "missing": "TX only",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": null,
+    "path": null,
+    "phase": "single-off",
+    "position": 41,
+    "probe_scope": [],
+    "rate": 4,
+    "role": "TX/-",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975899665,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 69685255,
+        "nas_ticks": [
+          145,
+          0,
+          290,
+          362,
+          0,
+          0,
+          2,
+          0
+        ],
+        "pair_sha256": "9b051a3ab1cdccac1b31d651f22e254467e8e1453d2ecacfcffc0ea939660e4e",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 50232787,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 19725935,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 644
+      }
+    ],
+    "guard_context_switches": 26232,
+    "guard_cpu_ticks": [
+      977,
+      0,
+      1345,
+      1448,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 3793,
+    "guard_irq": 4246,
+    "guard_softirq": [
+      15396,
+      0,
+      1004,
+      0,
+      3809,
+      0,
+      0,
+      273,
+      0,
+      0,
+      10310
+    ],
+    "ipv4_namespace": null,
+    "missing": "TX only",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": null,
+    "path": null,
+    "phase": "single-off",
+    "position": 42,
+    "probe_scope": [],
+    "rate": 2,
+    "role": "TX/-",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 32,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7986064035,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 127844045,
+        "nas_ticks": [
+          28,
+          0,
+          177,
+          594,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "c86eb01fadae3c4bcf10ffd827a12afd6242eb0782b06a412156901340b257dc",
+        "port": 1,
+        "role": "tx",
+        "rx_gap_ns": 29841716,
+        "rx_socket": {
+          "bytes_received": 33554432,
+          "data_segs_in": 23549,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 18473130,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 33554432,
+          "bytes_retrans": 0,
+          "data_segs_out": 23549,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 787
+      }
+    ],
+    "guard_context_switches": 27264,
+    "guard_cpu_ticks": [
+      1044,
+      0,
+      1411,
+      1589,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4066,
+    "guard_irq": 3052,
+    "guard_softirq": [
+      17472,
+      0,
+      1244,
+      0,
+      5271,
+      0,
+      0,
+      553,
+      0,
+      0,
+      10404
+    ],
+    "ipv4_namespace": null,
+    "missing": "TX only",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": null,
+    "path": null,
+    "phase": "single-off",
+    "position": 43,
+    "probe_scope": [],
+    "rate": 4,
+    "role": "-/TX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7971890175,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 69126290,
+        "nas_ticks": [
+          101,
+          0,
+          179,
+          518,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "d954ab45c85ea8075ac0057b9fe3f9ff669c95b0c89daf133a435e99ee948916",
+        "port": 1,
+        "role": "tx",
+        "rx_gap_ns": 43419088,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 19078245,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 721
+      }
+    ],
+    "guard_context_switches": 25260,
+    "guard_cpu_ticks": [
+      970,
+      0,
+      1326,
+      1626,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 3943,
+    "guard_irq": 3104,
+    "guard_softirq": [
+      15200,
+      0,
+      1030,
+      0,
+      4089,
+      0,
+      0,
+      293,
+      0,
+      0,
+      9788
+    ],
+    "ipv4_namespace": null,
+    "missing": "TX only",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": null,
+    "path": null,
+    "phase": "single-off",
+    "position": 44,
+    "probe_scope": [],
+    "rate": 2,
+    "role": "-/TX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 32,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7988450430,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 421869625,
+        "nas_ticks": [
+          36,
+          0,
+          165,
+          571,
+          0,
+          0,
+          27,
+          0
+        ],
+        "pair_sha256": "c5ed65756f83f15b4618c435972e0b25f8c7bd2e3b4e1538a332d1cbeb872a7b",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 23100995,
+        "rx_socket": {
+          "bytes_received": 33554432,
+          "data_segs_in": 23556,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 183326,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 4,
+          "TCPDSACKRecv": 4,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 4,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 33554432,
+          "bytes_retrans": 1504,
+          "data_segs_out": 23556,
+          "dsack_dups": 4,
+          "reord_seen": 0,
+          "total_retrans": 4,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 650
+      }
+    ],
+    "guard_context_switches": 27233,
+    "guard_cpu_ticks": [
+      996,
+      0,
+      1319,
+      1641,
+      0,
+      0,
+      44,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4008,
+    "guard_irq": 3327,
+    "guard_softirq": [
+      16774,
+      0,
+      987,
+      0,
+      5914,
+      0,
+      0,
+      85,
+      0,
+      0,
+      9788
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": null,
+    "path": null,
+    "phase": "single-off",
+    "position": 45,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 4,
+    "role": "-/RX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7972972920,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 200132435,
+        "nas_ticks": [
+          79,
+          0,
+          150,
+          541,
+          0,
+          0,
+          27,
+          0
+        ],
+        "pair_sha256": "2d85fe946ff07c4e9521dab010c49ca3ab049d4cda9c755226102641e8245a06",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 37289635,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11780,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 150578,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 4,
+          "TCPDSACKRecv": 4,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 4,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1504,
+          "data_segs_out": 11780,
+          "dsack_dups": 4,
+          "reord_seen": 0,
+          "total_retrans": 4,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 750
+      }
+    ],
+    "guard_context_switches": 24937,
+    "guard_cpu_ticks": [
+      961,
+      0,
+      1247,
+      1668,
+      0,
+      0,
+      40,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 3925,
+    "guard_irq": 3046,
+    "guard_softirq": [
+      14549,
+      0,
+      985,
+      0,
+      4194,
+      0,
+      0,
+      36,
+      0,
+      0,
+      9334
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": null,
+    "path": null,
+    "phase": "single-off",
+    "position": 46,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "-/RX",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 32,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7988400055,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 422572960,
+        "nas_ticks": [
+          96,
+          0,
+          170,
+          516,
+          0,
+          0,
+          18,
+          0
+        ],
+        "pair_sha256": "8e999d0468a266e55bb0a96f5f89c43a7fb5f2d4fbdfef40c7813cffb798e999",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 25009550,
+        "rx_socket": {
+          "bytes_received": 33554432,
+          "data_segs_in": 23557,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 350772,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 5,
+          "TCPDSACKRecv": 5,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 5,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 33554432,
+          "bytes_retrans": 1880,
+          "data_segs_out": 23557,
+          "dsack_dups": 5,
+          "reord_seen": 0,
+          "total_retrans": 5,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 535
+      }
+    ],
+    "guard_context_switches": 26688,
+    "guard_cpu_ticks": [
+      1006,
+      0,
+      1251,
+      1591,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 3885,
+    "guard_irq": 6183,
+    "guard_softirq": [
+      16428,
+      0,
+      934,
+      0,
+      5683,
+      0,
+      0,
+      8,
+      0,
+      0,
+      9803
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": null,
+    "path": null,
+    "phase": "single-off",
+    "position": 47,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 4,
+    "role": "RX/-",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7970237090,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 208793955,
+        "nas_ticks": [
+          89,
+          0,
+          187,
+          496,
+          0,
+          0,
+          26,
+          0
+        ],
+        "pair_sha256": "9ff5366046acb67c22b8a78327d12f4facc049044f0223cac6e4f180ccb4c425",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 40449810,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11786,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 416972,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 10,
+          "TCPDSACKRecv": 10,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 10,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 3760,
+          "data_segs_out": 11786,
+          "dsack_dups": 10,
+          "reord_seen": 0,
+          "total_retrans": 10,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 997
+      }
+    ],
+    "guard_context_switches": 25429,
+    "guard_cpu_ticks": [
+      946,
+      0,
+      1242,
+      1576,
+      0,
+      0,
+      49,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 3821,
+    "guard_irq": 4283,
+    "guard_softirq": [
+      14433,
+      0,
+      954,
+      0,
+      3708,
+      0,
+      0,
+      8,
+      0,
+      0,
+      9763
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": null,
+    "path": null,
+    "phase": "single-off",
+    "position": 48,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "RX/-",
+    "selectors": "000/000"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7972914850,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 78241480,
+        "nas_ticks": [
+          62,
+          0,
+          131,
+          605,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "80cf80445e4f905924de19ab84f897e042e399ca99981bca396d38c7180867c4",
+        "port": 0,
+        "role": "tx",
+        "rx_gap_ns": 40836198,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 18876395,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 643
+      },
+      {
+        "nas_elapsed_ns": 7976949530,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 213738090,
+        "nas_ticks": [
+          62,
+          0,
+          131,
+          605,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pair_sha256": "0a5d6ccc3f964a82605d77ba411d0a609db9d85129ef4ca87b68c50cda910950",
+        "port": 1,
+        "role": "rx",
+        "rx_gap_ns": 38000635,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11781,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "laptop",
+        "tx_lag_ns": 150702,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 5,
+          "TCPDSACKRecv": 5,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 5,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 1880,
+          "data_segs_out": 11781,
+          "dsack_dups": 5,
+          "reord_seen": 0,
+          "total_retrans": 5,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 765
+      }
+    ],
+    "guard_context_switches": 33238,
+    "guard_cpu_ticks": [
+      1371,
+      0,
+      1665,
+      1875,
+      0,
+      0,
+      18,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4937,
+    "guard_irq": 5682,
+    "guard_softirq": [
+      20635,
+      0,
+      1401,
+      0,
+      6551,
+      0,
+      0,
+      300,
+      0,
+      0,
+      12383
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9995613850491649,
+    "path": [
+      {
+        "completion_denied": 0,
+        "f6": {
+          "r1_calls": 0,
+          "r1_map_ok": 0,
+          "suppressed": 0,
+          "tx_napi_calls": 665
+        },
+        "lost": 0,
+        "page_sha256": "c40a265a6860bfd0646963225dd34ebcf235779b6bc54a72bc48c0ab49fabc47",
+        "period": 97,
+        "polls_seen": 2085,
+        "port": 0,
+        "profile": "001",
+        "samples": 22,
+        "stream_sha256": "2357cb5fe464b2053562bf22a47745a6a2e604032fc4b506905ee713fe9ce32f",
+        "witness_sha256": "b45ba785ce74a991a4c715bd68d2d229a0dbfd5fae2062acd0337488ba82aed8"
+      },
+      {
+        "completion_denied": 3,
+        "f6": {
+          "r1_calls": 11785,
+          "r1_map_ok": 11785,
+          "suppressed": 0,
+          "tx_napi_calls": 0
+        },
+        "lost": 0,
+        "page_sha256": "e2de16b9014e85ff7c2bb0bb1cd18b23d876ac0425f38c12296ed18d68f9ce3d",
+        "period": 97,
+        "polls_seen": 1336,
+        "port": 1,
+        "profile": "010",
+        "samples": 14,
+        "stream_sha256": "632129bd5d7bd24aafc88faf8b23b01cd16a4d4c2d9503e7f7e1d5f242ebbf40",
+        "witness_sha256": "3ffbb60891ec1c34bbb817a0fa519c27883e2a8a7b797347fb386eb694b68c0c"
+      }
+    ],
+    "phase": "path",
+    "position": 51,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "TX/RX",
+    "selectors": "001/010"
+  },
+  {
+    "MiB": 16,
+    "exclusive_ipv4": false,
+    "flows": [
+      {
+        "nas_elapsed_ns": 7975751425,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 210049035,
+        "nas_ticks": [
+          32,
+          0,
+          132,
+          612,
+          1,
+          0,
+          21,
+          0
+        ],
+        "pair_sha256": "5684080b27162e954b33075222226c1d5b242760523d42c3d56ec98767150043",
+        "port": 0,
+        "role": "rx",
+        "rx_gap_ns": 39717735,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11778,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "pc",
+        "tx_lag_ns": 377330,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 2,
+          "TCPDSACKRecv": 2,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 2,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 752,
+          "data_segs_out": 11778,
+          "dsack_dups": 2,
+          "reord_seen": 0,
+          "total_retrans": 2,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 555
+      },
+      {
+        "nas_elapsed_ns": 7973584375,
+        "nas_hz": 100,
+        "nas_task_cpu_ns": 77287640,
+        "nas_ticks": [
+          32,
+          0,
+          131,
+          614,
+          1,
+          0,
+          21,
+          0
+        ],
+        "pair_sha256": "199ac1f44c0e0e6487a17c3b271583bb91c8bc27b446aa442c00aa6e3ac1d34b",
+        "port": 1,
+        "role": "tx",
+        "rx_gap_ns": 45507214,
+        "rx_socket": {
+          "bytes_received": 16777216,
+          "data_segs_in": 11776,
+          "rcv_ooopack": 0
+        },
+        "sender_host": "nas",
+        "tx_lag_ns": 15492345,
+        "tx_mss": 1448,
+        "tx_namespace": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPTimeouts": 0
+        },
+        "tx_socket": {
+          "bytes_acked": 16777216,
+          "bytes_retrans": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "reord_seen": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "tx_srtt_us_end": 620
+      }
+    ],
+    "guard_context_switches": 33306,
+    "guard_cpu_ticks": [
+      1280,
+      0,
+      1638,
+      1887,
+      1,
+      0,
+      41,
+      0,
+      0,
+      0
+    ],
+    "guard_interval_cs": 4855,
+    "guard_irq": 6053,
+    "guard_softirq": [
+      20205,
+      0,
+      1414,
+      0,
+      6512,
+      0,
+      0,
+      321,
+      0,
+      0,
+      11958
+    ],
+    "ipv4_namespace": null,
+    "missing": "traffic inside snapshot",
+    "mode": [
+      0,
+      0
+    ],
+    "overlap": 0.9994823082229422,
+    "path": [
+      {
+        "completion_denied": 0,
+        "f6": {
+          "r1_calls": 11952,
+          "r1_map_ok": 11952,
+          "suppressed": 0,
+          "tx_napi_calls": 0
+        },
+        "lost": 0,
+        "page_sha256": "4bdcc1f002abc2e3bc70fd85220c718a3bcc519e47fd0afdb4bfeb45b17b93bf",
+        "period": 97,
+        "polls_seen": 1858,
+        "port": 0,
+        "profile": "010",
+        "samples": 20,
+        "stream_sha256": "ae29d331edfafa59bba96b5f145b53bb973f1a26a79a5ea198ee41c98e6c79b4",
+        "witness_sha256": "f4782b14370b84cb9ea8a463d456a738eb41925b68bc67b2fef02b6f1b93ca92"
+      },
+      {
+        "completion_denied": 1,
+        "f6": {
+          "r1_calls": 0,
+          "r1_map_ok": 0,
+          "suppressed": 0,
+          "tx_napi_calls": 522
+        },
+        "lost": 0,
+        "page_sha256": "286aaf303a6fe687220d14aabf407f22291f69f4293303cb7a022c5019142f06",
+        "period": 97,
+        "polls_seen": 1143,
+        "port": 1,
+        "profile": "001",
+        "samples": 12,
+        "stream_sha256": "a56ffdf921e98176a37c17055a8a05229273863301a5fa0270bcc479c8f12a6b",
+        "witness_sha256": "7d6a0b27ea678a2478af9c9730db489046c3662e60ccd96f637b8e5cc3d23a0f"
+      }
+    ],
+    "phase": "path",
+    "position": 52,
+    "probe_scope": [
+      false,
+      false
+    ],
+    "rate": 2,
+    "role": "RX/TX",
+    "selectors": "010/001"
+  }
+]

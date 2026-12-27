@@ -1,5 +1,7 @@
 # ETH-06 · Registro di copertura
 
+[Cache SKB e confronti fra le due porte](eth06-f6.md#cosa-cambia-nella-cache-sul-kirkwood) · Misure su 91 R4 dopo il sigillo di validazione. Restano distinti costo locale, servizio e scelta per la candidata.
+
 [Validazione indipendente del modello IRQ e NAPI](eth06-f6.md#quanto-migliora-la-previsione-di-irq-e-poll) · Quattro prove GE0 su un solo avvio. Rimangono separate la caratterizzazione delle due porte e la selezione delle finaliste.
 
 [Limite READ nei servizi P4 in ARM926](eth06-f6.md#come-cambia-il-limite-read-nei-servizi-p4) · 24 GET e 12 PUT verificati nel guest, più tre rifiuti in sola lettura. Restano aperte le comparative dei servizi ordinari.

@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+[Cache SKB e confronti fra le due porte](eth06-f6.md#cosa-cambia-nella-cache-sul-kirkwood) · [SHA256SUMS.txt](evidence/eth06/char-94-v1/SHA256SUMS.txt) · [comparisons.json](evidence/eth06/char-94-v1/comparisons.json) · [cost.json](evidence/eth06/char-94-v1/cost.json) · [counts.json](evidence/eth06/char-94-v1/counts.json) · [flows.json](evidence/eth06/char-94-v1/flows.json) · [manifest.json](evidence/eth06/char-94-v1/manifest.json) · [receipts.json](evidence/eth06/char-94-v1/receipts.json) · [sockets.json](evidence/eth06/char-94-v1/sockets.json)
+
 [Validazione indipendente del modello IRQ e NAPI](eth06-f6.md#quanto-migliora-la-previsione-di-irq-e-poll) · [validation.json](evidence/eth06/val-94-v1/validation.json) · [receipts.json](evidence/eth06/val-94-v1/receipts.json) · [manifest.json](evidence/eth06/val-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/val-94-v1/SHA256SUMS.txt)
 
 [Limite READ nei servizi P4 in ARM926](eth06-f6.md#come-cambia-il-limite-read-nei-servizi-p4) · [cases.json](evidence/eth06/app-94-v1/cases.json) · [attempts.json](evidence/eth06/app-94-v1/attempts.json) · [manifest.json](evidence/eth06/app-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/app-94-v1/SHA256SUMS.txt)

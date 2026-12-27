@@ -1,0 +1,44 @@
+{
+  "attachments": {
+    "comparisons.json": "8308b7911bfc221e741377e089dcb83d7191568fde6b59f15ec07ca777d11781",
+    "cost.json": "47f52f0e97eb015c47e203d277c95eb950db59c123551e50219c0d0359be227a",
+    "counts.json": "94450338b8267b1c7112d16e573db19cf632f7e046b5bf4d93df32083fe13c63",
+    "flows.json": "811544992a033988d1f7066ab77ab45b4c0c83b4774f850601cdb7895d235e88",
+    "receipts.json": "13c29e0e3b6ecaa78385ac545103e32f141f06aa66acac0fbf3aeb48743c3c5d",
+    "sockets.json": "6805e95ca5cf3e7216474efe1890b0520e2b139520698e3edda8fbff6a01806f"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "4b5cbdb260e37e2f1a6327528d9858c82a9fa93d",
+  "conditions": "Physical TS-419P+, ARM Kirkwood, 91 R4 Linux 6.12.119 with P4 p1, standby RAID1, RAM, GE0 and GE1 1G, MTU 1500, MSS 1448. 64 KiB writes, TX/RX relative to NAS. Selectors in order conditional rearm, R1 refill, TX recycle. No storage I/O. See start-94-v1/sequence.json.",
+  "limits": "No independent nominal clock conversion on an incomplete block. No pair prices or fit. End-of-transfer SRTT does not measure SRTT at timer arm. Namespace counters include control traffic. No cross-port object IDs, no inference of physical loss location, no release authorization.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "private": {
+    "archive-char94.py": "a4f4e041b5793134548d9eae69928303859a5d7b514edaeec8efcbaffc043d84",
+    "chain94.py": "5a56fe3af30c656810a99fef9c46b92ff5b04ea4013491e26b7d41a23f546118",
+    "clock-basis94.md": "457a39a224a433c83e3e7906091b551084f3013c801e01c987b3417ab0df3040",
+    "geometric94.py": "7563cd3255e7bbe5ece10ca0e6947d946659be3eae6dfb8bd213c48d12a34310",
+    "joinchar94.py": "4891b4b07524dce2158882f8d2afc0461f4964c7d74621540132758ac034901d",
+    "manifest-char94.py": "024bbb2b89e85073a06ddaa636d2fdbd66175e9d2e6d43059f8c6cc308e37f9a",
+    "packet94.py": "450cdaa63df59e2857f4fa4f74eb7aa4f06006abf1e4de2ddc531ce134d97738",
+    "pathaudit94.py": "62d4683a50993bcbad09009af8ef677857e3baec7bdee1e0672c5e8b3cf41845",
+    "project94.py": "263d555b530482fc36e8de92bec83ffd4f1c5268d0828600322427a89281b607",
+    "tables94.py": "8d2cf2b2f452adcda8721b00bb43241e9dc8993e3eba80532b97154fd0650c6e"
+  },
+  "reproduce": [
+    "From qk01, python3 -B -m eth06.f6_partial94 PATH/cost.json. Group rows by profile, mode and direction. Sum raw counters over positions exactly once. For predictor P and event E with intersection J on N turns, use J, P-J, E-J, N-P-E+J. Definitions in f6_driver/cache90/README.md.",
+    "Verify position, status and order with receipts.json. For flows.json compare sender tx_socket and tx_namespace deltas separately. Never sum global counters across concurrent sockets. Preserve missing IPv4 ratios when ingress changed inside a snapshot. comparisons.json lists raw metrics by position and per-port deltas. 01\u201303: ON minus mean OFF, then last OFF minus first. 30\u201332: subtract 30. 33\u201336 and 37\u201340: subtract first, then report last minus second minus third plus first, per metric. Busy fraction excludes idle and iowait. Gaps are measured between completed 64 KiB receive blocks.",
+    "Full audit requires the private gates, per-position guards, socket details, closure receipts, cache generations and path records. Check each manifest before reduction. Do not reuse the independent validation."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f25/sim/decoder/poll_decode.py": "b4da8853682ca9e7585e23aa6d61085d513be8b4071b00f5446e68453cdbca9a",
+    "tools/kirkwood-sim/qk01/eth06/f6_cost92.py": "27a14ce185ce427b791bfecdb008b2657eb33beb3d69a4beaf0c4ef3ab7ca7cc",
+    "tools/kirkwood-sim/qk01/eth06/f6_cost94.py": "3d84e97c8bd0a0afaa3db6b1dd339d0967132105943d8415c6ddccd743cadd44",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/decode91.py": "3b27c615b499a576a40973b4e593b4084b9126e68f31a64fa232d083fbf17792",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/decode.py": "89d843b50cfa249ca1e3b9e6c225001d38b48493ad1d206c2db52fca8e0cc67b",
+    "tools/kirkwood-sim/qk01/eth06/f6_partial94.py": "209d97877f89dde335adf09fbb6a436fa825041c31067915ee1e6103462d81c3",
+    "tools/kirkwood-sim/qk01/eth06/gro/__init__.py": "d1147d5381d7bbf09bdef59fd54150a9dc45fd466e775196345e51ab8225f4d1"
+  },
+  "topic": "eth06",
+  "units": "Counts, payload bytes, MiB and offered MiB/s per socket, durations in ns except srtt in us. NAS endpoint CPU and sender counters per socket interval. Task clock separate from 100 Hz whole-host ticks. Snapshots of each NAS socket overlap in dual tests. Guard interval cs includes orchestration. Cache readings in native ticks for modes 2\u20134 and ns for 5\u20136.",
+  "version": "char-94-v1"
+}

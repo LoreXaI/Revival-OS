@@ -1,5 +1,7 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
+[Cache SKB e confronti fra le due porte](#cosa-cambia-nella-cache-sul-kirkwood)
+
 [Validazione indipendente del modello IRQ e NAPI](#quanto-migliora-la-previsione-di-irq-e-poll)
 
 [Limite READ nei servizi P4 in ARM926](#come-cambia-il-limite-read-nei-servizi-p4)
@@ -45,6 +47,126 @@ Per la decisione sui servizi ordinari restano da verificare prestazioni in lettu
 
 [cases.json](evidence/eth06/app-94-v1/cases.json) · [attempts.json](evidence/eth06/app-94-v1/attempts.json) · [manifest.json](evidence/eth06/app-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/app-94-v1/SHA256SUMS.txt)
 
+## Cosa cambia nella cache sul Kirkwood?
+
+**48 delle 52 finestre di caratterizzazione sono ammesse.** La validazione indipendente era già chiusa e resta separata. Il [registro](evidence/eth06/char-94-v1/receipts.json) lega le letture a otto manifesti per 2.095 artefatti. Le 27 prove di costo ammesse includono due riferimenti a sonda spenta. Passano tutti gli 11 doppi e gli 8 singoli a sonde spente e 2 dei 4 riscontri dei percorsi con T0. Ogni posizione ha esposto traffico una sola volta. Mancano un riscontro indipendente del riscaldamento dei ring e la misura della saturazione con le modifiche.
+
+**Sul profilo 001/010 la domanda del refill spiega meglio i rifornimenti RX della semplice cache vuota.** Nelle sette finestre a soli contatori su GE0 TX e GE1 RX, 16 MiB per flusso a 2 MiB/s, il confronto fra disponibilità e domanda iniziali ha individuato tutti i 141 giri con rifornimento. La cache era già vuota in 31 di questi giri. La prova misura un evento interno, senza stabilire il vantaggio di una politica adattiva.
+
+| Segnale prima del giro | Giri considerati | Eventi anticipati | Falsi positivi | Eventi mancati |
+| --- | ---: | ---: | ---: | ---: |
+| RX, cache vuota | 8.913 | 31 | 27 | 110 |
+| RX, disponibilità sotto la domanda R1 | 8.487 | 141 | 0 | 0 |
+| TX, almeno 48 teste in cache | 14.238 | 20 | 627 | 0 |
+
+La seconda riga considera solo i giri con domanda R1 positiva. La domanda è il minimo fra credito residuo, 16 descrittori e buchi del ring di quella coda. Sul lato TX una scorta elevata segnala molti più giri dei 20 in cui la cache scarica teste. Una chiamata a `napi_consume_skb` può incontrare uno SKB fclone e uscire prima del deposito. I contatori fra porte non identificano la singola struttura riutilizzata. La pagina dati e la testa SKB seguono contabilità distinte.
+
+Nelle stesse sette finestre GE0 ha chiamato 5.352 volte il percorso di riciclo. Il core ha registrato 837 depositi effettivi (15,64%) e 4.515 esclusioni fclone (84,36%). In GE1 si osservano 82.496 prelievi, 141 rifornimenti da 16 teste e 4.853 passaggi a una pagina dati diversa. La differenza fra depositi e prelievi indica quanto contino i percorsi esterni ai due punti osservati. Attribuire ciascun prelievo RX al riciclo TX di GE0 sarebbe errato.
+
+Con R1 su GE1 e percorso originale su GE0, le posizioni 20, 22 e 24 forniscono un controllo a pari domanda per flusso. Il rapporto fra domanda e disponibilità individua 46 rifornimenti su 3.286 giri idonei, senza errori di classificazione. Con la sola cache vuota ne individua 6. Per 10.000 prelievi risultano 13,01 rifornimenti con GE0 originale e 17,09 con riciclo TX su GE0. Le serie hanno lunghezza e collocazione temporale diverse. In questa geometria manca un segnale di riduzione dei rifornimenti grazie al riciclo sull'altra porta.
+
+### Quanto pesa la sonda?
+
+Nelle posizioni 01–03 a profilo costante la CPU occupata durante il trasferimento visto da GE0 vale circa 21,5%, 22,5%, 25,4% a sonda spenta, soli contatori e di nuovo spenta. I due intervalli CPU dei processi NAS si sovrappongono. La quota è ricavata una volta dai tick globali ai bordi del socket GE0, escludendo idle e iowait. La variazione fra i riferimenti supera la differenza con la sonda accesa. La terna non isola il costo residuo della diagnostica.
+
+Nella 07 i due flussi hanno raggiunto DONE ma è scaduto il termine prima della chiusura. Le pagine della generazione 5 sono state recuperate sotto custodia alla 08 soltanto per ricostruire il registro. Il modo 5, coppie di letture di sched_clock, resta escluso. Dalla 08 il termine di 18 secondi si applica fino ai DONE di tutti gli estremi. La sola chiusura ha al massimo 12 secondi aggiuntivi, rispettando le scadenze dei custodi e la riserva per i campioni successivi.
+
+Il controllo di frequenza diretto manca e la vista nominale richiedeva 54 pagine ammesse. Il [replay parziale](https://github.com/LoreXaI/Revival-OS/blob/4b5cbdb260e37e2f1a6327528d9858c82a9fa93d/tools/kirkwood-sim/qk01/eth06/f6_partial94.py) conserva le letture native senza attribuire un prezzo in ns alle operazioni. Nella 05 le coppie Timer 0 distano in media 27,59 tick in TX e 27,34 in RX. Nella 09 le coppie ktime_get_ns distano rispettivamente 329,86 e 311,63 ns. Sono orologi diversi. Le durate includono gli interrupt e la sottrazione di una coppia a vuoto non garantisce il trasferimento del costo al punto strumentato.
+
+La posizione 28, riferimento 000/000 del modo 2, ha completato il traffico. Il settimo controllo di salute, avviato 4,229 s dopo l'ultimo COMPLETE, ha dato un veto aggregato su protezioni, manutenzione o termica. Il controllo finale è passato, ma non identifica quale condizione fosse vera al settimo campione. Manca quindi il riferimento temporale senza modifiche. Restano due confronti a parità di selettore remoto.
+
+| Leva, porta | Posizioni | Classe | Turni campionati | Operazioni |
+| --- | --- | --- | ---: | ---: |
+| R1 GE1, riciclo attivo su GE0 | 18 → 11 | ordinaria | 14 → 19 | 53 → 75 |
+| R1 GE1, riciclo attivo su GE0 | 18 → 11 | speciale | 23 → 21 | 346 → 308 |
+| Riciclo GE0, R1 attivo su GE1 | 23 → 11 | ordinaria | 65 → 66 | 23 → 27 |
+| Riciclo GE0, R1 attivo su GE1 | 23 → 11 | speciale | 0 → 0 | 0 → 0 |
+
+Il lavoro corrisponde a richieste di frammenti dati in RX e strutture SKB trattate in TX. Nessun confronto ha uguale numero di turni e uguale lavoro positivo. Manca anche la serie a profilo costante per distinguere intercetta e costo marginale. I coefficienti ipotizzati di −65 ns in RX e −45 ns in TX restano ipotesi.
+
+### Quanto si ripete la firma di 376 byte?
+
+Nelle 27 finestre ammesse fra le posizioni 01 e 29, il portatile ha spedito 432 MiB a GE1. Per ciascuna finestra il delta di byte ritrasmessi equivale a 376 volte il numero di ritrasmissioni. Si contano in tutto 148 ritrasmissioni su 318.100 segmenti dati in uscita, 55.648 byte, 148 duplicati segnalati via DSACK e nessun RTO. L'SRTT del portatile ai bordi finali va da 722 a 938 µs. Sul NAS il socket non segnala arrivi fuori ordine.
+
+In ciascuna finestra il contatore TCPLossProbes del portatile coincide numericamente con le ritrasmissioni del socket. Il contatore globale TCPFastRetrans resta invariato. La concordanza sostiene l'ipotesi del blocco 189 anche su un secondo mittente. Il contatore delle sonde include tutto il namespace. Le somme non identificano la dimensione di ogni segmento né l'istante di armamento del timer. La traccia del Ryzen verso il guest resta l'evidenza diretta del meccanismo. Nessuna attribuzione alle 526 ritrasmissioni SMB nel verso opposto.
+
+### Quale risultato si ripete cambiando porta?
+
+Nelle posizioni 30–40 sono attive entrambe le porte. Il verso è quello del NAS. Ogni flusso trasferisce 16 MiB a 2 MiB/s con scritture da 64 KiB, MSS 1.448 e offload invariati. GE0 collega il PC, GE1 il portatile. Nella colonna CPU è riportato il tempo del **processo TCP sul NAS** per MiB. La quota globale è una misura distinta con i tick ai bordi del socket GE0 e comprende controllo, servizi e altri lavori del core.
+
+| Posizione | GE0 / GE1 | Selettori | CPU GE0 / GE1 (ms/MiB) | CPU globale occupata | Ritrasmissioni dei mittenti GE0 / GE1 |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 30 | RX/RX | 000/000 | 12,541 / 13,641 | 51,88% | 12 / 19 |
+| 31 | RX/RX | 100/000 | 14,061 / 13,878 | 22,81% | 4 / 3 |
+| 32 | RX/RX | 000/100 | 13,213 / 13,370 | 31,49% | 1 / 1 |
+| 33 | TX/RX | 000/000 | 4,962 / 13,706 | 26,16% | 0 / 2 |
+| 34 | TX/RX | 001/000 | 4,785 / 13,552 | 22,53% | 0 / 2 |
+| 35 | TX/RX | 000/010 | 4,409 / 12,948 | 27,53% | 0 / 5 |
+| 36 | TX/RX | 001/010 | 4,793 / 13,033 | 36,80% | 0 / 8 |
+| 37 | RX/TX | 000/000 | 13,681 / 4,882 | 32,08% | 5 / 0 |
+| 38 | RX/TX | 010/000 | 13,534 / 4,981 | 31,33% | 6 / 0 |
+| 39 | RX/TX | 000/001 | 14,256 / 5,358 | 26,85% | 3 / 0 |
+| 40 | RX/TX | 010/001 | 12,781 / 4,935 | 29,45% | 5 / 0 |
+
+- **R1 RX.** Tenendo fisso il selettore TX, il tempo CPU del processo ricevente diminuisce del 5,53% e del 3,83% su GE1, dell'1,07% e del 10,34% su GE0. Le riduzioni corrispondono a 0,758, 0,519, 0,146 e 1,475 ms/MiB. Il segno è coerente sul processo. Il lavoro delle interruzioni e dei softirq non si ricava per differenza dal suo tempo CPU.
+- **Riciclo TX.** A RX invariato, il costo del processo mittente varia di −3,55% e +8,71% su GE0, +9,75% e −0,93% su GE1. Il segno dipende dalla porta e dall'altro selettore. Il solo conteggio delle chiamate NAPI sovrastima i depositi.
+- **Riarmo NAPI.** Nei due RX simultanei le ritrasmissioni totali scendono da 31 a 7 e 2. La quota CPU globale varia di decine di punti fra finestre. Con una sola osservazione per configurazione e in questo ordine, attribuire il calo alla patch sarebbe prematuro. Il criterio di correttezza riguarda la scrittura omessa dopo un completamento negato.
+
+Per distinguere gli effetti combinati, si sottraggono al profilo con entrambe le modifiche i due profili singoli e si aggiunge il riferimento. La pausa è il massimo intervallo fra completamenti di blocchi TCP da 64 KiB sul destinatario. Questi valori descrivono l'interazione e dipendono anche dall'ordine delle finestre.
+
+| GE0 / GE1 | CPU processo GE0 / GE1 (ms/MiB) | Pausa GE0 / GE1 (ms) |
+| --- | ---: | ---: |
+| TX/RX, 36 − 34 − 35 + 33 | +0,560 / +0,239 | +5,493 / +1,639 |
+| RX/TX, 40 − 38 − 39 + 37 | −1,328 / −0,522 | +2,176 / −10,689 |
+
+La differenza fra gli effetti di R1 con riciclo TX acceso e spento è +0,239 ms/MiB per il processo RX di GE1 e −1,328 per quello di GE0. I due versi coinvolgono client differenti. La disparità merita attenzione ma non identifica un passaggio di SKB fra porte. Il ritmo imposto impedisce di stimare un guadagno di capacità a domanda libera. Restano distinti i carichi SMB, il caso Windows e il blocco SD1 per la copia lunga.
+
+### Quanto cambia il riferimento a porta singola?
+
+Le posizioni 41–48 hanno profilo 000/000 e sonde spente. La dose da 32 MiB a 4 MiB/s pareggia la domanda complessiva dei due flussi. Quella da 16 MiB a 2 MiB/s pareggia il servizio della singola porta. Il confronto non rappresenta una misura di saturazione.
+
+| Porta e verso NAS | CPU con 32 MiB a 4 MiB/s | CPU con 16 MiB a 2 MiB/s | Ritrasmissioni 32 / 16 MiB |
+| --- | ---: | ---: | ---: |
+| GE0 TX | 3,795 ms/MiB | 4,355 ms/MiB | 0 / 0 |
+| GE1 TX | 3,995 ms/MiB | 4,320 ms/MiB | 0 / 0 |
+| GE1 RX | 13,183 ms/MiB | 12,508 ms/MiB | 4 / 4 |
+| GE0 RX | 13,205 ms/MiB | 13,050 ms/MiB | 5 / 10 |
+
+Nelle sole 19 finestre a sonde spente 30–48 ogni mittente esterno ha inviato 160 MiB in nove flussi. GE0 ha ricevuto dal Ryzen 51 ritrasmissioni su 117.811 segmenti dati e GE1 dal portatile 48 su 117.808. In tutti i 18 flussi i byte ritrasmessi equivalgono a 376 per ritrasmissione e i conteggi di ritrasmissioni, duplicati DSACK e Loss Probe globali coincidono. Nessun arrivo fuori ordine segnalato dal socket ricevente. Nei 12 flussi inviati dal NAS, 224 MiB in tutto, le ritrasmissioni sono zero. Il verso è determinante. Anche sulle interfacce isolate gli snapshot IPv4 contengono attività fra le due letture di controllo. L'aggregazione GRO media resta indisponibile.
+
+### Quali controlli hanno interrotto le prove?
+
+La 02 si è fermata senza READY. Il riuso ravvicinato della porta con TIME_WAIT ha riprodotto il rifiuto della bind su loopback. La 18 si è fermata al primo controllo dei client, prima di armare la sonda. Mancano dati per attribuire le due interruzioni fisiche. Il controllore ha ruotato quattro coppie di porte riservate, distanziato il riuso e scelto la sorgente di SSH fuori dall'intervallo riservato. Prima della 41 il secondo incremento di un pacchetto da 337 byte su GE1 è arrivato dopo 65,41 s misurati sul NAS, oltre la stima di 65 s. La prosecuzione ha utilizzato quel dato solo per il calendario del PC. Il controllo di silenzio effettivo è rimasto attivo. Nessuna di queste tre interruzioni ha esposto traffico di prova.
+
+Le posizioni 49 e 50 hanno completato il traffico. Manca la seconda lettura di conferma della coppia di contatori F6. I dati della prima lettura e delle banche rimangono esclusi dalla qualifica. Sul PC e con la BusyBox di P4 in ARM926, il processo di controllo di `timeout` conserva il descrittore del lock condiviso anche dopo la fine della lettura. Il tentativo di lock esclusivo immediatamente successivo fallisce. La riproduzione spiega il meccanismo possibile. Nelle due prove manca il codice preciso del rifiuto.
+
+### Quali percorsi ha esercitato il driver?
+
+Nella 51 e nella 52 il lettore ha atteso solo se il lock era occupato, per un massimo di 16 intervalli da 100 ms. In entrambi i casi sono bastati quattro intervalli. Le due letture coincidono byte per byte. Il campionamento T0 salva il primo poll e poi uno ogni 97. Nessuna perdita nelle quattro coppie di banche. Le colonne con due valori seguono l'ordine GE0 / GE1.
+
+| Posizione | Profilo | Poll totali | Salvati | Completamenti negati | Riarmi omessi | Riscontro |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 49 | 100/000 | 1.369 / 1.005 | 15 / 11 | 1 / 0 | 1 / 0 | Esclusa |
+| 50 | 000/100 | 1.526 / 1.047 | 16 / 11 | 0 / 0 | 0 / 0 | Esclusa |
+| 51 | 001/010 | 2.085 / 1.336 | 22 / 14 | 0 / 3 | 0 / 0 | 11.785 mapping R1 su 11.785, 665 chiamate TX |
+| 52 | 010/001 | 1.858 / 1.143 | 20 / 12 | 0 / 1 | 0 / 0 | 11.952 mapping R1 su 11.952, 522 chiamate TX |
+
+R1 e il percorso di riciclo entrano in funzione in entrambi i versi. Nella 51 e nella 52 il riarmo condizionale è disabilitato. Le negazioni osservate non possono quindi provarne l'effetto. Al rilascio del lotto, B ha verificato i selettori a 000/000, cache disattivata, T0 e F2.5 disarmati, GE1 senza IPv4, relay assente, protezioni e standby senza I/O o risvegli. TFTP ritirato. Il ritorno al kernel H3 in NOR richiede il presidio dell'operatore. La USB P4 resta quella iniziale.
+
+### Cosa trasferire alla candidata 1.91?
+
+| Finalista | Riscontro utile | Decisione al termine delle 52 posizioni |
+| --- | --- | --- |
+| READ da 1 MiB con Direct120 | Nessun intervallo di consegna di almeno 500 ms su 392, contro 21 su 28 a 8 MiB | Prima scelta per continuità sul listener di prova. Per il limite globale mancano lettura, scrittura e interferenza sui servizi ordinari. |
+| IOV120 e IOV132 | Un GET per variante a 1 MiB con profondità 1. IOV120 evita la raccolta iniziale e conserva il workspace | Conservare Direct120. Mancano conferma del provider e beneficio ripetibile a parità di READ. First128 resta il controllo a 8 MiB. |
+| Riarmo condizionale | Il solo riarmo omesso con la patch attiva è nella 49 esclusa | Nessuna qualifica dalle 52 finestre. Occorrono rifiuto, omissione e progresso nello stesso riscontro ammesso. |
+| R1 | Migliora il tempo CPU del processo RX su entrambe le porte. Il segno sul core non è uniforme | Conservare fra le alternative. I singoli isolati coprono solo 000/000. Manca il beneficio a parità di servizio. |
+| Riciclo TX e combinazioni | Costi di segno opposto e depositi effettivi limitati | Nessuna integrazione. Manca un beneficio che giustifichi l'interazione fra porte e il costo del percorso. |
+
+Il confronto fisico fra HTTP e NFS a domanda equivalente e quello SMB con HTTPS a ruoli scambiati restano scoperti. La precedente verifica di convivenza F4.3 usava una sola disposizione. La copia Windows da 4 GB e la copia Linux da 4.097 MiB bloccata da SD1 richiedono riscontri distinti. Restano validi i [38 obiettivi](eth06-coverage.md). Nessun selettore diagnostico entra nella candidata.
+
+[SHA256SUMS.txt](evidence/eth06/char-94-v1/SHA256SUMS.txt) · [comparisons.json](evidence/eth06/char-94-v1/comparisons.json) · [cost.json](evidence/eth06/char-94-v1/cost.json) · [counts.json](evidence/eth06/char-94-v1/counts.json) · [flows.json](evidence/eth06/char-94-v1/flows.json) · [manifest.json](evidence/eth06/char-94-v1/manifest.json) · [receipts.json](evidence/eth06/char-94-v1/receipts.json) · [sockets.json](evidence/eth06/char-94-v1/sockets.json)
+
 ## Quanto migliora la previsione di IRQ e poll?
 
 **Sulle quattro finestre indipendenti di GE0 l’errore percentuale assoluto medio scende dal 67,13% al 7,04% per gli IRQ e dal 64,34% al 6,57% per i poll NAPI.** Il modello usa la scala ricavata dal turno 85, fissata prima delle nuove prove. Il confronto riguarda il riferimento 000/000 del kernel diagnostico 91 R4 su P4. I dati restano riservati alla validazione.
@@ -82,7 +204,7 @@ Il soccorso in RAM ha confermato il kernel. B e l'operatore hanno reinserito ins
 
 I due trasferimenti preliminari in RAM da 8 MiB a sonde spente precedono la validazione. La sessione monouso 89/91 riserva quattro casi su GE0 con GE1 collegata e silente. T0 osserva un poll ogni 97, a partire dal primo. Contano i totali interni di IRQ e poll. L'archivio delle previsioni, il confronto e il registro delle sessioni rimangono separati dalla scelta delle patch.
 
-La [sequenza di caratterizzazione](evidence/eth06/start-94-v1/sequence.json) elenca soltanto le 52 posizioni successive al sigillo. Prevede 29 finestre di costo, 11 a doppia porta e 8 singole a sonde spente, più 4 riscontri dei percorsi con T0. Le posizioni indicano il piano. I riscontri dei percorsi possono precedere le finestre da interpretare. Restano da attestare le esecuzioni effettive e il rientro H3/P4.
+La [sequenza di caratterizzazione](evidence/eth06/start-94-v1/sequence.json) elenca soltanto le 52 posizioni successive al sigillo. Prevede 29 finestre di costo, 11 a doppia porta e 8 singole a sonde spente, più 4 riscontri dei percorsi con T0. I [riscontri fisici](#cosa-cambia-nella-cache-sul-kirkwood) seguono il sigillo di validazione. Resta il rientro H3/P4.
 
 Il [riduttore di blocco](https://github.com/LoreXaI/Revival-OS/blob/411f740393f91fd200ae3571951a1a205cf3e434/tools/kirkwood-sim/qk01/eth06/f6_cost94.py) verifica 27 generazioni per porta su pagine sintetiche. Confronta TX e RX separatamente, tenendo fissa l'altra porta. Senza uguale esposizione lascia vuoto il risparmio per operazione. Un'unica pagina di modo 2 per combinazione non identifica una regressione entro il profilo. La sottrazione del riferimento a vuoto del modo 4 verifica la sensibilità del risultato. I modi 5 e 6 mantengono le proprie unità. [Condizioni e riproduzione](evidence/eth06/start-94-v1/manifest.json) · [Impronte](evidence/eth06/start-94-v1/SHA256SUMS.txt).
 
@@ -687,7 +809,7 @@ python3 -B -m eth06.f6_page_rank90 "$GRID" "$WORK/pages.json" "$REPORT"
 
 ## Quali patch resistono alla prova di ablazione?
 
-**Il riarmo condizionale è la prima verifica sul silicio.** Con la revisione 89 nessuna delle tre configurazioni con il solo riarmo peggiora un indicatore. Nessun intervento è universalmente robusto su entrambe le versioni del modello. Il 111 simultaneo resta un controllo di interazione. Non ci sono dati fisici nuovi, modifiche alla candidata o ampliamenti dei 38 obiettivi.
+**Il riarmo condizionale è la prima verifica sul silicio.** Con la revisione 89 nessuna delle tre configurazioni con il solo riarmo peggiora un indicatore. Nessun intervento è universalmente robusto su entrambe le versioni del modello. Il 111 simultaneo resta un controllo di interazione. Questa selezione precede le misure fisiche del turno 94. I 38 obiettivi restano invariati.
 
 Ogni cifra seleziona nell'ordine riarmo condizionale NAPI, R1 al refill RX e rilascio TX compatibile con la cache NAPI. La barra separa GE0 e GE1. `000/000` è il riferimento interno alla build diagnostica. Il controllo H3 ordinario serve a stimare il costo residuo. Gli [otto modi per porta](evidence/eth06/freeze-89-v1/pareto.json) producono 64 coppie per scenario simultaneo.
 
@@ -759,7 +881,7 @@ Si applica al conteggio F5 per geometria il rapporto osservato/modello del singo
 
 ## Quali prove possono cambiare la decisione
 
-B ha verificato il piano in sette prove offline, compresi sequenza dei due estremi su pipe, scadenze simulate e rifiuto di un campione finale mancante. Resta da collegare il controllo dell’avvio reale al lancio. La presenza di traffico su GE1 esclude la finestra dalla validazione GE0 isolata. Errori o scarti interrompono la prova.
+B ha verificato il piano in sette prove offline, compresi sequenza dei due estremi su pipe, scadenze simulate e rifiuto di un campione finale mancante. Il turno 94 ha poi verificato il collegamento al controllo di avvio. La presenza di traffico su GE1 esclude la finestra dalla validazione GE0 isolata. Errori o scarti interrompono la prova.
 
 **Seconda fase sullo stesso avvio**, dopo chiusura e sigillo della validazione. Non riutilizzare i campioni della prima fase. Le due fasi condividono il boot, il nuovo turno è distinto da 85. B mantiene l'esclusiva. Identici cablaggio, client, porte, RAM e protezioni. Ogni porta ha un proprio riferimento isolato nello stesso verso. A parità di domanda totale confrontare il singolo da 32 MiB a 4 MiB/s con due flussi da 16 MiB a 2 MiB/s e con i rispettivi singoli da 16 MiB a 2 MiB/s a parità di servizio. Scambiare la politica fra porte, senza attribuire al driver le differenze dei client.
 
