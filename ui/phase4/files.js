@@ -25,7 +25,10 @@
   const numberFormat = new Intl.NumberFormat("it-IT", {maximumFractionDigits: 1});
   const verbs = {mkdir: "Nuova cartella", rename: "Rinomina", move: "Sposta", delete: "Elimina"};
   const capability = {rename: "can_rename", move: "can_move", delete: "can_delete"};
-  const shortcutsFolders = ["Download", "Multimedia"];
+  const filter = find("filter");
+  const address = find("address");
+  const pathInput = find("path");
+  let shortcutsFolders = [];
   const entryRows = new Map();
   const renderedEntries = new WeakMap();
   let shares;
@@ -148,7 +151,7 @@
   }
 
   function canUseAction(action, entry) {
-    return entry?.[capability[action]] === true ||
+    return (folder?.writable === true && entry?.[capability[action]] === true) ||
       (action === "move" && entry?.can_move_to_media === true && mediaDestinations().length > 0);
   }
 
@@ -184,6 +187,8 @@
     find("reload").disabled = frozen;
     mkdir.disabled = frozen || folder?.writable !== true;
     shareSelect.disabled = frozen || !shares?.length;
+    find("up").disabled = frozen || !folder?.path;
+    find("edit").disabled = filter.disabled = frozen || !folder;
     more.hidden = folder?.next_offset == null;
     more.disabled = frozen;
     find("location").querySelectorAll("button").forEach(control => { control.disabled = frozen; });
@@ -205,6 +210,12 @@
     }
   }
 
+  function showCount(count) {
+    const partial = folder?.next_offset != null || folder?.truncated;
+    const label = count === 1 ? "1 elemento" : count + " elementi";
+    summary.textContent = count || filter.value ? label + (partial ? " · elenco parziale" : "") : "";
+  }
+
   function select(entry) {
     const previous = selected && entryRows.get(selected.name);
     if (previous) {
@@ -218,22 +229,87 @@
       row.querySelector("input").checked = true;
       summary.textContent = row.querySelector(".files-entry-name").textContent;
     } else {
-      const count = folder?.entries.length;
-      const partial = folder?.next_offset != null || folder?.truncated;
-      const label = count === 1 ? "1 elemento" : count + " elementi";
-      summary.textContent = count ? label + (partial ? " · elenco parziale" : "") : "";
+      showCount(filter.value ? rows.querySelectorAll("tr:not([hidden])").length : folder?.entries.length);
     }
     updateControls();
   }
 
+  function filterRows() {
+    const term = filter.value.toLocaleLowerCase("it");
+    let count = 0;
+    for (const row of entryRows.values()) {
+      row.hidden = term !== "" && !row.querySelector(".files-entry-name").textContent.toLocaleLowerCase("it").includes(term);
+      if (!row.hidden) count++;
+    }
+    if (selected) select(undefined);
+    else showCount(count);
+  }
+  filter.addEventListener("input", filterRows);
+
+  for (const mode of ["grid", "list"]) {
+    find(mode).addEventListener("click", () => {
+      table.classList.toggle("files-grid", mode === "grid");
+      find("grid").setAttribute("aria-pressed", String(mode === "grid"));
+      find("list").setAttribute("aria-pressed", String(mode === "list"));
+    });
+  }
+
+  function editPath(editing) {
+    address.hidden = !editing;
+    find("location").hidden = find("edit").hidden = editing;
+    pathInput.value = editing ? "/" + folder.path : "";
+    if (editing) {
+      pathInput.focus();
+      pathInput.select();
+    }
+  }
+  find("up").addEventListener("click", () => openFolder(folder.share, folder.path.split("/").slice(0, -1).join("/")));
+  find("edit").addEventListener("click", () => editPath(true));
+  find("address-cancel").addEventListener("click", () => {
+    editPath(false);
+    find("edit").focus();
+  });
+  address.addEventListener("submit", event => {
+    event.preventDefault();
+    if (listing || applying || !folder) return;
+    const path = pathInput.value.replace(/^\/|\/$/g, "");
+    if (path && !path.split("/").every(validName)) {
+      message(status, "Usa nomi di cartelle separati da una barra, per esempio /Foto/Estate.", true);
+      return;
+    }
+    openFolder(folder.share, path);
+  });
+
+  function forgetPlaces() {
+    editPath(false);
+    shares = folder = undefined;
+    shareSelect.replaceChildren();
+    renderFolder();
+  }
+
+  function revokeOperation(error) {
+    dialog.close();
+    forgetPlaces();
+    message(status, (errors[error.code ?? error.message] ?? error.message) + " Ricarica le posizioni.", true);
+  }
+
   function renderFolder(preferred) {
+    if (!folder) filter.value = "";
     rows.replaceChildren();
     entryRows.clear();
     table.hidden = folder === undefined;
     find("location").replaceChildren();
-    const places = folder?.volume ? [["", "Volume dati", "volume"],
+    if (!folder || !folder.path) {
+      shortcutsFolders = [];
+      for (const entry of folder?.entries ?? []) {
+        if (entry.kind === "directory" && !(folder.volume && isAmulePath(entry.name)))
+          shortcutsFolders.push(entry.name);
+        if (shortcutsFolders.length === 12) break;
+      }
+    }
+    const places = folder ? [["", shareLabel(folder.share), "volume"],
       ...shortcutsFolders.map(path => [path, path, "folder"])] : [];
-    if (folder?.amule_visible) places.push(["amule", "Completati aMule", "folder"]);
+    if (folder?.volume && folder.amule_visible) places.push(["amule", "Completati aMule", "folder"]);
     placeButtons(shortcuts, places, folder?.path ?? "", path => openFolder(folder.share, path));
     if (folder) {
       shareSelect.value = folder.share;
@@ -253,7 +329,10 @@
         const mark = icon(entry.kind === "directory" ? "folder" : "file");
         if (entry.kind === "file") {
           const suffix = entry.name.match(/\.([a-z0-9]{1,4})$/i);
-          if (suffix) mark.textContent = suffix[1].toUpperCase();
+          if (suffix) {
+            mark.textContent = suffix[1].toUpperCase();
+            mark.dataset.extension = suffix[1].toLowerCase();
+          }
         }
         chooser.title = "Seleziona " + visibleName;
         picker.append(chooser, mark);
@@ -266,7 +345,7 @@
         }
         name.append(label);
         const gripCell = node("td");
-        if (entry.can_move === true) {
+        if (folder.writable && entry.can_move === true) {
           const grip = button("", event => {
             if (suppressClick === grip && event.detail) return;
             select(entry);
@@ -278,6 +357,17 @@
           grip.append(icon("grip"));
           gripCell.append(grip);
         }
+        if (canUseAction("delete", entry)) {
+          const remove = button("", () => {
+            select(entry);
+            openOperation("delete");
+          }, "files-tool files-delete");
+          remove.setAttribute("aria-haspopup", "dialog");
+          remove.setAttribute("aria-label", "Elimina " + visibleName);
+          remove.title = "Elimina";
+          remove.append(icon("trash"));
+          gripCell.append(remove);
+        }
         renderedEntries.set(row, entry);
         row.append(picker, name, node("td", entry.kind === "file" ? size(entry.size) : "—"),
           node("td", time(entry.mtime)), gripCell);
@@ -285,12 +375,14 @@
         entryRows.set(entry.name, row);
       }
     }
-    select(folder?.entries.find(entry => entry.name === preferred));
+    if (filter.value) filterRows();
+    else select(folder?.entries.find(entry => entry.name === preferred));
   }
 
   async function openFolder(share, path, offset = 0, success = "", preferred = "") {
     listing?.abort();
     clearDrag();
+    editPath(false);
     const request = new AbortController();
     const focusLocation = !offset && !success &&
       [rows, shortcuts, find("location")].some(area => area.contains(document.activeElement));
@@ -305,6 +397,7 @@
         result.entries = folder.entries.concat(result.entries.filter(entry => !prior.has(entry.name)));
         preferred = selected?.name;
       }
+      if (!offset) filter.value = "";
       folder = result;
       renderFolder(preferred);
       const notice = folder.truncated
@@ -313,12 +406,14 @@
       message(status, [success, notice].filter(Boolean).join(" "));
     } catch (error) {
       if (listing !== request) return;
-      if (success || [401, 403, 404].includes(error.status)) {
+      if ([401, 403].includes(error.status)) {
+        forgetPlaces();
+      } else if (success || (error.status === 404 && folder?.path === path && folder?.share === share)) {
         folder = undefined;
         renderFolder();
       }
       shareSelect.value = folder?.share ?? share;
-      const detail = errors[error.message] ?? error.message;
+      const detail = (errors[error.code ?? error.message] ?? error.message) + (!shares ? " Ricarica le posizioni." : "");
       message(status, success ? success + " " + detail : detail, true);
     } finally {
       if (listing === request) {
@@ -331,6 +426,7 @@
 
   async function loadShares() {
     listing?.abort();
+    editPath(false);
     const request = new AbortController();
     listing = request;
     updateControls();
@@ -341,6 +437,7 @@
       if (!Array.isArray(data) || data.some(entry => !validName(entry?.name) || !["read", "write"].includes(entry.permission))) {
         throw new Error("Elenco delle condivisioni non valido.");
       }
+      shortcutsFolders = [];
       shares = data;
       shareSelect.replaceChildren(...shares.map(share => {
         const option = node("option", shareLabel(share.name));
@@ -362,11 +459,8 @@
       }
     } catch (error) {
       if (listing !== request) return;
-      shares = undefined;
-      shareSelect.replaceChildren();
-      folder = undefined;
-      renderFolder();
-      message(status, error.message, true);
+      forgetPlaces();
+      message(status, errors[error.code ?? error.message] ?? error.message, true);
     } finally {
       if (listing === request) {
         listing = undefined;
@@ -432,10 +526,11 @@
       message(report, [hint, limit].filter(Boolean).join(" "));
     } catch (error) {
       if (choosing !== request) return;
+      if ([401, 403].includes(error.status)) return revokeOperation(error);
       destination = undefined;
       list.replaceChildren();
       location.replaceChildren(button("Riprova dalla radice", () => chooseDestination("")));
-      message(report, errors[error.message] ?? error.message, true);
+      message(report, errors[error.code ?? error.message] ?? error.message, true);
     } finally {
       if (choosing === request) {
         choosing = undefined;
@@ -464,7 +559,7 @@
     find("delete-help").hidden = action !== "delete";
     find("destination-entries").replaceChildren();
     find("destination-location").replaceChildren();
-    placeButtons(find("destination-shortcuts"), action === "move" && operation.volume && !mediaPaths
+    placeButtons(find("destination-shortcuts"), action === "move" && !mediaPaths
       ? shortcutsFolders.map(path => [path, path, "folder"]) : [], "", chooseDestination);
     confirm.textContent = create ? "Crea cartella" : verbs[action];
     confirm.classList.toggle("danger", action === "delete");
@@ -499,6 +594,11 @@
   }
 
   const errors = {
+    session: "La sessione è scaduta.",
+    unavailable: "Il servizio file non è disponibile.",
+    unsafe_path: "Il percorso contiene un collegamento, un altro volume o un elemento che non è una cartella.",
+    busy: "L’elemento è in uso. Riprova tra poco.",
+    io_error: "Errore di lettura o scrittura sul volume.",
     changed: "L’elemento o la cartella è cambiato. Ricarica e riprova.",
     name_conflict: "Nella destinazione esiste già un elemento con questo nome.",
     not_empty: "La cartella contiene ancora elementi.",
@@ -537,7 +637,8 @@
         focusName = nextName;
       }
     } catch (error) {
-      message(report, errors[error.message] ?? error.message, true);
+      if ([401, 403].includes(error.status)) return revokeOperation(error);
+      message(report, errors[error.code ?? error.message] ?? error.message, true);
     } finally {
       applying = false;
       updateDialog();
@@ -572,7 +673,12 @@
   }
   clear.addEventListener("click", clearSelection);
   view.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !dialog.open && event.target !== shareSelect) clearSelection();
+    if (dialog.open || listing || applying) return;
+    if (event.key === "Escape" && !address.hidden) return find("address-cancel").click();
+    if (event.target === filter || event.target === pathInput || event.target === shareSelect) return;
+    if (event.key === "Escape") clearSelection();
+    if (event.key === "Delete" && selected && !event.repeat && entryRows.get(selected.name)?.contains(event.target))
+      openOperation("delete");
   });
   rows.addEventListener("click", event => {
     if (event.target.closest("button, input") || !window.getSelection().isCollapsed) return;
@@ -656,6 +762,7 @@
       listing?.abort();
       listing = undefined;
       clearDrag();
+      forgetPlaces();
       if (dialog.open && !applying) dialog.close();
     }
   });

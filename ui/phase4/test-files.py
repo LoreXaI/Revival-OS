@@ -57,6 +57,8 @@ class Fixture(BaseHTTPRequestHandler):
         ("@volume", "amule"): [entry("completato.iso", writable=False)],
     }
     calls = []
+    reads = []
+    revoked = False
     amule_visible = True
     media_destinations = []
     mkdir_entered = threading.Event()
@@ -90,6 +92,9 @@ class Fixture(BaseHTTPRequestHandler):
             return self.reply(path.read_text(), mime=mime)
         if url.path != "/api/files":
             return self.reply({}, 404)
+        self.reads.append(url.query)
+        if self.revoked:
+            return self.reply([{"name": "archivio", "permission": "read"}])
         if not url.query:
             return self.reply([{"name": "data", "permission": "write"}, {"name": "archivio", "permission": "read"},
                                {"name": "@volume", "permission": "write"}])
@@ -115,6 +120,8 @@ class Fixture(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         self.calls.append((action, body))
         share, path = body["share"], body["path"]
+        if self.revoked:
+            return self.reply({"error": "forbidden"}, 403)
         items = self.folders[(share, path)]
         if action == "mkdir":
             assert share == "@volume" and path == "Download"
@@ -160,6 +167,12 @@ def exercise(driver, url):
     def select_share(name):
         run("const picker = document.querySelector('#files-share');"
             f"picker.value = {json.dumps(name)}; picker.dispatchEvent(new Event('change'));")
+
+    def navigate(directory):
+        click("#files-edit")
+        assert run("return document.activeElement.id === 'files-path'")
+        run(f"document.querySelector('#files-path').value = {json.dumps(directory)};"
+            "document.querySelector('#files-address').requestSubmit()")
 
     def edit_name(name):
         run("const input = document.querySelector('#files-new-name');"
@@ -259,6 +272,7 @@ def exercise(driver, url):
         wait_text("#files-entries", "Archivio")
         run("[...document.querySelectorAll('#files-entries .files-name')].find(button => button.textContent === 'Archivio').click()")
         wait_text("#files-entries", "da-conservare.txt")
+        assert run("return !!document.querySelector('#files-shortcuts [data-file-path=Archivio]')")
         choose("da-conservare.txt")
         assert run("return !document.querySelector('[data-file-action=move]').disabled")
         assert not run("return Boolean(document.querySelector('#files-shortcuts [data-file-path=amule]'))")
@@ -308,6 +322,8 @@ def exercise(driver, url):
         assert "caffè & file.txt" not in run("return document.querySelector('#files-entries').textContent")
         select_share("archivio")
         wait_text("#files-entries", "consulta.txt")
+        assert not run("return !!document.querySelector('.files-delete')")
+        assert "Download" not in run("return document.querySelector('#files-shortcuts').textContent")
         choose("consulta.txt")
         assert run("return [...document.querySelectorAll('[data-file-action]')].every(button => button.disabled)")
         assert run("return document.querySelector('#files-mkdir').disabled")
@@ -336,6 +352,49 @@ def exercise(driver, url):
         assert Fixture.calls[-1] == ("move", {"share": "@volume", "path": "amule",
                                              "name": "video.mkv", "destination": "Multimedia/Video"})
         assert [item["name"] for item in Fixture.folders[("@volume", "Multimedia/Video")]] == ["video.mkv"]
+        Fixture.folders[("data", "")] = [entry("Attività & foto", "directory")]
+        Fixture.folders[("data", "Attività & foto")] = [entry("2026", "directory")]
+        Fixture.folders[("data", "Attività & foto/2026")] = [entry("Mare.jpg"), entry("Sera.jpg")]
+        select_share("data")
+        wait_text("#files-shortcuts", "Attività & foto")
+        reads = len(Fixture.reads)
+        navigate("../altro")
+        wait_text("#files-status", "separati da una barra")
+        click("#files-address-cancel")
+        assert len(Fixture.reads) == reads
+        navigate("/Attività & foto/2026")
+        wait_text("#files-entries", "Mare.jpg")
+        assert len(Fixture.reads) == reads + 1
+        click("#files-up")
+        wait_text("#files-entries", "2026")
+        click("#files-entries .files-name")
+        wait_text("#files-entries", "Sera.jpg")
+        reads = len(Fixture.reads)
+        click("#files-list")
+        run("const filter = document.querySelector('#files-filter'); filter.value = 'MARE';"
+            "filter.dispatchEvent(new Event('input'))")
+        assert run("return document.querySelectorAll('#files-entries tr:not([hidden])').length === 1")
+        click("#files-grid")
+        assert len(Fixture.reads) == reads
+        writes = len(Fixture.calls)
+        click('[aria-label="Elimina Mare.jpg"]')
+        wait_text("#files-operation-item", "Attività & foto / 2026 / Mare.jpg")
+        assert run("return document.activeElement.id === 'files-operation-cancel'")
+        click("#files-operation-cancel")
+        assert len(Fixture.calls) == writes
+        click('[aria-label="Elimina Mare.jpg"]')
+        click("#files-operation-confirm")
+        wait_text("#files-status", "Elemento eliminato")
+        assert Fixture.calls[-1] == ("delete", {"share": "data", "path": "Attività & foto/2026", "name": "Mare.jpg"})
+        click('[aria-label="Elimina Sera.jpg"]')
+        Fixture.revoked = True
+        click("#files-operation-confirm")
+        wait_text("#files-status", "Ricarica le posizioni")
+        assert not run("return !!document.querySelector('#files-entries tr, #files-share option, #files-shortcuts button')")
+        assert Fixture.folders[("data", "Attività & foto/2026")][0]["name"] == "Sera.jpg"
+        Fixture.revoked = False
+        click("#files-reload")
+        wait_text("#files-shortcuts", "Download")
         browser_request(driver, path + "/window/rect", {"width": 390, "height": 780})
         assert run("return document.documentElement.scrollWidth <= document.documentElement.clientWidth")
     finally:
@@ -363,4 +422,4 @@ if __name__ == "__main__":
             finally:
                 process.terminate()
                 server.shutdown()
-    print("PASS Firefox file explorer layout, mkdir, scope navigation, drag and button moves, rename and delete")
+    print("PASS Firefox adaptive roots, paths, local filter and views, mkdir, moves, rename, delete, read-only and revocation")
