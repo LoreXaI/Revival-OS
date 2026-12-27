@@ -85,7 +85,7 @@ class Device(f5._Port):
         return nominal
 
 
-def run(case, modes):
+def run(case, modes, *, device_cls=Device):
     """Fixed 8 writes per active port. A timed job samples a peer service."""
     require(len(modes)==2 and all(m in MODES for m in modes),'GE masks')
     flows, rate, skew, price, initial, missed, hold, width, compressed = case
@@ -113,7 +113,7 @@ def run(case, modes):
         service, direction = flow
         kib, cost = SERVICE[service]
         name = f'GE{j}'
-        dev = devices[name] = Device(bank,name,direction,rate,replace(p,app_ns_B=cost))
+        dev = devices[name] = device_cls(bank,name,direction,rate,replace(p,app_ns_B=cost))
         dev.mode,dev.pending,dev.heads,dev.inject = modes[j],deque(),heads,missed
         # Compression sensitivity only. #2 RX descriptors include control,
         # #6 xmit includes control. Neither is an observed ACK ratio.
