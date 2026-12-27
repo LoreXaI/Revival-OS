@@ -121,22 +121,30 @@ Il primo carico passa da 202 480 a 203 310 byte in sette asset, sotto il limite 
 
 ## Come identificare un disco e verificare i LED?
 
-**Sorgenti della candidata 1.91, codice `8b29e06`.** In Dischi e volumi, un amministratore seleziona un disco con identità stabile e apre **Identifica disco**. **Verifica baie** apre la guida anche senza dischi. La dashboard può riprodurre gli intervalli di una prova già osservata. Sul sistema 96 il comando per accendere un LED fisico rimane indisponibile. L'integrazione dei sorgenti lascia invariata la [composizione installata](p4.md).
+**Prima versione, codice `8b29e06`.** Il pulsante apriva la registrazione di un collaudo. Chi voleva individuare un disco si trovava davanti a una richiesta di file. Nella revisione successiva il lettore di registrazioni si trova solo in **Dettagli RAID e filesystem → Verifica baie**.
 
 [Disco selezionato](evidence/dashboard/identify-v1/identify.png) · [Guida a 320 pixel](evidence/dashboard/identify-v1/empty.png) · [Risultati](evidence/dashboard/identify-v1/results.json) · [Manifesto](evidence/dashboard/identify-v1/manifest.json) · [Impronte](evidence/dashboard/identify-v1/SHA256SUMS.txt)
 
 ### Quale comportamento è previsto dopo la qualifica?
 
-La scelta per **Identifica disco** è il LED verde di attività del disco installato. Il comando fisico resta da implementare dopo la [prova delle porte 1 e 2](p4.md#come-si-passa-dalla-96-alla-191-consolidata). La qualifica deve dimostrare che il segnale è riconoscibile e attribuibile al solo membro scelto. L’esito su due porte non qualifica automaticamente le altre due.
+**Candidata 1.91, codice a2618a8.** Il comando richiede una sessione amministrativa nativa, un RAID1 primario montato e una porta qualificata sull’esemplare QU43 V1.3. Il profilo generico resta spento. La [prova fisica](#si-puo-fare-lampeggiare-il-verde-leggendo-un-disco-in-rotazione) riguarda il ritmo e la posizione delle spie. La qualifica del comando completo su p1 comprende anche il percorso HTTPS e la verifica dei tempi reali.
+
+[Disco attivo](evidence/dashboard/identify-v2/active.png) · [Conferma in standby](evidence/dashboard/identify-v2/standby.png) · [Esiti](evidence/dashboard/identify-v2/results.json) · [Manifesto](evidence/dashboard/identify-v2/manifest.json) · [Impronte](evidence/dashboard/identify-v2/SHA256SUMS.txt)
 
 | Stato al momento del comando | Comportamento previsto |
 | --- | --- |
-| Disco attivo, identità e porta confermate | Un clic avvia subito la breve sequenza sul disco selezionato. Il frontale SVG segue la sequenza. |
+| Disco attivo, identità e porta confermate | Un clic avvia la sequenza. Il frontale evidenzia la spia durante la richiesta. L’animazione indica l’attesa della risposta, senza misurare gli istanti dei singoli lampi. |
 | Disco in standby | Prima di qualsiasi lettura mostrare «Identificare questo disco potrebbe risvegliarlo. Vuoi continuare?». Procedere solo con **Identifica disco**. **Annulla** lascia il disco a riposo. |
 | Vano vuoto confermato | Mostrare la posizione sul frontale. Nessuna lettura e nessun lampeggio. |
 | Stato energetico incerto, identità cambiata o posizione ambigua | Sospendere la richiesta e spiegare quale informazione manca. Un disco non rilevato non dimostra che il vano sia vuoto. |
 
-Al momento dell’esecuzione il servizio dovrà ricontrollare identità, stato energetico, protezioni e attività concorrenti. Se il disco è passato in standby, chiedere conferma. Una conferma non si trasferisce a un disco sostituito. Le letture dovranno terminare autonomamente anche se si chiude il browser. Nessun aggiornamento periodico aggiuntivo per animare il frontale.
+Il browser usa la stessa risposta storage e la telemetria già ricevuta. Se il budget JSON impone di eliminare le identità, sparisce anche la capacità. Il POST `/api/storage-layout?action=identify` porta solo revisione, identità del disco e consenso al risveglio. Una sostituzione invalida la scelta. Il servizio ricontrolla il membro, la protezione, lo stato termico e l’alimentazione ATA. Un passaggio in standby richiede conferma anche se la pagina mostrava ancora il disco attivo.
+
+Il processo esegue al massimo otto letture dirette da 4 KiB a distanza nominale di 100 ms sulla terza partizione di un solo membro. Un risveglio autorizzato può aggiungere 4 KiB. Limite tra gli avvii di 15 s, stato temporaneo in RAM. Chiudere la pagina lascia terminare il comando delimitato dal server. Nessun servizio residente, nuova richiesta periodica o intervento sulla NOR.
+
+Per una p1 dedicata, solo dopo riscontro visivo concorde sulla singola unità, `REVIVAL_IDENTIFY_PORTS` in fase di installazione storage ammette `1`, `2` o `1,2`. Verificare in immagine il profilo `/etc/revival/storage-identify` root:root 0600 e il marcatore LCD A125. La maschera compilata limita il profilo. Escludere il profilo dai modelli condivisi. Per ritirare la funzione ricostruire senza variabile e senza profilo oppure rientrare alla p1 precedente.
+
+Riprodurre con `test-identify.py` accanto al sorgente C e con `test-console.py` sugli asset generati. Le prove in memoria simulano gli interblocchi e il browser usa risposte sintetiche. Restano da verificare sul firmware completo il comando ATA, la concorrenza, il risveglio e la latenza del broker.
 
 Il pilotaggio dei LED rossi è rinviato a una futura revisione della gestione hardware e degli allarmi. La guida manuale rimane disponibile per il laboratorio. La qualifica della dashboard prosegue senza interventi sulla NOR.
 

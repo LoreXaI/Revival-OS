@@ -41,7 +41,7 @@ Per una prima configurazione Samba, apri **File e accessi → Utenti Samba** dop
 
 ### Dischi e volumi
 
-**Identifica disco** nella dashboard successiva alla 96 apre il risultato di una prova già registrata e ne riproduce il ritmo sul frontale. Aprire il risultato non invia letture ai dischi. **Verifica baie** apre la guida anche se i vani sono vuoti. Per il futuro comando fisico e la conferma in standby consulta [Identificazione con il LED verde](../testing/console-191.md#quale-comportamento-e-previsto-dopo-la-qualifica).
+In **Dischi e volumi**, seleziona un membro del RAID1. Sulle porte qualificate, **Identifica disco** fa lampeggiare il LED verde con una breve serie di letture. Se il disco è in standby puoi annullare prima del risveglio. La cornice sul frontale indica il disco scelto. Per rivedere una registrazione apri **Dettagli RAID e filesystem → Verifica baie**. [Disponibilità e limiti nella candidata](../testing/console-191.md#quale-comportamento-e-previsto-dopo-la-qualifica).
 
 Nella candidata 1.91 (4ea6c1b), **Panoramica** mostra il frontale una sola volta. Seleziona un disco per vedere a quale volume appartiene. **SMART** apre la scheda del disco e permette di confrontarla con le altre. **Gestione RAID** apre configurazione, partizioni e operazioni consentite. La scelta del disco nel piano resta esplicita. I collegamenti precedenti e il pulsante Indietro continuano a funzionare.
 

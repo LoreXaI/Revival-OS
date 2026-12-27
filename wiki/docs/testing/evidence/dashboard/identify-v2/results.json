@@ -1,0 +1,82 @@
+{
+  "browser": "151.0.7922.34",
+  "initial": {
+    "index.html": 23563,
+    "style.css": 15493,
+    "login.css": 1670,
+    "settings.css": 61029,
+    "dashboard-assets.js": 5228,
+    "login.js": 9472,
+    "observer.js": 87225
+  },
+  "initial_api": {
+    "/api/session": 1,
+    "/api/admin": 1,
+    "/api/telemetry": 1
+  },
+  "static_total": 836822,
+  "initial_bytes": 203680,
+  "identification": {
+    "physical": false,
+    "extra_calls": 0,
+    "red_notes": 4,
+    "wrong_disk_rejected": true
+  },
+  "local_resources": {
+    "layout_requests": 1,
+    "extra_requests": 0,
+    "replacement": true,
+    "uptime_reset": true
+  },
+  "routes": {
+    "overview": "Panoramica",
+    "storage": "Volumi e RAID",
+    "storage/disks": "Dischi e SMART",
+    "storage/maintenance": "Manutenzione",
+    "storage/events": "Eventi",
+    "storage/layout": "Preparazione dischi",
+    "files": "Esplora file",
+    "share-permissions": "Permessi per cartella",
+    "accounts": "Utenti e gruppi Linux",
+    "access": "Utenti Samba",
+    "settings/samba": "Samba (SMB)",
+    "settings/nfs": "NFS",
+    "services/sftp": "SFTP dati",
+    "network-view": "Interfacce e traffico",
+    "network-view/address": "Indirizzamento IPv4",
+    "network-view/https": "Accesso HTTPS",
+    "services/remote": "Accesso remoto",
+    "services/torrents": "Download Station",
+    "services/media": "Revival Media",
+    "services": "Stato dei servizi",
+    "settings/system": "Identità e orario",
+    "hardware": "Hardware e ventola",
+    "settings/thermal": "Profilo ventola",
+    "settings/lcd": "Display LCD",
+    "settings/energy": "Energia e standby",
+    "logs": "Log e diagnostica",
+    "apps": "Aggiornamenti e pacchetti",
+    "settings": "Configurazioni",
+    "settings/maintenance": "Pianificazione della manutenzione",
+    "settings/storage-protection": "Protezione storage",
+    "settings/remote": "Impostazioni accesso remoto",
+    "settings/rtorrent": "Impostazioni rTorrent",
+    "settings/amule": "Impostazioni aMule",
+    "settings/media": "Impostazioni Revival Media"
+  },
+  "identify_post": {
+    "requests": 3,
+    "standby_cancel": true,
+    "busy": true
+  },
+  "errors": [],
+  "controller_checks": 54,
+  "hardware_command_tested": false,
+  "broker_cgi": [
+    "host",
+    "qemu-arm ARM926"
+  ],
+  "storage_layout": "ARM build, profili spento e 1,2. Controlli in memoria su host.",
+  "firefox": "PASS. Esplora file in parallelo scaduto su Archivio, PASS isolato.",
+  "physical": "Prova SATA-02 separata dal comando HTTPS."
+}
