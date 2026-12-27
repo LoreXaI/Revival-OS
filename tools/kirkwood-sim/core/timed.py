@@ -94,6 +94,9 @@ class Timed(Machine):
             return
         super().external(kind,value)
 
+    def phase_cost(self, phase, units, nominal):
+        return nominal
+
     def poll(self):
         mac,clock,cost=self.mac,self.clock,self.cost
         self.retry_version+=1
@@ -157,6 +160,7 @@ class Timed(Machine):
                 ns=cost["rearm"]-before+self.probe
             elif phase=="exit" and slot["write_ns"] is None:
                 ns=self.probe
+            ns=self.phase_cost(phase,units,ns)
             clock.detail.update(phase=phase,units=units,poll=self.stats["polls"])
             self.orion.drive(11,mac.line)
             return Slice(ns,0,lambda:clock.submit("napi.step","napi",advance))

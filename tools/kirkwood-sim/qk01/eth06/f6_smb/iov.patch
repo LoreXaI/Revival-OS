@@ -1,0 +1,114 @@
+--- a/buildroot/full-system/samba-s1/tx.c
++++ b/buildroot/full-system/samba-s1/tx.c
+@@ -152,7 +152,8 @@
+  * Supply the CBC IV explicitly on every lot, including the initial zero IV.
+  * No MSG_MORE, output published by the transport only into private scratch. */
+ static bool afalg(struct tx *t, struct cipher_pair *p, const uint8_t *input, uint8_t *blocks, size_t bytes,
+-                  const uint8_t *iv, size_t tx_size, size_t rx_size)
++                  const uint8_t *iv, size_t tx_size, size_t rx_size,
++                  struct iovec *first)
+ {
+     enum { IV_DATA = sizeof(struct af_alg_iv) + BLOCK };
+     union {
+@@ -161,7 +162,8 @@
+     } control = {0};
+     struct iovec data = {(void *)input, tx_size}; /* sendmsg only, never recv */
+     struct msghdr request = {
+-        .msg_iov = &data, .msg_iovlen = 1, .msg_control = control.bytes,
++        .msg_iov = first ? first : &data, .msg_iovlen = first ? 4 : 1,
++        .msg_control = control.bytes,
+         .msg_controllen = CMSG_SPACE(sizeof(uint32_t)) + (iv ? CMSG_SPACE(IV_DATA) : 0),
+     };
+     struct cmsghdr *h = CMSG_FIRSTHDR(&request);
+@@ -207,7 +209,8 @@
+ }
+ 
+ static bool encrypt_blocks(struct tx *t, struct cipher_pair *p,
+-                           struct workspace *w, const uint8_t *input, size_t n, bool cbc)
++                           struct workspace *w, const uint8_t *input, size_t n, bool cbc,
++                           struct iovec *first)
+ {
+     if (!n || n % BLOCK || n > t->batch || atomic_load(&t->gate) != PENDING)
+         return false;
+@@ -237,7 +240,7 @@
+     } else
+ #endif
+     if (!afalg(t, p, input, w->blocks, n, cbc ? w->chain : NULL,
+-                      tx_size, rx_size))
++                      tx_size, rx_size, first))
+         return false;
+     if (cbc) {
+         if (!s->cbc)
+@@ -298,12 +301,22 @@
+     prefix(w->blocks, nonce, aad, t->length);
+     size_t used = PREFIX, left = t->length;
+     do {
+-        size_t n = left < t->batch - used ? left : t->batch - used;
+-        /* Disjoint vectors, held exclusively by the caller until return.
+-         * Borrow only a whole payload span through the synchronous send.
+-         * Keep prefix, padding and all output private. */
++        size_t room = used ? t->batch - PREFIX : REST;
++        size_t n = left < room ? left : room;
++        struct iovec spans[4], *first = NULL;
++        /* tx_read has checked the exact disjoint 64 + 16 + payload shape.
++         * Borrow until synchronous sendmsg returns. Receive into private
++         * scratch only after send. Keep padded tails on the gather path. */
+         const uint8_t *input = w->blocks;
+-        if (!used && n % BLOCK == 0 && t->length > 131072 && t->count == 3 &&
++        if (used && n > 80 && !(n % BLOCK) && n - 80 <= t->v[2].iov_len) {
++            spans[0] = (struct iovec){w->blocks, PREFIX};
++            spans[1] = t->v[0];
++            spans[2] = t->v[1];
++            spans[3] = (struct iovec){t->v[2].iov_base, n - 80};
++            first = spans;
++            c.i = 2;
++            c.offset = n - 80;
++        } else if (!used && n % BLOCK == 0 && t->length > 131072 && t->count == 3 &&
+             c.i == 2 && c.offset < t->v[2].iov_len && n <= t->v[2].iov_len - c.offset) {
+             input = (const uint8_t *)t->v[2].iov_base + c.offset;
+             c.offset += n;
+@@ -317,7 +330,7 @@
+         used += n;
+         /* The prefix and every non-final lot are whole blocks. */
+         memset(w->blocks + used, 0, block_round(used) - used);
+-        if (!encrypt_blocks(t, p, w, input, block_round(used), true))
++        if (!encrypt_blocks(t, p, w, input, block_round(used), true, first))
+             return false;
+         used = 0;
+         left -= n;
+@@ -332,10 +345,11 @@
+     struct cursor c = {0};
+     size_t first = 0, used = BLOCK, left = t->length;
+     do {
+-        size_t n = left < t->batch - used ? left : t->batch - used;
++        size_t room = used ? FIRST_ECB - BLOCK : REST;
++        size_t n = left < room ? left : room;
+         size_t bytes = used + block_round(n);
+         counters(w->blocks, nonce, first, bytes);
+-        if (!encrypt_blocks(t, p, w, w->blocks, bytes, false))
++        if (!encrypt_blocks(t, p, w, w->blocks, bytes, false, NULL))
+             return false;
+         if (!first)
+             memxor3(w->tag, w->chain, w->blocks, BLOCK);
+--- a/buildroot/full-system/samba-s1/tx.h
++++ b/buildroot/full-system/samba-s1/tx.h
+@@ -9,7 +9,18 @@
+ #include <stdint.h>
+ #include <sys/uio.h>
+ 
+-enum { BLOCK = 16, BATCH = 120 * 1024, NONCE = 11, AAD = 32, PREFIX = 64, LIMIT = 8388608 + 80 };
++/* F6 diagnostics only. A single immutable layout per private DSO. */
++#if defined(OFFLINE_CHECKS) || (defined(F6_IOV120) + defined(F6_IOV132) + defined(F6_FIRST128)) != 1
++#error "Choose one F6 DSO layout, without a fixture provider"
++#endif
++#if defined(F6_FIRST128)
++enum { REST = 128 * 1024, BATCH = REST + 144, FIRST_ECB = REST + 96 };
++#elif defined(F6_IOV132)
++enum { BATCH = 132 * 1024, REST = BATCH, FIRST_ECB = BATCH };
++#else
++enum { BATCH = 120 * 1024, REST = BATCH, FIRST_ECB = BATCH };
++#endif
++enum { BLOCK = 16, NONCE = 11, AAD = 32, PREFIX = 64, LIMIT = 8388608 + 80 };
+ #ifdef OFFLINE_CHECKS
+ enum provider { NO_PROVIDER, NETTLE_FIXTURE, HOST_AESNI, MARVELL_CESA };
+ #endif

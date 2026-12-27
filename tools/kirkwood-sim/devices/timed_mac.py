@@ -61,7 +61,7 @@ def _refill(mac, delta, limit, fail_at, map_error_at):
         mac.work_refill = False
 
 
-def poll_steps(mac, budget=64, *, fail_at=None, map_error_at=None):
+def poll_steps(mac, budget=64, *, fail_at=None, map_error_at=None, conditional=False):
     """Yield (operation, units) before service. Return the Mac.poll delta.
 
     Resume only after those units of CPU service. Zero-unit markers identify
@@ -146,6 +146,10 @@ def poll_steps(mac, budget=64, *, fail_at=None, map_error_at=None):
         d["completed"] = int(not mac.missed)
         mac.scheduled, mac.missed = mac.missed, False
         yield ("complete_accept" if d["completed"] else "complete_missed"), 0
+        # F6 only. Leave the mask in place for the already scheduled repoll.
+        if conditional and not d["completed"]:
+            yield "exit", 0
+            return d
         # The driver writes INT_MASK even on NAPI MISSED. Hardware visibility
         # and Orion delivery are separate events supplied by the integrator.
         yield "rearm", 1
