@@ -74,3 +74,24 @@ class Calibration(unittest.TestCase):
                 obs['sessions'] = [dict(block,**change)]
                 with self.assertRaises(ValueError):
                     score(before)
+
+
+class Ablation(unittest.TestCase):
+    def test_interaction(self):
+        from .f6_ablation import effects
+        # N0 costs 5, T1 saves 2. R0 and T1 save a further 12 together.
+        y = [5*bool(i&32)-2*bool(i&1)-12*bool(i&16)*bool(i&1) for i in range(64)]
+        gap,keep,means,pairs,phi,high = effects(y)
+        self.assertEqual((gap,high),(-9,0))
+        self.assertEqual(keep,[5,-12,0,0,0,-14,5,-12,-14])
+        self.assertEqual(phi,[300,-360,0,0,0,-480])
+        self.assertEqual(means[5],-8*32)
+        self.assertEqual(sum(pairs),-12*16)
+
+    def test_three_way(self):
+        from .f6_ablation import effects
+        result = effects([6*int(i&7==7) for i in range(64)])
+        self.assertEqual(result[-1],6)
+        self.assertEqual(result[-2],[0,0,0,120,120,120])
+        with self.assertRaises(ValueError):
+            effects([0]*63)
