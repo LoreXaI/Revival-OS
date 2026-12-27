@@ -231,8 +231,7 @@ verify_trial() {
         socket_matches "$2" 20FB && ssh_alias_ready "$2"
 }
 
-boot_static() {
-    [ ! -e "$policy" ] && [ ! -L "$policy" ] && exit 1
+boot_once() {
     boot_started=
     route_set=
     own_address=
@@ -260,22 +259,12 @@ boot_static() {
     }
     trap boot_cleanup EXIT
     trap 'exit 0' HUP INT TERM
-    : > "$run/revival-network-static-failed"
-    /usr/sbin/revival-state require >/dev/null && read_policy || exit 1
-    ssh_provisioned=no
-    if [ -s /etc/dropbear/host_key ] && [ -s /root/.ssh/authorized_keys ]; then
-        ssh_provisioned=yes
-    elif [ "$policy_mode" != native ]; then
+    if ! probe "$device" "$address"; then
+        same_carrier "$device" || exit 75
         exit 1
     fi
-    "$bb" ip link set lo up && "$bb" ip link set "$device" up || exit 1
-    for attempt in 1 2 3 4 5 6; do
-        [ "$(cat "/sys/class/net/$device/carrier" 2>/dev/null)" = 1 ] && break
-        sleep 1
-    done
-    [ "$(cat "/sys/class/net/$device/carrier" 2>/dev/null)" = 1 ] &&
-        probe "$device" "$address" &&
-        "$bb" ip -4 address add "$address/$prefix" dev "$device" || exit 1
+    same_carrier "$device" && ! network_paused || exit 75
+    "$bb" ip -4 address add "$address/$prefix" dev "$device" || exit 1
     own_address=1
     if [ "$gateway" != '-' ]; then
         if "$bb" ip -4 route show | grep -q '^default '; then exit 1; fi
@@ -308,11 +297,42 @@ boot_static() {
     own_interface=1
     data_sftp start
     rm -f -- "$run/revival-network-static-failed"
-    while { [ -z "$boot_started" ] || kill -0 "$boot_started" 2>/dev/null; } && [ "$(cat "/sys/class/net/$device/carrier" 2>/dev/null)" = 1 ]; do
+    while same_carrier "$device"; do
+        [ -z "$boot_started" ] || kill -0 "$boot_started" 2>/dev/null || exit 1
         sleep 2
     done
-    : > "$run/revival-network-static-failed"
-    exit 1
+    exit 75
+}
+
+boot_static() {
+    [ ! -e "$policy" ] && [ ! -L "$policy" ] && exit 1
+    root=
+    . /etc/revival/network-carrier
+    prepare_supervision
+    # Keep the boot profile. A confirmed edit only applies at the next boot.
+    /usr/sbin/revival-state require >/dev/null && read_policy || exit 1
+    printf '%s\n' "$device" > "$run/revival-static-port"
+    ssh_provisioned=no
+    if [ -s /etc/dropbear/host_key ] && [ -s /root/.ssh/authorized_keys ]; then
+        ssh_provisioned=yes
+    elif [ "$policy_mode" != native ]; then
+        exit 1
+    fi
+    "$bb" ip link set lo up && "$bb" ip link set "$device" up || exit 1
+    while [ -z "$stopping" ]; do
+        if network_paused || ! read_carrier "$device"; then
+            network_wait
+            continue
+        fi
+        epoch=$changes
+        supervise_child boot_once
+        [ -z "$stopping" ] || exit 0
+        case "$status" in
+            75) network_wait ;;
+            0) exit 0 ;;
+            *) exit 1 ;;
+        esac
+    done
 }
 
 case "$#:${1:-}" in

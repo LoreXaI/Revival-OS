@@ -1,0 +1,53 @@
+# Ordinary USB root only. Caller sets root (empty on the NAS) and bb.
+# carrier_changes also catches down/up pairs between two observations.
+read_carrier() {
+    local netdir=$root/sys/class/net/$1 up
+    changes=
+    if [ -e "$netdir/carrier_changes" ]; then
+        IFS= read -r changes < "$netdir/carrier_changes" || return 1
+        case "$changes" in ''|*[!0-9]*) return 1 ;; esac
+    fi
+    IFS= read -r up 2>/dev/null < "$netdir/carrier" && [ "$up" = 1 ]
+}
+
+same_carrier() {
+    read_carrier "$1" && [ "$changes" = "$epoch" ]
+}
+
+network_paused() {
+    [ -e "$root/run/revival-supervision/maintenance" ] ||
+        [ -e "$root/run/revival-supervision/shutdown" ] ||
+        [ -e "$root/run/revival-network-edit/pending" ]
+}
+
+stop_network() {
+    stopping=1
+    if [ -n "$child" ]; then kill -TERM "$child" 2>/dev/null || :; fi
+}
+
+prepare_supervision() {
+    local timer=$root/run/revival-network-wait.$$
+    child= stopping=
+    trap stop_network HUP INT TERM
+    # BusyBox ash read -t on a private, unlinked FIFO sleeps interruptibly.
+    # No sleep process or DHCP probe is created when the cable stays out.
+    "$bb" mkfifo "$timer" || exit 1
+    exec 7<> "$timer"
+    "$bb" rm "$timer" || exit 1
+}
+
+network_wait() {
+    local ignored
+    IFS= read -r -t 2 ignored <&7 || :
+}
+
+supervise_child() {
+    [ -z "$stopping" ] || exit 0
+    "$@" 7>&- 8>&- &
+    child=$!
+    if [ -n "$stopping" ]; then stop_network; fi
+    status=0
+    wait "$child" || status=$?
+    if [ -n "$stopping" ]; then wait "$child" 2>/dev/null || :; fi
+    child=
+}

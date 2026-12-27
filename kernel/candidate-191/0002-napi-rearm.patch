@@ -1,0 +1,19 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2353,10 +2353,14 @@
+ 	}
+ 
+ 	if (work_done < budget) {
++		void __iomem *base = mp->base;
++		u32 mask = mp->int_mask;
++
+ 		if (mp->oom)
+ 			mod_timer(&mp->rx_oom, jiffies + (HZ / 10));
+-		napi_complete_done(napi, work_done);
+-		wrlp(mp, INT_MASK, mp->int_mask);
++		/* Do not dereference port state after releasing NAPI ownership. */
++		if (napi_complete_done(napi, work_done))
++			writel(mask, base + INT_MASK);
+ 	}
+ 
+ 	return work_done;

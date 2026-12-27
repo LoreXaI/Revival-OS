@@ -505,11 +505,24 @@ case "$operation" in
         ;;
     recover)
         [ ! -e /var/lib/revival-state/storage-layout-hold ] && [ ! -L /var/lib/revival-state/storage-layout-hold ] || exit 3
-        owned_pid >/dev/null && exit 3
-        recovery_claim "$access" || exit "$?"
-        check_start
+        moving_listener=no
+        recovery_lan || exit 3
+        if owned_pid >/dev/null; then
+            read -r bound < "$runtime/address" || exit 3
+            [ "$bound" != "$recovery_address" ] || exit 3
+            [ "$(running_mode)" = "$access" ] || exit 3
+            moving_listener=yes
+        fi
+        # A failed crash recovery still counts. A deferred move of a
+        # healthy listener has not spent a restart attempt yet.
+        if [ "$moving_listener" = no ]; then recovery_claim "$access" || exit "$?"; fi
+        check_restart
+        [ "$address" = "$recovery_address" ] || exit 3
+        if [ "$moving_listener" = yes ]; then recovery_claim "$access" || exit "$?"; fi
         stop_owned || fail 'incomplete recovery cleanup'
+        recovery_lan && [ "$address" = "$recovery_address" ] || exit 3
         start_owned
+        recovery_moved
         exit 10
         ;;
     start|restart)

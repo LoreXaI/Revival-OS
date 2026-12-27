@@ -266,6 +266,27 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
                 screen("Errore ventola", "192.168.50.50")
                 (thermal / "chassis").unlink()
                 screen("Timeout SCSI", "192.168.50.50")
+                # Keep the alarm, vary only the IP data sources on the second line.
+                lan = fixture / "addresses"
+                record = fixture / "interface"
+                one = "3: eth1 inet 192.168.50.51/24 scope global\n"
+                zero = "2: eth0 inet 192.168.50.50/24 scope global\n"
+                lan.write_text(one)
+                uptime(314)
+                assert not select.select([master], [], [], 0.6)[0], "Early cache replacement"
+                uptime(315)
+                screen("Timeout SCSI", "192.168.50.51")
+                lan.write_text("")
+                uptime(320)
+                screen("Timeout SCSI", "IP non assegnato")
+                lan.write_text(zero + "2: eth0 inet 192.168.50.53/24 scope global\n" + one)
+                record.write_text("eth0 192.168.50.53 dhcp\n")
+                uptime(325)
+                screen("Timeout SCSI", "192.168.50.53")
+                record.write_text("eth0 192.168.50.50 dhcp\n")
+                lan.write_text(zero)
+                uptime(330)
+                screen("Timeout SCSI", "192.168.50.50")
                 uptime(426)
                 screen("Dischi standby", "192.168.50.50")
                 (events / "lcd-alert").write_text("v1 900 error ext4-errors\n")

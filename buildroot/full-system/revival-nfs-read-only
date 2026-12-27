@@ -186,6 +186,10 @@ if [ "$1" = inspect ]; then
     exit 0
 fi
 
+if [ "$1" = recover ]; then
+    moving_listener=no
+    recovery_lan || exit 3
+fi
 if [ -f "$runtime/owner" ]; then
     read -r client address owner_access < "$runtime/owner"
     case "$1" in
@@ -214,7 +218,17 @@ if [ -f "$runtime/owner" ]; then
         start) fail 'an owned service already exists, use status or stop' ;;
         recover)
             [ "$owner_access" = "$access" ] || exit 3
-            if [ "$(threads)" -gt 0 ] && alive rpcbind && alive rpc.mountd; then exit 3; fi
+            if [ "$(threads)" -gt 0 ] && alive rpcbind && alive rpc.mountd; then
+                [ "$address" != "$recovery_address" ] || exit 3
+                # Preserve the old export identity until stop_owned has removed it.
+                [ ! -e /var/lib/revival-state/storage-layout-hold ] &&
+                    [ ! -L /var/lib/revival-state/storage-layout-hold ] || exit 3
+                moving_listener=yes
+                owner_client=$client
+                data_ready || exit 3
+                check_policy
+                [ "$client" = "$owner_client" ] && [ "$address" = "$recovery_address" ] || exit 3
+            fi
             recovery_claim "$access" || exit "$?"
             stop_owned || fail 'incomplete recovery cleanup'
             ;;
@@ -238,6 +252,9 @@ esac
     fail 'volume smontato per preparazione dischi'
 data_ready || fail "expected the verified $access data mount"
 check_policy
+if [ "$1" = recover ]; then
+    recovery_lan && [ "$address" = "$recovery_address" ] || exit 3
+fi
 
 mkdir -p "$nfs_state"
 [ -e "$nfs_state/etab" ] || : > "$nfs_state/etab"
@@ -269,5 +286,5 @@ start-stop-daemon -S -b -m -p "$runtime/rpc.mountd.pid" -O "$runtime/mountd.log"
 wait_rpc 100005 3 && wait_rpc 100003 3 && [ "$(threads)" -gt 0 ] || fail 'NFSv3 did not become ready'
 trap - EXIT HUP INT TERM
 printf 'NFSv3 running on %s for %s (%s)\n' "$address" "$client" "$access"
-if [ "$1" = recover ]; then exit 10; fi
+if [ "$1" = recover ]; then recovery_moved; exit 10; fi
 recovery_arm "$access"

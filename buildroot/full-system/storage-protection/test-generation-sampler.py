@@ -23,7 +23,7 @@ assert BB and os.geteuid() and __debug__
 def setup(w):
     # Reuse the repository's synthetic RAID and fake storage commands only.
     path = BASE / "test-storage-health.py"
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == "39e4a6fbc37017264708eaf03ed565a7ff6d476f0fd1d208c0401e78f5d8e086"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == "c0b513deae894094761d2f8992ac4b748ee8e5329556483e72d954b91284a7fd"
     text = path.read_text()
     init = (text[:text.index('    assert sample(1)')] +
             text[text.index('    write(array / "diskseq"'):text.index('    healthy = sample(20)')])
@@ -32,6 +32,7 @@ def setup(w):
     exec(compile(init,str(path),"exec"),env)
     env["exercise"](w,BB)
     write = env["write"]
+    write(w/"sys/fs/ext4/md7/errors_count","0\n")
     write(w/"sdc-mode","healthy\n")
     for d in ("sdb", "sdc"):
         (w/"sys/class/block"/d).symlink_to(w/"sys/block"/d)

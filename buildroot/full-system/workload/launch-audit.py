@@ -68,6 +68,7 @@ HOOKS = {
 SOURCED = {
     "etc/default/syslogd": "49f62f8f89a4d97331471c95a7dd757ee9f562ecc4ba51cba6cff0de586d468a",
     "etc/default/seedrng": "219dd4213a76fbf210bb8597c338fbec6b61b5b1ae1d680f0d773ffd349643d0",
+    "etc/revival/network-carrier": "cc7f32b6fc750e68e5879bafd62cd3d2ceb9a9adb6ff05bda6f285a1df1837e6",
     "etc/revival/network-common": "673f50e31a4e7394eff84d77b6ee37519d07f6a9bfa16f8955c6b00ca8eee550",
     "etc/profile": "82aaa6819e07689a9ff2f1bf7fdb306e91bc9fac89dd650d214996b937cf49c6",
     "etc/profile.d/umask.sh": "9b7dae25ad0e172974b7d845a5d3d76e2f62a06b6556fd9c523031419c78d16a",
@@ -133,6 +134,9 @@ def audit(root, required_overlays=()):
     if (files & {"etc/revival/network-event", "etc/revival/network-event-lan"}
             and "etc/revival/network-common" not in files):
         fail("etc/revival/network-common", "missing shell functions sourced by network event hook")
+
+    if "etc/revival/network-event" in files and "etc/revival/network-carrier" not in files:
+        fail("etc/revival/network-carrier", "missing shell functions sourced by network supervisor")
 
     # Only the S53 profile carries the boot-only recovery hook. Do not
     # allow the old dispatcher to pass the audit on a composed image.

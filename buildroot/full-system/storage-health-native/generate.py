@@ -15,7 +15,7 @@ def verify(data, expected, name):
 
 def generate(destination):
     code = (SOURCE / "revival-storage-health").read_text()
-    verify(code.encode(), "1638217e4ecb956993d2009964c029b904260e2197e2ecee78f395a6fb92741d",
+    verify(code.encode(), "56e0b907ef78abe43fe423ff81bdde8f52282ba5fd9435b199b4d094ca255675",
            "revival-storage-health")
     verify((SOURCE / "storage-policy/defaults.tsv").read_bytes(),
            "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4", "defaults.tsv")
@@ -42,7 +42,7 @@ printf '%s %s\n' "$smart_minutes" "$timer_policy"
 
     # The C sampler already checked power mode. Preserve the counter snapshot
     # from that check and verify the physical disk sequence again independently.
-    disk = section('sample_disk()', 'primary_maintenance=no')
+    disk = section('load_confirmation()', 'primary_maintenance=no')
     first = disk.index('    stats=$(awk')
     last = disk.index('    if [ -r "$current" ]', first)
     disk = disk[:first] + '''    # Reuse the kernel counter snapshot that determined the guarded probe.
@@ -50,7 +50,7 @@ printf '%s %s\n' "$smart_minutes" "$timer_policy"
     stats=$expected_stats
 ''' + disk[last:]
     first = disk.index('    case "$pm" in')
-    last = disk.index('    if [ "$previous_power:$power"', first)
+    last = disk.index('    case "$power" in', first)
     disk = disk[:first] + '''    [ "$sequence" = "$expected_seq" ] && [ "$stats" != "" ] &&
         [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || exit 1
     power=$observed
@@ -87,7 +87,7 @@ printf '\n%s\n' "$smart_cpu"
 '''
     for name, body, digest in (
         ("health-policy.sh", policy, "78b5040a3b10ca9ae5bc125bedbfac4151693a5b0a807d11db35e36edf1860b3"),
-        ("health-compat.sh", compat, "9c2e547a2f29a4dcf6926d5a6ccef27c7d3a65d326cd28dec04fe2eef0d6a475"),
+        ("health-compat.sh", compat, "e57071820716bc01ee2728986209202eb2f9f27d14f693ee21f143aed1d432ec"),
     ):
         verify(body.encode(), digest, name)
         (destination / name).write_text(body)

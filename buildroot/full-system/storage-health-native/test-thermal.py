@@ -66,7 +66,7 @@ def main():
     assert busybox and __debug__
     fixture = HERE.parent / "test-storage-health.py"
     source = fixture.read_text()
-    assert sha256(source.encode()).hexdigest() == "39e4a6fbc37017264708eaf03ed565a7ff6d476f0fd1d208c0401e78f5d8e086"
+    assert sha256(source.encode()).hexdigest() == "c0b513deae894094761d2f8992ac4b748ee8e5329556483e72d954b91284a7fd"
     # This fixture is also pinned by the storage-protection tests. Reuse its
     # synthetic paths and checks without adding dispatch code to the sampler.
     for old, new in (
@@ -88,6 +88,7 @@ def main():
     exec(compile(source, str(fixture), "exec"), namespace)
     with tempfile.TemporaryDirectory() as directory:
         namespace["exercise"](Path(directory), busybox)
+        namespace["exercise"](Path(directory) / "wakes", busybox, wakes=True)
     namespace["trend_windows"](busybox)
     print("PASS native thermal, shell lifecycle, guarded SMART, cache, storage events and trends")
 

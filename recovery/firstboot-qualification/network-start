@@ -20,6 +20,12 @@ fail() { report "stop $1"; exit 1; }
 
 link_active() {
     case " $available " in *" $1 "*) ;; *) return 1 ;; esac
+    if [ -n "${REVIVAL_P1_PORT:-}" ]; then
+        # A deferred assignment revokes this client. Reacquire from scratch.
+        [ -z "$client_pid" ] || [ -f "$run/revival-network-owner" ] || return 1
+        same_carrier "$1"
+        return
+    fi
     [ -r "$net/$1/carrier" ] && IFS= read -r carrier < "$net/$1/carrier" && [ "$carrier" = 1 ]
 }
 
@@ -43,6 +49,7 @@ stop_ssh() {
 
 close_network() {
     stop_ssh
+    if [ -n "${REVIVAL_P1_PORT:-}" ]; then "$bb" rm -f "$run/revival-network-owner"; fi
     if [ -n "$client_pid" ]; then
         kill "$client_pid" 2>/dev/null || :
         wait "$client_pid" 2>/dev/null || :
@@ -58,6 +65,11 @@ close_network() {
 start_client() {
     selected=$1 mode=$2
     export REVIVAL_NETWORK_INTERFACE=$selected REVIVAL_NETWORK_PROTOCOL=$mode
+    if [ -n "${REVIVAL_P1_PORT:-}" ]; then
+        generation=$((generation + 1))
+        export REVIVAL_P1_OWNER=$$.$generation
+        printf '%s\n' "$REVIVAL_P1_OWNER" > "$run/revival-network-owner" || fail owner
+    fi
     case "$mode" in
         dhcp)
             "$bb" udhcpc -f -n -t 3 -T 2 -i "$selected" -s "$event" -p "$run/udhcpc.pid" &
@@ -89,6 +101,7 @@ await_address() {
 
 find_address() {
     for pass in 1 2; do
+        if [ -n "${REVIVAL_P1_PORT:-}" ] && network_paused; then return 1; fi
         for iface in eth0 eth1; do
             link_active "$iface" || continue
             report "dhcp attempt=$pass port=$iface"
@@ -97,6 +110,7 @@ find_address() {
             close_network
         done
     done
+    if [ -n "${REVIVAL_P1_PORT:-}" ] && network_paused; then return 1; fi
     if [ "$fallback_iface" = auto ]; then
         fallback_iface=
         for iface in eth0 eth1; do
@@ -128,23 +142,35 @@ elif [ "${REVIVAL_P1_SSH_MANAGER:-}" = 1 ]; then
     fallback_iface=auto
 fi
 
-"$bb" ifconfig lo 127.0.0.1 up || fail loopback
-for iface in eth0 eth1; do
-    [ -d "$net/$iface" ] || continue
-    if "$bb" ifconfig "$iface" 0.0.0.0 up; then
-        available="$available $iface"
-    else
-        report "interface-up-failed port=$iface"
-    fi
-done
-for delay in 1 2 3 4 5 6; do
-    link_active eth0 || link_active eth1 || { "$bb" sleep 1; continue; }
-    break
-done
-for iface in eth0 eth1; do
-    [ -d "$net/$iface" ] && report_port "$iface"
-done
-find_address || fail ipv4-unavailable
+if [ -n "${REVIVAL_P1_PORT:-}" ]; then
+    # S40 already brought up the selected link. Never clear another port.
+    [ "${REVIVAL_P1_SSH_MANAGER:-}" = 1 ] || fail invalid-owner
+    . "$root/etc/revival/network-carrier"
+    epoch=${REVIVAL_P1_EPOCH:-}
+    available=$REVIVAL_P1_PORT
+    generation=0
+else
+    "$bb" ifconfig lo 127.0.0.1 up || fail loopback
+    for iface in eth0 eth1; do
+        [ -d "$net/$iface" ] || continue
+        if "$bb" ifconfig "$iface" 0.0.0.0 up; then
+            available="$available $iface"
+        else
+            report "interface-up-failed port=$iface"
+        fi
+    done
+    for delay in 1 2 3 4 5 6; do
+        link_active eth0 || link_active eth1 || { "$bb" sleep 1; continue; }
+        break
+    done
+    for iface in eth0 eth1; do
+        [ -d "$net/$iface" ] && report_port "$iface"
+    done
+fi
+find_address || {
+    [ -z "${REVIVAL_P1_PORT:-}" ] || exit 75
+    fail ipv4-unavailable
+}
 
 if [ "$ssh_enabled" -eq 1 ]; then
     # Linux 6.12 blocks reads of /dev/random until the kernel CRNG is ready.
@@ -180,4 +206,5 @@ while link_active "$selected" && kill -0 "$client_pid" 2>/dev/null; do
     fi
     "$bb" sleep 1
 done
+[ -z "${REVIVAL_P1_PORT:-}" ] || exit 75
 fail link-or-client-lost

@@ -115,29 +115,68 @@ install_uplink() {
 }
 
 if [ "$event" = supervise ]; then
+    . "$root/etc/revival/network-carrier"
+    # Serialize S40 restarts through the end of child and hook cleanup.
+    exec 8>"$root/run/revival-network.lock"
+    flock -n 8 || exit 1
+    prepare_supervision
+    port=eth0
+    "$bb" ifconfig lo 127.0.0.1 up || exit 1
     if [ -x "$root/usr/libexec/revival/network-change" ] &&
         { [ -e "$root/var/lib/revival-state/network-static" ] || [ -L "$root/var/lib/revival-state/network-static" ]; }; then
-        "$root/usr/libexec/revival/network-native" boot &
-        child=$!
-        stop_requested=
-        trap 'stop_requested=1; kill -TERM "$child" 2>/dev/null || :' HUP INT TERM
-        if wait "$child"; then exit 0; fi
-        if [ -n "$stop_requested" ]; then
-            wait "$child" 2>/dev/null || :
-            exit 0
+        "$bb" rm -f "$root/run/revival-static-port" || exit 1
+        supervise_child "$root/usr/libexec/revival/network-native" boot
+        [ -z "$stopping" ] && [ "$status" -ne 0 ] || exit 0
+        if [ -f "$root/run/revival-static-port" ]; then
+            read -r port < "$root/run/revival-static-port" || exit 1
+            case "$port" in eth0|eth1) ;; *) exit 1 ;; esac
         fi
+        : > "$root/run/revival-network-static-failed"
         report 'static network unavailable; trying DHCP'
     fi
-    # Run the existing LAN supervisor and clean up even if udhcpc exits without a deconfig event.
-    REVIVAL_P1_SSH_MANAGER=1 "$bb" sh "$root/sbin/firstboot-network" &
-    child=$!
-    trap 'kill -TERM "$child" 2>/dev/null || :' HUP INT TERM
-    status=0
-    wait "$child" || status=$?
-    if kill -0 "$child" 2>/dev/null; then wait "$child" || :; fi
-    data_sftp stop
-    remove_uplink || report 'could not clean up the owned default route'
-    exit "$status"
+    # No automatic failover. The second LAN can be a private laboratory link.
+    "$bb" ifconfig "$port" up || exit 1
+    export REVIVAL_P1_SSH_MANAGER=1 REVIVAL_P1_PORT=$port
+    while [ -z "$stopping" ]; do
+        if network_paused || ! read_carrier "$port"; then
+            network_wait
+            continue
+        fi
+        export REVIVAL_P1_EPOCH=$changes
+        supervise_child "$bb" sh "$root/sbin/firstboot-network"
+        data_sftp stop
+        remove_uplink || report 'could not clean up the owned default route'
+        [ -z "$stopping" ] || exit 0
+        [ "$status" -eq 75 ] || exit "$status"
+        network_wait
+    done
+    exit 0
+fi
+
+# Late callbacks from an old generation must not replace the new lease.
+if [ -n "${REVIVAL_P1_PORT:-}" ]; then
+    [ "${interface:-}" = "$REVIVAL_P1_PORT" ] &&
+        IFS= read -r owner < "$root/run/revival-network-owner" &&
+        [ "$owner" = "${REVIVAL_P1_OWNER:-}" ] || exit 1
+    case "$event" in
+        bound|renew|config)
+            . "$root/etc/revival/network-carrier"
+            epoch=${REVIVAL_P1_EPOCH:-}
+            same_carrier "$interface" || exit 1
+            if network_paused; then
+                # Preserve a still-current lease during a trial. Never apply
+                # an address, route or DNS change while changes are frozen.
+                if [ "$event" = renew ] && [ -r "$root/run/interface" ] &&
+                    IFS= read -r active < "$root/run/interface" &&
+                    [ "$active" = "$interface ${ip:-} dhcp" ]; then
+                    exit 0
+                fi
+                # udhcpc may ignore hook failure and retain the new lease.
+                # Tell the supervisor to discard its client before retrying.
+                "$bb" rm -f "$root/run/revival-network-owner"
+                exit 1
+            fi ;;
+    esac
 fi
 
 case "${interface:-}:${REVIVAL_NETWORK_INTERFACE:-}:${REVIVAL_NETWORK_PROTOCOL:-}" in

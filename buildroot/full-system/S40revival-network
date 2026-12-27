@@ -12,6 +12,13 @@ case "${1:-}" in
     stop)
         if [ -f "$pidfile" ]; then
             start-stop-daemon -K -p "$pidfile" -x /bin/busybox || [ "$?" -eq 1 ]
+            # A new owner must not race the old client, hooks or SSH cleanup.
+            exec 8>/run/revival-network.lock
+            for second in 1 2 3 4 5 6 7 8 9 10; do
+                flock -n 8 && break
+                sleep 1
+            done
+            flock -n 8 || exit 1
             rm -f "$pidfile"
         fi
         ;;

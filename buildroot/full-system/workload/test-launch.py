@@ -73,6 +73,7 @@ def negative(root):
         ("etc/cron/crontabs/root", "* * * * * /usr/sbin/unmanaged"),
         ("etc/default/syslogd", "/usr/sbin/unmanaged &"),
         ("etc/default/klogd", "/usr/sbin/unmanaged &"),
+        ("etc/revival/network-carrier", "/usr/sbin/unmanaged &"),
         ("etc/revival/network-common", "/usr/sbin/unmanaged &"),
         ("etc/network/if-up.d/extra", "true"),
         ("etc/mdev.conf", ".* 0:0 600 @/usr/sbin/unmanaged"),
@@ -91,12 +92,13 @@ def negative(root):
     hook.chmod(0o644)
     rejected("etc/revival/network-event", "non-executable")
     hook.chmod(0o755)
-    common = root / "etc/revival/network-common"
-    contents = common.read_bytes()
-    common.unlink()
-    rejected("etc/revival/network-common", "missing shell functions")
-    common.write_bytes(contents)
-    common.chmod(0o644)
+    for source in ("etc/revival/network-common", "etc/revival/network-carrier"):
+        common = root / source
+        contents = common.read_bytes()
+        common.unlink()
+        rejected(source, "missing shell functions")
+        common.write_bytes(contents)
+        common.chmod(0o644)
     # Optional hooks can be absent, but cannot be links or directories.
     path = "usr/share/udhcpc/default.script"
     target = root / path

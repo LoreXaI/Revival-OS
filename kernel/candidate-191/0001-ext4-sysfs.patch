@@ -1,0 +1,35 @@
+--- a/fs/ext4/sysfs.c
++++ b/fs/ext4/sysfs.c
+@@ -40,6 +40,7 @@
+ 	attr_pointer_string,
+ 	attr_pointer_atomic,
+ 	attr_journal_task,
++	attr_forced_shutdown,
+ } attr_id_t;
+ 
+ typedef enum {
+@@ -251,6 +252,7 @@
+ EXT4_ATTR(first_error_time, 0444, first_error_time);
+ EXT4_ATTR(last_error_time, 0444, last_error_time);
+ EXT4_ATTR(journal_task, 0444, journal_task);
++EXT4_ATTR(forced_shutdown, 0444, forced_shutdown);
+ EXT4_RW_ATTR_SBI_UI(mb_prefetch, s_mb_prefetch);
+ EXT4_RW_ATTR_SBI_UI(mb_prefetch_limit, s_mb_prefetch_limit);
+ EXT4_RW_ATTR_SBI_UL(last_trim_minblks, s_last_trim_minblks);
+@@ -299,6 +301,7 @@
+ 	ATTR_LIST(first_error_time),
+ 	ATTR_LIST(last_error_time),
+ 	ATTR_LIST(journal_task),
++	ATTR_LIST(forced_shutdown),
+ #ifdef CONFIG_EXT4_DEBUG
+ 	ATTR_LIST(simulate_fail),
+ #endif
+@@ -439,6 +442,8 @@
+ 		return print_tstamp(buf, sbi->s_es, s_last_error_time);
+ 	case attr_journal_task:
+ 		return journal_task_show(sbi, buf);
++	case attr_forced_shutdown:
++		return sysfs_emit(buf, "%d\n", ext4_forced_shutdown(sbi->s_sb));
+ 	default:
+ 		return ext4_generic_attr_show(a, sbi, buf);
+ 	}

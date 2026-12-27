@@ -671,6 +671,47 @@ static bool publish_alert(const struct alert *alert,json_t *history,json_t *prev
     return publish(ALERT,line,0644);
 }
 
+/* Keep both attributes bound to the same mounted ext4 instance. */
+#define EXT4_ABSENT (-2)
+static long long ext4_number(int dir,const char *name)
+{
+    char line[12], extra;
+    int fd=openat(dir,name,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
+    if (fd<0)
+        return errno==ENOENT ? EXT4_ABSENT : -1;
+    struct stat st;
+    ssize_t len=fstat(fd,&st)==0 && S_ISREG(st.st_mode) ? read(fd,line,sizeof(line)) : -1;
+    bool ok=len>=2 && (size_t)len<sizeof(line) && line[len-1]=='\n' &&
+        !memchr(line,0,len) && (len==2 || line[0]!='0') && read(fd,&extra,1)==0;
+    if (close(fd) || !ok)
+        return -1;
+    line[len-1]=0;
+    long long value=numeric(line);
+    return value>4294967295LL ? -1 : value;
+}
+
+/* An old kernel has a readable errors_count and no forced_shutdown.
+ * A historical count alone must not be interpreted as a shutdown. */
+static bool ext4_operational(const char *device,long long *errors)
+{
+    char path[PATH_MAX], relative[128];
+    struct stat start,end;
+    *errors=-1;
+    int n=snprintf(relative,sizeof(relative),"/sys/fs/ext4/%s",device);
+    if (!*device || n<0 || (size_t)n>=sizeof(relative) || !located(path,sizeof(path),relative))
+        return false;
+    int dir=open(path,O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);
+    if (dir<0)
+        return false;
+    long long forced=ext4_number(dir,"forced_shutdown");
+    *errors=ext4_number(dir,"errors_count");
+    bool valid=fstat(dir,&start)==0 && lstat(path,&end)==0 &&
+        start.st_dev==end.st_dev && start.st_ino==end.st_ino && S_ISDIR(end.st_mode);
+    if (close(dir) || !valid)
+        return false;
+    return forced==0 || (forced==EXT4_ABSENT && *errors>=0);
+}
+
 static int capacity(struct volume *volume)
 {
     if (!same(volume->mount,PRIMARY) || same(volume->availability,"unmounted"))
@@ -1272,10 +1313,20 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
         struct volume *v=&volumes[i];
         bool primary=same(v->mount,PRIMARY);
         v->use=primary ? capacity(v) : additional_capacity(v,previous,history);
-        char path[128];
-        snprintf(path,sizeof(path),"/sys/fs/ext4/%s/errors_count",v->device);
-        if (*v->device && read_number(path)>0)
-            selected_alert(&alert,65,"ext4-errors",0,v->mount);
+        bool media=same(v->mount,media_root);
+        if (!same(v->availability,"unmounted")) {
+            long long errors;
+            bool available=ext4_operational(v->device,&errors);
+            if (errors>0)
+                selected_alert(&alert,65,"ext4-errors",0,v->mount);
+            if ((primary || media) && !available) {
+                selected_alert(&alert,72,"filesystem-unavailable",0,v->mount);
+                if (primary)
+                    primary_stop=true;
+                if (media)
+                    indexing_hold=true;
+            }
+        }
         if (same(v->availability,"read-only") ||
              (primary && !manual_hold && same(v->availability,"unmounted") &&
                 exists("/run/revival-supervision/snapshot"))) {

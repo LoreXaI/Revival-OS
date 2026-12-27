@@ -27,6 +27,8 @@ class Fixture:
         self.write("run/revival-media/published-mountpoint", f"{EXTRA}\n")
         self.write("sys/class/block/sdb/diskseq", "40\n")
         self.write("sys/class/block/sdc/diskseq", "41\n")
+        self.write("sys/fs/ext4/md17/errors_count", "0\n")
+        self.write("sys/fs/ext4/md72/errors_count", "0\n")
         self.array("md17", "raid1", 2, 0, "9:17", ["sdb3", "sdc3"])
         self.array("md72", "raid6", 4, 2, "9:72", ["sdd1", "sde1"])
 

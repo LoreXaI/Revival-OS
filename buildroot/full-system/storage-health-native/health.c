@@ -558,6 +558,23 @@ static void sample(int role)
         power=probe(d); probed=true; probes++;
         FORMAT(o->probe_at,"%lld",now); pat=o->probe_at;
     }
+    /* Keep a single owner of the optional confirmation record.  Only a
+     * new power observation can need the history across unknown.  Disk
+     * handoff uses this observation, the same sample lock and counters. */
+    if (o->valid && probed) {
+        bool capture=SAME(previous,"standby") && SAME(power,"unknown");
+        bool follow=SAME(previous,"unknown") &&
+                    (SAME(power,"unknown") || SAME(power,"spinning"));
+        if (follow) {
+            struct stat st;
+            FORMAT(path,RUN "/confirmed-%d",role);
+            follow=!lstat(path,&st) && S_ISREG(st.st_mode);
+        }
+        if (capture || follow) {
+            delegate(role,d,o->stats,power,probed);
+            return;
+        }
+    }
     bool wake=SAME(previous,"standby") && SAME(power,"spinning");
     if (wake) { wakes++; cause=io?"block-io":"unknown"; }
     char *tr=timer,*energy=SAME(timer,"default")?"firmware-default":"unknown";

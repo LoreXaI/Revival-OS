@@ -400,6 +400,34 @@ raid_activity() {
     printf '%s %s %s %s %s\n' "$array" "$sequence" "$reads" "$writes" "$raid_io_at" >"$runtime/raid-io"
 }
 
+# Only an inconclusive ATA observation needs a second record. Bind it to
+# the exact power cache that published unknown. A stale, torn or mismatched
+# record cannot turn a subsequent probe into a wake. Both are under fd 8.
+load_confirmation() {
+    local key state at extra
+    case "$previous_power" in
+        standby|spinning) state=$previous_power at=$previous_probe ;;
+        unknown)
+            [ -f "$memory" ] && [ ! -L "$memory" ] &&
+                read -r key state at extra 2>/dev/null <"$memory" &&
+                [ -z "$extra" ] &&
+                [ "$key" = "$sequence:$failure_key:$previous_probe:$power_probes:$wakes:$attempts" ] ||
+                return 0
+            case "$state" in standby|spinning) ;; *) return 0 ;; esac
+            ;;
+        *) return 0 ;;
+    esac
+    case "$sequence" in 0*) return 0 ;; esac
+    case "$at" in ''|*[!0-9]*|0?*) return 0 ;; esac
+    case "$previous_probe" in ''|*[!0-9]*|0?*) return 0 ;; esac
+    # Same 75 s horizon as the thermal handoff. Neither a cached reply nor
+    # another unknown renews the time of the last real confirmation.
+    [ "${#at}" -le 10 ] && [ "${#previous_probe}" -le 10 ] &&
+        [ "$at" -le "$previous_probe" ] && [ "$previous_probe" -le "$uptime" ] &&
+        [ "$((uptime - at))" -le 75 ] || return 0
+    confirmed=$state confirmed_at=$at
+}
+
 sample_disk() {
     local role=$1 disk=$2 name=${2##*/} sequence stats pm maintenance=no
     local stamp=0 old_sequence= old_stats= last=unavailable
@@ -415,7 +443,8 @@ sample_disk() {
     local cache=$runtime/drive-$role identity health firmware diagnostics sample_age model capacity port membership
     local attr attributes self_test cached_sequence diagnostic_stamp diagnostic_complete=no
     local failure_key smart_failure=no stored_failure=no protection_firmware
-    local current=$runtime/power-$role
+    local current=$runtime/power-$role memory=$runtime/confirmed-$role
+    local confirmed=unknown confirmed_at=- recovered=no
     sequence=$(read_attribute "$disk/diskseq")
     case "$sequence" in ''|*[!0-9]*) return 0 ;; esac
     # Match the physical disk generation, independent of drive letter or
@@ -450,6 +479,7 @@ sample_disk() {
             quiet_from last_activity last_attempt acquisitions deferred wakes wake_cause power_probes attempts <"$current" &&
         [ "$previous_sequence:$previous_identity" = "$sequence:$failure_key" ] &&
         [ -n "$attempts" ]; then
+        load_confirmation
         probe_at=$previous_probe
         case "$previous_timeouts" in
             ''|*[!0-9]*) ;;
@@ -491,7 +521,18 @@ sample_disk() {
             fi
             ;;
     esac
-    if [ "$previous_power:$power" = standby:spinning ]; then
+    # History may explain a transition only after the actual spinning
+    # response. Never use it to answer the power query or supply a temperature.
+    case "$power" in
+        standby|spinning)
+            if [ "$previous_power:$confirmed:$power" = unknown:standby:spinning ]; then
+                recovered=yes
+            fi
+            confirmed=$power confirmed_at=$probe_at
+            ;;
+        host-suspended) confirmed=unknown confirmed_at=- ;;
+    esac
+    if [ "$previous_power:$power" = standby:spinning ] || [ "$recovered" = yes ]; then
         resumed=yes
         wakes=$((wakes + 1))
         wake_cause=unknown
@@ -516,6 +557,8 @@ sample_disk() {
     if [ "$power" = spinning ]; then
         local due=$((smart_minutes * 60)) retry_age=21600 hot=no timer_set_at=- end_of_window
         local thermal_io=$natural_io member_wake=no
+        # A reconstructed transition cannot override a maintenance reservation.
+        if [ "$recovered:$maintenance" = yes:yes ]; then resumed=no; fi
         if [ "$action" = thermal ]; then due=210; fi
         case "$role" in
             0|1)
@@ -646,6 +689,13 @@ sample_disk() {
         quiet|maintenance) deferred=$((deferred + 1)) ;;
         standby|power-unknown) if [ "$((uptime - stamp))" -ge "$((smart_minutes * 60))" ]; then deferred=$((deferred + 1)); fi ;;
     esac
+    # This optional hint must never delay publication of an unknown
+    # state (in particular, do not open a FIFO or follow a link).
+    if [ "$power" = unknown ] && [ ! -L "$memory" ] &&
+        { [ ! -e "$memory" ] || [ -f "$memory" ]; }; then
+        printf '%s %s %s\n' "$sequence:$failure_key:$probe_at:$power_probes:$wakes:$attempts" \
+            "$confirmed" "$confirmed_at" 2>/dev/null >"$memory" || :
+    fi
     printf '%s %s %s %s %s %s %s %s %s %s %s %s %s %s %s\n' \
         "$sequence" "$stats" "$power" "$kernel_timeouts" "$failure_key" "$probe_at" "$quiet_from" \
         "$last_activity" "$last_attempt" "$acquisitions" "$deferred" "$wakes" "$wake_cause" "$power_probes" "$attempts" >"$current"
