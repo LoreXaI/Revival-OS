@@ -1,0 +1,55 @@
+{
+  "attachments": {
+    "branches.json": "566169d03d638ce2f8bfe6449cb47f1c115123b3c564f4ee86bae478f7cd5d37",
+    "composition.json": "8753aeb4cb1dd0a606d899ade4aa7a28f24e6b627808a97a394b85085f6eab60",
+    "decision95.json": "2fe9837781a9a8106bd80128c95b2b01ab12bc1e3f7bc31d92eb8ae14a4cda84",
+    "decisions.csv": "e7db63bfbba60cf5e3cb59a55289a2302c7d5a8fb7ab2b5ea11ac8d5b0bb6dcd",
+    "ext4.json": "43d5f10784ee2ea2c1d7560887fbb69ce8b646f505898a45a28a94f2ab98c059",
+    "misure95.json": "88e1bf7d284998251c243475dc6e1be1e0f48273bf157dd61f35baab59ee3ceb",
+    "mock-qts.json": "cf626840c0e3eb4850bf5337d6ce39211d7d3238585e916df91000153f3a075a",
+    "napi.json": "1b250402073eb372546b65ce8950eef3da29c0d1bd30ddd31b6e76caaa8e21a0",
+    "obiettivi.csv": "794a02a2c71b59549351bb43443738f0a17b4146597d062f12926a78d121ad4b",
+    "rete.json": "d55a3dbf17ae4c594f737efc4a337f358e9fba80c113f101c36ccca30166b155",
+    "wake.json": "6b64df2d841420ff5fe8d0ab934ae77950cf1bc77f07738c0111471e65fbfebf"
+  },
+  "date": "2026-12-27",
+  "limits": [
+    "95 fisico sul kernel diagnostico precedente. Nessuna nuova esposizione.",
+    "96 offline. VersatilePB e risposte ATA simulate. Il MAC, la NOR e i moduli Kirkwood richiedono la macchina reale.",
+    "Report rete ridotto senza tool_hashes. Le firme di recupero sono effimere. Le sorgenti storiche e le immagini private sono necessarie per il replay integrale."
+  ],
+  "reproduce": [
+    "python3 -B tools/consolidation-191/audit.py wiki/docs/testing/evidence/p4/consolidamento-96-v1",
+    "kernel/candidate-191/README.md (ingressi e build private su file, confronto composition.json)",
+    "python3 -B buildroot/full-system/test-service-address-change.py",
+    "sha256sum -c SHA256SUMS.txt nella cartella di questa edizione",
+    "Negli archivi privati verificare i rispettivi SHA256SUMS e i README di net2, r5bec e wake-net2. Per il turno fisico usare replay95 nel laboratorio."
+  ],
+  "sources": {
+    "candidate_base": "c6535ed37477574794631a1e977e79b3fe57ac58",
+    "close95_manifest_sha256": "2e0ace7c2c9b1c2e39da967cfb73f8227b669eb2bcd86fdcef930e786713e6ac",
+    "code": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+    "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+    "private_base": "out/lab-results/eth-06/a",
+    "private_receipts": {
+      "napi96-audit/review.json": "0a07fc73b8e0258130683e2e2a7546f53115dae82ebe18f275fddc272c5ac0a7",
+      "napi96-ext4/SHA256SUMS": "ae26be32c2338e588a9a8948dc0146c1389bd924eaf88aeed1cd25ad7c732cd3",
+      "napi96-ext4/SHA256SUMS.net2": "36e042c201ac3ea0b8cfc0a1211e4ecd12c1f4c5d511b53fa4cf04c3f767fb29",
+      "napi96-nettest/net2/SHA256SUMS": "f4e457ffac14a66039a5bbaaf0372aeea28e19659f74141019f26246c6e5cd35",
+      "napi96-nettest/net2/report.json": "39c192f5ee35e6a296eb0cdf3b928ae8c964275acbe92ee6bcad7d14824e3338",
+      "napi96-qts/mock96.py": "d9fcff7cdd6ba676dd48e1cbfa34e92cb0a256bde86c1f9c0ce73b5bf9cc82b8",
+      "napi96-qual/r5bec/SHA256SUMS": "45528f39679f7eb9863ddeeca0a2f0a65b54683b999bcc44d32bbc1cb33167da",
+      "napi96-qual/wake-net2/SHA256SUMS": "609027beca6e3e91143f8ee6b5514f20b89ccb85c57d4ec36bf8b4dbe216601d",
+      "napi96-review/SHA256SUMS": "184e38c00371ee7a8b141fb10968aea6693dd84c4baeb5e36fb7c6a238f4adcd",
+      "napi96/heads": "8d5ec854de340e7790802ab86d0bc8ff77ed6ddf9b38ee2bf5138bf11d682251",
+      "napi96/kit/SHA256SUMS": "6643ad0622763bd275576335db73fcd41c3c19653dcdde7f62dc5bfa8008c6f3"
+    },
+    "reconnect": "39011f2d628a7dafe387df8d61bc92afa8aa3a36",
+    "sata": "e6555469d83530988a0ab3be951aa6ee86852347",
+    "sim_close95": "6c61b6a499d83a4117b699b93e0ef3fe3c439760",
+    "tests": "79cd23f43bfe943753dfad7841ff429b814a1e8e",
+    "wake": "ad9b35ca15aa83a06bddc760051f25710c950b8d"
+  },
+  "topic": "p4",
+  "version": "consolidamento-96-v1"
+}

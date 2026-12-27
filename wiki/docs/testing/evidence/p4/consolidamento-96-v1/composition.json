@@ -1,0 +1,163 @@
+{
+  "artifacts": {
+    "notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+    "obj/System.map": "eec9d87e93af4268b3de9d99c5dd0d35a087eb15f113ac26f634cf2f3fafb2ae",
+    "obj/arch/arm/boot/compressed/vmlinux": "0759e30b36d2d12cbe9898b961bb1bb842c84ddf12d7564f265111bb1c51ba1b",
+    "obj/arch/arm/boot/zImage": "a94678e0d7991f0738a6539902b8519e9b1a46e7880d5a50ca7a2c4e23146530",
+    "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+    "obj/vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d"
+  },
+  "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "ext4": "bb83c1c65ca43caaa930206fa53558539f88d9eb3cc4db311fcdf47e1a9c1672",
+  "ext4_compatibility": [
+    {
+      "attribute_available": false,
+      "candidate_effective": false,
+      "consumer_supports": false,
+      "ext4_identical": true,
+      "p1": "historical",
+      "rootfs1": "historical"
+    },
+    {
+      "attribute_available": false,
+      "candidate_effective": false,
+      "consumer_supports": true,
+      "ext4_identical": false,
+      "p1": "candidate",
+      "rootfs1": "historical"
+    },
+    {
+      "attribute_available": true,
+      "candidate_effective": false,
+      "consumer_supports": false,
+      "ext4_identical": false,
+      "p1": "historical",
+      "rootfs1": "candidate"
+    },
+    {
+      "attribute_available": true,
+      "candidate_effective": true,
+      "consumer_supports": true,
+      "ext4_identical": true,
+      "p1": "candidate",
+      "rootfs1": "candidate"
+    }
+  ],
+  "forward": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "image_B": 1665204,
+  "inputs": {
+    "pair-forward/RootFS1-stock.bin": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+    "pair-forward/SHA256SUMS": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+    "pair-forward/revival-direct.uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a",
+    "pair-return/RootFS1-stock.bin": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a",
+    "pair-return/SHA256SUMS": "d0d61949b27ddd063a57990e44c816588af9ac43f9a0b5c47b0c2db392e6e129",
+    "pair-return/revival-direct.uImage": "180279fab746aa9adb491fd4dc784abf2aa5590e24dbe06dda0d8d420d2a2b6c",
+    "usb-forward/P4.ext4": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d",
+    "usb-forward/RootFS1-stock.bin": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+    "usb-return/P4.ext4": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21"
+  },
+  "modules_compared": 50,
+  "p1_B": 134217728,
+  "p1_delta": {
+    "/etc/init.d/S40revival-network": {
+      "bytes": 954,
+      "mode": "0755",
+      "path": "buildroot/full-system/S40revival-network",
+      "source": "ec6e70e982f2726fc82925da446a5b10459e10ec99f4c9e101865f3765f14239",
+      "target": "ea92359fef41d8da54a757e0ab980f8d3a9481cd830a862b23327ee2de1a1ec0"
+    },
+    "/etc/revival/network-carrier": {
+      "bytes": 1546,
+      "mode": "0644",
+      "path": "buildroot/full-system/network-carrier",
+      "source": null,
+      "target": "cc7f32b6fc750e68e5879bafd62cd3d2ceb9a9adb6ff05bda6f285a1df1837e6"
+    },
+    "/etc/revival/network-event": {
+      "bytes": 8643,
+      "mode": "0755",
+      "path": "buildroot/full-system/network-event",
+      "source": "84bb15b43475af38b0c494c16f37cd674a9140da80ecad82f2664365e4fe0ccf",
+      "target": "1babbd2648011063fa80268117e3034d15ed661012d87d3ef6d487cff4745f3e"
+    },
+    "/lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/fs/ext4/ext4.ko": {
+      "bytes": 534324,
+      "mode": "0644",
+      "source": "20a9f76d3c237ed75f976884f4d1347a3d856288370b1cc35967c218cdf7cd36",
+      "target": "bb83c1c65ca43caaa930206fa53558539f88d9eb3cc4db311fcdf47e1a9c1672"
+    },
+    "/sbin/firstboot-network": {
+      "bytes": 7012,
+      "mode": "0755",
+      "path": "recovery/firstboot-qualification/network-start",
+      "source": "6ec725816e02d96dca61bd71354b7e83c31a1d426e65ec6a9f145ba2e1473589",
+      "target": "bbe36a8d1456b5802e75ac72bbf4f87dee24dc53f9f704a0dcf498f312b47411"
+    },
+    "/usr/lib/revival/service-recovery.sh": {
+      "bytes": 2140,
+      "mode": "0644",
+      "path": "buildroot/full-system/service-recovery.sh",
+      "source": "5a64a1aa2f15d91dac6f01ed0aad78f138f2ac57aa820ad7e1fe8cb197ad2695",
+      "target": "39efbaa45cd515b0faa843a67476596dada946509a2945986e64d1f5bf3c552c"
+    },
+    "/usr/libexec/revival/health-compat.sh": {
+      "bytes": 70362,
+      "mode": "0644",
+      "path": "wake/root/usr/libexec/revival/health-compat.sh",
+      "source": "9c2e547a2f29a4dcf6926d5a6ccef27c7d3a65d326cd28dec04fe2eef0d6a475",
+      "target": "e57071820716bc01ee2728986209202eb2f9f27d14f693ee21f143aed1d432ec"
+    },
+    "/usr/libexec/revival/network-native": {
+      "bytes": 13557,
+      "mode": "0755",
+      "path": "buildroot/full-system/network-native",
+      "source": "18094269d153b7d4f25712a8db2e3353e0cc3efb5b65e813e4727b3425c84506",
+      "target": "f5bdb36b65f4d6d9aec2ddd299d20393804454d30999ed87cfc63a1ce3ec461c"
+    },
+    "/usr/libexec/revival/storage-protection": {
+      "bytes": 103932,
+      "mode": "0755",
+      "source": "6f049b00a2f6a6989d4adc874287a95f1dc024a50657bcb52a4ad8c93cba87aa",
+      "target": "ef9c0ef49a7de22ccea1c55c0682e5c57496eea15861493ca94ec42ac4b99122"
+    },
+    "/usr/sbin/revival-nfs-read-only": {
+      "bytes": 11318,
+      "mode": "0755",
+      "path": "buildroot/full-system/revival-nfs-read-only",
+      "source": "3f5314be8a5fbbffadfbcb04430e07ca8a71ed103da11d8a3f4ee4853a76c5d8",
+      "target": "0e8988b5dba315aa4ff07189bc49d3ee2b340132f7f3237bf07683da0eeefd44"
+    },
+    "/usr/sbin/revival-smb-read-only": {
+      "bytes": 22123,
+      "mode": "0755",
+      "path": "buildroot/full-system/revival-smb-read-only",
+      "source": "27249e8c9369644cd7856a28e7f7fffe66b6e0da601c5662e8549a307f4676dd",
+      "target": "89b0fd128b0a2cbf700affd051338cfddb42c1b8876996e7ace31bdd66494fe3"
+    },
+    "/usr/sbin/revival-storage-health": {
+      "bytes": 40626,
+      "mode": "0755",
+      "path": "wake/root/usr/sbin/revival-storage-health",
+      "source": "1638217e4ecb956993d2009964c029b904260e2197e2ecee78f395a6fb92741d",
+      "target": "56e0b907ef78abe43fe423ff81bdde8f52282ba5fd9435b199b4d094ca255675"
+    },
+    "/usr/sbin/revival-storage-health-c": {
+      "bytes": 38404,
+      "mode": "0755",
+      "path": "wake/root/usr/sbin/revival-storage-health-c",
+      "source": "e8939e700b995d19798083f9482e1c4cce06ae5063e5cab6a9007cbbbcd486da",
+      "target": "6b2175dbc4fca8426bd723dd05711b07125dfe0f4d7e90fe1f06bc214608c8d4"
+    }
+  },
+  "p1_entries": 1625,
+  "p1_intermediate": "ce2e34648103a833aaf2be1463cbe8a0cfcd77cc214bb5f3bfa734b6a6977ecf",
+  "physical": false,
+  "prefix_free_B": 169804,
+  "resident_B": 5358192,
+  "rollback": "d0d61949b27ddd063a57990e44c816588af9ac43f9a0b5c47b0c2db392e6e129",
+  "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "rootfs_free_B": 3486965,
+  "schema": 1,
+  "signed_for_device": false,
+  "uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+}

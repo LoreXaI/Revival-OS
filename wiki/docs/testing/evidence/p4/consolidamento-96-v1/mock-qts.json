@@ -1,0 +1,168 @@
+{
+  "baseline": "two distinct QTS sessions 85",
+  "checks": [
+    {
+      "case": "complete",
+      "direction": "forward",
+      "matches_model": true,
+      "reads": 5,
+      "verified": true,
+      "writes_emulated": 1
+    },
+    {
+      "case": "initial disagreement",
+      "direction": "forward",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "non-vendor",
+      "direction": "forward",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "loader",
+      "direction": "forward",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "mtd5",
+      "direction": "forward",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "wrong intent",
+      "direction": "forward",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "foreign receipt",
+      "direction": "forward",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "stale NOR",
+      "direction": "forward",
+      "reads": 3,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "stage mismatch",
+      "direction": "forward",
+      "reads": 3,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "missing close marker",
+      "direction": "forward",
+      "reads": 3,
+      "verified": false,
+      "writes_emulated": 1
+    },
+    {
+      "case": "bad final readback",
+      "direction": "forward",
+      "reads": 5,
+      "verified": false,
+      "writes_emulated": 1
+    },
+    {
+      "case": "complete",
+      "direction": "return",
+      "matches_model": true,
+      "reads": 5,
+      "verified": true,
+      "writes_emulated": 1
+    },
+    {
+      "case": "initial disagreement",
+      "direction": "return",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "non-vendor",
+      "direction": "return",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "loader",
+      "direction": "return",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "mtd5",
+      "direction": "return",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "wrong intent",
+      "direction": "return",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "foreign receipt",
+      "direction": "return",
+      "reads": 2,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "stale NOR",
+      "direction": "return",
+      "reads": 3,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "stage mismatch",
+      "direction": "return",
+      "reads": 3,
+      "verified": false,
+      "writes_emulated": 0
+    },
+    {
+      "case": "missing close marker",
+      "direction": "return",
+      "reads": 3,
+      "verified": false,
+      "writes_emulated": 1
+    },
+    {
+      "case": "bad final readback",
+      "direction": "return",
+      "reads": 5,
+      "verified": false,
+      "writes_emulated": 1
+    }
+  ],
+  "manifest_only_refused": true,
+  "pairs": {
+    "forward": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+    "return": "d0d61949b27ddd063a57990e44c816588af9ac43f9a0b5c47b0c2db392e6e129"
+  },
+  "physical": false,
+  "synthetic": true
+}

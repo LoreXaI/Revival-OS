@@ -1,0 +1,744 @@
+{
+  "authority": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "base": "c6535ed37477574794631a1e977e79b3fe57ac58",
+  "comparisons": {
+    "experimental/1.91-integration": {
+      "action": "Recuperare selettivamente il lato chiamante e buildroot/full-system/storage-layout/test-raid-media.py, mantenendo storage_guard_same, pending e overflow. Verificare retry, cambio volume, contesa, lock per volume. Correzione p1 indipendente dalla NOR.",
+      "blob_ids": {
+        "apps/media/revival-media": {
+          "branch": "61f04f532283c66a4f21a7eb388e6368728f0eec",
+          "candidate": "7f4fd6c3a6a01e18ea2e6b9a937d96617e2800a3"
+        },
+        "buildroot/full-system/revival-smb-read-only": {
+          "branch": "3f4dca7344eb48e68a90696d3dbed1b9cd2ee24f",
+          "candidate": "6fa008659c8ea7ce22a5e0e81d2627ef1004ef21"
+        },
+        "buildroot/full-system/samba-s1/bridge.c": {
+          "branch": "1b586a4f01680203788a55a8f59218b5f5c7de0b",
+          "candidate": "1b586a4f01680203788a55a8f59218b5f5c7de0b"
+        },
+        "buildroot/full-system/samba-s1/test-manifest.py": {
+          "branch": "21245bf5c9aa613d2bec6e0d28ed31090e5545a9",
+          "candidate": "21245bf5c9aa613d2bec6e0d28ed31090e5545a9"
+        },
+        "buildroot/full-system/samba-s1/tx.h": {
+          "branch": "5ed9fd5f49c72dddc332c1cd0030c6d993c03114",
+          "candidate": "5ed9fd5f49c72dddc332c1cd0030c6d993c03114"
+        },
+        "buildroot/full-system/storage-layout/storage-raid-boot": {
+          "branch": "f281d0e08655d3b7fd11fb488ea903e9e08671df",
+          "candidate": "88d00553f93fc29f76ef0673f4a9e2bacef0b0ed"
+        }
+      },
+      "commit": "9f4f3725be36c198c47c5e835ca22c55e9f7131d",
+      "conclusion": "Integrazione parziale di 5b3b630d71282a6262a8b33eb0bc7b1eaa4ccdcb. Media accetta resume-volume ma storage-raid-boot:310,335–343,422–424 mantiene power.lock esclusivo e usa S54 start. Il ramo integrato usa il lock condiviso nel passaggio clients, clients.lock per volume e tratta rc75 senza consumare un tentativo. La candidata conserva in più la guardia transazionale. La ricetta H3 tools/rc-int-01/kernel/ethernet.sh resta riferimento separato.",
+      "different": [
+        "buildroot/full-system/storage-layout/storage-raid-boot",
+        "apps/media/revival-media",
+        "buildroot/full-system/revival-smb-read-only"
+      ],
+      "equal": [
+        "buildroot/full-system/samba-s1/bridge.c",
+        "buildroot/full-system/samba-s1/tx.h",
+        "buildroot/full-system/samba-s1/test-manifest.py"
+      ],
+      "risk": "Con avvio differito, il padre conserva il lock esclusivo mentre Media:183 o aMule:311 richiedono lock condiviso. Chiudere il solo fd 6 del figlio non libera il lock del padre. Possibile service_failed dopo esaurimento budget. Nessuna attribuzione di questo evento a un avvio reale."
+    },
+    "experimental/1.91-smb-integration": {
+      "action": "Conservare la candidata e gli strumenti di qualifica originali. Verificare i consumatori correnti tramite suite S1, ripiego e discovery.",
+      "blob_ids": {
+        "buildroot/full-system/discovery/revival-discovery": {
+          "branch": "20c038e7c2791707566d374ad58cd8b2ea159d32",
+          "candidate": "381521492ffd206d9ab4a0c3af08de721ed77bb8"
+        },
+        "buildroot/full-system/revival-smb-read-only": {
+          "branch": "6faa30871c0b06259a74b29bb16f08432e3c387e",
+          "candidate": "6fa008659c8ea7ce22a5e0e81d2627ef1004ef21"
+        },
+        "buildroot/full-system/samba-s1/abi.h": {
+          "branch": "4048c036488d8fcc830cea591f52589504071220",
+          "candidate": "4048c036488d8fcc830cea591f52589504071220"
+        },
+        "buildroot/full-system/samba-s1/bridge.c": {
+          "branch": "1b586a4f01680203788a55a8f59218b5f5c7de0b",
+          "candidate": "1b586a4f01680203788a55a8f59218b5f5c7de0b"
+        },
+        "buildroot/full-system/samba-s1/exports.map": {
+          "branch": "a6b33eaa188b1d383b1de022af8f330a06f9bb86",
+          "candidate": "a6b33eaa188b1d383b1de022af8f330a06f9bb86"
+        },
+        "buildroot/full-system/samba-s1/install.py": {
+          "branch": "2238cbdd23a4915ef891d65fba363350e6059877",
+          "candidate": "fc89778771e007e43186f9bb9da30cf51db5bc56"
+        },
+        "buildroot/full-system/samba-s1/tx.c": {
+          "branch": "8d8220ef6e6813d9b222948bc05613ebfe37b477",
+          "candidate": "edd030283dae97297b0fc0918068a603000c3445"
+        },
+        "buildroot/full-system/samba-s1/tx.h": {
+          "branch": "5ed9fd5f49c72dddc332c1cd0030c6d993c03114",
+          "candidate": "5ed9fd5f49c72dddc332c1cd0030c6d993c03114"
+        }
+      },
+      "commit": "90b7e118f7d057eeb2844481364ae862befefc56",
+      "conclusion": "Stessa ABI. La candidata include la correzione del primo accept fallito e il riuso entro il messaggio. Il wrapper usa s1-disabled e conserva il ritorno S0 dopo timeout di avvio. Il controllo del listener è delegato al binario discovery-smb-listening.",
+      "different": [
+        "buildroot/full-system/samba-s1/tx.c",
+        "buildroot/full-system/samba-s1/install.py",
+        "buildroot/full-system/revival-smb-read-only",
+        "buildroot/full-system/discovery/revival-discovery"
+      ],
+      "equal": [
+        "buildroot/full-system/samba-s1/abi.h",
+        "buildroot/full-system/samba-s1/bridge.c",
+        "buildroot/full-system/samba-s1/exports.map",
+        "buildroot/full-system/samba-s1/tx.h"
+      ],
+      "risk": "Riprendere la versione intermedia può perdere ripiego prima del primo invio, gestione aree private e controlli di avvio. Una prova storica su R0 non certifica H3."
+    },
+    "experimental/1.91-smb-r5": {
+      "action": "Conservare S1 Direct e riuso entro messaggio. Qualificare separatamente il limite READ ordinario, la copia lunga e il ritorno S0.",
+      "blob_ids": {
+        "buildroot/full-system/revival-smb-read-only": {
+          "branch": "6faa30871c0b06259a74b29bb16f08432e3c387e",
+          "candidate": "6fa008659c8ea7ce22a5e0e81d2627ef1004ef21"
+        },
+        "buildroot/full-system/samba-s1/abi.h": {
+          "branch": "4048c036488d8fcc830cea591f52589504071220",
+          "candidate": "4048c036488d8fcc830cea591f52589504071220"
+        },
+        "buildroot/full-system/samba-s1/bridge.c": {
+          "branch": "1b586a4f01680203788a55a8f59218b5f5c7de0b",
+          "candidate": "1b586a4f01680203788a55a8f59218b5f5c7de0b"
+        },
+        "buildroot/full-system/samba-s1/tx.c": {
+          "branch": "c5d9b87c3ee19c86fabf1ee7d8bc91b249a5e06d",
+          "candidate": "edd030283dae97297b0fc0918068a603000c3445"
+        },
+        "tools/smb-s1/abort.c": {
+          "branch": "7a958d9e352fff5eca45937544d74fce77d84ac7",
+          "candidate": "7a958d9e352fff5eca45937544d74fce77d84ac7"
+        },
+        "tools/smb-s1/fixture.c": {
+          "branch": "79873f78f4ab571898f776fef621e1c5cf6c834d",
+          "candidate": "79873f78f4ab571898f776fef621e1c5cf6c834d"
+        },
+        "tools/smb-s1/test.c": {
+          "branch": "64c13d9836c7c8df99cc9efa42384efdadea20ac",
+          "candidate": "42d835cb9d1939decc722310c7130e231e89aa4f"
+        }
+      },
+      "commit": "84dd0e95d40e225227ef9c8bec9fa108abb099fa",
+      "conclusion": "Il controllo 361aa1a è in tx.c:434, DECLINE solo se il primo accept fallisce prima di qualsiasi send. Il percorso corrente usa cbc_op, ecb_op ed end_phase e ammette il prestito di tratti interi del payload. Le prove del provider e del supervisore restano in tools/rc-int-01/r5.",
+      "different": [
+        "buildroot/full-system/samba-s1/tx.c",
+        "tools/smb-s1/test.c",
+        "buildroot/full-system/revival-smb-read-only"
+      ],
+      "equal": [
+        "buildroot/full-system/samba-s1/abi.h",
+        "buildroot/full-system/samba-s1/bridge.c",
+        "tools/smb-s1/abort.c",
+        "tools/smb-s1/fixture.c"
+      ],
+      "risk": "Riaprire il vecchio percorso per lotto altererebbe la durata degli FD. Dopo il primo invio fallito resta obbligatorio lo scarto. Le ricevute pregresse non attestano il provider del nuovo boot."
+    },
+    "experimental/storage-gate-transaction": {
+      "action": "Preservare verifica delle generazioni e controlli correnti anche nel recupero dei servizi differiti. Conservare i replay delle finestre pending.",
+      "blob_ids": {
+        "apps/amule/revival-amule": {
+          "branch": "bb33e8e1b6e13b3d3d08f11dce1c9a4f0daf854c",
+          "candidate": "bb33e8e1b6e13b3d3d08f11dce1c9a4f0daf854c"
+        },
+        "apps/media/revival-media": {
+          "branch": "c05cbd85b709dc9b477214380cf670effa831078",
+          "candidate": "7f4fd6c3a6a01e18ea2e6b9a937d96617e2800a3"
+        },
+        "apps/rtorrent/web/revival-torrents.cpp": {
+          "branch": "aec2a760dd5ced3e783510d657b2e94857342f49",
+          "candidate": "778ba9bf3f6fa8812efe74ef3d722df98bc8cc24"
+        },
+        "buildroot/full-system/revival-rtorrent": {
+          "branch": "b27947db570ca87efb6380ab94ebf7191b6e83ab",
+          "candidate": "8d3ad83f28ac9f44363e41c280b5d9dcafff4896"
+        },
+        "buildroot/full-system/storage-layout/storage-raid-boot": {
+          "branch": "88d00553f93fc29f76ef0673f4a9e2bacef0b0ed",
+          "candidate": "88d00553f93fc29f76ef0673f4a9e2bacef0b0ed"
+        },
+        "buildroot/full-system/storage-maintenance/revival-storage-maintenance": {
+          "branch": "6a021e132dc03fa3d35c906c73775767421b2a41",
+          "candidate": "6a021e132dc03fa3d35c906c73775767421b2a41"
+        },
+        "buildroot/full-system/storage-protection/admission.h": {
+          "branch": "7c0c9ad712c772438ac8a2b7e981aa6ecded22a9",
+          "candidate": "7c0c9ad712c772438ac8a2b7e981aa6ecded22a9"
+        },
+        "buildroot/full-system/storage-protection/storage-protection.c": {
+          "branch": "787f0bc7e93360d6a4e05e009173bc79871dbf13",
+          "candidate": "787f0bc7e93360d6a4e05e009173bc79871dbf13"
+        },
+        "buildroot/full-system/storage-protection/storage-protection.sh": {
+          "branch": "25ae7695d8f709e0fcbc938bdc676eea5ab942f1",
+          "candidate": "25ae7695d8f709e0fcbc938bdc676eea5ab942f1"
+        },
+        "buildroot/full-system/storage-protection/test-gate-transaction.py": {
+          "branch": "325519bdada9fcd00ceaa90b138ebed46da426eb",
+          "candidate": "325519bdada9fcd00ceaa90b138ebed46da426eb"
+        }
+      },
+      "commit": "e4630be84930d2e8ba6a4597a127235700d662ad",
+      "conclusion": "Produttore, gate e chiamanti indicati sono identici. Il ramo candidato aggiunge a Media la verifica del volume sotto lock in resume-volume e rc75. rTorrent e il gateway sono evoluti dopo il ramo.",
+      "different": [
+        "apps/media/revival-media",
+        "buildroot/full-system/revival-rtorrent",
+        "apps/rtorrent/web/revival-torrents.cpp"
+      ],
+      "equal": [
+        "buildroot/full-system/storage-protection/admission.h",
+        "buildroot/full-system/storage-protection/storage-protection.sh",
+        "buildroot/full-system/storage-protection/storage-protection.c",
+        "buildroot/full-system/storage-protection/test-gate-transaction.py",
+        "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+        "buildroot/full-system/storage-layout/storage-raid-boot",
+        "apps/amule/revival-amule"
+      ],
+      "risk": "Il chiamante storage-raid-boot resta identico al ramo transazionale e non usa resume-volume. La riconciliazione incompleta è elencata sotto 1.91-integration. Un gate valido al bordo non attesta la coerenza di tutta la copia."
+    },
+    "experimental/sys-01": {
+      "action": "Conservare il parser candidato. Preservare test-web-cycle.py e gli strumenti nel ramo. Nessun requisito NOR.",
+      "blob_ids": {
+        "buildroot/package/revival-lan-observer/web-access-policy.sh": {
+          "branch": "67f1de273d76ee8a1b2a68b169787163d2ad98c6",
+          "candidate": "c4a82257b0146282720eaca8b33a2337bb1cfd11"
+        },
+        "buildroot/thermal-autonomy/stable/fan-sensors.sh": {
+          "branch": "8366fe1891084ac0689b109d3882a8a7f4d9535b",
+          "candidate": "8366fe1891084ac0689b109d3882a8a7f4d9535b"
+        },
+        "buildroot/thermal-autonomy/test-fan-sensors.py": {
+          "branch": "a9109f743d57f4a2cd6cac2aecc4ec1f4b35e2ba",
+          "candidate": "a9109f743d57f4a2cd6cac2aecc4ec1f4b35e2ba"
+        }
+      },
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "conclusion": "Il lettore termico è identico. Il prototipo web_check_network accorpa il controllo della LAN in un processo awk. La candidata mantiene valid_web_network e il calcolo separato. Gli strumenti di analisi e le varianti keepalive restano evidenze di laboratorio.",
+      "different": [
+        "buildroot/package/revival-lan-observer/web-access-policy.sh"
+      ],
+      "equal": [
+        "buildroot/thermal-autonomy/stable/fan-sensors.sh",
+        "buildroot/thermal-autonomy/test-fan-sensors.py"
+      ],
+      "risk": "Cambiare il parser della LAN tocca il perimetro di accesso. Lo stesso obiettivo di controllo non dimostra equivalenza sui rifiuti."
+    },
+    "experimental/sys-01-functional": {
+      "action": "Conservare la base transazionale e qualificare il solo delta del consumatore ext4. Evitare una seconda integrazione della prima consegna.",
+      "blob_ids": {
+        "buildroot/full-system/revival-orderly-power": {
+          "branch": "73af3ddca5fce2d39b070708fd6ef1119cc25327",
+          "candidate": "73af3ddca5fce2d39b070708fd6ef1119cc25327"
+        },
+        "buildroot/full-system/revival-storage-health": {
+          "branch": "7195fe9a70ced535b2f89f6c8e0b75daf7020408",
+          "candidate": "7195fe9a70ced535b2f89f6c8e0b75daf7020408"
+        },
+        "buildroot/full-system/storage-protection/admission.h": {
+          "branch": "b4b89564c75bfd13ca0ff1c624083825dc100813",
+          "candidate": "7c0c9ad712c772438ac8a2b7e981aa6ecded22a9"
+        },
+        "buildroot/full-system/storage-protection/generation.h": {
+          "branch": "0b178dabf8461359385b25a09eddb7d38dcd5bbb",
+          "candidate": "0b178dabf8461359385b25a09eddb7d38dcd5bbb"
+        },
+        "buildroot/full-system/storage-protection/storage-protection.c": {
+          "branch": "7fa82b09ac936677e9d5621d4a4477c258f9e1ae",
+          "candidate": "787f0bc7e93360d6a4e05e009173bc79871dbf13"
+        },
+        "buildroot/full-system/storage-protection/storage-protection.sh": {
+          "branch": "5207e070c216debddccc079a201f5e497a59914f",
+          "candidate": "25ae7695d8f709e0fcbc938bdc676eea5ab942f1"
+        }
+      },
+      "commit": "188f814c5615c687d5361cc53e21144999307319",
+      "conclusion": "La prima consegna delle generazioni è presente. La candidata aggiunge gate-proof, storage_unsettled, revisioni e controlli di pending e overflow tramite il lavoro transazionale.",
+      "different": [
+        "buildroot/full-system/storage-protection/storage-protection.sh",
+        "buildroot/full-system/storage-protection/storage-protection.c",
+        "buildroot/full-system/storage-protection/admission.h"
+      ],
+      "equal": [
+        "buildroot/full-system/storage-protection/generation.h",
+        "buildroot/full-system/revival-storage-health",
+        "buildroot/full-system/revival-orderly-power"
+      ],
+      "risk": "Riprendere un intero file dalla prima integrazione perderebbe la rivalidazione. La coerenza dei campioni SD1 durante una copia lunga resta una questione distinta."
+    },
+    "experimental/sys01-finalists": {
+      "action": "Archiviare la vecchia p1 sperimentale come riferimento e usare i test correnti. Nessuna modifica firmware aggiuntiva.",
+      "blob_ids": {
+        "buildroot/full-system/samba-s1/tx.c": {
+          "branch": "edd030283dae97297b0fc0918068a603000c3445",
+          "candidate": "edd030283dae97297b0fc0918068a603000c3445"
+        },
+        "buildroot/package/revival-lan-observer/telemetry-cgi": {
+          "branch": "75b71208b3e812775245786010960fb755f75533",
+          "candidate": "75b71208b3e812775245786010960fb755f75533"
+        },
+        "buildroot/thermal-autonomy/stable/fan-sensors.sh": {
+          "branch": "8366fe1891084ac0689b109d3882a8a7f4d9535b",
+          "candidate": "8366fe1891084ac0689b109d3882a8a7f4d9535b"
+        },
+        "tools/smb-s1/replay.sh": {
+          "branch": "60d493a58a76ee26a13eb98b917c163c99c83339",
+          "candidate": "10b8d8d9117c3643a627de7c3d31e31531ef19aa"
+        },
+        "tools/smb-s1/test.c": {
+          "branch": "42d835cb9d1939decc722310c7130e231e89aa4f",
+          "candidate": "42d835cb9d1939decc722310c7130e231e89aa4f"
+        },
+        "ui/phase4/telemetry.c": {
+          "branch": "eb6b57d725d81ea1ff14b0565dacb6c609b72ea3",
+          "candidate": "eb6b57d725d81ea1ff14b0565dacb6c609b72ea3"
+        }
+      },
+      "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+      "conclusion": "La termica, il CGI C e il riuso dei socket S1 sono presenti. Il replay del candidato aggiunge la sonda discovery-smb-listening nello staging.",
+      "different": [
+        "tools/smb-s1/replay.sh"
+      ],
+      "equal": [
+        "buildroot/thermal-autonomy/stable/fan-sensors.sh",
+        "buildroot/full-system/samba-s1/tx.c",
+        "buildroot/package/revival-lan-observer/telemetry-cgi",
+        "ui/phase4/telemetry.c",
+        "tools/smb-s1/test.c"
+      ],
+      "risk": "Una replica storica senza la sonda non copre il consumatore di discovery corrente né la protezione del nuovo profilo."
+    }
+  },
+  "local": {
+    "experimental/1.91-integration": {
+      "ancestor": false,
+      "branch_only": 104,
+      "changed": 130,
+      "commit": "9f4f3725be36c198c47c5e835ca22c55e9f7131d",
+      "diverged": 17,
+      "fork": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+      "index_sha256": "74895e4858483a09425b8b4d98d7b3e0863d8c9ee5e951cb165c113ba36b9511",
+      "same": 9
+    },
+    "experimental/1.91-integration-review": {
+      "ancestor": false,
+      "branch_only": 90,
+      "changed": 108,
+      "commit": "8a3e21d6e31c9c3f3a7a2378149ff030cb16298d",
+      "diverged": 12,
+      "fork": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+      "index_sha256": "14fb585a764e236caa70016233766d9a609342127d489e94fb0714ebaa85bdb2",
+      "same": 6
+    },
+    "experimental/1.91-smb-integration": {
+      "ancestor": false,
+      "branch_only": 50,
+      "changed": 73,
+      "commit": "90b7e118f7d057eeb2844481364ae862befefc56",
+      "diverged": 12,
+      "fork": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+      "index_sha256": "4bd30cebbbc497ea755b6513873eb3f1e68c7192e294872e1820b1c0733b9c4a",
+      "same": 11
+    },
+    "experimental/1.91-smb-r5": {
+      "ancestor": false,
+      "branch_only": 67,
+      "changed": 90,
+      "commit": "84dd0e95d40e225227ef9c8bec9fa108abb099fa",
+      "diverged": 12,
+      "fork": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+      "index_sha256": "5258b31f07e801569f3bf11870b761cf8f5ae0e0559a6da59ae415d4f64c712d",
+      "same": 11
+    },
+    "experimental/accounts-1.91": {
+      "ancestor": true,
+      "branch_only": 0,
+      "changed": 0,
+      "commit": "84a7228e43ad373c0354a6d015600b4ecced12de",
+      "diverged": 0,
+      "fork": "84a7228e43ad373c0354a6d015600b4ecced12de",
+      "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "same": 0
+    },
+    "experimental/async-tx-dma": {
+      "ancestor": false,
+      "branch_only": 99,
+      "changed": 101,
+      "commit": "69f765eca8aa67ee07dc12d0590006484b780ba4",
+      "diverged": 2,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "997cbf40b19b35479e85810a9e7e279fc96a377bc17a4b13a0f0a76e32292985",
+      "same": 0
+    },
+    "experimental/dashboard-baie-preview": {
+      "ancestor": false,
+      "branch_only": 0,
+      "changed": 28,
+      "commit": "28119dc56ec43eef548623e0ba279becf6acb6d1",
+      "diverged": 12,
+      "fork": "6604a989a8e33abe9bd89a86c65a9f4ea0610cae",
+      "index_sha256": "385a4da5c3b2c743e69c62c9c03fd2517aed361d304bc41a7aa03de2752f1994",
+      "same": 16
+    },
+    "experimental/eth06-reconnect": {
+      "ancestor": false,
+      "branch_only": 14,
+      "changed": 18,
+      "commit": "bf75fd042cbb4e9c5856f4e46674c09a69867e5c",
+      "diverged": 4,
+      "fork": "4a1a5f817c3cb475c91e356016b69c5ff37f8144",
+      "index_sha256": "67de0f0a485e025d57fd96f8ced462bdb32158e542f9f45de3a28363c18282ed",
+      "same": 0
+    },
+    "experimental/ethernet-consolidation": {
+      "ancestor": false,
+      "branch_only": 55,
+      "changed": 57,
+      "commit": "8862a08a48305f1b35a0b4e94f209da9ad6551fb",
+      "diverged": 2,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "3786cae17ee62cbd5ca2c175ed8ad064e2c330ba98ad5932f0ffe3bc6a04b19a",
+      "same": 0
+    },
+    "experimental/kernel-network": {
+      "ancestor": false,
+      "branch_only": 9,
+      "changed": 12,
+      "commit": "ce2a555b7a6709d0bbfc0da2379d6d4240d2cac5",
+      "diverged": 3,
+      "fork": "1eb59911aa4d287e209b35806b97fbe26a30f2fe",
+      "index_sha256": "384ea33befbe411abcc459d114e2787c70762f3777b769145aad8b92e3d5e99e",
+      "same": 0
+    },
+    "experimental/kirkwood-mem01": {
+      "ancestor": false,
+      "branch_only": 379,
+      "changed": 382,
+      "commit": "29214f170259a58575da8ffac3a038b355db3cd1",
+      "diverged": 3,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "47fcc33378db46db93e17c03fda1f936f720708a156d1f242751f0772d201abd",
+      "same": 0
+    },
+    "experimental/kirkwood-policy": {
+      "ancestor": false,
+      "branch_only": 291,
+      "changed": 296,
+      "commit": "5bfeb84e1419a6cafd056df096acfec58e2bac1d",
+      "diverged": 5,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "c7df5907192d03fa5e26143e60ace004fc91c7d1d2c76472d7be95874bcaaae2",
+      "same": 0
+    },
+    "experimental/kirkwood-sim": {
+      "ancestor": false,
+      "branch_only": 2135,
+      "changed": 2141,
+      "commit": "6c61b6a499d83a4117b699b93e0ef3fe3c439760",
+      "diverged": 6,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "c174643eb2e27fd61302fa241ff04174043fdc5a1f6a3e8f1742c3ed6da2e0f5",
+      "same": 0
+    },
+    "experimental/mem03-closure": {
+      "ancestor": true,
+      "branch_only": 0,
+      "changed": 0,
+      "commit": "8caabe228351774008f58f93c66f67821f08e9f4",
+      "diverged": 0,
+      "fork": "8caabe228351774008f58f93c66f67821f08e9f4",
+      "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "same": 0
+    },
+    "experimental/mv643xx-eth": {
+      "ancestor": false,
+      "branch_only": 168,
+      "changed": 171,
+      "commit": "389ded37b221669903200be7f369efce8482325c",
+      "diverged": 3,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "720e47c9436a040e5a00c26f2a04847043fb7b02a83aabb39f5058734e1a2545",
+      "same": 0
+    },
+    "experimental/qemu-kirkwood-bridge": {
+      "ancestor": false,
+      "branch_only": 306,
+      "changed": 309,
+      "commit": "174b2cfd0d7ae93f27d7656d7f0de9072908ad67",
+      "diverged": 3,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "dbe58dce2985e1d093fca5d96eb51327c5e957842d10035002c1c37c31809aff",
+      "same": 0
+    },
+    "experimental/qk-rc-int-review": {
+      "ancestor": false,
+      "branch_only": 319,
+      "changed": 322,
+      "commit": "f4f4ff09da51d631c6f0a7ae4604950bfbd1986d",
+      "diverged": 3,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "304b7c126a0fd5e5708101dfc8e7848d86c4fb48f0aa2ff09fefb260858d05cf",
+      "same": 0
+    },
+    "experimental/sata-mv": {
+      "ancestor": false,
+      "branch_only": 98,
+      "changed": 103,
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "diverged": 5,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "3d2ee9cad5ab755a300afd7b591368900bb4b283ccec5908346021e5f71a4fbc",
+      "same": 0
+    },
+    "experimental/smb-datapath": {
+      "ancestor": false,
+      "branch_only": 311,
+      "changed": 312,
+      "commit": "138d4fc84636ec1a53ae347e3f36a475d4835ae0",
+      "diverged": 1,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "f94bb10c78360e2b85d22d8dd17c764656e33794b93d0ec61a788e32499fea63",
+      "same": 0
+    },
+    "experimental/storage-gate-transaction": {
+      "ancestor": false,
+      "branch_only": 56,
+      "changed": 103,
+      "commit": "e4630be84930d2e8ba6a4597a127235700d662ad",
+      "diverged": 13,
+      "fork": "5344b79185b401789551d58f9d736167f8036b97",
+      "index_sha256": "0598bda5cde436e15d53eb106536b763f052e3ce459edc6d5e921d7ff6c3b065",
+      "same": 34
+    },
+    "experimental/sys-01": {
+      "ancestor": false,
+      "branch_only": 103,
+      "changed": 110,
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "diverged": 5,
+      "fork": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+      "index_sha256": "43c31a8d4c9b13050c331bfce6402dc7e3464881fb887abb991f8a9048d34967",
+      "same": 2
+    },
+    "experimental/sys-01-functional": {
+      "ancestor": false,
+      "branch_only": 1,
+      "changed": 45,
+      "commit": "188f814c5615c687d5361cc53e21144999307319",
+      "diverged": 16,
+      "fork": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+      "index_sha256": "ef85727c0da9b1af61e6360e44736df4649ebed25da80bbdf243099464b39e42",
+      "same": 28
+    },
+    "experimental/sys-01-wake": {
+      "ancestor": false,
+      "branch_only": 3,
+      "changed": 8,
+      "commit": "48e7d77accfe45f32a28505da0f2c53e6a922dc1",
+      "diverged": 5,
+      "fork": "e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad",
+      "index_sha256": "f9f91ea09ae28583fb566fbcf77fa6d87eeb32dcd94ab54351fa5781bd490d0d",
+      "same": 0
+    },
+    "experimental/sys01-finalists": {
+      "ancestor": false,
+      "branch_only": 10,
+      "changed": 26,
+      "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+      "diverged": 7,
+      "fork": "5344b79185b401789551d58f9d736167f8036b97",
+      "index_sha256": "7ad11b24c516e10181c150726b61f9f4168cb3e16ec64261d923c53cfb4f6ffb",
+      "same": 9
+    }
+  },
+  "remote": {
+    "experimental/1.91-integration": {
+      "ancestor": false,
+      "branch_only": 104,
+      "changed": 130,
+      "commit": "9f4f3725be36c198c47c5e835ca22c55e9f7131d",
+      "diverged": 17,
+      "fork": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+      "index_sha256": "74895e4858483a09425b8b4d98d7b3e0863d8c9ee5e951cb165c113ba36b9511",
+      "same": 9
+    },
+    "experimental/1.91-smb-integration": {
+      "ancestor": false,
+      "branch_only": 50,
+      "changed": 73,
+      "commit": "90b7e118f7d057eeb2844481364ae862befefc56",
+      "diverged": 12,
+      "fork": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+      "index_sha256": "4bd30cebbbc497ea755b6513873eb3f1e68c7192e294872e1820b1c0733b9c4a",
+      "same": 11
+    },
+    "experimental/accounts-1.91": {
+      "ancestor": true,
+      "branch_only": 0,
+      "changed": 0,
+      "commit": "84a7228e43ad373c0354a6d015600b4ecced12de",
+      "diverged": 0,
+      "fork": "84a7228e43ad373c0354a6d015600b4ecced12de",
+      "index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "same": 0
+    },
+    "experimental/async-tx-dma": {
+      "ancestor": false,
+      "branch_only": 99,
+      "changed": 101,
+      "commit": "69f765eca8aa67ee07dc12d0590006484b780ba4",
+      "diverged": 2,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "997cbf40b19b35479e85810a9e7e279fc96a377bc17a4b13a0f0a76e32292985",
+      "same": 0
+    },
+    "experimental/ethernet-consolidation": {
+      "ancestor": false,
+      "branch_only": 55,
+      "changed": 57,
+      "commit": "8862a08a48305f1b35a0b4e94f209da9ad6551fb",
+      "diverged": 2,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "3786cae17ee62cbd5ca2c175ed8ad064e2c330ba98ad5932f0ffe3bc6a04b19a",
+      "same": 0
+    },
+    "experimental/kernel-network": {
+      "ancestor": false,
+      "branch_only": 9,
+      "changed": 12,
+      "commit": "ce2a555b7a6709d0bbfc0da2379d6d4240d2cac5",
+      "diverged": 3,
+      "fork": "1eb59911aa4d287e209b35806b97fbe26a30f2fe",
+      "index_sha256": "384ea33befbe411abcc459d114e2787c70762f3777b769145aad8b92e3d5e99e",
+      "same": 0
+    },
+    "experimental/kirkwood-mem01": {
+      "ancestor": false,
+      "branch_only": 379,
+      "changed": 382,
+      "commit": "29214f170259a58575da8ffac3a038b355db3cd1",
+      "diverged": 3,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "47fcc33378db46db93e17c03fda1f936f720708a156d1f242751f0772d201abd",
+      "same": 0
+    },
+    "experimental/kirkwood-policy": {
+      "ancestor": false,
+      "branch_only": 291,
+      "changed": 296,
+      "commit": "5bfeb84e1419a6cafd056df096acfec58e2bac1d",
+      "diverged": 5,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "c7df5907192d03fa5e26143e60ace004fc91c7d1d2c76472d7be95874bcaaae2",
+      "same": 0
+    },
+    "experimental/kirkwood-sim": {
+      "ancestor": false,
+      "branch_only": 2108,
+      "changed": 2114,
+      "commit": "b9fa728235dd8a166d882a24ec120d463baaf290",
+      "diverged": 6,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "71f40972aaf70821d85f871caaae4db080dad25bf88d54290855c779e7673d8f",
+      "same": 0
+    },
+    "experimental/mv643xx-eth": {
+      "ancestor": false,
+      "branch_only": 168,
+      "changed": 171,
+      "commit": "389ded37b221669903200be7f369efce8482325c",
+      "diverged": 3,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "720e47c9436a040e5a00c26f2a04847043fb7b02a83aabb39f5058734e1a2545",
+      "same": 0
+    },
+    "experimental/qemu-kirkwood-bridge": {
+      "ancestor": false,
+      "branch_only": 306,
+      "changed": 309,
+      "commit": "174b2cfd0d7ae93f27d7656d7f0de9072908ad67",
+      "diverged": 3,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "dbe58dce2985e1d093fca5d96eb51327c5e957842d10035002c1c37c31809aff",
+      "same": 0
+    },
+    "experimental/sata-mv": {
+      "ancestor": false,
+      "branch_only": 98,
+      "changed": 103,
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "diverged": 5,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "3d2ee9cad5ab755a300afd7b591368900bb4b283ccec5908346021e5f71a4fbc",
+      "same": 0
+    },
+    "experimental/smb-datapath": {
+      "ancestor": false,
+      "branch_only": 311,
+      "changed": 312,
+      "commit": "138d4fc84636ec1a53ae347e3f36a475d4835ae0",
+      "diverged": 1,
+      "fork": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "index_sha256": "f94bb10c78360e2b85d22d8dd17c764656e33794b93d0ec61a788e32499fea63",
+      "same": 0
+    },
+    "experimental/storage-gate-transaction": {
+      "ancestor": false,
+      "branch_only": 56,
+      "changed": 103,
+      "commit": "e4630be84930d2e8ba6a4597a127235700d662ad",
+      "diverged": 13,
+      "fork": "5344b79185b401789551d58f9d736167f8036b97",
+      "index_sha256": "0598bda5cde436e15d53eb106536b763f052e3ce459edc6d5e921d7ff6c3b065",
+      "same": 34
+    },
+    "experimental/sys-01": {
+      "ancestor": false,
+      "branch_only": 103,
+      "changed": 110,
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "diverged": 5,
+      "fork": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+      "index_sha256": "43c31a8d4c9b13050c331bfce6402dc7e3464881fb887abb991f8a9048d34967",
+      "same": 2
+    },
+    "experimental/sys-01-functional": {
+      "ancestor": false,
+      "branch_only": 1,
+      "changed": 45,
+      "commit": "188f814c5615c687d5361cc53e21144999307319",
+      "diverged": 16,
+      "fork": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+      "index_sha256": "ef85727c0da9b1af61e6360e44736df4649ebed25da80bbdf243099464b39e42",
+      "same": 28
+    },
+    "experimental/sys-01-wake": {
+      "ancestor": false,
+      "branch_only": 3,
+      "changed": 8,
+      "commit": "48e7d77accfe45f32a28505da0f2c53e6a922dc1",
+      "diverged": 5,
+      "fork": "e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad",
+      "index_sha256": "f9f91ea09ae28583fb566fbcf77fa6d87eeb32dcd94ab54351fa5781bd490d0d",
+      "same": 0
+    },
+    "experimental/sys01-finalists": {
+      "ancestor": false,
+      "branch_only": 10,
+      "changed": 26,
+      "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+      "diverged": 7,
+      "fork": "5344b79185b401789551d58f9d736167f8036b97",
+      "index_sha256": "7ad11b24c516e10181c150726b61f9f4168cb3e16ec64261d923c53cfb4f6ffb",
+      "same": 9
+    }
+  }
+}

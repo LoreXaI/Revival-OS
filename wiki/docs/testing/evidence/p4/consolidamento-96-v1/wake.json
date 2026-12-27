@@ -1,0 +1,103 @@
+{
+  "equivalent_all_projected_fields": true,
+  "fit_allowed": false,
+  "historical_expected_sha256": "e85d409732061f789d47c2b632f68be2ba6a77251caeedfcd500fd23fa0a96c2",
+  "native_probes": 112,
+  "observations": {
+    "age75": {
+      "activity": null,
+      "attr": 3410,
+      "cause": "unknown",
+      "smart": true,
+      "wakes": 1
+    },
+    "age76": {
+      "activity": null,
+      "attr": 3270,
+      "cause": null,
+      "smart": false,
+      "wakes": 0
+    },
+    "back": {
+      "activity": 165,
+      "attr": null,
+      "cause": null,
+      "smart": false,
+      "wakes": 0
+    },
+    "direct": {
+      "activity": 3368,
+      "attr": 3368,
+      "cause": "block-io",
+      "smart": false,
+      "wakes": 1
+    },
+    "direct0": {
+      "activity": 165,
+      "attr": 3368,
+      "cause": "unknown",
+      "smart": false,
+      "wakes": 1
+    },
+    "early": {
+      "activity": 3368,
+      "attr": 3401,
+      "cause": "unknown",
+      "smart": true,
+      "wakes": 1
+    },
+    "match": {
+      "activity": 3401,
+      "attr": 3401,
+      "cause": "block-io",
+      "smart": true,
+      "wakes": 1
+    },
+    "none": {
+      "activity": 165,
+      "attr": 3401,
+      "cause": "unknown",
+      "smart": true,
+      "wakes": 1
+    },
+    "young": {
+      "activity": null,
+      "attr": 3401,
+      "cause": "unknown",
+      "smart": true,
+      "wakes": 1
+    },
+    "youngio": {
+      "activity": 3401,
+      "attr": 3401,
+      "cause": "block-io",
+      "smart": true,
+      "wakes": 1
+    }
+  },
+  "profile": "QK-01, ARM926 Linux 6.12.119, MD1 metadata 1.0, synthetic sysfs, uptime, ATA SMART",
+  "profile_pins": {
+    "/usr/lib/revival/storage-topology.sh": "70437b8831879d7c023b4252a6779f4a5fffd4db6a31c77c5784cbe220eb5cea",
+    "/usr/libexec/revival/health-compat.sh": "e57071820716bc01ee2728986209202eb2f9f27d14f693ee21f143aed1d432ec",
+    "/usr/libexec/revival/storage-protection": "ef9c0ef49a7de22ccea1c55c0682e5c57496eea15861493ca94ec42ac4b99122",
+    "/usr/libexec/revival/thermal/fan-sensors.sh": "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc",
+    "/usr/sbin/revival-state": "32f9f7ab30cd39b1dc9253fd9b2ae63245346fc066a6342466877d679927c57c",
+    "/usr/sbin/revival-storage-health": "56e0b907ef78abe43fe423ff81bdde8f52282ba5fd9435b199b4d094ca255675",
+    "/usr/sbin/revival-storage-health-c": "6b2175dbc4fca8426bd723dd05711b07125dfe0f4d7e90fe1f06bc214608c8d4",
+    "changes": {
+      "/qk-extras": "d86530cb791e18134efbd2413d225cde4c17176052e5547fde9e946b03291ac9",
+      "/qk-init": "4907169fb13ec7a0ed752ad4c481afc992a84e95440bf5be3203f072e663c51d",
+      "/qk.ko": "59c9821c426e5ce64868f4832cec44f458cbd0e231822acf464b183b498de50a",
+      "/usr/lib/revival/storage-topology.sh": "7254894a36e11427290d439ece81ba6470c75a6b4e76ddac2aa926dee2af4db5",
+      "/usr/sbin/revival-state": "4c21f1d7663c9e842355120bc3cbc68e7b0263f81acd856fda29782bdd639158",
+      "/usr/sbin/smartctl": "abb300f57022318026046558950d67b9dae93f3ae5510a5076e6b6dbd33edafa"
+    },
+    "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "p1": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d"
+  },
+  "projection_sha256": "5b0ced5602bfaf94e0652b1686a6ca5117ff3e34d73c2ae7bd47b231ccbed99c",
+  "publications": 56,
+  "schema": "wake96-arm926",
+  "silicon": false,
+  "source_sha256": "aa926ba3c5da6639e5819ff27a0e7b7ea5d2a57df79e30188ae1cd176d1a1b96"
+}

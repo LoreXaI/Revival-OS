@@ -1,0 +1,318 @@
+{
+  "excluded": {},
+  "max_observed_allocated_bytes": 470970368,
+  "network": {
+    "conflict0": {
+      "acks": 1,
+      "events": [
+        "conflict-fallback",
+        "conflict"
+      ],
+      "port": "eth0",
+      "root_unchanged": true,
+      "seconds": 12.1515,
+      "sha256": "20f2b562d9a804f4e8f46b015376a28e0839feda115687b0b42828e12aacbb0e",
+      "ssh": [
+        "10.0.2.15"
+      ]
+    },
+    "dhcp0": {
+      "acks": 5,
+      "events": [
+        "DHCP-A",
+        "DHCP-B",
+        "recovered",
+        "rapid-recovered",
+        "client-term",
+        "client-death-recovered",
+        "intentional-stop",
+        "explicit-start",
+        "restart-pass"
+      ],
+      "port": "eth0",
+      "root_unchanged": true,
+      "seconds": 42.9887,
+      "sha256": "52638459012930a195fcebaa0594998096b963e8c216ed236142d05e71cd879a",
+      "ssh": [
+        "10.0.2.15",
+        "10.0.2.33",
+        "10.0.2.33",
+        "10.0.2.33",
+        "10.0.2.33"
+      ]
+    },
+    "linklocal0": {
+      "acks": 1,
+      "events": [
+        "no-DHCP",
+        "DHCP-return-during-zcip",
+        "link-local-stable",
+        "recovered"
+      ],
+      "port": "eth0",
+      "root_unchanged": true,
+      "seconds": 47.5547,
+      "sha256": "6aa2de28b49341e1f9132f9597867e8ec7556f31cf39fe87a256a439f2ead7dd",
+      "ssh": [
+        "10.0.2.15"
+      ]
+    },
+    "static0": {
+      "acks": 0,
+      "events": [
+        "recovered",
+        "rapid-recovered",
+        "intentional-stop",
+        "explicit-start",
+        "restart-pass"
+      ],
+      "port": "eth0",
+      "root_unchanged": true,
+      "seconds": 46.3545,
+      "sha256": "c740b16cee250ba64ff46fb436388ef32e0d49df0abbb62a7551ae853cb9b209",
+      "ssh": [
+        "10.0.2.33",
+        "10.0.2.33",
+        "10.0.2.33",
+        "10.0.2.33"
+      ]
+    },
+    "static1": {
+      "acks": 0,
+      "events": [
+        "recovered",
+        "rapid-recovered",
+        "intentional-stop",
+        "explicit-start",
+        "restart-pass"
+      ],
+      "port": "eth1",
+      "root_unchanged": true,
+      "seconds": 46.4101,
+      "sha256": "06ab67d9846322c8519dea43e904e928cf7806a7faa6de8e55150f1c20b10089",
+      "ssh": [
+        "10.0.2.33",
+        "10.0.2.33",
+        "10.0.2.33",
+        "10.0.2.33"
+      ]
+    },
+    "unavailable0": {
+      "acks": 2,
+      "events": [
+        "no-DHCP",
+        "DHCP-A-available",
+        "DHCP-B",
+        "recovered"
+      ],
+      "port": "eth0",
+      "root_unchanged": true,
+      "seconds": 42.1494,
+      "sha256": "e2f304b42e3a676878c553d9ae8af70096b7b955925bf5c55d368252dfc0beb7",
+      "ssh": [
+        "10.0.2.15",
+        "10.0.2.33"
+      ]
+    }
+  },
+  "origin": "ARM926 QEMU SLIRP, LAN simulata, indirizzi sintetici, t in s monotone host",
+  "p1": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d",
+  "services": {
+    "sup0": {
+      "attempts_preserved": 2,
+      "discovery": "Avahi + wsdd + SMB + HTTPS",
+      "explicit_wrapper_calls": 30,
+      "https": "login x2",
+      "nfs_authorized": "10.0.2.15",
+      "nfs_read": [
+        true,
+        false
+      ],
+      "port": "eth0",
+      "precondition": [
+        {
+          "event": "precondition-veto",
+          "expected": 1,
+          "rc": 1,
+          "service": "smb",
+          "t": 36.7636
+        },
+        {
+          "event": "precondition-veto",
+          "expected": 3,
+          "rc": 3,
+          "service": "nfs",
+          "t": 36.9411
+        }
+      ],
+      "root_unchanged": true,
+      "seconds": 68.8972,
+      "service_ips": [
+        "10.0.2.15",
+        "10.0.2.15",
+        "10.0.2.33"
+      ],
+      "sha256": "87d6a23aa9be60a462c4100a273458188594757dffd43688b4733642b666b062",
+      "smb": "encrypted GET x2",
+      "ssh": [
+        "10.0.2.15",
+        "10.0.2.15",
+        "10.0.2.33",
+        "10.0.2.33"
+      ],
+      "stopped": true,
+      "supervisor": [
+        {
+          "event": "supervisor",
+          "moving": false,
+          "op": "check",
+          "snapshot": [
+            "mode=normal",
+            "raid=healthy"
+          ],
+          "t": 25.0815
+        },
+        {
+          "event": "supervisor",
+          "moving": false,
+          "op": "maintenance",
+          "snapshot": [
+            "mode=maintenance",
+            "raid=healthy"
+          ],
+          "t": 37.8171
+        },
+        {
+          "event": "supervisor",
+          "moving": true,
+          "op": "resume",
+          "snapshot": [
+            "mode=normal",
+            "raid=healthy",
+            "smb=retry-started",
+            "nfs=retry-started"
+          ],
+          "t": 46.5074
+        },
+        {
+          "event": "supervisor",
+          "moving": false,
+          "op": "check",
+          "snapshot": [
+            "mode=normal",
+            "raid=healthy"
+          ],
+          "t": 47.7874
+        },
+        {
+          "event": "supervisor",
+          "moving": false,
+          "op": "check",
+          "snapshot": [
+            "mode=normal",
+            "raid=healthy"
+          ],
+          "t": 68.2105
+        }
+      ]
+    },
+    "sup1": {
+      "attempts_preserved": 2,
+      "discovery": "Avahi + wsdd + SMB + HTTPS",
+      "explicit_wrapper_calls": 30,
+      "https": "login x2",
+      "nfs_authorized": "10.0.2.33",
+      "nfs_read": [
+        false,
+        true
+      ],
+      "port": "eth1",
+      "precondition": [
+        {
+          "event": "precondition-veto",
+          "expected": 1,
+          "rc": 1,
+          "service": "smb",
+          "t": 38.9123
+        },
+        {
+          "event": "precondition-veto",
+          "expected": 3,
+          "rc": 3,
+          "service": "nfs",
+          "t": 39.1087
+        }
+      ],
+      "root_unchanged": true,
+      "seconds": 70.5435,
+      "service_ips": [
+        "10.0.2.15",
+        "10.0.2.15",
+        "10.0.2.33"
+      ],
+      "sha256": "0f36c39dac6a948ee7ff85c1a0c2a8ce910791af97804e0da0f542fafba15b5a",
+      "smb": "encrypted GET x2",
+      "ssh": [
+        "10.0.2.15",
+        "10.0.2.15",
+        "10.0.2.33",
+        "10.0.2.33"
+      ],
+      "stopped": true,
+      "supervisor": [
+        {
+          "event": "supervisor",
+          "moving": false,
+          "op": "check",
+          "snapshot": [
+            "mode=normal",
+            "raid=healthy"
+          ],
+          "t": 25.9422
+        },
+        {
+          "event": "supervisor",
+          "moving": false,
+          "op": "maintenance",
+          "snapshot": [
+            "mode=maintenance",
+            "raid=healthy"
+          ],
+          "t": 40.0507
+        },
+        {
+          "event": "supervisor",
+          "moving": true,
+          "op": "resume",
+          "snapshot": [
+            "mode=normal",
+            "raid=healthy",
+            "smb=retry-started",
+            "nfs=retry-started"
+          ],
+          "t": 47.3087
+        },
+        {
+          "event": "supervisor",
+          "moving": false,
+          "op": "check",
+          "snapshot": [
+            "mode=normal",
+            "raid=healthy"
+          ],
+          "t": 48.6025
+        },
+        {
+          "event": "supervisor",
+          "moving": false,
+          "op": "check",
+          "snapshot": [
+            "mode=normal",
+            "raid=healthy"
+          ],
+          "t": 69.9
+        }
+      ]
+    }
+  }
+}

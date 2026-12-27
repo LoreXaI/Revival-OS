@@ -1,0 +1,40 @@
+{
+  "rx_tx": {
+    "driver_sha256": "8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a",
+    "mtu_reopens": [
+      1500,
+      3772,
+      3773,
+      9500,
+      1500
+    ],
+    "bad_dma_publication": 0,
+    "residual_maps": 0,
+    "empty_recovered_slots": 128,
+    "partial_recovered_slots": 128,
+    "timer_after_failed_open": 0,
+    "retry_after_zero": 1,
+    "invalid_put_calls": 0,
+    "forced_link_down": 1,
+    "tx_reclaimed": 2048,
+    "rx_with_tx": 2048,
+    "napi_refills": 0,
+    "checksum": 2134543168,
+    "predicates": 0,
+    "stale_work_on_open": 0
+  },
+  "retry": {
+    "driver_sha256": "8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a",
+    "ring_wraps": 4,
+    "timer_fires": 15,
+    "valid_lengths": 3,
+    "rejected_lengths": 6,
+    "maps": 649,
+    "unmaps": 649
+  },
+  "denied": {
+    "driver_sha256": "8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a",
+    "requests": 10,
+    "writes": 6
+  }
+}

@@ -1,0 +1,744 @@
+{
+  "benchmark": false,
+  "candidate_base": "c6535ed37477574794631a1e977e79b3fe57ac58",
+  "diag_future_resolved": false,
+  "evaluator_new": "ef9c0ef49a7de22ccea1c55c0682e5c57496eea15861493ca94ec42ac4b99122",
+  "evaluator_old": "6f049b00a2f6a6989d4adc874287a95f1dc024a50657bcb52a4ad8c93cba87aa",
+  "evaluator_source": "df45eaa01d9f1bbf9f1d7eb4d2677fedb7c21802e401a07e115cdde25edc7f77",
+  "fixtures_per_arch": 43,
+  "functional_image_delta": [
+    "/lab-init",
+    "/probe"
+  ],
+  "functional_replay_sha256": "b7addfbba4b4f7d6bee66f7b6dd261506224d02602ab0564ab4b463c47523424",
+  "gates_order": [
+    "p2p",
+    "index",
+    "maintenance",
+    "capacity",
+    "shutdown"
+  ],
+  "kirkwood_modules_loaded": false,
+  "origin": "emulated",
+  "p1_recovery": {
+    "console_sha256": "9767069ee6d0e1eafae964508a1b80e9fdd9ec6a46f48e5ea6970f1eb58ddb1e",
+    "p1_candidate": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d",
+    "p1_start": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "p2_and_gpt": "preserved by writer, exact rollback SHA of complete virtual disk",
+    "recipe": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+    "scope": "synthetic, signed with ephemeral fixture keys, no production signatures",
+    "target_kernel": "guest rescue ARM926 only",
+    "verdict": [
+      "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+    ]
+  },
+  "profile": "Linux 6.12.119 VersatilePB ARM926, 1 CPU, 256 MiB RAM, network off, SCSI 2 x 48 MiB synthetic MD RAID1 metadata 1.2",
+  "reused": [
+    "base",
+    "inverse",
+    "eval.arm",
+    "transaction2",
+    "build"
+  ],
+  "runs": {
+    "base": {
+      "console_sha256": "8057f1b91a785211c038f59d80e4c80b557eae400d1de27b3f98b906bfa01bfb",
+      "evaluator": "stock",
+      "guest_dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "guest_kernel_sha256": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+      "guest_root_sha256": "ec4922e45d046e76b28e84bb26fd1438c154d962dea83f8d9a96fd47b0145c70",
+      "immediate_block_delta": 0,
+      "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+      "states": {
+        "continued": {
+          "availability": "read-write",
+          "errors": 1,
+          "flags": [
+            "rw",
+            "rw"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "explicit": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "explicit-return": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "explicit-settled": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "fault": {
+          "availability": "read-write",
+          "errors": 2,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "fault-return": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "fault-settled": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "healthy": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "historical": {
+          "availability": "read-write",
+          "errors": 1,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "readonly": {
+          "availability": "read-only",
+          "errors": 0,
+          "flags": [
+            "ro",
+            "ro,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "11100",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "0 0",
+          "reason": "filesystem-unavailable",
+          "write_options": "1"
+        }
+      },
+      "sysfs_bit": false,
+      "sysfs_reads": 10240
+    },
+    "fixed": {
+      "console_sha256": "6a2d9e22baadcf61c5b355fdbc0d62409b7e38ccf85addfc35425909671dee92",
+      "evaluator": "candidate",
+      "guest_dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "guest_kernel_sha256": "8ebe86fbb3e267c0741568a653dd0a9610fb6848b780cf3199cf88756864c3ef",
+      "guest_root_sha256": "a8619a5d2a5978b8df0e5b797a1cf7a0da991e335b5ec0f49796e0c59a85016d",
+      "immediate_block_delta": 0,
+      "p1_sha256": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d",
+      "states": {
+        "continued": {
+          "availability": "read-write",
+          "errors": 1,
+          "flags": [
+            "rw",
+            "rw"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "explicit": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "1",
+          "gate": "11100",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "0 0",
+          "reason": "filesystem-unavailable",
+          "write_options": "0"
+        },
+        "explicit-return": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "10000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "0 0",
+          "reason": null,
+          "write_options": "0"
+        },
+        "explicit-settled": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "fault": {
+          "availability": "read-write",
+          "errors": 2,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "1",
+          "gate": "11100",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "0 0",
+          "reason": "filesystem-unavailable",
+          "write_options": "1"
+        },
+        "fault-return": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "10000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "0 0",
+          "reason": null,
+          "write_options": "0"
+        },
+        "fault-settled": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "healthy": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "historical": {
+          "availability": "read-write",
+          "errors": 1,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "readonly": {
+          "availability": "read-only",
+          "errors": 0,
+          "flags": [
+            "ro",
+            "ro,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "11100",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "0 0",
+          "reason": "filesystem-unavailable",
+          "write_options": "1"
+        }
+      },
+      "sysfs_bit": true,
+      "sysfs_reads": 10240
+    },
+    "inverse": {
+      "console_sha256": "2f60ca5bfdfbf86cafffa38a62a3dc78752fa2a54d54ed0c7953d8b5b541d77f",
+      "evaluator": "stock",
+      "guest_dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "guest_kernel_sha256": "8ebe86fbb3e267c0741568a653dd0a9610fb6848b780cf3199cf88756864c3ef",
+      "guest_root_sha256": "7d4506dc86020d1ba39e57d4a3132e81b7b8cd849ed27441528e49d2ba126535",
+      "immediate_block_delta": 0,
+      "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+      "states": {
+        "continued": {
+          "availability": "read-write",
+          "errors": 1,
+          "flags": [
+            "rw",
+            "rw"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "explicit": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "1",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "explicit-return": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "explicit-settled": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "fault": {
+          "availability": "read-write",
+          "errors": 2,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "1",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "fault-return": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "fault-settled": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "healthy": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "historical": {
+          "availability": "read-write",
+          "errors": 1,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "readonly": {
+          "availability": "read-only",
+          "errors": 0,
+          "flags": [
+            "ro",
+            "ro,errors=remount-ro"
+          ],
+          "forced": "0",
+          "gate": "11100",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "0 0",
+          "reason": "filesystem-unavailable",
+          "write_options": "1"
+        }
+      },
+      "sysfs_bit": true,
+      "sysfs_reads": 10240
+    },
+    "legacy": {
+      "console_sha256": "34207734350ae200e3efd0827dc2da7dd6c6f6bcd548c2ddbdaa0683d9a13fc0",
+      "evaluator": "candidate",
+      "guest_dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "guest_kernel_sha256": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+      "guest_root_sha256": "a8619a5d2a5978b8df0e5b797a1cf7a0da991e335b5ec0f49796e0c59a85016d",
+      "immediate_block_delta": 0,
+      "p1_sha256": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d",
+      "states": {
+        "continued": {
+          "availability": "read-write",
+          "errors": 1,
+          "flags": [
+            "rw",
+            "rw"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "explicit": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "explicit-return": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "explicit-settled": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "fault": {
+          "availability": "read-write",
+          "errors": 2,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "fault-return": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "fault-settled": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "healthy": {
+          "availability": "read-write",
+          "errors": 0,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "ok",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": null,
+          "write_options": "0"
+        },
+        "historical": {
+          "availability": "read-write",
+          "errors": 1,
+          "flags": [
+            "rw",
+            "rw,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "00000",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "1 1",
+          "reason": "ext4-errors",
+          "write_options": "1"
+        },
+        "readonly": {
+          "availability": "read-only",
+          "errors": 0,
+          "flags": [
+            "ro",
+            "ro,errors=remount-ro"
+          ],
+          "forced": "NA",
+          "gate": "11100",
+          "maintenance": "readonly",
+          "media": "0",
+          "mount_id": 19,
+          "permit": "0 0",
+          "reason": "filesystem-unavailable",
+          "write_options": "1"
+        }
+      },
+      "sysfs_bit": false,
+      "sysfs_reads": 10240
+    }
+  },
+  "schema": "qual96-v1",
+  "sd1_fixture_and_overlap": [
+    "host",
+    "arm926-user"
+  ],
+  "transaction_sha256": "e25f5d164207bf816b5ae83c29e5129d0200b670ac1c1f8c9791a11c669aa53a"
+}
