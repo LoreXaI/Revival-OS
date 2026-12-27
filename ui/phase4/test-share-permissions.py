@@ -40,6 +40,12 @@ class Fixture(BaseHTTPRequestHandler):
               "shares": [], "primary_groups": None,
               "groups": [{"name": "casa", "gid": 3101}, {"name": "ospiti", "gid": 3102}], "writable": True}
     calls = []
+    person_reads = []
+    account_group = "casa"
+    samba_uid = 3001
+    syncing = False
+    primary_permission = "read"
+    legacy_users = []
     private_error = None
     reads = []
     read_failed = False
@@ -74,18 +80,20 @@ class Fixture(BaseHTTPRequestHandler):
             if self.read_failed:
                 return self.reply({"message": "samba_shares_unavailable"}, 503)
             return self.reply(self.config)
+        if self.path.startswith("/api/"):
+            self.person_reads.append(self.path)
         if self.path == "/api/accounts":
             return self.reply({
                 "published": True,
                 "users": [{"name": "lore", "uid": 3001, "password_configured": True},
                           {"name": "vale", "uid": 3002, "password_configured": True}],
-                "groups": [{"name": "casa", "gid": 3101, "members": ["lore", "vale"]},
+                "groups": [{"name": self.account_group, "gid": 3101, "members": ["lore", "vale"]},
                            {"name": "ospiti", "gid": 3102, "members": []}],
             })
         if self.path == "/api/access":
             return self.reply({"share": "data", "revision": "1" * 64,
-                               "users": [{"name": "lore", "uid": 3001, "linked": True,
-                                          "permission": "read", "syncing": False}]})
+                               "users": [{"name": "lore", "uid": self.samba_uid, "linked": True, "primary_permission": self.primary_permission,
+                                          "permission": "read", "syncing": self.syncing}, *self.legacy_users]})
         url = urlsplit(self.path)
         if url.path == "/api/files":
             query = parse_qs(url.query, keep_blank_values=True)
@@ -494,6 +502,48 @@ def exercise(driver, url):
             "nuovo (Lettura e scrittura)", "Viaggi · Diretta", "nuovo (Sola lettura)", "ospiti (Sola lettura)",
             "Sola lettura · 10.0.2.15", "Export NFS verificato · 10.0.2.16 · Lettura e scrittura")), report
         assert "Altre" not in report
+        def person(name):
+            set_value("#share-permissions-person", name)
+            return publications()
+
+        assert "Elenco dei gruppi cambiato" in person("lore")
+        Fixture.account_group = "nuovo"
+
+        def reload_person():
+            count = len(Fixture.reads)
+            click("#share-permissions-reload")
+            eventually(lambda: len(Fixture.reads) == count + 1 and
+                       run("return !document.querySelector('#share-permissions-person').disabled"))
+
+        reload_person()
+        before = (len(Fixture.reads), len(Fixture.person_reads), len(Fixture.calls))
+        report = person("lore")
+        assert all(text in report for text in (
+            "Regola individuale · Sola lettura",
+            "Foto · Tramite foto", "nuovo · Lettura e scrittura", "Viaggi · Diretta", "nuovo · Sola lettura",
+            "SFTP ed Esplora file", "computer autorizzato")), report
+        assert "ospiti" not in report
+        assert "Nessun account Samba collegato" in person("vale") and "nuovo · Lettura" not in publications()
+        set_value("#share-permissions-path", "foto2")
+        assert "Foto · Tramite foto" not in person("lore")
+        assert (len(Fixture.reads), len(Fixture.person_reads), len(Fixture.calls)) == before
+        Fixture.samba_uid = 3003
+        reload_person()
+        assert "Identità o revisione da verificare" in publications() and "Regola individuale" not in publications()
+        Fixture.samba_uid = 3001
+        Fixture.syncing = True
+        reload_person()
+        assert "Account Samba in sincronizzazione" in publications() and "Regola individuale" not in publications()
+        Fixture.syncing = False
+        Fixture.primary_permission = "unavailable"
+        reload_person()
+        assert "Permesso principale riportato dal NAS · Non disponibile" in publications()
+        Fixture.primary_permission = "read"
+        Fixture.legacy_users = [{"name": "guest", "permission": "read", "primary_permission": "read"}]
+        reload_person()
+        assert "Account solo Samba" in person("guest") and "Regola individuale · Sola lettura" in publications()
+        Fixture.legacy_users = []
+        person("")
         set_value("#share-permissions-path", "foto2")
         assert "Altre · Diretta" in publications() and "Foto · Tramite" not in publications()
         set_value("#share-permissions-path", "foto/../foto2")
@@ -519,6 +569,8 @@ def exercise(driver, url):
         eventually(lambda: "Stato dell’export NFS sconosciuto" in publications())
         assert "Volume dati · Stato sconosciuto" in publications() and "individuali sconosciuti" in publications()
         assert "Sola lettura · Sconosciuto" in publications() and "NFS fermo" not in publications()
+        assert "Identità o revisione da verificare" in person("lore") and "Regola individuale" not in publications()
+        person("")
         assert len(Fixture.calls) == calls and Fixture.folder_reads == reads
         browser_request(driver, path + "/window/rect", {"width": 500, "height": 790})
         exercise_private(run, click)
@@ -526,6 +578,7 @@ def exercise(driver, url):
                    "return area.scrollWidth <= area.clientWidth")
         run("document.dispatchEvent(new CustomEvent('revival-view', {detail: {view:'share-permissions', administrator:false}}))")
         assert publications() == ""
+        assert run("return document.querySelector('#share-permissions-person').options.length === 1")
         assert not run("return document.querySelector('#share-permissions-private-list').textContent")
     finally:
         browser_request(driver, path, method="DELETE")
@@ -551,6 +604,6 @@ if __name__ == "__main__":
             finally:
                 process.terminate()
                 server.shutdown()
-    print("PASS Firefox folder permissions, SMB inheritance and revocation, NFS configured/active/unknown, "
+    print("PASS Firefox user and folder rules, UID, GID, revision and synchronization checks, local filtering, SMB inheritance and revocation, NFS configured/active/unknown, "
           "nested directory retry, stale groups, revision conflict, private area lifecycle, interrupted creation, "
           "explicit cancellation, name conflict and unavailable private catalog")

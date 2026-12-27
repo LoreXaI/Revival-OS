@@ -60,17 +60,24 @@
       <p id="share-permissions-private-status" class="action-message" role="status"></p>
     </section>
     <div class="share-permissions-section-heading">
-      <h2>Pubblicazioni SMB e NFS</h2>
+      <h2>Accessi per persona e cartella</h2>
+      <div class="settings-toolbar">
+        <a class="share-settings-link" href="#accounts">Utenti e gruppi</a>
+        <a class="share-settings-link" href="#access">Utenti Samba</a>
+      </div>
     </div>
-    <div class="share-permissions-pair">
-      <label for="share-permissions-path">Cartella</label>
-      <input id="share-permissions-path" list="share-permissions-paths" maxlength="255"
-        placeholder="Intero volume" autocomplete="off" spellcheck="false" aria-describedby="share-permissions-path-help">
+    <div class="share-filter">
+      <label>Persona
+        <select id="share-permissions-person" aria-controls="share-permissions-publications"></select>
+      </label>
+      <label>Cartella
+        <input id="share-permissions-path" list="share-permissions-paths" maxlength="255"
+          placeholder="Intero volume" autocomplete="off" spellcheck="false" aria-describedby="share-permissions-path-help">
+      </label>
       <datalist id="share-permissions-paths"></datalist>
     </div>
     <p id="share-permissions-path-help" class="field-hint">
-      Scegli una condivisione o scrivi un percorso, per esempio Foto/Viaggi. Lascia vuoto per la radice del volume.
-      Il confronto riguarda le regole salvate. L’esistenza della cartella e i permessi del filesystem vanno verificati a parte.
+      Inserisci un percorso come Foto/Viaggi o lascia vuoto per la radice. La ricerca confronta le regole salvate senza aprire la cartella.
     </p>
     <div id="share-permissions-publications" role="status"></div>
   </section>

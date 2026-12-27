@@ -86,3 +86,34 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+#share-permissions-publications .person-summary {
+  display: grid;
+  gap: .3rem;
+  margin-block: 1rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: .6rem;
+  background: var(--accent-bg);
+  overflow-wrap: anywhere;
+}
+#share-permissions .share-filter,
+#share-permissions-publications ul.publication-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  padding: 0;
+  gap: .75rem;
+  margin: 1rem 0;
+  list-style: none;
+}
+#share-permissions .share-filter :is(input, select) {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+}
+#share-permissions-publications .publication-rules li {
+  background: var(--rail);
+  border-radius: .6rem;
+  margin: 0;
+  padding: .8rem 1rem;
+}
+#share-permissions-publications .publication-rules div { margin-block: .35rem; }

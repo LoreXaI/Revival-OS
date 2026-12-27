@@ -24,6 +24,8 @@
   const save = find("save");
   const reload = find("reload");
   const pathInput = find("path");
+  const person = find("person");
+  const people = new Map();
   const modes = new Map([["read-only", "Sola lettura"], ["read-write", "Lettura e scrittura"]]);
   const permissions = new Map([
     ["", "Nessun accesso diretto"],
@@ -202,6 +204,11 @@
   function updateControls() {
     const unavailable = !state || Boolean(loading) || saving || needsReload;
     updatePrivateControls(unavailable || editor.open || !active);
+    person.disabled = unavailable || !people.size;
+    if (needsReload && person.value) {
+      person.value = "";
+      find("publications").replaceChildren(node("p", "Ricarica i permessi per aggiornare le regole."));
+    }
     add.disabled = unavailable;
     primary.disabled = unavailable;
     find("group-fields").disabled = Boolean(operation?.remove || (operation?.primary && !groupPrimary.checked));
@@ -396,10 +403,71 @@
       `Export NFS verificato · ${client} · ${mode}` : "Stato dell’export NFS sconosciuto";
   }
 
+  function listPeople(accounts, access) {
+    const previous = person.value;
+    people.clear();
+    person.replaceChildren(option("", "Tutte le regole"));
+    if (accounts?.published === true && Array.isArray(accounts.users)) {
+      for (const user of accounts.users) {
+        if (typeof user?.name === "string" && user.name && Number.isSafeInteger(user.uid))
+          people.set(user.name, {user});
+      }
+    }
+    if (Array.isArray(access?.users)) {
+      for (const grant of access.users) {
+        if (typeof grant?.name !== "string" || !grant.name) continue;
+        const entry = people.get(grant.name) ?? {};
+        if (entry.grant || (entry.user && (grant.linked !== true || grant.uid !== entry.user.uid)))
+          entry.conflict = true;
+        entry.grant = grant;
+        people.set(grant.name, entry);
+      }
+    }
+    for (const name of [...people.keys()].sort()) person.append(option(name, name));
+    if (people.has(previous)) person.value = previous;
+  }
+
+  function personRules({user, grant, conflict}) {
+    const current = Array.isArray(individual?.users) && individual.revision && individual.revision === state.access_revision &&
+      individual.share === state.legacy.name;
+    if (!current || conflict || (grant?.linked && !user))
+      return {note: "Identità o revisione da verificare. Ricarica i permessi."};
+    if (!grant) return {note: "Nessun account Samba collegato a questo utente Linux."};
+    if (grant.linked && (grant.syncing !== false || user.password_configured !== true))
+      return {note: grant.syncing ? "Account Samba in sincronizzazione." : "Password Linux bloccata o non verificata."};
+    const groups = new Map();
+    if (grant.linked) {
+      for (const {gid, name} of state.groups) {
+        const members = memberRights?.get(gid);
+        if (members?.name !== name) return {note: "Elenco dei gruppi cambiato. Ricarica i permessi."};
+        if (members.linked.includes(user.name)) groups.set(gid, name);
+      }
+    }
+    return {grant, groups, note: !grant.linked ? "Account solo Samba." :
+      groups.size ? "Gruppi Linux nelle condivisioni · " + [...groups.values()].join(", ") :
+        "Nessun gruppo di condivisione associato."};
+  }
+
+  function personGrant(share, profile, main) {
+    if (!profile.grant) return "Regole personali non verificabili";
+    const {grant, groups} = profile;
+    const matches = share.groups === null
+      ? [permissions.has(grant.permission) && grant.permission ? "Regola individuale · " + permissions.get(grant.permission) : ""]
+      : share.groups.filter(rule => groups.get(rule.gid) === rule.name)
+        .map(rule => rule.name + " · " + permissions.get(rule.permission));
+    const text = matches.join(", ") || "Nessuna regola associata";
+    if (!main) return text;
+    const primary = permissions.get(grant.primary_permission) ??
+      (grant.primary_permission === "none" ? "Nessun permesso" : "Non disponibile");
+    if (share.groups === null && ["read", "write"].includes(grant.permission) &&
+        grant.permission === grant.primary_permission) return text;
+    return text + " · Permesso principale riportato dal NAS · " + primary;
+  }
+
   function renderPublications() {
     const panel = find("publications");
     panel.replaceChildren();
-    if (!active || !state) return;
+    if (!active || !state || loading || needsReload) return;
     const directory = pathInput.value || ".";
     if (directory !== "." && !validDirectory(directory)) {
       panel.append(node("p", "Inserisci un percorso relativo valido.", "field-hint"));
@@ -408,15 +476,23 @@
     const mount = state.mount === "unmounted" ? "Smontato" : modes.get(state.mount) ?? "Stato sconosciuto";
     const samba = state.samba === "stopped" ? "Fermo" : modes.get(state.samba) ?? "Stato sconosciuto";
     panel.append(node("p", `Volume dati · ${mount}`), node("p", `Servizio SMB · ${samba}`));
+    const selected = people.get(person.value);
+    const profile = selected && personRules(selected);
+    if (profile) {
+      const summary = node("div", undefined, "person-summary");
+      summary.append(node("strong", person.value), node("span", profile.note),
+        node("small", "I permessi del filesystem, SFTP ed Esplora file vanno verificati separatamente.", "field-hint"));
+      panel.prepend(summary);
+    }
     const shares = [{...state.legacy, groups: state.primary_groups}, ...state.shares];
-    const list = node("ul");
+    const list = node("ul", undefined, "publication-rules");
     for (const share of shares) {
       if (!covers(share.directory, directory)) continue;
       const via = share.directory === directory ? "Diretta" :
         "Tramite " + (share.directory === "." ? "la radice del volume" : share.directory);
       const protection = encryptionLabels.get(share.encryption ?? "required").toLowerCase();
       const item = node("li");
-      item.append(node("strong", `${share.name} · ${via}`), node("div", configuredGrants(share)),
+      item.append(node("strong", `${share.name} · ${via}`), node("div", profile ? personGrant(share, profile, share === shares[0]) : configuredGrants(share)),
         node("small", `Cifratura ${protection}`, "field-hint"));
       list.append(item);
     }
@@ -490,6 +566,7 @@
     loading?.abort();
     const request = new AbortController();
     loading = request;
+    find("publications").replaceChildren();
     updateControls();
     notice(status, "Lettura delle condivisioni…");
     const get = path => window.revivalDashboard.request(path, undefined, request.signal);
@@ -502,6 +579,7 @@
       if (loading !== request) return;
       memberRights = accountRights(accounts, access);
       individual = access;
+      listPeople(accounts, access);
       needsReload = false;
       notice(status, "");
       return true;
@@ -510,6 +588,7 @@
       state = undefined;
       memberRights = undefined;
       individual = undefined;
+      listPeople();
       notice(status, errors[error.message] ?? error.message, true);
       return false;
     } finally {
@@ -759,6 +838,7 @@
   cancel.addEventListener("click", () => editor.close());
   reload.addEventListener("click", load);
   pathInput.addEventListener("input", renderPublications);
+  person.addEventListener("input", renderPublications);
   add.addEventListener("click", () => openEditor(-1, false, add));
   primary.addEventListener("click", () => openEditor(-1, false, primary, true));
   browse.addEventListener("click", () => {
@@ -791,6 +871,8 @@
       loading = undefined;
       renderPrivate();
       individual = undefined;
+      memberRights = undefined;
+      listPeople();
       pathInput.value = "";
       find("publications").replaceChildren();
       find("impact").textContent = "";
