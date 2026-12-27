@@ -51,3 +51,12 @@ Dalla radice QK-01, con le cartelle private delle sessioni storiche 81d e 86. Il
 python3 -B -m eth06.f6_smb.replay92 "$ARCHIVE_81D" "$ARCHIVE_86_SMB"
 python3 -B -m unittest eth06.f6_smb.test_delivery92 eth06.f6_smb.test_limit
 ```
+
+[physical92](physical92.py) riproduce il confronto Direct120 dal registro di B. Per ogni tentativo conserva l'identificativo effettivo, l'impronta del manifesto e la posizione prevista. Una finestra interrotta rimane nel registro con la fase e il numero di record disponibili, anche se il file è integro. La posizione avanza soltanto dopo un esito ammesso sullo stesso avvio. Il confronto appaiato rimane assente nelle serie incomplete.
+
+```bash
+python3 -B -m eth06.f6_smb.physical92 "$ARCHIVIO_B" "$REGISTRO_JSON"
+python3 -B -m unittest eth06.f6_smb.test_physical92
+```
+
+Per interpretare la diversa frequenza delle consegne, il replay ricava anche i tempi per raggiungere gli stessi confini di 8 MiB dalle consegne originali, senza interpolazione. Il primo intervallo comprende l'avvio del GET. La coda da 1 MiB resta separata. Questo confronto descrittivo aiuta a distinguere la continuità percepita dalla capacità di servire lo stesso volume. Le due differenze appaiate restano quelle previste.
