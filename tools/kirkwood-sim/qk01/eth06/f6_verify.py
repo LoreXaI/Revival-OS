@@ -10,6 +10,10 @@ from .t0_85.reduce85 import SEAL
 
 
 def verify(folder):
+    from . import f6_native_check, f6_batches
+    f6_native_check.check((folder/'native.json').read_bytes())
+    require(f6_batches.join(folder) == json.loads((folder/'batches.json').read_bytes()), 'batch replay')
+
     def get(name):
         return json.loads((folder/(name+'.json')).read_bytes())
 

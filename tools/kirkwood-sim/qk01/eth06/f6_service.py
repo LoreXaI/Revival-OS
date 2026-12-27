@@ -15,7 +15,7 @@ INPUTS = {k: services.SOURCES[k] for k in (
     'turn83-v1/limits', 'turn83-v1/qd83', 'turn84-v1/qd84', 'stock-h3-v1/results')}
 PATCH = {1024:'fc98e1ea6fbe5a4a2c9a13636c1686ef55bb4f2f6054461c1fbe3f233de71dae',
          256:'eb8dcff07b14e9298cb2aa9e176cfecdf8b4f21b162f752bce824ffda4ca7af8'}
-CAPS = (256, 512, 832, 1024, 1792, 2048, 4096, 8192)
+CAPS = (256, 512, 832, 960, 1024, 1792, 1920, 2048, 4096, 8192)
 
 
 def read(name):
