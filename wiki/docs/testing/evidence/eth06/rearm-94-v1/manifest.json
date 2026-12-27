@@ -1,0 +1,28 @@
+{
+  "attachments": {
+    "ports.json": "f5669b296935a4fd71cf2ea0db4b5cf2ae3e2516d1861322b40e60578e46dbbc"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "a2d2830e3b07235398482388a6e8d6e8dd0abca0",
+  "conditions": "Kirkwood TS-419P+, same 91 R4 boot after 52 positions, P4, no storage I/O, GE0 and GE1 RX/RX, 100/100, 16 MiB per port at 2 MiB/s, 64 KiB writes, MTU 1500, MSS 1448. Cache and F2.5 disarmed. T0 capacity 256 per port, step 97. No replica.",
+  "limits": "Port-level totals include control traffic. No event timestamp for the unsampled omission, no time ordering or attribution to one socket. No change to prior exclusions, timing comparisons, validation, model fit or production.",
+  "private": {
+    "pathaudit94.py": "62d4683a50993bcbad09009af8ef677857e3baec7bdee1e0672c5e8b3cf41845",
+    "project94.py": "263d555b530482fc36e8de92bec83ffd4f1c5268d0828600322427a89281b607",
+    "rearm94.py": "8e36f2475e7ad273c2cc7e51d49aa262b99911e0efc8badb67d78204496d289c",
+    "rearm_gate94.py": "c43afd97548f93891e5f0fe30d4b4a3e4590dacdfcdbbf55085566709ef372ad",
+    "rearm_result94.py": "b12a5a5fe68810241a82bf3cae4c85676e41659874b70f954140c1741cc033b1"
+  },
+  "reproduce": [
+    "Verify SHA256SUMS.txt. For each port check bytes received and acknowledged, 16 strictly increasing milestones, zero lost T0 records, positive completion_denied and equality to f6.suppressed. Both ports must qualify to admit the joint diagnostic.",
+    "Raw replay requires private manifest and gate in ports.json. Verify both frozen witnesses identical, arm and freeze around both transfers, independent release and guards. Decode original poll headers, streams and witnesses with f6_driver/decode.py and the matching ifindex. For any sampled omission count those from first I/O until the last progress marker."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f25/sim/decoder/poll_decode.py": "b4da8853682ca9e7585e23aa6d61085d513be8b4071b00f5446e68453cdbca9a",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/decode.py": "89d843b50cfa249ca1e3b9e6c225001d38b48493ad1d206c2db52fca8e0cc67b",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/derive.py": "9b6088cc72fa116acbe81a20e3c6724f32410a8660adec5444a86158d16d8283"
+  },
+  "topic": "eth06",
+  "units": "Counter deltas within capture. Per socket bytes and ns. Progress offsets from NAS receiver start in ns at 1 MiB increments. Overlap is a fraction. Later progress is null if no suppressed write was sampled.",
+  "version": "rearm-94-v1"
+}

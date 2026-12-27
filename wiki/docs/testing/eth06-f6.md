@@ -1,5 +1,7 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
+[Riarmo NAPI simultaneo a 100/100](#il-riarmo-condizionale-e-stato-esercitato-su-entrambe-le-porte)
+
 [Cache SKB e confronti fra le due porte](#cosa-cambia-nella-cache-sul-kirkwood)
 
 [Validazione indipendente del modello IRQ e NAPI](#quanto-migliora-la-previsione-di-irq-e-poll)
@@ -166,6 +168,21 @@ R1 e il percorso di riciclo entrano in funzione in entrambi i versi. Nella 51 e 
 Il confronto fisico fra HTTP e NFS a domanda equivalente e quello SMB con HTTPS a ruoli scambiati restano scoperti. La precedente verifica di convivenza F4.3 usava una sola disposizione. La copia Windows da 4 GB e la copia Linux da 4.097 MiB bloccata da SD1 richiedono riscontri distinti. Restano validi i [38 obiettivi](eth06-coverage.md). Nessun selettore diagnostico entra nella candidata.
 
 [SHA256SUMS.txt](evidence/eth06/char-94-v1/SHA256SUMS.txt) · [comparisons.json](evidence/eth06/char-94-v1/comparisons.json) · [cost.json](evidence/eth06/char-94-v1/cost.json) · [counts.json](evidence/eth06/char-94-v1/counts.json) · [flows.json](evidence/eth06/char-94-v1/flows.json) · [manifest.json](evidence/eth06/char-94-v1/manifest.json) · [receipts.json](evidence/eth06/char-94-v1/receipts.json) · [sockets.json](evidence/eth06/char-94-v1/sockets.json)
+
+## Il riarmo condizionale è stato esercitato su entrambe le porte?
+
+**Solo su GE0 si è verificata la condizione che evita la scrittura.** Nella prova condizionale 100/100 prevista dal [piano di confronto](#quali-prove-possono-cambiare-la-decisione) le due porte hanno ricevuto in parallelo 16 MiB ciascuna a 2 MiB/s, con sovrapposizione del 99,984%. La prova è distinta dalle 52 posizioni e dalla validazione. Non sostituisce le finestre 49 e 50 escluse. Sullo stesso avvio la cache diagnostica e F2.5 erano disattivate. T0 era attivo su entrambe le porte.
+
+| Porta | Poll totali | Campioni T0 | Completamenti negati | Riarmi omessi | MiB ricevuti e confermati |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GE0 | 1.372 | 15 | 1 | 1 | 16 |
+| GE1 | 946 | 10 | 0 | 0 | 16 |
+
+Le due letture dei contatori congelati sono identiche. Il [ramo del driver](https://github.com/LoreXaI/Revival-OS/blob/a2d2830e3b07235398482388a6e8d6e8dd0abca0/tools/kirkwood-sim/qk01/eth06/f6_driver/derive.py#L96-L108) incrementa il contatore quando salta la scrittura della maschera. Entrambi i flussi hanno raggiunto in ordine tutti i 16 traguardi da 1 MiB. La porta GE0 soddisfa il criterio di esercizio e progresso nella finestra. Su GE1 manca un rifiuto naturale. **L'esito congiunto resta aperto.**
+
+Nessuna perdita di campioni. Al passo 97 l'unica omissione non ricade nei 15 poll registrati su GE0. I contatori comprendono anche il traffico di controllo. Manca quindi l'istante dell'evento necessario per dimostrare la successione fra omissione e progresso dello specifico socket. La diagnostica non misura un beneficio prestazionale. B ha verificato il ritorno a 000/000, il disarmo, la chiusura del collegamento temporaneo GE1 e l'assenza di I/O e risvegli. Nessuna replica, ricalibrazione o integrazione del selettore in P4.
+
+[SHA256SUMS.txt](evidence/eth06/rearm-94-v1/SHA256SUMS.txt) · [manifest.json](evidence/eth06/rearm-94-v1/manifest.json) · [ports.json](evidence/eth06/rearm-94-v1/ports.json)
 
 ## Quanto migliora la previsione di IRQ e poll?
 
