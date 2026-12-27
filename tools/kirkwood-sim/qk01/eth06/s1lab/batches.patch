@@ -1,0 +1,196 @@
+--- a/buildroot/full-system/samba-s1/tx.c
++++ b/buildroot/full-system/samba-s1/tx.c
+@@ -16,6 +16,13 @@
+ #include <unistd.h>
+ #include "format.h"
+ 
++#ifndef OFFLINE_CHECKS
++#error "Only for the offline QK fixture"
++#endif
++enum layout { DIRECT, SPLIT144, IOV, IOV_FIRST128 };
++/* Frozen before each fixture and unchanged until its workers join. */
++static struct { enum layout layout; size_t batch; } lab;
++
+ struct workspace {
+     uint8_t chain[BLOCK], tag[BLOCK];
+     uint8_t blocks[];
+@@ -152,7 +159,8 @@
+  * Supply the CBC IV explicitly on every lot, including the initial zero IV.
+  * No MSG_MORE, output published by the transport only into private scratch. */
+ static bool afalg(struct tx *t, struct cipher_pair *p, const uint8_t *input, uint8_t *blocks, size_t bytes,
+-                  const uint8_t *iv, size_t tx_size, size_t rx_size)
++                  const uint8_t *iv, size_t tx_size, size_t rx_size,
++                  struct iovec *scatter)
+ {
+     enum { IV_DATA = sizeof(struct af_alg_iv) + BLOCK };
+     union {
+@@ -161,7 +169,8 @@
+     } control = {0};
+     struct iovec data = {(void *)input, tx_size}; /* sendmsg only, never recv */
+     struct msghdr request = {
+-        .msg_iov = &data, .msg_iovlen = 1, .msg_control = control.bytes,
++        .msg_iov = scatter ? scatter : &data, .msg_iovlen = scatter ? 4 : 1,
++        .msg_control = control.bytes,
+         .msg_controllen = CMSG_SPACE(sizeof(uint32_t)) + (iv ? CMSG_SPACE(IV_DATA) : 0),
+     };
+     struct cmsghdr *h = CMSG_FIRSTHDR(&request);
+@@ -206,8 +215,9 @@
+     return ok;
+ }
+ 
+-static bool encrypt_blocks(struct tx *t, struct cipher_pair *p,
+-                           struct workspace *w, const uint8_t *input, size_t n, bool cbc)
++static bool encrypt_lot(struct tx *t, struct cipher_pair *p,
++                        struct workspace *w, const uint8_t *input, size_t n, bool cbc,
++                        struct iovec *scatter)
+ {
+     if (!n || n % BLOCK || n > t->batch || atomic_load(&t->gate) != PENDING)
+         return false;
+@@ -221,13 +231,38 @@
+         tx_size -= BLOCK;
+     if (t->test && t->test->short_receive == op)
+         rx_size -= BLOCK;
++    if (scatter) {
++        if (!cbc || s->cbc || scatter[3].iov_len < n - tx_size)
++            return false;
++        /* Fault injection shortens only the temporary descriptor. */
++        scatter[3].iov_len -= n - tx_size;
++    }
++    if (cbc && !s->cbc)
++        s->first_iov = scatter ? 4 : 1;
+     if (t->provider == NETTLE_FIXTURE) {
+         if (tx_size != n)
+             return false;
+         if (cbc) {
+             uint8_t iv[BLOCK];
+             memcpy(iv, w->chain, BLOCK);
+-            cbc_aes128_encrypt(&p->fixture, iv, rx_size, w->blocks, input);
++            if (scatter) {
++                /* No AF_ALG in the Nettle control. Preserve the same CBC chain
++                 * across whole-block spans of this one logical request. */
++                size_t used = 0;
++                for (unsigned i = 0; i < 4 && used < rx_size; ++i) {
++                    size_t k = scatter[i].iov_len;
++                    if (k > rx_size - used)
++                        k = rx_size - used;
++                    cbc_aes128_encrypt(&p->fixture, iv, k, w->blocks + used, scatter[i].iov_base);
++                    used += k;
++                }
++                if (used != rx_size) {
++                    explicit_bzero(iv, sizeof(iv));
++                    return false;
++                }
++            } else {
++                cbc_aes128_encrypt(&p->fixture, iv, rx_size, w->blocks, input);
++            }
+             explicit_bzero(iv, sizeof(iv));
+         } else {
+             aes128_encrypt(&p->fixture, rx_size, w->blocks, w->blocks);
+@@ -237,7 +272,7 @@
+     } else
+ #endif
+     if (!afalg(t, p, input, w->blocks, n, cbc ? w->chain : NULL,
+-                      tx_size, rx_size))
++                      tx_size, rx_size, scatter))
+         return false;
+     if (cbc) {
+         if (!s->cbc)
+@@ -262,6 +297,12 @@
+     return atomic_load(&t->gate) == PENDING;
+ }
+ 
++static bool encrypt_blocks(struct tx *t, struct cipher_pair *p, struct workspace *w,
++                           const uint8_t *input, size_t n, bool cbc)
++{
++    return encrypt_lot(t, p, w, input, n, cbc, NULL);
++}
++
+ /* Exact vector sum prevalidated. First pass gathers only the current CBC
+  * lot. Second pass consumes generated stream bytes directly in-place. */
+ struct cursor { size_t i, offset; };
+@@ -298,14 +339,31 @@
+     prefix(w->blocks, nonce, aad, t->length);
+     size_t used = PREFIX, left = t->length;
+     do {
+-        size_t n = left < t->batch - used ? left : t->batch - used;
++        size_t cap = lab.layout == IOV_FIRST128 && !used ? 131072 : t->batch;
++        bool first = used && t->length > 131072 && t->count == 3 &&
++                     t->v[0].iov_len == 64 && t->v[1].iov_len == 16;
++        if (first && lab.layout == SPLIT144)
++            cap = PREFIX + 80;
++        size_t n = left < cap - used ? left : cap - used;
++        struct iovec scatter[4], *spans = NULL;
+         /* Disjoint vectors, held exclusively by the caller until return.
+          * Borrow only a whole payload span through the synchronous send.
+          * Keep prefix, padding and all output private. */
+         const uint8_t *input = w->blocks;
+-        if (!used && n % BLOCK == 0 && t->length > 131072 && t->count == 3 &&
++        if (first && (lab.layout == IOV || lab.layout == IOV_FIRST128) &&
++            n > 80 && n % BLOCK == 0 && n - 80 <= t->v[2].iov_len) {
++            scatter[0] = (struct iovec){w->blocks, PREFIX};
++            scatter[1] = t->v[0];
++            scatter[2] = t->v[1];
++            scatter[3] = (struct iovec){t->v[2].iov_base, n - 80};
++            spans = scatter;
++            t->stats.borrowed += n;
++            c.i = 2;
++            c.offset = n - 80;
++        } else if (!used && n % BLOCK == 0 && t->length > 131072 && t->count == 3 &&
+             c.i == 2 && c.offset < t->v[2].iov_len && n <= t->v[2].iov_len - c.offset) {
+             input = (const uint8_t *)t->v[2].iov_base + c.offset;
++            t->stats.borrowed += n;
+             c.offset += n;
+             if (c.offset == t->v[2].iov_len) {
+                 ++c.i;
+@@ -317,7 +375,7 @@
+         used += n;
+         /* The prefix and every non-final lot are whole blocks. */
+         memset(w->blocks + used, 0, block_round(used) - used);
+-        if (!encrypt_blocks(t, p, w, input, block_round(used), true))
++        if (!encrypt_lot(t, p, w, input, block_round(used), true, spans))
+             return false;
+         used = 0;
+         left -= n;
+@@ -332,7 +390,8 @@
+     struct cursor c = {0};
+     size_t first = 0, used = BLOCK, left = t->length;
+     do {
+-        size_t n = left < t->batch - used ? left : t->batch - used;
++        size_t cap = lab.layout == IOV_FIRST128 ? (first ? 131072 : 131168) : t->batch;
++        size_t n = left < cap - used ? left : cap - used;
+         size_t bytes = used + block_round(n);
+         counters(w->blocks, nonce, first, bytes);
+         if (!encrypt_blocks(t, p, w, w->blocks, bytes, false))
+@@ -414,7 +473,8 @@
+ {
+     if (atomic_load(&t->gate) != PENDING)
+         return DISCARD;
+-    if (t->batch != BATCH)
++    if (t->batch != lab.batch || t->batch < BATCH || t->batch > 135168 ||
++        t->batch % BLOCK || (lab.layout == IOV_FIRST128 && t->batch != 131216))
+         return resolve(t, DECLINE, NULL);
+ #ifdef OFFLINE_CHECKS
+     if (t->test && t->test->no_memory)
+--- a/buildroot/full-system/samba-s1/tx.h
++++ b/buildroot/full-system/samba-s1/tx.h
+@@ -17,6 +17,9 @@
+ enum gate { PENDING, CANCELLED, DECIDED, PUBLISHED };
+ 
+ struct counters {
++#ifdef OFFLINE_CHECKS
++    size_t first_iov, borrowed;
++#endif
+     size_t cbc, ecb, cbc_bytes, ecb_bytes, largest, gathered, xored;
+     size_t first_cbc, first_ecb, last_cbc, last_ecb;
+     size_t setup, accepts, sends, receives, closes, wipe;
+--- a/tools/smb-s1/test.c
++++ b/tools/smb-s1/test.c
+@@ -367,7 +367,7 @@
+     rendezvous(&gate);
+     for (int i = 0; i < 2; ++i)
+         CHECK(!pthread_join(threads[i], NULL));
+-    CHECK(f[0].result == DISCARD && f[0].tx.stats.xored == batch - BLOCK);
++    CHECK(f[0].result == DISCARD && f[0].tx.stats.xored == (lab.layout == IOV_FIRST128 ? 131168 : batch) - BLOCK);
+     discarded(&f[0].tx);
+     CHECK(f[1].result == SEALED);
+     CHECK(atomic_load(&f[1].tx.gate) == PUBLISHED);
