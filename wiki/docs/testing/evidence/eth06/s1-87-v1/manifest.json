@@ -1,0 +1,49 @@
+{
+  "attachments": {
+    "arm-faults.csv": "5e74e485bdd85af5c0ac9c75dfab073cad74e9515646cb32d471188cf70f4f1d",
+    "arm.csv": "eff204d9b0c8e888453c8c31863299f15f602abe068dcff74fec1aa2e87073f3",
+    "continuity.json": "1c61ea46389f2ebfeddc052768a9de927423e9047b754eab87fba1595d7f1767",
+    "cpu.json": "7866bae61a94b24d499c617242d307834df819e89103678703e4bff2d57af731",
+    "elapsed.csv": "56fc96ff647d24093ab2b0c748b4680b75653cdb56e11546e27ab34314159a5a",
+    "h3.json": "1d099a4e8ef519509554b6da861b51927d2d5fad978585a808185526f9fc0d58",
+    "layouts.json": "1be8de714c88462aeda5298e789718ca9d25201abb8286bf6172533f61a01e4c",
+    "ops-faults.csv": "8e5d0cc890040ab48c05ce77cc1d75f522f979c1310fa9ae8d0a2f51678b99d0",
+    "ops.csv": "529536a60649795da7e601cecc7c7924ef974c87eb4caf2f2ae405c4b14e2eed",
+    "pressure.csv": "ce07f41ad8c4643e344c4735409e1f15fe57003021162b43c2e3ed170cf95858"
+  },
+  "campaign": "ETH-06 F6 / S1 Direct, lotto 87",
+  "code": "d50332f323bd3ad133a4b836c3057dd5ee07b029",
+  "fit_allowed": false,
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "origin": "offline, host x86_64 AF_ALG AES-NI and Nettle, qemu-arm -cpu arm926, H3 static and simulated",
+  "physical_run": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 with wiki evidence, python3 -B -m eth06.f6_layout",
+    "python3 -B -m unittest eth06.test_f6_layout",
+    "Fresh fixtures: bash eth06/s1lab/run.sh NEW; F6_CPU=N bash eth06/f6_cost.sh NEW NEW_CLOCK. Requires SMB lab, times not deterministic."
+  ],
+  "scope": "19 layouts x 4 SMB sizes, 6 timed rounds x 2 offsets. No live client, kernel change or validation reuse.",
+  "sources": {
+    "MEM02": "qk01/mem-v1, immutable CopyTable controls and geometry. No kernel copy timings.",
+    "S1": "8caabe228351774008f58f93c66f67821f08e9f4 + MEM-02 Direct + MEM-03 both, pinned in s1lab/run.sh",
+    "fixture_inputs_sha256": {
+      "buildroot/full-system/samba-s1/tx.c": "be41fbeea39fd04032d08e4e3e7cec90239f12a06e294cd9e3c24181b2c8b3c7",
+      "buildroot/full-system/samba-s1/tx.h": "3f952c5db7cd289ad392046bbd9499bc090ca02be24bbeabc502c172654b87c7",
+      "tools/smb-s1/test.c": "2c700b1f06a8be1047ae4e25bd5c1341daf70ed7730d059875f0eff0f6af3818"
+    },
+    "historical": "138d4fc84636ec1a53ae347e3f36a475d4835ae0 docs/evidence/v1.91-rc1/smb-close-backend.md",
+    "kernel": "H3 6.12.119 and P4, build and module digests in h3.json. Independent static inventory requires private artifacts.",
+    "private_manifests_sha256": {
+      "cpu1": "fabda3c7cb7d784bcb0ed7a4e32155592d2425c70c2322a43904f9a50b79f3e4",
+      "fixture/full": "de317421a55bc1519d9295776952949c00fac9c621f3dedaddee7242c86df268",
+      "kernel": "15892d7bd44e340e85a2ed597fa20301d24eea3a8165f3e94283f8de05cc31c0"
+    },
+    "reference": "c312f8136564aa92c52400ec330c4d28f564c909",
+    "tx_base_sha256": "e86e49428ae46003c5054bfeca146993f108cfdcf442985b7149d443cacc924f"
+  },
+  "topic": "eth06",
+  "transform": "arm.csv Nettle on ARM matches native Nettle. ops.csv host AF_ALG matches ARM ABI on host AF_ALG. Faults paired likewise. pressure.csv on PC. elapsed.csv includes all 912 trials. Each duplicate retained privately once per execution. Replay generates layouts, cpu and continuity from fixed inputs.",
+  "units": "B, KiB, MiB. Thread CPU and monotonic wall ns within tx_read. Counts per READ in CSV, per file in layouts.cases.",
+  "version": "s1-87-v1"
+}

@@ -14,6 +14,14 @@
 
 La [graduatoria motivata](eth06-f6.md) propone 1 MiB come primo limite di lettura da qualificare. Confronta 960 e 1.920 KiB con i tagli binari sullo stesso oggetto. La verifica del blocco 189 distingue la reazione del ricevitore al duplicato dalla programmazione della sonda del mittente. Il turno 85 conserva il proprio esito di validazione.
 
+Il [lotto 87](eth06-f6.md#quale-lotto-interno-conviene-a-s1-direct) confronta la geometria inversa con READ standard, separa raccolta Samba, costo AF_ALG e TDMA e mantiene fra gli obiettivi gli [arresti del trasferimento da 4 GB](eth06-f6.md#come-verificare-gli-arresti-della-copia-windows-da-4-gb). Risultati offline, nessuna selezione definitiva.
+
+- **S1 e integrità** · [arm.csv](evidence/eth06/s1-87-v1/arm.csv) · [ops.csv](evidence/eth06/s1-87-v1/ops.csv) · [arm-faults.csv](evidence/eth06/s1-87-v1/arm-faults.csv) · [ops-faults.csv](evidence/eth06/s1-87-v1/ops-faults.csv) · [pressure.csv](evidence/eth06/s1-87-v1/pressure.csv)
+- **H3, CPU e scenari** · [h3.json](evidence/eth06/s1-87-v1/h3.json) · [layouts.json](evidence/eth06/s1-87-v1/layouts.json) · [elapsed.csv](evidence/eth06/s1-87-v1/elapsed.csv) · [cpu.json](evidence/eth06/s1-87-v1/cpu.json) · [continuity.json](evidence/eth06/s1-87-v1/continuity.json)
+- **Riproduzione S1** · [manifest.json](evidence/eth06/s1-87-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/s1-87-v1/SHA256SUMS.txt)
+
+Per il lotto 86 restano disponibili gli ingressi precedenti.
+
 - **Client SMB e S1** · [smb.json](evidence/eth06/f6-86-v1/smb.json) · [smb-report.json](evidence/eth06/f6-86-v1/smb-report.json) · [s1-arm.csv](evidence/eth06/f6-86-v1/s1-arm.csv) · [s1-host.csv](evidence/eth06/f6-86-v1/s1-host.csv) · [batches.json](evidence/eth06/f6-86-v1/batches.json) · [services.json](evidence/eth06/f6-86-v1/services.json)
 - **Riscontri TCP** · [pc.json](evidence/eth06/f6-86-v1/pc.json) · [pc-after.json](evidence/eth06/f6-86-v1/pc-after.json) · [block189.json](evidence/eth06/f6-86-v1/block189.json) · [ack-counters.json](evidence/eth06/f6-86-v1/ack-counters.json) · [history.json](evidence/eth06/f6-86-v1/history.json) · [envelope.json](evidence/eth06/f6-86-v1/envelope.json)
 - **Stack ARM926** · [native.json](evidence/eth06/f6-86-v1/native.json) · [guest.json](evidence/eth06/f6-86-v1/guest.json) · [guest-history.json](evidence/eth06/f6-86-v1/guest-history.json)

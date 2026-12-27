@@ -6,6 +6,8 @@
 
 Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.119. Le prove aggiunte sono offline. Le osservazioni del turno 85 spiegano fenomeni già registrati e restano fuori dalla graduatoria, dalle soglie e dalla taratura. I confronti F5 conservano le 14 finestre ammesse su 17 di una sola sessione di validazione. Calibrazione e riserva richiedono dati distinti.
 
+Per ridurre le copie valutare [i lotti di S1 Direct](#quale-lotto-interno-conviene-a-s1-direct) separatamente dalla READ. Resta aperto il [caso Windows da 4 GB](#come-verificare-gli-arresti-della-copia-windows-da-4-gb).
+
 ## Quanto conta la dimensione delle READ?
 
 Il client Linux ha negoziato i cinque limiti richiesti e ha emesso tutte le READ della dimensione prevista, compresa la coda. Dieci GET cifrati da 49 MiB, 490 MiB complessivi, con un solo albero SMB per GET e tutti i digest corretti. Un avvio QEMU ARM926 VersatilePB con 256 MiB, 8139cp e RAID1 ext4 sintetico in RAM. Sulla derivata P4 la prova ha usato il demone ordinario `/usr/sbin/smbd`, con ammissione RAID adattata alla fixture. La configurazione è stata ripristinata.
@@ -56,6 +58,105 @@ Con 1 e 2 MiB il **numero di lotti è identico** su questo file. A 2 MiB si evit
 [Fixture ARM](evidence/eth06/f6-86-v1/s1-arm.csv) · [AF_ALG sul PC](evidence/eth06/f6-86-v1/s1-host.csv) · [Costi per GET](evidence/eth06/f6-86-v1/batches.json) · [1.440 scenari di consegna](evidence/eth06/f6-86-v1/services.json)
 
 La griglia comprende dieci limiti, oggetti da 49 e 4.097 MiB, quattro velocità, gruppi di 1, 2 o 4 READ pubblicate insieme, tre costi fissi e due ipotesi di pausa iniziale. Il gruppo di pubblicazione è distinto dalla profondità. La copia lunga fisica rimane incompleta sotto SD1. La griglia non sostituisce il suo digest.
+
+## Quale lotto interno conviene a S1 Direct?
+
+**Provare il primo CBC multivettore a 120 KiB sullo stesso limite READ. Poi confrontare 132 KiB fissi.** Il primo intervento isola una raccolta evitabile in Samba. Il secondo riduce anche le operazioni, con più lavoro per singola richiesta nel kernel. Conservare una terza variante a 128 KiB per il confronto con READ da 8 MiB. L'ordine indica quali ipotesi verificare. Le misure CPU sul PC e le simulazioni non eleggono un vincitore su Kirkwood.
+
+Il [dossier del backend](https://github.com/LoreXaI/Revival-OS/blob/138d4fc84636ec1a53ae347e3f36a475d4835ae0/docs/evidence/v1.91-rc1/smb-close-backend.md) colloca il vecchio limite di 131.072 B nell'adattatore. Il percorso incrementale aveva superato la prova offline a 128 KiB. Sul Marvell il precedente riguarda 32 e 120 KiB. Il lotto 87 riparte dal sorgente Direct con riuso dei socket per fase. Il suo limite di ammissione per i piccoli messaggi resta indipendente dalla dimensione del lotto. Le varianti si applicano solo nella fixture.
+
+### Che cosa cambia nel messaggio?
+
+Per una READ intera di P byte nelle taglie considerate, il messaggio ha P + 80 B. La fase CBC elabora P + 144 B col prefisso di 64 B, quella ECB genera P + 96 B di blocchi contando il blocco iniziale di 16 B. I lotti non cambiano la dimensione richiesta dal client, i crediti, il tag o il momento di pubblicazione del messaggio.
+
+- **Direct** raccoglie nel primo CBC due intestazioni e parte del payload. A 120 KiB sono 80 + 122.736 B. Il resto usa il payload direttamente nelle condizioni già qualificate.
+- **split144** raccoglie le sole intestazioni. Il CBC prosegue dalla catena corrente sul primo byte del payload con lotti pieni. Con 128 KiB e 1 MiB di dati usa 1 + 8 CBC. L'ECB resta a 8 lotti pieni più 96 B.
+- **iov** passa a un unico `sendmsg` quattro vettori di 64, 64, 16 e lotto meno 144 B. Evita anche la raccolta delle intestazioni. L'ECB rimane contiguo. Il risultato torna nello spazio privato e i vettori restano stabili durante l'uso.
+- **first128** usa i quattro vettori e amplia solo il primo CBC a 131.216 B e il primo ECB a 131.168 B. Poi usa 128 KiB in entrambe le fasi. Su 1 MiB il profilo consuma esattamente 8 + 8 lotti senza ripetere il costo di una pagina parziale a ogni invio.
+
+| Lotto fisso in byte | READ 256 KiB | 1 MiB | 2 MiB | 8 MiB | Workspace in B |
+|---|---:|---:|---:|---:|---:|
+| 122.880 | 3 + 3 | 9 + 9 | 18 + 18 | 69 + 69 | 122.912 |
+| 130.560 | 3 + 3 | 9 + 9 | 17 + 17 | 65 + 65 | 130.592 |
+| 131.040 | 3 + 3 | 9 + 9 | 17 + 17 | 65 + 65 | 131.072 |
+| 131.072 | 3 + 3 | 9 + 9 | 17 + 17 | 65 + 65 | 131.104 |
+| 131.216 | 2 + 2 | 8 + 8 | 16 + 16 | 64 + 64 | 131.248 |
+| 135.168 | 2 + 2 | 8 + 8 | 16 + 16 | 63 + 63 | 135.200 |
+
+La tabella conta CBC + ECB per READ completa con Direct o iov. La [scansione di 769 larghezze per READ](evidence/eth06/s1-87-v1/layouts.json) da 120 a 132 KiB a passi di 16 B minimizza prima le richieste, poi le pagine di ingresso cumulative. A 8 MiB il primo minimo congiunto è 135.120 B. 132 KiB lo raggiunge ed è multiplo di pagina. 130.560 B corrispondono a 68 porzioni SRAM esatte e 131.040 B lasciano 32 B per catena e tag entro 128 KiB di workspace. Sono controlli di sensibilità.
+
+### Quanta copia rimane sul percorso reale?
+
+| 49 MiB, READ 1 MiB | Raccolta Samba in B | CBC + ECB | Chiamate¹ | Pagine TX | Nodi RX | Porzioni SRAM |
+|---|---:|---:|---:|---:|---:|---:|
+| Direct 120 KiB | 6.017.984 | 441 + 441 | 2.352 | 25.186 | 1.764 | 53.606 |
+| split144 a 128 KiB | 3.920 | 441 + 441 | 2.352 | 25.186 | 1.666–2.450 | 54.194 |
+| iov 120 KiB | 0 | 441 + 441 | 2.352 | 25.186 | 1.764 | 53.606 |
+| iov 128 KiB + 144 B fissi | 0 | 392 + 392 | 2.156 | 25.774 | 2.254–2.352 | 53.998 |
+| iov 132 KiB | 0 | 392 + 392 | 2.156 | 25.186 | 2.254 | 53.998 |
+| first128 | 0 | 392 + 392 | 2.156 | 25.186 | 1.666–2.352 | 54.096 |
+
+¹ Stessa contabilità del riferimento sopra. TX e RX nella tabella indicano ingresso e uscita di AF_ALG. Pagine e nodi sono cumulativi. Gli estremi usano un unico allineamento di uscita per la sequenza, senza sommare estremi incompatibili.
+
+**La copia interna vale 102.772.208 B per tutti e sei i casi.** In [Linux 6.12.119](https://github.com/gregkh/linux/blob/v6.12.119/crypto/af_alg.c#L969-L1056) ogni invio completo a coda vuota alloca pagine e vi copia i dati. Con iov 120 il modello conserva 25.186 chiamate a `memcpy_from_msg`, ma i tratti di memoria utente salgono da 25.186 a 25.333 per le tre frontiere aggiuntive nella prima pagina di ogni READ. Restano anche XOR in sede, generazione dei contatori e azzeramento del workspace. In [uscita](https://github.com/gregkh/linux/blob/v6.12.119/crypto/af_alg.c#L1192-L1250) il kernel vincola le pagine del buffer di destinazione con `extract_iter_to_sg`.
+
+In [MEM-02](evidence/qk01/mem-v1/geometry.json) il payload inizia a 56 modulo 64 in 7/7 campioni. Dopo il primo lotto Direct a 120 KiB o iov a 132 KiB la sorgente torna a 40. Con split144 a 128 KiB o first128 rimane a 56. Il passo fisso di 131.216 B la fa ruotare di 16. Questi residui non indicano la posizione entro pagina di `blocks`. I [controlli di copia](evidence/qk01/mem-v1/lines.json) a 4.096 B e offset 0→0 costano 8,00–8,09 µs di CPU per accesso su area estesa e 1,99 µs in riuso. Riguardano la libc. Mancano tempi equivalenti di copia dal processo al kernel e di manutenzione cache. Il replay mantiene separati i 409 lotti pieni della vecchia raccolta già evitata da Direct.
+
+### Capienza del figlio, DMA e interrupt
+
+Il [riscontro H3](evidence/eth06/s1-87-v1/h3.json) verifica le 12 sorgenti del manifesto storico, il DTB e le impronte di tre moduli nell'immagine P4. Il modulo skcipher aggiuntivo è presente anche se la configurazione base non lo seleziona. I simboli dei due default in vmlinux valgono entrambi 180.224 B, pari a 44 pagine da 4 KiB. Sul banco verificare entrambi i valori effettivi sul **socket figlio** per fase, il provider CBC ed ECB e le lunghezze restituite. Un bind generico riuscito non identifica il motore.
+
+| Lotto pieno | Pagine ingresso | Pagine uscita | Nodi uscita | Descrittori TDMA | Oggetti DMA utili in B |
+|---|---:|---:|---:|---:|---:|
+| 120 KiB | 30 | 30–31 | 2 | 313–315 | 18.208–18.272 |
+| 128 KiB | 32 | 32–33 | 2–3 | 335–338 | 19.552–19.648 |
+| 128 KiB + 144 B | 33 | 33–34 | 3 | 336–340 | 19.584–19.712 |
+| 132 KiB | 33 | 33–34 | 3 | 345–348 | 20.128–20.224 |
+
+Ogni nodo RX copre al massimo 16 pagine. Per iniziare un altro nodo deve rimanere almeno una pagina di quota. Con 32 pagine di quota e 128 KiB esatti il modello richiede una divisione interna per 4.095 posizioni su 4.096. Con 33 pagine di quota tutte le posizioni provate consentono la richiesta intera per tutti i lotti. Si addebitano i byte estratti anche quando si toccano 34 pagine. Un solo `recv` non garantisce una singola richiesta al motore.
+
+Il [driver](https://github.com/gregkh/linux/blob/v6.12.119/drivers/crypto/marvell/cesa/cipher.c#L315-L393) mappa due liste distinte per richiesta con i relativi unmap. A 1 MiB iov 132 porta i mapping cumulativi da 1.764 a 1.568. I dati utili trasferiti dal TDMA in entrambi i sensi restano 205.544.416 B, esclusi contesti, descrittori e cache. Con N byte e q = arrotondamento per eccesso di N/1.920, ogni verso si divide ai confini di SRAM e pagina, contando le coincidenze una volta. Si aggiungono 2q + 1 descrittori di controllo. Gli oggetti nominali occupano 32 B per descrittore più 128 B per porzione. Il modello assume SG senza fusione, DMA diretto e una richiesta sincrona per invio. Non sommare i picchi di CBC ed ECB o contare due volte il workspace vincolato.
+
+Su ARM non coerente si aggiungono pulizia della sorgente, invalidazione della destinazione e sincronizzazione al rilascio. Il [percorso L2 Feroceon](https://github.com/gregkh/linux/blob/v6.12.119/arch/arm/mm/cache-feroceon-l2.c#L83-L215) tratta a parte le linee parziali e limita a 1.024 B i gruppi entro pagina. A 120 KiB allineati, con L2 write-back, si modellano 120 intervalli di pulizia e 240 di invalidazione. L'interrupt di fine catena è distinto dalle porzioni SRAM. Il delta storico di 138 IRQ su 8 MiB è compatibile con 69 + 69 richieste. I 63 + 63 a 132 KiB restano un'ipotesi sui completamenti. Servono contatori reali per assegnare IRQ, sincronizzazioni e tempo CPU.
+
+### Quale percorso conserva le garanzie?
+
+La [fixture riproducibile](https://github.com/LoreXaI/Revival-OS/blob/d50332f323bd3ad133a4b836c3057dd5ee07b029/tools/kirkwood-sim/qk01/eth06/s1lab/README.md) verifica 19 profili × 4 taglie, **76/76** per percorso, testo cifrato completo e tag contro il riferimento CCM. Nettle nativo e ARM926 concordano. AF_ALG AES-NI nativo e binario ARM sotto QEMU user concordano usando entrambi il kernel del PC. Il guest completo di riferimento non espone il percorso skcipher richiesto. I precedenti GET ARM926 misurano il servizio standard. Nessuna delle nuove varianti ha servito un GET sul Marvell.
+
+- A 256 KiB si controllano anche decifratura e rifiuto di alterazioni a nonce, AAD, testo cifrato e tag. Per profilo si verificano due vettori noti, tre code non allineate, 19 rifiuti, un messaggio piccolo e sette interruzioni. Anche revoca e pubblicazione concorrente sono esercitate una volta per modalità.
+- [Errori dei socket](evidence/eth06/s1-87-v1/ops-faults.csv) e [57 prove di pressione e interruzione](evidence/eth06/s1-87-v1/pressure.csv) coprono le due accept, 38 interruzioni simulate su send o recv e 19 invii realmente corti con buffer ridotto a 8.192 B. Dopo il primo invio tentato, errore, interruzione o risultato corto ritirano il messaggio. Nessun nuovo invio dello stesso messaggio. Prima dell'invio, un rifiuto sicuro lascia i vettori intatti. Il ramo di delega a GnuTLS è verificato sul sorgente del ponte. Restano da provare il ripiego dal servizio reale e la pressione sulle allocazioni del target.
+- [912 rilevazioni](evidence/eth06/s1-87-v1/elapsed.csv) su PC Linux 7.0.0-56, thread vincolato a una CPU. Sei giri per ingresso a offset 0 e 56 nella pagina, tre rotazioni e ordine inverso. Clock monotono e CPU del thread delimitano `tx_read`. Verifica del risultato dopo il cronometro. La [riduzione appaiata](evidence/eth06/s1-87-v1/cpu.json) confronta stesso giro, READ e offset. Il conteggio dei segni assegna uguale peso alle celle. Non indica significatività o tempo sul NAS.
+
+| Differenza di CPU del primo rispetto al secondo | Primo più veloce | Mediana a 8 MiB, offset 0 | Mediana a 8 MiB, offset 56 |
+|---|---:|---:|---:|
+| iov 120 − Direct 120 | 24/48 | +74,3 µs | −54,0 µs |
+| iov 132 − iov 120 | 27/48 | +80,2 µs | +31,5 µs |
+| first128 − iov 132 | 30/48 | −109,5 µs | −23,5 µs |
+
+A 8 MiB first128 precede iov 132 in 11/12 confronti CPU, a 1 MiB in 5/12. Sui 49 MiB con READ da 8 MiB, iov 132 richiede 772 operazioni contro 784 di first128 e 846 di Direct 120. Il minimo numero di operazioni non coincide sempre col minor tempo CPU. First128 risparmia 3.952 B di workspace rispetto a iov 132, richiede la stessa quota prudente di 33 pagine e dipende maggiormente dalla posizione di uscita.
+
+### Quali alternative offre Linux?
+
+Il [riesame indipendente delle fonti e della graduatoria](https://github.com/LoreXaI/Revival-OS/blob/d50332f323bd3ad133a4b836c3057dd5ee07b029/tools/kirkwood-sim/qk01/eth06/s1lab/AF-ALG.md) distingue la [conversione a MSG_SPLICE_PAGES](https://github.com/torvalds/linux/commit/bf63e250c4b1f21696599e0ab7117f4429dcbdc0) dalla [successiva rimozione dell'ingresso senza copia](https://github.com/torvalds/linux/commit/ffdd2bc378953b525aca61902534e753f1f8e734) per skcipher e AEAD, recepita in [6.12.96](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.96). Stabilità e proprietà delle pagine condivise, modifiche concorrenti e complessità di mantenimento motivano il cambiamento. La sequenza vmsplice e splice conserva la copia interna su H3. Evitare di reintrodurre il percorso storico. Una proposta successiva richiederebbe memoria a proprietà esclusiva, durata garantita, revoca, contabilità e prove su interruzioni e pressione.
+
+**Rischio futuro separato.** La [restrizione dei provider AF_ALG](https://github.com/torvalds/linux/commit/7524070f26d8d347c26787dc297fb844baa26abf) nelle versioni successive può impedire il bind al CESA Marvell. Prima di migrare, verificare entrambe le selezioni esplicite, le prestazioni del percorso software e il comportamento del servizio quando il provider manca. La [documentazione Linux](https://docs.kernel.org/crypto/userspace-if.html) segnala la deprecazione. Sul trasporto, il sendfile ordinario di Samba non copre il messaggio cifrato e [MSG_ZEROCOPY TCP](https://docs.kernel.org/networking/msg_zerocopy.html) aggiunge vincoli di restituzione dei buffer. Nessuna di queste strade elimina la copia in ingresso ad AF_ALG su H3.
+
+## Come verificare gli arresti della copia Windows da 4 GB?
+
+**L'obiettivo F3.4 resta la continuità del singolo trasferimento che cominciava a fermarsi a intermittenza da circa metà file.** L'offset originale è sconosciuto. La metà di 4 GB decimali è diversa da 2 GiB. La replica prevista usa Linux. I [GET fisici interrotti sotto SD1](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) documentano veti dell'osservatore. Il prefisso da 3.520 MiB attraversa 2 GiB. Manca un GET completo e verificato da 4.097 MiB. Le pause di consegna fra READ, il mancato avanzamento su disco e il guasto riportato dall'utente richiedono riscontri distinti.
+
+Con READ di 1 MiB sul file lungo, iov 132 porta le chiamate previste da 196.656 a 180.268 ed evita 503.177.152 B di raccolta in Samba. Restano 8.593.015.024 B copiati in AF_ALG. Per il [modello di continuità](evidence/eth06/s1-87-v1/continuity.json) si è usato il riduttore della copia lunga con una sola READ in volo e consegna alla fine del messaggio. I 1.824 scenari coprono 19 profili, quattro limiti, 4/8/12/16 MiB/s e file da 49 e 4.097 MiB. Il controllo neutro esclude i costi marginali. La sensibilità ipotizza 2 ns per byte raccolto, 25 µs per richiesta e 50 ns per descrittore a fase di uscita 16. Solo sul file lungo si confrontano anche una quota CPU del 75% per il lavoro marginale con attesa di 100 ms alla prima READ oltre 2 GiB e un controllo separato con arresto iniettato di 5 s. Questi prezzi e arresti sono sintetici.
+
+| READ | Massimo senza consegna nei 19 profili, ms | p99 iov 132, ms | Minimi 1 s e 5 s iov 132, MiB/s |
+|---|---:|---:|---:|
+| 256 KiB | 121,057–121,473 | 21,057 | 10,5 e 11,6 |
+| 1 MiB | 184,227–184,644 | 84,227 | 10,0 e 11,6 |
+| 2 MiB | 268,454–268,912 | 168,454 | 10,0 e 11,6 |
+| 8 MiB | 773,747–774,462 | 673,747 | 8,0 e 11,2 |
+
+Qui la base è 12 MiB/s con quota e attesa condivise. Il lotto interno sposta il massimo di meno di 1 ms entro ciascuna READ. La granularità di consegna domina **sotto queste ipotesi**. A 8 MiB la metrica di recupero non osserva due secondi consecutivi al 90% della base per iov 132. La pubblicazione a blocchi può da sola impedire di soddisfare il criterio. Servono anche i tempi di ricezione e scrittura del client.
+
+Per la verifica Linux mantenere sorgente realmente allocata, un solo GET, SD1 coerente durante tutta la copia, stessa cifratura e digest completo. Registrare primo arresto per byte e tempo, attraversamenti di 2.000.000.000 B, 2 e 4 GiB, tempo di prima consegna, minimi, p99, massimo e recupero. Separare submit, ricezione, consegna ordinata, flush, controllo d'integrità e rientro. Confrontare prima a profondità osservata invariata, poi col client predefinito. Il [caso SMB e HTTPS su due porte](eth06.md#smb-e-https-procedono-insieme-sulle-due-porte-fisiche) e il caso DLNA durante completamento aMule restano controlli per la convivenza sul core condiviso. La quota sintetica non predice la CPU dei servizi, la contesa del RAID o il comportamento del lettore video. Nessuna diagnosi di overflow o di causa Windows da questi dati.
 
 ## Perché il mittente può sondare dopo circa 4 ms?
 
@@ -152,6 +253,8 @@ La priorità combina beneficio osservabile al client, CPU, latenza, rischi di co
 | Priorità | Intervento e beneficio | CPU e latenza | Correttezza, complessità e costo di qualifica |
 |---|---|---|---|
 | 1 | [Limite Samba di 1 MiB](evidence/eth06/turn84-v1/read-1024.patch) per il listener isolato. Migliore continuità predefinita fra i cinque tagli. | Più chiamate e copie di 8 MiB. CPU globale ignota. 2 MiB come alternativa di costo e 960 KiB di latenza a profondità uno. | Delta di configurazione reversibile, costo contenuto. A pari cifratura e digest verificare crediti, code finali, consumo totale, servizio concorrente e ripristino di 8 MiB. |
+| 1a | Nel ramo SMB, [iov 120](#quale-lotto-interno-conviene-a-s1-direct) contro Direct 120 alla stessa READ. | Elimina la raccolta. Segno CPU incerto. Nessuna attesa di rete rimossa per costruzione. | Costo medio. Garantire stabilità dei vettori, errori e autenticazione. Ripristinare il modulo di riferimento. |
+| 1b | iov 132 contro iov 120. A 8 MiB tenere anche first128 come controllo. | Meno chiamate, più nodi RX possibili. CPU e continuità da verificare insieme. | Qualifica più costosa per pressione sui socket e memoria. first128 aggiunge due prime lunghezze distinte. split144 resta un controllo sulle copie. |
 | 2 | Riarmare gli interrupt solo se il completamento NAPI ha successo. Rispettare il contratto di Linux. | [864 confronti](evidence/eth06/f6-86-v1/rearm.json). Con condizione MISSED forzata e senza fault, 108 casi su 144 evitano un IRQ e un poll. Beneficio temporale aperto. | Codice ridotto, qualifica elevata. Verificare IRQ concorrente, memoria esaurita, retry, budget nullo, chiusura, riapertura e assenza di stallo. |
 | 3 | R1, usare la cache NAPI per le intestazioni SKB al refill RX. Potenziale comune a più protocolli. | [54 contesti per quattro percorsi](evidence/eth06/f6-86-v1/cache.json). A freddo, 64 turni da 16 possono richiedere 64 chiamate aggregate anziché 1.024 individuali. Lavoro per frame residuo e latenza da misurare. | Complessità media, qualifica elevata. Controllare allineamento, lunghezze, pressione memoria, ripiego, DMA e più porte. |
 | 4 | Valutare separatamente il rilascio TX compatibile con la cache NAPI e poi l'interazione con R1. | Possibile riuso sullo stesso core, dipendente da disponibilità e ordine. Nessun guadagno CPU garantito. | Costo medio-alto. Limitare ai completamenti con contesto e budget validi. Conservare rilascio ordinario per arresto, errore e fuori poll. |
@@ -161,6 +264,19 @@ La priorità combina beneficio osservabile al client, CPU, latenza, rischi di co
 Il criterio per promuovere SMB è un beneficio di continuità ripetibile rispetto a 8 MiB senza degradare integrità, CPU totale, banda sostenuta o convivenza. Una regressione o un confronto inconcludente lascia il riferimento invariato. Il ramo sperimentale contiene il modello e le prove. La decisione di integrazione resta F6.2.
 
 ## Riproduzione
+
+Per il lotto 87 usare il codice `d50332f` e gli [allegati S1](eth06.md#quali-patch-meritano-la-qualifica-f6) depositati successivamente. Da `tools/kirkwood-sim/qk01` il replay rigenera in memoria le tabelle e le confronta byte per byte. L'inventario statico di H3 richiede gli ELF e i moduli dell'archivio privato per ripetere l'estrazione.
+
+```sh
+V=../../../wiki/docs/testing/evidence/eth06/s1-87-v1
+(cd "$V" && sha256sum -c SHA256SUMS.txt)
+python3 -B -m eth06.f6_layout
+python3 -B -m unittest eth06.test_f6_layout
+```
+
+Per eseguire di nuovo le fixture con gli ingressi del laboratorio SMB e due directory nuove, usare `bash eth06/s1lab/run.sh "$OUT"` e `F6_CPU="$CORE" bash eth06/f6_cost.sh "$OUT" "$CLOCK"`. I tempi sono osservazioni. I pin del replay identificano il lotto originale. Per tornare al riferimento escludere la patch della fixture e usare la ricetta F6 del lotto 86. Nessun aggiornamento installato.
+
+### Controlli del lotto 86
 
 [Manifesto](evidence/eth06/f6-86-v1/manifest.json) · [Impronte](evidence/eth06/f6-86-v1/SHA256SUMS.txt) · [Inventario completo](eth06.md#quali-patch-meritano-la-qualifica-f6)
 
