@@ -1,0 +1,84 @@
+{
+  "fit_allowed": false,
+  "limits": "Elapsed spacing, includes interference. #15 excluded for pacing. No CPU cycles.",
+  "rows": [
+    {
+      "bank_sha256": "27bc19a54aea89b679c8571f9f1b1fa541f7274f853019e103704d6bcaaa047e",
+      "grid_gcd_ns": 5,
+      "included": true,
+      "manifest_sha256": "6a01874ec7d3a13016e89dd68a8a38ecbea37feb4be59102a5089ee2004f4554",
+      "metadata_sha256": "ac114fb478d96877004fe94736832c90db4c28b6a19ad01b3aba8b0fbfd0a991",
+      "pair_ns": {
+        "140": 38
+      },
+      "position": 2,
+      "role": "tx-single",
+      "saved": 38,
+      "timestamp_count": 228,
+      "total_polls": 3652
+    },
+    {
+      "bank_sha256": "f74a470a5cb50e347996d6fd79c16983403ae471b6218a08e5e801104b87f8c0",
+      "grid_gcd_ns": 5,
+      "included": true,
+      "manifest_sha256": "b7bbfe0348e3348b56377dbdd0994fbef3ac06099917ff9e52b9ff3804967c01",
+      "metadata_sha256": "a5a5450cbbc053552f03708d4e077bc76eda8b2cdb057bf0dd350db82072698f",
+      "pair_ns": {
+        "140": 35
+      },
+      "position": 6,
+      "role": "rx-single",
+      "saved": 35,
+      "timestamp_count": 210,
+      "total_polls": 3368
+    },
+    {
+      "bank_sha256": "8a464a918524c8f288ab821340a432b5dc184bf96af047f0bec1ce4aabd99484",
+      "grid_gcd_ns": 5,
+      "included": true,
+      "manifest_sha256": "b7bbfe0348e3348b56377dbdd0994fbef3ac06099917ff9e52b9ff3804967c01",
+      "metadata_sha256": "3bdcf4d4462bbf2eee927900b6a64eb9b5c2048592e385e34111bedef8b7f625",
+      "pair_ns": {
+        "140": 37
+      },
+      "position": 7,
+      "role": "f25-rx-single",
+      "saved": 37,
+      "timestamp_count": 222,
+      "total_polls": 3513
+    },
+    {
+      "bank_sha256": "f73567ddd6113b307a65b12643a24ae490159723deac198fd78d55ced9543c58",
+      "grid_gcd_ns": 5,
+      "included": true,
+      "manifest_sha256": "4603781aa21685ec12174fba737ec2b4a4d21e23662f64f22615629f4a515d6f",
+      "metadata_sha256": "5b1a7fe9bc5aa2bb15ffeb64ebbd3ad18146965261cb05df8616a347368e6504",
+      "pair_ns": {
+        "140": 29
+      },
+      "position": 11,
+      "role": "rx-pair",
+      "saved": 29,
+      "timestamp_count": 174,
+      "total_polls": 2760
+    },
+    {
+      "bank_sha256": "69c21a42b4db5646e84b9c900b375008457bea133e6205bdc469454f425ba642",
+      "grid_gcd_ns": 5,
+      "included": false,
+      "manifest_sha256": "4603781aa21685ec12174fba737ec2b4a4d21e23662f64f22615629f4a515d6f",
+      "metadata_sha256": "5b3f0c54f542d895c1274f4954ec733808bd5b8b383cd57018fcbc6d62371c1e",
+      "pair_ns": {
+        "140": 32,
+        "145": 2
+      },
+      "position": 15,
+      "role": "tx-pair",
+      "saved": 34,
+      "timestamp_count": 195,
+      "total_polls": 3210
+    }
+  ],
+  "schema": "eth06-clock85-v1",
+  "source": "TS-419P+ T0 85, t0_finish, consecutive ktime_get_ns calls, stride 97"
+}

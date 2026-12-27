@@ -1,0 +1,118 @@
+{
+  "abi": "ELF attribute table, callbacks, modes and exported names. Runtime compatibility unverified.",
+  "attributes": {
+    "f6_cache91": "0o600",
+    "f6_cache91_stats": "0o400",
+    "f6_mode": "0o600",
+    "f6_stats": "0o400"
+  },
+  "bad_wrappers_rejected": [
+    "altered_kernel",
+    "extra",
+    "header_crc",
+    "kernel_crc",
+    "truncated",
+    "wrong_dtb",
+    "wrong_label",
+    "wrong_load"
+  ],
+  "booted": false,
+  "checked_modules": 49,
+  "comparison": "91 vs 89",
+  "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "delta_vs_89_B": {
+    "resident_B": 96,
+    "wrapper_B": 2112,
+    "zImage_B": 2112
+  },
+  "dtb_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "exports": 6301,
+  "forward_pair_sha256": "ef53ce475dabadaf6a2bd5daa9ddb29ff57541cd1bd8dc656b351b81ae1ed36d",
+  "free_B": 161772,
+  "h3": "Linux 6.12.119 TS-419P+ UP",
+  "kernel_sha256": "77a85fe32f12011c1b0e5d07292fe30e3ce65cf83f50290b215d79eb691ad1bf",
+  "live_authorization": false,
+  "mock_qts": [
+    {
+      "case": "complete",
+      "direction": "forward",
+      "passed": true,
+      "reads": 5,
+      "writes_emulated": 1
+    },
+    {
+      "case": "stale NOR",
+      "direction": "forward",
+      "passed": true,
+      "reads": 3,
+      "writes_emulated": 0
+    },
+    {
+      "case": "bad final readback",
+      "direction": "forward",
+      "passed": true,
+      "reads": 5,
+      "writes_emulated": 1
+    },
+    {
+      "case": "complete",
+      "direction": "return",
+      "passed": true,
+      "reads": 5,
+      "writes_emulated": 1
+    },
+    {
+      "case": "stale NOR",
+      "direction": "return",
+      "passed": true,
+      "reads": 3,
+      "writes_emulated": 0
+    },
+    {
+      "case": "bad final readback",
+      "direction": "return",
+      "passed": true,
+      "reads": 5,
+      "writes_emulated": 1
+    }
+  ],
+  "modules_loaded": false,
+  "notes_sha256": "85c8771ac0fdc1ceafe49a67d7b0e2f9313a30235ff806c3f83c1a2f5dac6247",
+  "objects": {
+    "mac": "5f7a80f6f3d0dcf2ae378cbe4b780ecb76ec9165d1f6cf5318ff0a956215a615",
+    "members": 941,
+    "modified": true,
+    "pinned_digest": "99c2b9c1e2cd2f2a89616c7bec9f151feda8362e910dbed206dd80a9b938b6fd",
+    "skbuff": "1bfbc18447ea69d5f7560972655b5b04e8d2921f26978053988c95cf72a83350",
+    "tcp": "a76e166e530df84a4a47b8668ca58478a33bfeeda8820175048175f835948c81",
+    "unchanged_vs_89": 939
+  },
+  "original_kit_sha256": "fa047f14366de50eb8d8d6ddd0016d81bf2c875ac6874fa5a1cbca6db2532c1a",
+  "p4_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "parameters": [
+    "t0_ifindex",
+    "t0_peer",
+    "t0_port",
+    "t0_offset",
+    "t0_capture",
+    "f25_sizes",
+    "f25_capture"
+  ],
+  "prefix_B": 1835008,
+  "resident_B": 5470448,
+  "residual_cost": "Unmeasured including dynamic netdev private memory.",
+  "return_pair_sha256": "d0d61949b27ddd063a57990e44c816588af9ac43f9a0b5c47b0c2db392e6e129",
+  "rollback": "H3/P4",
+  "rootfs1_sha256": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a",
+  "schema": "f6-91-link-v1",
+  "stage_gap_B": 2885392,
+  "static_observer_B": {
+    "f25_b": 112,
+    "mv_f25_active": 1,
+    "t0_banks": 95616
+  },
+  "strong_imports": 1831,
+  "wrapper_B": 1673236,
+  "wrapper_sha256": "5f8fdd38e90bceabef392ab0d5f8c3cb7db45f710b86ddd56879ed3e53563d0f",
+  "zImage_sha256": "c3590e6d9b95dde2f8c3a745babe4a22b48b4676598156a2f7c37a9af2ce251c"
+}

@@ -1,0 +1,19 @@
+{
+  "control": {
+    "headroom_B": 1296,
+    "netdev_B": 1376,
+    "nominal_bucket_B": 4096,
+    "private_B": 1424,
+    "request_B": 2800
+  },
+  "method": "ARM disassembly, mv643xx_eth_probe through alloc_etherdev_mqs and alloc_netdev_mqs",
+  "scope": "Requested bytes per port. Physical footprint, cache effects and perturbation unknown.",
+  "source": "Linux 6.12.119 net/core/dev.c:11348 and mm/slab.h:417-430",
+  "trial": {
+    "headroom_B": 352,
+    "netdev_B": 1376,
+    "nominal_bucket_B": 4096,
+    "private_B": 2368,
+    "request_B": 3744
+  }
+}

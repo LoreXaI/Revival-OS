@@ -1,0 +1,43 @@
+{
+  "active": "eth06-t0-89-val",
+  "alternative_to": "2a50598e3ff67b325ad51f8a17fdb69e63d8371a32cac461363fd2cd5ed060c3",
+  "exclusive": true,
+  "fit_allowed": false,
+  "forecast_sha256": "1074dfb4b96230e4f334ab0d1ea2f6c8d8c39c80b40a2c2fb6960eacb831b046",
+  "history_sha256": "17c84dd613cc79d99b62825007e5943e71b50e1940ae058bb997e7a8bd1b326d",
+  "physical_authorization": false,
+  "profile": {
+    "GE1": "cabled, no payload, peer fixed",
+    "T0": "v4, bank GE0, stride 97, 256 slots, no losses, F25 off 8 MiB allocated, 64/64/64",
+    "boot": "fresh, not present in the spent ledger",
+    "cache91": "both ports OFF, never armed before sealing validation",
+    "comparison": "F5 driver32 or poll16 aligned vs scaled. Signed and absolute errors. No fit or promotion.",
+    "evidence": "integrity, clocks, return, identity, coverage, native guard and release required",
+    "kernel_notes_sha256": "85c8771ac0fdc1ceafe49a67d7b0e2f9313a30235ff806c3f83c1a2f5dac6247",
+    "kernel_sha256": "5f8fdd38e90bceabef392ab0d5f8c3cb7db45f710b86ddd56879ed3e53563d0f",
+    "link": "1000 full, IPv4, MTU 1500",
+    "medium": "RAM, P4 RAID1 standby, unchanged member counters",
+    "modes": [
+      "000",
+      "000"
+    ],
+    "mss_B": 1448,
+    "order": [
+      "tx-single",
+      "rx-single",
+      "rx-pair",
+      "tx-pair"
+    ],
+    "owner": "B",
+    "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "pair": "2 x 16 MiB at 2 MiB/s each, same GE0, synchronized release, overlap >=0.95",
+    "scoring": "T0 internal counters. No alternate phase selected after observation.",
+    "target": "GE0",
+    "total_MiB": 32,
+    "total_MiB_s": 4,
+    "write_B": 65536
+  },
+  "profile_sha256": "8bfb0168ad4b08fc43dc966828f9ad5ff72bfed3aa8ed3c49754c3153eb5a9f4",
+  "schema": "eth06-f6-91-r4-v1",
+  "sessions_sha256": "9c4c1d99ec0d82a05220c4a15fddace690a2c9a9efc7d1f10c999b8dc4d7d4ce"
+}

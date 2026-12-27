@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+[Diagnostica 91 e timer Orion](eth06-f6.md#quanto-costa-osservare-la-cache-napi) · [binding.json](evidence/eth06/cache-91-v1/binding.json) · [SHA256SUMS.txt](evidence/eth06/cache-91-v1/SHA256SUMS.txt) · [checks.json](evidence/eth06/cache-91-v1/checks.json) · [clocks85.json](evidence/eth06/cache-91-v1/clocks85.json) · [link.json](evidence/eth06/cache-91-v1/link.json) · [manifest.json](evidence/eth06/cache-91-v1/manifest.json) · [memory.json](evidence/eth06/cache-91-v1/memory.json) · [objects.json](evidence/eth06/cache-91-v1/objects.json)
+
 **ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) [Ablazione sui 364 scenari e selezione delle prove](eth06-f6.md#quali-patch-resistono-alla-prova-di-ablazione).
 
 **Direct riduce la CPU del worker. Beneficio per il sistema ancora da qualificare.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) integra la sincronizzazione storage. Su H3 con S1 ordinario abbiamo un [riferimento in quiete](#quiete-fisica-del-solo-fix-e-costo-delle-chiamate). Il [GET RAM-01](#guardiano-c-su-h3-e-finestra-sotto-carico) resta escluso. [Stock-03](#s1-stock-su-h3-e-confronto-del-worker) conferma il provider Marvell. Direct-03 ha superato la verifica funzionale con SHA-256 dopo il rientro. Le [sei coppie su H3](#sei-coppie-stock-e-direct-su-h3) misurano un risparmio medio di 132,67 ms/GET. ETH-T0 resta una sonda di laboratorio.

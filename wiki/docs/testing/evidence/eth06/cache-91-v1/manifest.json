@@ -1,0 +1,70 @@
+{
+  "H3_map": "9d247ebcce43ba848fceca1590e342a5c7457aa019a757ee4c2d3601bb223136",
+  "attachments": {
+    "binding.json": "df7737368aa6d4764a39b1ea4e1fe037300452850cfc1aef4af2282c4be19b34",
+    "checks.json": "b72cd11c16427ce823c22977a97b01a3847e278f0321d55372582b0fc954aaf7",
+    "clocks85.json": "27d9663cdc79093f08e0b18a116ae8be6365f633e81e3b3efb77020496a24a61",
+    "link.json": "6a15a3e9b6dfc20bd930fcd99bf63400d55babfd60c50cd5bd098f4c6021f9a5",
+    "memory.json": "090d6a3ca2d0ca742b9bd387b07afc5b5d8e06c1534dbbd86b65abd35c727eae",
+    "objects.json": "c41d27b525e89ec4f10d591a79a6ab92c0a6d50ad4441dcb034622c88136cb09"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "c1217c2efeb3df949659ad05d9d8d89838b8dd8c",
+  "conditions": "TS-419P+ H3 Linux 6.12.119 UP PREEMPT_NONE. 89 and 91 R4 offline. Physical evidence from MEM-03 X1D and ETH-T0 85 only.",
+  "limits": "No F6 hardware access or fitting. Pair distances do not establish instrumentation cost. F25 transport, owner and system controls not qualified end to end.",
+  "linux": {
+    "arch/arm/boot/dts/marvell/kirkwood.dtsi": "26ff5fa24cfdfadf91328bf476065c5531be27f97e1ecfe84225ab8c8972e53e",
+    "arch/arm/include/asm/timex.h": "c60f2500e8d41d904623d67a7a9bccef5216f5f907dda7f3e9b627cae2a0ca5a",
+    "arch/arm/lib/delay.c": "effc7cd7e7ea29ca6ee253bdccc06ad6151aa50948469f1e7615d662f275c1da",
+    "drivers/clk/mvebu/kirkwood.c": "10f2fd34d56ec8c01b177050be584aeed37686f4d5c3513865c6bad407fef8e8",
+    "drivers/clocksource/timer-orion.c": "7f888676744067cd01c2d1bb2e45dad704ba526e2c5d1941913f527bf1a7fc73",
+    "kernel/time/sched_clock.c": "109e2fde866313ccadf08baa74f4e9276b28fa64823c1af8744dbada467d47f0",
+    "kernel/time/timekeeping.c": "b19a6aa16b5b1192c31b8a1c7d394e862da6ebba5ca9b8e8a9fa32a06fa01818",
+    "mm/page_alloc.c": "a4f1cd1b2f51e7d71f22fe244e6fa91da38a70f77a9f0ca93891c89d02d730c8",
+    "net/core/skbuff.c": "3c9d9048d66ca045bb58221ecedce096650f7fe73d2a3197dd5dc655b27ebbaa"
+  },
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "private": {
+    "SHA256SUMS": "fa047f14366de50eb8d8d6ddd0016d81bf2c875ac6874fa5a1cbca6db2532c1a",
+    "adapt.py": "655da6bcf7edf2fa53e2251ff2463718dd9fd14bf53cd12bfac888c87bbd20bc",
+    "check91.py": "411146f0777030c835863dcd8d41fd379f7f555c919cb3ed31c97be90120cb63",
+    "control.log": "81d0d9952d8e2bc960d1c8483845a2b371b251598deb83f35549baaca09bd465",
+    "memory91.py": "9abc91dcd02bd832bd4d2f706449cecbc930d691cc48d6a9e2d49099193c7e17",
+    "relink91.py": "b9ea8dfb6f9ccf59703d17b372bf5f36e5cc4169d9da99f822b7171e571ccb24",
+    "replay.sh": "264ca2e0d33f942403c741a441d3ae38a9036d15633cf4daecf6ff6e062eee28"
+  },
+  "reproduce": [
+    "See tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/README.md. Rebuild both objects with private H3 tree and Kbuild commands.",
+    "From QK-01 run python3 -B -m eth06.f6_profile91 for binding.json. Run verify91.py, unittest test_decode91 and clocks85.py on the original private payloads. Validate pair and metadata hashes.",
+    "Use private 91 R4 relink recipe on a fresh copy. Compare control with 89 binary, verify P4 imports, mock QTS round trip, disassemble netdev call chain."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f25/build-v2/objects.py": "47978c44ef763fcd17e109223867351612e705677ea07d5c5f07bde30310f3d5",
+    "tools/kirkwood-sim/qk01/eth06/f25/sim/decoder/poll_decode.py": "b4da8853682ca9e7585e23aa6d61085d513be8b4071b00f5446e68453cdbca9a",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/cache90.h": "2fd9e99f038ec657dc581b23e383afe364d285e6830f94ee9639ed9272950f0e",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/fixture.inc": "2a23cd0a44c74662fb5320a1669679125111149fce2f70de748b34246bfbd98b",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/overlay.py": "38d0bbdc05504febbb46110863e7af7756aeec1f792d6d838aa1c143e08bb142",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/stats.inc": "46c19444ae76a3f5fd98451c3bbf0c0ee72f10fcfe44137050f2e6055320c4be",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/verify.py": "2e06602da0993ac5b4b60285ce624023dab848fcb1345323cc6ed2b4316d1fcc",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/README.md": "6214565993713e4143e61f09428f376d57ebcc5a23d52267ab6c259026364d6f",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/build91.py": "d90e59416f86e205259e4d082a9c2cb15418924a8b4e8879327c140032a6ca2d",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/clocks85.py": "c179495fc59c05fa63bfd92954772888fc9cb4c6fbe2f8a65896e11bf11306e7",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/controls.inc": "920ab5e86d93a8e39d406cb408b20c41c91d222ba55c7ae72cea35eecad83a1e",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/decode91.py": "3b27c615b499a576a40973b4e593b4084b9126e68f31a64fa232d083fbf17792",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/exercise.inc": "a4594bc24477a94a4210b7209b0fe913bcdbb6e86d7244553066073791d3393d",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/extra.h": "a995fe466455cefdb061494538f6228feadae6febfbc0d2c4c1dc65eb66294c5",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/mocks.inc": "cb20aa9ae86571b1e658dba7194e52c765ea7801c96795ec067c203c44ae55e3",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/test_decode91.py": "1d83f973c7b1fb9d97bb5d6a4424715aa3376f5bdce7db1ce7cb8d177c4c70b6",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/timing.inc": "300171297d37b11141ad792f5a963559de055a0b9279c16fe3e7ef6ba8d50ab9",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/verify91.py": "8d6a1725ab57a7c2b6fe54dd49a163ae617abc5afab7561dc4630b1c91246e58",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/replay.c": "b491a13e51b7f3df05134b4db28bbaf56440236585ab9b5fbb0a908f34795c8f",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/replay.py": "7772d0b3335bfd8541e3425d761b6a9a686ddae11751b9f52c9550e9225f8dd6",
+    "tools/kirkwood-sim/qk01/eth06/f6_freeze89.py": "5ae2fcc7b7008c782ae782fe49cc850ec4f8f59f97192c43aebc1ffeffba06d1",
+    "tools/kirkwood-sim/qk01/eth06/f6_profile91.py": "513c195e9a80856d2f0949569a40c59ef4e2cdf403e220da26d59fba67158dd9",
+    "tools/kirkwood-sim/qk01/eth06/test_f6_profile91.py": "c2832a16703ea8592b833c05564e060f282f28946868fab156cc62e07b8a0c98",
+    "wiki/docs/testing/evidence/eth06/freeze-89-v1/manifest.json": "a6b2d5964659de23a561a1dfda845020751644cad7f2642440c8d0fd4832a7f7"
+  },
+  "topic": "eth06",
+  "units": "bytes, ns, Hz. Timer 0 ticks separate from ns. No CPU cycle measurement.",
+  "version": "cache-91-v1"
+}

@@ -1,0 +1,80 @@
+{
+  "booted": false,
+  "controls": {
+    "functional": true,
+    "hardware_perturbation": null,
+    "off_residual_ns": null,
+    "order": [
+      "OFF",
+      "ON",
+      "OFF"
+    ]
+  },
+  "decision": "Optional before NOR selection. Preserve original kit and H3 rollback. No physical admission.",
+  "fit_allowed": false,
+  "historical_clock": {
+    "lines": [
+      "<6>CPU: Feroceon 88FR131 [56251311] revision 1 (ARMv5TE), cr=0005397f",
+      "<6>sched_clock: 32 bits at 200MHz, resolution 5ns, wraps every 10737418237ns",
+      "<6>Switching to timer-based delay loop, resolution 5ns",
+      "<6>clocksource: Switched to clocksource orion_clocksource"
+    ],
+    "origin": "MEM-03 X1D same board, separate boot",
+    "sha256": "222a1daefcfef3b7b7c51c1713cd48c5f0fc69c2eb2743638a600ef596ee247c"
+  },
+  "mock_lease": [
+    "test_all_modes",
+    "test_capture_and_unknown_mount_are_vetoes",
+    "test_failed_first_port_needs_no_restore_write",
+    "test_failed_second_port_then_recover_only_changed_port",
+    "test_owner_eof_restores_mode_after_partial_setter",
+    "test_pair_and_noop_while_mount_lock_is_held",
+    "test_resume_interrupted_restore",
+    "test_wrong_ifindex_and_foreign_mode_never_remount"
+  ],
+  "rings": [
+    {
+      "align": 0,
+      "arch": "host",
+      "cache_states": 7,
+      "pages_decoded": 96,
+      "passed": true,
+      "selector_count": 8,
+      "t0_states": 2
+    },
+    {
+      "align": 0,
+      "arch": "arm926",
+      "cache_states": 7,
+      "pages_decoded": 96,
+      "passed": true,
+      "selector_count": 8,
+      "t0_states": 2
+    },
+    {
+      "align": 16,
+      "arch": "host",
+      "cache_states": 7,
+      "pages_decoded": 96,
+      "passed": true,
+      "selector_count": 8,
+      "t0_states": 2
+    },
+    {
+      "align": 16,
+      "arch": "arm926",
+      "cache_states": 7,
+      "pages_decoded": 96,
+      "passed": true,
+      "selector_count": 8,
+      "t0_states": 2
+    }
+  ],
+  "schema": "f6-91-offline-v1",
+  "timer_pairs_ns": {
+    "ktime_get_ns_85": 140,
+    "read_current_timer": null,
+    "sched_clock": null
+  },
+  "validation": "Independent, frozen 89, cache disabled. Separate characterization only after sealing validation."
+}
