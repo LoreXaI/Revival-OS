@@ -4,11 +4,13 @@ import csv
 import json
 from pathlib import Path
 import sys
+from statistics import median
 
 from . import f6_smb_guest
 from .f5_84 import services
 from .f5_84.freeze import pack
 from .f6_cross import gather
+from .f6_service import ROOT
 from .sustained import MIB, require
 from .t0_85.evidence import read
 
@@ -36,6 +38,32 @@ def fixture(folder, mode):
                     'phase length')
         table[n] = r
     return table
+
+
+def cost_control():
+    """Standalone historical control. The whole service time is not a per-lot price."""
+    path = ROOT.parent/'qk01/bus-v1/pairs.json'
+    pin = '714a4b72d790a1ca55a15b4e4f4e67376d59344abbeb9fd5655245b2b0645388'
+    data = json.loads(read(path, pin))
+    require(data['schema'] == 'bus-pairs-v1' and data['source_kind'] == 'physical'
+            and not data['fit_allowed'], 'BUS-01 control')
+    control = {}
+    for key, group, size in [('controls','tx-',0), ('concurrent','short-',32),
+                             ('concurrent','overlap-',512)]:
+        runs = [(t, r) for t in data[key] if t['id'].startswith(group)
+                for r in t['runs'] if r['work'] == 'tx-marvell']
+        require(len(runs) == 3 and all(t['verified'] and r['useful_B'] == 8*MIB+80
+                and r['cpu_scope'] == 'thread' and t['global_irq_delta']['37'] == 138
+                and (key == 'controls' or any(a['work'] in ('copy','copy-32') and a['useful_B'] == size*MIB
+                     and a['start_ns'] < r['end_ns'] and a['end_ns'] > r['start_ns']
+                     for a in t['runs'])) for t,r in runs), 'CESA cohort')
+        control[str(size)+'_MiB_copy'] = dict(ids=[t['id'] for t,_ in runs],
+                            median_duration_ns=median(r['end_ns']-r['start_ns'] for _,r in runs),
+                            median_cpu_ns=median(r['cpu_ns'] for _,r in runs),
+                            median_cpu_ns_B=median(r['cpu_ns']/r['useful_B'] for _,r in runs))
+    return dict(sha256=pin, origin='BUS-01 H3, standalone TX, 8 MiB + 80 B, 120 KiB batches',
+                use='No per-lot pricing, no inference for smaller messages or S1 Direct CPU.',
+                global_irq37_each=138, by_load=control)
 
 
 def join(folder):
@@ -66,7 +94,7 @@ def join(folder):
                     full_last_B=[rows[0]['last_cbc_B'], rows[0]['last_ecb_B']])
         require(totals.setdefault(cap,cost) == cost, 'buffer changes work')
     return dict(schema='eth06-f6-s1-batches-v1', fit_allowed=False, promotion=False,
-                s1_sha256=PINS, client_extract_sha256=report['extract_sha256'],
+                control=cost_control(), s1_sha256=PINS, client_extract_sha256=report['extract_sha256'],
                 scope='49 MiB. Guest sizes, S1 per-message fixture summed, host AF_ALG calls. '
                       'Credits and CESA slices conditional. No CPU cost or hardware timing.',
                 totals=[totals[k] for k in sorted(totals)])
