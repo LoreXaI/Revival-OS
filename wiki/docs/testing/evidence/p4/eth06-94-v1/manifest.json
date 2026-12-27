@@ -1,0 +1,82 @@
+{
+  "attachments": {
+    "decision.json": "17facac44459fa8fac37ddbecff629027593d7fdcd1cfe90d9b5ba0ce9cf4bc6",
+    "obiettivi.csv": "90d7cd1ba20d03012560aa48e5e4046daff83abd31061ab091fa2ae557ee87ad"
+  },
+  "campaign": "ETH-06 F6",
+  "conditions": "TS-419P+, H3/P4 encrypted RAM GET on dedicated SMB listener. ARM926 guest functional checks only. R4 diagnostic with P4 and RAID1 in standby for RAM TCP on GE0 and GE1. Validation sealed before characterization.",
+  "limits": "Editorial review, no new qualification, independent holdout reuse, model fit or software change. Full review requires the private lab sources.",
+  "reproduce": [
+    "Verify SHA256SUMS.txt. At sources.lab use wiki/docs/testing/evidence/eth06/ followed by each sources.eth06 path. Verify file and sibling manifest hashes.",
+    "Join balance84-v1/obiettivi.csv by the 38 unique identifiers preserving original order and description. Status and remaining evidence are editorial decisions as of position 52.",
+    "Use groups from start-94-v1/delivery.json without pooling requests. From val-94-v1/validation.json take summary.*.{baseline,point}.mape_pct. Compare char-94-v1/flows.json positions with receipts.json chain and compute the complement in 1..52. For SD1 use attempt_10 in mixed84-v1/sd1.json."
+  ],
+  "sources": {
+    "candidate": "28b861a5c37d776367237b0d59cc414a5a351d85",
+    "code": "4b5cbdb260e37e2f1a6327528d9858c82a9fa93d",
+    "eth06": {
+      "app-94-v1/cases.json": {
+        "manifest_sha256": "c3e10a8fc0a2c32715a2179da8d583e59b85affeeab51a732b59e4182c6c2bd8",
+        "sha256": "8a3031b68a055fbfb87d6625bbf74526be5ddc8b080970f2771f47dfcf339b93"
+      },
+      "balance84-v1/obiettivi.csv": {
+        "manifest_sha256": "a77b81c75cb8542f547bf36103ec5cc6d2cfb2b2a9a24dfeb4681a9523760982",
+        "sha256": "890209463bba50b569cae526071c716f921369a142b27f2349cd352e0a370202"
+      },
+      "char-94-v1/flows.json": {
+        "manifest_sha256": "7b41f9aa2cde7b3dbed27008150b99b699591ce9a8116e9f43a4623261a7db3c",
+        "sha256": "811544992a033988d1f7066ab77ab45b4c0c83b4774f850601cdb7895d235e88"
+      },
+      "char-94-v1/receipts.json": {
+        "manifest_sha256": "7b41f9aa2cde7b3dbed27008150b99b699591ce9a8116e9f43a4623261a7db3c",
+        "sha256": "13c29e0e3b6ecaa78385ac545103e32f141f06aa66acac0fbf3aeb48743c3c5d"
+      },
+      "live-92-v1/audit.json": {
+        "manifest_sha256": "a077ef52577749ad12c2ecacc0f6b88a4b0f10508a9c75b3208f151aa8b52186",
+        "sha256": "9e875d22fdb1c0c18787bbd8f773f04a6d620c9eb3ba0e426e60decac15db370"
+      },
+      "live-92-v1/physical.json": {
+        "manifest_sha256": "a077ef52577749ad12c2ecacc0f6b88a4b0f10508a9c75b3208f151aa8b52186",
+        "sha256": "f7f065c93b8b6a8dbe2ff56ee8db6322b18c49e921edda8b70bd37c1200dde99"
+      },
+      "mixed84-v1/mixed.json": {
+        "manifest_sha256": "4050ed3e699f55e562a6558b6d831bc23765d1d830604c8f875325fa11174cc3",
+        "sha256": "6ca63bad6e633b9505535f49888e79b75a6e7c6f5e11e5e294dd875aa215e0be"
+      },
+      "mixed84-v1/sd1.json": {
+        "manifest_sha256": "4050ed3e699f55e562a6558b6d831bc23765d1d830604c8f875325fa11174cc3",
+        "sha256": "36895721ade65e495ca7ce6beb370f5e7aca769360528735de43cd896db22a8b"
+      },
+      "paths-88-v1/matrix.csv": {
+        "manifest_sha256": "bef1eb89cbd48610a7780a91af1d3c61d47039e018967f2d047255b36e5496a7",
+        "sha256": "740a6b353096d656260b0993f61f5b2766d5e1efe2a2cec8969a2ea2201244a5"
+      },
+      "physical-94-v1/extras.json": {
+        "manifest_sha256": "8651eaa1b30132069781af348969f71e6387013caa22268e5a2fb82fd3fd3e4a",
+        "sha256": "71f042f83f628ee3b1a75a8b701ac7bbaa67f5d5e5d8e33cb3703bf7437707b0"
+      },
+      "physical-94-v1/igb.json": {
+        "manifest_sha256": "8651eaa1b30132069781af348969f71e6387013caa22268e5a2fb82fd3fd3e4a",
+        "sha256": "1d6078c34372a316a8518cdf15fe6ec0ed127a357fdd3626c2422f06855e22d4"
+      },
+      "start-94-v1/delivery.json": {
+        "manifest_sha256": "deaa156ff24c5f9c8426ebe65d4c13ec2054a8a92e714624f7e7c680acb5f561",
+        "sha256": "166c3b4e021883cb6452880b05969ce3ca0341152fdfdc074ef5e661c124cdb3"
+      },
+      "t0-85-v1/observed.json": {
+        "manifest_sha256": "759df6b227aeae5e89e184aefd3d0b1ebc48ab222eb0526da159dcf5ab7cf0be",
+        "sha256": "59f4a832bb27a9042e57762107e0333028024cae797bb4a1f919b8b8b47d75d1"
+      },
+      "val-94-v1/validation.json": {
+        "manifest_sha256": "ad919179a38566277b553b1ef6f0247f4e8cd89c6f2cb7bbff83684f828930a0",
+        "sha256": "639fb3d715f93d9daa70b57bec56d37591032ce5a976e2824451e9b5f70781e8"
+      }
+    },
+    "lab": "a2d2830e3b07235398482388a6e8d6e8dd0abca0",
+    "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+    "repository": "LoreXaI/Revival-OS"
+  },
+  "topic": "p4",
+  "units": "Bytes, MiB, ns, events and percent MAPE. Scope ends after 52 characterization positions.",
+  "version": "eth06-94-v1"
+}

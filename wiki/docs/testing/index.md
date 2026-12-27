@@ -1,5 +1,7 @@
 # Collaudi
 
+[ETH-06 e P4](p4.md#quali-risultati-di-eth-06-cambiano-p4) · [38 obiettivi e limiti delle prove](evidence/p4/eth06-94-v1/obiettivi.csv)
+
 [P4 nella candidata 1.91](p4.md) riunisce inventario, prove ARM926 e confronto a riposo sul NAS. Vedi anche il [changelog](../changelog.md).
 
 [Download Station e magnet](rtorrent.md) distingue la [risoluzione osservata sul NAS con 5692ce4](rtorrent.md#verifica-sul-ts-419p) dall’[avvio automatico provato in ARM926 con 7879199](rtorrent.md#avvio-automatico-dopo-la-ricerca).

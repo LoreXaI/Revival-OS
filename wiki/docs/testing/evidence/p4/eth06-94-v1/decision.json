@@ -1,0 +1,137 @@
+{
+  "characterization": {
+    "admitted": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52
+    ],
+    "closure_sha256": "fbc849ca4bf643949f40d5902b865d694a22d4d7658ef0cf60ddc9718b13114f",
+    "excluded": [
+      7,
+      28,
+      49,
+      50
+    ],
+    "state_after_52": {
+      "cache": [
+        0,
+        0
+      ],
+      "ge1_address_absent": true,
+      "h3_return": "pending attended operator",
+      "kernel": "R4 diagnostic",
+      "owner_released": true,
+      "relay_absent": true,
+      "selectors": [
+        "000",
+        "000"
+      ],
+      "standby_and_protections_verified": true,
+      "t0_f25_disarmed": true,
+      "tftp_retired": true,
+      "usb": "P4 on existing media",
+      "zero_io_wake": true
+    }
+  },
+  "fit_allowed": false,
+  "mape_percent": {
+    "irq": {
+      "baseline": 67.13104623440644,
+      "point": 7.039558570095967
+    },
+    "polls": {
+      "baseline": 64.34268115389273,
+      "point": 6.574464951589282
+    }
+  },
+  "pending_sd1": {
+    "bytes_delivered": 1098907648,
+    "confirmed": false,
+    "phase": "GET",
+    "postflight": true,
+    "source_size_B": 4296015872
+  },
+  "production_changes_from_F6": [],
+  "read_limits": [
+    {
+      "cap_MiB": 1,
+      "common_8MiB": {
+        "ge_500ms": 48,
+        "max_ns": 877983018,
+        "median_ns": 646484887.0,
+        "min_ns": 589560771,
+        "n": 48
+      },
+      "delivery": {
+        "ge_500ms": 0,
+        "max_ns": 307428864,
+        "median_ns": 80018966.0,
+        "min_ns": 361284,
+        "n": 392
+      }
+    },
+    {
+      "cap_MiB": 8,
+      "common_8MiB": {
+        "ge_500ms": 21,
+        "max_ns": 1559463059,
+        "median_ns": 633154012.0,
+        "min_ns": 72300918,
+        "n": 24
+      },
+      "delivery": {
+        "ge_500ms": 21,
+        "max_ns": 1559463059,
+        "median_ns": 627555255.5,
+        "min_ns": 72300918,
+        "n": 28
+      }
+    }
+  ],
+  "reference_p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21"
+}
