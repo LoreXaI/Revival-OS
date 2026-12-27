@@ -334,10 +334,11 @@ class Fixture(BaseHTTPRequestHandler):
                 "storage_alert": {"id": "8" * 32, "severity": "warning", "code": "sata-errors", "bay": 2,
                                   "acknowledged": Fixture.storage_alert_acknowledged},
                 "storage_protection": {
+                    "schema": 1, "sample_uptime": 415036 + index * 5, "evaluated_generation": 1,
                     "mode": "limited", "reason": "sata-errors", "shutdown_armed": False,
                     "arrays": [{"name": "md0", "level": "raid1", "state": "clean", "missing": 0,
                                 "tolerance_remaining": 1, "availability": "read-write"}],
-                    "volumes": [{"mountpoint": "/srv/revival/data", "device": "/dev/md0", "availability": "read-write",
+                    "volumes": [{"mountpoint": "/srv/revival/data", "device": "md0", "availability": "read-write",
                                  "used_percent": 25, "services": ["smb", "nfs", "rtorrent", "media"]}],
                 },
                 "storage_maintenance": {"schema": 1, "status": "running", "job": "raid-check",
@@ -2368,8 +2369,10 @@ def exercise(driver, browser_url, screenshots=None):
         refresh_telemetry_with(
             storage_alert={"id": "e" * 32, "severity": "warning", "code": "space-low", "bay": None},
             storage_protection={"schema": 1, "mode": "warning", "reason": "space-low", "reason_volume": extra_volume,
-                                "volumes": [{"mountpoint": extra_volume, "space": "warning"}]},
-            mounts=[{"name": mount, "source": "/dev/md-fixture", "type": "ext4",
+                                "evaluated_generation": 2, "sample_uptime": 415036 + Fixture.telemetry_samples * 5,
+                                "volumes": [{"mountpoint": extra_volume, "space": "warning", "device": "md1",
+                                             "availability": "read-write"}]},
+            mounts=[{"name": mount, "source": "/dev/md1" if mount == extra_volume else "/dev/md0", "type": "ext4",
                      "available_bytes": 1024, "total_bytes": 8192, "readonly": False}
                     for mount in ("/srv/revival/data", extra_volume)],
         )
@@ -3114,10 +3117,12 @@ def exercise(driver, browser_url, screenshots=None):
                                                  message="Volume disponibile. Attendo la riattivazione dei servizi.")
         Fixture.telemetry_override = {
             "mounts": [{"name": "/"}],
-            "storage_protection": {"arrays": [{"name": "md1", "state": "active", "missing": 1,
+            "storage_protection": {"schema": 1, "evaluated_generation": 3,
+                                   "sample_uptime": 415036 + Fixture.telemetry_samples * 5,
+                                   "arrays": [{"name": "md1", "state": "active", "missing": 1,
                                                "sync_action": "idle"}],
                                    "volumes": [{"mountpoint": f"/srv/revival/volumes/{raid6_volume}",
-                                                "device": "/dev/md1", "availability": "read-only"}]},
+                                                "device": "md1", "availability": "read-only"}]},
         }
         try:
             run("location.hash = 'storage'")
@@ -3473,6 +3478,7 @@ def exercise(driver, browser_url, screenshots=None):
                    "document.querySelector('#layout-arrays').childElementCount === 0 && "
                    "document.querySelector('#layout-plan').childElementCount === 0 && "
                    "document.querySelector('#layout-choices').childElementCount === 0")
+        assert run("return !window.revivalDashboard.knownOtherDisks()")
         Fixture.layout["volumes_unavailable"] = True
         run("document.querySelector('#layout-reload').click()")
         eventually(lambda: run("return document.querySelector('#layout-registered').textContent.includes('Registro dei volumi non leggibile')"))

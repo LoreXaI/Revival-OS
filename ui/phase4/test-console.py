@@ -142,7 +142,7 @@ sample["storage_protection"].update(
     volumes=[
         dict(
             mountpoint="/srv/revival/data",
-            device="/dev/md0",
+            device="md0",
             availability="read-write",
             used_percent=25,
             services=["smb", "nfs", "rtorrent", "media"],
@@ -308,6 +308,28 @@ with sync_playwright() as pw:
         "document.activeElement.closest('.smart-disk')?.dataset.key === '2'.repeat(64)"
     )
     assert calls.count("/api/storage-layout") == before + 1
+    # Exercise the existing consumers without requesting a second inventory.
+    count = len(calls)
+    assert p.evaluate("""() => {
+      const api = window.revivalDashboard, obs = observedStorage(latestSample);
+      const old = storageResources.inventory, [disk] = obs.observed;
+      const port = () => api.knownSataPort(disk.identity,disk.ata_port);
+      if (obs !== observedStorage(latestSample) || !obs.at || obs.generation !== 7 ||
+          obs.evaluated !== 415036 || !old.data.revision || port() !== 1) return false;
+      const changed = structuredClone(latestSample);
+      changed.storage_health.disks[0].identity = 'a'.repeat(64);
+      display(changed);
+      if (port() !== null || api.knownOtherDisks()) return false;
+      display(obs.sample);
+      if (port() !== null) return false;
+      api.rememberRecoveryInventory(old.data);
+      if (port() !== 1) return false;
+      display({...obs.sample,uptime_seconds:1});
+      return !storageResources.inventory && !port() && !observedStorage(latestSample).fresh;
+    }""")
+    assert len(calls) == count
+    summary["local_resources"] = dict(layout_requests=1, extra_requests=0,
+                                      replacement=True, uptime_reset=True)
     sample["storage_health"] = original
     for i, row in enumerate(Fixture.layout["disks"], 1):
         row["bay"] = i

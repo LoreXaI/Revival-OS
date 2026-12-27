@@ -511,6 +511,7 @@ function endSession() {
   sessionReads.abort();
   completeSessionValidation();
   activity.length = 0;
+  storageResources.inventory = storageResources.base = undefined;
   latestSample = previousTraffic = cpuUsage = undefined;
   trafficSamples.length = 0;
   sampleReceivedAt = undefined;
@@ -933,17 +934,31 @@ function bayNumber(value) {
 }
 
 
-// No I/O. Use a single observation for the case and the storage workspace.
+// One session, one observation and one optional administrator inventory.
+// The lazy storage module supplies joins. Neither source grants file access.
+const storageResources = {};
+
 function observedStorage(sample) {
   const validHealth = sample?.storage_health?.schema === 1;
-  const fresh = validHealth && storageAge(sample) <= storageMaxAge;
+  const at = sample === latestSample ? sampleReceivedAt : undefined;
+  const age = at === undefined ? 0 : (performance.now() - at) / 1000;
+  const fresh = validHealth && storageAge(sample) + age <= storageMaxAge;
+  const base = storageResources.base;
+  if (base && base.sample === sample && base.fresh === fresh) return base;
   const health = fresh ? sample.storage_health : null;
   const observed = (Array.isArray(health?.disks) ? health.disks : []).filter(row => {
     const device = bayDevice.exec(row?.name ?? "");
     const system = bayDevice.exec(health.system_device ?? "");
     return device && !device[2] && device[1] !== system?.[1];
   });
-  return {fresh,health,observed};
+  const protection = sample?.storage_protection;
+  const result = {sample,at,fresh,health,observed,protection,
+    generation:protection?.evaluated_generation, evaluated:protection?.sample_uptime};
+  if (sample && sample === latestSample) {
+    storageResources.base = result;
+    storageResources.reconcile?.(result);
+  }
+  return result;
 }
 
 function resourceSlots(disks, reportsByBay) {
@@ -1394,8 +1409,10 @@ function display(data) {
     }
   }
   recordActivity(data, comparable, cpuPercent);
+  if (elapsed < 0) storageResources.inventory = undefined;
   latestSample = data;
   sampleReceivedAt = received;
+  if (storageResources.inventory) observedStorage(data);
   measureTraffic(data, elapsed, comparable);
   if (currentRoute) renderView(data, currentRoute);
 }
@@ -1451,14 +1468,11 @@ function renderView(data, {view, page}) {
           arrayHealth.get(array.state) ?? array.state, array.members, array.degraded], "Nessun array rilevato.");
       window.revivalDashboard.showRaidRecovery?.(data);
       window.revivalDashboard.readRaidRecovery?.(data);
-      const volumes = data.storage_protection?.volumes;
-      const capacity = new Map(Array.isArray(volumes) ? volumes.slice(0, 8).map(volume =>
-        [volume?.mountpoint, capacityLabels.get(volume?.space)]) : []);
       table("mounts", ["Percorso", "Sorgente", "Tipo", "Modalità", "Liberi", "Totali"], data.mounts, mount =>
         [mount.name, mount.source, mount.type,
           (mount.readonly === true ? "Sola lettura" : mount.readonly === false ? "Lettura e scrittura" : noData) +
           (mount.journal_replay_disabled ? " · noload" : ""),
-          [bytes(mount.available_bytes), capacity.get(mount.name)].filter(Boolean).join(" · "),
+          [bytes(mount.available_bytes), capacityLabels.get(storageResources.protectedMount(data,mount.name,mount.source)?.space)].filter(Boolean).join(" · "),
           bytes(mount.total_bytes)], "Nessun filesystem montato rilevato.");
     } else if (page === "disks") {
       window.revivalDashboard.storageHealth(data);
@@ -1638,6 +1652,8 @@ async function panelRequest(path, body, signal, headers = {}) {
   error.status = response.status;
   error.code = data?.error;
   if (path.startsWith("/api/storage-layout?")) error.layout = data;
+  if ([401,403].includes(error.status) && path.split("?")[0] === "/api/storage-layout")
+    storageResources.inventory = undefined;
   if (error.status === 401) window.dispatchEvent(new Event("revival-session-check"));
   throw error;
 }

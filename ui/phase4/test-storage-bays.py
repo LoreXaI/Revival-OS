@@ -32,7 +32,7 @@ def install_inventory(disks, arrays=(), slots=()):
     Fixture.telemetry_override = {
         "storage_health":{"schema":1,"uptime_seconds":415036,"system_device":"/dev/sda",
                           "bays":list(slots),"disks":list(disks),"raid":{"state":"healthy"}},
-        "storage_protection":{"mode":"normal","arrays":list(arrays),"volumes":[]},
+        "storage_protection":{"schema":1,"sample_uptime":415036,"evaluated_generation":7,"mode":"normal","arrays":list(arrays),"volumes":[]},
         "storage_alert":None,
     }
 
@@ -224,6 +224,82 @@ def exercise(command, out, baseline=False):
         assert evaluate("return !doc.querySelector('#layout-form input[name=disk]:checked')")
         evaluate("win.scrollTo(0,0)")
         screenshot("gestione-1280")
+        # Match storage-volumes list + storage-protection, without adding a
+        # third mount to telemetry.c's two-entry mounted_filesystems().
+        saved = Fixture.layout
+        vid = "2e2f1e4e-9ef7-4240-aaf3-4fdb2ad359f8"
+        path = "/srv/revival/volumes/" + vid
+        uuid = ":".join(["0123abcd"]*4)
+        volume = dict(id=vid,name="Archivio",level="raid1",mountpoint=path,
+                      mounted=True,pending=False,array_uuid=uuid)
+        array = dict(device="/dev/md1",level="raid1",state="clean",uuid=uuid,
+                     mounted=True,mountpoints=[path],members=[])
+        full = dict(saved,arrays=saved["arrays"]+[array],volumes=[volume])
+        report = dict(mountpoint=path,device="md1",availability="read-only",
+                      used_percent=61,services=["media","private"])
+        primary = dict(mountpoint="/srv/revival/data",device="md0",availability="read-write",
+                       used_percent=23,services=["smb"])
+        entries_plain = [{k:v for k,v in row.items() if k != "sata_port"} for row in entries]
+        install_inventory(entries_plain,[a,b])
+        Fixture.telemetry_override["storage_protection"]["volumes"] = [primary,report]
+        Fixture.layout = full
+        selector = ".bay-volumes button:nth-child(2) progress"
+        for width in (320,1280):
+            frame("/#storage",width)
+            evaluate("doc.querySelector('.bay-volumes button:nth-child(2)').click()")
+            assert evaluate("return doc.querySelector('#mounts tbody').rows.length") == 2
+            assert evaluate("return [...doc.querySelectorAll('.bay-capacity progress')].map(e=>e.value)") == [25,61]
+            assert evaluate("return doc.querySelector('#bay-detail').textContent.includes('Revival Media') && !doc.querySelector('#bay-detail a')")
+            label = evaluate("return doc.querySelector('.bay-volumes button:nth-child(2)').textContent")
+            assert "Sola lettura" in label and "61%" in label and "liberi" not in label
+            assert evaluate("return doc.documentElement.scrollWidth <= win.innerWidth")
+            evaluate("doc.querySelector('.bay-volumes').scrollIntoView({block:'center'})")
+            screenshot("archivio-"+str(width))
+        evaluate("doc.querySelector('.bay-volumes button').click()")
+        assert evaluate("return doc.querySelector('#bay-detail').textContent.includes('SMB')")
+        calls = list(Fixture.calls)
+        def accept(layout):
+            evaluate("win.revivalDashboard.rememberRecoveryInventory("+json.dumps(layout)+")")
+        def port():
+            return evaluate("return win.revivalDashboard.knownSataPort('1'.repeat(64),'ata7')")
+        assert port() == 1
+        for changes in (dict(mounted=False),dict(mounted=None),dict(pending=True),dict(array_uuid="missing")):
+            accept(dict(full,volumes=[dict(volume,**changes)]))
+            assert evaluate("return !doc.querySelector('.bay-volumes button:nth-child(2) progress')")
+        accept(full)
+        for changes in (dict(volumes=[dict(report,device="md2")]),dict(volumes=[report,report]),
+                        dict(sample_uptime=1),dict(sample_uptime=999999),dict(evaluated_generation=None),
+                        dict(volumes=[dict(report,used_percent=101)])):
+            sample = dict(Fixture.telemetry_override,uptime_seconds=415040,
+                          storage_protection=dict(Fixture.telemetry_override["storage_protection"],**changes))
+            evaluate("win.revivalDashboard.showStorageBays("+json.dumps(sample)+")")
+            assert evaluate("return !doc.querySelector('.bay-volumes button:nth-child(2) progress')")
+        # finish_response() drops BOTH optional attributes on EVERY disk,
+        # even at exactly LIMIT. Padding is synthetic and has no semantics.
+        payload = dict(full,padding="")
+        size = lambda value: len(json.dumps(value,ensure_ascii=True,separators=(",",":")))
+        payload["padding"] = "x" * (8192-size(payload))
+        assert size(payload) == 8192
+        compact = dict(payload,disks=[{k:v for k,v in row.items() if k not in ("smart_identity","sata_port")}
+                                     for row in payload["disks"]])
+        assert size(compact) < 8192 and compact["revision"] == full["revision"]
+        accept(compact)
+        assert port() is None
+        assert evaluate("return !doc.querySelector('.bay-tower:not([hidden])[aria-label*=SATA],#bay-detail .bay-health')")
+        assert evaluate("return doc.querySelector('.bay-volumes button:nth-child(2) progress').value") == 61
+        positioned = dict(Fixture.telemetry_override,uptime_seconds=415040,
+                          storage_health=dict(Fixture.telemetry_override["storage_health"],
+                                              disks=[dict(d,bay=i) for i,d in enumerate(entries_plain,1)]))
+        evaluate("win.revivalDashboard.showStorageBays("+json.dumps(positioned)+")")
+        evaluate("doc.querySelector('.bay-tower').click()")
+        assert evaluate("return !!doc.querySelector('.bay-tower[aria-label*=Baia]') && !doc.querySelector('.bay-band') && !doc.querySelector('#bay-detail').textContent.includes('Esamina disco')")
+        accept(full)
+        assert port() == 1
+        evaluate("doc.dispatchEvent(new win.CustomEvent('revival-view',{detail:{administrator:false}}))")
+        assert port() is None and evaluate("return win.revivalDashboard.knownOtherDisks()") is None
+        assert Fixture.calls == calls
+        print("PASS compact",size(payload),size(compact),"additional MD, authorization, no extra requests")
+        Fixture.layout = saved
         # A third disk alongside an existing RAID1 cannot become another
         # registered volume on its own. Check both SMART and the policy.
         third = disk(3)
