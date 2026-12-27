@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+[Confronto appaiato e READ su P4](eth06-f6.md#come-confrontare-i-costi-senza-cambiare-la-sonda) · [SHA256SUMS.txt](evidence/eth06/reduction-92-v1/SHA256SUMS.txt) · [checks.json](evidence/eth06/reduction-92-v1/checks.json) · [manifest.json](evidence/eth06/reduction-92-v1/manifest.json) · [replay92.json](evidence/eth06/reduction-92-v1/replay92.json) · [scope.json](evidence/eth06/reduction-92-v1/scope.json) · [synthetic.json](evidence/eth06/reduction-92-v1/synthetic.json)
+
 [Diagnostica 91 e timer Orion](eth06-f6.md#quanto-costa-osservare-la-cache-napi) · [binding.json](evidence/eth06/cache-91-v1/binding.json) · [SHA256SUMS.txt](evidence/eth06/cache-91-v1/SHA256SUMS.txt) · [checks.json](evidence/eth06/cache-91-v1/checks.json) · [clocks85.json](evidence/eth06/cache-91-v1/clocks85.json) · [link.json](evidence/eth06/cache-91-v1/link.json) · [manifest.json](evidence/eth06/cache-91-v1/manifest.json) · [memory.json](evidence/eth06/cache-91-v1/memory.json) · [objects.json](evidence/eth06/cache-91-v1/objects.json)
 
 **ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) [Ablazione sui 364 scenari e selezione delle prove](eth06-f6.md#quali-patch-resistono-alla-prova-di-ablazione).

@@ -1,0 +1,277 @@
+{
+  "fit_allowed": false,
+  "guest86": [
+    {
+      "eligible": 7,
+      "gap_p99_ns": 1265193794,
+      "id": "g1-0",
+      "max_between_sinks_ns": 1227661591,
+      "max_depth": 2,
+      "max_read": 8388608,
+      "trace_sha256": "ae3a77067d06256f09f55647ad0dcd378755578d4e541aeeaf8003c5edf696cf",
+      "tree_sha256": "038da7cd8aafa8188f81ccb70a6ac85dab2b6154e8abe357d763a87d37ba8043",
+      "window_B": 0
+    },
+    {
+      "eligible": 49,
+      "gap_p99_ns": 211729798,
+      "id": "g1-3",
+      "max_between_sinks_ns": 211729798,
+      "max_depth": 16,
+      "max_read": 1048576,
+      "trace_sha256": "cd5a578166a72361659204eaf1a80539a7fd4b52a051d29d3119bc9c8af89577",
+      "tree_sha256": "a317c0aa37fcc9b3f0a7fa1a62a3245f2ceae65c6e6d436790fff7b3bee17c07",
+      "window_B": 0
+    },
+    {
+      "eligible": 49,
+      "gap_p99_ns": 106106162,
+      "id": "g1-6",
+      "max_between_sinks_ns": 106106162,
+      "max_depth": 1,
+      "max_read": 1048576,
+      "trace_sha256": "ebfefeb3d335f9b07c32c2ed9d1cb0b696f57132fb7909b5889da4e5f38ac880",
+      "tree_sha256": "25d374673379c2088553efc10b2fe2a8e6764b75f0bd7e31e366780461a6ff27",
+      "window_B": 1048576
+    },
+    {
+      "eligible": 7,
+      "gap_p99_ns": 683234794,
+      "id": "g1-9",
+      "max_between_sinks_ns": 683234794,
+      "max_depth": 1,
+      "max_read": 8388608,
+      "trace_sha256": "3df36a8bcffe456d0173ae8f35d5f048657557c325e10ac879111113fbfd51de",
+      "tree_sha256": "0bd7442140ffc6e532cefd15b6103f7886ca72c37c7c322be09c72ff847e2770",
+      "window_B": 8388608
+    }
+  ],
+  "manifests": {
+    "guest": "321d66f63a2e8416088a1ebdb4a6908f5944e101933cdbf84cc299055795eb78",
+    "qd1": "61021ae084f169293763a156653ff8f4a9f5008b34dc22bf56bb196737c49717",
+    "qd2": "932730d32ddd935e6f6babfc9a2eeb2f6e35edb6387a3bb0bdddc05a8d44c549"
+  },
+  "new_measurements": 0,
+  "physical81d": [
+    {
+      "MiB_s": 12.682736845531863,
+      "app_ns": 3863519412,
+      "callback_max_ns": 657091763,
+      "callback_p99_ns": 657091763,
+      "cap_B": 8388608,
+      "count_ge_500ms": 6,
+      "credit_floor": 8064,
+      "first_ns": 626076746,
+      "fit_allowed": false,
+      "gap_p99_ns": 661591127,
+      "id": "sys01-eth06-p4-depth-get-81d-qd1",
+      "max_between_ns": 661591127,
+      "max_gap_ns": 661591127,
+      "minima": {
+        "1": {
+          "MiB_s": 8.0,
+          "bytes": 8388608,
+          "start_ns": 0
+        },
+        "5": null
+      },
+      "peak_reads": 1,
+      "reads": 7,
+      "system_wider": {
+        "busy_ns": 4390000000,
+        "busy_ppm": 724422,
+        "cpu_delta": [
+          161,
+          0,
+          264,
+          167,
+          0,
+          0,
+          14,
+          0
+        ],
+        "cpu_total_ns": 6060000000,
+        "post": [
+          1874691324,
+          1876863130
+        ],
+        "pre": [
+          319425345,
+          321583071
+        ],
+        "scope": "stat",
+        "system_ns_per_smb_mib": 89591836,
+        "work_ns": 3863519412
+      },
+      "tcp": {
+        "nas": {
+          "bytes_acked": 51382715,
+          "bytes_received": 1684,
+          "bytes_retrans": 47784,
+          "data_segs_out": 35536,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "total_retrans": 33,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        },
+        "pc": {
+          "bytes_acked": 1684,
+          "bytes_received": 51382715,
+          "bytes_retrans": 0,
+          "data_segs_out": 30,
+          "dsack_dups": 0,
+          "rcv_ooopack": 700,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      "trace_sha256": "0db294cfb67ae30b84486b3516bb837f74588da26afa5d99f6c8e0a8c5e9bae1",
+      "tree_sha256": "0ff102b196b14a092e9f16722bec116f11c2fe840c5ccd71d143047f67f8e068",
+      "window_B": 8388608,
+      "worker": {
+        "active_ns": 3863519412,
+        "active_ns_per_get": 3863519412.0,
+        "active_throughput_mib_s": 12.682736845531863,
+        "count": 1,
+        "counter_span_ns": [
+          3870197462,
+          3871437837
+        ],
+        "elapsed_ns": 3863519412,
+        "elapsed_ns_per_get": 3863519412.0,
+        "first_get": 1,
+        "gap_ns": 0,
+        "last_get": 1,
+        "payload_mib": 49,
+        "post_ns": [
+          1788651,
+          2372278
+        ],
+        "pre_ns": [
+          4889399,
+          5546147
+        ],
+        "system_ticks": 124,
+        "throughput_mib_s": 12.682736845531863,
+        "truncation_only_abs_lt_ms_per_get": 20.0,
+        "user_ticks": 58,
+        "worker_ms": 1820,
+        "worker_ms_per_get": 1820.0,
+        "worker_ms_per_mib": 37.142857142857146,
+        "worker_ticks": 182
+      }
+    },
+    {
+      "MiB_s": 13.41221256635556,
+      "app_ns": 3653386774,
+      "callback_max_ns": 1235268857,
+      "callback_p99_ns": 1235268857,
+      "cap_B": 8388608,
+      "count_ge_500ms": 3,
+      "credit_floor": 7936,
+      "first_ns": 1140711370,
+      "fit_allowed": false,
+      "gap_p99_ns": 1140711370,
+      "id": "sys01-eth06-p4-depth-get-81d-qd2",
+      "max_between_ns": 1115250083,
+      "max_gap_ns": 1140711370,
+      "minima": {
+        "1": {
+          "MiB_s": 0.0,
+          "bytes": 0,
+          "start_ns": 0
+        },
+        "5": null
+      },
+      "peak_reads": 2,
+      "reads": 7,
+      "system_wider": {
+        "busy_ns": 4420000000,
+        "busy_ppm": 750424,
+        "cpu_delta": [
+          168,
+          0,
+          258,
+          147,
+          0,
+          0,
+          16,
+          0
+        ],
+        "cpu_total_ns": 5890000000,
+        "post": [
+          1906582197,
+          1910934700
+        ],
+        "pre": [
+          333822906,
+          335978572
+        ],
+        "scope": "stat",
+        "system_ns_per_smb_mib": 90204081,
+        "work_ns": 3653386774
+      },
+      "tcp": {
+        "nas": {
+          "bytes_acked": 51382715,
+          "bytes_received": 1684,
+          "bytes_retrans": 20272,
+          "data_segs_out": 35511,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "total_retrans": 14,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        },
+        "pc": {
+          "bytes_acked": 1684,
+          "bytes_received": 51382715,
+          "bytes_retrans": 0,
+          "data_segs_out": 28,
+          "dsack_dups": 0,
+          "rcv_ooopack": 471,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      "trace_sha256": "f79c73a9c2a66454932d238ae2f0d14e594177b4e67ccd0ea4a67d0d504a6319",
+      "tree_sha256": "e525c8ff43ea2b68d84e88e8909741ab2deb0c1208578916e5e6f7693a4f5265",
+      "window_B": 0,
+      "worker": {
+        "active_ns": 3653386774,
+        "active_ns_per_get": 3653386774.0,
+        "active_throughput_mib_s": 13.41221256635556,
+        "count": 1,
+        "counter_span_ns": [
+          3660065596,
+          3661312251
+        ],
+        "elapsed_ns": 3653386774,
+        "elapsed_ns_per_get": 3653386774.0,
+        "first_get": 1,
+        "gap_ns": 0,
+        "last_get": 1,
+        "payload_mib": 49,
+        "post_ns": [
+          1880993,
+          2457620
+        ],
+        "pre_ns": [
+          4797829,
+          5467857
+        ],
+        "system_ticks": 136,
+        "throughput_mib_s": 13.41221256635556,
+        "truncation_only_abs_lt_ms_per_get": 20.0,
+        "user_ticks": 50,
+        "worker_ms": 1860,
+        "worker_ms_per_get": 1860.0,
+        "worker_ms_per_mib": 37.95918367346939,
+        "worker_ticks": 186
+      }
+    }
+  ]
+}

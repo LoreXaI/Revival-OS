@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "2179e39f9e9cd89656959aa1ab20913aa69cd6a3000f92865c20a22d2e64d918",
+  "general": 99,
+  "purpose": "Decoder checks only. Injected TX errors excluded. No physical timer.",
+  "rings": {
+    "bins": {
+      "alloc": 32,
+      "drain": 32,
+      "pair": 384,
+      "plain": 96,
+      "special": 64
+    },
+    "faults": {
+      "tx_error": 384
+    },
+    "fit_allowed": false,
+    "origin": "fixture",
+    "pages": 384
+  },
+  "sample": "c1d05cf1c978e619e4ad5ae7d19c01272116c5e4bedb6d5ce4c91f459aabab1e",
+  "targeted": 16
+}

@@ -1,0 +1,46 @@
+{
+  "attachments": {
+    "checks.json": "486b6a28130e08e6e665f4fbfd84d28534bd28db465284055cdc7d8c8ee29f76",
+    "replay92.json": "2fc498d70dbdd7d9bedd9971580c523dbee59d57e7dcb59f13ab637d58003400",
+    "scope.json": "d5ac529fd9696eb39c619e8c9bfa253bee6b9a3e0031b3ff30030d9bcbdc4287",
+    "synthetic.json": "33134f5327fc4854c2b6399f85a62896bfd3ccef227259c42401c64c1adc49ce"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "ff0a891dcac6980f46f7478a2beeb10b494b5a3f",
+  "conditions": "TS-419P+ H3/P4 81d archived, QEMU guest 86 archived. H3 R4 host/ARM926 ring fixture. Paired values synthetic.",
+  "limits": "No new hardware measurements in this deposit. Same clock does not imply additive or transferable costs. No fit or promotion.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "private": {
+    "exercise.py": "4d099becc3ed80c2126319483328a59544c27bf9f2d2cbd44ffe5b14f617ebf5",
+    "frozen.sha256": "c2e8825cfe54fac44db979dc5415861927f251af7c02b7d597992b0ffa0e96dc",
+    "general.log": "2fc1a6b4e0875da1494fddbf761befb23aea4f6e01a08a2366de170ce0a2f5e8",
+    "test-final.log": "a59c0f739e64f79674acbd875eabfb6d2ede2a71a69b2024f1703649fdc0f60f"
+  },
+  "reproduce": [
+    "From QK-01 run python3 -B -m eth06.test_f6_cost92 for synthetic.json and python3 -B -m eth06.f6_profile91 for cache-91-v1/binding.json.",
+    "python3 -B -m eth06.f6_smb.replay92 \"$ARCHIVE_81D\" \"$ARCHIVE_86_SMB\" for replay92.json. Both private archives required.",
+    "Use cache91/verify91.py on 91 R4. In private exercise.py keep 384 frozen pages, decode with f6_cost92.observation for both directions. Compare counts in checks.json.",
+    "python3 -B -m unittest eth06.test_f6_cost92 eth06.f6_smb.test_delivery92 eth06.f6_smb.test_limit eth06.test_f6_profile91 eth06.sustained.test_client_csv"
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f6_cost92.py": "27a14ce185ce427b791bfecdb008b2657eb33beb3d69a4beaf0c4ef3ab7ca7cc",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/decode91.py": "3b27c615b499a576a40973b4e593b4084b9126e68f31a64fa232d083fbf17792",
+    "tools/kirkwood-sim/qk01/eth06/f6_freeze89.py": "5ae2fcc7b7008c782ae782fe49cc850ec4f8f59f97192c43aebc1ffeffba06d1",
+    "tools/kirkwood-sim/qk01/eth06/f6_profile91.py": "513c195e9a80856d2f0949569a40c59ef4e2cdf403e220da26d59fba67158dd9",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/delivery92.py": "f89984dd992d12bb5bb9bdc81608b270b8bfec2fce11266f8107d3890656519f",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/limit.py": "38bd1775019dfe270f9486930d6c76033b274e39a814f73e8a968ce5e625ae29",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/replay92.py": "064998e1a16c619e1627347209ea2329bc8779bb5fb0144ce98249601cf83fe5",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/session92.py": "30da01800e6a8d150938b15a094ae0487a4901fb8c1457d438502399c4d2b1f1",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/test_delivery92.py": "ebf777a8a693a03848bb325ac3fa59b66b1f31ccdf460162754008b532c1f20e",
+    "tools/kirkwood-sim/qk01/eth06/observer/app_v2.py": "99b18e0cd4fd37cda0b9597252829b928fa9237a9a40c03fa878bd86ec8affea",
+    "tools/kirkwood-sim/qk01/eth06/observer/cumulative/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/kirkwood-sim/qk01/eth06/observer/cumulative/session.py": "b0caf80464ad9a0ddf27d7d4ac59c0800f21c6b8b0ef713fe9faa39af741f486",
+    "tools/kirkwood-sim/qk01/eth06/sustained/__init__.py": "f733a026964254d3521ac7540097f916ec771b803bbff6b3247750a7bb6aab5b",
+    "tools/kirkwood-sim/qk01/eth06/sustained/client_csv.py": "8ed3c5f7099e432ada24271f0bed287987bf24f232cf9194300e31480b71f8a9",
+    "tools/kirkwood-sim/qk01/eth06/sustained/depth.py": "677d023f82476483546f6a4d8dc06c6c028a50beaed2564dcd02358471c091e9",
+    "tools/kirkwood-sim/qk01/eth06/test_f6_cost92.py": "528280223004c65eb1b87c63d93936c8d9f1ab22efb036e0670f72b6ed0d0d79"
+  },
+  "topic": "eth06",
+  "units": "bytes, ns, MiB/s, ticks. Global CPU includes wider endpoint interval. Worker ticks at 100 Hz.",
+  "version": "reduction-92-v1"
+}

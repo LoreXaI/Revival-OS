@@ -1,0 +1,206 @@
+{
+  "correlated": {
+    "block_adjusted": {
+      "intercept_ns_per_turn": 0.0,
+      "marginal_change_ns_per_op": -10.0,
+      "marginal_ns_per_op": 300.0,
+      "max_residual_ns": 0.0
+    },
+    "control": {
+      "high_ns": 300.0,
+      "low_ns": 180.0,
+      "median_ns": 220.0,
+      "mode": 4,
+      "readings": 3,
+      "spread_ns": 120.0,
+      "window_means_ns": [
+        180.0,
+        220.0,
+        300.0
+      ],
+      "windows": 3,
+      "zeros": 0
+    },
+    "fit_allowed": false,
+    "kind": "plain",
+    "line": {
+      "intercept_minus_empty_ns": -80.0,
+      "intercept_ns_per_turn": 140.0,
+      "marginal_ns_per_op": 310.0,
+      "max_residual_ns": 0.0,
+      "omit_one_range_ns_per_op": [
+        310.0,
+        310.0
+      ]
+    },
+    "missing": 0,
+    "mixed_events": false,
+    "points": [
+      [
+        4.0,
+        1380.0
+      ],
+      [
+        8.0,
+        2620.0
+      ],
+      [
+        16.0,
+        5100.0
+      ]
+    ]
+  },
+  "equal": {
+    "adjusted_range_ns_per_op": null,
+    "available": true,
+    "fit_allowed": false,
+    "kind": "plain",
+    "mixed_events": false,
+    "operations": 32,
+    "saving_ns_per_op": 65.0,
+    "turns": 2,
+    "variant_delta_ns_per_op": -65.0,
+    "work": [
+      [
+        0,
+        0,
+        32,
+        0
+      ],
+      [
+        32,
+        0,
+        32,
+        0
+      ]
+    ]
+  },
+  "fit_allowed": false,
+  "origin": "synthetic",
+  "stock": {
+    "control": {
+      "high_ns": 140.0,
+      "low_ns": 140.0,
+      "median_ns": 140.0,
+      "mode": 4,
+      "readings": 2,
+      "spread_ns": 0.0,
+      "window_means_ns": [
+        140.0,
+        140.0
+      ],
+      "windows": 2,
+      "zeros": 0
+    },
+    "fit_allowed": false,
+    "kind": "plain",
+    "line": {
+      "intercept_minus_empty_ns": 0.0,
+      "intercept_ns_per_turn": 140.0,
+      "marginal_ns_per_op": 300.0,
+      "max_residual_ns": 0.0,
+      "omit_one_range_ns_per_op": [
+        300.0,
+        300.0
+      ]
+    },
+    "missing": 0,
+    "mixed_events": false,
+    "points": [
+      [
+        16.0,
+        4940.0
+      ],
+      [
+        4.0,
+        1340.0
+      ],
+      [
+        8.0,
+        2540.0
+      ]
+    ]
+  },
+  "tx": {
+    "adjusted_range_ns_per_op": null,
+    "available": true,
+    "fit_allowed": false,
+    "kind": "plain",
+    "mixed_events": false,
+    "operations": 32,
+    "saving_ns_per_op": 45.0,
+    "turns": 2,
+    "variant_delta_ns_per_op": -45.0,
+    "work": [
+      [
+        0,
+        0,
+        0,
+        32
+      ],
+      [
+        0,
+        32,
+        0,
+        32
+      ]
+    ]
+  },
+  "unequal": {
+    "adjusted_range_ns_per_op": [
+      65.0,
+      65.0
+    ],
+    "available": true,
+    "fit_allowed": false,
+    "kind": "plain",
+    "mixed_events": false,
+    "operations": 32,
+    "saving_ns_per_op": 55.0,
+    "turns": 2,
+    "variant_delta_ns_per_op": -55.0,
+    "work": [
+      [
+        0,
+        0,
+        32,
+        0
+      ],
+      [
+        32,
+        0,
+        32,
+        0
+      ]
+    ]
+  },
+  "variant": {
+    "fit_allowed": false,
+    "kind": "plain",
+    "line": {
+      "intercept_ns_per_turn": 140.00000000000045,
+      "marginal_ns_per_op": 234.99999999999994,
+      "max_residual_ns": 4.547473508864641e-13,
+      "omit_one_range_ns_per_op": [
+        235.0,
+        235.0
+      ]
+    },
+    "missing": 0,
+    "mixed_events": false,
+    "points": [
+      [
+        16.0,
+        3900.0
+      ],
+      [
+        4.0,
+        1080.0
+      ],
+      [
+        8.0,
+        2020.0
+      ]
+    ]
+  }
+}

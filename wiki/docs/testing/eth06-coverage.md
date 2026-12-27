@@ -1,6 +1,6 @@
 # ETH-06 · Registro di copertura
 
-[Diagnostica 91 e timer Orion](eth06-f6.md#quanto-costa-osservare-la-cache-napi)
+[Confronto appaiato e READ su P4](eth06-f6.md#come-confrontare-i-costi-senza-cambiare-la-sonda) · [Diagnostica 91 e timer Orion](eth06-f6.md#quanto-costa-osservare-la-cache-napi)
 
 **ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) [Ablazione sui 364 scenari e selezione delle prove](eth06-f6.md#quali-patch-resistono-alla-prova-di-ablazione).
 

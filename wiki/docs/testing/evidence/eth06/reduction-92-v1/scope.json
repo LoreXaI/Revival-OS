@@ -1,0 +1,48 @@
+{
+  "condition": "Raccordo e verifica indipendente di B prima della NOR",
+  "fit_allowed": false,
+  "forecast_sha256": "1074dfb4b96230e4f334ab0d1ea2f6c8d8c39c80b40a2c2fb6960eacb831b046",
+  "history_sha256": "17c84dd613cc79d99b62825007e5943e71b50e1940ae058bb997e7a8bd1b326d",
+  "inputs": {
+    "a/f6-89-smb/run/SHA256SUMS": "5fc9d865c79841b1adcbf109048269cee1a546d4189b0513f9f12e86fc9949ae",
+    "a/f6-91-link-r4/SHA256SUMS": "054ccdb542a6cb5049e604b9e241643ceb2fe279422c92cfc8712e860c8e88cb",
+    "a/f6-91/SHA256SUMS": "83dd05013131fdbfa16b3f19a1fa9e4f7651aa885e2816114a9d16d914ba2c8f",
+    "a/f6-91/r4/binding.json": "df7737368aa6d4764a39b1ea4e1fe037300452850cfc1aef4af2282c4be19b34",
+    "b/f6-89-run/SHA256SUMS": "f84b7467aa0d494f0acc0e48bee11bb808f917356dbf101c2118886ba2969359",
+    "b/f6-89/SHA256SUMS": "fa047f14366de50eb8d8d6ddd0016d81bf2c875ac6874fa5a1cbca6db2532c1a",
+    "b/vendor85/F5-SEEN-DOPO85.json": "17c84dd613cc79d99b62825007e5943e71b50e1940ae058bb997e7a8bd1b326d"
+  },
+  "kernel_sha256": "5f8fdd38e90bceabef392ab0d5f8c3cb7db45f710b86ddd56879ed3e53563d0f",
+  "owner": "B",
+  "physical_authorization": false,
+  "plan": [
+    "P4 H3 applicazioni",
+    "validazione indipendente 000/000",
+    "sigillo",
+    "caratterizzazione separata OFF/ON/OFF",
+    "coefficienti",
+    "finaliste a sonde spente",
+    "rientro H3/P4"
+  ],
+  "profile_sha256": "8bfb0168ad4b08fc43dc966828f9ad5ff72bfed3aa8ed3c49754c3153eb5a9f4",
+  "ref": "89",
+  "selected": "91 R4",
+  "smb": {
+    "MiB": 49,
+    "additional": "default buffer separate; SD1 required across long transfer",
+    "control": "Direct120",
+    "depth": 1,
+    "order_MiB": [
+      8,
+      1,
+      1,
+      8
+    ],
+    "variants": [
+      "iov120",
+      "iov132",
+      "first128 control at 8 MiB"
+    ]
+  },
+  "validation": "eth06-t0-89-val"
+}
