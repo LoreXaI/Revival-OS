@@ -213,6 +213,7 @@ function readRaidRecovery(data) {
         return;
       }
       recoveryMonitorStale = true;
+      bayLayoutTrusted = false;
       recoveryMonitorFailures++;
       recoveryMonitorRetry = performance.now() + 30_000;
       showRaidRecovery(latestSample ?? data);
@@ -278,6 +279,32 @@ function knownSataPort(identity, ata) {
   return rows?.length === 1 ? bayNumber(rows[0].sata_port) : null;
 }
 
+// Mount statistics are already present in telemetry. Never manufacture usable
+// space from disk sizes or associate a remounted device by its path alone.
+function bayVolumeFacts(group, registry, managed, sample) {
+  const volume = group.volumeId && registry.find(row => row?.id === group.volumeId);
+  const primary = group.primary && managed?.array_uuid && managed.array_uuid === group.uuid ? managed : null;
+  const path = group.primary ? "/srv/revival/data" : volume?.mountpoint;
+  if (volume?.pending) return {access:"Intervento incompleto"};
+  if (volume?.mounted === false || primary?.state === "unmounted") return {access:"Non montato"};
+  const facts = {access:storageAvailability.get(primary?.access) || (volume?.mounted ? "Montato" : "")};
+  if (!path || !Array.isArray(sample?.mounts)) return facts;
+  const mounts = sample.mounts.filter(row => row?.name === path);
+  const mount = mounts.length === 1 ? mounts[0] : null;
+  if (!mount || !group.arrayName || mount.source !== "/dev/" + group.arrayName) return facts;
+  if (typeof mount.readonly === "boolean") {
+    const access = mount.readonly ? "read-only" : "read-write";
+    if (primary?.access && primary.access !== access) return {access:"Accesso da verificare"};
+    facts.access = storageAvailability.get(access);
+    facts.manageShares = primary?.access === "read-write" && access === "read-write";
+  }
+  const {available_bytes: free, total_bytes: total} = mount;
+  if (finite(total) && total > 0 && finite(free) && free >= 0 && free <= total) {
+    facts.space = {free:bytes(free), total:bytes(total), percent:Math.round((1-free/total)*100)};
+  }
+  return facts;
+}
+
 function bayModel(sample, layout) {
   const validHealth = sample?.storage_health?.schema === 1;
   const fresh = validHealth && storageAge(sample) <= storageMaxAge;
@@ -296,13 +323,16 @@ function bayModel(sample, layout) {
       const smartId = layout ? row.smart_identity : id;
       const matches = bayIdentity.test(smartId ?? "") ? observed.filter(d => d.identity === smartId) : [];
       const sampleDisk = matches.length === 1 ? matches[0] : null;
+      const readingAge = sample?.uptime_seconds - sampleDisk?.sampled_uptime_seconds;
+      const recentReading = finite(sampleDisk?.sampled_uptime_seconds) && readingAge >= 0 &&
+        readingAge <= storageMaxAge && !["stale","unavailable"].includes(sampleDisk?.diagnostics?.freshness);
       const smartKey = bayIdentity.test(smartId ?? "") && matches.length <= 1 ? smartId : null;
       const key = stable ? "disk:" + (smartKey ?? id) : "seen:" + match[1];
       return [{key, stable, id: stable ? id : null, smartId: smartKey,
-        device: match[1], sata: bayNumber(row.sata_port) ?? (!layout ? knownSataPort(smartKey, row.ata_port) : null), bay: stable ? bayNumber(row.bay) : null, model: smartLabel(row.model),
+        device: match[1], sata: bayNumber(row.sata_port) ?? (!layout ? knownSataPort(smartKey, row.ata_port) : null), bay: stable ? bayNumber(row.bay) ?? bayNumber(sampleDisk?.bay) : null, model: smartLabel(row.model),
         size: row.size_bytes ?? row.capacity_bytes, port: smartLabel(row.port ?? row.ata_port),
-        health: smartHealth.get(sampleDisk?.diagnostics?.health), power: diskPowerStates.get(sampleDisk?.power_state),
-        temp: sampleDisk?.temperature_c, history: Boolean(sampleDisk && sample?.smart_trends?.disks?.some?.(d => d.name === sampleDisk.name && d.points?.length)), protection: smartLabel(row.protection), raw: row, groups: [], roles: []}];
+        health: recentReading ? sampleDisk?.diagnostics?.health : undefined, power: diskPowerStates.get(sampleDisk?.power_state),
+        temp: recentReading ? sampleDisk?.temperature_c : null, history: Boolean(sampleDisk && sample?.smart_trends?.disks?.some?.(d => d.name === sampleDisk.name && d.points?.length)), protection: smartLabel(row.protection), raw: row, groups: [], roles: []}];
     });
   const duplicateIds = new Set(disks.filter((disk, i) => disks.findIndex(row => row.key === disk.key) !== i).map(disk => disk.key));
   for (const disk of disks) {
@@ -347,6 +377,7 @@ function bayModel(sample, layout) {
   for (const [index, group] of groups.entries()) {
     group.mark = index < 26 ? String.fromCharCode(65 + index) : "V" + (index + 1);
     group.tone = String(index % 6);
+    Object.assign(group, bayVolumeFacts(group, registry, layout?.managed, sample));
     for (const disk of disks) {
       // Only a partition from this inventory may join an MD member. Never
       // resolve a path from another snapshot, nor translate an MD slot to bay.
@@ -521,8 +552,8 @@ function focusLayout() {
   } else if (group) {
     if (group.recovery) node = [...document.querySelectorAll(".layout-recovery-action")].find(n => n.dataset.recoveryArray === group.uuid)
       ?? document.querySelector("#layout-recovery:not([hidden]) #layout-recovery-heading");
-    else if (group.volumeId) node = [...document.querySelectorAll("#layout-registered-volumes [data-volume]")]
-      .find(b => b.dataset.volume === group.volumeId && !b.disabled);
+    else if (group.volumeId) node = [...document.querySelectorAll("#layout-registered-volumes [data-volume-id]")]
+      .find(row => row.dataset.volumeId === group.volumeId)?.querySelector("h3");
     else if (group.primary) node = document.querySelector("#layout-existing:not([hidden]) #layout-existing-heading");
     node ??= [...document.querySelectorAll(".layout-array")].find(n => n.dataset.array === group.uuid)?.querySelector("summary");
   }
@@ -552,7 +583,13 @@ function bayActionsForDisk(disk) {
   }
   if (administrator && routeAvailable(routes.get("storage/layout")) && disk.stable) {
     if (disk.groups.length === 1) actions.prepend(manageButton(disk.groups[0]));
-    else if (!disk.groups.length && (!currentBays.layout || canConfigure(disk)))
+    else if (disk.groups.length > 1) {
+      for (const group of disk.groups) {
+        const button = bayButton("Gestisci " + group.mark + " · " + group.name, () => openLayout(group));
+        actions.append(button);
+      }
+    } else if (!currentBays.layout) actions.prepend(bayLink("Gestione RAID","#storage/layout"));
+    else if (canConfigure(disk))
       actions.prepend(bayButton("Configura disco", () => openLayout({disk:disk.key}), "button primary"));
     actions.append(bayButton("Esamina disco", () => openLayout({disk:disk.key, inspect:true})));
   }
@@ -586,12 +623,18 @@ function updateBaySelection() {
 
   const title = element("h3", disk?.model || volume?.name || (slot ? bayName(slot) : "Seleziona un disco"));
   const label = disk ? (slot ? bayName(slot) : disk.port.toUpperCase() || "Disco") : volume ? "Volume" : slot ? "Porta" : "Archiviazione";
-  const parts = [element("p",label,"bay-kicker"),title];
+  const kicker = element("p",label,"bay-kicker");
+  if (smartHealth.has(disk?.health)) {
+    const badge = element("span","SMART · " + smartHealth.get(disk.health),"bay-health");
+    badge.dataset.health = disk.health;
+    kicker.append(badge);
+  }
+  const parts = [kicker,title];
   if (disk) {
     parts.push(element("p", disk.groups.length ? disk.groups.map(g => [g.mark, g.name, g.level].filter(Boolean).join(" · ")).join(" / ") :
       canConfigure(disk) ? "Disponibile" : "Nessun RAID rilevato", "bay-role"));
     const facts = [["Identità",disk.id ? "…"+(disk.smartId ?? disk.id).slice(-8) : "Non disponibile"],["Capacità",disk.size ? bytes(disk.size) : noData],
-      ["Temperatura",finite(disk.temp) ? measurement(disk.temp,"°C") : noData],["Stato",disk.health || disk.power || "Rilevato"]];
+      ["Temperatura",finite(disk.temp) ? measurement(disk.temp,"°C") : noData],["Alimentazione",disk.power || noData]];
     if (disk.roles.length) facts.push(["RAID",disk.roles.map(row =>
       [row.mark,row.part ? "Part. " + row.part : "",row.role].filter(Boolean).join(" · ")).join(" / ")]);
     const dl = element("dl");
@@ -601,10 +644,14 @@ function updateBaySelection() {
       dl.append(row);
     }
     parts.push(dl);
-    if (!disk.groups.length && disk.protection) parts.push(element("p","Disco protetto. Usa “Esamina disco” per controllare le partizioni.","field-hint"));
+    if (!disk.groups.length && disk.protection) parts.push(element("p","Disco protetto. Controlla le partizioni in Gestione RAID.","field-hint"));
+    else if (!disk.groups.length && !canConfigure(disk) && currentBays.layout?.choices?.some(choice =>
+      choice.mode === "single-ext4" && choice.available === false && choice.reason === "existing_data_policy")) {
+      parts.push(element("p","Con il volume dati già configurato, un disco singolo non può diventare un volume indipendente. Per un altro RAID servono almeno due dischi liberi.","field-hint"));
+    }
     parts.push(bayActionsForDisk(disk));
   } else if (volume) {
-    parts.push(element("p",[volume.level,volume.missing > 0 ? volume.missing + " mancanti" : "",
+    parts.push(element("p",[volume.level,volume.access,volume.missing > 0 ? volume.missing + " mancanti" : "",
       volume.partial ? "Elenco dischi parziale" : ""].filter(Boolean).join(" · "),"bay-role"));
     for (const row of currentBays.display.filter(row => volume.members.has(row.key))) {
       parts.push(bayButton(bayName(row) + " · " + bayRow(row.disk), () => bayPick(row.key), "bay-list-button"));
@@ -612,6 +659,8 @@ function updateBaySelection() {
     const actions = element("div",undefined,"bay-actions");
     if (administrator && routeAvailable(routes.get("storage/layout"))) {
       actions.append(manageButton(volume));
+      if (volume.manageShares && routeAvailable(routes.get("share-permissions")))
+        actions.append(bayLink("Permessi per cartella","#share-permissions"));
     }
     parts.push(actions);
   } else if (slot) {
@@ -640,8 +689,15 @@ function showStorageBays(sample = latestSample) {
   const recentLayout = administrator && !recoveryMonitorStale &&
     performance.now() - layoutRecoveryCache?.at < samplePeriod * 2;
   const layoutDisks = layoutRecoveryCache?.data?.disks;
-  const useInventory = recentLayout &&
-    !verifiedPositions && Array.isArray(layoutDisks) && layoutDisks.some(row => row?.internal === true) &&
+  // Preserve attested bay positions only across a complete identity match.
+  // Never infer them from device names or substitute the SATA host port.
+  const internal = Array.isArray(layoutDisks) ? layoutDisks.filter(row => row?.internal === true) : [];
+  const observed = sample?.storage_health?.disks;
+  const aligned = verifiedPositions && sample.storage_health.schema === 1 && storageAge(sample) <= storageMaxAge &&
+    observed.length === internal.length && new Set(observed.map(row => row?.identity)).size === observed.length &&
+    observed.every(row => bayIdentity.test(row?.identity ?? "") && internal.some(item =>
+      item.smart_identity === row.identity && (!bayNumber(item.bay) || item.bay === row.bay)));
+  const useInventory = recentLayout && (!verifiedPositions || aligned) && internal.length &&
     !sample?.storage_health?.disks?.some?.(row => row.identity && layoutDisks.some(d =>
       d.smart_identity && d.port === row.ata_port && d.smart_identity !== row.identity));
   const layout = bayLayoutTrusted && useInventory ? layoutRecoveryCache?.data : null;
@@ -652,7 +708,8 @@ function showStorageBays(sample = latestSample) {
   // Preserve focus and scrolling across telemetry when the visible facts agree.
   const signature = JSON.stringify([layout?.revision,state.slots.map(({number,state,key}) => [number,state,key]),
     state.disks.map(({raw,groups,...rest}) => [rest,groups.map(group => group.key)]),
-    state.groups.map(({members,partitions,...rest}) => [rest,[...members]]),state.external,Boolean(layout),state.fresh,layout?.job?.phase]);
+    state.groups.map(({members,partitions,...rest}) => [rest,[...members]]),state.external,Boolean(layout),state.fresh,layout?.job?.phase,
+    state.disks.map(disk => Boolean(canConfigure(disk,layout))),layout?.choices?.find(row => row.mode === "single-ext4")?.reason]);
   if (signature === bayVersion) return;
   const focus = document.activeElement;
   const focusedKey = focus?.dataset?.bayKey;
@@ -729,10 +786,22 @@ function showStorageBays(sample = latestSample) {
   bayTextRows.replaceChildren(...rows);
   bayVolumeRows.replaceChildren(...state.groups.map(group => {
     const members = state.display.filter(row => group.members.has(row.key)).map(bayName);
-    const button = selector([group.mark,group.name,group.level].filter(Boolean).join(" · "),group.key,group.tone);
+    const button = selector(undefined,group.key,group.tone);
+    const summary = element("span",[group.mark,group.name,group.level].filter(Boolean).join(" · "));
+    summary.append(element("small",[members.join(" · ") || "Membri non disponibili",group.access].filter(Boolean).join(" · ")));
+    button.append(summary);
+    if (group.space) {
+      const meter = element("progress");
+      meter.max = 100;
+      meter.value = group.space.percent;
+      meter.setAttribute("aria-hidden","true");
+      const capacity = element("span",group.space.free + " liberi su " + group.space.total,"bay-capacity");
+      capacity.append(meter);
+      button.append(capacity);
+    }
     const status = element("strong",group.missing > 0 ? "Degradato" : group.state || "");
     status.classList.toggle("bay-warning", group.missing > 0);
-    button.append(element("small",members.join("  ·  ") || "Membri non disponibili"),status);
+    if (status.textContent) button.append(status);
     return button;
   }));
   bayVolumes.hidden = !state.groups.length;
@@ -757,4 +826,13 @@ function forgetBayInventory() {
   showStorageBays();
 }
 
-Object.assign(window.revivalDashboard,{showStorageBays,forgetBayInventory,focusBaySmart,focusLayout,knownSataPort});
+// Files can reuse this snapshot if present. Internal=false alone does not
+// attest transport, mount point or file access.
+function knownOtherDisks() {
+  const disks = layoutRecoveryCache?.data?.disks;
+  if (!administrator || !bayLayoutTrusted || recoveryMonitorStale || !Array.isArray(disks)) return null;
+  return {at:layoutRecoveryCache.at, disks:disks.filter(row => row?.internal === false)
+    .map(({device, model, size_bytes}) => ({device, model, size_bytes}))};
+}
+
+Object.assign(window.revivalDashboard,{knownOtherDisks,showStorageBays,forgetBayInventory,focusBaySmart,focusLayout,knownSataPort});

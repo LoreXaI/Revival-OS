@@ -155,6 +155,19 @@ def exercise(command, out, baseline=False):
         assert evaluate("return doc.activeElement === doc.querySelector('.bay-tower')")
         assert evaluate("return !doc.querySelector('#bay-detail').textContent.includes('11111111')")
         screenshot("diagnostica-320")
+        for width in (320,1280):
+            selector = "#maintenance-status"
+            frame("/#storage/maintenance",width)
+            eventually(lambda:evaluate("return doc.querySelector('#maintenance-status').textContent.includes('Verifica RAID')"))
+            screenshot("manutenzione-"+str(width))
+            assert evaluate("return doc.documentElement.scrollWidth <= win.innerWidth")
+            selector = "#storage-event-list li"
+            frame("/#storage/events",width)
+            assert evaluate("return doc.documentElement.scrollWidth <= win.innerWidth")
+            screenshot("eventi-"+str(width))
+            evaluate("const q=doc.querySelector('#storage-event-filter');q.value='sata';q.dispatchEvent(new win.Event('input'))")
+            eventually(lambda:evaluate("return doc.querySelectorAll('#storage-event-list li').length") == 1)
+            assert evaluate("return doc.querySelector('#storage-event-list').textContent.includes('Errori SATA')")
         # Layout IDs are per attachment. SMART keys survive sdX reordering.
         original = Fixture.layout
         entries = [{**disk(i,"md0",bay=False), "sata_port":i, "ata_port":f"ata{i+6}",
@@ -168,12 +181,21 @@ def exercise(command, out, baseline=False):
             "arrays":[{**a,"uuid":"9"*32,"device":"/dev/md0","degraded":0,
                 "members":[{"device":f"/dev/sd{n}3","state":"in_sync"} for n in "bc"]}],
             "managed":{"array_uuid":"9"*32,"state":"mounted","access":"read-write"},"choices":[]}
+        other = {"device":"/dev/sde","model":"External","size_bytes":10_000_000}
+        Fixture.layout["disks"].append({**Fixture.storage_disk,**other,"id":"9"*64,"internal":False})
         selector = ".bay-tower[aria-label*='SATA 1']"
         frame("/#storage",1280)
         eventually(lambda:evaluate("return doc.querySelector('#bay-detail').textContent.includes('Sincronizzato')"))
         assert evaluate("return doc.querySelector('#storage-technical').hidden")
+        assert evaluate("return win.revivalDashboard.knownOtherDisks().disks") == [other]
         evaluate("doc.querySelector('.bay-tower:nth-child(2)').click()")
+        assert evaluate("return doc.querySelector('.bay-capacity progress').value") == 25
+        assert evaluate("return doc.querySelector('.bay-volumes button').textContent.includes('Lettura e scrittura')")
+        assert evaluate("return doc.querySelector('#bay-detail .bay-health').dataset.health") == "good"
         screenshot("sata-1280")
+        evaluate("doc.querySelector('.bay-volumes button').click()")
+        assert evaluate("return (doc.querySelector('#bay-detail a')?.hash === '#share-permissions') === (doc.body.dataset.dashboardListener === 'lan')")
+        evaluate("doc.querySelector('.bay-tower:nth-child(2)').click()")
         def action(label):
             evaluate(f"[...doc.querySelectorAll('.bay-actions button')].find(b=>b.textContent==={json.dumps(label)}).click()")
         def overview():
@@ -202,6 +224,28 @@ def exercise(command, out, baseline=False):
         assert evaluate("return !doc.querySelector('#layout-form input[name=disk]:checked')")
         evaluate("win.scrollTo(0,0)")
         screenshot("gestione-1280")
+        # A third disk alongside an existing RAID1 cannot become another
+        # registered volume on its own. Check both SMART and the policy.
+        third = disk(3)
+        install_inventory([{**row,"bay":i} for i,row in enumerate(entries,1)] + [third],[a])
+        Fixture.layout = {**Fixture.layout,"revision":"e"*64,
+            "disks":Fixture.layout["disks"] + [{**Fixture.storage_disk,"id":"e"*64,"device":"/dev/sdd",
+                "smart_identity":third["identity"],"port":third["ata_port"],"model":third["model"],
+                "size_bytes":third["capacity_bytes"]}],
+            "choices":[{"mode":"single-ext4","available":False,"reason":"existing_data_policy","candidates":[]}]}
+        selector = ".bay-tower[aria-label*='Baia 3']"
+        frame("/#storage",1280)
+        evaluate("doc.querySelector('.bay-tower:nth-child(3)').click()")
+        eventually(lambda:evaluate("return doc.querySelector('#bay-detail').textContent.includes('due dischi liberi')"))
+        assert evaluate("return !doc.querySelector('#bay-detail').textContent.includes('Configura disco')")
+        screenshot("terzo-disco-1280")
+        action("SMART")
+        eventually(lambda:evaluate("return doc.activeElement.closest('.smart-disk')?.dataset.key") == "3"*64)
+        overview()
+        action("Esamina disco")
+        eventually(lambda:evaluate("return doc.activeElement.id") == "layout-inspection")
+        assert Fixture.management_actions[-1] == ("/api/storage-layout","inspect",{"revision":"e"*64,"disk":"e"*64})
+        assert evaluate("return doc.querySelector('#layout-options').hidden")
         Fixture.layout = original
         # Layout owns one consistent view of disks and MD partition members.
         # Repeated disk models and kernel-name reordering do not establish bays.
@@ -216,17 +260,28 @@ def exercise(command, out, baseline=False):
                       {"uuid":"8"*32,"device":"/dev/md5","level":"raid1","state":"clean","degraded":0,
                        "members":[{"device":"/dev/sdc2","slot":0,"state":"in_sync"}]}],
             "arrays_truncated":True,"choices":[],
-            "volumes":[{"id":"f"*32,"name":"Archivio separato","level":"single","members":["6"*32]}]}
+            "volumes":[{"id":"f"*32,"name":"Archivio separato","level":"single","mounted":False,"choices":[],"members":["6"*32]}]}
         selector = "#storage-bays-volumes .bay-tower[aria-label*=ATA5]"
         install_inventory([],[])
         frame("/#storage",1280)
         evaluate("doc.querySelector('#storage-bays-volumes .bay-tower').click()")
         assert evaluate("return doc.querySelector('#bay-detail .bay-role').textContent.includes('md4') && doc.querySelector('#bay-detail .bay-role').textContent.includes('md5')")
         assert evaluate("return doc.querySelectorAll('#storage-bays-volumes .bay-band').length") == 0
+        assert evaluate("return !doc.querySelector('.bay-capacity')")
+        count = len(Fixture.management_actions)
+        action("Gestisci B · md5")
+        eventually(lambda:evaluate("return doc.activeElement.closest('.layout-array')?.dataset.array") == "8"*32)
+        overview()
         evaluate("doc.querySelector('#storage-bays-volumes .bay-volumes button:last-child').click()")
         assert evaluate("return doc.querySelector('#bay-detail').textContent.includes('Archivio separato') && doc.querySelector('#bay-detail').textContent.includes('Disco singolo')")
         assert evaluate("return !doc.querySelector('#storage-bays-volumes .bay-associated')")
         assert evaluate("return !doc.querySelector('#layout-form input[name=disk]:checked')")
+        assert evaluate("return doc.querySelector('#bay-detail').textContent.includes('Non montato')")
+        assert evaluate("return !doc.querySelector('#bay-detail a')")
+        action("Gestisci volume")
+        eventually(lambda:evaluate("return doc.activeElement.closest('.layout-volume')?.dataset.volumeId") == "f"*32)
+        assert evaluate("return doc.activeElement.tagName") == "H3"
+        assert len(Fixture.management_actions) == count
         Fixture.layout = {**Fixture.layout,"revision":"d"*64,"arrays":[],"arrays_truncated":False,"volumes":[],
             "disks":[{**row,"partitions":[]} for row in Fixture.layout["disks"]],"choices":[
             {"mode":"create-primary-raid1","disks":2,"target":"disk","available":True,
@@ -242,7 +297,7 @@ def exercise(command, out, baseline=False):
         install_inventory([disk(1,"md0"),disk(2,"md1"),disk(3,"md0"),disk(4,"md1")],[a,b])
         selector = ".bay-tower[aria-label*='IronWolf']"
         frame("/#storage",1280)
-        evaluate("doc.querySelector('#theme-toggle').click()")
+        evaluate("if (doc.body.dataset.theme === 'dark') doc.querySelector('#theme-toggle').click(); doc.querySelector('#theme-toggle').click()")
         assert evaluate("return doc.body.dataset.theme === 'dark' && win.localStorage.getItem('revival-theme') === 'dark'")
         frame("/#storage",1280)
         assert evaluate("return doc.body.dataset.theme === 'dark'")
