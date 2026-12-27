@@ -23,7 +23,7 @@ La scelta esplicita segue il precedente di [qBittorrent](https://github.com/qbit
 
 RT-MAGNET-05 ha usato rTorrent ARM in qemu-arm su loopback, destinazioni sintetiche e Firefox sul PC. Dopo il riavvio del demone, eliminati 581 file su 581. Con un file preesistente e uno sostituito, eliminati 579 su 581 e conservati entrambi e un file estraneo. Verificati anche protezione storage, registro troncato, link, cartella di isolamento occupata e conferma scaduta. La prima prova con la maschera del servizio impediva di attraversare la directory. La creazione ora applica 0700 e ripristina subito la maschera precedente.
 
-In Firefox i comandi restano distinti, la finestra riporta i conteggi e **Indietro** riceve il fuoco iniziale. Il conteggio aggregato non elenca i nomi. La prova funzionale non misura il tempo di pulizia su RAID. Restano da verificare la p1 assemblata, l’aggiornamento e il ritorno sul dispositivo. Usare esclusivamente file sintetici per il collaudo.
+In Firefox i comandi restano distinti, la finestra riporta i conteggi e **Indietro** riceve il fuoco iniziale. Il conteggio aggregato non elenca i nomi. L’operatore ha confermato il pulsante anche durante il [collaudo funzionale sul NAS](#collaudo-funzionale-della-candidata-sul-nas). I conteggi della cancellazione selettiva restano quelli delle prove ARM926.
 
 [Esiti](evidence/rtorrent/magnet-v5/results.json) · [Manifesto](evidence/rtorrent/magnet-v5/manifest.json) · [Impronte](evidence/rtorrent/magnet-v5/SHA256SUMS.txt)
 
@@ -98,8 +98,9 @@ prefisso. Con 80 ms per domanda, senza vincolo di banda, il simulatore stima
 2.960 ms con una richiesta contro 560 ms con la coda nativa, assumendo che
 entrambe progrediscano. È un costo teorico. Nessuna previsione sui tempi
 del NAS, sulla scoperta dei peer o sui rifiuti. Non sono stati aggiunti
-timer, tentativi o processi. Restano da qualificare la p1 completa e i
-peer reali, compreso il caso di rifiuto con una sola sorgente.
+timer, tentativi o processi. Il [collaudo sul NAS](#collaudo-funzionale-della-candidata-sul-nas)
+copre un magnet con peer reali. Il caso di rifiuto con una sola sorgente
+resta da verificare sul dispositivo.
 
 **Riproducibilità.** La sola aggiunta di `magnet-mse.patch` dopo `magnet-batch.patch` ha prodotto due librerie ARM identiche da 944.400 byte. L’inversione del delta ha riprodotto la prima versione in chiaro. Dopo l’aggiunta di `created-files.patch` due ricostruzioni parziali sugli archivi P4 hanno prodotto la stessa libreria `afb9dce6` con 989 simboli esportati, sette dipendenze e SONAME invariati. Altre otto coppie hanno completato 37 blocchi ciascuna, quattro in chiaro e quattro MSE. Sono le prove di [RT-MAGNET-05](#annullare-un-download), separate dalle 16 precedenti.
 
@@ -114,6 +115,14 @@ La ricetta `apps/rtorrent/cesa/build.sh` applica `magnet-batch.patch` dopo `magn
 Dopo l’aggiornamento della p1, verificare la versione avviata e provare un magnet nuovo con una sorgente disponibile. Annotare separatamente il tempo fino al nome, l’avvio dei dati, eventuali richieste di conferma e il comportamento di un normale file torrent. Una voce già risolta può riutilizzare i metadati. Per il ritorno usare il pacchetto della [composizione di riferimento](p4.md#come-si-passa-dalla-96-alla-191-consolidata). La patch non richiede conversioni delle sessioni o modifiche della NOR.
 
 [Misure e regressioni](evidence/rtorrent/bep9-191/results.json) · [Manifesto](evidence/rtorrent/bep9-191/manifest.json) · [Impronte](evidence/rtorrent/bep9-191/SHA256SUMS.txt)
+
+### Collaudo funzionale della candidata sul NAS
+
+**28 dicembre 2026 · TS-419P+ · candidata 1.91 `596a925`.** Dopo l’aggiornamento ordinario della p1, il controllo dell’installazione ha confermato la libreria rTorrent aggiornata in uso. L’operatore ha confermato **Annulla download** e ha osservato che i metadati del magnet sono arrivati in pochi secondi e che il download è partito a pieno regime.
+
+Il riscontro è funzionale. La durata è indicativa, la portata non è stata misurata e il trasporto dei metadati è rimasto indeterminato. I risultati distinti in chiaro e con MSE provengono dalle [prove ARM926 con peer controllati](#perche-la-prima-risposta-cifrata-poteva-andare-persa).
+
+[Esito](evidence/rtorrent/magnet-v5-nas/results.json) · [Manifesto](evidence/rtorrent/magnet-v5-nas/manifest.json) · [Impronte](evidence/rtorrent/magnet-v5-nas/SHA256SUMS.txt)
 
 ## Avvio automatico dopo la ricerca
 
