@@ -370,6 +370,7 @@ static void handle_management(int client, unsigned char *request, size_t length,
         [MANAGEMENT_SFTP_DATA_SAVE] = "save",
         [MANAGEMENT_STORAGE_STATUS] = "status",
         [MANAGEMENT_STORAGE_INSPECT] = "inspect",
+        [MANAGEMENT_STORAGE_IDENTIFY] = "identify",
         [MANAGEMENT_STORAGE_PLAN] = "plan",
         [MANAGEMENT_STORAGE_COMMIT] = "commit",
         [MANAGEMENT_ACCOUNTS_GET] = "get",
@@ -524,7 +525,8 @@ static void handle_management(int client, unsigned char *request, size_t length,
         path = "/usr/libexec/revival/power-action";
     else if (operation >= MANAGEMENT_REMOTE_STATUS && operation <= MANAGEMENT_REMOTE_TELNET_PASSWORD)
         path = "/usr/libexec/revival/remote-access";
-    else if (operation >= MANAGEMENT_STORAGE_STATUS && operation <= MANAGEMENT_STORAGE_COMMIT)
+    else if ((operation >= MANAGEMENT_STORAGE_STATUS && operation <= MANAGEMENT_STORAGE_COMMIT) ||
+             operation == MANAGEMENT_STORAGE_IDENTIFY)
         path = "/usr/libexec/revival/storage-layout";
     else if (management_accounts(operation))
         path = "/usr/sbin/revival-accounts";
@@ -558,6 +560,7 @@ static void handle_management(int client, unsigned char *request, size_t length,
                            operation == MANAGEMENT_TORRENT_APPLY_MAGNET ||
                            operation == MANAGEMENT_TORRENT_REMOVE) ? "60" :
                           (operation == MANAGEMENT_TORRENT_ADD || operation == MANAGEMENT_TORRENT_PREPARE_MAGNET) ? "16" :
+                          operation == MANAGEMENT_STORAGE_IDENTIFY ? "30" :
                           torrent ? "12" : catalog ? "5" : "120", (char *)path,
                           (char *)operations[operation], argument, native_network ? port_text : *offset ? offset : NULL, NULL};
     run_json_tool(client, "/bin/busybox", args, body, body_length,
@@ -681,7 +684,8 @@ static void handle(int client, uid_t uid, gid_t gid, uid_t native_uid)
             if (management && (management_tls(request[1]) || management_native_network(request[1]) ||
                                management_apps(request[1]) || management_update(request[1]) ||
                                management_sftp_data(request[1]) ||
-                               request[1] == MANAGEMENT_STORAGE_ALERT_ACK) && !authenticated_native) {
+                               request[1] == MANAGEMENT_STORAGE_ALERT_ACK ||
+                               request[1] == MANAGEMENT_STORAGE_IDENTIFY) && !authenticated_native) {
                 reply = ADMIN_DENIED;
                 goto respond;
             }

@@ -11,6 +11,20 @@ util=${4:-}
 source_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 install -d "$stage/usr/libexec/revival" "$stage/etc/init.d"
 set -- "$source_dir/storage-layout.c"
+# Only a per-unit p1 build may opt into visually qualified green indicators.
+# The shared template and inventory-only images never provision a profile.
+ports=${REVIVAL_IDENTIFY_PORTS:-}
+case "$ports" in
+    '') mask=0 ;;
+    1|2) mask=$ports ;;
+    1,2) mask=3 ;;
+    *) echo "Invalid qualified SATA ports" >&2; exit 2 ;;
+esac
+if [ "$mask" != 0 ] && [ "$util" = inventory ]; then
+    echo "Identification requires the full storage backend" >&2
+    exit 2
+fi
+set -- "-DREVIVAL_IDENTIFY_PORT_MASK=$mask" "$@"
 case "$util" in
     inventory) ;;
     '')
@@ -38,3 +52,8 @@ install -m 0755 "$source_dir/storage-raid-rejoin" "$stage/usr/libexec/revival/st
 install -m 0755 "$source_dir/storage-raid-assemble" "$stage/usr/libexec/revival/storage-raid-assemble"
 install -m 0755 "$source_dir/storage-raid-replace" "$stage/usr/libexec/revival/storage-raid-replace"
 install -m 0755 "$source_dir/S38revival-storage-volumes" "$stage/etc/init.d/S38revival-storage-volumes"
+if [ "$mask" != 0 ]; then
+    install -d "$stage/etc/revival"
+    printf 'v1 qu43-v1.3-a125-uart0 0000:01:00.0 %s\n' "$ports" |
+        install -m 0600 /dev/stdin "$stage/etc/revival/storage-identify"
+fi

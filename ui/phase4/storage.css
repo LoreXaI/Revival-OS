@@ -490,3 +490,12 @@ dialog.identify { width:min(94vw,32rem); border-radius:1.35rem; }
 .identify-panel li { padding:.28rem 0; }
 .identify rect[fill="#59ff96"] { filter:drop-shadow(0 0 5px #59ff96); }
 .identify-panel small { display:block; margin-bottom:.75rem; }
+
+/* Target of the operation in progress. No background timer or request. */
+.identify .identify-running {
+  fill:#59ff96; filter:drop-shadow(0 0 6px #59ff96);
+  animation:identify-activity .36s ease-in-out alternate infinite;
+}
+@keyframes identify-activity { to { opacity:.28; } }
+@media (prefers-reduced-motion: reduce) { .identify .identify-running { animation:none; } }
+.identify-panel:empty { display:none; }

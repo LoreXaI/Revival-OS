@@ -689,7 +689,7 @@ function manageButton(group) {
 
 function bayActionsForDisk(disk) {
   const actions = element("div", undefined, "bay-actions");
-  if (administrator && disk.stable)
+  if (identifyTarget(disk))
     actions.append(bayButton("Identifica disco", () => openIdentification(disk)));
   if (disk.smartId && disk.stable) {
     actions.append(bayButton("SMART", () => showBaySmart(disk,false)));
@@ -817,7 +817,7 @@ function showStorageBays(sample = latestSample) {
     row.mode === "create-primary-raid1" && row.available === true);
   bayFirstVolume.hidden = !firstVolume;
   // Preserve focus and scrolling across telemetry when the visible facts agree.
-  const signature = JSON.stringify([layout?.revision,state.slots.map(({number,state,key}) => [number,state,key]),
+  const signature = JSON.stringify([layout?.revision,inventorySnapshot(false)?.data.identify_ports,state.slots.map(({number,state,key}) => [number,state,key]),
     state.disks.map(({raw,groups,...rest}) => [rest,groups.map(group => group.key)]),
     state.groups.map(({members,partitions,...rest}) => [rest,[...members]]),state.external,Boolean(layout),state.fresh,layout?.job?.phase,
     state.disks.map(disk => Boolean(canConfigure(disk,layout))),layout?.choices?.find(row => row.mode === "single-ext4")?.reason]);

@@ -1,7 +1,7 @@
 // Loaded with Storage. Offline observations are never an authority for operations.
 const identifyGuide = bayButton("Verifica baie", () => openIdentification());
 identifyGuide.hidden = !administrator;
-bayTop.append(identifyGuide);
+storageTechnical.append(identifyGuide);
 let identification;
 
 function checkIdentification() {
@@ -47,6 +47,33 @@ function activityReplay(report, snapshot) {
   }
   return timeline;
 }
+
+// Only the native administrator endpoint can initiate activity. Resolve the
+// SMART observation back to the same attachment even after the 30s layout TTL.
+function identifyTarget(disk) {
+  const snapshot = inventorySnapshot(false);
+  const data = snapshot?.data;
+  if (!administrator || !canRead() || !disk?.stable || !disk.smartId || !bayNumber(disk.sata) || !hasNativeSession() ||
+      !Array.isArray(data?.identify_ports) || !data.identify_ports.includes(disk.sata) ||
+      !bayIdentity.test(data.revision)) return;
+  const row = uniqueRow(data.disks,d => d?.internal === true && d.sata_port === disk.sata);
+  const live = uniqueRow(observedStorage(latestSample).observed,d => d.identity === disk.smartId);
+  if (!live || !bayIdentity.test(row?.id ?? "") || row.smart_identity !== disk.smartId ||
+      (disk.raw.internal && row.id !== disk.id) ||
+      knownSataPort(live.identity,live.ata_port) !== disk.sata) return;
+  return {id:row.id,revision:data.revision,port:disk.sata,power:live.power_state};
+}
+
+let activeIdentification = false;
+const identifyIssues = new Map([
+  ["identify_busy","Il NAS sta già eseguendo un’operazione sui dischi."],
+  ["identify_interlock","Controlla RAID, manutenzione e protezioni prima di riprovare."],
+  ["identify_changed","Il disco è cambiato. Aggiorna l’inventario e selezionalo di nuovo."],
+  ["identify_cooldown","Attendi 15 secondi tra due identificazioni."],
+  ["identify_unsupported","Identificazione non disponibile su questa porta."],
+  ["identify_power_unknown","Non è possibile verificare se il disco è in rotazione."],
+  ["identify_io_failed","Lettura interrotta. Verifica lo stato del disco."],
+]);
 
 function openIdentification(disk) {
   if (!administrator || !canRead() || identification) return;
@@ -149,17 +176,12 @@ function openIdentification(disk) {
       panel.append(record);
       return;
     }
-    note.textContent = "Lampeggio fisico non disponibile.";
-    if (disk && (![1,2].includes(disk.sata) || !disk.smartId ||
-        knownSataPort(disk.smartId,disk.raw.ata_port ?? disk.raw.port) !== disk.sata)) {
-      panel.replaceChildren(element("p","La prova verde richiede un’identità verificata sulla porta SATA 1 o 2. Per i vani vuoti consulta la guida ai LED rossi."));
-      return;
-    }
+    note.textContent = "Esito di una prova al banco";
     const pick = element("input");
     pick.type = "file";
     pick.accept = ".json";
     pick.hidden = true;
-    const load = bayButton("Apri esito SATA-02", () => pick.click());
+    const load = bayButton("Apri file della prova", () => pick.click());
     load.classList.add("primary");
     panel.replaceChildren(element("p","Durante la prova al banco, osserva un gruppo di lampi verdi e, dopo la pausa, due gruppi. Annota la posizione di ciascuno, contando da sinistra."),
       element("p","Apri il risultato sul PC per rivedere il ritmo e le posizioni osservate."),pick,load);
@@ -179,10 +201,7 @@ function openIdentification(disk) {
         note.textContent = "Esito non valido o dischi diversi. Verifica le identità SATA 1 e 2 in Volumi e RAID.";
         return;
       }
-      const focus = disk && events.find(e => e.port === disk.sata);
-      const result = focus ? "Disco selezionato · SATA "+focus.port+" → LED verde "+focus.position :
-        events.slice(0,2).map(e => "SATA "+e.port+" → LED verde "+e.position).join(" · ");
-      if (focus) slots[focus.position-1].led.setAttribute("fill","#59ff96");
+      const result = events.slice(0,2).map(e => "SATA "+e.port+" → LED verde "+e.position).join(" · ");
       const play = bayButton("Riproduci sul frontale", () => {
         reset();
         play.disabled = true;
@@ -205,8 +224,66 @@ function openIdentification(disk) {
       panel.replaceChildren(element("p","Il frontale riproduce i tempi delle letture registrate. La riproduzione avviene solo sul PC."),play);
     });
   }
+  function locate() {
+    options.remove();
+    const target = identifyTarget(disk);
+    const changed = identifyIssues.get("identify_changed");
+    function report(message) {
+      resetLights();
+      panel.replaceChildren();
+      note.textContent = message;
+    }
+    function confirmWake() {
+      report("Identificare questo disco potrebbe risvegliarlo. Vuoi continuare?");
+      lcd.textContent = "STANDBY";
+      const buttons = element("div",undefined,"bay-actions");
+      const cancel = bayButton("Annulla", () => session.close());
+      buttons.append(cancel,bayButton("Identifica disco", () => send(true),"button primary"));
+      panel.append(buttons);
+      cancel.focus();
+    }
+    async function send(wake) {
+      if (identification !== session || activeIdentification) return;
+      const current = identifyTarget(disk);
+      if (!current || identificationAlarm() || session.snapshot !== inventorySnapshot(false) ||
+          current.id !== target.id || current.revision !== target.revision || current.port !== target.port)
+        return report(changed);
+      activeIdentification = true;
+      report(wake ? "Attendi il risveglio del disco e osserva il LED verde." :
+        "Guarda il LED verde sul frontale del NAS.");
+      lcd.textContent = "SATA " + target.port;
+      const indicator = slots[target.port-1].led;
+      indicator.classList.add("identify-running");
+      try {
+        const response = await panelRequest("/api/storage-layout?action=identify",
+          {revision:target.revision,disk:target.id,wake},AbortSignal.timeout(35000));
+        if (identification !== session) return;
+        if (response.schema !== 1 || response.disk !== target.id || response.port !== target.port ||
+            response.revision !== target.revision) return report("Il NAS non ha confermato l’identificazione.");
+        report("Sequenza completata su SATA " + target.port + ".");
+        timers.push(setTimeout(() => session.close(),1500));
+      } catch (error) {
+        if (identification !== session) return;
+        if (!wake && error.code === "wake_confirmation_required") return confirmWake();
+        report(identifyIssues.get(error.code) ?? (error.status === 409 ? changed :
+          "Il NAS non ha confermato l’identificazione. Controlla lo stato dei dischi."));
+      } finally {
+        indicator.classList.remove("identify-running");
+        activeIdentification = false;
+      }
+    }
+    if (!target) return report(changed);
+    slots[target.port-1].group.querySelector("rect").setAttribute("stroke","#ffb471");
+    slots[target.port-1].group.querySelector("rect").setAttribute("stroke-width","3");
+    if (identificationAlarm()) return report(identifyIssues.get("identify_interlock"));
+    if (activeIdentification) return report(identifyIssues.get("identify_busy"));
+    if (target.power === "standby") return confirmWake();
+    if (target.power !== "spinning") return report(identifyIssues.get("identify_power_unknown"));
+    send(false);
+  }
   dialog.addEventListener("cancel", e => {e.preventDefault(); session.close();});
   document.body.append(dialog);
-  show(false);
   dialog.showModal();
+  if (disk) locate();
+  else show(false);
 }

@@ -305,8 +305,10 @@ with sync_playwright() as pw:
     sys.path.insert(0, str(Path("../../tools/dashboard-191/sata02").resolve()))
     import led, test_led
     receipt = led.review(test_led.fixture())
+    assert not p.get_by_role("button", name="Identifica disco").count()
+    p.click("#storage-technical-toggle")
     count = len(calls)
-    p.get_by_role("button", name="Identifica disco").click()
+    p.get_by_role("button", name="Verifica baie").click()
     dialog = p.locator("dialog.identify")
     def select_report(report):
         dialog.locator("input").set_input_files(dict(
@@ -321,7 +323,7 @@ with sync_playwright() as pw:
     select_report(dict(receipt,port_to_green={1:4,2:3},nominal_order=False))
     dialog.locator(".identify-status").filter(has_text="LED verde 4").wait_for()
     p.keyboard.press("Escape")
-    p.get_by_role("button", name="Identifica disco").click()
+    p.get_by_role("button", name="Verifica baie").click()
     select_report(receipt)
     dialog.get_by_text("Riproduci sul frontale").click()
     p.wait_for_selector('.identify rect[fill="#59ff96"]')
@@ -405,6 +407,56 @@ with sync_playwright() as pw:
                 + urlencode(dict(share=share, path=path, offset=offset))
             ) as response:
                 response.read()
+    # Native administrator, synthetic responses only. No disk or external URL.
+    p.set_viewport_size(dict(width=390,height=844))
+    Fixture.layout["identify_ports"] = [1,2]
+    sample["storage_alert"] = None
+    sample["storage_protection"]["mode"] = "normal"
+    posted = []
+    failures = []
+    def identify(route):
+        req = route.request
+        assert req.method == "POST"
+        body = req.post_data_json
+        posted.append(body)
+        if failures:
+            return route.fulfill(status=409,json={"error":failures.pop()})
+        route.fulfill(json=dict(schema=1,port=1,disk=body["disk"],revision=body["revision"]))
+    p.route("**/api/storage-layout?action=identify",identify)
+    p.goto(origin + "/?test=identify#storage")
+    action = p.locator("#bay-detail").get_by_role("button",name="Identifica disco")
+    action.wait_for(timeout=5000)
+    p.evaluate("""() => {
+        const original=window.fetch;
+        window.fetch=(url,...args)=>String(url).endsWith("?action=identify") ?
+          new Promise(resolve=>{window.resumeIdentify=()=>{window.fetch=original;resolve(original(url,...args))}}) :
+          original(url,...args);
+    }""")
+    action.click()
+    dialog.locator(".identify-running").wait_for()
+    dialog.screenshot(path=out/"active.png")
+    p.evaluate("resumeIdentify()")
+    dialog.get_by_text("Sequenza completata",exact=False).wait_for(timeout=3000)
+    assert posted == [dict(revision=Fixture.layout["revision"],disk="a"*64,wake=False)]
+    assert not dialog.locator("input").count()
+    dialog.wait_for(state="detached")
+    failures.append("wake_confirmation_required")
+    action.click()
+    dialog.get_by_text("Annulla").click()
+    assert len(posted)==2 and not posted[-1]["wake"]
+    data[0]["power_state"] = "standby"
+    p.reload()
+    action.click(timeout=5000)
+    dialog.get_by_text("Annulla").wait_for(timeout=3000)
+    assert len(posted)==2
+    dialog.screenshot(path=out/"standby.png")
+    failures.append("identify_busy")
+    dialog.get_by_role("button",name="Identifica disco").click()
+    dialog.get_by_text("Il NAS sta già",exact=False).wait_for(timeout=3000)
+    assert len(posted)==3 and posted[-1]["wake"] is True
+    p.keyboard.press("Escape")
+    summary["identify_post"] = dict(requests=len(posted),standby_cancel=True,busy=True)
+    p.set_viewport_size(dict(width=320,height=844))
     p.goto(origin + "/login.html")
     p.wait_for_timeout(200)
     p.screenshot(path=out / "login320.png", full_page=True)

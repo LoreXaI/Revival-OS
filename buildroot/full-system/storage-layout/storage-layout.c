@@ -167,6 +167,7 @@ static void finish_response(int code, json_t *json, json_t *display_disks)
     /* Keep the original API budget. Only serialize twice on overflow. */
     if (display_disks && message && strlen(message)>=LIMIT) {
         free(message);
+        json_object_del(json,"identify_ports");
         for (size_t i=0;i<json_array_size(display_disks);i++) {
             json_object_del(json_array_get(display_disks,i),"smart_identity");
             json_object_del(json_array_get(display_disks,i),"sata_port");
@@ -2098,6 +2099,11 @@ static void attach_display_keys(const struct inventory *inv,json_t *disks,int ru
 }
 #endif
 
+#ifdef STORAGE_FDISK
+static void identify_capabilities(const struct inventory *inv,json_t *disks,json_t *result);
+static void identify_response(json_t *body);
+#endif
+
 static void status_response(const struct inventory *inv,json_t *job)
 {
     /* Share any cold resync sample with the corresponding inventory generation. */
@@ -2186,6 +2192,7 @@ static void status_response(const struct inventory *inv,json_t *job)
     if (!compact && inv->complete && inv->physical_controller) {
         int runtime=directory(RUNTIME,true);
         attach_display_keys(inv,disks,runtime);
+        identify_capabilities(inv,disks,result);
         if (runtime>=0) close(runtime);
     }
 #endif
@@ -2889,6 +2896,8 @@ static int open_lock_at(int dir,const char *name)
     }
     return fd;
 }
+
+#include "storage-identify.h"
 
 static void plan_response(const struct inventory *inv,json_t *body,int runtime)
 {
@@ -3800,10 +3809,12 @@ int main(int argc,char **argv)
     struct inventory inv={0};
     bool status=equals(argv[1],"status");
     json_t *job=NULL;
-    inventory_read(&inv,status ? &job : NULL);
+    bool identify=equals(argv[1],"identify");
+    if (!identify)
+        inventory_read(&inv,status ? &job : NULL);
     if (status)
         status_response(&inv,job);
-    if (!equals(argv[1],"inspect") && !equals(argv[1],"plan") && !equals(argv[1],"commit"))
+    if (!identify && !equals(argv[1],"inspect") && !equals(argv[1],"plan") && !equals(argv[1],"commit"))
         reject(INVALID,"Operazione storage non valida.");
 #ifdef STORAGE_FDISK
     char payload[LIMIT];
@@ -3813,6 +3824,10 @@ int main(int argc,char **argv)
         json_loadb(payload,length,JSON_REJECT_DUPLICATES,&error);
     if (!json_is_object(body))
         reject(INVALID,"Richiesta storage non valida.");
+    if (identify) {
+        identify_response(body);
+        return UNAVAILABLE;
+    }
     if (equals(argv[1],"inspect"))
         inspect_response(&inv,body);
     int runtime=directory(RUNTIME,true);

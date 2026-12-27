@@ -1,7 +1,47 @@
+#define execve fixture_execve
 #define main broker_main
 #include "admin-broker.c"
 #undef main
+#undef execve
 #include <assert.h>
+
+/* Never run a real storage helper from a broker test. */
+static const char identify_body[] = "{\"id\":\"fixture\",\"wake\":false}";
+static const char identify_reply[] = "{\"error\":\"standby\"}";
+
+int fixture_execve(const char *path, char *const argv[], char *const envp[])
+{
+    (void)envp;
+    const char *args[] = {"busybox", "timeout", "-k", "3", "30",
+                          "/usr/libexec/revival/storage-layout", "identify"};
+    assert(!strcmp(path, "/bin/busybox"));
+    size_t i = 0;
+    for (; i < sizeof(args) / sizeof(args[0]); ++i)
+        assert(argv[i] && !strcmp(args[i], argv[i]));
+    assert(!argv[i]);
+    char body[sizeof(identify_body)];
+    assert(read(STDIN_FILENO, body, sizeof(body)) == (ssize_t)sizeof(body) - 1);
+    assert(!memcmp(body, identify_body, sizeof(body) - 1));
+    assert(dprintf(STDOUT_FILENO, "%s\n", identify_reply) == (int)sizeof(identify_reply));
+    _exit(3);
+}
+
+static void identify_contract(void)
+{
+    int sockets[2];
+    assert(socketpair(AF_UNIX, SOCK_SEQPACKET, 0, sockets) == 0);
+    unsigned char request[MANAGEMENT_HEADER_SIZE + sizeof(identify_body) - 1] = {
+        MANAGEMENT_VERSION, MANAGEMENT_STORAGE_IDENTIFY,
+    };
+    memcpy(request + MANAGEMENT_HEADER_SIZE, identify_body, sizeof(identify_body) - 1);
+    handle_management(sockets[1], request, sizeof(request), -1);
+    unsigned char reply[CONFIG_MAX_REPLY + 1];
+    assert(recv(sockets[0], reply, sizeof(reply), 0) == (ssize_t)sizeof(identify_reply));
+    assert(reply[0] == CONFIG_CONFLICT);
+    assert(!memcmp(reply + 1, identify_reply, sizeof(identify_reply) - 1));
+    close(sockets[0]);
+    close(sockets[1]);
+}
 
 static unsigned char exchange(const unsigned char *request, size_t size, uid_t uid, gid_t gid)
 {
@@ -58,6 +98,12 @@ int main(void)
         [MANAGEMENT_HEADER_SIZE] = '{', [MANAGEMENT_HEADER_SIZE + 1] = '}',
     };
     assert(exchange(ack, sizeof(ack), uid, gid) == ADMIN_DENIED);
+    const unsigned char identify[MANAGEMENT_HEADER_SIZE + 2] = {
+        MANAGEMENT_VERSION, MANAGEMENT_STORAGE_IDENTIFY,
+        [MANAGEMENT_HEADER_SIZE] = '{', [MANAGEMENT_HEADER_SIZE + 1] = '}',
+    };
+    assert(exchange(identify, sizeof(identify), uid, gid) == ADMIN_DENIED);
+    identify_contract();
     upload_contract();
     const unsigned char native_network[MANAGEMENT_HEADER_SIZE] = {
         MANAGEMENT_VERSION, MANAGEMENT_NATIVE_NETWORK_STATUS, 192, 168, 1, 40, 0x24, 0xe3,

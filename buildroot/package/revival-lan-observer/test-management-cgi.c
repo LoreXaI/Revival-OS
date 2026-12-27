@@ -48,6 +48,15 @@ int main(void)
     assert(management_action("/api/storage-layout", "action=inspect", true) == MANAGEMENT_STORAGE_INSPECT);
     assert(management_action("/api/storage-layout", "action=plan", true) == MANAGEMENT_STORAGE_PLAN);
     assert(management_action("/api/storage-layout", "action=commit", true) == MANAGEMENT_STORAGE_COMMIT);
+    assert(MANAGEMENT_ACCESS_SETUP == 94 && MANAGEMENT_STORAGE_IDENTIFY == 95);
+    assert(management_action("/api/storage-layout", "action=identify", true) == MANAGEMENT_STORAGE_IDENTIFY);
+    assert(!management_action("/api/storage-layout", "action=identify", false));
+    assert(!management_action("/api/storage-layout", "action=identify&wake=true", true));
+    assert(!management_action("/api/storage-layout", "action=identify&action=commit", true));
+    assert(!management_queued(MANAGEMENT_STORAGE_IDENTIFY));
+    assert(!management_upload_limit(MANAGEMENT_STORAGE_IDENTIFY));
+    assert(management_body_limit(MANAGEMENT_STORAGE_IDENTIFY) == CONFIG_MAX_BODY);
+    assert(management_reply_limit(MANAGEMENT_STORAGE_IDENTIFY) == CONFIG_MAX_REPLY);
     assert(management_action("/api/storage-alert", "", true) == MANAGEMENT_STORAGE_ALERT_ACK);
     assert(management_action("/api/storage-alert", "", false) == 0);
     assert(management_action("/api/storage-alert", "action=x", true) == 0);

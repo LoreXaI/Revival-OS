@@ -41,6 +41,7 @@ static unsigned char management_action(const char *path, const char *query, bool
         {"/api/sftp-data", "action=save", MANAGEMENT_SFTP_DATA_SAVE},
         {"/api/storage-layout", "", MANAGEMENT_STORAGE_STATUS},
         {"/api/storage-layout", "action=inspect", MANAGEMENT_STORAGE_INSPECT},
+        {"/api/storage-layout", "action=identify", MANAGEMENT_STORAGE_IDENTIFY},
         {"/api/storage-layout", "action=plan", MANAGEMENT_STORAGE_PLAN},
         {"/api/storage-layout", "action=commit", MANAGEMENT_STORAGE_COMMIT},
         {"/api/storage-alert", "", MANAGEMENT_STORAGE_ALERT_ACK},
@@ -189,7 +190,8 @@ int main(void)
     if ((management_tls(request[1]) || management_apps(request[1]) ||
          management_update(request[1]) || management_amule(request[1]) ||
          management_media(request[1]) || management_sftp_data(request[1]) ||
-         request[1] == MANAGEMENT_STORAGE_ALERT_ACK) && !native_web())
+         request[1] == MANAGEMENT_STORAGE_ALERT_ACK ||
+         request[1] == MANAGEMENT_STORAGE_IDENTIFY) && !native_web())
         return error_reply("403 Forbidden", "{\"error\":\"native_listener_required\"}");
     if (post && !admin_content_origin(upload ? "application/octet-stream" : "application/json"))
         return error_reply("403 Forbidden", "{\"error\":\"origin\",\"message\":\"Origine della richiesta non ammessa.\"}");
