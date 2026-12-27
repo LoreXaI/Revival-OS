@@ -1,3 +1,59 @@
+const diskPowerStates = new Map([
+  ["spinning", "In rotazione"], ["standby", "In standby"], ["unknown", "Sconosciuto"],
+  ["host-suspended", "Controller in sospensione o transizione"],
+]);
+const diskTimerStates = new Map([
+  ["default", "Impostazione del disco"], ["invalid", "Configurazione non valida"],
+  ["pending", "In attesa del RAID"], ["standby", "Attende il risveglio"], ["unknown", "Stato disco incerto"],
+  ["applied", "Comando accettato"], ["retry", "Nuovo tentativo previsto"], ["failed", "Applicazione non riuscita"],
+]);
+const diskEnergyModes = new Map([
+  ["ata-native", "Timer ATA nativo"], ["disabled", "Timer ATA disattivato"],
+  ["firmware-default", "Standby gestito dal disco"], ["unknown", "Modalità standby non determinata"],
+]);
+const smartRefreshStates = new Map([
+  ["quiet", "Rinnovo SMART rinviato durante la quiete"], ["standby", "Rinnovo SMART rinviato durante lo standby"],
+  ["power-unknown", "Rinnovo SMART rinviato per stato energetico incerto"],
+  ["maintenance", "Rinnovo SMART rinviato per manutenzione"], ["failed", "Rinnovo SMART non riuscito"],
+  ["timer-update", "Rinnovo SMART rinviato durante l’applicazione del timer"],
+]);
+
+const smartHealth = new Map([
+  ["unknown", "Non determinato"], ["good", "Buono"], ["attention", "Attenzione"],
+  ["degrading", "Degradamento"], ["critical", "Critico"],
+]);
+const smartFirmware = new Map([["passed", "Superato"], ["failed", "Fallito"], ["unknown", "Non determinato"]]);
+const smartEvidence = new Map([
+  ["firmware-failed", ["SMART fallito", "Il firmware segnala SMART fallito."]],
+  ["firmware-failure-retained", ["Guasto SMART precedente", "Guasto SMART rilevato in precedenza. In attesa di due letture valide."]],
+  ["oem-threshold", ["Soglia del produttore", "Un attributo ha raggiunto la soglia del produttore."]],
+  ["oem-threshold-history", ["Soglia superata in precedenza", "Il disco segnala un precedente superamento della soglia SMART."]],
+  ["pending-sectors", ["Settori pendenti", "Sono presenti settori instabili in attesa di verifica."]],
+  ["uncorrectable-sectors", ["Settori non correggibili", "Sono presenti settori non correggibili."]],
+  ["reallocated-sectors", ["Settori riallocati", "Il disco registra settori già riallocati."]],
+  ["reallocation-increasing", ["Riallocazioni in aumento", "I settori riallocati sono aumentati."]],
+  ["media-errors", ["Errori di lettura o scrittura", "Il disco riporta errori di lettura o scrittura non correggibili."]],
+  ["end-to-end-errors", ["Errori di integrità", "Il disco segnala errori di integrità nel percorso dei dati."]],
+  ["spin-retries", ["Tentativi di riavvio del motore", "Il disco registra tentativi di riavvio del motore."]],
+  ["command-timeouts", ["Comandi scaduti", "Il disco registra comandi scaduti. Controlla gli eventi del controller."]],
+  ["sata-crc", ["Errori SATA/CRC", "Il disco registra errori SATA/CRC. Controlla collegamento e backplane."]],
+  ["sata-crc-historical", ["Errori SATA/CRC storici", "Il contatore SATA/CRC conserva errori precedenti del collegamento."]],
+  ["scsi-timeouts", ["Timeout di I/O", "Il kernel ha registrato nuovi timeout del dispositivo."]],
+  ["self-test-failed", ["Self-test fallito", "L’ultimo self-test registra un errore."]],
+  ["self-test-incomplete", ["Self-test incompleto", "L’ultimo self-test è rimasto incompleto per causa incerta."]],
+  ["self-test-log-errors", ["Errori nel registro dei self-test", "Il registro segnala errori che non si possono attribuire all’ultima prova."]],
+  ["self-test-history", ["Errori precedenti nei self-test", "Una prova precedente ha registrato un errore."]],
+  ["smart-log-errors", ["Errori nel registro SMART", "Il registro SMART contiene errori."]],
+  ["smart-acquisition-incomplete", ["Campione incompleto", "Il campionamento SMART è incompleto."]],
+  ["attributes-unavailable", ["Attributi indisponibili", "Il disco non ha fornito attributi SMART utilizzabili."]],
+  ["temperature-high", ["Temperatura elevata", "La temperatura del disco richiede attenzione."]],
+]);
+const smartAttributeNames = new Map([
+  [5, "Settori riallocati"], [9, "Ore di funzionamento"], [10, "Tentativi di avvio motore"],
+  [12, "Cicli di accensione"], [184, "Errori end-to-end"], [187, "Errori non correggibili"],
+  [188, "Timeout comandi"], [193, "Cicli parcheggio testine"], [194, "Temperatura"],
+  [197, "Settori pendenti"], [198, "Non correggibili offline"], [199, "Errori SATA/CRC"],
+]);
 const bootRecoveryStages = new Map([
   ["waiting", "Verifiche di sicurezza"], ["protections", "In pausa per protezione"],
   ["resync", "Risincronizzazione automatica"], ["journal", "Ripristino del journal ext4"],
@@ -260,17 +316,11 @@ const bayWords = new Map([
   ["empty", "Vuota"], ["unknown", "Sconosciuta"], ["unseen", "Nessun disco rilevato"], ["error", "Rilevamento non riuscito"],
   ["missing", "Membro mancante"], ["disk", "Disco rilevato"],
 ]);
-const bayDevice = /^(?:\/dev\/)?(sd[a-z]{1,3})(?:([1-9][0-9]*))?$/;
-const bayIdentity = /^[a-f0-9]{64}$/;
 let baySelection;
 let baySmartFocus;
 let bayDestination;
 let bayVersion;
 let bayLayoutTrusted = false;
-
-function bayNumber(value) {
-  return Number.isInteger(value) && value >= 1 && value <= 4 ? value : null;
-}
 
 function knownSataPort(identity, ata) {
   if (!administrator || !bayLayoutTrusted || recoveryMonitorStale || !ata || !bayIdentity.test(identity ?? "")) return null;
@@ -292,6 +342,11 @@ function bayVolumeFacts(group, registry, managed, sample) {
   const mounts = sample.mounts.filter(row => row?.name === path);
   const mount = mounts.length === 1 ? mounts[0] : null;
   if (!mount || !group.arrayName || mount.source !== "/dev/" + group.arrayName) return facts;
+  const protections = sample?.storage_protection?.volumes;
+  const match = Array.isArray(protections) ? protections.filter(row =>
+    row?.device === mount.source && row.mountpoint === mount.name) : [];
+  if (match.length === 1 && Array.isArray(match[0].services))
+    facts.dependencies = [...new Set(match[0].services.filter(id => volumeServices.has(id)))];
   if (typeof mount.readonly === "boolean") {
     const access = mount.readonly ? "read-only" : "read-write";
     if (primary?.access && primary.access !== access) return {access:"Accesso da verificare"};
@@ -306,14 +361,7 @@ function bayVolumeFacts(group, registry, managed, sample) {
 }
 
 function bayModel(sample, layout) {
-  const validHealth = sample?.storage_health?.schema === 1;
-  const fresh = validHealth && storageAge(sample) <= storageMaxAge;
-  const health = fresh ? sample.storage_health : null;
-  const observed = (Array.isArray(health?.disks) ? health.disks : []).filter(row => {
-    const device = bayDevice.exec(row?.name ?? "");
-    const system = bayDevice.exec(health.system_device ?? "");
-    return device && !device[2] && device[1] !== system?.[1];
-  });
+  const {fresh,health,observed} = observedStorage(sample);
   const disks = (Array.isArray(layout?.disks) ? layout.disks.filter(row => row?.internal === true) : observed)
     .flatMap(row => {
       const match = bayDevice.exec(row?.device ?? row?.name ?? "");
@@ -390,26 +438,7 @@ function bayModel(sample, layout) {
       }
     }
   }
-  // The host-local SATA port is independent of the global ataN index.
-  // Never publish a SATA number as a verified physical bay.
-  const reportsByBay = Array.isArray(layout?.bays) ? layout.bays : health?.bays;
-  const byPort = !reportsByBay?.length && disks.length > 0 && disks.every(d => d.stable && !d.bay && d.sata) &&
-    new Set(disks.map(d => d.sata)).size === disks.length;
-  const slots = [1,2,3,4].map(number => {
-    if (byPort) {
-      const disk = disks.find(d => d.sata === number);
-      return {number, name:"SATA " + number, state:disk ? "disk" : "unseen", key:disk?.key ?? "sata:" + number, disk};
-    }
-    const locations = disks.filter(disk => disk.bay === number);
-    const reports = (Array.isArray(reportsByBay) ? reportsByBay : [])
-      .filter(row => row?.number === number);
-    const report = reports.length === 1 ? reports[0] : null;
-    const ambiguous = locations.length > 1 || reports.length > 1 ||
-      locations.length === 1 && ["empty","error","missing"].includes(report?.state);
-    if (!ambiguous && locations.length === 1) return {number, state:"disk", key:locations[0].key, disk:locations[0]};
-    const state = !ambiguous && ["empty","error","missing"].includes(report?.state) ? report.state : "unknown";
-    return {number,state,key:"bay:" + number};
-  });
+  const {slots, byPort} = resourceSlots(disks, Array.isArray(layout?.bays) ? layout.bays : health?.bays);
   return {slots, groups, disks, layout, fresh, byPort,
     unknown: disks.filter(disk => !slots.some(slot => slot.disk === disk)),
     external: layout?.disks?.some?.(disk => disk.internal === false) === true};
@@ -653,12 +682,16 @@ function updateBaySelection() {
   } else if (volume) {
     parts.push(element("p",[volume.level,volume.access,volume.missing > 0 ? volume.missing + " mancanti" : "",
       volume.partial ? "Elenco dischi parziale" : ""].filter(Boolean).join(" · "),"bay-role"));
+    if (volume.dependencies?.length)
+      parts.push(element("p","Servizi associati · " + volume.dependencies.map(id => volumeServices.get(id)).join(", "),"field-hint"));
     for (const row of currentBays.display.filter(row => volume.members.has(row.key))) {
       parts.push(bayButton(bayName(row) + " · " + bayRow(row.disk), () => bayPick(row.key), "bay-list-button"));
     }
     const actions = element("div",undefined,"bay-actions");
     if (administrator && routeAvailable(routes.get("storage/layout"))) {
       actions.append(manageButton(volume));
+      if (volume.primary && volume.space && routeAvailable(routes.get("files")))
+        actions.append(bayLink("Esplora file","#files"));
       if (volume.manageShares && routeAvailable(routes.get("share-permissions")))
         actions.append(bayLink("Permessi per cartella","#share-permissions"));
     }

@@ -1150,7 +1150,7 @@ def exercise_apps(run, screenshot, screenshots):
         run("if (document.body.dataset.theme === 'light') document.querySelector('#theme-toggle').click();"
             "document.activeElement.blur()")
         eventually(lambda: run("return getComputedStyle(document.querySelector('#apps-refresh')).color === "
-                               "'rgb(234, 240, 245)'"))
+                               "'rgb(246, 245, 238)'"))
         (screenshots / "revival-aggiornamenti-pacchetti.png").write_bytes(b64decode(screenshot()))
     run("document.querySelector('#apps-list button').click()")
     eventually(lambda: "Versione precedente ripristinata" in run("return document.querySelector('#apps-message').textContent"))
@@ -1849,6 +1849,8 @@ def exercise(driver, browser_url, screenshots=None):
         browser_request(driver, path + "/window/rect", {"width": 1270, "height": 890})
         browser_request(driver, path + "/url", {"url": browser_url + "login.html"})
         run("sessionStorage.setItem('revival.native-session', 'admin:admin')")
+        assert run("return document.body.dataset.theme === 'dark'")
+        run("localStorage.setItem('revival-theme','light')")
         first_asset = len(Fixture.asset_requests)
         browser_request(driver, path + "/url", {"url": browser_url})
         eventually(lambda: run("return document.querySelector('#connection-state').dataset.state === 'online' && "
@@ -3235,6 +3237,7 @@ def exercise(driver, browser_url, screenshots=None):
             Fixture.replacement_refusal = refusal
             run("document.querySelector('[data-recovery-action=prepare-replacement]').click()")
             eventually(lambda: run("return document.querySelector('#layout-message').textContent") == refusal["error"])
+            assert run("return document.querySelectorAll('#layout-compatibility dd').length") == 2
             assert run("return document.querySelector('#layout-preview').hidden")
         Fixture.replacement_refusal = None
         run("document.querySelector('[data-recovery-action=prepare-replacement]').click()")

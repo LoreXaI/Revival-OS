@@ -11,7 +11,7 @@ import stat
 import subprocess
 import time
 
-from dashboard_assets import markup
+from dashboard_assets import markup, static_asset
 
 HERE = Path(__file__).resolve().parent
 ASSETS = {
@@ -71,7 +71,7 @@ class ReadOnly(BaseHTTPRequestHandler):
                 self.output(HTTPStatus.SERVICE_UNAVAILABLE, b'{"error":"Telemetry unavailable"}')
         elif self.path in ASSETS:
             path, mime = ASSETS[self.path]
-            self.output(HTTPStatus.OK, path.read_bytes(), mime)
+            self.output(HTTPStatus.OK, static_asset(path), mime)
         elif self.path == "/":
             self.output(HTTPStatus.OK, self.server.index, "text/html")
         elif self.path == "/view-storage-maintenance.html":

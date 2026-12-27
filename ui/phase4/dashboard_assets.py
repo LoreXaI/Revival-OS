@@ -114,6 +114,16 @@ def modules():
     return assets
 
 
+def static_asset(path):
+    """Serve the same scripts from the loopback viewer and the packaged UI."""
+    contents = path.read_bytes()
+    if path.name == "observer.js":
+        contents += b"\n" + (HERE / "diagnostic-report.js").read_bytes()
+    if path.name == "view-storage-recovery.js":
+        contents += b"\n{\n" + (HERE / "storage-smart.js").read_bytes() + b"}\n"
+    return contents
+
+
 def build_public(destination, packages=False, media=False):
     destination.mkdir(parents=True, exist_ok=True)
     shell, fragments = markup(packages, media, "lan")
@@ -123,7 +133,7 @@ def build_public(destination, packages=False, media=False):
     for name, contents in assets.items():
         (destination / name).write_text(contents, encoding="utf-8")
     for name in STATIC:
-        shutil.copyfile(HERE / name, destination / name)
+        (destination / name).write_bytes(static_asset(HERE / name))
     shutil.copyfile(HERE.parent / "static/style.css", destination / "style.css")
     for name in (*assets, *STATIC, "style.css"):
         (destination / name).chmod(0o644)

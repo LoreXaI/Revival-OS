@@ -29,6 +29,13 @@
         <b>Revival OS</b>
       </a>
       <button id="navigation-toggle" class="button" type="button" aria-controls="view-nav" aria-expanded="false"><svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Menu</button>
+      <button id="find-view" class="button" type="button" aria-label="Cerca pagina" aria-haspopup="dialog" title="Cerca pagina (Ctrl K)">
+        <svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg>
+      </button>
+      <dialog id="finder" aria-label="Cerca una pagina">
+        <header><input type="search" aria-label="Cerca pagina" placeholder="Cerca una pagina…" autofocus><button class="button" type="button">Chiudi</button></header>
+        <div></div>
+      </dialog>
       <details id="console-menu">
         <summary class="button">Console</summary>
         <div class="console-menu-options">
@@ -91,23 +98,32 @@
             <a href="#storage/disks" data-route="storage/disks">Dischi e SMART</a>
           </div>
           <section class="overview-row volume-overview" aria-labelledby="volume-heading">
+            <svg id="chassis" viewBox="0 0 426 257" role="group" aria-label="Dischi e volumi"></svg>
             <h2 id="volume-heading">Volume dati</h2>
             <div id="volume-overview"><p>Dati in attesa</p></div>
-            <a href="#storage" data-route="storage">Volumi e RAID</a>
+            <a href="#storage" data-route="storage">Dischi e volumi</a>
           </section>
           <span id="raid-status" class="visually-hidden" role="status"></span>
           <section class="overview-row" aria-labelledby="activity-heading">
             <h2 id="activity-heading">Attività del sistema</h2>
             <dl id="summary" class="overview-metrics"></dl>
+            <div class="history" hidden>
+              <svg id="summary-line" viewBox="0 0 200 104" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>
+              <small>CPU e RAM disponibile · ultimi 5 min</small>
+            </div>
             <details id="resources">
               <summary>Carico e memoria</summary>
               <dl class="volume-facts"></dl>
             </details>
-          </section>
-          <section class="overview-row traffic-overview" aria-labelledby="traffic-heading">
-            <h2 id="traffic-heading">Rete</h2>
+            <div class="traffic-overview">
             <p id="overview-traffic">In attesa di un secondo campione</p>
             <a href="#network-view" data-route="network-view">Interfacce e traffico</a>
+            </div>
+          </section>
+          <section class="overview-row shortcuts">
+            <h2>Accesso rapido</h2>
+            <a data-shortcut href="#files" hidden><span>Esplora file<small>Cartelle e condivisioni</small></span></a>
+            <a data-shortcut href="#storage/disks"><span>Stato dei dischi<small id="door-info"></small></span></a>
           </section>
         </section>
         <section id="storage" class="view" aria-labelledby="storage-heading" hidden>
@@ -133,6 +149,7 @@
               <button id="storage-hardware-ack" type="button" class="button" hidden>Prendi visione</button>
               <span id="storage-hardware-feedback" class="field-hint" role="status"></span>
             </div>
+            <template id="smart-summary-template">
             <div class="smart-summary" id="storage-alert" data-health="unknown">
               <div class="smart-summary-title">
                 <span class="smart-assessment-icon" aria-hidden="true"></span>
@@ -148,6 +165,7 @@
                 <div><dt>Temperature dischi</dt><dd id="storage-summary-temperatures">n.d.</dd></div>
               </dl>
             </div>
+            </template>
             <div id="smart-raid-recovery" class="smart-raid-context" hidden></div>
             <details id="storage-protection" class="smart-protection" hidden>
               <summary>Array, filesystem e protezioni</summary>
@@ -165,6 +183,7 @@
             <p id="storage-standby-policy" class="field-hint" hidden></p>
             <div id="storage-smart"></div>
             <div id="storage-system-device" class="smart-system-device" hidden></div>
+            <template id="smart-legend-template">
             <dialog id="smart-legend" class="storage-help-dialog" aria-labelledby="smart-legend-heading">
               <h3 id="smart-legend-heading">Legenda della salute SMART</h3>
               <dl class="smart-legend-levels">
@@ -177,7 +196,8 @@
               <p class="field-hint">Lo standby indica lo stato energetico. La valutazione resta riferita all’ultimo campione valido.</p>
               <form method="dialog"><button class="button" autofocus>Chiudi</button></form>
             </dialog>
-          </section>
+          </template>
+            </section>
           <section id="smart-trends" class="detail-section" aria-labelledby="smart-trends-heading" hidden>
             <h2 id="smart-trends-heading">Storico SMART</h2>
             <p class="field-hint">Ultimi valori e variazioni dal campione valido precedente.</p>
@@ -244,12 +264,19 @@
           <div class="view-heading"><h1 id="network-view-heading" tabindex="-1">Interfacce e traffico</h1></div>
           <div data-page="interfaces">
           <section class="detail-section" aria-labelledby="network-heading">
-            <h2 id="network-heading" tabindex="-1">Interfacce</h2>
+            <div class="view-toolbar">
+              <h2 id="network-heading" tabindex="-1">Interfacce</h2>
+              <div class="settings-toolbar" data-owner hidden>
+                <a class="button" href="#network-view/address">Configura IPv4</a>
+                <a class="button" href="#services">Stato dei servizi</a>
+              </div>
+            </div>
             <p id="network-period" class="field-hint"></p>
             <div id="network"></div>
-            <details id="network-traffic">
-              <summary>Andamento del traffico</summary>
-              <p id="traffic-ports" class="field-hint"></p>
+            <details id="network-traffic" open>
+              <summary>Traffico recente · fino a 5 minuti</summary>
+              <div id="traffic-selector" class="settings-toolbar" role="group" aria-label="Interfaccia del grafico" hidden></div>
+              <p id="traffic-ports" class="field-hint" aria-live="polite"></p>
               <div class="traffic-legend">
                 <span class="traffic-rx">Ricezione <strong id="traffic-rx">Dato non disponibile</strong></span>
                 <span class="traffic-tx">Invio <strong id="traffic-tx">Dato non disponibile</strong></span>
@@ -383,6 +410,13 @@
         </section>
         <section id="services" class="view" aria-labelledby="services-heading" hidden>
           <div class="view-heading"><h1 id="services-heading" tabindex="-1">Servizi</h1></div>
+          <div class="quick-links">
+            <a class="button" data-shortcut href="#services/torrents" hidden>Download Station</a>
+            <a class="button" data-shortcut href="#services/media" hidden>Revival Media</a>
+            <a class="button" data-shortcut href="#services/remote" hidden>SSH</a>
+            <a class="button" data-shortcut href="#services/sftp" hidden>SFTP</a>
+            <a class="button" data-shortcut href="#logs" hidden>Log</a>
+          </div>
           <section id="administration" class="detail-section" aria-labelledby="administration-heading" hidden>
             <div class="view-toolbar">
               <h2 id="administration-heading">Controlli e diagnostica</h2>
@@ -951,6 +985,7 @@
             <div class="view-toolbar">
               <h2 id="sensors-heading" tabindex="-1">Sensori</h2>
               <a href="#settings/thermal" data-domain="thermal" class="button" hidden>Profilo ventola</a>
+              <a id="hardware-settings" href="#settings" class="button" hidden>Altre impostazioni</a>
               <a href="#settings/lcd" data-domain="lcd" class="button" hidden>Retroilluminazione LCD</a>
             </div>
             <div id="sensors"></div>
@@ -958,25 +993,32 @@
         </section>
         <section id="logs" class="view" aria-labelledby="logs-heading" hidden>
           <div class="view-heading"><h1 id="logs-heading" tabindex="-1">Log</h1></div>
-          <section class="detail-section" aria-labelledby="logs-snapshot-heading">
-            <h2 id="logs-snapshot-heading">Snapshot diagnostico</h2>
-            <p class="field-hint">Salva l'estratto corrente in <code>log/latest</code> sulla partizione di stato. Il file è consultabile via SSH.</p>
-            <div id="log-controls" class="settings-toolbar"></div>
-          </section>
           <section class="detail-section" aria-labelledby="recent-logs-heading">
             <div class="view-toolbar">
               <h2 id="recent-logs-heading">Eventi recenti</h2>
               <button id="log-reload" type="button" class="button">Rileggi log</button>
             </div>
             <div class="settings-toolbar">
-              <label for="log-filter">Filtra righe</label>
-              <input id="log-filter" type="search" maxlength="128">
-              <button id="log-export" type="button" class="button" disabled>Esporta risultati</button>
+              <label for="log-filter">Cerca nel log</label>
+              <input id="log-filter" type="search" maxlength="128" aria-controls="logs-text" placeholder="Parola o parte di una riga">
+              <button id="log-export" type="button" class="button" disabled>Scarica righe visibili (.txt)</button>
               <button id="log-clear" type="button" class="button" hidden disabled>Nascondi righe già viste</button>
             </div>
-            <p id="log-result" class="field-hint"></p>
+            <p id="log-result" role="status" class="field-hint"></p>
             <pre id="logs-text" tabindex="0" aria-label="Righe del log"></pre>
             <p id="log-status" class="action-message" role="status"></p>
+          </section>
+          <section class="detail-section" aria-labelledby="logs-snapshot-heading">
+            <div class="view-toolbar">
+              <h2 id="logs-snapshot-heading">Copia diagnostica sul NAS</h2>
+              <div id="log-controls" class="settings-toolbar"></div>
+            </div>
+            <p class="field-hint">Il NAS salva l’estratto in <code>log/latest</code> sulla partizione di stato. Puoi leggerlo via SSH.</p>
+            <div class="settings-toolbar">
+              <a href="#services/remote">Accesso SSH</a>
+              <a href="#storage/events">Eventi dei dischi</a>
+              <a href="#services">Stato dei servizi</a>
+            </div>
           </section>
         </section>
         <section id="accounts" class="view" aria-labelledby="accounts-heading" hidden>
@@ -1151,23 +1193,26 @@
           <div class="view-heading"><h1 id="apps-heading" tabindex="-1">Aggiornamenti e pacchetti</h1></div>
           <section class="package-system" aria-labelledby="apps-system-heading">
             <div class="package-system-row">
-              <h2 id="apps-system-heading">Sistema in uso</h2>
+              <h2 id="apps-system-heading">Revival OS</h2>
               <dl class="package-system-status">
                 <div><dt>Versione in uso</dt><dd id="apps-release">Da rilevare</dd></div>
-                <div><dt>Modalità della root</dt><dd id="apps-root">Da rilevare</dd></div>
+                <div><dt>Partizione di sistema</dt><dd id="apps-root">Da rilevare</dd></div>
               </dl>
-              <button id="apps-system-refresh" type="button" class="button">Rileggi il sistema</button>
+              <button id="apps-system-refresh" type="button" class="button">Aggiorna dati</button>
             </div>
             <p id="apps-system-message" class="action-message" role="status" hidden></p>
           </section>
           <section class="package-section" aria-labelledby="system-update-heading">
-            <h2 id="system-update-heading">Aggiorna il sistema</h2>
+            <div class="view-toolbar">
+              <h2 id="system-update-heading">Aggiornamento del sistema</h2>
+              <a href="#services">Stato dei servizi</a>
+            </div>
             <p id="system-update-status" class="action-message" role="status"></p>
-            <p id="system-update-images" hidden></p>
+            <div id="system-update-images" hidden></div>
             <form id="system-update-upload" class="settings-toolbar" hidden>
-              <label for="system-update-file">Immagine di sistema firmata</label>
+              <label for="system-update-file">Immagine di sistema (.swu)</label>
               <input id="system-update-file" type="file" accept=".swu" required>
-              <button type="submit" class="button">Verifica l’immagine di sistema</button>
+              <button type="submit" class="button">Verifica immagine</button>
             </form>
             <progress id="system-update-progress" aria-label="Caricamento immagine" hidden></progress>
             <div class="settings-toolbar">
@@ -1179,19 +1224,19 @@
             <ul id="system-update-results" aria-live="polite" hidden></ul>
           </section>
           <section class="package-section" aria-labelledby="apps-package-heading">
-            <h2 id="apps-package-heading">Installa un pacchetto applicativo</h2>
+            <h2 id="apps-package-heading">Installa o aggiorna un’app</h2>
             <form id="apps-upload" class="settings-toolbar">
-              <label for="apps-file">Pacchetto applicativo firmato</label>
+              <label for="apps-file">Pacchetto firmato (.swu)</label>
               <input id="apps-file" type="file" accept=".swu" required>
               <button type="submit" class="button">Verifica il pacchetto</button>
               <button id="apps-install" type="button" class="button primary" disabled>Installa pacchetto</button>
             </form>
             <p id="apps-preview" aria-live="polite"></p>
-            <p class="field-hint">Da browser fino a 8 MiB. Per file più grandi usa SFTP e revivalctl apps.</p>
+            <p class="field-hint">Dal browser puoi caricare fino a 8 MiB. Per i pacchetti più grandi usa SFTP e <code>revivalctl apps</code>.</p>
           </section>
           <section class="package-section" aria-labelledby="apps-installed-heading">
-            <div class="settings-toolbar">
-              <h2 id="apps-installed-heading">Pacchetti installati</h2>
+            <div class="view-toolbar">
+              <h2 id="apps-installed-heading">App installate</h2>
               <button id="apps-refresh" type="button" class="button">Aggiorna elenco</button>
             </div>
             <div class="table-wrap">
@@ -1200,7 +1245,7 @@
                 <tbody id="apps-list"></tbody>
               </table>
             </div>
-            <p id="apps-empty" class="field-hint" hidden>Nessun pacchetto applicativo installato.</p>
+            <p id="apps-empty" class="field-hint" hidden>Nessuna app installata.</p>
             <details class="field-hint">
               <summary>Priorità dei pacchetti</summary>
               La verifica del pacchetto mostra la richiesta firmata, quando disponibile. Con lo schema 1 il servizio eredita la priorità di avvio.

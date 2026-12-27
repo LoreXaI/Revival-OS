@@ -280,7 +280,7 @@ function smartInventory(data, health) {
   }).sort((a, b) => (a.bay ?? 5) - (b.bay ?? 5) || a.name.localeCompare(b.name));
 }
 
-function renderStorageProtection(protection) {
+function renderStorageProtection(protection, uptime) {
   const mode = protectionModes.get(protection?.mode);
   protectionSection.hidden = !mode;
   protectionSettings.hidden = !mode || !administrator;
@@ -288,6 +288,8 @@ function renderStorageProtection(protection) {
   protectionMode.textContent = [
     mode, alertMessages.get(protection.reason), smartLabel(protection.reason_volume),
     smartCount(protection.sample_uptime) ? "Valutazione a " + measurement(protection.sample_uptime,"s") + " dall’avvio" : "",
+    smartCount(protection.sample_uptime) && finite(uptime) && uptime >= protection.sample_uptime
+      ? elapsedText(uptime - protection.sample_uptime) : "",
     smartCount(protection.evaluated_generation) ? "Generazione " + protection.evaluated_generation : "",
     protection.shutdown_armed === true ? "Arresto protettivo abilitato" : "",
   ].filter(Boolean).join(" · ");
@@ -378,7 +380,7 @@ function storageHealth(data) {
   ]);
   smartCpu.hidden = smartTicks.hidden;
   renderHardwareAlert(data.storage_alert);
-  renderStorageProtection(data.storage_protection);
+  renderStorageProtection(data.storage_protection, data.uptime_seconds);
   window.revivalDashboard.showSmartRaidContext?.(data);
 
   const revision = JSON.stringify([disks.map(({age, energy, energyActivityAge, energyIsFresh, ...disk}) => disk), empty, administrator]);

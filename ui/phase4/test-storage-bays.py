@@ -194,7 +194,7 @@ def exercise(command, out, baseline=False):
         assert evaluate("return doc.querySelector('#bay-detail .bay-health').dataset.health") == "good"
         screenshot("sata-1280")
         evaluate("doc.querySelector('.bay-volumes button').click()")
-        assert evaluate("return (doc.querySelector('#bay-detail a')?.hash === '#share-permissions') === (doc.body.dataset.dashboardListener === 'lan')")
+        assert evaluate("return [...doc.querySelectorAll('#bay-detail a')].some(a=>a.hash==='#share-permissions') === (doc.body.dataset.dashboardListener === 'lan')")
         evaluate("doc.querySelector('.bay-tower:nth-child(2)').click()")
         def action(label):
             evaluate(f"[...doc.querySelectorAll('.bay-actions button')].find(b=>b.textContent==={json.dumps(label)}).click()")

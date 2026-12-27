@@ -139,6 +139,37 @@ async function configurationRequest(domain, action, body) {
     setValue(control, value);
   }
 
+  // Group only recognised fields. Each control keeps its schema index and value.
+  const sections = new Map([
+    ["maintenance", [
+      ["Monitoraggio", "smart_minutes raid_monitor_seconds capacity_warn_percent capacity_check_minutes kernel_check_minutes"],
+      ["SMART breve", "smart_short_enabled smart_short_weekday smart_short_hour"],
+      ["SMART esteso", "smart_long_enabled smart_long_day smart_long_hour"],
+      ["Verifica RAID", "raid_check_enabled raid_check_day raid_check_hour"],
+      ["Quando rinviare un controllo", "cpu_busy_percent network_busy_mib_s"],
+    ]],
+    ["storage-protection", [
+      ["Protezione termica", "automatic_shutdown critical_temperature"],
+      ["Soglie per disco", "drive_1 drive_2 drive_3 drive_4"],
+    ]],
+    ["rtorrent", [
+      ["Limiti di banda", "upload_kib download_kib"],
+      ["Porte e connessioni", "listen_port listen_port_end dht_port bind_interface max_connections"],
+      ["Trasferimenti e avvio", "download_subdir upload_slots download_slots session_subdir cesa autostart"],
+    ]],
+    ["amule", [
+      ["Servizio e reti", "enabled autostart nickname ed2k kad"],
+      ["Porte e connessioni", "tcp_port udp_port bind_interface max_connections max_sources connections_per_five_seconds obfuscation"],
+      ["Banda e coda", "download_kib upload_kib queue_size"],
+      ["Cartelle e spazio", "incoming_dir temp_dir min_free_mib"],
+    ]],
+    ["media", [
+      ["Server DLNA", "enabled autostart friendly_name interface port profile"],
+      ["Raccolta", "library_root directory content_type"],
+      ["Indicizzazione", "indexing interval_hours respect_standby"],
+    ]],
+  ]);
+
   function showSettings(data, domain) {
     if (data.domain !== domain || !/^[a-f0-9]{64}$/.test(data.revision) ||
         !Array.isArray(data.fields) || !data.values || !data.fields.every(field =>
@@ -150,8 +181,16 @@ async function configurationRequest(domain, action, body) {
     controls.clear();
     fields.replaceChildren();
     fanThresholds = undefined;
+    const grouped = new Map();
+    for (const [label,keys] of sections.get(domain) ?? []) {
+      const group = node("fieldset");
+      group.className = "form-grid settings-group";
+      group.append(node("legend",label));
+      for (const key of keys.split(" ")) grouped.set(key,group);
+    }
     data.fields.forEach((field, index) => {
-      let container = fields;
+      let container = grouped.get(field.key) ?? fields;
+      if (container !== fields && !container.parentNode) fields.append(container);
       if (domain === "thermal" && field.key !== "profile") {
         if (!fanThresholds) {
           fanThresholds = node("fieldset");
@@ -1784,6 +1823,9 @@ async function configurationRequest(domain, action, body) {
   const mountAction = document.querySelector("#layout-mount-action");
   const options = document.querySelector("#layout-options");
   const admission = document.querySelector("#layout-admission");
+  const unavailable = element("details", undefined, "layout-unavailable");
+  unavailable.hidden = true;
+  document.querySelector("#layout-controller-heading").after(unavailable);
   const form = document.querySelector("#layout-form");
   const choices = document.querySelector("#layout-choices");
   const volumeNameField = document.querySelector("#layout-volume-name-field");
@@ -1814,16 +1856,16 @@ async function configurationRequest(domain, action, body) {
   const message = document.querySelector("#layout-message");
   const firstVolumeMode = "create-primary-raid1";
   const modeLabels = new Map([
-    [firstVolumeMode, ["Crea il volume dati principale", "Due dischi nuovi in RAID1. Dopo la preparazione potrai montare il volume e configurare gli accessi."]],
+    [firstVolumeMode, ["Crea il volume dati principale", "Registra il RAID1 di due dischi come volume Dati. Dopo il montaggio potrai configurare gli accessi."]],
     ["format-managed", ["Formatta il volume", "Ricrea ext4 sui membri attuali. I file e i permessi delle cartelle verranno cancellati."]],
     ["recreate-managed", ["Ricrea il RAID1", "Scegli i due membri del nuovo RAID1. I dati dei dischi selezionati verranno cancellati."]],
-    ["raid1-pair", ["Crea un RAID1", "I dischi contengono la stessa copia dei dati."]],
+    ["raid1-pair", ["Prepara una coppia RAID1", "Crea RAID1 ed ext4 sui due dischi e ferma l’array. Per usarlo come volume serve ancora l’adozione."]],
     ["single-ext4", ["Prepara un disco singolo", "Un disco SATA senza partizioni. Crea una partizione e un filesystem ext4."]],
     ["format-partition", ["Formatta una partizione libera", "Una partizione GPT priva di firme. La tabella delle partizioni viene conservata."]],
     ["partition-only", ["Crea solo una partizione", "Un disco SATA senza partizioni. Crea una tabella GPT e una partizione."]],
   ]);
   const volumeProfiles = new Map([
-    ["create-raid1-2", ["RAID1 · 2 membri", "Replica i dati su entrambi i dischi. Tollera un guasto."]],
+    ["create-raid1-2", ["RAID1 · 2 membri", "Registra un volume aggiuntivo distinto da Dati. Tollera un guasto."]],
     ["create-raid1-3", ["RAID1 · 3 membri", "Mantiene tre copie dei dati. Tollera due guasti."]],
     ["create-raid1-4", ["RAID1 · 4 membri", "Mantiene quattro copie dei dati. Tollera tre guasti."]],
     ["create-raid10-4", ["RAID10 · 4 membri", "Distribuisce e replica i dati. Tollera almeno un guasto."]],
@@ -1853,6 +1895,8 @@ async function configurationRequest(domain, action, body) {
   const formatLabels = new Map([["quick", "Rapida · inizializzazione ext4 rinviata"], ["thorough", "Completa · strutture ext4 inizializzate subito"]]);
   const slowPhases = new Set(["synchronizing", "formatting"]);
   const protectionLabels = new Map([
+    ["identity_unavailable", "Identità del disco non disponibile. Rileggi l’inventario prima di selezionarlo."],
+    ["raid_personality_unavailable", "Il kernel in uso non supporta questo livello RAID."],
     ["system", "Disco di sistema"], ["mounted", "Filesystem montato"],
     ["outside_internal_sata", "Dispositivo fuori dal controller SATA interno"],
     ["in_use_or_unverified", "Disco in uso o identità non verificata"],
@@ -1862,15 +1906,15 @@ async function configurationRequest(domain, action, body) {
     ["partition_tools_unavailable", "Strumenti di preparazione indisponibili"],
     ["filesystem_tools_unavailable", "Strumenti ext4 indisponibili"], ["raid_tools_unavailable", "Strumenti RAID indisponibili"],
     ["insufficient_candidates", "Nessun disco o partizione idonei con l’inventario attuale."],
-    ["incompatible_sector_sizes", "Per il RAID1 servono dischi con la stessa dimensione del settore logico."],
+    ["incompatible_sector_sizes", "I dischi del RAID devono avere settori logici della stessa dimensione."],
     ["primary_setup_unavailable", "Il volume dati principale richiede due dischi liberi, strumenti di montaggio e un registro senza altri volumi. Rileggi l’inventario prima di procedere."],
-    ["thermal_readiness_required", "Monitoraggio termico da attivare prima della sincronizzazione RAID1"],
+    ["thermal_readiness_required", "Attiva il monitoraggio termico prima della sincronizzazione del RAID."],
     ["managed_recovery_required", "Serve una verifica dopo un intervento incompleto sul volume."],
     ["managed_member_identity_required", "Per aggiornare l’identità dei dischi, rimonta e smonta il volume."],
     ["managed_member_geometry_unsupported", "La geometria dei membri permette di rimontare il volume. Per prepararlo serve una geometria supportata."],
     ["managed_tools_unavailable", "Strumenti di gestione del volume indisponibili."],
     ["managed_unmount_required", "Smonta il volume per formattarlo o ricreare il RAID."],
-    ["managed_not_mounted", "Il volume montato non è verificabile."],
+    ["managed_not_mounted", "Il volume non risulta montato."],
   ]);
   let state = null;
   let candidate = null;
@@ -2202,6 +2246,7 @@ async function configurationRequest(domain, action, body) {
 
   function renderVolume(volume) {
     const row = element("article", undefined, "layout-volume");
+    row.dataset.volumeId = volume.id;
     const title = element("h3", undefined, "layout-inventory-name");
     title.append(inventoryIcon("array"), element("span", volume.name || volume.id));
     const fields = element("div", undefined, "layout-array-status");
@@ -2370,6 +2415,8 @@ async function configurationRequest(domain, action, body) {
     if (job.phase === "prepared" && job.mode === firstVolumeMode)
       label.append(element("p", "Seleziona Monta volume per verificare e attivare la scrittura. Configura gli utenti e le condivisioni dopo il montaggio.", "field-hint"));
     if (job.phase === "partial") {
+      if (Object.hasOwn(names,job.failed_stage))
+        label.append(element("p","Interruzione durante la fase “" + names[job.failed_stage] + "”."));
       const advice = job.mode === "unmount-managed" ? "Chiudi eventuali file e sessioni sul volume, poi rileggi l’inventario." :
         job.mode === "mount-managed" ? "Controlla lo stato del volume e dei servizi. Il log riporta l’errore." :
         recoveryActions.has(job.mode) ? "Rileggi l’inventario e verifica lo stato del RAID prima di riprovare." :
@@ -2382,6 +2429,8 @@ async function configurationRequest(domain, action, body) {
   }
 
   function discardInventory() {
+    unavailable.hidden = true;
+    document.querySelector("#layout-compatibility")?.remove();
     state = null;
     window.revivalDashboard.forgetBayInventory?.();
   }
@@ -2505,6 +2554,18 @@ async function configurationRequest(domain, action, body) {
     const blockers = new Set(data.choices.map(choice => choice.reason).filter(Boolean));
     const executable = new Map(data.choices.filter(choice => choice.available === true && (modeLabels.has(choice.mode) || volumeProfiles.has(choice.mode)) &&
       Array.isArray(choice.candidates) && choice.candidates.length >= choice.disks).map(choice => [choice.mode, choice]));
+    const blocked = data.choices.filter(choice => choice.available === false &&
+      (modeLabels.has(choice.mode) || volumeProfiles.has(choice.mode)));
+    unavailable.hidden = !blocked.length || activeJob;
+    if (!unavailable.hidden) {
+      const reasons = element("dl");
+      for (const choice of blocked) {
+        const pair = element("div");
+        pair.append(element("dt", actionName(choice.mode)), element("dd", protectedReason(choice.reason)));
+        reasons.append(pair);
+      }
+      unavailable.replaceChildren(element("summary", "Operazioni non disponibili · " + blocked.length), reasons);
+    }
     const newVolumes = [...volumeProfiles].filter(([mode]) => executable.has(mode));
     const existingPolicy = blockers.has("existing_data_policy");
     const managed = data.managed;
@@ -2768,6 +2829,7 @@ async function configurationRequest(domain, action, body) {
     let refreshInventory = false;
     clearTimeout(jobTimer);
     if (!background) {
+      document.querySelector("#layout-compatibility")?.remove();
       busy = true;
       dropPlan();
       message.classList.remove("settings-notice");
@@ -2819,6 +2881,23 @@ async function configurationRequest(domain, action, body) {
       message.textContent = action === "commit" && !error.status
         ? "Risposta alla preparazione assente. Rileggi l'inventario prima di intervenire."
         : protectionLabels.get(error.message) ?? error.message;
+      const reason = error.layout?.reason;
+      const sector = reason === "logical_sector_mismatch";
+      if (sector || reason === "insufficient_capacity") {
+        const {minimum_bytes, available_bytes, required_logical_bytes, candidate_logical_bytes} = error.layout;
+        const pair = sector ? [required_logical_bytes,candidate_logical_bytes] : [minimum_bytes,available_bytes];
+        if (pair.every(n => Number.isSafeInteger(n) && n > 0) && pair[0] !== pair[1]) {
+          const comparison = element("dl", undefined, "volume-facts");
+          comparison.id = "layout-compatibility";
+          const labels = sector ? ["Settore richiesto","Settore del ricambio"] : ["Capacità minima","Capacità del ricambio"];
+          pair.forEach((value,i) => {
+            const item = element("div");
+            item.append(element("dt", labels[i]),element("dd",value.toLocaleString("it-IT") + " byte"));
+            comparison.append(item);
+          });
+          message.after(comparison);
+        }
+      }
     } finally {
       if (reading === controller) reading = undefined;
       if (!background) {
@@ -4723,11 +4802,11 @@ async function configurationRequest(domain, action, body) {
       row.insertCell().textContent = app.version;
       const actions = row.insertCell();
       actions.className = "settings-toolbar";
-      if (app.id === "media") {
+      if ((app.id === "media" && document.body.dataset.mediaRuntime === "yes") || app.id === "amule") {
         const link = document.createElement("a");
         link.className = "button";
-        link.href = "#services/media";
-        link.textContent = "Gestisci";
+        link.href = app.id === "media" ? "#services/media" : "#services/torrents";
+        link.textContent = app.id === "media" ? "Gestisci" : "Download Station";
         actions.append(link);
       }
       if (app.previous_version) {
@@ -4836,7 +4915,7 @@ async function configurationRequest(domain, action, body) {
     update_present: "Elimina la preparazione precedente prima di caricare un nuovo aggiornamento.",
     upload_offset_conflict: "Il caricamento è stato interrotto. Elimina la preparazione e riprova.",
     maintenance_boot_unavailable: "L’ambiente di soccorso installato richiede l’abilitazione della manutenzione.",
-    samba_state_incompatible: "La versione selezionata o quella di ripristino richiede una configurazione Samba compatibile. Controlla la policy in Permessi per cartella prima di riavviare.",
+    samba_state_incompatible: "La configurazione Samba è incompatibile con almeno una delle due immagini. Controlla i permessi delle cartelle prima di riavviare.",
     samba_legacy_paths_unavailable: "La versione selezionata o quella di ripristino richiede che tutte le cartelle pubblicate da Samba siano disponibili. Controlla i percorsi in Permessi per cartella.",
     samba_state_busy: "È in corso una modifica allo stato del NAS. Attendi che termini e riprova.",
     samba_state_unavailable: "Impossibile leggere i permessi Samba. Verifica le condivisioni e riprova.",
@@ -5030,8 +5109,20 @@ async function configurationRequest(domain, action, body) {
     services.disabled = busy || Boolean(serviceReading);
     const pair = state.images;
     images.hidden = !pair;
-    images.textContent = pair ? "Kernel " + pair.kernel + " · SHA-256 (prefissi) · In uso " +
-      (pair.current || "non verificata") + " · Candidata " + pair.candidate + " · Ripristino " + pair.rollback : "";
+    images.replaceChildren();
+    if (pair) {
+      const title = document.createElement("strong");
+      title.textContent = "Kernel " + pair.kernel + " · Immagini di sistema (prefissi SHA-256)";
+      images.append(title);
+      for (const [label, value] of [["In uso", pair.current || "non verificata"],
+        ["Candidata", pair.candidate], ["Ripristino", pair.rollback]]) {
+        const item = document.createElement("span");
+        const hash = document.createElement("code");
+        hash.textContent = value;
+        item.append(label + " ", hash);
+        images.append(" ", item);
+      }
+    }
     cancel.hidden = !capable || ["empty", "verifying", "held", "armed", "trial", "shutdown_failed_armed"].includes(phase);
     cancel.textContent = ["installed", "rolled-back"].includes(phase) ?
       "Prepara un altro aggiornamento" : "Elimina la preparazione";
@@ -5039,8 +5130,16 @@ async function configurationRequest(domain, action, body) {
     recheck.disabled = busy;
     if (blocked) for (const control of form.elements) control.disabled = true;
     message.textContent = capable ? labels[phase] ?? "" : errors.maintenance_boot_unavailable;
-    if (blocked && ["empty", "ready"].includes(phase))
+    if (blocked && ["empty", "ready"].includes(phase)) {
       message.textContent = errors[state.blocker] ?? errors.maintenance_boot_unavailable;
+      if (["samba_state_incompatible", "samba_legacy_paths_unavailable", "samba_state_unavailable"].includes(state.blocker)
+          && document.body.dataset.dashboardListener === "lan") {
+        const link = document.createElement("a");
+        link.href = "#share-permissions";
+        link.textContent = "Permessi per cartella";
+        message.append(" ", link);
+      }
+    }
     clearTimeout(timer);
     if (capable && active && window.revivalDashboard.canRead() &&
         (phase === "verifying" || Date.now() < rebootDeadline))
