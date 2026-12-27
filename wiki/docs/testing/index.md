@@ -6,7 +6,7 @@
 
 [P4 nella candidata 1.91](p4.md) riunisce inventario, prove ARM926 e confronto a riposo sul NAS. Vedi anche il [changelog](../changelog.md).
 
-[Annullare un download](rtorrent.md#annullare-un-download) documenta la pulizia selettiva e la prova con 581 file. [BEP 9 nella candidata 1.91](rtorrent.md#richieste-dei-magnet-nella-candidata-191) riporta i tempi delle richieste in chiaro e la correzione MSE con bitfield frammentato. [Download Station e magnet](rtorrent.md) distingue la [risoluzione osservata sul NAS con 5692ce4](rtorrent.md#verifica-sul-ts-419p) dall’[avvio automatico provato in ARM926 con 7879199](rtorrent.md#avvio-automatico-dopo-la-ricerca).
+[Annullare un download](rtorrent.md#annullare-un-download) documenta la pulizia selettiva e la prova con 581 file. [BEP 9 nella candidata 1.91](rtorrent.md#richieste-dei-magnet-nella-candidata-191) riporta i tempi delle richieste in chiaro e la correzione MSE con bitfield frammentato. Il [collaudo della candidata sul NAS](rtorrent.md#collaudo-funzionale-della-candidata-sul-nas) attesta il pulsante, l’acquisizione dei metadati e l’avvio del download sul TS-419P+ con `596a925`.
 
 [Origini dell'avvio e programmazione NOR](boot-nor.md) raccoglie la prima prova fisica, il replay delle interruzioni e la verifica dei margini del kernel per la 1.91.
 

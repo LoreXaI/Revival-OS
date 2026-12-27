@@ -1,0 +1,37 @@
+{
+  "topic": "rtorrent",
+  "version": "magnet-v5-nas",
+  "campaign": "RT-MAGNET-05-NAS",
+  "conditions": "Candidata 1.91 dopo la composizione 96, TS-419P+ fisico, Download Station e magnet con sorgenti reali.",
+  "sources": {
+    "revival-torrents.cpp": {
+      "commit": "596a925fb23fcb78ea2cf1489c877c93e9185439",
+      "path": "apps/rtorrent/web/revival-torrents.cpp",
+      "sha256": "de23d50af3d7b2df5ff8be518e522a37d87945408e343aeab6611f6ea756a9af"
+    },
+    "build.sh": {
+      "commit": "596a925fb23fcb78ea2cf1489c877c93e9185439",
+      "path": "apps/rtorrent/cesa/build.sh",
+      "sha256": "09dc4ef420d40973be39ec3ff7a9d981cfb9e85898cb9f0a0b2848348a7b7a24"
+    },
+    "magnet-batch.patch": {
+      "commit": "596a925fb23fcb78ea2cf1489c877c93e9185439",
+      "path": "apps/rtorrent/cesa/magnet-batch.patch",
+      "sha256": "89c6dcc94cd06822a45670234de283c027481a2f1f07c59c2e2a325bd3f47209"
+    },
+    "magnet-mse.patch": {
+      "commit": "596a925fb23fcb78ea2cf1489c877c93e9185439",
+      "path": "apps/rtorrent/cesa/magnet-mse.patch",
+      "sha256": "2b34dd8145b27ffcf3536f6e290281012fd3bd958bed8b8d324353193109e6c3"
+    }
+  },
+  "deployment_receipt_sha256": "e61970b12f17f2c2f18e4e0b6aa77a074aaae2520fd60a84deb9f45760a369e9",
+  "operator_report": "Conferma diretta del 28 dicembre 2026 nella sessione di qualifica.",
+  "attachments": {
+    "results.json": "18ed612272e4dea0f16281f818c75617378ff3cfa05ed2fde9aec9bdeb9b9945"
+  },
+  "transformation": "Impronte e stato della libreria dalla ricevuta privata e dalla distinta di composizione. Sintesi delle osservazioni senza identificativi del magnet o dei peer.",
+  "units": "Secondi indicativi riferiti dall’operatore. Nessun valore di portata acquisito.",
+  "limits": "Un riscontro funzionale. Trasporto dei metadati ignoto. Nessuna traccia di rete, misura di prestazione o nuova prova di ritorno.",
+  "reproduce": "Verificare commit, p1 e libreria caricata. Con file di prova e destinazione libera, aggiungere un magnet con sorgente disponibile, osservare acquisizione dei metadati e avvio dei dati, quindi usare Annulla download e controllare il risultato. La distinzione tra chiaro e MSE è verificata separatamente con i peer controllati in ARM926."
+}
