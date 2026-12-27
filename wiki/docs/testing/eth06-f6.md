@@ -1,5 +1,7 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
+[Validazione indipendente del modello IRQ e NAPI](#quanto-migliora-la-previsione-di-irq-e-poll)
+
 [Limite READ nei servizi P4 in ARM926](#come-cambia-il-limite-read-nei-servizi-p4)
 
 [Avvio di 91 R4 e perimetro del turno 94](#quale-configurazione-ha-raggiunto-il-banco)
@@ -42,6 +44,31 @@ I [tentativi](evidence/eth06/app-94-v1/attempts.json) includono due esclusioni p
 Per la decisione sui servizi ordinari restano da verificare prestazioni in lettura e scrittura, interferenza sugli altri servizi e continuità con i client reali. I [GET fisici da 49 MiB](#quale-configurazione-ha-raggiunto-il-banco) usano un listener dedicato. La copia Windows da 4 GB e il veto SD1 nella copia Linux da 4.097 MiB restano aperti e distinti. Nessuna modifica alla candidata.
 
 [cases.json](evidence/eth06/app-94-v1/cases.json) · [attempts.json](evidence/eth06/app-94-v1/attempts.json) · [manifest.json](evidence/eth06/app-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/app-94-v1/SHA256SUMS.txt)
+
+## Quanto migliora la previsione di IRQ e poll?
+
+**Sulle quattro finestre indipendenti di GE0 l’errore percentuale assoluto medio scende dal 67,13% al 7,04% per gli IRQ e dal 64,34% al 6,57% per i poll NAPI.** Il modello usa la scala ricavata dal turno 85, fissata prima delle nuove prove. Il confronto riguarda il riferimento 000/000 del kernel diagnostico 91 R4 su P4. I dati restano riservati alla validazione.
+
+| Verso del NAS e flussi | IRQ previsti | IRQ osservati | Poll previsti | Poll osservati | Ripetizioni del poll | Completamenti negati |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TX singolo | 3.575 | 3.191 | 3.652 | 3.701 | 510 | 0 |
+| RX singolo | 3.368 | 3.308 | 3.368 | 3.308 | 0 | 0 |
+| RX doppio | 3.087 | 2.784 | 3.087 | 2.784 | 0 | 6 |
+| TX doppio | 3.128 | 3.239 | 3.287 | 3.747 | 508 | 3 |
+
+L’errore assoluto medio passa da 2.068,5 a 214,5 ingressi IRQ e da 2.067 a 218 poll. Rimangono due inversioni di ordine su sei coppie per ciascuna metrica. Il modello sottostima di 460 poll il TX doppio, mentre ne sovrastima di 303 in RX doppio. Nei due TX i 1.018 poll in più rispetto agli IRQ coincidono numericamente con il contatore delle ripetizioni. I nove completamenti negati riguardano entrambi i versi a due flussi. Il riscontro giustifica il controllo del percorso di riarmo, senza attribuirgli un beneficio prestazionale.
+
+### Quali dati sostengono il confronto?
+
+B ha eseguito le quattro prove sullo stesso avvio del TS-419P+, con GE1 collegata e silenziosa e RAID1 in standby. Ogni finestra trasferisce 32 MiB in RAM a 4 MiB/s complessivi, con scritture da 64 KiB e MSS 1.448. I doppi usano due flussi da 16 MiB a 2 MiB/s **sulla stessa GE0**. ETH-T0 registra 12.522 IRQ e 13.540 poll complessivi. I 142 campioni dettagliati al passo 97 non hanno perdite. I totali provengono dai contatori interni. F2.5 resta disarmata con 8 MiB allocati e la sonda cache risulta mai armata a entrambi i bordi.
+
+Nella prima prova preliminare si è aggiunta una trama di 337 B su GE1 fra il bordo finale e il controllo di rientro. La finestra è esclusa. Due brevi osservazioni separate hanno misurato intervalli di 63,38 e 64,39 s fra incrementi analoghi. Il PC ha temporizzato le partenze prima dei controlli, lasciando invariati i criteri di ammissione. La seconda prova preliminare ha trasferito 8 MiB integri in ciascun verso.
+
+Dopo i singoli il primo controllo di salute del doppio RX ha segnalato `remote-clients`. Entrambi gli endpoint erano preparati. Mancavano armamento, bordo iniziale e avvio dei trasferimenti. La causa esatta resta aperta. Dopo la verifica del rilascio, B ha eseguito le due sole posizioni senza traffico. I due manifesti originali e il tentativo escluso sono conservati. Il [vincolo congelato](evidence/eth06/cache-91-v1/binding.json) è stato confrontato una volta con il risultato congiunto, prima delle misure dei costi.
+
+Le quattro finestre non determinano l’accuratezza a domanda libera, su due interfacce simultanee o con le finaliste attive. Il modello, le previsioni e il verdetto precedente restano invariati.
+
+[validation.json](evidence/eth06/val-94-v1/validation.json) · [receipts.json](evidence/eth06/val-94-v1/receipts.json) · [manifest.json](evidence/eth06/val-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/val-94-v1/SHA256SUMS.txt)
 
 ## Quale configurazione ha raggiunto il banco?
 

@@ -1,0 +1,35 @@
+{
+  "attachments": {
+    "receipts.json": "53149b73fcd46b73f3e74534df465f7eeb6537d032bf9128ed669abb91e89874",
+    "validation.json": "639fb3d715f93d9daa70b57bec56d37591032ce5a976e2824451e9b5f70781e8"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "845cc9b48617cd4d07b29528abf57660c0bad4d2",
+  "conditions": "TS-419P+, ARM Kirkwood, 91 R4 Linux 6.12.119 with P4 p1, standby RAID1, RAM, GE0 1G, MTU 1500, MSS 1448, GE1 cabled silent. T0 stride 97, F2.5 disarmed, 8 MiB allocated, cache probe never armed, static 000/000, 64/64/64. Each case 32 MiB at 4 MiB/s aggregate, 64 KiB writes, TX/RX relative to NAS.",
+  "freeze_commit": "c1217c2efeb3df949659ad05d9d8d89838b8dd8c",
+  "limits": "One mother, two preflight schedules after GE1 timing observations. No transfer on the interrupted pair attempt. Its remote-clients cause is unresolved. No tuning, path price or generalization to line rate or simultaneous interfaces. No release decision.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "private": {
+    "freeze-valid94.json": "b02596f2752be1fb5b1c0ab81b886f0a273de3fd5fec0ace4c59503fa947a311",
+    "joint94.py": "afbab248733bb3cb0ec27cbce383274e71fa4ae4a1fdae3d369c9ee7eb694c9e",
+    "publish-val94.py": "42f377a31b858e7990c2d2ae7fa6691506cd6c622d917e8961def7d3770b28a8",
+    "reduce94.py": "abaae0cdad5c1837f322b57b66b55c1c28ab534f2915f5b537a7feacad7d2fa7",
+    "score94joint.py": "febdf11c2b7e79a463d0c130d473621826598fdaa6e087a5cfa2d4e11fb51363"
+  },
+  "reproduce": [
+    "From qk01, python3 -B -m eth06.f6_profile91 prints the immutable profile binding. Compare digests with cache-91-v1/binding.json and receipts.json.",
+    "For validation.json, compare cases in order against f6_profile91.freeze()[\"validation\"][\"sessions\"] for the matching parent. For point and baseline separately, average abs(prediction - actual), also divide by actual before averaging for MAPE. Count inversions only for pairs with distinct predicted and observed values.",
+    "Full audit needs private signed-off receipts and frozen T0 banks. Check original and continuation manifests and page hashes, the single exposure count, then recompute totals with t0_85.capture.classic. Read the stored verdict. Do not spend the validation again."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f5_84/validation.py": "41f127b328e42daca65ed0c19a2e5b473817c62ae03803e32d3b19d30fd819e4",
+    "tools/kirkwood-sim/qk01/eth06/f6_cal89.py": "e09bff746b620d4616eb347441798477c95785b0a38b9824006ecc2b920edac9",
+    "tools/kirkwood-sim/qk01/eth06/f6_freeze89.py": "5ae2fcc7b7008c782ae782fe49cc850ec4f8f59f97192c43aebc1ffeffba06d1",
+    "tools/kirkwood-sim/qk01/eth06/f6_profile91.py": "513c195e9a80856d2f0949569a40c59ef4e2cdf403e220da26d59fba67158dd9",
+    "tools/kirkwood-sim/qk01/eth06/t0_85/capture.py": "514a2d9cfaac7315cd1df98a3615547754941622616f6623f38909e3ac66e1d2",
+    "tools/kirkwood-sim/qk01/eth06/t0_85/window.py": "44b77580f28fd3ab80a8772bdd85f703aace1361ceeb3132fc45624e050035a1"
+  },
+  "topic": "eth06",
+  "units": "Counts, relative intervals in ns, CPU ticks, mean absolute percentage error in percent. Signed error is prediction minus observation.",
+  "version": "val-94-v1"
+}

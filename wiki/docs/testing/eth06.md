@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+[Validazione indipendente del modello IRQ e NAPI](eth06-f6.md#quanto-migliora-la-previsione-di-irq-e-poll) · [validation.json](evidence/eth06/val-94-v1/validation.json) · [receipts.json](evidence/eth06/val-94-v1/receipts.json) · [manifest.json](evidence/eth06/val-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/val-94-v1/SHA256SUMS.txt)
+
 [Limite READ nei servizi P4 in ARM926](eth06-f6.md#come-cambia-il-limite-read-nei-servizi-p4) · [cases.json](evidence/eth06/app-94-v1/cases.json) · [attempts.json](evidence/eth06/app-94-v1/attempts.json) · [manifest.json](evidence/eth06/app-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/app-94-v1/SHA256SUMS.txt)
 
 [Avvio di 91 R4 e perimetro del turno 94](eth06-f6.md#quale-configurazione-ha-raggiunto-il-banco) · [boot.json](evidence/eth06/start-94-v1/boot.json) · [delivery.json](evidence/eth06/start-94-v1/delivery.json) · [sequence.json](evidence/eth06/start-94-v1/sequence.json) · [manifest.json](evidence/eth06/start-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/start-94-v1/SHA256SUMS.txt)

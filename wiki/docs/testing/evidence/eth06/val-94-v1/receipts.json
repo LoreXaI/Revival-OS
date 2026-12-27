@@ -1,0 +1,141 @@
+{
+  "files": 212,
+  "forecast": "1074dfb4b96230e4f334ab0d1ea2f6c8d8c39c80b40a2c2fb6960eacb831b046",
+  "ge1_spacing_observed_s": [
+    63.38,
+    64.39
+  ],
+  "joint": {
+    "assembler_sha256": "afbab248733bb3cb0ec27cbce383274e71fa4ae4a1fdae3d369c9ee7eb694c9e",
+    "cause": null,
+    "exposure_count": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fit_allowed": false,
+    "originals": [
+      {
+        "cases": [
+          "eth06-t0-89-val-t0-tx-single",
+          "eth06-t0-89-val-t0-rx-single"
+        ],
+        "gate": "88c072d667c6a1c573373518d977340acb3e576e74f2d9d49362272ddc21a0ee",
+        "interrupted_before_GO": "eth06-t0-89-val-t0-rx-pair",
+        "ledger": "10686afd8e866bef0f4899209841532f3377bab8e83cba857dd3d4bb06e65446",
+        "parent": "eth06-t0-89-val",
+        "seal": "f4dc130f059c8a25a3d9fff722cb52f2a7d721a0c6c472346b51ca69c073ee45"
+      },
+      {
+        "alias": "eth06-t0-89-val-r4-tail",
+        "cases": [
+          "eth06-t0-89-val-t0-rx-pair",
+          "eth06-t0-89-val-t0-tx-pair"
+        ],
+        "gate": "e4559256da5b436f34a57649d45a4e5badb073171a89a526e5bfca1dea7215ea",
+        "ledger": "c08cb17a1c97b998fdcba92c6d84b51be56a0667da7479dbf5d1f18daa772264",
+        "parent": "eth06-t0-89-val",
+        "seal": "275090cbb835dbbee9f74d830d4900baeae7313b0af190e5e2645ad434d96142"
+      }
+    ],
+    "originals_unchanged": true,
+    "pre_GO_marker": "monitor sample 1 remote-clients, no anchor, no arm, no before, no endpoint exchange, release verified",
+    "profile_sha256": "8bfb0168ad4b08fc43dc966828f9ad5ff72bfed3aa8ed3c49754c3153eb5a9f4",
+    "same_boot": true,
+    "schema": "eth06-validation-joint-v1"
+  },
+  "ledger_sha256": "682ac817d62930c9f76003c0181b0eb160fb2560db088c8df282c5fdeaacf0a0",
+  "origin": "physical",
+  "profile": "8bfb0168ad4b08fc43dc966828f9ad5ff72bfed3aa8ed3c49754c3153eb5a9f4",
+  "review_manifest_sha256": "c71864148a115265117b5c3841818cf68a1d24ad030f9a50ef3f4a2521c60b5e",
+  "score_sha256": "383fde477280dd47c00ae0e689cc220ebf3ea22483c74fc896ebe628c852f621",
+  "single_boot": true,
+  "smoke_first": {
+    "GE1": [
+      {
+        "edge": "preflight",
+        "interval_ns": [
+          0,
+          1994911601
+        ],
+        "rx_bytes": 10447,
+        "rx_packets": 31
+      },
+      {
+        "edge": "before",
+        "interval_ns": [
+          5867704499,
+          6647201378
+        ],
+        "rx_bytes": 10447,
+        "rx_packets": 31
+      },
+      {
+        "edge": "after",
+        "interval_ns": [
+          11486075432,
+          12842555605
+        ],
+        "rx_bytes": 10447,
+        "rx_packets": 31
+      },
+      {
+        "edge": "postflight",
+        "interval_ns": [
+          23349580723,
+          25295292396
+        ],
+        "rx_bytes": 10784,
+        "rx_packets": 32
+      }
+    ],
+    "TX_integrity_B": 8388608,
+    "admitted": false,
+    "arm": "OFF",
+    "attempt": {
+      "cases": [
+        {
+          "id": "eth06-t0-91-r4-smoke-01-tx",
+          "status": "interrupted"
+        },
+        {
+          "id": "eth06-t0-91-r4-smoke-01-rx",
+          "status": "unstarted"
+        }
+      ],
+      "parent": "eth06-t0-91-r4-smoke-01",
+      "status": "hold"
+    },
+    "gate_sha256": "6a8307daef9482e2bf61e901b4b3503c3212cdfbfdb471626e1f4af48dc4aed1",
+    "limits": "One known frame between after and postflight readings. No timestamp, source protocol or periodicity proved. No throughput use.",
+    "manifest_sha256": "7ba6f9b0f53c638401c784a5e56570ba50807cd7f0e4af76f601386b8dd85b4e",
+    "monitors": {
+      "health": 5,
+      "irq": 17
+    },
+    "other_link_counter_deltas": 0,
+    "owner_released": true,
+    "period_s": null
+  },
+  "smoke_second": {
+    "ge1_traffic": false,
+    "integrity_MiB_per_direction": 8,
+    "manifest_sha256": "fdce9663987dd0deced6f0447f7daa09cbce555c6bff213c7ee1043a6339d282"
+  },
+  "spacing_is_forecast": false,
+  "witness": {
+    "final": [
+      "0/ENODATA",
+      "0/ENODATA"
+    ],
+    "initial": [
+      "0/ENODATA",
+      "0/ENODATA"
+    ],
+    "kernel_notes_sha256": "85c8771ac0fdc1ceafe49a67d7b0e2f9313a30235ff806c3f83c1a2f5dac6247",
+    "kernel_sha256": "5f8fdd38e90bceabef392ab0d5f8c3cb7db45f710b86ddd56879ed3e53563d0f",
+    "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "receipt_sha256": "957a4a07f67533050c16dd8e5c07e3d52eb2a73843929431226b15c1dd6c1ef8"
+  }
+}
