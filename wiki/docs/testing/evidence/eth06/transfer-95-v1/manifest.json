@@ -1,0 +1,24 @@
+{
+  "attachments": {
+    "binding.json": "aaeac78352bbf0ecf73875d59bbd4e5d63ae9388489cf2699cbb3c2c46f4c8e6"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "aeaab40e0c7f00a2cbc668fc5e116a8ac5c7af72",
+  "conditions": "TS-419P+ 91 R4/P4. First F0 veto before load. Same kernel notes and p1, distinct boot proof. No reuse of observations.",
+  "limits": "No observation of the original twelve services. Transferred predictions bind a separate boot, unchanged weights and numerical rows. Cause of reboot not established by the available logs.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m unittest eth06.test_transfer95 eth06.test_score95 eth06.test_supplement95.",
+    "In the private archive verify all eight entries of the original manifest, the empty preflight, identity and both boot94 proofs. Call transfer95.transfer on the original raw bytes, original forecast digest, previous proof, new proof and pre-load manifest digest.",
+    "Check transferred_forecast_sha256 and the digest of transfer95.pack(rows) in both projections. Never combine observations across boots."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/score95.py": "3ba6af12e8cdda3d249faab7026ad50b9885d532e3260af1dd3b4cc309fa7b51",
+    "tools/kirkwood-sim/qk01/eth06/supplement95.py": "b72dec134bebd032fb6f1cacc4843b6707e2c599bc8b3f0a62c1831784689fa7",
+    "tools/kirkwood-sim/qk01/eth06/test_transfer95.py": "79efc10098395a0073e85fbbe7a62b94574f59f665d172f09f8fe341ac141312",
+    "tools/kirkwood-sim/qk01/eth06/transfer95.py": "b1bfb4309e16afc054329689341cc02cb944948ca139ad58992e4fe779db7ed0"
+  },
+  "topic": "eth06",
+  "units": "ns, MiB/s, bytes, tick 10 ms, counts, CPU in ms, SHA-256",
+  "version": "transfer-95-v1"
+}

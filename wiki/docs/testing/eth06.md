@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+[Come cambia il confronto dopo il riavvio?](eth06-f6.md#come-cambia-il-confronto-dopo-il-riavvio) · [SHA256SUMS.txt](evidence/eth06/transfer-95-v1/SHA256SUMS.txt) · [binding.json](evidence/eth06/transfer-95-v1/binding.json) · [manifest.json](evidence/eth06/transfer-95-v1/manifest.json)
+
 [Previsioni congelate delle dodici finestre](eth06-f6.md#come-verificare-le-previsioni-delle-dodici-finestre) · [SHA256SUMS.txt](evidence/eth06/freeze-95-v1/SHA256SUMS.txt) · [commitment.json](evidence/eth06/freeze-95-v1/commitment.json) · [manifest.json](evidence/eth06/freeze-95-v1/manifest.json)
 
 [Piano offline dei quattro profili su 91 R4](eth06-f6.md#quali-confronti-richiedono-ancora-la-91-r4) · [SHA256SUMS.txt](evidence/eth06/plan-95-v1/SHA256SUMS.txt) · [audit.json](evidence/eth06/plan-95-v1/audit.json) · [manifest.json](evidence/eth06/plan-95-v1/manifest.json) · [replay.json](evidence/eth06/plan-95-v1/replay.json) · [rows.json](evidence/eth06/plan-95-v1/rows.json)

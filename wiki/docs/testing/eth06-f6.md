@@ -208,6 +208,14 @@ Dopo il sigillo di B, verificare gli hash e usare `eth06.score95` da QK-01. Per 
 
 [SHA256SUMS.txt](evidence/eth06/freeze-95-v1/SHA256SUMS.txt) · [commitment.json](evidence/eth06/freeze-95-v1/commitment.json) · [manifest.json](evidence/eth06/freeze-95-v1/manifest.json)
 
+### Come cambia il confronto dopo il riavvio?
+
+La prima ammissione del lotto 95 si è fermata al controllo del kernel. Gli otto file del manifesto documentano il veto prima di qualsiasi selezione o traffico. Nessuna delle dodici posizioni ha prodotto dati applicativi. Un riscontro separato ha trovato identiche le impronte delle note del kernel 91 R4 e della p1 P4, con un identificativo di avvio diverso. Il log disponibile in RAM non determina la causa del riavvio.
+
+La nuova attestazione ha verificato entrambe le LAN, array inattivo, standby, protezioni, sonde spente e selettori a zero. Il [vincolo di trasferimento](evidence/eth06/transfer-95-v1/binding.json) associa le dodici previsioni originali al nuovo avvio prima dei carichi. Il confronto previsto sulla sessione precedente resta senza osservazioni. Quello trasferito richiede che tutte le posizioni provengano dallo stesso nuovo avvio. Ordine, ipotesi e valori numerici sono invariati. Il riscontro indipendente del turno 94 rimane attribuito al proprio avvio.
+
+[SHA256SUMS.txt](evidence/eth06/transfer-95-v1/SHA256SUMS.txt) · [binding.json](evidence/eth06/transfer-95-v1/binding.json) · [manifest.json](evidence/eth06/transfer-95-v1/manifest.json)
+
 ### Quali verifiche restano possibili dopo H3?
 
 | Area | Copertura e limite |
