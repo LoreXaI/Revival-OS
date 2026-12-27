@@ -1,0 +1,32 @@
+{
+  "attachments": {
+    "ack.json": "b910c3ffe88e2cd72123381ffa101c1b39caa7bea8fc2081f427ca1a2c11067b",
+    "observed.json": "59f4a832bb27a9042e57762107e0333028024cae797bb4a1f919b8b8b47d75d1",
+    "poll.json": "82a14fc7b0b87c3c12f8cd8aa975606808e943a7e9a399d812d0dad8a42c1393",
+    "score.json": "79fba5343cc9fb364ab517a25719a000ace949a52b4dd8fda3e7bca6b346418c"
+  },
+  "campaign": "ETH-06 F2/F5, TS-419P+ 88F6282 Linux 6.12.119 T0 diagnostic with P4, physical validation only",
+  "code": "f51a7aaa7438c896296721d618f4c6a44b96d87a",
+  "fit_allowed": false,
+  "main": "606f54c9dd4b2cb9458042133d967add26201e87",
+  "reproduce": "From tools/kirkwood-sim/qk01 follow eth06/t0_85/README.md. Public tests use synthetic fixtures. For private replay use reduce85 and report85 with the original sealed review-private.json. Do not consume the validation session again. For ACK observations use ack85 on the original bank and verify its stream_sha256 against window 7.",
+  "scope": {
+    "ack.json": "Exploratory post-validation driver timing, window 7 only. One delta in nanoseconds per 64 KiB block in transfer order. No peer clock, cause or measurement on the wire.",
+    "observed.json": "One physical validation session, 17 slots, 14 admitted. Slots 4 and 15 preserve timing evidence only. Slot 8 failed before final confirmation. No repeat measurements. No calibration or reserve observations.",
+    "poll.json": "RX single with T0 and F2.5. Local elapsed ns, including observer. Ethernet pre-GRO. No independent second boot.",
+    "score.json": "Frozen model and baseline compared before fitting. Only admitted and comparable samples. No claim of isolated driver cost or GRO."
+  },
+  "sources": {
+    "consolidated_sha256": "e6abe8a8e5d4066229c29f51fe2a4c84684a1e082331f86b7579f1aeb111d212",
+    "endpoint_c_sha256": "4c539da9641261d90829b32160482c59d2150d1184808e388d4b99856511a777",
+    "forecast_sha256": "f9393ad59f9751131b86e2356604f5f76b65204cfcdbbfff541a56533998c9ea",
+    "freeze_commit": "bc234aaa310c76348c68f4e38fc13256eca5325d",
+    "post_seen_sha256": "17c84dd613cc79d99b62825007e5943e71b50e1940ae058bb997e7a8bd1b326d",
+    "prior_seen_sha256": "6c5d6f01a3303a844f1c32077d698b757059a54d07a0b52e80638b15807bc4f8",
+    "private_review_sha256": "6127652626aa9b1be0051e677461ea1dc16ead52c3ac6243ea338142d4a928ea",
+    "scoring_adapter_commit": "c38ea2c87487e4a30ac6266db00f01315a3d1d4c",
+    "startup_manifest_sha256": "3a1c4374f21a273adb5e3cadd1cf0a5c6b23c0e9397529ca6316c04f93f64a64"
+  },
+  "topic": "eth06",
+  "version": "t0-85-v1"
+}

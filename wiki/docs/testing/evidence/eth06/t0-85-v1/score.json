@@ -1,0 +1,736 @@
+{
+  "fit_allowed": false,
+  "forecast_sha256": "f9393ad59f9751131b86e2356604f5f76b65204cfcdbbfff541a56533998c9ea",
+  "freeze_commit": "bc234aaa310c76348c68f4e38fc13256eca5325d",
+  "pending": [
+    "eth06-t0-85-cal",
+    "eth06-t0-85-res"
+  ],
+  "profile_sha256": "10948457b91f8ca4244b25c3b25fd3f2938894e8b03c1f410a17f6cd94bc2356",
+  "promotion": false,
+  "schema": "eth06-85-score-anonymous-v1",
+  "sessions": [
+    {
+      "cases": [
+        {
+          "id": "tx-single",
+          "metrics": {
+            "busy_ms_mib": {
+              "actual": 233.75,
+              "baseline": {
+                "absolute": 118.90625,
+                "relative_pct": -50.86898395721925,
+                "signed": -118.90625
+              },
+              "covered": false,
+              "gain_abs": 8.28125,
+              "point": {
+                "absolute": 110.625,
+                "relative_pct": -47.32620320855615,
+                "signed": -110.625
+              }
+            },
+            "irq_mib": {
+              "actual": 123.28125,
+              "baseline": {
+                "absolute": 22.203125,
+                "relative_pct": -18.010139416983524,
+                "signed": -22.203125
+              },
+              "covered": false,
+              "gain_abs": 6.796875,
+              "point": {
+                "absolute": 15.40625,
+                "relative_pct": -12.496831432192648,
+                "signed": -15.40625
+              }
+            },
+            "net_segments": {
+              "actual": 23551,
+              "baseline": {
+                "absolute": 378,
+                "relative_pct": -1.605027387372086,
+                "signed": -378
+              },
+              "covered": null,
+              "gain_abs": 377,
+              "point": {
+                "absolute": 1,
+                "relative_pct": 0.004246104199397053,
+                "signed": 1
+              }
+            },
+            "polls": {
+              "actual": 3652,
+              "baseline": {
+                "absolute": 200.0,
+                "relative_pct": -5.476451259583789,
+                "signed": -200.0
+              },
+              "covered": null,
+              "gain_abs": -892.0,
+              "point": {
+                "absolute": 1092,
+                "relative_pct": -29.901423877327492,
+                "signed": -1092
+              }
+            },
+            "repoll": {
+              "actual": 77,
+              "baseline": {
+                "absolute": 77,
+                "relative_pct": -100.0,
+                "signed": -77
+              },
+              "covered": null,
+              "gain_abs": -358,
+              "point": {
+                "absolute": 435,
+                "relative_pct": 564.9350649350649,
+                "signed": 435
+              }
+            },
+            "tso_segments": {
+              "actual": 23621,
+              "baseline": {
+                "absolute": 23621,
+                "relative_pct": -100.0,
+                "signed": -23621
+              },
+              "covered": null,
+              "gain_abs": 23552,
+              "point": {
+                "absolute": 69,
+                "relative_pct": -0.2921129503407984,
+                "signed": -69
+              }
+            },
+            "tx_desc": {
+              "actual": 48080,
+              "baseline": {
+                "absolute": 24528,
+                "relative_pct": -51.01497504159733,
+                "signed": -24528
+              },
+              "covered": null,
+              "gain_abs": 23552,
+              "point": {
+                "absolute": 976,
+                "relative_pct": -2.0299500831946755,
+                "signed": -976
+              }
+            },
+            "tx_skb": {
+              "actual": 1302,
+              "baseline": {
+                "absolute": 1770,
+                "relative_pct": 135.9447004608295,
+                "signed": 1770
+              },
+              "covered": null,
+              "gain_abs": 1492,
+              "point": {
+                "absolute": 278,
+                "relative_pct": -21.351766513056837,
+                "signed": -278
+              }
+            }
+          },
+          "status": "complete"
+        },
+        {
+          "id": "rx-single",
+          "metrics": {
+            "busy_ms_mib": {
+              "actual": 202.1875,
+              "baseline": {
+                "absolute": 84.21875,
+                "relative_pct": -41.65378670788253,
+                "signed": -84.21875
+              },
+              "covered": false,
+              "gain_abs": -15.625,
+              "point": {
+                "absolute": 99.84375,
+                "relative_pct": -49.38176197836167,
+                "signed": -99.84375
+              }
+            },
+            "ipv4_ratio": {
+              "actual": null,
+              "missing_reason": "Traffic inside the SNMP bracket. SSH and guards also use GE0."
+            },
+            "irq_mib": {
+              "actual": 117.5625,
+              "baseline": {
+                "absolute": 19.984375,
+                "relative_pct": -16.99893673577884,
+                "signed": -19.984375
+              },
+              "covered": false,
+              "gain_abs": 6.921875,
+              "point": {
+                "absolute": 13.0625,
+                "relative_pct": -11.11111111111111,
+                "signed": -13.0625
+              }
+            },
+            "net_segments": {
+              "actual": 23552,
+              "baseline": {
+                "absolute": 379,
+                "relative_pct": -1.6092051630434785,
+                "signed": -379
+              },
+              "covered": null,
+              "gain_abs": 379,
+              "point": {
+                "absolute": 0,
+                "relative_pct": 0.0,
+                "signed": 0
+              }
+            },
+            "polls": {
+              "actual": 3368,
+              "baseline": {
+                "absolute": 24.0,
+                "relative_pct": -0.7125890736342043,
+                "signed": -24.0
+              },
+              "covered": null,
+              "gain_abs": -2752.0,
+              "point": {
+                "absolute": 2776,
+                "relative_pct": 82.42280285035629,
+                "signed": 2776
+              }
+            },
+            "repoll": {
+              "actual": 0,
+              "baseline": {
+                "absolute": 0,
+                "relative_pct": null,
+                "signed": 0
+              },
+              "covered": null,
+              "gain_abs": 0,
+              "point": {
+                "absolute": 0,
+                "relative_pct": null,
+                "signed": 0
+              }
+            },
+            "rx_desc": {
+              "actual": 23757,
+              "baseline": {
+                "absolute": 584,
+                "relative_pct": -2.4582228395841224,
+                "signed": -584
+              },
+              "covered": null,
+              "gain_abs": 379,
+              "point": {
+                "absolute": 205,
+                "relative_pct": -0.8629035652649745,
+                "signed": -205
+              }
+            },
+            "tcp_per_processed": {
+              "actual": 11.045007032348805,
+              "baseline": {
+                "absolute": 0.8885988899577217,
+                "relative_pct": -8.045254180057814,
+                "signed": -0.8885988899577217
+              },
+              "covered": null,
+              "gain_abs": 0.49662429636816796,
+              "point": {
+                "absolute": 0.3919745935895538,
+                "relative_pct": -3.548884961698367,
+                "signed": -0.3919745935895538
+              }
+            }
+          },
+          "status": "complete"
+        },
+        {
+          "id": "rx-pair",
+          "metrics": {
+            "busy_ms_mib": {
+              "actual": 220.9375,
+              "baseline": {
+                "absolute": 102.96875,
+                "relative_pct": -46.605374823196605,
+                "signed": -102.96875
+              },
+              "covered": false,
+              "gain_abs": 4.0625,
+              "point": {
+                "absolute": 98.90625,
+                "relative_pct": -44.76661951909477,
+                "signed": -98.90625
+              }
+            },
+            "ipv4_ratio": {
+              "actual": null,
+              "missing_reason": "Traffic inside the SNMP bracket. SSH and guards also use GE0."
+            },
+            "irq_mib": {
+              "actual": 100.53125,
+              "baseline": {
+                "absolute": 2.953125,
+                "relative_pct": -2.937519428038545,
+                "signed": -2.953125
+              },
+              "covered": false,
+              "gain_abs": -7.03125,
+              "point": {
+                "absolute": 9.984375,
+                "relative_pct": -9.931613304320795,
+                "signed": -9.984375
+              }
+            },
+            "net_segments": {
+              "actual": 23552,
+              "baseline": {
+                "absolute": 378,
+                "relative_pct": -1.6049592391304348,
+                "signed": -378
+              },
+              "covered": null,
+              "gain_abs": 378,
+              "point": {
+                "absolute": 0,
+                "relative_pct": 0.0,
+                "signed": 0
+              }
+            },
+            "polls": {
+              "actual": 2760,
+              "baseline": {
+                "absolute": 137.5,
+                "relative_pct": 4.981884057971015,
+                "signed": 137.5
+              },
+              "covered": null,
+              "gain_abs": -2734.5,
+              "point": {
+                "absolute": 2872,
+                "relative_pct": 104.05797101449275,
+                "signed": 2872
+              }
+            },
+            "repoll": {
+              "actual": 0,
+              "baseline": {
+                "absolute": 0,
+                "relative_pct": null,
+                "signed": 0
+              },
+              "covered": null,
+              "gain_abs": 0,
+              "point": {
+                "absolute": 0,
+                "relative_pct": null,
+                "signed": 0
+              }
+            },
+            "rx_desc": {
+              "actual": 23734,
+              "baseline": {
+                "absolute": 560,
+                "relative_pct": -2.3594842841493215,
+                "signed": -560
+              },
+              "covered": null,
+              "gain_abs": 378,
+              "point": {
+                "absolute": 182,
+                "relative_pct": -0.7668323923485295,
+                "signed": -182
+              }
+            },
+            "tcp_per_processed": {
+              "actual": 10.351933216168717,
+              "baseline": {
+                "absolute": 0.19552507377763462,
+                "relative_pct": -1.8887783537112024,
+                "signed": -0.19552507377763462
+              },
+              "covered": null,
+              "gain_abs": -2.2173888400974384,
+              "point": {
+                "absolute": 2.412913913875073,
+                "relative_pct": -23.30882419243524,
+                "signed": -2.412913913875073
+              }
+            }
+          },
+          "status": "complete"
+        },
+        {
+          "id": "tx-pair",
+          "reason": "pacing",
+          "status": "invalid"
+        }
+      ],
+      "metrics": {
+        "busy_ms_mib": {
+          "baseline": {
+            "comparable_pairs": 2,
+            "inversions": 2,
+            "mae": 102.03125,
+            "mape_pct": 46.376048496099465,
+            "max_abs": 118.90625,
+            "median_abs": 102.96875,
+            "relative_n": 3,
+            "signed_sd": 14.176620277767194
+          },
+          "coverage": 0.75,
+          "failed": 1,
+          "interval_coverage": 0.0,
+          "interval_covered": 0,
+          "interval_observed": 3,
+          "interval_planned": 4,
+          "missing": 0,
+          "observed": 3,
+          "planned": 4,
+          "point": {
+            "comparable_pairs": 3,
+            "inversions": 0,
+            "mae": 103.125,
+            "mape_pct": 47.1581949020042,
+            "max_abs": 110.625,
+            "median_abs": 99.84375,
+            "relative_n": 3,
+            "signed_sd": 5.317093602241736
+          },
+          "unit": "busy ms/MiB"
+        },
+        "ipv4_ratio": {
+          "baseline": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": null,
+            "mape_pct": null,
+            "max_abs": null,
+            "median_abs": null,
+            "relative_n": 0,
+            "signed_sd": null
+          },
+          "coverage": 0.0,
+          "failed": 0,
+          "interval_coverage": null,
+          "interval_covered": 0,
+          "interval_observed": 0,
+          "interval_planned": 0,
+          "missing": 2,
+          "observed": 0,
+          "planned": 2,
+          "point": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": null,
+            "mape_pct": null,
+            "max_abs": null,
+            "median_abs": null,
+            "relative_n": 0,
+            "signed_sd": null
+          },
+          "unit": "ECN weighted IPv4 segments/IPv4 SKB"
+        },
+        "irq_mib": {
+          "baseline": {
+            "comparable_pairs": 2,
+            "inversions": 0,
+            "mae": 15.046875,
+            "mape_pct": 12.648865193600303,
+            "max_abs": 22.203125,
+            "median_abs": 19.984375,
+            "relative_n": 3,
+            "signed_sd": 8.599411014230373
+          },
+          "coverage": 0.75,
+          "failed": 1,
+          "interval_coverage": 0.0,
+          "interval_covered": 0,
+          "interval_observed": 3,
+          "interval_planned": 4,
+          "missing": 0,
+          "observed": 3,
+          "planned": 4,
+          "point": {
+            "comparable_pairs": 3,
+            "inversions": 0,
+            "mae": 12.817708333333334,
+            "mape_pct": 11.179851949208185,
+            "max_abs": 15.40625,
+            "median_abs": 13.0625,
+            "relative_n": 3,
+            "signed_sd": 2.220228869427404
+          },
+          "unit": "GE0 interrupts/MiB"
+        },
+        "net_segments": {
+          "baseline": {
+            "comparable_pairs": 1,
+            "inversions": 0,
+            "mae": 378.3333333333333,
+            "mape_pct": 1.6063972631819998,
+            "max_abs": 379,
+            "median_abs": 378,
+            "relative_n": 3,
+            "signed_sd": 0.4714045207910317
+          },
+          "coverage": 0.75,
+          "failed": 1,
+          "interval_coverage": null,
+          "interval_covered": 0,
+          "interval_observed": 0,
+          "interval_planned": 0,
+          "missing": 0,
+          "observed": 3,
+          "planned": 4,
+          "point": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 0.3333333333333333,
+            "mape_pct": 0.0014153680664656845,
+            "max_abs": 1,
+            "median_abs": 0,
+            "relative_n": 3,
+            "signed_sd": 0.4714045207910317
+          },
+          "unit": "TCP data segments"
+        },
+        "polls": {
+          "baseline": {
+            "comparable_pairs": 3,
+            "inversions": 0,
+            "mae": 120.5,
+            "mape_pct": 3.7236414637296695,
+            "max_abs": 200.0,
+            "median_abs": 137.5,
+            "relative_n": 3,
+            "signed_sd": 137.82617877440975
+          },
+          "coverage": 0.75,
+          "failed": 1,
+          "interval_coverage": null,
+          "interval_covered": 0,
+          "interval_observed": 0,
+          "interval_planned": 0,
+          "missing": 0,
+          "observed": 3,
+          "planned": 4,
+          "point": {
+            "comparable_pairs": 3,
+            "inversions": 2,
+            "mae": 2246.6666666666665,
+            "mape_pct": 72.12739924739218,
+            "max_abs": 2872,
+            "median_abs": 2776,
+            "relative_n": 3,
+            "signed_sd": 1846.4360866876011
+          },
+          "unit": "polls"
+        },
+        "repoll": {
+          "baseline": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 25.666666666666668,
+            "mape_pct": 100.0,
+            "max_abs": 77,
+            "median_abs": 0,
+            "relative_n": 1,
+            "signed_sd": 36.29814810090944
+          },
+          "coverage": 0.75,
+          "failed": 1,
+          "interval_coverage": null,
+          "interval_covered": 0,
+          "interval_observed": 0,
+          "interval_planned": 0,
+          "missing": 0,
+          "observed": 3,
+          "planned": 4,
+          "point": {
+            "comparable_pairs": 2,
+            "inversions": 0,
+            "mae": 145,
+            "mape_pct": 564.9350649350649,
+            "max_abs": 435,
+            "median_abs": 0,
+            "relative_n": 1,
+            "signed_sd": 205.0609665440988
+          },
+          "unit": "repolls"
+        },
+        "rx_desc": {
+          "baseline": {
+            "comparable_pairs": 1,
+            "inversions": 1,
+            "mae": 572,
+            "mape_pct": 2.4088535618667217,
+            "max_abs": 584,
+            "median_abs": 572.0,
+            "relative_n": 2,
+            "signed_sd": 12.0
+          },
+          "coverage": 1.0,
+          "failed": 0,
+          "interval_coverage": null,
+          "interval_covered": 0,
+          "interval_observed": 0,
+          "interval_planned": 0,
+          "missing": 0,
+          "observed": 2,
+          "planned": 2,
+          "point": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 193.5,
+            "mape_pct": 0.814867978806752,
+            "max_abs": 205,
+            "median_abs": 193.5,
+            "relative_n": 2,
+            "signed_sd": 11.5
+          },
+          "unit": "RX descriptors"
+        },
+        "tcp_per_processed": {
+          "baseline": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 0.5420619818676782,
+            "mape_pct": 4.967016266884508,
+            "max_abs": 0.8885988899577217,
+            "median_abs": 0.5420619818676782,
+            "relative_n": 2,
+            "signed_sd": 0.34653690809004356
+          },
+          "coverage": 1.0,
+          "failed": 0,
+          "interval_coverage": null,
+          "interval_covered": 0,
+          "interval_observed": 0,
+          "interval_planned": 0,
+          "missing": 0,
+          "observed": 2,
+          "planned": 2,
+          "point": {
+            "comparable_pairs": 1,
+            "inversions": 0,
+            "mae": 1.4024442537323134,
+            "mape_pct": 13.428854577066803,
+            "max_abs": 2.412913913875073,
+            "median_abs": 1.4024442537323134,
+            "relative_n": 2,
+            "signed_sd": 1.0104696601427596
+          },
+          "unit": "TCP data segments/softnet pass"
+        },
+        "tso_segments": {
+          "baseline": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 23621,
+            "mape_pct": 100.0,
+            "max_abs": 23621,
+            "median_abs": 23621,
+            "relative_n": 1,
+            "signed_sd": null
+          },
+          "coverage": 0.5,
+          "failed": 1,
+          "interval_coverage": null,
+          "interval_covered": 0,
+          "interval_observed": 0,
+          "interval_planned": 0,
+          "missing": 0,
+          "observed": 1,
+          "planned": 2,
+          "point": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 69,
+            "mape_pct": 0.2921129503407984,
+            "max_abs": 69,
+            "median_abs": 69,
+            "relative_n": 1,
+            "signed_sd": null
+          },
+          "unit": "TSO data segments"
+        },
+        "tx_desc": {
+          "baseline": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 24528,
+            "mape_pct": 51.01497504159733,
+            "max_abs": 24528,
+            "median_abs": 24528,
+            "relative_n": 1,
+            "signed_sd": null
+          },
+          "coverage": 0.5,
+          "failed": 1,
+          "interval_coverage": null,
+          "interval_covered": 0,
+          "interval_observed": 0,
+          "interval_planned": 0,
+          "missing": 0,
+          "observed": 1,
+          "planned": 2,
+          "point": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 976,
+            "mape_pct": 2.0299500831946755,
+            "max_abs": 976,
+            "median_abs": 976,
+            "relative_n": 1,
+            "signed_sd": null
+          },
+          "unit": "TX descriptors"
+        },
+        "tx_skb": {
+          "baseline": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 1770,
+            "mape_pct": 135.9447004608295,
+            "max_abs": 1770,
+            "median_abs": 1770,
+            "relative_n": 1,
+            "signed_sd": null
+          },
+          "coverage": 0.5,
+          "failed": 1,
+          "interval_coverage": null,
+          "interval_covered": 0,
+          "interval_observed": 0,
+          "interval_planned": 0,
+          "missing": 0,
+          "observed": 1,
+          "planned": 2,
+          "point": {
+            "comparable_pairs": 0,
+            "inversions": 0,
+            "mae": 278,
+            "mape_pct": 21.351766513056837,
+            "max_abs": 278,
+            "median_abs": 278,
+            "relative_n": 1,
+            "signed_sd": null
+          },
+          "unit": "accepted TX SKB"
+        }
+      },
+      "parent": "eth06-t0-85-val",
+      "receipt_sha256": "e6abe8a8e5d4066229c29f51fe2a4c84684a1e082331f86b7579f1aeb111d212",
+      "split": "validation"
+    }
+  ]
+}

@@ -8,9 +8,98 @@
 
 [Cronologia fino a 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Registro precedente 84b](evidence/eth06/turn84-v1/review-84.csv)
 
+## Che cosa cambia per F6 dopo ETH-T0?
+
+**Sul TS-419P+ il modello prevede bene quanti segmenti TCP verranno elaborati. Sbaglia ancora quante volte il driver entrerà nel poll.** A 4 MiB/s su GE0, nessuno dei 3.376 poll della traccia RX singola con F2.5 ha consumato il budget di 64. Prima di intervenire sui budget serve osservare il comportamento al crescere della domanda. La sessione 85 copre una porta, a carico imposto, con dischi in standby. La saturazione a due porte del turno 84 resta una misura distinta.
+
+La decisione è conservare i coefficienti attuali, i budget 64/64/64 e il driver. F6 può usare la geometria per progettare i confronti. Le stime del costo per poll, della CPU disponibile e del vantaggio di un diverso budget non sono sufficientemente accurate per scegliere una patch.
+
+[Finestre e pause](evidence/eth06/t0-85-v1/observed.json) · [Confronto con la previsione](evidence/eth06/t0-85-v1/score.json) · [Distribuzioni F2.5](evidence/eth06/t0-85-v1/poll.json) · [Tempi dei 512 ACK di fine blocco](evidence/eth06/t0-85-v1/ack.json) · [Manifesto](evidence/eth06/t0-85-v1/manifest.json) · [Impronte](evidence/eth06/t0-85-v1/SHA256SUMS.txt)
+
+### Quali decisioni può prendere F6?
+
+| Domanda | Evidenza da riusare | Che cosa manca per decidere |
+| --- | --- | --- |
+| Perché si ferma un singolo flusso TX? | Ritardi alle posizioni 4 e 15 e secondo flusso della 15 | Distinguere il tempo dentro la scrittura da quello in attesa di CPU e dal recupero TCP |
+| Dove si accumula il lavoro RX? | Contatori di porta, 512 confini di scrittura e sequenza del blocco 189 | Confrontare tempi e cause con traffico più intenso, mantenendo separati controllo, GRO e dati |
+| Conviene cambiare i budget? | Zero esaurimenti nel singolo RX osservato | Misurare le code sotto pressione e la contesa tra GE0 e GE1 prima di proporre valori |
+| Quali costi può prevedere il simulatore? | Geometria per scrittura e conteggi di mapping | Modellare separatamente il controllo e il traffico, poi verificare su un altro avvio senza riusare la validazione |
+
+La prima analisi può partire dai dati conservati. La scelta delle finaliste resta alla discussione F6. Un nuovo turno fisico va motivato dalla decisione che una specifica misura può cambiare.
+
+### Quali osservazioni sono indipendenti?
+
+Un solo avvio fisico e una sola sessione madre di **validazione** `eth06-t0-85-val`. Previsione congelata in `bc234aaa`, confronto dopo la consegna di B. Nessun aggiornamento dei coefficienti. Calibrazione e riserva richiedono avvii distinti. Le riprese dopo un arresto appartengono alla stessa sessione. Le 17 posizioni previste sono state esercitate una volta ciascuna, 14 valide e tre escluse. Le tre interruzioni nella preparazione delle posizioni 1, 3 e 11 sono avvenute prima dell'invio dei dati.
+
+Su GE0 IPv4, MTU 1500 e MSS 1448, ogni finestra trasferisce in RAM 32 MiB in scritture da 64 KiB. Un socket a 4 MiB/s oppure due a 2 MiB/s ciascuno, 16 MiB per socket. TX e RX sono visti dal NAS. Per confrontare l'effetto delle sonde, OFF iniziale e finale conservano la stessa memoria allocata di T0. L'ultimo OFF misura il sistema dopo il rilascio. Solo RX singolo aggiunge T0 con F2.5 prima dell'OFF finale.
+
+| CPU occupata nella finestra sorvegliata, ms/MiB | OFF iniziale | T0 | T0 con F2.5 | OFF finale | OFF dopo rilascio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TX singolo | 175,31 | 233,75 | — | 200,63 | esclusa 4 |
+| RX singolo | 192,19 | 202,19 | 265,94 | esclusa 8 | 185,00 |
+| RX doppio | 201,25 | 220,94 | — | 206,25 | 158,13 |
+| TX doppio | 161,25 | esclusa 15 | — | 188,75 | 133,75 |
+
+Solo TX singolo e RX doppio hanno entrambi gli OFF a memoria costante e T0 validi. Rispetto ai due OFF, le differenze misurate con T0 sono rispettivamente **58,44 e 33,13 ms/MiB** su TX singolo, **19,69 e 14,69 ms/MiB** su RX doppio. Su RX singolo T0 supera il primo OFF di 10,00 ms/MiB e la finestra con F2.5 supera T0 di altri 63,75. La CPU include comandi e sorveglianza su intervalli più lunghi del trasferimento di circa 8 s. Pause tra finestre, cambiamenti nel controllo e assenza di repliche limitano il confronto. Non si può sottrarre un costo fisso della sonda o attribuire lo scarto al solo driver.
+
+### Quanto è accurato il modello congelato?
+
+**Tre dei quattro casi primari sono validi.** Nell'ordine, TX singolo, RX singolo e RX doppio con T0 attivo da solo. Si riporta l'errore assoluto medio nelle unità della riga. Solo le metriche con copertura completa permettono il confronto previsto dal protocollo. Le altre medie descrivono il sottoinsieme disponibile e non danno una graduatoria.
+
+| Grandezza e copertura | Previsto | Osservato | Errore modello | Errore riferimento |
+| --- | ---: | ---: | ---: | ---: |
+| Segmenti TCP dati (3/4) | 23.552 in tutti | 23.551 / 23.552 / 23.552 | 0,33 | 378,33 |
+| Poll T0 (3/4) | 2.560 / 6.144 / 5.632 | 3.652 / 3.368 / 2.760 | 2.246,67 | 120,50 |
+| Descrittori RX (2/2) | 23.552 in entrambi | 23.757 / 23.734 | 193,50 | 572,00 |
+| IRQ di GE0 per MiB (3/4) | 107,88 / 104,50 / 90,55 | 123,28 / 117,56 / 100,53 | 12,82 | 15,05 |
+| CPU occupata, ms/MiB (3/4) | 123,13 / 102,34 / 122,03 | 233,75 / 202,19 / 220,94 | 103,13 | 102,03 |
+
+Gli intervalli storici di CPU e IRQ non coprono nessuna delle tre misure disponibili. La finestra CPU dura da 11,20 a 14,87 s per i 14 casi validi, contro 7,97–7,99 s di trasferimento. La variazione di durata cambia il lavoro di controllo incluso. I contatori IRQ del driver coprono un intervallo interno diverso da quello degli IRQ per MiB. T0 conta 3.575 / 3.368 / 2.760 ingressi e 77 / 0 / 0 ripetizioni del poll contro 512 / 0 / 0 previste.
+
+In TX singolo la porta conta 1.302 SKB contro 1.024 previsti. Dei 1.302 osservati, 1.096 passano per TSO. I segmenti TSO sono 23.621 e i descrittori prodotti e recuperati 48.080 contro 47.104 previsti. In RX i 23.757 e 23.734 descrittori hanno altrettanti rifornimenti riusciti e operazioni di mapping e unmapping. Nessun errore di allocazione o mapping RX. Il numero di operazioni è misurato, il costo unitario resta aperto.
+
+### Che cosa mostra RX prima di GRO?
+
+La finestra 7 ha conservato 34.685 eventi F2.5 senza perdite. Dei 3.376 poll, 1.547 contengono dati del flusso. Il lavoro massimo è 38 su 64. Le durate tra i marcatori hanno mediana 42,340 µs, p95 205,155 µs, p99 211,035 µs e massimo 284,270 µs. Includono l'osservatore e altre attività. Non misurano il costo CPU esclusivo del singolo flusso. Il registro campionato T0 seleziona un poll ogni 97 a partire dal primo. Le distribuzioni qui riportate derivano dalla traccia F2.5.
+
+Sono entrati 23.040 segmenti da 1.448 byte e 513 da 376 byte. L'unione degli intervalli di sequenza copre tutti i 33.554.432 byte, con 376 byte ripetuti. Sono visibili 1.004 eventi ACK in uscita. F2.5 osserva prima di GRO. Nelle otto finestre RX valide i contatori IP sono cambiati tra le due letture che racchiudono la tabella IpExt. Il rapporto ECN/InReceives resta **indisponibile**. Anche il controllo SSH usa GE0. L'indicatore TCP/softnet di 11,045 e 10,352 nei due casi RX con T0 ha errore medio 1,402 contro 0,542 del riferimento. Non identifica gli accorpamenti GRO.
+
+### Che cosa distingue le ritrasmissioni nei due versi?
+
+Sulle otto finestre RX valide, per ciascuna finestra il numero di ritrasmissioni coincide con il contatore dei duplicati segnalati via DSACK al mittente. Il totale è 66 per entrambi, con zero pacchetti fuori ordine contabilizzati dal ricevitore. Nei sei TX validi il mittente registra invece 271 ritrasmissioni e zero duplicati DSACK. Il ricevitore conta 207 pacchetti fuori ordine in TX. I valori sono cumulativi su finestre con sonde diverse e quantità totali diverse. Non identificano la causa del singolo evento. Verificare in F6 la sequenza dati, ACK e timer per verso prima di attribuire le ritrasmissioni a perdite o cambiare i parametri TCP.
+
+**Il segmento ripetuto in RX chiude il blocco con l’attesa locale più lunga.** Dopo il confronto congelato abbiamo ricostruito la sequenza della finestra 7. Per tutti i 512 blocchi da 64 KiB è visibile un ACK cumulativo esattamente sul confine. Dal primo arrivo del segmento finale prima di GRO al primo ACK che copre il blocco all’ingresso del driver TX passano 243 µs di mediana, 346 µs al p95 e 2,288 ms al p99. Il massimo è al blocco 189.
+
+| Evento sul NAS al blocco 189 | Tempo dal primo arrivo |
+| --- | ---: |
+| Primo ingresso dei 376 byte finali | 0 µs |
+| Secondo ingresso degli stessi byte, in un altro poll | 3.947,170 µs |
+| Primo ACK che copre il blocco, visto dal driver | 3.992,275 µs |
+
+Il segmento è quindi ricomparso **45,105 µs prima** del passaggio dell’ACK nel driver. Questo ordine esclude per quel singolo episodio che il driver avesse già visto un ACK cumulativo per l’intero blocco prima della seconda copia. Non abbiamo gli istanti di trasmissione sul cavo né il timer del mittente. Il caso è esplorativo e non spiega i due ritardi TX.
+
+### Da dove vengono i ritardi TX?
+
+La scadenza è assoluta. Il generatore misura il ritardo subito prima di inviare ogni blocco, dopo l'eventuale attesa volontaria. La distanza tra due completamenti di scrittura è un'altra misura. A ogni MiB intermedio il tempo già trascorso oltre la scadenza del blocco successivo dà un limite inferiore al ritardo di quel blocco.
+
+| Posizione esclusa per ritardo oltre 100 ms | Ritardo massimo | Intervallo massimo fra completamenti TX | Ritardo minimo già accumulato | Ritrasmissioni / incrementi RTO |
+| --- | ---: | ---: | ---: | ---: |
+| 4 · TX singolo dopo rilascio | 201,706 ms | 227,413 ms | 106,982 ms dopo 15 MiB | 122 / 2 |
+| 15 · TX doppio T0, flusso interessato | 185,532 ms | 240,979 ms | 185,524 ms dopo 11 MiB | 29 / 1 |
+
+Nella 15 il limite inferiore è a soli 8,225 µs dal massimo. Gran parte del ritardo era già maturata al completamento della scrittura precedente. L'altro flusso sullo stesso core ha un ritardo massimo di 11,341 ms e nessun incremento RTO. Una pausa uniforme del core per tutta la durata è poco plausibile. Nella 4 i marcatori non localizzano il massimo con altrettanta precisione. Nessuna delle 14 finestre valide registra incrementi RTO. I contatori cumulativi non dicono quando sia scattato il timer. Servono istanti di ingresso e uscita dalla scrittura, attese del processo ed eventi TCP del medesimo socket su un clock comune per separare attesa di invio, scheduling e recupero TCP. Queste due finestre rimangono evidenze diagnostiche escluse dal punteggio. Il test usa TCP in RAM e non riproduce direttamente le pause SMB.
+
+### Che cosa ha interrotto le altre prove?
+
+La prima prova di custodia si è fermata sulla compatibilità di `flock` con BusyBox. Nella preparazione una fixture ha aperto per errore una connessione SSH con una stringa di prova, senza acquisizioni o carico. Il replay corretto è interamente simulato. Il primo pilota TX da 8 MiB si è chiuso con un veto aggregato di manutenzione e termica. Non si può attribuirlo a surriscaldamento. La ricognizione successiva ha trovato 37,4 °C. Con cause di veto separate sono passati entrambi i piloti TX e RX da 8 MiB.
+
+La prima allocazione della validazione è fallita con superblocco sysfs in sola lettura. Il codice di errore originario non era conservato. Il controllo ha riusato il rimontaggio temporaneo di P4 con verifica di identità e ripristino. Una prova senza carico ha registrato già 309 poll e 270 eventi F2.5, senza giustificare una correzione numerica fissa. Il setter della posizione 3 è fallito per causa indeterminata. Nella 8 la richiesta ridondante di disarmo di F2.5 in OFF ha incontrato il lock occupato dopo il trasferimento e prima della conferma finale. La finestra rimane esclusa. Nella 11 il lock era occupato prima dell'avvio.
+
+Il controllo legge prima i selettori, omette le modifiche già soddisfatte e riunisce allocazione e selezione sotto lo stesso lock. Un tentativo di armamento, anche incerto, richiede il disarmo. Restano obbligatori il rilascio e la verifica indipendente. Nessun intervento sulle politiche del driver. Le osservazioni non risolvono SD1, il costo del mapping DMA, le cause dei flush GRO o la contesa EDMA.
+
 ## Che cosa è stato verificato sul NAS nel turno 85?
 
-**Il TS-419P+ ha avviato il kernel diagnostico ETH-T0 con la P4 derivata e il RAID1.** Al controllo del 27 dicembre 2026 il volume era in lettura e scrittura, i due membri in sync, la protezione aggiornata e i servizi previsti attivi. L'esperimento lascia invariati i parametri prestazionali del driver. Questa tappa copre l'avvio. Restano da qualificare la perturbazione, le misure F2 e F5 e il ritorno fisico a H3/P4.
+**Il TS-419P+ ha avviato il kernel diagnostico ETH-T0 con la P4 derivata e il RAID1.** Al controllo del 27 dicembre 2026 il volume era in lettura e scrittura, i due membri in sync, la protezione aggiornata e i servizi previsti attivi. L'esperimento lascia invariati i parametri prestazionali del driver. Questa tappa documenta l'avvio. Il [confronto F2 e F5](#che-cosa-cambia-per-f6-dopo-eth-t0) riporta i risultati e i limiti della misura della perturbazione. Il rientro a H3/P4 richiede verifica separata.
 
 [Avvio e componenti](evidence/eth06/t0-85-start-v1/startup.json) · [Replay del lettore F1](evidence/eth06/t0-85-start-v1/history-replay.json) · [Provenienza e limiti](evidence/eth06/t0-85-start-v1/manifest.json) · [Impronte](evidence/eth06/t0-85-start-v1/SHA256SUMS.txt)
 
@@ -66,7 +155,7 @@ Il [riduttore del turno 85](https://github.com/LoreXaI/Revival-OS/tree/ecd1f9685
 
 **Il dato da spiegare è la differenza tra TX e RX a parità di porte.** Nella serie 84a, tenere conto dell'unico core riduce lo scarto in TX da +46,70% a +6,64%. In RX due ipotesi danno quasi lo stesso numero. Servono i contatori interni per distinguere il lavoro per descrittore da quello successivo al raggruppamento dei pacchetti.
 
-Il consolidamento F5 riguarda il simulatore sperimentale dopo 84e, H3 Linux 6.12.119 e P4 derivata sul TS-419P+. Le prove fisiche sono quelle storiche. Le previsioni per la nuova build sono ancora da verificare. Nessuna modifica ai coefficienti di produzione, alle politiche del driver o alla candidata.
+Il consolidamento F5 riguarda il simulatore sperimentale dopo 84e, H3 Linux 6.12.119 e P4 derivata sul TS-419P+. Questa sezione conserva il piano precedente alle misure. Il [confronto sul silicio](#quanto-e-accurato-il-modello-congelato) usa il solo avvio di validazione. Nessuna modifica ai coefficienti di produzione, alle politiche del driver o alla candidata.
 
 [CPU e confronto 84a](evidence/eth06/f5-84-v1/core.json) · [Rete e 41 scenari](evidence/eth06/f5-84-v1/network.json) · [Servizi](evidence/eth06/f5-84-v1/services.json) · [Composizione e casi SD1](evidence/eth06/f5-84-v1/preparation.json) · [Previsioni congelate](evidence/eth06/f5-84-v1/forecast.json) · [Fonti e riproduzione](evidence/eth06/f5-84-v1/manifest.json) · [Impronte](evidence/eth06/f5-84-v1/SHA256SUMS.txt)
 

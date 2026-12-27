@@ -1,5 +1,7 @@
 # ETH-06 · Registro di copertura
 
+**Turno 85** · [Confronto F2 e F5 con le previsioni congelate](eth06.md#che-cosa-cambia-per-f6-dopo-eth-t0). GE0, 14 finestre valide su 17. Due confronti OFF/ON/OFF completi a memoria costante. Nessuna ricalibrazione o promozione.
+
 **[Bilancio dei 38 obiettivi dopo 84e](#punto-di-controllo-sui-38-obiettivi).** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) include la correzione funzionale storage. H3 mantiene S1 incrementale e TSO/GSO nativi. La [serie Account](eth06.md#ripresa-dopo-la-qualifica-account) su `cf20505` e la [revisione 14](evidence/eth06/operational-v1/objectives.tsv) conservano i propri riferimenti. La qualifica locale di direct è positiva. Le decisioni di promozione restano sospese.
 
 [Collaudi](index.md) · [Dossier e prove ETH-06](eth06.md) · [Decisioni MEM-03](mem03-close.md) · [Riferimento ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md)
@@ -12,7 +14,7 @@ Le [sei coppie APP-v2](eth06.md#sei-coppie-app-v2-e-risoluzione-della-cpu-del-wo
 
 I [GET cumulativi in ARM926](eth06.md#get-cumulativi-smb-in-arm926) verificano la continuità del worker e del trasporto per stock e direct. Le otto sessioni e i 72 digest completano la prova funzionale in guest. F0.2 e il verdetto APP-v2 restano invariati.
 
-**F2 e F5, turno 85.** La [verifica del rischio di recupero e delle sonde](eth06.md#quale-rischio-comporta-il-passaggio-a-qts) aggiunge un replay della stessa USB e una lettura dei metadati storici. L’[avvio fisico con RAID1](eth06.md#che-cosa-e-stato-verificato-sul-nas-nel-turno-85) conferma la presenza delle interfacce diagnostiche. Restano aperti perturbazione, misure e rientro. Il bilancio 84e conserva i suoi verdetti.
+**F2 e F5, turno 85.** La [verifica del rischio di recupero e delle sonde](eth06.md#quale-rischio-comporta-il-passaggio-a-qts) aggiunge un replay della stessa USB e una lettura dei metadati storici. L’[avvio fisico con RAID1](eth06.md#che-cosa-e-stato-verificato-sul-nas-nel-turno-85) conferma la presenza delle interfacce diagnostiche. La [validazione fisica](eth06.md#quanto-e-accurato-il-modello-congelato) copre tre dei quattro casi primari. La perturbazione è descrittiva. Il rientro è oggetto di una verifica distinta. Il bilancio 84e conserva i suoi verdetti.
 
 ## Punto di controllo sui 38 obiettivi
 
@@ -50,7 +52,7 @@ Le altre tre voci, F6.1–F6.3, sono riservate alla decisione congiunta. Ogni ID
 
 Il [turno diagnostico](eth06.md#preparazione-del-turno-eth-t0) serve per localizzare il tempo fra arrivo, IRQ, poll, esaurimento budget, refill, completamento e riarmo, associarlo agli ACK e distinguere produzione TX da recupero dei descrittori. La distribuzione degli aggregati GRO e le cause di flush richiedono copertura specifica. Misurare prima la perturbazione con sonda spenta, accesa e nuovamente spenta. Conservare i budget 64/64/64 nel riferimento.
 
-Nella pianificazione comune con SATA-01B verificare esplicitamente quali componenti siano presenti insieme nella build avviabile. L'abbinamento offline T0/F2.5/01B non attesta la presenza delle sonde EDMA e `forced_shutdown`. Separare traffico in RAM e I/O SATA, correlando le attese EDMA su clock compatibile. Le ritrasmissioni in RAM restano un controllo indispensabile. Per discutere F6 bastano i limiti documentati. Per decidere sui parametri del driver manca la prova sul silicio.
+Il [turno 85](eth06.md#che-cosa-e-stato-verificato-sul-nas-nel-turno-85) ha attestato insieme T0, F2.5, SATA-01B, EDMA e `forced_shutdown`. EDMA è rimasta spenta durante le misure Ethernet. Separare traffico in RAM e I/O SATA, correlando le attese EDMA su clock compatibile. Le ritrasmissioni in RAM restano un controllo indispensabile. Per discutere F6 bastano i limiti documentati. Prima di decidere sui parametri del driver manca il riscontro sotto saturazione con le sonde.
 
 [Cronologia fino a 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Stato per identificativo al turno 84b](evidence/eth06/turn84-v1/review-84.csv) · [Origine 84b](evidence/eth06/turn84-v1/manifest.json) · [Impronte 84b](evidence/eth06/turn84-v1/SHA256SUMS.txt)
 
@@ -66,10 +68,10 @@ La [copia fisica successiva su RAID1](eth06.md#copia-lunga-dal-raid-fisico-al-cl
 |---|---|---|
 | F0 | Controlli di protezione e spazio P4. Sei coppie APP-v2 storiche | La deriva globale esclude il verdetto prestazionale APP-v2 |
 | F1 | GE0 singolo e multistream. SMB e NFS insieme in QEMU | Il ritmo imposto al client non pareggia la domanda effettiva |
-| F2 | Replay dei decoder ETH-T0 e F2.5. Controprova TSO negativa | Servono clock e costo delle sonde su Marvell. Nessun nuovo avvio diagnostico |
+| F2 | Replay dei decoder ETH-T0 e F2.5. Controprova TSO negativa | [Misure GE0 a 4 MiB/s](eth06.md#che-cosa-cambia-per-f6-dopo-eth-t0). Costo esclusivo delle sonde ancora aperto |
 | F3 | Coppia SMB breve e copia parziale su H3, continuità oltre 4 GiB e DLNA con completamento aMule in ARM926 | Verificati peer in guest. Restano distinti PUT, provider, lettore reale e manutenzione |
 | F4 | [Due Marvell su H3](eth06.md#due-porte-marvell-attive-insieme) con traffico TCP verificato, SMB e HTTPS simultanei su H3 e ruoli scambiati in ARM926 | Restano isolamento generale di GE1, tenuta prolungata e scambio dei ruoli sul NAS |
-| F5 | Replay TX e RX, confronto degli ordinamenti K5 | RX senza coppie informative. Nessun adattamento del modello |
+| F5 | Replay TX e RX, confronto degli ordinamenti K5 | RX r2 senza coppie informative. Validazione 85 parziale, nessun adattamento del modello |
 
 Gli esiti «guest» riguardano il software emulato. «Retained» conserva la prova storica entro il suo profilo. La voce «partial» indica copertura parziale. Le voci «blocked» e «deferred» specificano la condizione ancora necessaria. F6.1–F6.3 restano alla discussione con il responsabile.
 
@@ -168,11 +170,11 @@ L'estensione TX appartiene a F2. L'analisi di RX, NAPI e dei due percorsi simult
 | ID | Perimetro | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F2.SEG | A1, B | [Controprova TSO/GSO](eth06.md#controprova-fisica-su-ge0-verso-ryzen) chiusa. Deriva CPU 18,92% a domanda costante e arresto IRQ a domanda libera. Ripristino verificato. | Nessun nuovo tentativo a soglia modificata. Approfondire la distribuzione degli eventi in F2. |
-| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | [Clock sintetico e collegamento](eth06.md#clock-e-collegamento-della-sonda) verificati. [zImage riprodotta](eth06.md#immagine-arm). [Contenitore e mappa RAM verificati offline](evidence/eth06/resume-v2/wrapper.json). Verificare avvio, moduli e rientro. Ripetere i controlli C e Orion sulla build finale. Confrontare H3 esterno e sequenza OFF → ON → OFF sul profilo combinato. Se altera le graduatorie limitare l'interpretazione. |
-| F2.2 | Produzione TX | [Geometria osservata](eth06.md#perche-possono-aumentare-gli-interrupt) a livello di porta. | Contare ingresso SKB, ramo attraversato, segmenti TSO, descrittori e trame. Distinguere lavoro a monte e nel driver. |
-| F2.3 | Completamenti e IRQ | La richiesta a fine SKB interviene anche nel rilascio del buffer. Il replay host distingue le cause, incluse quelle simultanee. [54 confronti sintetici](eth06.md#quanto-cambia-se-il-lavoro-avviene-al-completamento) separano invio e recupero. Sul silicio le cause restano da attribuire. | Distinguere TX, TX_END, RX, link e combinazioni. Misurare recuperi per poll, riarmi, lock, occupazione, stop e ripresa delle code. |
-| F2.4 | DMA e memoria | [Costi unitari aperti](eth06.md#dalle-operazioni-ai-costi). | Separare map e unmap per tipo, lunghezza e allineamento, copie, linearizzazioni ed errori. Verificare la pulizia dopo errori solo offline. |
-| F2.5 | RX e NAPI | [Media IPv4 su HW1 e nel guest, indicatore softnet su H3](eth06.md#quanto-aggrega-ipv4-in-ricezione). Ritrasmissioni con DSACK lato mittente nelle prove verso GE0 e GE1. Causa aperta. | Misurare su P4 gli ingressi IPv4 e distinguere distribuzione GRO e cause di flush. Correlare coalescenza, ingresso, ultima lettura MAIN, budget zero, refill, completamento negato, repoll, riarmo, uscita e ACK. |
+| F2.1 | Costo della sonda | [Due terne complete](eth06.md#quali-osservazioni-sono-indipendenti) in TX singolo e RX doppio sul silicio. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | [Clock sintetico e collegamento](eth06.md#clock-e-collegamento-della-sonda) verificati. [zImage riprodotta](eth06.md#immagine-arm). [Contenitore e mappa RAM verificati offline](evidence/eth06/resume-v2/wrapper.json). Separare i tempi dei controlli, confrontare con H3 esterno e documentare il rientro. Se altera le graduatorie limitare l'interpretazione. |
+| F2.2 | Produzione TX | [Geometria osservata](eth06.md#perche-possono-aumentare-gli-interrupt) a livello di porta. | Il [turno 85](eth06.md#quanto-e-accurato-il-modello-congelato) misura SKB, TSO e descrittori sul singolo. Verificare il doppio. Distinguere lavoro a monte e nel driver. |
+| F2.3 | Completamenti e IRQ | La richiesta a fine SKB interviene anche nel rilascio del buffer. Il replay host distingue le cause, incluse quelle simultanee. [54 confronti sintetici](eth06.md#quanto-cambia-se-il-lavoro-avviene-al-completamento) separano invio e recupero. T0 conta 77 ripetizioni del poll in TX singolo. Le cause restano da attribuire. | Distinguere TX, TX_END, RX, link e combinazioni. Misurare recuperi per poll, riarmi, lock, occupazione, stop e ripresa delle code. |
+| F2.4 | DMA e memoria | [Costi unitari aperti](eth06.md#dalle-operazioni-ai-costi). | Conteggi map e unmap acquisiti per porta. Separare lunghezze, allineamento, copie, linearizzazioni ed errori. Verificare la pulizia dopo errori solo offline. |
+| F2.5 | RX e NAPI | [Media IPv4 su HW1 e nel guest, indicatore softnet su H3](eth06.md#quanto-aggrega-ipv4-in-ricezione). Ritrasmissioni con DSACK lato mittente nelle prove verso GE0 e GE1. Causa aperta. | [F2.5 su GE0](eth06.md#che-cosa-mostra-rx-prima-di-gro) registra 0/3.376 poll a budget. Isolare i contatori IPv4 dal controllo e distinguere distribuzione GRO e cause di flush. Correlare coalescenza, ingresso, ultima lettura MAIN, budget zero, refill, completamento negato, repoll, riarmo, uscita e ACK. |
 | F2.6 | Concorrenza | Acquisiti [entrambi i versi sulle due porte](eth06.md#in-quale-verso-compaiono-le-ritrasmissioni) senza ETH-T0. Da misurare la contesa nel driver. | Controllo GE0, poi F4. Separare attesa, tempo CPU e attività autonoma DMA sul core condiviso. |
 
 ### Turno congiunto ETH-T0 e SATA-01B
@@ -274,7 +276,7 @@ Per i [transitori F3](eth06.md#trasferimenti-lunghi-e-riproduzione-concorrente) 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F5.1 | A1, A2 | Riprodotti CPU, servizi e 41 scenari a eventi. [Due porte e geometrie](eth06.md#previsioni-congelate) simulate. [W04](eth06.md#quanto-credito-resta-dopo-due-gruppi-di-segmenti) prevede il primo taglio in quattro nuove connessioni guest. Simulati anche i costi per descrittore in NAPI. | Collegare produzione, ACK, code, memoria, TSO, DMA e NAPI dove le osservazioni sono identificabili. |
-| F5.2 | A2, A3, B | [Nuove previsioni GE0](evidence/eth06/f5-84-v1/forecast.json) fissate per quattro casi T0. Con un avvio solo, usare la validazione e lasciare intatte calibrazione e riserva. Calibrazione aperta. [Previsioni GE0](eth06.md#riserva-predittiva-ge0) fissate prima dei dati. [Riserva consumata](eth06.md#verifica-della-previsione), stesso avvio, nessuna taratura. | Una sola valutazione per sessione. Misurare dispersione, errore assoluto e relativo, copertura e ordine. La [riserva ETH06-F4-R](eth06.md#due-porte-marvell-attive-insieme) è consumata sullo stesso avvio del pilota. Nessuna seconda selezione. |
+| F5.2 | A2, A3, B | [Nuove previsioni GE0](evidence/eth06/f5-84-v1/forecast.json) fissate per quattro casi T0. [Validazione 85](eth06.md#quanto-e-accurato-il-modello-congelato) consumata una volta. Calibrazione e riserva intatte. [Previsioni GE0](eth06.md#riserva-predittiva-ge0) fissate prima dei dati. [Riserva consumata](eth06.md#verifica-della-previsione), stesso avvio, nessuna taratura. | Una sola valutazione per sessione. Misurare dispersione, errore assoluto e relativo, copertura e ordine. La [riserva ETH06-F4-R](eth06.md#due-porte-marvell-attive-insieme) è consumata sullo stesso avvio del pilota. Nessuna seconda selezione. |
 | F5.3 | A, A2 | Riesame storico di F1 e 84a. In RX la sola banda aggregata non distingue core condiviso e serializzazione. Nessun nuovo coefficiente adottato. | Confrontare errori e inversioni SIM-05. Portare a SIM-07 le ipotesi discriminanti con provenienza, controlli, vecchi profili e limiti. |
 
 ### Osservatori di sistema
