@@ -1,0 +1,34 @@
+0.13.8: keep metadata reads aligned across a fragmented bitfield.
+--- a/src/protocol/peer_connection_metadata.cc
++++ b/src/protocol/peer_connection_metadata.cc
+@@ -416,6 +416,12 @@
+     length = read_stream_throws(m_nullBuffer, length);
+     if (!length)
+       return false;
++
++    // Like down_chunk_skip, advance the stream only for new socket bytes.
++    // The part consumed from the protocol buffer was already processed.
++    if (is_encrypted())
++      m_encryption.decrypt(m_nullBuffer, length);
++
+     m_skipLength -= length;
+   }
+ 
+Lab control for ca65e7d, after magnet-batch.patch. Match the same peer family
+when scheduling a metadata request, leaving MSE framing unchanged.
+
+--- a/src/protocol/peer_connection_metadata.cc
++++ b/src/protocol/peer_connection_metadata.cc
+@@ -457,9 +457,9 @@
+   // 0.13.8 can stop reading if two BEP 9 requests reach its single
+   // pending reply slot together. Only constrain this exact peer family.
+   // Never interpret a large reqq as permission to increase our window.
+-  if (!is_encrypted()) {
+-    const uint32_t limit = std::memcmp(peer_info()->id().data(), "-lt0D80-", 8) == 0
+-      ? 1 : m_extensions->max_queue_length();
++  const bool legacy = std::memcmp(peer_info()->id().data(), "-lt0D80-", 8) == 0;
++  if (!is_encrypted() || legacy) {
++    const uint32_t limit = legacy ? 1 : m_extensions->max_queue_length();
+     if (limit && request_list()->queued_size() + request_list()->unordered_size() +
+                  request_list()->stalled_size() >= limit)
+       return false;
