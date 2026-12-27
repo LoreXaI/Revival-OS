@@ -6,7 +6,7 @@ Prima raccolta delle modifiche rispetto alla [stabile 1.90](testing/v1.90.md). I
 
 ### Candidata 96 sul TS-419P+
 
-- **Ethernet.** Il supervisore recupera la portante con DHCP o indirizzo statico. Al cambio di indirizzo, Samba e NFS possono tornare in ascolto sul nuovo IP dopo la verifica delle autorizzazioni e del volume. La prova in ARM926 riguarda nuove connessioni. La riconnessione fisica dopo aver sfilato il cavo resta da verificare.
+- **Ethernet.** Il supervisore recupera la portante con DHCP o indirizzo statico. Al cambio di indirizzo, Samba e NFS possono tornare in ascolto sul nuovo IP dopo la verifica delle autorizzazioni e del volume. Sul TS-419P+ l’operatore ha confermato il [recupero dell’IP senza riavvio dopo il distacco e il reinserimento del cavo](testing/p4.md#il-nas-recupera-lindirizzo-ip-dopo-aver-ricollegato-il-cavo). La prova con cambio IP e nuove connessioni Samba e NFS è stata eseguita in ARM926.
 - **Driver.** H3 riabilita le interruzioni solo quando Linux accetta il completamento NAPI. La correzione rispetta il contratto del kernel. Nessun guadagno di velocità attribuito al cambiamento.
 - **Dischi.** Il DTB SATA-01B configura i pin del controller integrato. La supervisione recupera un risveglio attraverso una risposta ATA incerta entro 75 secondi, a identità invariata. Il nuovo modulo ext4 segnala l’arresto forzato anche con zero errori storici. La protezione sospende P2P, indicizzazione e manutenzione.
 - **Aggiornamento.** Installata la p1 firmata dal soccorso in RAM sulla stessa USB. GPT e p2 invariate. [Avvio verificato, distinta, prove e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas).
