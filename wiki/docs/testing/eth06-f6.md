@@ -1,16 +1,58 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
+[Buchi TCP e cinque configurazioni SMB su P4](#dove-cadono-i-buchi-tcp-su-p4)
+
 [Consegne SMB, ritrasmissioni e QK-TCP nelle due direzioni](#le-pause-smb-richiedono-ritrasmissioni)
 
 **Selezione statica 89 confermata.** [Riduzione appaiata e READ su P4](#come-confrontare-i-costi-senza-cambiare-la-sonda) · [Diagnostica 91 e timer Orion](#quanto-costa-osservare-la-cache-napi) · [Cache, prezzi e verifiche dinamiche](#r1-e-riciclo-tx-richiedono-una-scelta-adattiva) · [Ablazione e decisioni](#quali-patch-resistono-alla-prova-di-ablazione) · [Turno fisico proposto](#quali-prove-possono-cambiare-la-decisione). Nessuna promozione.
 
 [Collaudi](index.md) · [Registro dei 38 obiettivi](eth06-coverage.md) · [Dossier e allegati](eth06.md#quali-patch-meritano-la-qualifica-f6) · [MEM-03](mem03-close.md)
 
-Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.119. Il lotto 92 comprende anche quattro GET fisici su H3/P4. Il confronto fra NIC del lotto 93 avviene nel guest. La validazione F5 del turno 85 conserva intatti i suoi 14 esiti ammessi su 17, le esclusioni e le previsioni originali. Le revisioni fino a 88 escludevano la sessione dalla taratura. La revisione 89 ne riusa un derivato per lo sviluppo. La prossima verifica indipendente richiede un altro avvio e osservazioni nuove.
+Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.119. Ai quattro GET fisici del lotto 92 su H3/P4 seguono cinque confronti applicativi e tre GET diagnostici. Il confronto fra NIC del lotto 93 avviene nel guest. La validazione F5 del turno 85 conserva intatti i suoi 14 esiti ammessi su 17, le esclusioni e le previsioni originali. Le revisioni fino a 88 escludevano la sessione dalla taratura. La revisione 89 ne riusa un derivato per lo sviluppo. La prossima verifica indipendente richiede un altro avvio e osservazioni nuove.
 
 Per ridurre le copie valutare [i lotti di S1 Direct](#quale-lotto-interno-conviene-a-s1-direct) separatamente dalla READ. Resta aperto il [caso Windows da 4 GB](#come-verificare-gli-arresti-della-copia-windows-da-4-gb).
 
 Per il confronto fra protocolli, vedere [percorsi Linux e syscall osservate](#quali-servizi-evitano-il-passaggio-del-file-in-spazio-utente) e [condizioni da confrontare](#quali-confronti-portare-al-banco).
+
+## Dove cadono i buchi TCP su P4?
+
+**Nel GET osservato la READ 47 contiene tutti e tre i buchi, mentre la pausa più lunga cade sulla READ 30.** Il recupero dei dati mancanti si concentra in 2,681 ms. Nella pausa da 113,429 ms passano 101,850 ms dall'invio della richiesta al primo dato osservato sul Ryzen. Rimangono da distinguere il tempo del server, il trasporto e l'attesa prima della ricezione. La traccia vale per questo GET. Il GET precedente con 526 ritrasmissioni è privo della stessa osservazione.
+
+### Che cosa cambia fra le cinque configurazioni SMB?
+
+Il [quintetto fisico](evidence/eth06/physical-94-v1/extras.json) prosegue il [confronto Direct120](evidence/eth06/live-92-v1/physical.json) su TS-419P+, H3/P4 e GE0. Cinque GET separati di 49 MiB in RAM, SMB 3.1.1 CCM, senza sonda eBPF, dashboard e traccia server spente. Il primo tentativo si è fermato prima dell'avvio del listener con dischi in rotazione. Un accesso involontario al percorso automount durante l'inventario locale aveva montato NFS. Rimosso il mount dopo verifica degli occupanti, il blocco successivo è partito con entrambi i dischi in standby. Il nesso con la rotazione resta incerto. Digest, guardie e rientro verificati in tutti e cinque i casi.
+
+| Percorso e limite READ | Client | Picco READ in volo | Prima consegna ms | Max fra consegne ms | MiB/s | CPU worker ms | Ritrasmissioni NAS / PC |
+|---|---|---:|---:|---:|---:|---:|---:|
+| IOV120 1 MiB | QD1 | 1 | 80,901 | 91,376 | 12,459 | 1.910 | 0 / 0 |
+| IOV132 1 MiB | QD1 | 1 | 111,657 | 113,606 | 11,882 | 1.930 | 0 / 1 |
+| First128 8 MiB | QD1 | 1 | 618,540 | 870,220 | 11,540 | 1.810 | 0 / 1 |
+| Direct120 8 MiB | predefinito | 2 | 1.150,536 | 1.559,463 | 11,751 | 1.850 | 0 / 0 |
+| Direct120 1 MiB | predefinito | 16 | 214,884 | 303,532 | 13,333 | 1.970 | 0 / 7 |
+
+**IOV120 a 1 MiB con una READ in volo dà il minor intervallo massimo.** Supera i due Direct120 precedenti a pari profondità di 0,242 e 0,815 MiB/s. La CPU del worker cambia di +30 e −10 ms a risoluzione di 10 ms. I due riferimenti hanno 0 e 526 ritrasmissioni NAS. Una sola esposizione per variante e riferimenti separati impediscono di attribuire il vantaggio al DSO o al provider crittografico. Il limite di 1 MiB da solo permette 16 READ in volo con questo client. Il picco di throughput coincide con intervalli fra consegne fino a 304 ms. Le pause di oltre un secondo sono possibili anche con zero ritrasmissioni in entrambi i versi.
+
+### Quali eventi si vedono sul ricevitore?
+
+La [terna indipendente dal quintetto](evidence/eth06/physical-94-v1/igb.json) usa Direct120, 1 MiB, QD1, stessa dose e digest. Sul Ryzen Linux 7.0.0-56-generic con igb, i sei inventari degli offload ai bordi coincidono. GRO rimane attivo. Solo nella finestra centrale due tracepoint registrano i metadati del socket fra proxy e NAS, all'ingresso di GRO software e alla trasmissione dal PC. I 38.258 record includono 35.630 RX e 2.628 TX. Nessuno scarto della sonda, 35.553 eventi dati dal NAS, massimo 1.448 byte per evento, nessuna finestra zero.
+
+| Sonda PC | MiB/s | Prima consegna ms | Max fra consegne ms | Ritrasmissioni NAS / PC | Fuori ordine al PC |
+|---|---:|---:|---:|---:|---:|
+| OFF iniziale | 11,449 | 122,040 | 121,521 | 101 / 3 | 246 |
+| ON | 11,799 | 80,538 | 113,429 | 30 / 1 | 153 |
+| OFF finale | 11,633 | 113,996 | 125,738 | 0 / 2 | 0 |
+
+- **Dal NAS al PC**, tre intervalli disgiunti da 9, 9 e 12 segmenti mancanti si sovrappongono nel tempo. I 43.440 byte corrispondono ai 30 segmenti ritrasmessi contabilizzati sul socket NAS. Tredici ACK con SACK, nessun DSACK per questi dati e nessuna sovrapposizione di byte ricevuti. Dal primo buco al primo SACK trascorrono 6,570 µs. I tre intervalli si riempiono in 2,300, 1,922 e 0,963 ms ciascuno. La consegna 47 dista 79,239 ms dalla precedente. La sola osservazione al ricevitore lascia aperti punto di perdita, ritardi degli originali e meccanismo di recupero del mittente.
+- **Dal PC al NAS**, 113 byte ricompaiono dopo 6,160 ms. Il NAS risponde con un DSACK corrispondente 126,722 µs più tardi. Questo evento appartiene al verso opposto.
+- **READ 30**, nessun SACK. Dopo l'attesa iniziale di 101,850 ms, i dati arrivano in 9,057 ms. Seguono 2,365 ms fino alla consegna. L'intervallo complessivo include anche il tempo prima dell'invio della richiesta.
+
+La finestra ON è più veloce di entrambi gli OFF. Una sola terna, con variabilità anche fra gli OFF, lascia indeterminato il costo della sonda. Nessuna correzione dei tempi, taratura o promozione. Per il replay si usano intervalli TCP relativi a ISN+1 e tempi monotoni allineati al client. I dati originali restano privati.
+
+### Che cosa è pronto prima della transizione?
+
+Il [replay delle coppie R4 e H3](evidence/eth06/physical-94-v1/pair-replay.json) verifica in memoria andata, ritorno, divergenza della NOR iniziale e rilettura finale errata. I [controlli di laboratorio](evidence/eth06/physical-94-v1/checks.json) includono prove offline di avvio, custodia e recupero. Restano da verificare sul silicio il nuovo avvio e i percorsi effettivi. La p1 P4 resta invariata, la copia storica di p2 serve al soccorso. Il kit 89 rimane disponibile come ripiego prima della scelta fisica. La validazione monouso 89/91 precede la caratterizzazione. I [tempi di 85](evidence/eth06/physical-94-v1/tempi85.json) servono solo alla pianificazione e comprendono anche finestre escluse.
+
+[Manifesto, sorgenti e riproduzione](evidence/eth06/physical-94-v1/manifest.json) · [Impronte](evidence/eth06/physical-94-v1/SHA256SUMS.txt)
 
 ## Le pause SMB richiedono ritrasmissioni?
 
@@ -419,7 +461,7 @@ Il risparmio è la differenza dei tempi totali, riferimento meno variante, divis
 
 **Controllo sintetico.** Su 32 operazioni distribuite in due turni, con 140 ns per coppia in entrambi i percorsi si recuperano 65 ns per operazione. Con 300 ns per coppia solo su R1 il divario apparente è 55 ns. Nella [prova con costo correlato al lavoro](evidence/eth06/reduction-92-v1/synthetic.json) la pendenza passa da 310 a 300 ns dopo correzione per blocco, anche con residui nulli prima della correzione. Sul silicio la trasferibilità resta da dimostrare. Se la dispersione, il costo residuo, l’alias del campionamento o la contesa coprono il vantaggio, lasciare il prezzo aperto. La decisione applicativa richiede sonde spente.
 
-**Prima della NOR.** Su H3/P4 il listener D isolato confronta Direct120 a 8, 1, 1 e 8 MiB, una sessione cifrata nuova per ciascun GET RAM da 49 MiB. Cambiano insieme limite server e buffer esplicito del client. Verificare QD1 effettiva, crediti, sequenza, digest, quiete e rientro. Confrontare separatamente 1 meno 8 MiB nei due ordini, poi la profondità predefinita. Il [replay degli archivi 81d e 86](evidence/eth06/reduction-92-v1/replay92.json) riproduce 7 e 49 READ. Nel guest 86 il picco col buffer predefinito è 2 e 16, con buffer pari alla READ è 1 in entrambi. Nel lotto fisico 81d il server offriva solo 8 MiB. Questi archivi non misurano il nuovo confronto fisico. A 7 e 49 consegne il p99 al rango superiore coincide col massimo. CPU del processo e CPU globale coprono intervalli diversi.
+**Piano eseguito prima della NOR.** Su H3/P4 il listener D isolato ha confrontato Direct120 a 8, 1, 1 e 8 MiB, una sessione cifrata nuova per ciascun GET RAM da 49 MiB. Cambiano insieme limite server e buffer esplicito del client. Verificati QD1 effettiva, crediti, sequenza, digest, quiete e rientro. Il confronto 1 meno 8 MiB nei due ordini precede la verifica della profondità predefinita. Il [replay degli archivi 81d e 86](evidence/eth06/reduction-92-v1/replay92.json) riproduce 7 e 49 READ. Nel guest 86 il picco col buffer predefinito è 2 e 16, con buffer pari alla READ è 1 in entrambi. Nel lotto fisico 81d il server offriva solo 8 MiB. Questi archivi non misurano il nuovo confronto fisico. A 7 e 49 consegne il p99 al rango superiore coincide col massimo. CPU del processo e CPU globale coprono intervalli diversi.
 
 [Controlli e limiti delle fixture](evidence/eth06/reduction-92-v1/checks.json) · [Impronte del lotto](evidence/eth06/reduction-92-v1/SHA256SUMS.txt). Da QK-01 eseguire `python3 -B -m eth06.test_f6_cost92` per il caso sintetico. Il replay integrale richiede gli archivi privati descritti nel manifesto.
 

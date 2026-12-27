@@ -1,0 +1,146 @@
+{
+  "schema": "tempi85-pc-v1",
+  "source_sha256": "e6abe8a8e5d4066229c29f51fe2a4c84684a1e082331f86b7579f1aeb111d212",
+  "windows": [
+    {
+      "index": 1,
+      "phase": "off-initial",
+      "case": "tx-single",
+      "status": "complete",
+      "pre_to_post_pc_ns": 43413041284
+    },
+    {
+      "index": 2,
+      "phase": "t0",
+      "case": "tx-single",
+      "status": "complete",
+      "pre_to_post_pc_ns": 42390385749
+    },
+    {
+      "index": 3,
+      "phase": "off-final",
+      "case": "tx-single",
+      "status": "complete",
+      "pre_to_post_pc_ns": 44133221832
+    },
+    {
+      "index": 4,
+      "phase": "off-released",
+      "case": "tx-single",
+      "status": "excluded",
+      "pre_to_post_pc_ns": 20871036472
+    },
+    {
+      "index": 5,
+      "phase": "off-initial",
+      "case": "rx-single",
+      "status": "complete",
+      "pre_to_post_pc_ns": 41964947186
+    },
+    {
+      "index": 6,
+      "phase": "t0",
+      "case": "rx-single",
+      "status": "complete",
+      "pre_to_post_pc_ns": 41039135151
+    },
+    {
+      "index": 7,
+      "phase": "t0-f25",
+      "case": "rx-single",
+      "status": "complete",
+      "pre_to_post_pc_ns": 46095170870
+    },
+    {
+      "index": 8,
+      "phase": "off-final",
+      "case": "rx-single",
+      "status": "excluded",
+      "pre_to_post_pc_ns": 32442808293
+    },
+    {
+      "index": 9,
+      "phase": "off-released",
+      "case": "rx-single",
+      "status": "complete",
+      "pre_to_post_pc_ns": 30065723412
+    },
+    {
+      "index": 10,
+      "phase": "off-initial",
+      "case": "rx-pair",
+      "status": "complete",
+      "pre_to_post_pc_ns": 40034037389
+    },
+    {
+      "index": 11,
+      "phase": "t0",
+      "case": "rx-pair",
+      "status": "complete",
+      "pre_to_post_pc_ns": 41052841855
+    },
+    {
+      "index": 12,
+      "phase": "off-final",
+      "case": "rx-pair",
+      "status": "complete",
+      "pre_to_post_pc_ns": 41309291733
+    },
+    {
+      "index": 13,
+      "phase": "off-released",
+      "case": "rx-pair",
+      "status": "complete",
+      "pre_to_post_pc_ns": 32168451921
+    },
+    {
+      "index": 14,
+      "phase": "off-initial",
+      "case": "tx-pair",
+      "status": "complete",
+      "pre_to_post_pc_ns": 41215665774
+    },
+    {
+      "index": 15,
+      "phase": "t0",
+      "case": "tx-pair",
+      "status": "excluded",
+      "pre_to_post_pc_ns": 44523512550
+    },
+    {
+      "index": 16,
+      "phase": "off-final",
+      "case": "tx-pair",
+      "status": "complete",
+      "pre_to_post_pc_ns": 40515583874
+    },
+    {
+      "index": 17,
+      "phase": "off-released",
+      "case": "tx-pair",
+      "status": "complete",
+      "pre_to_post_pc_ns": 31990339879
+    }
+  ],
+  "t0_occupancy": {
+    "n": 4,
+    "low_ns": 41039135151,
+    "median_ns": 41721613802.0,
+    "high_ns": 44523512550,
+    "sum_ns": 169005875305
+  },
+  "off_allocated": {
+    "n": 7,
+    "low_ns": 40034037389,
+    "median_ns": 41309291733,
+    "high_ns": 44133221832,
+    "sum_ns": 292585789072
+  },
+  "off_released": {
+    "n": 3,
+    "low_ns": 30065723412,
+    "median_ns": 31990339879,
+    "high_ns": 32168451921,
+    "sum_ns": 94224515212
+  }
+}

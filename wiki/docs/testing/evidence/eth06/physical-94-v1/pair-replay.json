@@ -1,0 +1,55 @@
+{
+  "live": false,
+  "pairs": {
+    "forward": "ef53ce475dabadaf6a2bd5daa9ddb29ff57541cd1bd8dc656b351b81ae1ed36d",
+    "return": "d0d61949b27ddd063a57990e44c816588af9ac43f9a0b5c47b0c2db392e6e129"
+  },
+  "replay": {
+    "live_authorization": false,
+    "results": [
+      {
+        "case": "complete",
+        "direction": "forward",
+        "passed": true,
+        "reads": 5,
+        "writes_emulated": 1
+      },
+      {
+        "case": "stale NOR",
+        "direction": "forward",
+        "passed": true,
+        "reads": 3,
+        "writes_emulated": 0
+      },
+      {
+        "case": "bad final readback",
+        "direction": "forward",
+        "passed": true,
+        "reads": 5,
+        "writes_emulated": 1
+      },
+      {
+        "case": "complete",
+        "direction": "return",
+        "passed": true,
+        "reads": 5,
+        "writes_emulated": 1
+      },
+      {
+        "case": "stale NOR",
+        "direction": "return",
+        "passed": true,
+        "reads": 3,
+        "writes_emulated": 0
+      },
+      {
+        "case": "bad final readback",
+        "direction": "return",
+        "passed": true,
+        "reads": 5,
+        "writes_emulated": 1
+      }
+    ],
+    "scope": "exact private pair selector with mocked QTS transport"
+  }
+}

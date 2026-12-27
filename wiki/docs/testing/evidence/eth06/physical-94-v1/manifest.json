@@ -1,0 +1,47 @@
+{
+  "attachments": {
+    "checks.json": "9947026266b0f70cd0dc7cc67d9c457c5cbe070cfcb408217c885690401c884a",
+    "extras.json": "71f042f83f628ee3b1a75a8b701ac7bbaa67f5d5e5d8e33cb3703bf7437707b0",
+    "igb.json": "1d6078c34372a316a8518cdf15fe6ec0ed127a357fdd3626c2422f06855e22d4",
+    "pair-replay.json": "166d27311bf826bfe688644bc554b461ff1d89c17e5a91c5cd6e54a070c334f2",
+    "tempi85.json": "61f98be1d499a308c521f033fb31199b9ea9e197b0900ff12e90d720e046a46f"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "268c1303bd44bfe97db0c3dbb644eac897507d55",
+  "conditions": "TS-419P+ H3/P4 ARM 6.12.119 Direct D GE0 standby. 49 MiB encrypted SMB 3.1.1 CCM. Receiver Ryzen Linux 7.0.0-56-generic igb GRO native. Validation 89/91 untouched.",
+  "limits": "Five singletons and a separate OFF/ON/OFF triplet. No timing correction, causal assignment of the physical loss site, provider trace, fit or automatic promotion. NOR pairs tested only offline.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "private": {
+    "a/f6-92/live/freeze-extras-r2.txt": "2ab7e8145b71962bf238d35b7728b80e56866e104e00a00123dfc585591127eb",
+    "a/f6-94/freeze-igb.txt": "01faf77b51f083e3118b914c6a8f94d2eb306e66ff1574e2182ef6529c9cbe6b",
+    "a/f6-94/general.log": "bda10080e3a654fa92bb23a93278e823ef075e4470e3a8a1e7720dfb7acc2a43",
+    "a/f6-94/sample.log": "bf9f32a8c16d30ba36ef380e6da9f82846d457b4b90953c0fcb26519ee9188f0",
+    "a/f6-94/test.log": "ac6e9da8bd627c0143d4f0935a2191f667799eff6766b01790f29565bc679b61"
+  },
+  "reproduce": [
+    "Private inputs required for raw replay. From qk01, B=eth-06/b, LIVE=wiki/docs/testing/evidence/eth06/live-92-v1.",
+    "python3 -B -m eth06.f6_smb.extras94 \"$B/f6-p4-app-combinations-r2\" \"$LIVE/physical.json\"",
+    "python3 -B -m eth06.peer92.receive94 \"$B/f6-p4-peer-diagnostic\"",
+    "python3 -B -m unittest discover -s eth06/peer92 -t .",
+    "From the private archive replay a/f6-94-plan/tempi85.py on the closed 85 batch and a/f6-94/prepare94.py on the pinned images and mock QTS. No access to hardware."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/delivery92.py": "f89984dd992d12bb5bb9bdc81608b270b8bfec2fce11266f8107d3890656519f",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/extras94.py": "12c4bc5ba82aecb24b6763b5264db12863ea651ae89095eca9ca5f69b980bd6b",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/physical92.py": "b7f6ff761bbcc2f0be0f88129fa7aff2e7a6e0258c8691325c71ae3b42eba211",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/replay92.py": "064998e1a16c619e1627347209ea2329bc8779bb5fb0144ce98249601cf83fe5",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/session92.py": "30da01800e6a8d150938b15a094ae0487a4901fb8c1457d438502399c4d2b1f1",
+    "tools/kirkwood-sim/qk01/eth06/peer92/decode.py": "e30d4a2dedcd84954cb9b6dcc350f7f3df198d433cae5308b80b00cba8a5cf11",
+    "tools/kirkwood-sim/qk01/eth06/peer92/observer.c": "6ac6b222629552dce3a291b3b3c13ab7843af1dc6317bdb60fcbfe3fcc03b671",
+    "tools/kirkwood-sim/qk01/eth06/peer92/observer.py": "0e1ae2f8f2b837b8ecd942011c3c09a4470aec07f9c8a563717324b3950016fc",
+    "tools/kirkwood-sim/qk01/eth06/peer92/pack.py": "4b964c9f46dcd2f88581de7bbde1bc461e3cb3cec373374ae6e1ac22b3e28cce",
+    "tools/kirkwood-sim/qk01/eth06/peer92/receive94.py": "8db83e161ef61eacc9644eacf18ca8437c8f8dfc159b6e3f937081641db59866",
+    "tools/kirkwood-sim/qk01/eth06/peer92/reduce93.py": "eb95b0ef358940aa395f1179e4c83cde717630f37ddf5d8eeaccf24ae38d6951",
+    "tools/kirkwood-sim/qk01/eth06/peer92/replay.py": "741ed95e9431a67c9eab7b7be88ad70797c1657eb9de1fb35fbc03b6aeb84a01",
+    "tools/kirkwood-sim/qk01/eth06/peer92/test_receive94.py": "15241f9a5889b8ec618119d2581b885c5e6aef81e0345a31b4d5faf3870c0a8a",
+    "tools/kirkwood-sim/qk01/eth06/sequence.py": "0a7a4a28c78be557bc307dda4ac52d3bd21f9ee0b7838769a754c6c3462fb8a8"
+  },
+  "topic": "eth06",
+  "units": "B, ns relative to client begin for GET. TCP ranges [start,end) relative to ISN+1. snd/rcv counters scoped to socket. Raw ACK window. Worker CPU in ms, 100 Hz. Throughput MiB/s. tempi85 monotonic ns.",
+  "version": "physical-94-v1"
+}
