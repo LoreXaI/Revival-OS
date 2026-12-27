@@ -1,0 +1,98 @@
+{
+  "campaign": "DASH-191",
+  "units": "bytes, CSS px, requests",
+  "viewport_widths": [
+    1440,
+    390,
+    320
+  ],
+  "baseline": {
+    "browser": "151.0.7922.34",
+    "initial": {
+      "index.html": 20832,
+      "style.css": 15493,
+      "settings.css": 51446,
+      "login.css": 1380,
+      "dashboard-assets.js": 5228,
+      "login.js": 9471,
+      "observer.js": 100569
+    },
+    "initial_api": {
+      "/api/session": 1,
+      "/api/admin": 1,
+      "/api/telemetry": 1
+    },
+    "static_total": 743299,
+    "initial_bytes": 204419
+  },
+  "proposal": {
+    "browser": "151.0.7922.34",
+    "initial": {
+      "index.html": 23563,
+      "style.css": 15493,
+      "login.css": 1670,
+      "settings.css": 60649,
+      "dashboard-assets.js": 5228,
+      "login.js": 9472,
+      "observer.js": 86405
+    },
+    "initial_api": {
+      "/api/session": 1,
+      "/api/admin": 1,
+      "/api/telemetry": 1
+    },
+    "static_total": 813138,
+    "initial_bytes": 202480,
+    "routes": {
+      "overview": "Panoramica",
+      "storage": "Volumi e RAID",
+      "storage/disks": "Dischi e SMART",
+      "storage/maintenance": "Manutenzione",
+      "storage/events": "Eventi",
+      "storage/layout": "Preparazione dischi",
+      "files": "Esplora file",
+      "share-permissions": "Permessi per cartella",
+      "accounts": "Utenti e gruppi Linux",
+      "access": "Utenti Samba",
+      "settings/samba": "Samba (SMB)",
+      "settings/nfs": "NFS",
+      "services/sftp": "SFTP dati",
+      "network-view": "Interfacce e traffico",
+      "network-view/address": "Indirizzamento IPv4",
+      "network-view/https": "Accesso HTTPS",
+      "services/remote": "Accesso remoto",
+      "services/torrents": "Download Station",
+      "services/media": "Revival Media",
+      "services": "Stato dei servizi",
+      "settings/system": "Identità e orario",
+      "hardware": "Hardware e ventola",
+      "settings/thermal": "Profilo ventola",
+      "settings/lcd": "Display LCD",
+      "settings/energy": "Energia e standby",
+      "logs": "Log e diagnostica",
+      "apps": "Aggiornamenti e pacchetti",
+      "settings": "Configurazioni",
+      "settings/maintenance": "Pianificazione della manutenzione",
+      "settings/storage-protection": "Protezione storage",
+      "settings/remote": "Impostazioni accesso remoto",
+      "settings/rtorrent": "Impostazioni rTorrent",
+      "settings/amule": "Impostazioni aMule",
+      "settings/media": "Impostazioni Revival Media"
+    },
+    "errors": []
+  },
+  "firefox": {
+    "dashboard-polling": "PASS Firefox telemetry cadence, backoff, timeout, hidden views, delayed reads and session roles",
+    "login": "PASS Firefox login rendering, delayed session checks, changed identity and role, expiry, retry, password change and logout",
+    "files": "PASS Firefox cached admin disks, adaptive roots, paths, local filter and views, mkdir, moves, rename, delete, read-only and revocation",
+    "share-permissions": "PASS Firefox user and folder rules, UID, GID, revision and synchronization checks, local filtering, SMB inheritance and revocation, NFS configured/active/unknown, nested directory retry, stale groups, revision conflict, private area lifecycle, interrupted creation, explicit cancellation, name conflict and unavailable private catalog",
+    "storage-bays": "PASS Firefox storage bays, keyboard, associated members and safe replacement",
+    "storage-counters": "PASS Firefox storage counters, missing fields, protection and scheduling",
+    "settings": "PASS Firefox navigation, telemetry, settings, users, HTTPS/TLS, IPv4, logs, storage, power, remote access, rTorrent, packages and Revival Media"
+  },
+  "native": [
+    "Linux native x86_64: telemetry + IPC + audit + read-only HTTP PASS",
+    "QEMU user-mode armv5tel: telemetry + IPC + audit + read-only HTTP PASS"
+  ],
+  "bounds": "Loopback, synthetic responses, no TS-419P+ measurements. QEMU user-mode checks telemetry, IPC and viewer only."
+}

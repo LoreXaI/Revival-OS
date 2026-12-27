@@ -1,5 +1,7 @@
 # Dashboard e CLI
 
+Per il ramo sperimentale consulta [Dashboard 1.91, funzioni e prove](../testing/console-191.md). Le schermate precedenti restano riferimenti storici.
+
 ![Panoramica di Revival OS 1.90 con volume, RAID, risorse e rete](../images/dashboard-1.90.png)
 
 Schermata Firefox degli asset della candidata 1.90 con telemetria di esempio. [Collaudo del NAS fisico](../testing/v1.90.md) · [Programma desktop](../flows/manager.md)

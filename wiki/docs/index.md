@@ -1,5 +1,7 @@
 # Revival OS
 
+[Proposta dashboard 1.91 e collaudo nel browser](testing/console-191.md) · ramo sperimentale
+
 **1.91 sperimentale · composizione 96 sul TS-419P+.** [Avvio, servizi e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas) · [Changelog della candidata 1.91](changelog.md) · [Componenti e verifiche P4](testing/p4.md)
 
 **Candidata 1.91 · Download Station.** [Aggiungere un magnet](flows/torrent-update.md) · [Avvio automatico e prove sul NAS](testing/rtorrent.md) · [Dischi e volumi nella dashboard](domains/dashboard.md#dischi-e-volumi)
