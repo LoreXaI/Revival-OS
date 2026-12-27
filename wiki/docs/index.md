@@ -1,6 +1,6 @@
 # Revival OS
 
-[Proposta dashboard 1.91 e collaudo nel browser](testing/console-191.md) · ramo sperimentale
+[Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
 
 **1.91 sperimentale · composizione 96 sul TS-419P+.** [Avvio, servizi e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas) · [Changelog della candidata 1.91](changelog.md) · [Componenti e verifiche P4](testing/p4.md)
 

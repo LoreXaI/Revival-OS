@@ -4,6 +4,10 @@
 
 Prima raccolta delle modifiche rispetto alla [stabile 1.90](testing/v1.90.md). Il ramo `candidate/1.91` riporta ancora `1.91-rc1`. I tag di anteprima fotografano revisioni precedenti. Per la versione attuale fanno fede i [sorgenti e le verifiche di P4](testing/p4.md). La pubblicazione di un nuovo aggiornamento installabile resta da qualificare.
 
+### Dopo la composizione 96
+
+- **[Dashboard 1.91](testing/console-191.md)**. Integrate nei sorgenti le viste della dashboard, il modello locale delle risorse e la guida ai LED. La riproduzione di una prova importata è locale. Il lampeggio fisico resta da qualificare.
+
 ### Candidata 96 sul TS-419P+
 
 - **Ethernet.** Il supervisore recupera la portante con DHCP o indirizzo statico. Al cambio di indirizzo, Samba e NFS possono tornare in ascolto sul nuovo IP dopo la verifica delle autorizzazioni e del volume. Sul TS-419P+ l’operatore ha confermato il [recupero dell’IP senza riavvio dopo il distacco e il reinserimento del cavo](testing/p4.md#il-nas-recupera-lindirizzo-ip-dopo-aver-ricollegato-il-cavo). La prova con cambio IP e nuove connessioni Samba e NFS è stata eseguita in ARM926.

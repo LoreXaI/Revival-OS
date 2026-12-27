@@ -1,6 +1,6 @@
 # Dashboard e CLI
 
-Per il ramo sperimentale consulta [Dashboard 1.91, funzioni e prove](../testing/console-191.md). Le schermate precedenti restano riferimenti storici.
+Per la candidata dopo la composizione 96 consulta [Dashboard 1.91, funzioni e prove](../testing/console-191.md). Le schermate precedenti restano riferimenti storici.
 
 ![Panoramica di Revival OS 1.90 con volume, RAID, risorse e rete](../images/dashboard-1.90.png)
 

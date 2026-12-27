@@ -1,0 +1,154 @@
+{
+  "topic": "dashboard",
+  "version": "identify-v1",
+  "campaign": "DASH-191",
+  "baseline_commit": "2d94409a38f9999394d4b56b8c815c400da238a5",
+  "candidate_before": "fae71d476c16c0ec19459afcd7da7f8fe9f70b08",
+  "main": "6e617046795c67d2855106d51abc57a8c45a60d4",
+  "code": "8b29e065118d6c5cbf47646b90be5228896f5d58",
+  "sources": [
+    {
+      "path": "tools/dashboard-191/sata02/README.md",
+      "sha256": "7ae502d20035050669b9734c1bb8370abd8be1362236aab79692879aa5de668c",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "tools/dashboard-191/sata02/led.py",
+      "sha256": "1912fd9a178edc1373c25ae21919f7ca98d156b2f4e5b6a23a7e9e37c36624ad",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "tools/dashboard-191/sata02/pulse.c",
+      "sha256": "04c395d7ba37d6564979c765aa7274cffed58cd287895568153d0d8839072bb0",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "tools/dashboard-191/sata02/test-pulse.c",
+      "sha256": "ea31d40d39aa4e4f407e49909c3c69c54fe09a4841c02d466897d4c84a118505",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "tools/dashboard-191/sata02/test-pulse.py",
+      "sha256": "cf0c4e01d2534d0f81f6bcdac56213986ec777539eab8f54262696b60b177949",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "tools/dashboard-191/sata02/test_led.py",
+      "sha256": "cffbd8b99161b713061d57d72ced00e4d1526c8c58602e0125228894b20dcb06",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "ui/phase4/dashboard_assets.py",
+      "sha256": "a4fc77e655a7a29dd0a452acf7b639aa996c44770ba1c89322934fc4bd0bf961",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "ui/phase4/observer.js",
+      "sha256": "60eda9019d323047ada97473d88b732ba3f911f7108fe612a12b6b6f76b52ec0",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "ui/phase4/serve-revival.sh",
+      "sha256": "14254938a04b8b461bb6df617ddbc863ff0e2b30295ce12c22eb1593dcb0bd9a",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "ui/phase4/storage-identify.js",
+      "sha256": "c77d87fd73b5cc23d635190a74c6e745e359d48ee39d9c87935e562536f2d02a",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "ui/phase4/storage.css",
+      "sha256": "7e4ae7aef3ce9eed2bddd2f91596de20c2d903f0ab3560b48144ab7ee0487553",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "ui/phase4/test-console.py",
+      "sha256": "eb243d8a659cb20721f4ffd790543cff01bb450843f7b7597e073d20c0dd175e",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "ui/phase4/test-login.py",
+      "sha256": "ed526279948fbf0abec0a42e0d6c3fc6bf1734c42c5bab4e20522761ec914571",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "ui/phase4/view-storage-recovery.js",
+      "sha256": "91b4e7e29baa0caa64f21341a90870b840f4ebe3a01b17e34088d670acc4fd77",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "buildroot/full-system/revival-storage-health",
+      "sha256": "56e0b907ef78abe43fe423ff81bdde8f52282ba5fd9435b199b4d094ca255675",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "buildroot/full-system/storage-layout/storage-layout.c",
+      "sha256": "d1c9759d8a80dcfcc98318f7979626f810a64ce7520f05688a9c5f337c035815",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "buildroot/full-system/storage-health-native/health.c",
+      "sha256": "b020a2fdc4065bdabdeefd021b519823db772fc21ce00ca2d6d01d5f742bc7ad",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    },
+    {
+      "path": "buildroot/thermal-autonomy/stable/thermal-checkpoint.sh",
+      "sha256": "7ca4d7ccfa417e5e47ddcc97ba4b842d3b15bb67b076480aa786d54cb2777d9c",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58"
+    }
+  ],
+  "assets": {
+    "accounts.js": "d56365ddf5868ce8e7c977bd6e49bd67791761d98f2a9b4616a7915c68e6360e",
+    "dashboard-assets.js": "584e5f0cdbe4892ced954c6913874066d6c1ab7e50d52b298c8c4d79bf0b5bf5",
+    "files.css": "a6e6b4d3f5b13392c188a5f44b70cb4ea41b5ad818991c055cbd209dbc08357d",
+    "files.html": "85414a24a8b840bd652891a9604eeda6fba18a4b244696acaea0f28eeef1c19e",
+    "files.js": "0d453ad1a02dbe367f0d3458aac1d660594b1c68d3f7c723fc3bdd37e136c73f",
+    "index.html": "0be1245c4347f6a312fa598a2080e1a53a34d1265c0b11b97afc5b3ccf963235",
+    "login.css": "e63db5f2041bbf1efa5dda661627af5891ac6f20fdfa6420ec149a32b266359b",
+    "login.html": "7b14dcc8d1b3f4a5acc4a59caa174f985366f2a67bff98fc0447ce7a0cfba288",
+    "login.js": "17130c9121162d97f8e13bd6b659977dfe2457a26a2d8a4cbdec15a105c9ffd5",
+    "observer.js": "bf1b5deb56e99406d69d3423ed8916319255459a5df92021175b65cdce7b5fb8",
+    "settings.css": "13e5b006ad22d773caee3b1d4ec17f3cda0936f2c5410d0dd8bd52afa2c7f9ff",
+    "share-permissions.css": "337e10bb8258c6716351d681d693ed57c619ba5ab526f03d3980c0946673e6c8",
+    "share-permissions.html": "cdd03b720a2ed73aaf3cc67a4fa8da41580b79c3a16b297ad33ab7cd1f72c1e5",
+    "share-permissions.js": "d99b06715a06e299e1a9a7a5d8ff5b4eb2e3fc9cc6f128fe9c7d8e33643ed3c7",
+    "storage.css": "7e4ae7aef3ce9eed2bddd2f91596de20c2d903f0ab3560b48144ab7ee0487553",
+    "style.css": "a6e1444964f3968bb022b19bfddd4f23a3ceb4146bc7362966cce627f6d9ead7",
+    "view-access.html": "003cce0e0c4b8d1161a9328c4ed945e7bda1c9276cddca05377df73b89232db6",
+    "view-access.js": "951720bc0d5653235f7d74c94e3494c10e666c7644bd98ccaf3fb448ee274a37",
+    "view-accounts.html": "a2507533362bd661febc7b9c7df59c682c257e922046ed61a63940d4becbbc4a",
+    "view-apps.html": "12f33fad4742bfabb5cdce89ad049faf09435f3ef17e18ad2503839cc271a506",
+    "view-apps.js": "ba6171ac4f8c883010db57736fb08667af584ebaf324b5bd7c2621efebc418be",
+    "view-config-request.js": "b1555fae85cecbf3b19bbe13a59ba180736eab0cc341b122fd85fed5505ab759",
+    "view-configurations.html": "bb87f2bb8400c3e4d2b83cca97d4f3cdacb5c0c4e3847ad507599892824ffe92",
+    "view-layout.html": "258dca899833bcd8d215a06421b541e5095538f2bcb210e217383a53cea8128c",
+    "view-layout.js": "41d7789c27e34e2705c6258daf739a9cabc0719a8fb3290a96dbe920c0f95c98",
+    "view-media.html": "016762b208ce980ad548e411f35659737ddeb5b5ad530d8b954f9e7a6c94cd09",
+    "view-media.js": "aae1bcfe61c87ddfac4ad550cf09f8bbc52e357a09dc6c222ab644a6e08f4a3d",
+    "view-network-address.html": "b32768d6376d1926790f36caa6c5513c4e917d9a1199097bc3ccaf7e9b29e3b1",
+    "view-network-address.js": "e132000faca3e8159ea89884b5455686ce3efd45478f3cf9ce60ba99854d12d6",
+    "view-network-https.html": "2610ef28e9c39ecd9bbe1f925c083080ec38a7aa198975eef59885dd692b78f3",
+    "view-network-https.js": "cd605a9d8adbdfdd23d079f4eea46c6523e1fb1d05a01b4cf803db90c9ac161e",
+    "view-power.html": "f1a8008bd2c44856f001e7dc7ce22ebdca6515d7663589713eac1792a9e0b7cf",
+    "view-power.js": "2da9b34284692cafcea8683775ff9e6d481c1591863fcc80212a3c3abf675db9",
+    "view-remote.html": "85d60d1c6c275afa59f9dd4b602e9aee991cb7f4dc2a9f9dafa0f82dacd126d0",
+    "view-remote.js": "505429f2a7ec541d7e3544da88acfb2eb25eb60446ef31df24f0c322a0e1488b",
+    "view-settings.html": "970f523ac2108734453abfaddffd5db393d87ffc278c8c218a6529d4f1df1e47",
+    "view-settings.js": "025f626967fc00f3b62b65a21890ed596523e7ed4043b70653797e5c8738140e",
+    "view-sftp.html": "e51b2c0b36c06aa6771470b2d9f67850bab475b154c46797969b342a8e1e710e",
+    "view-sftp.js": "36446b8c8083b45e6fffc5c31b2be25cb971b8a8c2ffb5bfebd76bc09629be18",
+    "view-storage-maintenance.html": "43f7bf5b973d66957c223405ac7eb7c56bf94ce3f562b3663c61502b3684cb18",
+    "view-storage-maintenance.js": "00134acb9b9cb1875613bff00d5e214fcdf7e679775c3b3c3a49f0d988ad44b0",
+    "view-storage-recovery.js": "0d476748d2fbe0b54fa49174f1c0cd8b384cc6a6c4c37f6d32dbc7c6f7bb0164",
+    "view-torrents.html": "f6b432e11190f28ec45d59e1b15ec9c6e96eeac4f171c2f01f859cee36a88306",
+    "view-torrents.js": "503d48ab91aa5316e013346b8c505ccd4e1ea774101a94bdc031b2bf3802b292"
+  },
+  "private_sha256": {
+    "a/obj/.config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "dtb-a/H3-01B.dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+    "a/obj/Module.symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb"
+  },
+  "archive": "out/lab-results/dashboard-191/identify, out/lab-results/eth-06/a/napi96, fonti QTS e GPL in resources-v1",
+  "transformation": "Rapporto di test-console.py, righe PASS delle prove e uscita del simulatore. Due schermate originali Chromium con dati sintetici. Verifica privata con dtc -I dtb -O dts e lettura .config. Tempi della fixture in centesimi di secondo da boot."
+}

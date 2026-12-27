@@ -1,6 +1,6 @@
 # Collaudi
 
-[Dashboard 1.91 · prove della proposta e limiti](console-191.md)
+[Dashboard 1.91 · integrazione e limiti delle prove LED](console-191.md)
 
 [Candidata sperimentale 96](p4.md#cosa-cambia-nella-composizione-96) · [Avvio fisico e recupero](p4.md#quale-versione-e-avviata-sul-nas) · [Rami e tag](evidence/p4/installazione-96-v1/rami.csv) · [ETH-06 e P4](p4.md#quali-risultati-di-eth-06-cambiano-p4) · [38 obiettivi e limiti delle prove](evidence/p4/consolidamento-96-v1/obiettivi.csv)
 
