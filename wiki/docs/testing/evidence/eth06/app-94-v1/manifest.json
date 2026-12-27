@@ -1,0 +1,27 @@
+{
+  "attachments": {
+    "attempts.json": "a414b17f1816d1cfc8ecb3f002b87832fa6c65f92e4310b5f127fd49a6ef976a",
+    "cases.json": "8a3031b68a055fbfb87d6625bbf74526be5ddc8b080970f2771f47dfcf339b93"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "97e6c78c46c6253bfe27e58cee06b09b06ef95df",
+  "conditions": "ARM926 QEMU Linux 6.12.119, 8139cp, restricted user network, Samba from P4-derived guest, synthetic MD data, no NAS. SMB 3.1.1 multi-credit and mandatory signing checked through an independent connection. Encrypted smbclient GET/PUT, fresh service per case.",
+  "limits": "No guest timing, negotiated cipher identification, Marvell provider, throughput, Windows qualification or change to the candidate. Attempts 1 and 3 have no admitted row.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "private": {
+    "SHA256SUMS": "caf3feab82ad60bb3b564f2696cd97020b8e7e4e70b007a1e18f7d04cfd7dc10",
+    "app94.py": "7478ffbc24bfc14bffd0fb1a8f328fbda25c437a3484b731d8f087864256d9f6"
+  },
+  "reproduce": [
+    "Check both input hashes at code. Reconstruct the limit by applying the listed diff to the stock template. Verify template hashes against attempts.json.",
+    "For every label and rw in cases.json check stock, limit, return in order. Require READ 8388608, 1048576, 8388608 B and both remaining limits 8388608 B. Check 24 successful GET, 12 successful PUT in RW and 3 access denials in settings RO. Null write_ok means no positive PUT requested.",
+    "The private replay requires the P4 laboratory images, ARM926 runner and matching client libraries. Run check2.py and settings2.py via launch.sh in new destinations. Check testparm, GET digest, PUT bytes, no denied file and original root after each guest. Recompute the extract via app94.py with all attempts."
+  ],
+  "sources": {
+    "buildroot/full-system/smb-read-only.conf": "b9922de9845e861bb8856266f6cadcb72f7a7dfec91b49655ebe72aabd1c980b",
+    "wiki/docs/testing/evidence/eth06/turn84-v1/read-1024.patch": "fc98e1ea6fbe5a4a2c9a13636c1686ef55bb4f2f6054461c1fbe3f233de71dae"
+  },
+  "topic": "eth06",
+  "units": "bytes, SHA-256",
+  "version": "app-94-v1"
+}

@@ -1,0 +1,99 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "client": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c",
+      "harness": "7bfa6f884a85da0b18c8b7dbc205e6cdf47ad2e5fc896609c6672682cfb53c21",
+      "images": {
+        "guest": "a20ea176053139d649a5e08dd2ffbb65ea1094e451ea18b7af507a6c82575a93",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "primary": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "qemu": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441",
+        "runtime": {
+          "S40revival-network": "ec6e70e982f2726fc82925da446a5b10459e10ec99f4c9e101865f3765f14239",
+          "network-carrier": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "network-event": "84bb15b43475af38b0c494c16f37cd674a9140da80ecad82f2664365e4fe0ccf",
+          "network-native": "18094269d153b7d4f25712a8db2e3353e0cc3efb5b65e813e4727b3425c84506",
+          "network-start": "6ec725816e02d96dca61bd71354b7e83c31a1d426e65ec6a9f145ba2e1473589"
+        }
+      },
+      "log_sha256": "7bff30e0a42283369304da237d0aefd66317f66cc84a846226b519137f65d3a1",
+      "raw_sha256": "f2cd28ea8816784655059204824c14e8d7bc71b3aa9c8f893e9f6240043bdc5a",
+      "reason": "client transfer exit status",
+      "status": "excluded"
+    },
+    {
+      "attempt": 2,
+      "client": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c",
+      "harness": "7bfa6f884a85da0b18c8b7dbc205e6cdf47ad2e5fc896609c6672682cfb53c21",
+      "images": {
+        "guest": "1ee4534211842899293f45507578d35c61bb1a116b34a55a16bc1f5cd70e1db3",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "primary": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "qemu": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441",
+        "runtime": {
+          "S40revival-network": "ec6e70e982f2726fc82925da446a5b10459e10ec99f4c9e101865f3765f14239",
+          "network-carrier": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "network-event": "84bb15b43475af38b0c494c16f37cd674a9140da80ecad82f2664365e4fe0ccf",
+          "network-native": "18094269d153b7d4f25712a8db2e3353e0cc3efb5b65e813e4727b3425c84506",
+          "network-start": "6ec725816e02d96dca61bd71354b7e83c31a1d426e65ec6a9f145ba2e1473589"
+        }
+      },
+      "log_sha256": "3b6080981bbeb1747a4b98b987e28199f59d9ec1c3076265d8c41b18011bb8dd",
+      "raw_sha256": "47cd54b0163d032c633c198c6f002cca78fc67588a40d58c275853caf7524105",
+      "restored": true,
+      "root_sha256_unchanged": true,
+      "status": "complete"
+    },
+    {
+      "attempt": 3,
+      "client": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c",
+      "harness": "7bfa6f884a85da0b18c8b7dbc205e6cdf47ad2e5fc896609c6672682cfb53c21",
+      "images": {
+        "guest": "0cc8decc97e851f22337af082dec4b2be290fdf55d03015a73cc4081e318f6dd",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "primary": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "qemu": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441",
+        "runtime": {
+          "S40revival-network": "ec6e70e982f2726fc82925da446a5b10459e10ec99f4c9e101865f3765f14239",
+          "network-carrier": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "network-event": "84bb15b43475af38b0c494c16f37cd674a9140da80ecad82f2664365e4fe0ccf",
+          "network-native": "18094269d153b7d4f25712a8db2e3353e0cc3efb5b65e813e4727b3425c84506",
+          "network-start": "6ec725816e02d96dca61bd71354b7e83c31a1d426e65ec6a9f145ba2e1473589"
+        }
+      },
+      "log_sha256": "762154584e54ad07aa56d6cbe7624655958814f3c0ce9452c9200f33cd4ade92",
+      "raw_sha256": "d0b33c2df1b88f1cd1c8bbda71b0d7f17266784aab9eabd6dd7e49c4b4d3f467",
+      "reason": "received file missing despite client exit 0",
+      "status": "excluded"
+    },
+    {
+      "attempt": 4,
+      "client": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c",
+      "harness": "7bfa6f884a85da0b18c8b7dbc205e6cdf47ad2e5fc896609c6672682cfb53c21",
+      "images": {
+        "guest": "62b1f14208b4ff59ae7a7b8c2cf8a3e21777f05acb02ce4467e06907184f915c",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "primary": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "qemu": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441",
+        "runtime": {
+          "S40revival-network": "ec6e70e982f2726fc82925da446a5b10459e10ec99f4c9e101865f3765f14239",
+          "network-carrier": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "network-event": "84bb15b43475af38b0c494c16f37cd674a9140da80ecad82f2664365e4fe0ccf",
+          "network-native": "18094269d153b7d4f25712a8db2e3353e0cc3efb5b65e813e4727b3425c84506",
+          "network-start": "6ec725816e02d96dca61bd71354b7e83c31a1d426e65ec6a9f145ba2e1473589"
+        }
+      },
+      "log_sha256": "0268d505ed84f2a2745290c92c286615a60fbe4d21284735bb2901431aaa1195",
+      "raw_sha256": "4db3d036a90acc8d0394c2768bfef6c1cc424fed99dcab5b060ca3481b4bdc66",
+      "restored": true,
+      "root_sha256_unchanged": true,
+      "status": "complete"
+    }
+  ],
+  "reference_p1_only": true,
+  "template_sha256": {
+    "limit": "a13cfbd35dddc46475a06b4c20a664a891f2ab2ce44178b46dc3020fa1fad42d",
+    "stock": "b9922de9845e861bb8856266f6cadcb72f7a7dfec91b49655ebe72aabd1c980b"
+  }
+}

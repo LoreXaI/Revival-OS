@@ -1,5 +1,7 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
+[Limite READ nei servizi P4 in ARM926](#come-cambia-il-limite-read-nei-servizi-p4)
+
 [Avvio di 91 R4 e perimetro del turno 94](#quale-configurazione-ha-raggiunto-il-banco)
 
 [Buchi TCP e cinque configurazioni SMB su P4](#dove-cadono-i-buchi-tcp-su-p4)
@@ -15,6 +17,31 @@ Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.
 Per ridurre le copie valutare [i lotti di S1 Direct](#quale-lotto-interno-conviene-a-s1-direct) separatamente dalla READ. Resta aperto il [caso Windows da 4 GB](#come-verificare-gli-arresti-della-copia-windows-da-4-gb).
 
 Per il confronto fra protocolli, vedere [percorsi Linux e syscall osservate](#quali-servizi-evitano-il-passaggio-del-file-in-spazio-utente) e [condizioni da confrontare](#quali-confronti-portare-al-banco).
+
+## Come cambia il limite READ nei servizi P4?
+
+**In ARM926 la modifica di una riga ha portato il limite READ da 8 a 1 MiB e il ripristino lo ha riportato a 8 MiB in tutti gli otto confronti.** WRITE e transazioni sono rimaste a 8 MiB. Le quattro configurazioni hanno superato la prova sia con il volume in lettura e scrittura sia in sola lettura.
+
+| Configurazione del servizio | GET con verifica SHA-256 | PUT con confronto dei byte | PUT negati verificati |
+| --- | ---: | ---: | ---: |
+| Predefinita | 6 | 3 | — |
+| Gruppi e condivisione Work | 6 | 3 | — |
+| Gruppi e impostazioni con preferenza GCM | 6 | 3 | — |
+| Impostazioni senza gruppi, sottodirectory Legacy e preferenza CCM | 6 | 3 | 3 |
+
+I trattini indicano controlli negativi non eseguiti. In Legacy i tre tentativi in sola lettura hanno restituito `NT_STATUS_ACCESS_DENIED` senza lasciare file.
+
+### Che cosa ha verificato il guest?
+
+Il guest Linux 6.12.119 usa una root derivata da P4, una 8139cp virtuale e dati sintetici. Il client sul PC raggiunge Samba attraverso la rete isolata di QEMU. Il [limite sperimentale](evidence/eth06/turn84-v1/read-1024.patch) è applicato al modello di configurazione con un mount temporaneo. A ogni passaggio il servizio rigenera la configurazione. Il confronto con `testparm` ha isolato il cambiamento della READ, con 8.192 crediti massimi. Al ritorno coincidono configurazione generata e valori effettivi. Le impronte delle due root sono rimaste invariate rispetto ai rispettivi ingressi.
+
+Una connessione separata verifica SMB 3.1.1, firma obbligatoria, supporto alla cifratura e ai crediti multipli. `smbclient` richiede la cifratura e trasferisce un file di 1.048.591 B, appena oltre il limite di 1 MiB. Le preferenze di configurazione da sole non identificano il cifrario usato. I limiti negoziati non misurano la profondità delle richieste.
+
+I [tentativi](evidence/eth06/app-94-v1/attempts.json) includono due esclusioni prima della prima riga valida. Nel primo il client ha segnalato un errore. Nel terzo è uscito con codice zero, ma mancava il file locale. Per le prove successive è stata riallineata la proprietà dei dati sintetici al profilo del servizio, compreso il file sotto Legacy. Resta indeterminata la causa esatta dei due esiti.
+
+Per la decisione sui servizi ordinari restano da verificare prestazioni in lettura e scrittura, interferenza sugli altri servizi e continuità con i client reali. I [GET fisici da 49 MiB](#quale-configurazione-ha-raggiunto-il-banco) usano un listener dedicato. La copia Windows da 4 GB e il veto SD1 nella copia Linux da 4.097 MiB restano aperti e distinti. Nessuna modifica alla candidata.
+
+[cases.json](evidence/eth06/app-94-v1/cases.json) · [attempts.json](evidence/eth06/app-94-v1/attempts.json) · [manifest.json](evidence/eth06/app-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/app-94-v1/SHA256SUMS.txt)
 
 ## Quale configurazione ha raggiunto il banco?
 

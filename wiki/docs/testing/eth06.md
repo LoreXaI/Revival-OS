@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+[Limite READ nei servizi P4 in ARM926](eth06-f6.md#come-cambia-il-limite-read-nei-servizi-p4) · [cases.json](evidence/eth06/app-94-v1/cases.json) · [attempts.json](evidence/eth06/app-94-v1/attempts.json) · [manifest.json](evidence/eth06/app-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/app-94-v1/SHA256SUMS.txt)
+
 [Avvio di 91 R4 e perimetro del turno 94](eth06-f6.md#quale-configurazione-ha-raggiunto-il-banco) · [boot.json](evidence/eth06/start-94-v1/boot.json) · [delivery.json](evidence/eth06/start-94-v1/delivery.json) · [sequence.json](evidence/eth06/start-94-v1/sequence.json) · [manifest.json](evidence/eth06/start-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/start-94-v1/SHA256SUMS.txt)
 
 [Buchi TCP e cinque configurazioni SMB su P4](eth06-f6.md#dove-cadono-i-buchi-tcp-su-p4) · [SHA256SUMS.txt](evidence/eth06/physical-94-v1/SHA256SUMS.txt) · [checks.json](evidence/eth06/physical-94-v1/checks.json) · [extras.json](evidence/eth06/physical-94-v1/extras.json) · [igb.json](evidence/eth06/physical-94-v1/igb.json) · [manifest.json](evidence/eth06/physical-94-v1/manifest.json) · [pair-replay.json](evidence/eth06/physical-94-v1/pair-replay.json) · [tempi85.json](evidence/eth06/physical-94-v1/tempi85.json)
