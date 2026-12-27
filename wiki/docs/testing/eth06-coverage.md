@@ -1,6 +1,6 @@
 # ETH-06 · Registro di copertura
 
-**ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) Lotti S1 Direct, pause, duplicati TCP e costo delle due porte.
+**ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) [Ablazione sui 364 scenari e selezione delle prove](eth06-f6.md#quali-patch-resistono-alla-prova-di-ablazione).
 
 **Turno 85** · [Confronto F2 e F5 con le previsioni congelate](eth06.md#che-cosa-cambia-per-f6-dopo-eth-t0). GE0, 14 finestre valide su 17. Due confronti OFF/ON/OFF completi a memoria costante. Nessuna ricalibrazione o promozione.
 

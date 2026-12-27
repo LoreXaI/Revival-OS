@@ -1,0 +1,222 @@
+{
+  "active": "eth06-t0-89-val",
+  "development_sha256": "8b1895d5659f2761e2e8a82517d7d593694b9c980b88b7b4be821528e32b5e98",
+  "fit_allowed": false,
+  "history_sha256": "17c84dd613cc79d99b62825007e5943e71b50e1940ae058bb997e7a8bd1b326d",
+  "physical_authorization": false,
+  "profile": {
+    "GE1": "cabled, no payload, peer fixed",
+    "T0": "v4, bank GE0, stride 97, 256 slots, no losses, F25 off 8 MiB allocated, 64/64/64",
+    "boot": "fresh, not present in the spent ledger",
+    "comparison": "F5 driver32 or poll16 aligned vs scaled. Signed and absolute errors. No fit or promotion.",
+    "evidence": "integrity, clocks, return, identity, coverage, native guard and release required",
+    "kernel_sha256": "e6528b85974e69da6ce315b2fda9e6a9daa4325db0724b5e7d2e5d5992fdcf10",
+    "link": "1000 full, IPv4, MTU 1500",
+    "medium": "RAM, P4 RAID1 standby, unchanged member counters",
+    "modes": [
+      "000",
+      "000"
+    ],
+    "mss_B": 1448,
+    "order": [
+      "tx-single",
+      "rx-single",
+      "rx-pair",
+      "tx-pair"
+    ],
+    "owner": "B",
+    "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "pair": "2 x 16 MiB at 2 MiB/s each, same GE0, synchronized release, overlap >=0.95",
+    "scoring": "T0 internal counters. No alternate phase selected after observation.",
+    "target": "GE0",
+    "total_MiB": 32,
+    "total_MiB_s": 4,
+    "write_B": 65536
+  },
+  "promotion": false,
+  "schema": "eth06-f6-89-v1",
+  "validation": {
+    "profile_sha256": "6dea124364d716cdd0efb9e47dc042670ce440310b17d2f991e8b989f736f67e",
+    "schema": "eth06-t0-plan-v1",
+    "sessions": [
+      {
+        "cases": [
+          {
+            "id": "tx-single",
+            "metrics": {
+              "irq": {
+                "baseline": 2048,
+                "point": 3575
+              },
+              "polls": {
+                "baseline": 2560,
+                "point": 3652
+              }
+            }
+          },
+          {
+            "id": "rx-single",
+            "metrics": {
+              "irq": {
+                "baseline": 6144,
+                "point": 3368
+              },
+              "polls": {
+                "baseline": 6144,
+                "point": 3368
+              }
+            }
+          },
+          {
+            "id": "rx-pair",
+            "metrics": {
+              "irq": {
+                "baseline": 5632,
+                "point": 3087
+              },
+              "polls": {
+                "baseline": 5632,
+                "point": 3087
+              }
+            }
+          },
+          {
+            "id": "tx-pair",
+            "metrics": {
+              "irq": {
+                "baseline": 1792,
+                "point": 3128
+              },
+              "polls": {
+                "baseline": 2304,
+                "point": 3287
+              }
+            }
+          }
+        ],
+        "parent": "eth06-t0-89-cal",
+        "split": "calibration"
+      },
+      {
+        "cases": [
+          {
+            "id": "tx-single",
+            "metrics": {
+              "irq": {
+                "baseline": 2048,
+                "point": 3575
+              },
+              "polls": {
+                "baseline": 2560,
+                "point": 3652
+              }
+            }
+          },
+          {
+            "id": "rx-single",
+            "metrics": {
+              "irq": {
+                "baseline": 6144,
+                "point": 3368
+              },
+              "polls": {
+                "baseline": 6144,
+                "point": 3368
+              }
+            }
+          },
+          {
+            "id": "rx-pair",
+            "metrics": {
+              "irq": {
+                "baseline": 5632,
+                "point": 3087
+              },
+              "polls": {
+                "baseline": 5632,
+                "point": 3087
+              }
+            }
+          },
+          {
+            "id": "tx-pair",
+            "metrics": {
+              "irq": {
+                "baseline": 1792,
+                "point": 3128
+              },
+              "polls": {
+                "baseline": 2304,
+                "point": 3287
+              }
+            }
+          }
+        ],
+        "parent": "eth06-t0-89-val",
+        "split": "validation"
+      },
+      {
+        "cases": [
+          {
+            "id": "tx-single",
+            "metrics": {
+              "irq": {
+                "baseline": 2048,
+                "point": 3575
+              },
+              "polls": {
+                "baseline": 2560,
+                "point": 3652
+              }
+            }
+          },
+          {
+            "id": "rx-single",
+            "metrics": {
+              "irq": {
+                "baseline": 6144,
+                "point": 3368
+              },
+              "polls": {
+                "baseline": 6144,
+                "point": 3368
+              }
+            }
+          },
+          {
+            "id": "rx-pair",
+            "metrics": {
+              "irq": {
+                "baseline": 5632,
+                "point": 3087
+              },
+              "polls": {
+                "baseline": 5632,
+                "point": 3087
+              }
+            }
+          },
+          {
+            "id": "tx-pair",
+            "metrics": {
+              "irq": {
+                "baseline": 1792,
+                "point": 3128
+              },
+              "polls": {
+                "baseline": 2304,
+                "point": 3287
+              }
+            }
+          }
+        ],
+        "parent": "eth06-t0-89-res",
+        "split": "reserve"
+      }
+    ],
+    "units": {
+      "irq": "T0 internal IRQ entries",
+      "polls": "T0 internal poll calls"
+    }
+  }
+}

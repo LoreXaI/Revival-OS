@@ -1,6 +1,6 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
-**ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) Lotti S1 Direct, pause, duplicati TCP e costo delle due porte.
+**ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) [Ablazione sui 364 scenari e selezione delle prove](eth06-f6.md#quali-patch-resistono-alla-prova-di-ablazione).
 
 **Direct riduce la CPU del worker. Beneficio per il sistema ancora da qualificare.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) integra la sincronizzazione storage. Su H3 con S1 ordinario abbiamo un [riferimento in quiete](#quiete-fisica-del-solo-fix-e-costo-delle-chiamate). Il [GET RAM-01](#guardiano-c-su-h3-e-finestra-sotto-carico) resta escluso. [Stock-03](#s1-stock-su-h3-e-confronto-del-worker) conferma il provider Marvell. Direct-03 ha superato la verifica funzionale con SHA-256 dopo il rientro. Le [sei coppie su H3](#sei-coppie-stock-e-direct-su-h3) misurano un risparmio medio di 132,67 ms/GET. ETH-T0 resta una sonda di laboratorio.
 
@@ -11,6 +11,9 @@
 [Cronologia fino a 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Registro precedente 84b](evidence/eth06/turn84-v1/review-84.csv)
 
 ## Quali patch meritano la qualifica F6?
+
+**Lotto 89, prima del banco.** [SHA256SUMS.txt](evidence/eth06/freeze-89-v1/SHA256SUMS.txt) · [ablation.json](evidence/eth06/freeze-89-v1/ablation.json) · [after-losses.csv](evidence/eth06/freeze-89-v1/after-losses.csv) · [after.csv](evidence/eth06/freeze-89-v1/after.csv) · [before-losses.csv](evidence/eth06/freeze-89-v1/before-losses.csv) · [before.csv](evidence/eth06/freeze-89-v1/before.csv) · [calibration.json](evidence/eth06/freeze-89-v1/calibration.json) · [clock.json](evidence/eth06/freeze-89-v1/clock.json) · [comparison.json](evidence/eth06/freeze-89-v1/comparison.json) · [fixtures.json](evidence/eth06/freeze-89-v1/fixtures.json) · [forecast.json](evidence/eth06/freeze-89-v1/forecast.json) · [manifest.json](evidence/eth06/freeze-89-v1/manifest.json) · [pareto.json](evidence/eth06/freeze-89-v1/pareto.json) · [smb.json](evidence/eth06/freeze-89-v1/smb.json)
+
 
 La [graduatoria motivata](eth06-f6.md) propone 1 MiB come primo limite di lettura da qualificare. Confronta 960 e 1.920 KiB con i tagli binari sullo stesso oggetto. La verifica del blocco 189 distingue la reazione del ricevitore al duplicato dalla programmazione della sonda del mittente. Il turno 85 conserva il proprio esito di validazione.
 

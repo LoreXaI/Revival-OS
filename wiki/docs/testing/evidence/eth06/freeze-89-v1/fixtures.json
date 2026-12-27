@@ -1,0 +1,329 @@
+{
+  "driver": {
+    "control": {
+      "bss_B": 95744,
+      "data_B": 287,
+      "frames_B": {
+        "mv643xx_eth_poll": 64,
+        "rxq_refill": 40,
+        "t0_poll_body": 112,
+        "txq_reclaim": 64
+      },
+      "functions_B": {
+        "mv643xx_eth_poll": 760,
+        "rxq_refill": 428,
+        "t0_poll_body": 2640,
+        "txq_reclaim": 912
+      },
+      "max_frame_B": 200,
+      "object_B": 52268,
+      "object_sha256": "8670c371a44207b0de749b672e479e83f33a82c3c327aa6be5eba3eecc69af98",
+      "source_sha256": "65ccd2cbd5bde7b9ae17bfcb160a3482a218e1ab2769b0f8648091bee2a9726b",
+      "text_B": 33530
+    },
+    "experiment": {
+      "bss_B": 95808,
+      "data_B": 331,
+      "frames_B": {
+        "mv643xx_eth_poll": 64,
+        "rxq_refill": 56,
+        "t0_poll_body": 112,
+        "txq_reclaim": 72
+      },
+      "functions_B": {
+        "mv643xx_eth_poll": 760,
+        "rxq_refill": 712,
+        "t0_poll_body": 2724,
+        "txq_reclaim": 1124
+      },
+      "max_frame_B": 200,
+      "object_B": 54616,
+      "object_sha256": "b35bb74bf6527d2b70b0184b096425360e21f3d6918d191790eb44897651da05",
+      "source_sha256": "0e052cbe9cb5cef073ba98f3fb8c7ba03979040399ed58e770238565415b5ed0",
+      "text_B": 34975
+    }
+  },
+  "inputs": {
+    "arm-review": "4fbd35c13776bc82c5e07f8403982a1b49e652b7085d556436628c350bc9e93a",
+    "driver": "bffa5e6ec7eae1248a316b3cc1ada9d53d311f20282fb317eb00ef30ebc7c500",
+    "kit": "fa047f14366de50eb8d8d6ddd0016d81bf2c875ac6874fa5a1cbca6db2532c1a",
+    "link": "900584b1e8e9b2ffb8e390468bcf13b9050dea7ce02cf8c7bde47b339db19812",
+    "module_audit": "10ab463a7bdffcc3bbeb256f3fe3fbfac9925403e0429b5e2716be9d910fa006",
+    "setter": "f553fda37262b53f82ab9c568872b9ba6116c2298484c092fd6b3145e18a8d49",
+    "smb": "5fc9d865c79841b1adcbf109048269cee1a546d4189b0513f9f12e86fc9949ae"
+  },
+  "path": [
+    {
+      "arch": "host",
+      "output": "8 modes x OFF/ON PASS",
+      "realign": 0
+    },
+    {
+      "arch": "arm926",
+      "output": "8 modes x OFF/ON PASS",
+      "realign": 0
+    },
+    {
+      "arch": "host",
+      "output": "8 modes x OFF/ON PASS",
+      "realign": 16
+    },
+    {
+      "arch": "arm926",
+      "output": "8 modes x OFF/ON PASS",
+      "realign": 16
+    }
+  ],
+  "physical": false,
+  "relink": {
+    "exports": 6301,
+    "margin_B": 163884,
+    "other_members": 939,
+    "profile": {
+      "forward": {
+        "files": {
+          "RootFS1-stock.bin": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a",
+          "revival-direct.uImage": "e6528b85974e69da6ce315b2fda9e6a9daa4325db0724b5e7d2e5d5992fdcf10"
+        },
+        "manifest_sha256": "5cef83c34f378a0c8a032ec7c02d91e163efb372af60bbe162f1ee58c61dee26",
+        "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21"
+      },
+      "return": {
+        "files": {
+          "RootFS1-stock.bin": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a",
+          "revival-direct.uImage": "180279fab746aa9adb491fd4dc784abf2aa5590e24dbe06dda0d8d420d2a2b6c"
+        },
+        "manifest_sha256": "d0d61949b27ddd063a57990e44c816588af9ac43f9a0b5c47b0c2db392e6e129",
+        "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21"
+      }
+    },
+    "qts": {
+      "live_authorization": false,
+      "results": [
+        {
+          "case": "complete",
+          "direction": "forward",
+          "passed": true,
+          "reads": 5,
+          "writes_emulated": 1
+        },
+        {
+          "case": "stale NOR",
+          "direction": "forward",
+          "passed": true,
+          "reads": 3,
+          "writes_emulated": 0
+        },
+        {
+          "case": "bad final readback",
+          "direction": "forward",
+          "passed": true,
+          "reads": 5,
+          "writes_emulated": 1
+        },
+        {
+          "case": "complete",
+          "direction": "return",
+          "passed": true,
+          "reads": 5,
+          "writes_emulated": 1
+        },
+        {
+          "case": "stale NOR",
+          "direction": "return",
+          "passed": true,
+          "reads": 3,
+          "writes_emulated": 0
+        },
+        {
+          "case": "bad final readback",
+          "direction": "return",
+          "passed": true,
+          "reads": 5,
+          "writes_emulated": 1
+        }
+      ],
+      "scope": "exact private pair selector with mocked QTS transport"
+    },
+    "scope": "B offline only, two firmware pairs, no device access or NOR dump",
+    "setter_mock_cases": 9,
+    "unchanged_modules": 49,
+    "wrapper_B": 1671124
+  },
+  "review": {
+    "driver_sha256": "0e052cbe9cb5cef073ba98f3fb8c7ba03979040399ed58e770238565415b5ed0",
+    "flags": [
+      "-std=gnu11",
+      "-Wall",
+      "-Werror",
+      "-Wno-unused-variable",
+      "-Wno-unused-function",
+      "-Wno-unused-const-variable",
+      "-march=armv5te",
+      "-marm",
+      "-mfloat-abi=soft",
+      "-static",
+      "-O2"
+    ],
+    "inputs": {
+      "checks.h": "c6c286461cd230e8d7148c51b5d794d90d5ab4ef650dab681938e033e0483275",
+      "decode.py": "89d843b50cfa249ca1e3b9e6c225001d38b48493ad1d206c2db52fca8e0cc67b",
+      "exports.h": "8d564307ea3c35090bbb1171908d286a53a416688ce28244df00e552d6502916",
+      "f6.inc": "81bf3f5e8e58b6bfd0f0dfad63b9b428d2df60523f108c3e1754164159f10ed0",
+      "f6_counts.inc": "810dbffeee00a646f363a23302a6086d952044e5d3fcbdc2f0b072e0f6d0c549",
+      "harness.py": "4834b2f490921ee45ea34f0587059e61781ef3a094e91d86958c3db60ecfb418",
+      "netdev.h": "43dfe2ea219b06badce4539396a4ba9900feafc625cab65a7aab0dad3e8a485c",
+      "poll_decode.py": "b4da8853682ca9e7585e23aa6d61085d513be8b4071b00f5446e68453cdbca9a",
+      "replay.py": "95b8e92e33796db386467d9c1a6d4ae92930c5e2f3da262e76c7391eb3f311eb",
+      "review_decode.py": "51156a7201f9c05f3126bc901f8717a891855de5dae724d91c26282052aca3db",
+      "shim.h": "ca2d3f1ff266d83832b334fc2a2ce46d86175ce9cf6e96d7e75031ff78f689c9"
+    },
+    "result": {
+      "allocation_faults": 4,
+      "busy": 144,
+      "invalid": 2042,
+      "partial_rollback": 128,
+      "ports": 2,
+      "transitions": 2048
+    },
+    "samples": {
+      "ge0.page": "ca9efecf039d257e32d8e1c291d45a439c91745896ffdcd585caf960b7df7cd9",
+      "ge0.poll": "d214f15df27da01ed56d175485c261b82c245623894f840e65b4e8234fe6f7ad",
+      "ge0.stats": "023b73142e58eea06bd7ae311c74b1f662e56da28ad5fafd3573b65f8766dd9d",
+      "ge1.page": "9c8ddc4ab1649846ce4c60682dcc254d22c88d5a71f70d856a5e8baf52b3adb5",
+      "ge1.poll": "b29e0b428d2b4931bdce3253445fa6e071534d00bc786edb0f925525771118e4",
+      "ge1.stats": "2ad66a9cb75c0329a0aefa41eb0be0cabfb55dd002c33f39ddbbfb40038bc352"
+    },
+    "scope": "qemu-arm user, synthetic devices, no kernel or hardware timing",
+    "wire": {
+      "banks": [
+        1,
+        0
+      ],
+      "corrupt_rejected": 14,
+      "denials_per_port": 2,
+      "ifindex": [
+        3,
+        7
+      ],
+      "mmio_rearms_per_port": [
+        3,
+        1
+      ],
+      "paired": 2
+    }
+  },
+  "smb": {
+    "child_snd_rcv_B": 180224,
+    "nas": false,
+    "origin": "qemu-arm ARM926, Samba 4.22.11 private API P4",
+    "profiles": [
+      {
+        "accelerated_twin": 14,
+        "aligned": [
+          {
+            "cbc": 9,
+            "ecb": 9,
+            "gathered_B": 122816,
+            "read_B": 1048576
+          },
+          {
+            "cbc": 69,
+            "ecb": 69,
+            "gathered_B": 122816,
+            "read_B": 8388608
+          }
+        ],
+        "allocator_errors": 3,
+        "discarded_no_retry": 4,
+        "fallback_before_send": 18,
+        "isolated_sha256": "1a9a4dcee3c79644c1ce8676482a11849913f1dd3f434aac61b4f32ff5cb6300",
+        "name": "direct120",
+        "roundtrips_twin": 27,
+        "size_B": 17740,
+        "target_sha256": "7e680214b3b5cce273c1314e0d0f0ef6524791a2b12a40b7f29d85b5be0244b3",
+        "workspace_B": 122912
+      },
+      {
+        "accelerated_twin": 14,
+        "aligned": [
+          {
+            "cbc": 9,
+            "ecb": 9,
+            "gathered_B": 0,
+            "read_B": 1048576
+          },
+          {
+            "cbc": 69,
+            "ecb": 69,
+            "gathered_B": 0,
+            "read_B": 8388608
+          }
+        ],
+        "allocator_errors": 3,
+        "discarded_no_retry": 4,
+        "fallback_before_send": 18,
+        "isolated_sha256": "d50e527976ca3eace1f7af2dffd044ef8f49a3b11fe0d9e74be55ef1b7eb7350",
+        "name": "iov120",
+        "roundtrips_twin": 27,
+        "size_B": 21836,
+        "target_sha256": "c355e3acb2044590c694d6acd96305b580e814e82060877cc979db5b927bc616",
+        "workspace_B": 122912
+      },
+      {
+        "accelerated_twin": 14,
+        "aligned": [
+          {
+            "cbc": 8,
+            "ecb": 8,
+            "gathered_B": 0,
+            "read_B": 1048576
+          },
+          {
+            "cbc": 63,
+            "ecb": 63,
+            "gathered_B": 0,
+            "read_B": 8388608
+          }
+        ],
+        "allocator_errors": 3,
+        "discarded_no_retry": 4,
+        "fallback_before_send": 18,
+        "isolated_sha256": "ee8e74a0a80dd87aebc4ae455e3c9eb223f481aa4b36945f327a3a5f616a88f6",
+        "name": "iov132",
+        "roundtrips_twin": 27,
+        "size_B": 21836,
+        "target_sha256": "60de7c8797530a6ddc0c2b7234ea26bb789d129548a0550a86569fc54231e585",
+        "workspace_B": 135200
+      },
+      {
+        "accelerated_twin": 14,
+        "aligned": [
+          {
+            "cbc": 8,
+            "ecb": 8,
+            "gathered_B": 0,
+            "read_B": 1048576
+          },
+          {
+            "cbc": 64,
+            "ecb": 64,
+            "gathered_B": 0,
+            "read_B": 8388608
+          }
+        ],
+        "allocator_errors": 3,
+        "discarded_no_retry": 4,
+        "fallback_before_send": 18,
+        "isolated_sha256": "fbffcb8bcab9a6c685a48589e6772896242ff5456a0bfdbb44af866984ec8ad9",
+        "name": "first128",
+        "roundtrips_twin": 27,
+        "size_B": 21836,
+        "target_sha256": "6df84263576e1758b643369d0f1f65d20006ac5dd4f0fc4dbd5078901086e8ef",
+        "workspace_B": 131248
+      }
+    ],
+    "timing": false,
+    "twin_provider": "host AES-NI"
+  }
+}

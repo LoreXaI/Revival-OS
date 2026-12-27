@@ -1,10 +1,10 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
-**Prima scelta per la continuità SMB, limite READ di 1 MiB.** Conservare 2 MiB come alternativa a minor costo per messaggio e 8 MiB come controllo. A profondità uno 960 KiB merita il confronto diretto. Con il client predefinito il vantaggio si perde. Sul driver, verificare prima il riarmo degli interrupt, mantenendo gli attuali budget. Nessuna modifica applicata alla candidata.
+**Selezione 89 congelata per la qualifica.** [Ablazione e decisioni](#quali-patch-resistono-alla-prova-di-ablazione) · [Turno fisico proposto](#quali-prove-possono-cambiare-la-decisione). Nessuna promozione.
 
 [Collaudi](index.md) · [Registro dei 38 obiettivi](eth06-coverage.md) · [Dossier e allegati](eth06.md#quali-patch-meritano-la-qualifica-f6) · [MEM-03](mem03-close.md)
 
-Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.119. Le prove aggiunte sono offline. Le osservazioni del turno 85 spiegano fenomeni già registrati e restano fuori dalla graduatoria, dalle soglie e dalla taratura. I confronti F5 conservano le 14 finestre ammesse su 17 di una sola sessione di validazione. Calibrazione e riserva richiedono dati distinti.
+Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.119. Le prove aggiunte sono offline. La validazione F5 del turno 85 conserva intatti i suoi 14 esiti ammessi su 17, le esclusioni e le previsioni originali. Le revisioni fino a 88 escludevano la sessione dalla taratura. La revisione 89 ne riusa un derivato per lo sviluppo. La prossima verifica indipendente richiede un altro avvio e osservazioni nuove.
 
 Per ridurre le copie valutare [i lotti di S1 Direct](#quale-lotto-interno-conviene-a-s1-direct) separatamente dalla READ. Resta aperto il [caso Windows da 4 GB](#come-verificare-gli-arresti-della-copia-windows-da-4-gb).
 
@@ -298,6 +298,8 @@ La [matrice filtrabile](evidence/eth06/paths-88-v1/matrix.csv) comprende 15 perc
 
 ## Graduatoria per la qualifica
 
+Graduatoria storica di ae9b216. La [selezione 89](#quali-patch-resistono-alla-prova-di-ablazione) restringe le alternative da portare al banco.
+
 La priorità combina beneficio osservabile al client, CPU, latenza, rischi di correttezza, complessità e costo della verifica. Le modifiche al driver sono ipotesi circoscritte da confrontare con H3. L'[analisi di sorgenti, precedenti netdev e alternative Marvell](https://github.com/LoreXaI/Revival-OS/blob/8e920262bdea2741f33c2f7590527715ea192e88/tools/kirkwood-sim/qk01/eth06/F6-LINUX.md) documenta anche le strade già scartate.
 
 | Priorità | Intervento e beneficio | CPU e latenza | Correttezza, complessità e costo di qualifica |
@@ -312,6 +314,113 @@ La priorità combina beneficio osservabile al client, CPU, latenza, rischi di co
 **Da accantonare per ora.** 1.920 KiB perde sul costo e sulle pause predefinite rispetto a 2 MiB. 256 KiB rimane un [controllo di granularità](evidence/eth06/turn84-v1/read-256.patch) con 196 READ e 4.704 chiamate. Attendere un costo residuo dimostrato prima di R1B, Page Pool o mapping persistente. Nessuna modifica preventiva a TSO, GRO, ACK, timer, code, priorità o budget. Gli 11 completamenti negati su 13.216 tentativi nel turno 85 documentano la presenza del caso, senza attribuzione a una causa specifica. La priorità del riarmo deriva dal contratto NAPI.
 
 Il criterio per promuovere SMB è un beneficio di continuità ripetibile rispetto a 8 MiB senza degradare integrità, CPU totale, banda sostenuta o convivenza. Una regressione o un confronto inconcludente lascia il riferimento invariato. Il ramo sperimentale contiene il modello e le prove. La decisione di integrazione resta F6.2.
+
+## Quali patch resistono alla prova di ablazione?
+
+**Il riarmo condizionale è la prima verifica sul silicio.** Con la revisione 89 nessuna delle tre configurazioni con il solo riarmo peggiora un indicatore. Nessun intervento è universalmente robusto su entrambe le versioni del modello. Il 111 simultaneo resta un controllo di interazione. Non ci sono dati fisici nuovi, modifiche alla candidata o ampliamenti dei 38 obiettivi.
+
+Ogni cifra seleziona nell'ordine riarmo condizionale NAPI, R1 al refill RX e rilascio TX compatibile con la cache NAPI. La barra separa GE0 e GE1. `000/000` è il riferimento interno alla build diagnostica. Il controllo H3 ordinario serve a stimare il costo residuo. Gli [otto modi per porta](evidence/eth06/freeze-89-v1/pareto.json) producono 64 coppie per scenario simultaneo.
+
+| Configurazione | Migliora / pari / peggiora prima | Migliora / pari / peggiora dopo | Frontiera dopo, su 364 |
+|---|---:|---:|---:|
+| 000/000 | 0 / 364 / 0 | 0 / 364 / 0 | 114 |
+| 100/100 | 26 / 336 / 2 | 28 / 336 / 0 | 128 |
+| 010/010 | 157 / 70 / 137 | 168 / 70 / 126 | 119 |
+| 001/001 | 129 / 126 / 109 | 144 / 126 / 94 | 62 |
+| 001/010 | 172 / 70 / 122 | 199 / 70 / 95 | 75 |
+| 010/001 | 174 / 70 / 120 | 198 / 70 / 96 | 75 |
+| 011/011 | 184 / 70 / 110 | 189 / 70 / 105 | 280 |
+| 111/111 | 197 / 56 / 111 | 205 / 56 / 103 | 308 |
+
+[Conteggi delle 64 coppie](evidence/eth06/freeze-89-v1/comparison.json). Si minimizzano CPU occupata, risposta p95 e massima del servizio concorrente, orizzonte con drenaggio, latenza p95 e massima pausa fra consegne simulate di ciascuna porta. Migliorare richiede almeno un vantaggio e nessuna regressione rispetto a 000/000. Basta un aumento su una coordinata per classificare un peggioramento. Sulla frontiera di Pareto nessun'altra coppia è migliore senza peggiorare altrove. Le due definizioni consentono a un compromesso sfavorevole su un asse di rimanere in frontiera. Qui si confrontano valori esatti nel simulatore. Differenze submicrosecondo non sono soglie operative.
+
+**Quali usi sono specializzati?** Nelle 130 condizioni GE0 TX e GE1 RX, il riciclo TX su GE0 con R1 su GE1 (`001/010`) migliora 61 volte, pareggia 25 e peggiora 44. Nelle stesse condizioni l'assegnazione opposta (`010/001`) dà 71, 25 e 34. Anche invertendo i flussi, mettere il riciclo TX sulla porta che invia i dati dà 64, 25 e 41, contro 71, 25 e 34 con l'assegnazione opposta. Entrambe le porte trattano anche il traffico di ritorno. Occorre quindi provare anche il verso che contraddice l'ipotesi di riuso più intuitiva.
+
+Con una testa TX idonea ogni quattro, il riciclo TX da solo su entrambe le porte migliora 52 volte su 56 e peggiora quattro volte. Nello stesso gruppo R1 su entrambe dà 43 miglioramenti e 13 peggioramenti. Il pacchetto completo dà 41 e 15. Il costo simulato favorevole per operazione è −65 ns sul refill RX e −45 ns sul rilascio TX idoneo, con 320 ns per rifornire la cache e 480 ns per svuotarla parzialmente. Lo scenario avverso usa invece +10, +15, 480 e 800 ns. Sono ipotesi di sensibilità. Senza teste idonee, il solo riciclo TX pareggia il riferimento in tutti i 56 casi.
+
+### Dove perde 111/111
+
+Gli [scarti prima](evidence/eth06/freeze-89-v1/before-losses.csv) e i [103 scarti dopo](evidence/eth06/freeze-89-v1/after-losses.csv) hanno lo stesso identificativo per condizioni appaiate. Dei 111 peggioramenti precedenti 84 persistono, 27 scompaiono e 19 si aggiungono. Nei 103 casi attuali la CPU migliora 47 volte. Tutti i 56 casi di costo avverso regrediscono, così come 19 di prezzo favorevole, 15 di riciclo scarso e 13 senza teste TX disponibili. Le frequenze dipendono dalla griglia scelta e non stimano probabilità d'uso.
+
+| Metrica peggiorata | Prima, casi | Dopo, casi | Massimo aumento dopo |
+|---|---:|---:|---:|
+| CPU nel periodo | 58 | 56 | 29.620 ns |
+| Orizzonte con drenaggio | 7 | 15 | 515 ns |
+| Servizio p95 / massimo | 14 / 16 | 15 / 24 | 1.225 / 1.225 ns |
+| Latenza p95 GE0 / GE1 | 34 / 32 | 42 / 41 | 1.210 / 1.209 ns |
+| Pausa GE0 / GE1 | 48 / 54 | 35 / 39 | 1.780 / 1.780 ns |
+
+Le colonne possono sovrapporsi. **Togliere R1 su entrambe le porte migliora almeno una metrica negativa in 101 casi, ma elimina tutte le regressioni rispetto a 000/000 solo in 32.** Togliere il riciclo TX aiuta in 32 e risolve in tre. Per il riarmo entrambi i conteggi sono zero. Togliendo R1 solo su GE0 o GE1 i rispettivi conteggi sono 89/21 e 90/21, togliendo il riciclo TX 30/2 e 32/3. In 62 casi nessuna delle nove rimozioni singole o simmetriche basta. In 68 almeno una metrica peggiorata ha un contributo netto delle interazioni. Una rimozione può ridurre un danno e crearne un altro. Queste attribuzioni valgono nel modello.
+
+### Quanto pesa ogni intervento
+
+[Prima, 2.912 righe](evidence/eth06/freeze-89-v1/before.csv) · [Dopo, 2.912 righe](evidence/eth06/freeze-89-v1/after.csv) · [Effetti marginali e interazioni](evidence/eth06/freeze-89-v1/ablation.json).
+
+Nel CSV N, R e T indicano le tre opzioni, 0 e 1 la porta. T0 in questi nomi significa riciclo TX di GE0. Ogni riga riporta una metrica in ns. `keep` è il valore a piena combinazione meno quello con l'opzione rimossa. Un valore positivo indica un costo del mantenimento. `phi60` diviso 60 ripartisce lo scarto fra i sei fattori secondo Shapley. `pair16` diviso 16 è la differenza di differenze media a parità degli altri quattro bit. L'ordine almeno tre è il residuo dell'espansione ancorata a zero. Non sommare contributi Shapley e interazioni. L'aggregato distingue tutti i casi, gli scarti di ogni versione e lo stesso sottoinsieme dei 103 in entrambe.
+
+| Variazione media di CPU sui 364 casi | Prima | Dopo |
+|---|---:|---:|
+| 111/111 meno 000/000 | −21.384 ns | −10.679 ns |
+| Attivare N su entrambe, altre opzioni bilanciate | −35 ns | −34 ns |
+| Attivare R su entrambe | −17.212 ns | −9.326 ns |
+| Attivare T su entrambe | −4.575 ns | −1.448 ns |
+| Interazione R su GE0 e T su GE1 | −702 ns | −199 ns |
+| Interazione T su GE0 e R su GE1 | −684 ns | −205 ns |
+
+Gli effetti medi non si sommano come rimozioni dal vertice. Le due interazioni incrociate dopo la revisione variano da −16.702,5 a +907,5 ns. Nei 260 casi a direzioni opposte il modello trasferisce almeno una testa fra porte in 220 confronti con il solo TX sul mittente NAS e R1 sul ricevente. Il segno dipende dalla sequenza dei poll e dalle teste idonee. I contatori fisici possono attestare le chiamate, senza identificare il riuso dello stesso oggetto.
+
+### Che cosa cambia fra le due riduzioni
+
+Si riutilizzano tutte le 23.776 celle del [modello a due porte](evidence/eth06/freeze-89-v1/pareto.json). Ci sono 364 scenari simultanei per 64 coppie e 60 isolati per otto modi. Il confronto precedente ricostruisce solo i controlli mancanti con il profilo nominale F5, TSO fino a otto segmenti e ACK ogni due. Il controllo e due condizioni di sensibilità coincidono in ciascuna delle 14 coppie di servizi quando si ripristinano i valori storici. Restano 336 ingressi distinti prima e 364 dopo. Si preservano le 364 posizioni per confrontare le stesse domande. I duplicati non sono repliche indipendenti.
+
+La revisione usa come ipotesi di partenza 18 segmenti per SKB e un trigger ACK ogni 11 segmenti in TX o 19 in RX, più la coda di ciascuna emissione. Sono i rapporti arrotondati dei 23.552 segmenti teorici con xmit e descrittori RX della finestra 2 e xmit della 6. I contatori includono controllo. Non sono rapporti ACK osservati. Le sensibilità ripristinano separatamente il limite TSO di otto e ACK ogni due. **Il fattore correttivo sui totali IRQ e poll serve al punteggio esterno.** Non altera la durata di una callback. Le differenze nell'ablazione rispondono alla geometria e alla temporizzazione del traffico, con i costi fisici ancora incerti.
+
+Il simulatore mantiene il calendario SIM-05, il singolo core e il bus DMA condiviso. Ogni porta attiva tratta 512 KiB. I profili sintetici dei nove servizi definiscono dimensione delle emissioni e lavoro applicativo, limitando la raffica a due scritture da 64 KiB. I casi simultanei scambiano i ruoli e usano 2 o 32 MiB/s per porta, fase allineata o sfalsata, cinque ipotesi sul costo e disponibilità del riciclo. Si varia anche l'occupazione iniziale della cache, un rifiuto forzato per porta e un blocco iniziale di 1 ms. Il servizio concorrente è un lavoro sintetico di 25 µs rilasciato 32 volte. Queste finestre brevi discriminano meccanismi. Non riproducono un daemon completo, una copia RAID o il throughput libero. I limiti liberi 84a, i 1.536 B di mapping per frame MEM-02 e il controllo Direct di MEM-03 rimangono riferimenti distinti.
+
+## Come si verifica la nuova previsione
+
+Il [derivato di calibrazione](evidence/eth06/freeze-89-v1/calibration.json) conserva la provenienza delle dieci finestre OFF e delle quattro strumentate. Il [verdetto F5 iniziale](evidence/eth06/t0-85-v1/score.json) e la sua previsione restano immutati. La madre 85 è già consumata. I totali interni sono 13.216 IRQ, 13.293 poll e 11 completamenti negati. Le sole coppie OFF/ON/OFF complete a memoria uguale danno +45,781 e +17,188 ms/MiB di CPU globale rispetto al centro dei due OFF, TX singolo e RX doppio. Includono rumore e attività del controllo.
+
+La [serie ordinata della finestra 7](evidence/eth06/freeze-89-v1/clock.json) ricostruisce 3.376 poll F2.5 su 10,096 s fra i marcatori estremi, inclusi 1.547 con dati del flusso. Il totale degli intervalli marcati è 226,492 ms. Il contatore T0 nella stessa finestra comprende 3.513 poll e ha confini diversi. Sullo stesso asse temporale le [512 attese ACK](evidence/eth06/t0-85-v1/ack.json) hanno mediana 243,14 µs, p99 2.288,395 µs e massimo al blocco 189. Una richiesta ipotetica periodica a 1 ms, bloccata solo fino alla fine del poll corrente, incontra un p99 residuo fra 63,025 e 73,295 µs su quattro fasi. Il tempo marcato comprende sonde e interrupt. Non sommarlo alla CPU.
+
+Si applica al conteggio F5 per geometria il rapporto osservato/modello del singolo flusso nella stessa direzione. Gli ancoraggi sono 2 TX e 6 RX. Sulla 7 l'errore assoluto RX scende da 2.631 a 145 sia per IRQ sia per poll. Sulla 11 scende da 2.872 a 327 a fase allineata e da 3.384 a 608 a fase sfalsata. È una verifica interna. TX doppio resta estrapolato.
+
+**Prima fase fisica futura.** B verifica un nuovo avvio e il registro delle sessioni già utilizzate. Profilo `000/000`, GE0 RAM, GE1 collegata silente, 32 MiB totali a 4 MiB/s, singolo o due flussi, T0 passo 97, F2.5 spenta con 8 MiB allocati. [Previsione congelata](evidence/eth06/freeze-89-v1/forecast.json) per `eth06-t0-89-val` prima di ogni misura. TX singolo, RX singolo, RX doppio, TX doppio. Confrontare errori assoluti e firmati con F5 allineato, dichiarare esclusioni e valori mancanti. Nessuna scelta di fase a posteriori. Le altre madri rimangono pendenti. Ulteriore calibrazione soltanto per una lacuna documentata e con dati separati.
+
+## Quali prove possono cambiare la decisione
+
+B ha verificato il piano in sette prove offline, compresi sequenza dei due estremi su pipe, scadenze simulate e rifiuto di un campione finale mancante. Resta da collegare il controllo dell’avvio reale al lancio. La presenza di traffico su GE1 esclude la finestra dalla validazione GE0 isolata. Errori o scarti interrompono la prova.
+
+**Seconda fase sullo stesso avvio**, dopo chiusura e sigillo della validazione. Non riutilizzare i campioni della prima fase. Le due fasi condividono il boot, il nuovo turno è distinto da 85. B mantiene l'esclusiva. Identici cablaggio, client, porte, RAM e protezioni. Ogni porta ha un proprio riferimento isolato nello stesso verso. A parità di domanda totale confrontare il singolo da 32 MiB a 4 MiB/s con due flussi da 16 MiB a 2 MiB/s e con i rispettivi singoli da 16 MiB a 2 MiB/s a parità di servizio. Scambiare la politica fra porte, senza attribuire al driver le differenze dei client.
+
+1. **Riarmo.** Confrontare 000/000, 100/000 e 000/100, poi 100/100 solo se il contrasto simultaneo resta aperto. Attestare completamenti negati, scritture omesse e progresso. Le sole 28 condizioni discriminanti dopo la revisione forzano MISSED. In precedenza i casi 74 e 78, doppio RX allineato con ACK frequenti, risparmiavano 440 ns di CPU e aggiungevano 440 ns alla pausa su GE0. È il controllo contrario. Nessun rifiuto naturale lascia il beneficio non determinato.
+2. **Riciclo.** A verso GE0 TX e GE1 RX confrontare 000/000, 001/000, 000/010 e 001/010. Invertire i ruoli con 010/000, 000/001 e 010/001 e il relativo riferimento. Separare le porte isolate dalla simultaneità. Riportare la differenza di differenze per CPU e latenza di entrambi i servizi. Confrontare 111/000 e 000/111 solo se emerge un vantaggio di combinazione. Il confronto 111/111 contro 101/101 e 110/110 serve solo se la decisione sul pacchetto completo resta aperta.
+3. **Applicazioni.** Usare HTTP statico e NFS su fixture ammesse come controlli del trasporto. Separare i carichi non isolabili lasciandoli nel guest. Riprendere SMB cifrato con HTTPS concorrente, ruoli scambiati. Preservare DLNA con completamento aMule e gli altri percorsi nella [matrice](evidence/eth06/paths-88-v1/matrix.csv). Registrare massima pausa, p99, minimi su 1 e 5 s quando osservabili, recupero, CPU, throughput, perdite, ACK e integrità per servizio.
+4. **SMB.** Su D confrontare Direct120 8 e 1 MiB, ordine invertito, QD1 reale e digest di 49 MiB. Alla stessa READ confrontare iov120, poi iov132. first128 è il controllo a 8 MiB. Verificare anche la profondità predefinita prima di concludere. Le [144 simulazioni](evidence/eth06/freeze-89-v1/smb.json) coprono 49 e 4.097 MiB a QD1. Il caso Windows di arresto a metà rimane aperto, distinto dai veti SD1 e dalle pause fra READ. Copia lunga Linux solo con SD1 coerente lungo tutta la prova, spazio, isolamento, digest finale e rientro.
+
+### Build diagnostica e rientro
+
+I [controlli offline](evidence/eth06/freeze-89-v1/fixtures.json) comprendono il driver, i moduli S1, l'ABI, le prove di errore e il replay del ritorno. Il wrapper occupa 1.671.124 B, margine 163.884 B. Restano RootFS1 H3 e la p1 P4 invariata con i suoi 49 moduli. Questa coppia esclude i moduli EDMA e forced_shutdown diagnostici di 85. Il backup USB precedente è di soccorso. Non è prevista riscrittura di p1, p2 o GPT, trasferimento USB al PC né avvio intermedio con sola USB. Restano isolamento dei supporti durante QTS, verifica del soccorso, doppie letture e ritorno H3/P4 attestato. Nessun accesso fisico in questa revisione.
+
+A traffico fermo verificare ifindex e modi sui due dispositivi, drenare, congelare, leggere i contatori e rilasciare la generazione. Cambiare solo i valori diversi e rileggere entrambi. Nel caso di modifica parziale tornare ai valori precedenti prima di qualsiasi carico. Scaldare almeno due rotazioni per ring e porta, con avanzamento verificato su ciascuna coda attiva. Separare riscontro del percorso a sonde accese e tempi a sonde spente. Misurare OFF/ON/OFF a memoria costante e OFF rilasciato, con H3 esterno per il costo residuo. Al ritorno confermare 000/000, guardie, servizi, RAID e assenza di residui.
+
+La fixture ARM926 ha verificato 2.048 transizioni o conferme, 128 rientri dopo il secondo cambio rifiutato, 14 alterazioni del decoder e 64 casi del percorso dati fra host e ARM. Su Samba 4.22.11 a 1 MiB iov120 evita 122.816 B di raccolta applicativa, iov132 e first128 passano da 18 a 16 operazioni CBC + ECB. Il test accelerato usa AES-NI dell'host. Prestazioni CESA, riuso effettivo delle teste, costo residuo, avvio e ripristino reali restano da qualificare.
+
+### Alternative archiviate e riproduzione
+
+- READ 960 KiB e 2 MiB restano alternative se il client reale cambia profondità o il costo di 1 MiB è eccessivo. 1.920 KiB perde nel confronto predefinito. 256 KiB aumenta le operazioni. Riaprire questi ultimi solo con una diversa geometria giustificata.
+- split144 e altre larghezze interne rimangono controlli su copie, memoria e quota socket. Riaprire se i profili vettoriali falliscono una condizione concreta. Nessun ripristino dello splice AF_ALG storico senza una prova di proprietà e stabilità delle pagine.
+- R1B, Page Pool e mapping persistenti richiedono costo residuo dimostrato. TSO, GRO, ACK, timer, code, priorità e budget restano invariati finché manca una causa attribuita. Nessuna promozione da questo confronto. Una futura build candidata rimuoverà selettori e sonde e dovrà superare le regressioni.
+
+[Manifesto](evidence/eth06/freeze-89-v1/manifest.json) · [Impronte](evidence/eth06/freeze-89-v1/SHA256SUMS.txt) · [Codice e fixture](https://github.com/LoreXaI/Revival-OS/tree/0ee1e4f9d3ad1027d53c7679d4c3890d56c18340/tools/kirkwood-sim/qk01/eth06).
+
+Da QK-01, con una directory nuova. I grezzi privati servono a ripetere l'estrazione degli intervalli e la build ARM. Il replay numerico usa i dati pubblici.
+
+```sh
+python3 -B -m eth06.f6_factor "$OUT" 10
+python3 -B -m eth06.f6_ablation "$OUT" 10
+python3 -B -m unittest eth06.test_f6_89 eth06.f6_driver.test_decode eth06.f6_smb.test_limit
+```
 
 ## Riproduzione
 

@@ -1,0 +1,470 @@
+{
+  "anchors": {
+    "free_84a": {
+      "rx_dual": 69.557,
+      "rx_ge0": 71.586,
+      "rx_ge1": 63.064,
+      "tx_dual": 152.898,
+      "tx_ge0": 112.148,
+      "tx_ge1": 112.319
+    },
+    "per_rx": {
+      "frames": 1,
+      "groups": 1,
+      "map_B": 1536,
+      "metadata_zeroed_B": 180,
+      "payload_copy_before_gro_B": 0,
+      "refills": 1,
+      "unmap_B": 1536
+    },
+    "verified_read_B": 8388608
+  },
+  "authority": "Explicit operator reuse for development after archived F5 verdict only",
+  "controls": {
+    "rx-pair": {
+      "busy_ms_mib": {
+        "allocated": [
+          201.25,
+          206.25
+        ],
+        "amplitude": 5.0,
+        "on_minus_midpoint": {
+          "11": 17.1875
+        }
+      },
+      "outer_irq": {
+        "allocated": [
+          3209,
+          3223
+        ],
+        "amplitude": 14,
+        "on_minus_midpoint": {
+          "11": 1.0
+        }
+      }
+    },
+    "rx-single": {
+      "busy_ms_mib": {
+        "allocated": [
+          192.1875
+        ],
+        "amplitude": null,
+        "on_minus_midpoint": null
+      },
+      "outer_irq": {
+        "allocated": [
+          3795
+        ],
+        "amplitude": null,
+        "on_minus_midpoint": null
+      }
+    },
+    "tx-pair": {
+      "busy_ms_mib": {
+        "allocated": [
+          161.25,
+          188.75
+        ],
+        "amplitude": 27.5,
+        "on_minus_midpoint": {}
+      },
+      "outer_irq": {
+        "allocated": [
+          3689,
+          4048
+        ],
+        "amplitude": 359,
+        "on_minus_midpoint": {}
+      }
+    },
+    "tx-single": {
+      "busy_ms_mib": {
+        "allocated": [
+          175.3125,
+          200.625
+        ],
+        "amplitude": 25.3125,
+        "on_minus_midpoint": {
+          "2": 45.78125
+        }
+      },
+      "outer_irq": {
+        "allocated": [
+          3677,
+          4098
+        ],
+        "amplitude": 421,
+        "on_minus_midpoint": {
+          "2": 57.5
+        }
+      }
+    }
+  },
+  "detailed_7": {
+    "ack_count": 512,
+    "ack_ordered_source": "t0-85-v1/ack.json",
+    "ack_tail_ns": {
+      "100": 3992275,
+      "50": 243140,
+      "95": 345790,
+      "99": 2288395
+    },
+    "maximum_block": 189,
+    "packets_per_poll": {
+      "0": 1829,
+      "1": 1,
+      "11": 1,
+      "13": 3,
+      "14": 9,
+      "15": 279,
+      "16": 149,
+      "17": 60,
+      "18": 2,
+      "2": 220,
+      "20": 1,
+      "22": 2,
+      "23": 8,
+      "24": 6,
+      "25": 21,
+      "26": 71,
+      "27": 108,
+      "28": 106,
+      "29": 172,
+      "3": 169,
+      "30": 5,
+      "31": 1,
+      "34": 1,
+      "36": 4,
+      "37": 3,
+      "38": 2,
+      "4": 110,
+      "5": 21,
+      "6": 8,
+      "7": 3,
+      "9": 1
+    },
+    "poll_ns": {
+      "maximum": 284270,
+      "median": 42340,
+      "p95": 205155,
+      "p99": 211035
+    },
+    "polls": 3376,
+    "target": 1547
+  },
+  "fit_allowed": true,
+  "forecast": {
+    "rx-pair": {
+      "irq": {
+        "estimate": 3087,
+        "reference": 5632,
+        "scale_den": 6144,
+        "scale_num": 3368
+      },
+      "polls": {
+        "estimate": 3087,
+        "reference": 5632,
+        "scale_den": 6144,
+        "scale_num": 3368
+      }
+    },
+    "rx-pair_half": {
+      "irq": {
+        "estimate": 3368,
+        "reference": 6144,
+        "scale_den": 6144,
+        "scale_num": 3368
+      },
+      "polls": {
+        "estimate": 3368,
+        "reference": 6144,
+        "scale_den": 6144,
+        "scale_num": 3368
+      }
+    },
+    "rx-single": {
+      "irq": {
+        "estimate": 3368,
+        "reference": 6144,
+        "scale_den": 6144,
+        "scale_num": 3368
+      },
+      "polls": {
+        "estimate": 3368,
+        "reference": 6144,
+        "scale_den": 6144,
+        "scale_num": 3368
+      }
+    },
+    "tx-pair": {
+      "irq": {
+        "estimate": 3128,
+        "reference": 1792,
+        "scale_den": 2048,
+        "scale_num": 3575
+      },
+      "polls": {
+        "estimate": 3287,
+        "reference": 2304,
+        "scale_den": 2560,
+        "scale_num": 3652
+      }
+    },
+    "tx-pair_half": {
+      "irq": {
+        "estimate": 3575,
+        "reference": 2048,
+        "scale_den": 2048,
+        "scale_num": 3575
+      },
+      "polls": {
+        "estimate": 3652,
+        "reference": 2560,
+        "scale_den": 2560,
+        "scale_num": 3652
+      }
+    },
+    "tx-single": {
+      "irq": {
+        "estimate": 3575,
+        "reference": 2048,
+        "scale_den": 2048,
+        "scale_num": 3575
+      },
+      "polls": {
+        "estimate": 3652,
+        "reference": 2560,
+        "scale_den": 2560,
+        "scale_num": 3652
+      }
+    }
+  },
+  "in_session_checks": [
+    {
+      "actual": 3513,
+      "case": "rx-single",
+      "derived_abs": 145,
+      "former_abs": 2631,
+      "index": 7,
+      "metric": "irq"
+    },
+    {
+      "actual": 3513,
+      "case": "rx-single",
+      "derived_abs": 145,
+      "former_abs": 2631,
+      "index": 7,
+      "metric": "polls"
+    },
+    {
+      "actual": 2760,
+      "case": "rx-pair",
+      "derived_abs": 327,
+      "former_abs": 2872,
+      "index": 11,
+      "metric": "irq"
+    },
+    {
+      "actual": 2760,
+      "case": "rx-pair",
+      "derived_abs": 327,
+      "former_abs": 2872,
+      "index": 11,
+      "metric": "polls"
+    },
+    {
+      "actual": 2760,
+      "case": "rx-pair_half",
+      "derived_abs": 608,
+      "former_abs": 3384,
+      "index": 11,
+      "metric": "irq"
+    },
+    {
+      "actual": 2760,
+      "case": "rx-pair_half",
+      "derived_abs": 608,
+      "former_abs": 3384,
+      "index": 11,
+      "metric": "polls"
+    }
+  ],
+  "independent": false,
+  "off": [
+    {
+      "busy_ms_mib": 175.3125,
+      "case": "tx-single",
+      "index": 1,
+      "outer_irq": 3677,
+      "phase": "off-initial",
+      "wall_ns": 7991061855
+    },
+    {
+      "busy_ms_mib": 200.625,
+      "case": "tx-single",
+      "index": 3,
+      "outer_irq": 4098,
+      "phase": "off-final",
+      "wall_ns": 7988869665
+    },
+    {
+      "busy_ms_mib": 192.1875,
+      "case": "rx-single",
+      "index": 5,
+      "outer_irq": 3795,
+      "phase": "off-initial",
+      "wall_ns": 7984090640
+    },
+    {
+      "busy_ms_mib": 185.0,
+      "case": "rx-single",
+      "index": 9,
+      "outer_irq": 3480,
+      "phase": "off-released",
+      "wall_ns": 7984072880
+    },
+    {
+      "busy_ms_mib": 201.25,
+      "case": "rx-pair",
+      "index": 10,
+      "outer_irq": 3209,
+      "phase": "off-initial",
+      "wall_ns": 7969023935
+    },
+    {
+      "busy_ms_mib": 206.25,
+      "case": "rx-pair",
+      "index": 12,
+      "outer_irq": 3223,
+      "phase": "off-final",
+      "wall_ns": 7968522350
+    },
+    {
+      "busy_ms_mib": 158.125,
+      "case": "rx-pair",
+      "index": 13,
+      "outer_irq": 3164,
+      "phase": "off-released",
+      "wall_ns": 7969630860
+    },
+    {
+      "busy_ms_mib": 161.25,
+      "case": "tx-pair",
+      "index": 14,
+      "outer_irq": 3689,
+      "phase": "off-initial",
+      "wall_ns": 7982659610
+    },
+    {
+      "busy_ms_mib": 188.75,
+      "case": "tx-pair",
+      "index": 16,
+      "outer_irq": 4048,
+      "phase": "off-final",
+      "wall_ns": 7979713580
+    },
+    {
+      "busy_ms_mib": 133.75,
+      "case": "tx-pair",
+      "index": 17,
+      "outer_irq": 3628,
+      "phase": "off-released",
+      "wall_ns": 7982177675
+    }
+  ],
+  "on": [
+    {
+      "busy_ms_mib": 233.75,
+      "case": "tx-single",
+      "complete": 3575,
+      "denied": 4,
+      "index": 2,
+      "irq": 3575,
+      "outer_irq": 3945,
+      "phase": "t0",
+      "polls": 3652,
+      "repoll": 77,
+      "rx_desc": 2240,
+      "tx_desc": 48080,
+      "wall_ns": 7988396175,
+      "xmit": 1302
+    },
+    {
+      "busy_ms_mib": 202.1875,
+      "case": "rx-single",
+      "complete": 3368,
+      "denied": 1,
+      "index": 6,
+      "irq": 3368,
+      "outer_irq": 3762,
+      "phase": "t0",
+      "polls": 3368,
+      "repoll": 0,
+      "rx_desc": 23757,
+      "tx_desc": 1337,
+      "wall_ns": 7981075600,
+      "xmit": 1246
+    },
+    {
+      "busy_ms_mib": 265.9375,
+      "case": "rx-single",
+      "complete": 3513,
+      "denied": 1,
+      "index": 7,
+      "irq": 3513,
+      "outer_irq": 4006,
+      "phase": "t0-f25",
+      "polls": 3513,
+      "repoll": 0,
+      "rx_desc": 23835,
+      "tx_desc": 1375,
+      "wall_ns": 7983927855,
+      "xmit": 1256
+    },
+    {
+      "busy_ms_mib": 220.9375,
+      "case": "rx-pair",
+      "complete": 2760,
+      "denied": 5,
+      "index": 11,
+      "irq": 2760,
+      "outer_irq": 3217,
+      "phase": "t0",
+      "polls": 2760,
+      "repoll": 0,
+      "rx_desc": 23734,
+      "tx_desc": 1262,
+      "wall_ns": 7968889205,
+      "xmit": 1182
+    }
+  ],
+  "parent": "eth06-t0-85-val",
+  "prior_commit": "bc234aaa310c76348c68f4e38fc13256eca5325d",
+  "prior_forecast": "f9393ad59f9751131b86e2356604f5f76b65204cfcdbbfff541a56533998c9ea",
+  "promotion": false,
+  "rejected": [
+    4,
+    8,
+    15
+  ],
+  "schema": "eth06-f6-derived-89-v1",
+  "scope": [
+    "GE0 32 MiB/4 MiB/s RAM. T0 internal totals, including control.",
+    "Fit anchors #2 TX and #6 RX. #7 mixed and #11 paired are internal checks.",
+    "TX pair extrapolated. No fit of CPU, causal ACK delay, losses, GE1 or free demand.",
+    "OFF reference is outer, released kept apart. Different clocks never subtracted."
+  ],
+  "sources": {
+    "ack": "b910c3ffe88e2cd72123381ffa101c1b39caa7bea8fc2081f427ca1a2c11067b",
+    "manifest": "759df6b227aeae5e89e184aefd3d0b1ebc48ab222eb0526da159dcf5ab7cf0be",
+    "observed": "59f4a832bb27a9042e57762107e0333028024cae797bb4a1f919b8b8b47d75d1",
+    "poll": "82a14fc7b0b87c3c12f8cd8aa975606808e943a7e9a399d812d0dad8a42c1393",
+    "score": "79fba5343cc9fb364ab517a25719a000ace949a52b4dd8fda3e7bca6b346418c"
+  },
+  "totals": {
+    "complete": 13216,
+    "denied": 11,
+    "irq": 13216,
+    "polls": 13293
+  }
+}

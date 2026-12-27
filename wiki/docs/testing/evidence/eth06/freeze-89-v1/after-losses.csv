@@ -1,0 +1,104 @@
+id,ge0,ge1,MiB_s_each,phase_half,price,initial,missed,hold_ns,width,compressed,in_103,regressions_ns,helps_existing,safe_after_removal,cpu_delta_ns,peer_max_delta_ns,all_interactions_ns
+4,NFSv3-tx,NFSv3-rx,2,0,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=650,R0 R1 R_both,,16260,0,-480 0 -480
+9,NFSv3-tx,NFSv3-rx,2,1,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=1130,R0 R1 R_both,,16260,0,-480 0 0
+14,NFSv3-tx,NFSv3-rx,32,0,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=650,R0 R1 R_both,,16260,0,-480 0 -480
+19,NFSv3-tx,NFSv3-rx,32,1,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=1130,R0 R1 R_both,,16260,0,-480 0 0
+30,NFSv3-rx,NFSv3-tx,2,0,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+35,NFSv3-rx,NFSv3-tx,2,1,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+40,NFSv3-rx,NFSv3-tx,32,0,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+45,NFSv3-rx,NFSv3-tx,32,1,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+56,NFSv3-rx,NFSv3-rx,2,0,adverse,0,0,0,18,1,1,busy=29620 p95_0=80 gap_0=1780 p95_1=80 gap_1=1780,R0 T0 R1 T1 R_both T_both,,29620,0,0 0 -480 0 -480
+61,NFSv3-rx,NFSv3-rx,2,1,adverse,0,0,0,18,1,1,busy=29620 p95_0=40 gap_0=1130 p95_1=40 gap_1=1130,R0 T0 R1 T1 R_both T_both,,29620,0,0 0 0 0 0
+66,NFSv3-rx,NFSv3-rx,32,0,adverse,0,0,0,18,1,1,busy=29620 p95_0=80 gap_0=1780 p95_1=80 gap_1=1780,R0 T0 R1 T1 R_both T_both,,29620,0,0 0 -480 0 -480
+71,NFSv3-rx,NFSv3-rx,32,1,adverse,0,0,0,18,1,1,busy=29620 p95_0=40 gap_0=1130 p95_1=40 gap_1=1130,R0 T0 R1 T1 R_both T_both,,29620,0,0 0 0 0 0
+77,NFSv3-rx,NFSv3-rx,32,0,benefit,0,0,0,18,0,1,gap_0=400 gap_1=400,R0 T0 R1 T1 T_both,,-20390,-10,-16810 -4270
+82,NFSv3-tx,NFSv3-tx,2,0,adverse,0,0,0,18,1,1,busy=3380,R0 T0 R1 T1 R_both T_both,,3380,0,-480
+87,NFSv3-tx,NFSv3-tx,2,1,adverse,0,0,0,18,1,1,busy=3380,R0 T0 R1 T1 R_both T_both,,3380,0,-480
+91,NFSv3-tx,NFSv3-tx,32,0,sparse,0,0,0,18,1,1,peer95=125 peer_max=125,R0 T0 R1 T1 R_both,R0 R_both,-4140,125,320 0
+92,NFSv3-tx,NFSv3-tx,32,0,adverse,0,0,0,18,1,1,busy=3380 peer95=510 peer_max=510,R0 T0 R1 T1 R_both T_both,,3380,510,-480 480 0
+93,NFSv3-tx,NFSv3-tx,32,0,no_tx,0,0,0,18,1,1,peer95=125 peer_max=125,R0 R1 R_both,R0 R_both,-3600,125,320 0
+97,NFSv3-tx,NFSv3-tx,32,1,adverse,0,0,0,18,1,1,busy=3380,R0 T0 R1 T1 R_both T_both,,3380,0,-480
+107,HTTP-tx,NFSv3-rx,2,0,sparse,0,0,0,18,1,1,p95_1=60,R1 R_both,R1 R_both,-19060,0,0
+108,HTTP-tx,NFSv3-rx,2,0,adverse,0,0,0,18,1,1,busy=16260 p95_1=520 gap_1=650,R0 R1 R_both,,16260,0,-480 0 -480
+109,HTTP-tx,NFSv3-rx,2,0,no_tx,0,0,0,18,1,1,p95_1=60,R1 R_both,R1 R_both,-18200,0,0
+113,HTTP-tx,NFSv3-rx,2,1,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=1130,R0 R1 R_both,,16260,0,-480 0 0
+117,HTTP-tx,NFSv3-rx,32,0,sparse,0,0,0,18,1,1,p95_1=60,R1 R_both,R1 R_both,-19060,0,0
+118,HTTP-tx,NFSv3-rx,32,0,adverse,0,0,0,18,1,1,busy=16260 p95_1=520 gap_1=650,R0 R1 R_both,,16260,0,-480 0 -480
+119,HTTP-tx,NFSv3-rx,32,0,no_tx,0,0,0,18,1,1,p95_1=60,R1 R_both,R1 R_both,-18200,0,0
+123,HTTP-tx,NFSv3-rx,32,1,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=1145,R0 T0 R1 T1 R_both T_both,,16260,0,-480 0 0
+128,HTTP-tx,NFSv3-rx,32,0,benefit,0,0,0,8,1,1,p95_1=60,R0 R1 R_both,R0 R1 R_both,-22720,0,0
+134,SMB3-S1-tx,HTTPS-tx,2,0,adverse,0,0,0,18,1,1,busy=4130,R0 T0 R1 R_both,,4130,0,-480
+139,SMB3-S1-tx,HTTPS-tx,2,1,adverse,0,0,0,18,1,1,busy=4130 end=20,R0 T0 R1 R_both,,4130,0,-480 0
+144,SMB3-S1-tx,HTTPS-tx,32,0,adverse,0,0,0,18,1,1,busy=4130 peer95=20 peer_max=20 end=40 p95_0=20 gap_0=20,R0 T0 R1 R_both,,4130,20,-480 0 0 0 0 0
+148,SMB3-S1-tx,HTTPS-tx,32,1,sparse,0,0,0,18,1,1,peer_max=190 p95_0=190 gap_1=320,R0 T0 R1 T1 R_both T_both,T0 R1 R_both T_both,-5470,190,320 320 320
+149,SMB3-S1-tx,HTTPS-tx,32,1,adverse,0,0,0,18,1,1,busy=4130 peer95=20 peer_max=500 end=40 p95_0=500 gap_0=20 p95_1=20 gap_1=480,R0 T0 R1 T1 R_both T_both,,4130,500,-480 0 480 0 480 0 0 480
+159,DLNA-tx,aMule-rx,2,0,sparse,0,0,0,18,1,1,p95_1=60,R1 R_both,R1 R_both,-19060,0,0
+160,DLNA-tx,aMule-rx,2,0,adverse,0,0,0,18,1,1,busy=16260 p95_1=520 gap_1=650,R0 R1 R_both,,16260,0,-480 0 -480
+161,DLNA-tx,aMule-rx,2,0,no_tx,0,0,0,18,1,1,p95_1=60,R1 R_both,R1 R_both,-18200,0,0
+165,DLNA-tx,aMule-rx,2,1,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=1130,R0 R1 R_both,,16260,0,-480 0 0
+169,DLNA-tx,aMule-rx,32,0,sparse,0,0,0,18,1,1,p95_1=60,R1 R_both,R1 R_both,-19060,0,0
+170,DLNA-tx,aMule-rx,32,0,adverse,0,0,0,18,1,1,busy=16260 p95_1=520 gap_1=650,R0 R1 R_both,,16260,0,-480 0 -480
+171,DLNA-tx,aMule-rx,32,0,no_tx,0,0,0,18,1,1,p95_1=60,R1 R_both,R1 R_both,-18200,0,0
+175,DLNA-tx,aMule-rx,32,1,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=1175,R0 T0 R1 R_both T_both,,16260,0,-480 0 0
+180,DLNA-tx,aMule-rx,32,0,benefit,0,0,0,8,1,1,p95_1=60,R0 R1 R_both,R0 R1 R_both,-22720,0,0
+186,rTorrent-tx,SFTP-rx,2,0,adverse,0,0,0,18,1,1,busy=17040 p95_1=20 gap_1=1150,R0 R1 R_both,,17040,0,-480 0 0
+189,rTorrent-tx,SFTP-rx,2,1,benefit,0,0,0,18,1,1,end=145,R1 T1 T_both,R1 T1 T_both,-23280,0,320
+190,rTorrent-tx,SFTP-rx,2,1,sparse,0,0,0,18,1,1,end=145,T0 R1 T1 R_both T_both,T0 R1 T1 R_both T_both,-20160,0,320
+191,rTorrent-tx,SFTP-rx,2,1,adverse,0,0,0,18,1,1,busy=17520 end=515 p95_1=20 gap_1=1150,R0 T0 R1 T1 R_both T_both,,17520,0,0 480 0 0
+194,rTorrent-tx,SFTP-rx,32,0,benefit,0,0,0,18,1,1,peer_max=145,R0 R1 R_both,R0,-23600,145,0
+195,rTorrent-tx,SFTP-rx,32,0,sparse,0,0,0,18,1,1,peer95=190 peer_max=190 p95_0=60,R0 R1 R_both,R_both,-20480,190,0 0 0
+196,rTorrent-tx,SFTP-rx,32,0,adverse,0,0,0,18,1,1,busy=17040 peer95=500 peer_max=500 end=60 p95_0=520 gap_0=256 p95_1=256 gap_1=1130,R0 R1 R_both T_both,,17040,500,-480 -216 -216 0 -216 -480 216 0
+197,rTorrent-tx,SFTP-rx,32,0,no_tx,0,0,0,18,1,1,peer95=190 peer_max=190 p95_0=60,R0 R_both,R0 R_both,-19440,190,0 0 0
+199,rTorrent-tx,SFTP-rx,32,1,benefit,0,0,0,18,1,1,end=145 gap_1=625,R0 R1 T1 R_both T_both,,-23280,-1075,320 0
+200,rTorrent-tx,SFTP-rx,32,1,sparse,0,0,0,18,1,1,end=145 gap_1=580,R0 T0 R1 T1 R_both T_both,R_both,-20160,-986,320 0
+201,rTorrent-tx,SFTP-rx,32,1,adverse,0,0,0,18,1,1,busy=17520 peer95=1225 peer_max=1225 end=515 p95_0=1210 gap_0=730 p95_1=730 gap_1=440,R0 T0 R1 T1 R_both T_both,,17520,1225,0 -479 -479 480 1 -480 0 0
+202,rTorrent-tx,SFTP-rx,32,1,no_tx,0,0,0,18,1,1,gap_1=580,R0 R1 R_both,R_both,-19440,-985,0
+203,rTorrent-tx,SFTP-rx,32,0,benefit,32,0,0,18,1,1,peer_max=145,R0 R1 R_both,R0,-24240,145,0
+205,rTorrent-tx,SFTP-rx,32,0,benefit,0,0,1000000,18,1,1,gap_0=15,R1 R_both,,-23600,-855,-320
+206,rTorrent-tx,SFTP-rx,32,0,benefit,0,0,0,8,1,1,peer_max=145,R0 R1 R_both,R0,-25360,145,0
+207,rTorrent-tx,SFTP-rx,32,0,benefit,0,0,0,18,0,1,gap_1=900,R1 T1 R_both T_both,,-39440,-1605,-320
+212,SMB3-clear-tx,NFSv3-rx,2,0,adverse,0,0,0,18,1,1,busy=16260 p95_1=65 gap_1=630,R0 T0 R1 R_both T_both,,16260,0,-480 15 -480
+217,SMB3-clear-tx,NFSv3-rx,2,1,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=1130,R0 R1 R_both,,16260,0,-480 0 0
+222,SMB3-clear-tx,NFSv3-rx,32,0,adverse,0,0,0,18,1,1,busy=16260 p95_1=65 gap_1=630,R0 T0 R1 R_both T_both,,16260,0,-480 15 -480
+227,SMB3-clear-tx,NFSv3-rx,32,1,adverse,0,0,0,18,1,1,busy=16260 p95_1=40 gap_1=1130,R0 R1 R_both,,16260,0,-480 0 0
+233,SMB3-clear-tx,NFSv3-rx,32,0,benefit,0,0,0,18,0,1,gap_1=425,R0 T0 T1 R_both T_both,R0,-43400,0,0
+237,NFSv3-rx,HTTP-tx,2,0,sparse,0,0,0,18,1,1,p95_0=60,R0 R_both,R0 R_both,-19060,0,0
+238,NFSv3-rx,HTTP-tx,2,0,adverse,0,0,0,18,1,1,busy=16260 p95_0=520 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+239,NFSv3-rx,HTTP-tx,2,0,no_tx,0,0,0,18,1,1,p95_0=60,R0 R_both,R0 R_both,-18200,0,0
+243,NFSv3-rx,HTTP-tx,2,1,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=1130,R0 R1 R_both,,16260,0,-480 0 0
+247,NFSv3-rx,HTTP-tx,32,0,sparse,0,0,0,18,1,1,p95_0=60,R0 R_both,R0 R_both,-19060,0,0
+248,NFSv3-rx,HTTP-tx,32,0,adverse,0,0,0,18,1,1,busy=16260 p95_0=520 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+249,NFSv3-rx,HTTP-tx,32,0,no_tx,0,0,0,18,1,1,p95_0=60,R0 R_both,R0 R_both,-18200,0,0
+253,NFSv3-rx,HTTP-tx,32,1,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=1145,R0 T0 R1 T1 R_both T_both,,16260,0,-480 0 0
+258,NFSv3-rx,HTTP-tx,32,0,benefit,0,0,0,8,1,1,p95_0=60,R0 R1 R_both,R0 R1 R_both,-22720,0,0
+264,HTTPS-tx,SMB3-S1-tx,2,0,adverse,0,0,0,18,1,1,busy=4130,R0 R1 T1 R_both,,4130,0,-480
+269,HTTPS-tx,SMB3-S1-tx,2,1,adverse,0,0,0,18,1,1,busy=4130,R0 R1 T1 R_both,,4130,0,-480
+274,HTTPS-tx,SMB3-S1-tx,32,0,adverse,0,0,0,18,1,1,busy=4130 peer95=20 peer_max=20 end=40 p95_1=20 gap_1=20,R0 R1 T1 R_both,,4130,20,-480 0 0 0 0 0
+278,HTTPS-tx,SMB3-S1-tx,32,1,sparse,0,0,0,18,1,1,peer_max=190 gap_0=320 gap_1=320,R0 T0 T1 R_both,R0 T1 R_both,-5470,190,320 640 320
+279,HTTPS-tx,SMB3-S1-tx,32,1,adverse,0,0,0,18,1,1,busy=4130 peer95=20 peer_max=500 end=40 p95_0=20 gap_0=480 p95_1=20 gap_1=480,R0 T0 R1 T1 R_both,,4130,500,-480 0 480 0 0 960 0 480
+280,HTTPS-tx,SMB3-S1-tx,32,1,no_tx,0,0,0,18,1,1,peer_max=190 gap_0=320 gap_1=320,R0 R1 R_both,R0 R1 R_both,-4520,190,320 640 320
+289,aMule-rx,DLNA-tx,2,0,sparse,0,0,0,18,1,1,p95_0=60,R0 R_both,R0 R_both,-19060,0,0
+290,aMule-rx,DLNA-tx,2,0,adverse,0,0,0,18,1,1,busy=16260 p95_0=520 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+291,aMule-rx,DLNA-tx,2,0,no_tx,0,0,0,18,1,1,p95_0=60,R0 R_both,R0 R_both,-18200,0,0
+295,aMule-rx,DLNA-tx,2,1,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=1130,R0 R1 R_both,,16260,0,-480 0 0
+299,aMule-rx,DLNA-tx,32,0,sparse,0,0,0,18,1,1,p95_0=60,R0 R_both,R0 R_both,-19060,0,0
+300,aMule-rx,DLNA-tx,32,0,adverse,0,0,0,18,1,1,busy=16260 p95_0=520 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+301,aMule-rx,DLNA-tx,32,0,no_tx,0,0,0,18,1,1,p95_0=60,R0 R_both,R0 R_both,-18200,0,0
+305,aMule-rx,DLNA-tx,32,1,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=1175,R0 T0 R1 T1 R_both T_both,,16260,0,-480 0 0
+310,aMule-rx,DLNA-tx,32,0,benefit,0,0,0,8,1,1,p95_0=60,R0 R1 R_both,R0 R1 R_both,-22720,0,0
+316,SFTP-rx,rTorrent-tx,2,0,adverse,0,0,0,18,1,1,busy=17040 p95_0=20 gap_0=1150,R0 R1 R_both,,17040,0,-480 0 0
+321,SFTP-rx,rTorrent-tx,2,1,adverse,0,0,0,18,1,1,busy=17040 end=20 p95_0=20 gap_0=1150,R0 R1 R_both,,17040,0,-480 0 0 0
+324,SFTP-rx,rTorrent-tx,32,0,benefit,0,0,0,18,1,1,peer_max=145,R0 R1 R_both,R1,-23600,145,0
+325,SFTP-rx,rTorrent-tx,32,0,sparse,0,0,0,18,1,1,peer95=190 peer_max=190 p95_1=60,R0 R1 R_both,R_both,-20480,190,0 0 0
+326,SFTP-rx,rTorrent-tx,32,0,adverse,0,0,0,18,1,1,busy=17040 peer95=500 peer_max=500 end=60 p95_0=256 gap_0=1130 p95_1=520 gap_1=256,R0 R1 R_both T_both,,17040,500,-480 -216 -216 0 216 0 -216 -480
+327,SFTP-rx,rTorrent-tx,32,0,no_tx,0,0,0,18,1,1,peer95=190 peer_max=190 p95_1=60,R1 R_both,R1 R_both,-19440,190,0 0 0
+331,SFTP-rx,rTorrent-tx,32,1,adverse,0,0,0,18,1,1,busy=17040 peer95=1225 peer_max=1225 end=20 p95_0=730 gap_0=670 p95_1=1209 gap_1=730,R0 R1 T1 R_both T_both,,17040,1225,-480 -480 -480 0 0 0 0 -480
+333,SFTP-rx,rTorrent-tx,32,0,benefit,32,0,0,18,1,1,peer_max=145,R0 R1 R_both,R1,-24240,145,0
+335,SFTP-rx,rTorrent-tx,32,0,benefit,0,0,1000000,18,1,1,gap_1=15,R0 R_both,,-23600,-855,-320
+336,SFTP-rx,rTorrent-tx,32,0,benefit,0,0,0,8,1,1,peer_max=145,R0 R1 R_both,R1,-25360,145,0
+337,SFTP-rx,rTorrent-tx,32,0,benefit,0,0,0,18,0,1,gap_0=900,R0 T0 R_both T_both,,-39440,-1605,-320
+342,NFSv3-rx,SMB3-clear-tx,2,0,adverse,0,0,0,18,1,1,busy=16260 p95_0=65 gap_0=630,R0 R1 T1 R_both T_both,,16260,0,-480 15 -480
+347,NFSv3-rx,SMB3-clear-tx,2,1,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+352,NFSv3-rx,SMB3-clear-tx,32,0,adverse,0,0,0,18,1,1,busy=16260 p95_0=65 gap_0=630,R0 R1 T1 R_both T_both,,16260,0,-480 15 -480
+357,NFSv3-rx,SMB3-clear-tx,32,1,adverse,0,0,0,18,1,1,busy=16260 p95_0=40 gap_0=650,R0 R1 R_both,,16260,0,-480 0 -480
+363,NFSv3-rx,SMB3-clear-tx,32,0,benefit,0,0,0,18,0,1,gap_0=425,T0 R1 T1 R_both T_both,R1,-43400,0,0
