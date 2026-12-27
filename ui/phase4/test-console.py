@@ -301,6 +301,49 @@ with sync_playwright() as pw:
         "document.querySelector('.bay-tower').textContent.includes('SATA')"
     )
     assert calls.count("/api/storage-layout") == before + 1
+    # Actual reducer output, including reversed MD roles. Never activate hardware.
+    sys.path.insert(0, str(Path("../../tools/dashboard-191/sata02").resolve()))
+    import led, test_led
+    receipt = led.review(test_led.fixture())
+    count = len(calls)
+    p.get_by_role("button", name="Identifica disco").click()
+    dialog = p.locator("dialog.identify")
+    def select_report(report):
+        dialog.locator("input").set_input_files(dict(
+            name="esito.json",mimeType="application/json",buffer=json.dumps(report).encode()))
+    select_report(dict(receipt, identities={"1":"f"*64,"2":"2"*64}))
+    p.wait_for_function("document.querySelector('.identify-status').textContent.includes('non valido')")
+    for invalid in [dict(receipt,port_to_green={1:1,2:1}),
+                    dict(receipt,pulses_cs=[[0,1],[9,20],[30,40]])]:
+        dialog.locator(".identify-status").evaluate("n=>n.textContent=''")
+        select_report(invalid)
+        p.wait_for_function("document.querySelector('.identify-status').textContent.includes('non valido')")
+    select_report(dict(receipt,port_to_green={1:4,2:3},nominal_order=False))
+    dialog.locator(".identify-status").filter(has_text="LED verde 4").wait_for()
+    p.keyboard.press("Escape")
+    p.get_by_role("button", name="Identifica disco").click()
+    select_report(receipt)
+    dialog.get_by_text("Riproduci sul frontale").click()
+    p.wait_for_selector('.identify rect[fill="#59ff96"]')
+    dialog.screenshot(path=out/"identify.png")
+    p.wait_for_function("document.querySelector('#guide-chassis-lcd').textContent.includes('SATA 2')")
+    p.wait_for_function("document.querySelector('#guide-chassis-lcd').textContent==='FINE REPLAY'")
+    assert not dialog.locator('rect[fill="#59ff96"]').count()
+    p.keyboard.press("Escape")
+    assert not dialog.count()
+    p.get_by_role("button",name="Verifica baie").click()
+    dialog.get_by_text("LED rossi",exact=True).click()
+    p.set_viewport_size(dict(width=320,height=844))
+    assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth")
+    dialog.screenshot(path=out/"empty.png")
+    dialog.get_by_text("Annota osservazioni").click()
+    for i in [3,4,1,2]:
+        dialog.get_by_text("Vano "+str(i)).click()
+    assert dialog.locator("li").count()==4
+    p.keyboard.press("Escape")
+    p.set_viewport_size(dict(width=1440,height=960))
+    assert len(calls)==count
+    summary["identification"] = dict(physical=False, extra_calls=0, red_notes=4, wrong_disk_rejected=True)
     p.click(".bar .brand")
     p.wait_for_selector("#chassis a[data-smart-id]")
     p.click("#chassis a:nth-of-type(2)")

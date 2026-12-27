@@ -478,3 +478,15 @@
 .layout-unavailable dl > div { background:var(--rail); padding:14px; border-radius:12px; }
 .layout-unavailable dd { margin:5px 0 0; color:var(--muted); }
 #layout-compatibility { margin-block:16px; }
+
+dialog.identify { width:min(94vw,32rem); border-radius:1.35rem; }
+.identify svg { display:block; width:min(100%,18rem); margin:.7rem auto; }
+.identify .button { border-radius:2rem; }
+.identify [aria-pressed=true] { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 15%,var(--panel)); }
+.identify p { margin:.6rem 0; line-height:1.45; }
+.identify-status { font-weight:650; }
+.identify-panel { margin-top:.8rem; border-top:1px solid var(--line); font-size:.94rem; }
+.identify-panel ol { padding:0; list-style:none; font-variant-numeric:tabular-nums; }
+.identify-panel li { padding:.28rem 0; }
+.identify rect[fill="#59ff96"] { filter:drop-shadow(0 0 5px #59ff96); }
+.identify-panel small { display:block; margin-bottom:.75rem; }

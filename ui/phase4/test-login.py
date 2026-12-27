@@ -130,7 +130,9 @@ def exercise(driver, url):
 
     try:
         while_session_pending(lambda: navigate("#accounts"))
-        eventually(lambda: run("return location.pathname === '/login.html' && location.hash === '#accounts'"))
+        # A redirect can commit the URL before the deferred login script runs.
+        eventually(lambda: run("return location.pathname === '/login.html' && location.hash === '#accounts' && "
+                               "document.readyState === 'complete' && document.querySelector('#login-fields')?.disabled === false"))
         assert run("return document.querySelector('#login-fields').checkVisibility() && "
                    "document.querySelector('#login-report').textContent === ''")
         login("wrong-password")

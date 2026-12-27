@@ -985,8 +985,7 @@ function resourceSlots(disks, reportsByBay) {
 }
 
 // Orthographic projection. Roof and right side share the same depth vector (62, -37).
-function chassis() {
-  const box = document.querySelector("#chassis");
+function chassis(box = document.querySelector("#chassis")) {
   const svg = (parent, tag, attrs, value) => {
     const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);

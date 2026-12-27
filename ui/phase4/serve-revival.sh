@@ -19,6 +19,9 @@ exec bwrap --die-with-parent --new-session --unshare-all --unshare-user \
     --ro-bind "$here/dashboard-assets.js" /app/phase4/dashboard-assets.js \
     --ro-bind "$here/observer.html" /app/phase4/observer.html \
     --ro-bind "$here/observer.js" /app/phase4/observer.js \
+    --ro-bind "$here/diagnostic-report.js" /app/phase4/diagnostic-report.js \
+    --ro-bind "$here/storage-smart.js" /app/phase4/storage-smart.js \
+    --ro-bind "$here/storage-identify.js" /app/phase4/storage-identify.js \
     --ro-bind "$here/view-storage-maintenance.js" /app/phase4/view-storage-maintenance.js \
     --ro-bind "$here/view-storage-recovery.js" /app/phase4/view-storage-recovery.js \
     --ro-bind "$here/settings.css" /app/phase4/settings.css \

@@ -689,6 +689,8 @@ function manageButton(group) {
 
 function bayActionsForDisk(disk) {
   const actions = element("div", undefined, "bay-actions");
+  if (administrator && disk.stable)
+    actions.append(bayButton("Identifica disco", () => openIdentification(disk)));
   if (disk.smartId && disk.stable) {
     actions.append(bayButton("SMART", () => showBaySmart(disk,false)));
     if (disk.history) actions.append(bayButton("Storico SMART", () => showBaySmart(disk,true)));
@@ -803,6 +805,8 @@ function updateBaySelection() {
 
 function showStorageBays(sample = latestSample) {
   if (currentRoute?.view !== "storage" || currentRoute.page !== "volumes") return;
+  identifyGuide.hidden = !administrator;
+  checkIdentification();
   const host = document.querySelector("#storage-bays-volumes");
   if (bayWorkspace.parentElement !== host) host.append(bayWorkspace);
   observedStorage(sample);

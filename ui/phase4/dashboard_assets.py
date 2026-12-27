@@ -121,6 +121,7 @@ def static_asset(path):
         contents += b"\n" + (HERE / "diagnostic-report.js").read_bytes()
     if path.name == "view-storage-recovery.js":
         contents += b"\n{\n" + (HERE / "storage-smart.js").read_bytes() + b"}\n"
+        contents += b"\n" + (HERE / "storage-identify.js").read_bytes()
     return contents
 
 
