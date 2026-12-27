@@ -1,0 +1,91 @@
+{
+  "exclusions": "Only selected poll slots. Count operations within scope, no identity attribution. No hardware precision estimate.",
+  "fixture_assertions": {
+    "opportunities": 19,
+    "opportunity_bulk": 17,
+    "shortfall": 18,
+    "shortfall_bulk": 17,
+    "valid_refill_turns": 23
+  },
+  "linked": false,
+  "objects": {
+    "header_sha256": "2fd9e99f038ec657dc581b23e383afe364d285e6830f94ee9639ed9272950f0e",
+    "mv643xx_eth.c": {
+      "baseline": {
+        "bss_B": 95808,
+        "data_B": 331,
+        "frames_B": {
+          "t0_poll_body": 112
+        },
+        "object_B": 54616,
+        "object_sha256": "b35bb74bf6527d2b70b0184b096425360e21f3d6918d191790eb44897651da05",
+        "source_sha256": "0e052cbe9cb5cef073ba98f3fb8c7ba03979040399ed58e770238565415b5ed0",
+        "text_B": 34975
+      },
+      "probe": {
+        "bss_B": 96576,
+        "data_B": 351,
+        "frames_B": {
+          "t0_poll_body": 112
+        },
+        "object_B": 56124,
+        "object_sha256": "b482dcd199ed0f500c60bf03be40a46b7c1ec866b05e24222f4ab83f9f83ed93",
+        "source_sha256": "a6560be8696a74b1f26f78adfa49b77715a10b2a806d9b1a16b52cee192933f5",
+        "text_B": 36002
+      }
+    },
+    "skbuff.c": {
+      "baseline": {
+        "bss_B": 0,
+        "data_B": 1079,
+        "frames_B": {
+          "napi_consume_skb": 24,
+          "napi_skb_cache_get": 24
+        },
+        "object_B": 83276,
+        "object_sha256": "8600a9a61ffdb31bd539edc0c29ccba1bed2b64254abb025b46e60ed768a0573",
+        "source_sha256": "3c9d9048d66ca045bb58221ecedce096650f7fe73d2a3197dd5dc655b27ebbaa",
+        "text_B": 47639
+      },
+      "probe": {
+        "bss_B": 32,
+        "data_B": 1079,
+        "frames_B": {
+          "cache90_enter": 24,
+          "cache90_leave": 16,
+          "napi_consume_skb": 24,
+          "napi_skb_cache_get": 32
+        },
+        "object_B": 84884,
+        "object_sha256": "2d2e429c8a0dbdce679cee99af6671e910b89dbf5b960c1e52604ba37b629dde",
+        "source_sha256": "ce69bbcf55835e70dc8324c508886d22ed7cc2fa05ef6be416acf1492efbd0ec",
+        "text_B": 48811
+      }
+    }
+  },
+  "physical": false,
+  "replays": [
+    {
+      "align": 0,
+      "arch": "host",
+      "output": "8 modes x OFF/ON PASS"
+    },
+    {
+      "align": 0,
+      "arch": "arm926",
+      "output": "8 modes x OFF/ON PASS"
+    },
+    {
+      "align": 16,
+      "arch": "host",
+      "output": "8 modes x OFF/ON PASS"
+    },
+    {
+      "align": 16,
+      "arch": "arm926",
+      "output": "8 modes x OFF/ON PASS"
+    }
+  ],
+  "schema": "cache90-v2",
+  "scope": "ARM926 QEMU user and host ASan/UBSan, extracted kernel functions and mocked allocator, IRQ, lock and DMA. No timing."
+}

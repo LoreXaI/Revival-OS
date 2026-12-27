@@ -1,6 +1,6 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
-**Selezione 89 congelata per la qualifica.** [Ablazione e decisioni](#quali-patch-resistono-alla-prova-di-ablazione) · [Turno fisico proposto](#quali-prove-possono-cambiare-la-decisione). Nessuna promozione.
+**Selezione statica 89 confermata.** [Cache, prezzi e verifiche dinamiche](#r1-e-riciclo-tx-richiedono-una-scelta-adattiva) · [Ablazione e decisioni](#quali-patch-resistono-alla-prova-di-ablazione) · [Turno fisico proposto](#quali-prove-possono-cambiare-la-decisione). Nessuna promozione.
 
 [Collaudi](index.md) · [Registro dei 38 obiettivi](eth06-coverage.md) · [Dossier e allegati](eth06.md#quali-patch-meritano-la-qualifica-f6) · [MEM-03](mem03-close.md)
 
@@ -314,6 +314,135 @@ La priorità combina beneficio osservabile al client, CPU, latenza, rischi di co
 **Da accantonare per ora.** 1.920 KiB perde sul costo e sulle pause predefinite rispetto a 2 MiB. 256 KiB rimane un [controllo di granularità](evidence/eth06/turn84-v1/read-256.patch) con 196 READ e 4.704 chiamate. Attendere un costo residuo dimostrato prima di R1B, Page Pool o mapping persistente. Nessuna modifica preventiva a TSO, GRO, ACK, timer, code, priorità o budget. Gli 11 completamenti negati su 13.216 tentativi nel turno 85 documentano la presenza del caso, senza attribuzione a una causa specifica. La priorità del riarmo deriva dal contratto NAPI.
 
 Il criterio per promuovere SMB è un beneficio di continuità ripetibile rispetto a 8 MiB senza degradare integrità, CPU totale, banda sostenuta o convivenza. Una regressione o un confronto inconcludente lascia il riferimento invariato. Il ramo sperimentale contiene il modello e le prove. La decisione di integrazione resta F6.2.
+
+## R1 e riciclo TX richiedono una scelta adattiva?
+
+**Per il turno 89 manteniamo i selettori statici per porta.** Il conteggio delle teste disponibili predice quando occorre rifornire la cache nel modello. Non basta per scegliere il percorso con minore costo. Restano separati la correttezza del riarmo NAPI, il costo delle teste SKB e la disponibilità dei frammenti dati. Questa analisi 90 usa solo il laboratorio offline, conserva i 38 obiettivi e lascia invariati kernel 89, previsioni, campioni riservati e candidata.
+
+### Quanto contano le differenze fra le configurazioni incrociate?
+
+Le cifre indicano riarmo, R1 RX e riciclo TX. GE0 precede GE1. Sono le medesime 364 posizioni simultanee per revisione della [matrice 89](#quali-patch-resistono-alla-prova-di-ablazione). La revisione precedente contiene 336 ingressi distinti. Si confrontano 512 KiB per porta contro `000/000`. Basta una misura peggiore per registrare uno scarto, anche se la CPU migliora.
+
+| Coppia | Prima, meglio / pari / peggio | Dopo, meglio / pari / peggio | Inversioni di giudizio esclusi pareggi |
+|---|---:|---:|---:|
+| `101/110` | 185 / 56 / 123 | 213 / 56 / 95 | 60 |
+| `110/101` | 187 / 56 / 121 | 212 / 56 / 96 | 59 |
+
+Entrambe sono in frontiera 90 volte su 364 dopo la revisione considerando 64 coppie. Rispetto alle stesse assegnazioni senza riarmo migliorano in 28 casi MISSED forzati e pareggiano in 336. Il segnale utile al riarmo è il risultato effettivo del completamento.
+
+**Ampiezza dopo la revisione in µs**, mediana / p95 / massimo delle sole differenze del segno indicato. Il p95 nella riga latenza è già una misura per scenario. Il p95 nella cella descrive la distribuzione degli scarti fra scenari. Il [CSV delle ampiezze](evidence/eth06/adaptive-90-v1/magnitudes.csv) contiene anche numerosità, controlli, massimi e revisione precedente. Le [distribuzioni complete](evidence/eth06/adaptive-90-v1/tails.json) riportano percentuali, soglie e identificativi.
+
+| Metrica | Vantaggio 101/110 | Costo 101/110 | Vantaggio 110/101 | Costo 110/101 |
+|---|---:|---:|---:|---:|
+| CPU | 4,28 / 18,76 / 38,24 | 2,68 / 14,84 / 22,60 | 4,28 / 18,76 / 38,24 | 2,68 / 14,84 / 22,60 |
+| Fine drenaggio | 0,195 / 0,305 / 0,305 | 0,04 / 0,19 / 0,19 | 0,26 / 0,305 / 0,305 | 0,04 / 0,19 / 0,19 |
+| Servizio p95 | 0,755 / 2,03 / 2,03 | 0,19 / 1,88 / 1,88 | 0,455 / 2,03 / 2,03 | 0,189 / 1,88 / 1,88 |
+| Servizio massimo | 0,435 / 2,03 / 2,03 | 0,19 / 1,88 / 1,88 | 0,43 / 2,03 / 2,03 | 0,19 / 1,88 / 1,88 |
+| Latenza p95 GE0 | 0,175 / 2,03 / 2,03 | 0,04 / 1,19 / 1,19 | 0,26 / 2,03 / 2,03 | 0,04 / 0,19 / 0,805 |
+| Latenza p95 GE1 | 0,26 / 2,03 / 2,03 | 0,04 / 0,19 / 0,805 | 0,175 / 2,03 / 2,03 | 0,04 / 1,189 / 1,189 |
+| Pausa GE0 | 0,22 / 1,066 / 1,52 | 0,175 / 1,19 / 1,19 | 0,465 / 18,335 / 18,335 | 1,13 / 1,15 / 8,47 |
+| Pausa GE1 | 0,465 / 18,335 / 18,335 | 1,13 / 1,15 / 1,15 | 0,855 / 1,85 / 1,85 | 0,175 / 1,13 / 1,13 |
+
+Ciascuna coppia peggiora almeno una metrica di servizio in 25 casi di almeno 1 µs, nessuna arriva a 10 µs. Prima della revisione una per coppia superava 10 µs. Il massimo attuale, 8,47 µs sulla pausa GE0 del caso 77, si aggiunge a 1.479,257 µs. In 10 casi per coppia un beneficio supera 10 µs. Sono soglie di lettura, senza valore di SLA. Questi scarti restano piccoli rispetto alle pause applicative nell'ordine dei millisecondi, mentre 1,88 µs merita attenzione su un lavoro sintetico di 25 µs. Restano aperti SMB lungo, concorrenza reale e caso Windows.
+
+### Quanto dipendono i 103 scarti dai costi presunti?
+
+[Profili, confronti appaiati e casi singoli](evidence/eth06/adaptive-90-v1/prices.json). Confronto di `111/111` con `000/000`. Per separare i coefficienti dall'idoneità delle teste TX si usano le stesse 56 geometrie coperte da ciascun profilo. Le altre 84 sensibilità non hanno tutti i controlli.
+
+| Profilo | Scarti precedenti / casi | Scarti attuali / casi | Su 56 comuni, prima → dopo |
+|---|---:|---:|---:|
+| adverse | 56 / 56 | 56 / 56 | 56 → 56 |
+| sparse | 13 / 56 | 15 / 56 | 13 → 15 |
+| benefit | 24 / 126 | 19 / 126 | 9 → 4 |
+| no_tx | 17 / 56 | 13 / 56 | 17 → 13 |
+| neutral | 1 / 70 | 0 / 70 | 0 → 0 |
+
+In 41 geometrie il solo profilo avverso produce lo scarto. Passando da adverse a sparse cambia il costo a parità di una testa idonea ogni quattro. Spariscono 41 scarti e ne restano 15. Da sparse a benefit cambiano solo le teste idonee. Ne spariscono altri 11. Tre geometrie peggiorano con tutti i profili non neutri, sempre rTorrent TX con SFTP RX a 32+32 MiB/s. Nelle 84 sensibilità i 15 scarti aggiuntivi di benefit si distribuiscono fra limite TSO 8 (6), ACK frequenti (5), cache iniziale (2) e blocco iniziale (2).
+
+I 56 casi adverse aumentano il tempo CPU di 16,26 / 29,62 / 29,62 µs per mediana, p95 e massimo. In 24 peggiora un servizio di almeno 1 µs. Nei restanti 47 scarti della matrice la CPU scende e l'aumento massimo sui servizi è 0,9 µs. Le frequenze descrivono la scelta delle condizioni sintetiche.
+
+### Quanta CPU potrebbe risparmiare una scelta perfetta?
+
+[Limiti teorici e tutti i confronti che cambiano solo R1](evidence/eth06/adaptive-90-v1/static.json). Con riarmo attivo fisso si sceglie una delle 16 combinazioni RX/TX per finestra, conoscendo l'esito e a costo decisionale zero. Per ciascun criterio il riferimento è la statica con minore tempo CPU totale ammessa in ogni caso. Il limite vale per la scelta iniziale. Una decisione dentro il poll richiede una verifica propria.
+
+| Obiettivo | Prima | Dopo | Statica di confronto dopo |
+|---|---:|---:|---|
+| R1 con TX spento | 0,07146% | 0,04281% | 110/110 |
+| R1 con TX attivo | 0,06666% | 0,04158% | 111/111 |
+| RX e TX congiunti | 0,06975% | 0,04213% | 111/111 |
+| Congiunti senza alcun aumento sulle altre sette metriche rispetto a 100/100 | 0,35613% | 0,21618% | 100/100 |
+
+Il limite CPU attuale è 2.260 ns per MiB, mediana 0, p95 16.260 e massimo 29.620 ns. Tutto il margine è concentrato nelle 56 righe adverse. Nascondendo solo il profilo di prezzo e idoneità, anche conoscendo in anticipo gli altri assi, il vantaggio medio della selezione iniziale sulla CPU diventa zero. A profilo fisso la migliore statica eguaglia il minimo per finestra in tutti e cinque i profili. Con vincolo stretto di continuità il margine a profilo nascosto rimane 5.069 ns per MiB. Le 60 righe isolate della revisione attuale danno 0,065% per porta prima di nascondere il profilo, zero dopo.
+
+Sui 23.296 confronti per revisione che cambiano unicamente il bit RX di una porta, compresi i due riarmi asimmetrici, 15.168 migliorano la CPU dopo la revisione e 12.348 la migliorano senza altri peggioramenti. Prima erano 14.224 e 10.792. Il guadagno CPU da solo non seleziona la politica del prodotto.
+
+### Quando serve conoscere la cache delle teste?
+
+Le [sequenze dinamiche](evidence/eth06/adaptive-90-v1/dynamic.json) aggiungono soltanto l'informazione assente dalle celle statiche. Sono 14 coppie orientate di servizi per cinque profili di costo, due revisioni e quattro passi collegati. Prima 2 e poi 32 MiB/s per porta a fase allineata. Poi si scambiano virtualmente le porte, con fase sfalsata a 32 e infine a 2 MiB/s. Si drenano le code fra passi, conservando occupazione, stime e decisioni. Prima del terzo passo si simula l'esaurimento della cache da parte di altri consumatori. Questo caso non esercita un OOM reale. I controlli a cache vuota devono riprodurre le celle 89.
+
+Al refill la domanda è limitata da buchi, credito residuo e 16 descrittori. Prima del reclaim si conosce il limite di 16 descrittori, mentre le teste effettivamente restituite dipendono anche da riferimenti, errori e fclone. Sono esclusi dalle decisioni identità del servizio, prezzi sintetici, attività futura e attributi successivi al rilascio. Il predittore locale aggiorna la stima con i consumi e i prelievi della propria porta. Quello coordinato usa entrambi i flussi in ordine di esecuzione. Entrambi ipotizzano eleggibilità TX completa. Nel modello l'occupazione esatta è disponibile direttamente.
+
+| Previsione di almeno un rifornimento nel giro RX | Veri positivi / 6.044 | Falsi positivi | Richiamo prima → dopo |
+|---|---:|---:|---:|
+| Cache inizialmente vuota | 930 | 0 | 12,1% → 15,4% |
+| Stima locale inferiore alla domanda | 4.178 | 1.422 | 41,3% → 69,1% |
+| Stima coordinata inferiore alla domanda | 4.704 | 876 | 59,7% → 77,8% |
+| Occupazione esatta inferiore alla domanda | 6.044 | 0 | 100% → 100% |
+
+Il controllo `111/111` dopo la revisione conta 16.245 giri RX e 26.560 TX. Il risultato perfetto è conseguenza della simulazione di lotti riusciti, senza altre operazioni nel giro. Non stima l'accuratezza reale. Nessuno scarico TX in questo controllo, quindi sensibilità TX indeterminata. La fixture di esaurimento e scarico verifica separatamente il percorso.
+
+**Tempo CPU aggiuntivo medio in ns per MiB rispetto a 111/111** dopo la revisione. Il costo decisionale ipotetico si applica al giro interessato. Le prime quattro regole abilitano R1 se il lotto entra nella cache e consentono TX se 16 depositi non raggiungono 64. L'isteresi aggiunge otto teste di margine per l'attivazione. Le ultime due mantengono TX attivo. Cinque richieste compensano 320 ns a 65 ns per utilizzo nel profilo favorevole. La soglia resta uguale anche nei profili sfavorevoli.
+
+| Regola | 0 ns | 10 ns | 40 ns |
+|---|---:|---:|---:|
+| Stima locale | +6.040 | +7.569 | +12.155 |
+| Stima coordinata | +6.027 | +7.555 | +12.142 |
+| Occupazione esatta | +6.480 | +8.009 | +12.595 |
+| Occupazione con isteresi | +6.551 | +8.079 | +12.666 |
+| Solo domanda RX almeno cinque | +1.622 | +2.202 | +3.943 |
+| Domanda RX almeno cinque oppure teste sufficienti | +554 | +1.134 | +2.875 |
+
+L'isteresi riduce i cambi da 4.078 a 816, incluse le prime attivazioni. La regola migliore a costo zero risparmia CPU in 56 passi su 280, in 34 senza peggiorare i servizi. Anche in quel confronto il costo medio aumenta in ciascuna delle sei famiglie di protocolli escluse a turno dalla selezione offline della regola. Gli abbinamenti inversi rimangono nello stesso gruppo. Togliendo a turno un profilo di prezzo, solo sul caso avverso escluso la regola ottiene un risparmio medio a costo zero. È una prova di sensibilità interna. Le politiche sono sei regole piccole e sei controlli statici sulle sequenze, mentre la scelta per finestra sopra usa tutte le 16 configurazioni.
+
+**Decisione.** Nessuna regola provata giustifica un ramo adattivo permanente. Non avviamo SCHED-01. Il [prototipo cache90-v2](evidence/eth06/adaptive-90-v1/cache.json) resta separato. Legge il conteggio nativo per CPU sotto `local_lock_nested_bh` ai bordi dei giri campionati T0, senza trattenere il lock durante allocazione o rilascio. Misura prelievi, depositi, tentativi e fallimenti di rifornimento, scarichi e scarti nei punti effettivi del core. Il saldo da solo sarebbe ambiguo. Un prelievo da vuoto può lasciare 15 teste, un deposito a 63 può lasciarne 32. Le operazioni annidate nel contesto possono contribuire, senza prova dell'identità di un oggetto passato fra porte.
+
+La fixture controllata produce 19 opportunità R1 su 23 giri, 18 carenze previste e 17 tentativi di rifornimento. Un errore introdotto prima del prelievo produce un falso positivo. Gli oggetti ARM aggiungono complessivamente 2.199 B di codice, 20 B di dati e 800 B di BSS. Il frame del getter passa da 24 a 32 B. Il costo residuo dei rami globali anche a T0 spento rimane ignoto. Compilazione e quattro replay host e ARM926 in QEMU user superati. Nessun collegamento o installazione di questo prototipo.
+
+### I frammenti dati possono cambiare la graduatoria?
+
+**Sì, per alcune posizioni e per i singoli casi.** Nel poll ordinario H3 e R1 usano la stessa `napi_alloc_cache.page` della CPU. Il disassemblato ARM conferma le due chiamate a `__page_frag_alloc_align` con lo stesso oggetto. In hard IRQ o a IRQ disabilitati H3 può usare `netdev_alloc_cache`, fuori dal confronto. Nel driver a MTU 1500 la richiesta H3 è 1.536 + 32 B e quella R1 è 1.534 + 32 + 2 B. Con 256 B finali allineati risultano 1.824 B per frammento, oltre alla struttura SKB separata da 192 B. Mapping DMA invariato a 1.536 B. Si vedano Linux 6.12.119 `net/core/skbuff.c` righe 729–875, `mm/page_alloc.c` righe 4978–5099 e [MEM-01, confronto degli allocatori](https://github.com/LoreXaI/Revival-OS/blob/29214f170259a58575da8ffac3a038b355db3cd1/tools/kirkwood-sim/mem01/R1.md).
+
+Un blocco da 32 KiB contiene 17 frammenti, una pagina di ripiego da 4 KiB ne contiene due. Il riuso diretto richiede l'assenza di riferimenti esterni dopo aver tolto il bias e una pagina idonea. Con due ring FIFO pieni da 128 slot, le pagine appena assegnate restano referenziate. Nessun riuso diretto è stato osservato nel modello. I lotti da 16 teste e i blocchi da 17 frammenti hanno fasi indipendenti. La fine della vita dei dati può precedere o seguire quella di una testa.
+
+La [sensibilità sulle pagine](evidence/eth06/adaptive-90-v1/pages.json) usa le 364 condizioni attuali, tutti i 16 assetti a riarmo attivo e il controllo 000/000. Il calendario comune usa i prezzi ipotetici centrali MEM-01. Si sottraggono al costo distribuito 1.220 ns ogni 17 refill e 90 ns ogni 17 ricezioni. Si riaddebitano 1.220 ns per blocco nuovo di ordine 3 o 555 ns per pagina di ordine 0, e 90 ns all'ultimo rilascio. Il costo del tentativo di ordine 3 fallito rimane ignoto. Le due porte condividono cursore e riferimenti logici. Il modello non riproduce il vero allocatore, i cloni e la pressione del sistema.
+
+| Profilo dei dati | Scarti 111/111 | Rispetto ai 103 originari, nuovi / spariti | Scarti 101/110 e 110/101 | Massimo costo di servizio 111/111 |
+|---|---:|---:|---:|---:|
+| 89 distribuito | 103 | 0 / 0 | 95 e 96 | 1,780 µs |
+| Rilascio nel poll | 105 | 12 / 10 | 104 e 107 | 5,080 µs |
+| Dati al consumo, ACK nel poll | 104 | 12 / 11 | 113 e 114 | 3,931 µs |
+| Come sopra con fase iniziale spostata di otto frammenti | 99 | 8 / 12 | 100 e 112 | 2,636 µs |
+| Ripiego continuo su 4 KiB | 103 | 2 / 2 | 97 e 96 | 5,100 µs |
+
+A parità di scenario e di profilo, il numero di blocchi nuovi e quello degli ultimi rilasci coincidono fra le configurazioni. Cambia quando il core paga il costo. La prima posizione per CPU è sempre 111/111. Il rilascio nel poll inverte il secondo e il terzo posto fra 111/110 e 110/111. Il riarmo da solo conserva 28 miglioramenti e 336 parità. Il massimo margine CPU medio della scelta perfetta per finestra resta fra 0,0416% e 0,0436%. Per il banco manteniamo i due versi incrociati e il controllo contrario rTorrent con SFTP se necessario a decidere. Una sonda sulle pagine sarebbe utile solo se l'attribuzione dell'ordine dei rilasci cambiasse una decisione sulla finalista. Nessun turno NOR aggiuntivo.
+
+### Riproduzione delle riduzioni 90
+
+[Manifesto e ingressi](evidence/eth06/adaptive-90-v1/manifest.json) · [Impronte](evidence/eth06/adaptive-90-v1/SHA256SUMS.txt). Da QK-01, GRID contiene gli originali `cells.json` e `legacy.json` del laboratorio 89. In un clone senza archivio è possibile ricostruirli in una cartella nuova con i due comandi seguenti. Ometterli con gli ingressi già disponibili.
+
+```sh
+python3 -B -m eth06.f6_factor "$GRID" 10
+python3 -B -c 'from pathlib import Path; import sys; from eth06.f6_ablation import paired,pack; p=Path(sys.argv[1]); (p/"legacy.json").open("xb").write(pack(paired(p,10)[0]))' "$GRID"
+```
+
+Per replicare le sole estensioni usare WORK e REPORT nuovi. Con i due JSON di sequenza già conservati bastano le ultime due riduzioni. La compilazione ARM del prototipo richiede gli ingressi e la procedura di `eth06/f6_driver/cache90/README.md`.
+
+```sh
+python3 -B -m eth06.f6_dynamic90 "$GRID" "$WORK/decisions.json" 10
+python3 -B -m eth06.f6_pages90 "$GRID" "$WORK/pages.json" 10
+python3 -B -m eth06.f6_reduce90 "$GRID" "$WORK/decisions.json" "$REPORT"
+python3 -B -m eth06.f6_page_rank90 "$GRID" "$WORK/pages.json" "$REPORT"
+```
 
 ## Quali patch resistono alla prova di ablazione?
 

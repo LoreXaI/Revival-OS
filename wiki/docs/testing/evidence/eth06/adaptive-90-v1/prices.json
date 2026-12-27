@@ -1,0 +1,4510 @@
+{
+  "after": {
+    "all_profiles": {
+      "adverse": {
+        "cpu_gain_on_loss": 0,
+        "cpu_loss_ns": {
+          "first_max_id": 56,
+          "maximum": 29620,
+          "median": 16260.0,
+          "p95": 29620
+        },
+        "ids": [
+          4,
+          9,
+          14,
+          19,
+          30,
+          35,
+          40,
+          45,
+          56,
+          61,
+          66,
+          71,
+          82,
+          87,
+          92,
+          97,
+          108,
+          113,
+          118,
+          123,
+          134,
+          139,
+          144,
+          149,
+          160,
+          165,
+          170,
+          175,
+          186,
+          191,
+          196,
+          201,
+          212,
+          217,
+          222,
+          227,
+          238,
+          243,
+          248,
+          253,
+          264,
+          269,
+          274,
+          279,
+          290,
+          295,
+          300,
+          305,
+          316,
+          321,
+          326,
+          331,
+          342,
+          347,
+          352,
+          357
+        ],
+        "loss": 56,
+        "loss_counts": {
+          "busy": 56,
+          "end": 11,
+          "gap_0": 29,
+          "gap_1": 29,
+          "p95_0": 29,
+          "p95_1": 29,
+          "peer95": 9,
+          "peer_max": 9
+        },
+        "n": 56,
+        "pct": 100.0,
+        "service_loss_ge_ns": [
+          24,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 56,
+          "maximum": 1780,
+          "median": 650,
+          "p95": 1225
+        },
+        "tie": 0
+      },
+      "benefit": {
+        "cpu_gain_on_loss": 19,
+        "cpu_loss_ns": null,
+        "ids": [
+          77,
+          128,
+          180,
+          189,
+          194,
+          199,
+          203,
+          205,
+          206,
+          207,
+          233,
+          258,
+          310,
+          324,
+          333,
+          335,
+          336,
+          337,
+          363
+        ],
+        "loss": 19,
+        "loss_counts": {
+          "busy": 0,
+          "end": 2,
+          "gap_0": 4,
+          "gap_1": 5,
+          "p95_0": 2,
+          "p95_1": 2,
+          "peer95": 0,
+          "peer_max": 6
+        },
+        "n": 126,
+        "pct": 15.079365079365079,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 207,
+          "maximum": 900,
+          "median": 145.0,
+          "p95": 900
+        },
+        "tie": 0
+      },
+      "neutral": {
+        "cpu_gain_on_loss": 0,
+        "cpu_loss_ns": null,
+        "ids": [],
+        "loss": 0,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 0,
+          "gap_1": 0,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 70,
+        "pct": 0.0,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": null,
+        "tie": 56
+      },
+      "no_tx": {
+        "cpu_gain_on_loss": 13,
+        "cpu_loss_ns": null,
+        "ids": [
+          93,
+          109,
+          119,
+          161,
+          171,
+          197,
+          202,
+          239,
+          249,
+          280,
+          291,
+          301,
+          327
+        ],
+        "loss": 13,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 1,
+          "gap_1": 2,
+          "p95_0": 5,
+          "p95_1": 5,
+          "peer95": 3,
+          "peer_max": 4
+        },
+        "n": 56,
+        "pct": 23.214285714285715,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 202,
+          "maximum": 580,
+          "median": 60,
+          "p95": 580
+        },
+        "tie": 0
+      },
+      "sparse": {
+        "cpu_gain_on_loss": 15,
+        "cpu_loss_ns": null,
+        "ids": [
+          91,
+          107,
+          117,
+          148,
+          159,
+          169,
+          190,
+          195,
+          200,
+          237,
+          247,
+          278,
+          289,
+          299,
+          325
+        ],
+        "loss": 15,
+        "loss_counts": {
+          "busy": 0,
+          "end": 2,
+          "gap_0": 1,
+          "gap_1": 3,
+          "p95_0": 6,
+          "p95_1": 5,
+          "peer95": 3,
+          "peer_max": 5
+        },
+        "n": 56,
+        "pct": 26.785714285714285,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 200,
+          "maximum": 580,
+          "median": 60.0,
+          "p95": 580
+        },
+        "tie": 0
+      }
+    },
+    "geometry": [
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 4,
+          "benefit": 2,
+          "neutral": 1,
+          "no_tx": 5,
+          "sparse": 3
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 9,
+          "benefit": 7,
+          "neutral": 6,
+          "no_tx": 10,
+          "sparse": 8
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 14,
+          "benefit": 12,
+          "neutral": 11,
+          "no_tx": 15,
+          "sparse": 13
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 19,
+          "benefit": 17,
+          "neutral": 16,
+          "no_tx": 20,
+          "sparse": 18
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 30,
+          "benefit": 28,
+          "neutral": 27,
+          "no_tx": 31,
+          "sparse": 29
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 35,
+          "benefit": 33,
+          "neutral": 32,
+          "no_tx": 36,
+          "sparse": 34
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 40,
+          "benefit": 38,
+          "neutral": 37,
+          "no_tx": 41,
+          "sparse": 39
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 45,
+          "benefit": 43,
+          "neutral": 42,
+          "no_tx": 46,
+          "sparse": 44
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 56,
+          "benefit": 54,
+          "neutral": 53,
+          "no_tx": 57,
+          "sparse": 55
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 61,
+          "benefit": 59,
+          "neutral": 58,
+          "no_tx": 62,
+          "sparse": 60
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 66,
+          "benefit": 64,
+          "neutral": 63,
+          "no_tx": 67,
+          "sparse": 65
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 71,
+          "benefit": 69,
+          "neutral": 68,
+          "no_tx": 72,
+          "sparse": 70
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 82,
+          "benefit": 80,
+          "neutral": 79,
+          "no_tx": 83,
+          "sparse": 81
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 87,
+          "benefit": 85,
+          "neutral": 84,
+          "no_tx": 88,
+          "sparse": 86
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 92,
+          "benefit": 90,
+          "neutral": 89,
+          "no_tx": 93,
+          "sparse": 91
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 97,
+          "benefit": 95,
+          "neutral": 94,
+          "no_tx": 98,
+          "sparse": 96
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "HTTP",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 108,
+          "benefit": 106,
+          "neutral": 105,
+          "no_tx": 109,
+          "sparse": 107
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "HTTP",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 113,
+          "benefit": 111,
+          "neutral": 110,
+          "no_tx": 114,
+          "sparse": 112
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "HTTP",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 118,
+          "benefit": 116,
+          "neutral": 115,
+          "no_tx": 119,
+          "sparse": 117
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "HTTP",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 123,
+          "benefit": 121,
+          "neutral": 120,
+          "no_tx": 124,
+          "sparse": 122
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SMB3-S1",
+            "tx"
+          ],
+          [
+            "HTTPS",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 134,
+          "benefit": 132,
+          "neutral": 131,
+          "no_tx": 135,
+          "sparse": 133
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SMB3-S1",
+            "tx"
+          ],
+          [
+            "HTTPS",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 139,
+          "benefit": 137,
+          "neutral": 136,
+          "no_tx": 140,
+          "sparse": 138
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SMB3-S1",
+            "tx"
+          ],
+          [
+            "HTTPS",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 144,
+          "benefit": 142,
+          "neutral": 141,
+          "no_tx": 145,
+          "sparse": 143
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SMB3-S1",
+            "tx"
+          ],
+          [
+            "HTTPS",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 149,
+          "benefit": 147,
+          "neutral": 146,
+          "no_tx": 150,
+          "sparse": 148
+        },
+        "losses": [
+          "sparse",
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "DLNA",
+            "tx"
+          ],
+          [
+            "aMule",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 160,
+          "benefit": 158,
+          "neutral": 157,
+          "no_tx": 161,
+          "sparse": 159
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "DLNA",
+            "tx"
+          ],
+          [
+            "aMule",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 165,
+          "benefit": 163,
+          "neutral": 162,
+          "no_tx": 166,
+          "sparse": 164
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "DLNA",
+            "tx"
+          ],
+          [
+            "aMule",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 170,
+          "benefit": 168,
+          "neutral": 167,
+          "no_tx": 171,
+          "sparse": 169
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "DLNA",
+            "tx"
+          ],
+          [
+            "aMule",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 175,
+          "benefit": 173,
+          "neutral": 172,
+          "no_tx": 176,
+          "sparse": 174
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "rTorrent",
+            "tx"
+          ],
+          [
+            "SFTP",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 186,
+          "benefit": 184,
+          "neutral": 183,
+          "no_tx": 187,
+          "sparse": 185
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "rTorrent",
+            "tx"
+          ],
+          [
+            "SFTP",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 191,
+          "benefit": 189,
+          "neutral": 188,
+          "no_tx": 192,
+          "sparse": 190
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "rTorrent",
+            "tx"
+          ],
+          [
+            "SFTP",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 196,
+          "benefit": 194,
+          "neutral": 193,
+          "no_tx": 197,
+          "sparse": 195
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "rTorrent",
+            "tx"
+          ],
+          [
+            "SFTP",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 201,
+          "benefit": 199,
+          "neutral": 198,
+          "no_tx": 202,
+          "sparse": 200
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SMB3-clear",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 212,
+          "benefit": 210,
+          "neutral": 209,
+          "no_tx": 213,
+          "sparse": 211
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SMB3-clear",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 217,
+          "benefit": 215,
+          "neutral": 214,
+          "no_tx": 218,
+          "sparse": 216
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SMB3-clear",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 222,
+          "benefit": 220,
+          "neutral": 219,
+          "no_tx": 223,
+          "sparse": 221
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SMB3-clear",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 227,
+          "benefit": 225,
+          "neutral": 224,
+          "no_tx": 228,
+          "sparse": 226
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "HTTP",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 238,
+          "benefit": 236,
+          "neutral": 235,
+          "no_tx": 239,
+          "sparse": 237
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "HTTP",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 243,
+          "benefit": 241,
+          "neutral": 240,
+          "no_tx": 244,
+          "sparse": 242
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "HTTP",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 248,
+          "benefit": 246,
+          "neutral": 245,
+          "no_tx": 249,
+          "sparse": 247
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "HTTP",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 253,
+          "benefit": 251,
+          "neutral": 250,
+          "no_tx": 254,
+          "sparse": 252
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "HTTPS",
+            "tx"
+          ],
+          [
+            "SMB3-S1",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 264,
+          "benefit": 262,
+          "neutral": 261,
+          "no_tx": 265,
+          "sparse": 263
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "HTTPS",
+            "tx"
+          ],
+          [
+            "SMB3-S1",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 269,
+          "benefit": 267,
+          "neutral": 266,
+          "no_tx": 270,
+          "sparse": 268
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "HTTPS",
+            "tx"
+          ],
+          [
+            "SMB3-S1",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 274,
+          "benefit": 272,
+          "neutral": 271,
+          "no_tx": 275,
+          "sparse": 273
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "HTTPS",
+            "tx"
+          ],
+          [
+            "SMB3-S1",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 279,
+          "benefit": 277,
+          "neutral": 276,
+          "no_tx": 280,
+          "sparse": 278
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "aMule",
+            "rx"
+          ],
+          [
+            "DLNA",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 290,
+          "benefit": 288,
+          "neutral": 287,
+          "no_tx": 291,
+          "sparse": 289
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "aMule",
+            "rx"
+          ],
+          [
+            "DLNA",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 295,
+          "benefit": 293,
+          "neutral": 292,
+          "no_tx": 296,
+          "sparse": 294
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "aMule",
+            "rx"
+          ],
+          [
+            "DLNA",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 300,
+          "benefit": 298,
+          "neutral": 297,
+          "no_tx": 301,
+          "sparse": 299
+        },
+        "losses": [
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "aMule",
+            "rx"
+          ],
+          [
+            "DLNA",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 305,
+          "benefit": 303,
+          "neutral": 302,
+          "no_tx": 306,
+          "sparse": 304
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SFTP",
+            "rx"
+          ],
+          [
+            "rTorrent",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 316,
+          "benefit": 314,
+          "neutral": 313,
+          "no_tx": 317,
+          "sparse": 315
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SFTP",
+            "rx"
+          ],
+          [
+            "rTorrent",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 321,
+          "benefit": 319,
+          "neutral": 318,
+          "no_tx": 322,
+          "sparse": 320
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SFTP",
+            "rx"
+          ],
+          [
+            "rTorrent",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 326,
+          "benefit": 324,
+          "neutral": 323,
+          "no_tx": 327,
+          "sparse": 325
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SFTP",
+            "rx"
+          ],
+          [
+            "rTorrent",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 331,
+          "benefit": 329,
+          "neutral": 328,
+          "no_tx": 332,
+          "sparse": 330
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "SMB3-clear",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 342,
+          "benefit": 340,
+          "neutral": 339,
+          "no_tx": 343,
+          "sparse": 341
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "SMB3-clear",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 347,
+          "benefit": 345,
+          "neutral": 344,
+          "no_tx": 348,
+          "sparse": 346
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "SMB3-clear",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 352,
+          "benefit": 350,
+          "neutral": 349,
+          "no_tx": 353,
+          "sparse": 351
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "SMB3-clear",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 357,
+          "benefit": 355,
+          "neutral": 354,
+          "no_tx": 358,
+          "sparse": 356
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      }
+    ],
+    "incomplete": {
+      "benefit_ACK2": {
+        "cpu_gain_on_loss": 5,
+        "cpu_loss_ns": null,
+        "ids": [
+          77,
+          207,
+          233,
+          337,
+          363
+        ],
+        "loss": 5,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 3,
+          "gap_1": 3,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 14,
+        "pct": 35.714285714285715,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 207,
+          "maximum": 900,
+          "median": 425,
+          "p95": 900
+        },
+        "tie": 0
+      },
+      "benefit_TSO8": {
+        "cpu_gain_on_loss": 6,
+        "cpu_loss_ns": null,
+        "ids": [
+          128,
+          180,
+          206,
+          258,
+          310,
+          336
+        ],
+        "loss": 6,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 0,
+          "gap_1": 0,
+          "p95_0": 2,
+          "p95_1": 2,
+          "peer95": 0,
+          "peer_max": 2
+        },
+        "n": 14,
+        "pct": 42.857142857142854,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 206,
+          "maximum": 145,
+          "median": 60.0,
+          "p95": 145
+        },
+        "tie": 0
+      },
+      "benefit_heads": {
+        "cpu_gain_on_loss": 2,
+        "cpu_loss_ns": null,
+        "ids": [
+          203,
+          333
+        ],
+        "loss": 2,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 0,
+          "gap_1": 0,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 2
+        },
+        "n": 14,
+        "pct": 14.285714285714286,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 203,
+          "maximum": 145,
+          "median": 145.0,
+          "p95": 145
+        },
+        "tie": 0
+      },
+      "benefit_hold": {
+        "cpu_gain_on_loss": 2,
+        "cpu_loss_ns": null,
+        "ids": [
+          205,
+          335
+        ],
+        "loss": 2,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 1,
+          "gap_1": 1,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 14,
+        "pct": 14.285714285714286,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 205,
+          "maximum": 15,
+          "median": 15.0,
+          "p95": 15
+        },
+        "tie": 0
+      },
+      "benefit_missed": {
+        "cpu_gain_on_loss": 0,
+        "cpu_loss_ns": null,
+        "ids": [],
+        "loss": 0,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 0,
+          "gap_1": 0,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 14,
+        "pct": 0.0,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": null,
+        "tie": 0
+      },
+      "neutral_missed": {
+        "cpu_gain_on_loss": 0,
+        "cpu_loss_ns": null,
+        "ids": [],
+        "loss": 0,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 0,
+          "gap_1": 0,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 14,
+        "pct": 0.0,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": null,
+        "tie": 0
+      }
+    },
+    "intersections": {
+      "adverse>benefit": {
+        "appeared": 0,
+        "cleared": 52,
+        "persisted": 4
+      },
+      "adverse>neutral": {
+        "appeared": 0,
+        "cleared": 56,
+        "persisted": 0
+      },
+      "adverse>no_tx": {
+        "appeared": 0,
+        "cleared": 43,
+        "persisted": 13
+      },
+      "adverse>sparse": {
+        "appeared": 0,
+        "cleared": 41,
+        "persisted": 15
+      },
+      "benefit>adverse": {
+        "appeared": 52,
+        "cleared": 0,
+        "persisted": 4
+      },
+      "benefit>neutral": {
+        "appeared": 0,
+        "cleared": 4,
+        "persisted": 0
+      },
+      "benefit>no_tx": {
+        "appeared": 10,
+        "cleared": 1,
+        "persisted": 3
+      },
+      "benefit>sparse": {
+        "appeared": 11,
+        "cleared": 0,
+        "persisted": 4
+      },
+      "neutral>adverse": {
+        "appeared": 56,
+        "cleared": 0,
+        "persisted": 0
+      },
+      "neutral>benefit": {
+        "appeared": 4,
+        "cleared": 0,
+        "persisted": 0
+      },
+      "neutral>no_tx": {
+        "appeared": 13,
+        "cleared": 0,
+        "persisted": 0
+      },
+      "neutral>sparse": {
+        "appeared": 15,
+        "cleared": 0,
+        "persisted": 0
+      },
+      "no_tx>adverse": {
+        "appeared": 43,
+        "cleared": 0,
+        "persisted": 13
+      },
+      "no_tx>benefit": {
+        "appeared": 1,
+        "cleared": 10,
+        "persisted": 3
+      },
+      "no_tx>neutral": {
+        "appeared": 0,
+        "cleared": 13,
+        "persisted": 0
+      },
+      "no_tx>sparse": {
+        "appeared": 2,
+        "cleared": 0,
+        "persisted": 13
+      },
+      "sparse>adverse": {
+        "appeared": 41,
+        "cleared": 0,
+        "persisted": 15
+      },
+      "sparse>benefit": {
+        "appeared": 0,
+        "cleared": 11,
+        "persisted": 4
+      },
+      "sparse>neutral": {
+        "appeared": 0,
+        "cleared": 15,
+        "persisted": 0
+      },
+      "sparse>no_tx": {
+        "appeared": 0,
+        "cleared": 2,
+        "persisted": 13
+      }
+    },
+    "panel": {
+      "adverse": {
+        "cpu_gain_on_loss": 0,
+        "cpu_loss_ns": {
+          "first_max_id": 56,
+          "maximum": 29620,
+          "median": 16260.0,
+          "p95": 29620
+        },
+        "ids": [
+          4,
+          9,
+          14,
+          19,
+          30,
+          35,
+          40,
+          45,
+          56,
+          61,
+          66,
+          71,
+          82,
+          87,
+          92,
+          97,
+          108,
+          113,
+          118,
+          123,
+          134,
+          139,
+          144,
+          149,
+          160,
+          165,
+          170,
+          175,
+          186,
+          191,
+          196,
+          201,
+          212,
+          217,
+          222,
+          227,
+          238,
+          243,
+          248,
+          253,
+          264,
+          269,
+          274,
+          279,
+          290,
+          295,
+          300,
+          305,
+          316,
+          321,
+          326,
+          331,
+          342,
+          347,
+          352,
+          357
+        ],
+        "loss": 56,
+        "loss_counts": {
+          "busy": 56,
+          "end": 11,
+          "gap_0": 29,
+          "gap_1": 29,
+          "p95_0": 29,
+          "p95_1": 29,
+          "peer95": 9,
+          "peer_max": 9
+        },
+        "n": 56,
+        "pct": 100.0,
+        "service_loss_ge_ns": [
+          24,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 56,
+          "maximum": 1780,
+          "median": 650,
+          "p95": 1225
+        },
+        "tie": 0
+      },
+      "benefit": {
+        "cpu_gain_on_loss": 4,
+        "cpu_loss_ns": null,
+        "ids": [
+          189,
+          194,
+          199,
+          324
+        ],
+        "loss": 4,
+        "loss_counts": {
+          "busy": 0,
+          "end": 2,
+          "gap_0": 0,
+          "gap_1": 1,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 2
+        },
+        "n": 56,
+        "pct": 7.142857142857143,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 199,
+          "maximum": 625,
+          "median": 145,
+          "p95": 625
+        },
+        "tie": 0
+      },
+      "neutral": {
+        "cpu_gain_on_loss": 0,
+        "cpu_loss_ns": null,
+        "ids": [],
+        "loss": 0,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 0,
+          "gap_1": 0,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 56,
+        "pct": 0.0,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": null,
+        "tie": 56
+      },
+      "no_tx": {
+        "cpu_gain_on_loss": 13,
+        "cpu_loss_ns": null,
+        "ids": [
+          93,
+          109,
+          119,
+          161,
+          171,
+          197,
+          202,
+          239,
+          249,
+          280,
+          291,
+          301,
+          327
+        ],
+        "loss": 13,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 1,
+          "gap_1": 2,
+          "p95_0": 5,
+          "p95_1": 5,
+          "peer95": 3,
+          "peer_max": 4
+        },
+        "n": 56,
+        "pct": 23.214285714285715,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 202,
+          "maximum": 580,
+          "median": 60,
+          "p95": 580
+        },
+        "tie": 0
+      },
+      "sparse": {
+        "cpu_gain_on_loss": 15,
+        "cpu_loss_ns": null,
+        "ids": [
+          91,
+          107,
+          117,
+          148,
+          159,
+          169,
+          190,
+          195,
+          200,
+          237,
+          247,
+          278,
+          289,
+          299,
+          325
+        ],
+        "loss": 15,
+        "loss_counts": {
+          "busy": 0,
+          "end": 2,
+          "gap_0": 1,
+          "gap_1": 3,
+          "p95_0": 6,
+          "p95_1": 5,
+          "peer95": 3,
+          "peer_max": 5
+        },
+        "n": 56,
+        "pct": 26.785714285714285,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 200,
+          "maximum": 580,
+          "median": 60.0,
+          "p95": 580
+        },
+        "tie": 0
+      }
+    },
+    "signatures": {
+      "adverse": 41,
+      "benefit+sparse+adverse": 1,
+      "benefit+sparse+adverse+no_tx": 3,
+      "sparse+adverse": 1,
+      "sparse+adverse+no_tx": 10
+    }
+  },
+  "before": {
+    "all_profiles": {
+      "adverse": {
+        "cpu_gain_on_loss": 0,
+        "cpu_loss_ns": {
+          "first_max_id": 56,
+          "maximum": 63780,
+          "median": 21270.0,
+          "p95": 61830
+        },
+        "ids": [
+          4,
+          9,
+          14,
+          19,
+          30,
+          35,
+          40,
+          45,
+          56,
+          61,
+          66,
+          71,
+          82,
+          87,
+          92,
+          97,
+          108,
+          113,
+          118,
+          123,
+          134,
+          139,
+          144,
+          149,
+          160,
+          165,
+          170,
+          175,
+          186,
+          191,
+          196,
+          201,
+          212,
+          217,
+          222,
+          227,
+          238,
+          243,
+          248,
+          253,
+          264,
+          269,
+          274,
+          279,
+          290,
+          295,
+          300,
+          305,
+          316,
+          321,
+          326,
+          331,
+          342,
+          347,
+          352,
+          357
+        ],
+        "loss": 56,
+        "loss_counts": {
+          "busy": 56,
+          "end": 7,
+          "gap_0": 24,
+          "gap_1": 23,
+          "p95_0": 26,
+          "p95_1": 27,
+          "peer95": 12,
+          "peer_max": 12
+        },
+        "n": 56,
+        "pct": 100.0,
+        "service_loss_ge_ns": [
+          44,
+          1,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 66,
+          "maximum": 13370,
+          "median": 1130.0,
+          "p95": 5886
+        },
+        "tie": 0
+      },
+      "benefit": {
+        "cpu_gain_on_loss": 24,
+        "cpu_loss_ns": null,
+        "ids": [
+          54,
+          64,
+          73,
+          74,
+          75,
+          76,
+          77,
+          95,
+          184,
+          189,
+          194,
+          199,
+          203,
+          204,
+          205,
+          206,
+          207,
+          314,
+          324,
+          333,
+          334,
+          335,
+          336,
+          337
+        ],
+        "loss": 24,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 15,
+          "gap_1": 17,
+          "p95_0": 1,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 2
+        },
+        "n": 126,
+        "pct": 19.047619047619047,
+        "service_loss_ge_ns": [
+          4,
+          1,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 54,
+          "maximum": 12100,
+          "median": 900.0,
+          "p95": 7260
+        },
+        "tie": 0
+      },
+      "neutral": {
+        "cpu_gain_on_loss": 1,
+        "cpu_loss_ns": null,
+        "ids": [
+          78
+        ],
+        "loss": 1,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 1,
+          "gap_1": 0,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 70,
+        "pct": 1.4285714285714286,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 78,
+          "maximum": 440,
+          "median": 440,
+          "p95": 440
+        },
+        "tie": 56
+      },
+      "no_tx": {
+        "cpu_gain_on_loss": 15,
+        "cpu_loss_ns": {
+          "first_max_id": 57,
+          "maximum": 5200,
+          "median": 3720.0,
+          "p95": 5200
+        },
+        "ids": [
+          57,
+          67,
+          98,
+          109,
+          119,
+          161,
+          171,
+          187,
+          192,
+          197,
+          202,
+          239,
+          249,
+          291,
+          301,
+          317,
+          327
+        ],
+        "loss": 17,
+        "loss_counts": {
+          "busy": 2,
+          "end": 0,
+          "gap_0": 3,
+          "gap_1": 6,
+          "p95_0": 6,
+          "p95_1": 5,
+          "peer95": 1,
+          "peer_max": 1
+        },
+        "n": 56,
+        "pct": 30.357142857142858,
+        "service_loss_ge_ns": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 57,
+          "maximum": 10790,
+          "median": 190,
+          "p95": 10790
+        },
+        "tie": 0
+      },
+      "sparse": {
+        "cpu_gain_on_loss": 13,
+        "cpu_loss_ns": null,
+        "ids": [
+          55,
+          65,
+          96,
+          185,
+          190,
+          195,
+          200,
+          211,
+          221,
+          315,
+          325,
+          341,
+          351
+        ],
+        "loss": 13,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 5,
+          "gap_1": 8,
+          "p95_0": 1,
+          "p95_1": 0,
+          "peer95": 1,
+          "peer_max": 1
+        },
+        "n": 56,
+        "pct": 23.214285714285715,
+        "service_loss_ge_ns": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 55,
+          "maximum": 10740,
+          "median": 250,
+          "p95": 10740
+        },
+        "tie": 0
+      }
+    },
+    "geometry": [
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 4,
+          "benefit": 2,
+          "neutral": 1,
+          "no_tx": 5,
+          "sparse": 3
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 9,
+          "benefit": 7,
+          "neutral": 6,
+          "no_tx": 10,
+          "sparse": 8
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 14,
+          "benefit": 12,
+          "neutral": 11,
+          "no_tx": 15,
+          "sparse": 13
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 19,
+          "benefit": 17,
+          "neutral": 16,
+          "no_tx": 20,
+          "sparse": 18
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 30,
+          "benefit": 28,
+          "neutral": 27,
+          "no_tx": 31,
+          "sparse": 29
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 35,
+          "benefit": 33,
+          "neutral": 32,
+          "no_tx": 36,
+          "sparse": 34
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 40,
+          "benefit": 38,
+          "neutral": 37,
+          "no_tx": 41,
+          "sparse": 39
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 45,
+          "benefit": 43,
+          "neutral": 42,
+          "no_tx": 46,
+          "sparse": 44
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 56,
+          "benefit": 54,
+          "neutral": 53,
+          "no_tx": 57,
+          "sparse": 55
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 61,
+          "benefit": 59,
+          "neutral": 58,
+          "no_tx": 62,
+          "sparse": 60
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 66,
+          "benefit": 64,
+          "neutral": 63,
+          "no_tx": 67,
+          "sparse": 65
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 71,
+          "benefit": 69,
+          "neutral": 68,
+          "no_tx": 72,
+          "sparse": 70
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 82,
+          "benefit": 80,
+          "neutral": 79,
+          "no_tx": 83,
+          "sparse": 81
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 87,
+          "benefit": 85,
+          "neutral": 84,
+          "no_tx": 88,
+          "sparse": 86
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 92,
+          "benefit": 90,
+          "neutral": 89,
+          "no_tx": 93,
+          "sparse": 91
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 97,
+          "benefit": 95,
+          "neutral": 94,
+          "no_tx": 98,
+          "sparse": 96
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "HTTP",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 108,
+          "benefit": 106,
+          "neutral": 105,
+          "no_tx": 109,
+          "sparse": 107
+        },
+        "losses": [
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "HTTP",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 113,
+          "benefit": 111,
+          "neutral": 110,
+          "no_tx": 114,
+          "sparse": 112
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "HTTP",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 118,
+          "benefit": 116,
+          "neutral": 115,
+          "no_tx": 119,
+          "sparse": 117
+        },
+        "losses": [
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "HTTP",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 123,
+          "benefit": 121,
+          "neutral": 120,
+          "no_tx": 124,
+          "sparse": 122
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SMB3-S1",
+            "tx"
+          ],
+          [
+            "HTTPS",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 134,
+          "benefit": 132,
+          "neutral": 131,
+          "no_tx": 135,
+          "sparse": 133
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SMB3-S1",
+            "tx"
+          ],
+          [
+            "HTTPS",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 139,
+          "benefit": 137,
+          "neutral": 136,
+          "no_tx": 140,
+          "sparse": 138
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SMB3-S1",
+            "tx"
+          ],
+          [
+            "HTTPS",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 144,
+          "benefit": 142,
+          "neutral": 141,
+          "no_tx": 145,
+          "sparse": 143
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SMB3-S1",
+            "tx"
+          ],
+          [
+            "HTTPS",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 149,
+          "benefit": 147,
+          "neutral": 146,
+          "no_tx": 150,
+          "sparse": 148
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "DLNA",
+            "tx"
+          ],
+          [
+            "aMule",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 160,
+          "benefit": 158,
+          "neutral": 157,
+          "no_tx": 161,
+          "sparse": 159
+        },
+        "losses": [
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "DLNA",
+            "tx"
+          ],
+          [
+            "aMule",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 165,
+          "benefit": 163,
+          "neutral": 162,
+          "no_tx": 166,
+          "sparse": 164
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "DLNA",
+            "tx"
+          ],
+          [
+            "aMule",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 170,
+          "benefit": 168,
+          "neutral": 167,
+          "no_tx": 171,
+          "sparse": 169
+        },
+        "losses": [
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "DLNA",
+            "tx"
+          ],
+          [
+            "aMule",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 175,
+          "benefit": 173,
+          "neutral": 172,
+          "no_tx": 176,
+          "sparse": 174
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "rTorrent",
+            "tx"
+          ],
+          [
+            "SFTP",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 186,
+          "benefit": 184,
+          "neutral": 183,
+          "no_tx": 187,
+          "sparse": 185
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "rTorrent",
+            "tx"
+          ],
+          [
+            "SFTP",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 191,
+          "benefit": 189,
+          "neutral": 188,
+          "no_tx": 192,
+          "sparse": 190
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "rTorrent",
+            "tx"
+          ],
+          [
+            "SFTP",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 196,
+          "benefit": 194,
+          "neutral": 193,
+          "no_tx": 197,
+          "sparse": 195
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "rTorrent",
+            "tx"
+          ],
+          [
+            "SFTP",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 201,
+          "benefit": 199,
+          "neutral": 198,
+          "no_tx": 202,
+          "sparse": 200
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SMB3-clear",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 212,
+          "benefit": 210,
+          "neutral": 209,
+          "no_tx": 213,
+          "sparse": 211
+        },
+        "losses": [
+          "sparse",
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SMB3-clear",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 217,
+          "benefit": 215,
+          "neutral": 214,
+          "no_tx": 218,
+          "sparse": 216
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SMB3-clear",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 222,
+          "benefit": 220,
+          "neutral": 219,
+          "no_tx": 223,
+          "sparse": 221
+        },
+        "losses": [
+          "sparse",
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SMB3-clear",
+            "tx"
+          ],
+          [
+            "NFSv3",
+            "rx"
+          ]
+        ],
+        "ids": {
+          "adverse": 227,
+          "benefit": 225,
+          "neutral": 224,
+          "no_tx": 228,
+          "sparse": 226
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "HTTP",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 238,
+          "benefit": 236,
+          "neutral": 235,
+          "no_tx": 239,
+          "sparse": 237
+        },
+        "losses": [
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "HTTP",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 243,
+          "benefit": 241,
+          "neutral": 240,
+          "no_tx": 244,
+          "sparse": 242
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "HTTP",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 248,
+          "benefit": 246,
+          "neutral": 245,
+          "no_tx": 249,
+          "sparse": 247
+        },
+        "losses": [
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "HTTP",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 253,
+          "benefit": 251,
+          "neutral": 250,
+          "no_tx": 254,
+          "sparse": 252
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "HTTPS",
+            "tx"
+          ],
+          [
+            "SMB3-S1",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 264,
+          "benefit": 262,
+          "neutral": 261,
+          "no_tx": 265,
+          "sparse": 263
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "HTTPS",
+            "tx"
+          ],
+          [
+            "SMB3-S1",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 269,
+          "benefit": 267,
+          "neutral": 266,
+          "no_tx": 270,
+          "sparse": 268
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "HTTPS",
+            "tx"
+          ],
+          [
+            "SMB3-S1",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 274,
+          "benefit": 272,
+          "neutral": 271,
+          "no_tx": 275,
+          "sparse": 273
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "HTTPS",
+            "tx"
+          ],
+          [
+            "SMB3-S1",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 279,
+          "benefit": 277,
+          "neutral": 276,
+          "no_tx": 280,
+          "sparse": 278
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "aMule",
+            "rx"
+          ],
+          [
+            "DLNA",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 290,
+          "benefit": 288,
+          "neutral": 287,
+          "no_tx": 291,
+          "sparse": 289
+        },
+        "losses": [
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "aMule",
+            "rx"
+          ],
+          [
+            "DLNA",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 295,
+          "benefit": 293,
+          "neutral": 292,
+          "no_tx": 296,
+          "sparse": 294
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "aMule",
+            "rx"
+          ],
+          [
+            "DLNA",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 300,
+          "benefit": 298,
+          "neutral": 297,
+          "no_tx": 301,
+          "sparse": 299
+        },
+        "losses": [
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "aMule",
+            "rx"
+          ],
+          [
+            "DLNA",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 305,
+          "benefit": 303,
+          "neutral": 302,
+          "no_tx": 306,
+          "sparse": 304
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SFTP",
+            "rx"
+          ],
+          [
+            "rTorrent",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 316,
+          "benefit": 314,
+          "neutral": 313,
+          "no_tx": 317,
+          "sparse": 315
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "SFTP",
+            "rx"
+          ],
+          [
+            "rTorrent",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 321,
+          "benefit": 319,
+          "neutral": 318,
+          "no_tx": 322,
+          "sparse": 320
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SFTP",
+            "rx"
+          ],
+          [
+            "rTorrent",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 326,
+          "benefit": 324,
+          "neutral": 323,
+          "no_tx": 327,
+          "sparse": 325
+        },
+        "losses": [
+          "benefit",
+          "sparse",
+          "adverse",
+          "no_tx"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "SFTP",
+            "rx"
+          ],
+          [
+            "rTorrent",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 331,
+          "benefit": 329,
+          "neutral": 328,
+          "no_tx": 332,
+          "sparse": 330
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "SMB3-clear",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 342,
+          "benefit": 340,
+          "neutral": 339,
+          "no_tx": 343,
+          "sparse": 341
+        },
+        "losses": [
+          "sparse",
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 2,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "SMB3-clear",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 347,
+          "benefit": 345,
+          "neutral": 344,
+          "no_tx": 348,
+          "sparse": 346
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "SMB3-clear",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 352,
+          "benefit": 350,
+          "neutral": 349,
+          "no_tx": 353,
+          "sparse": 351
+        },
+        "losses": [
+          "sparse",
+          "adverse"
+        ],
+        "phase_half": 0
+      },
+      {
+        "MiB_s_each": 32,
+        "flows": [
+          [
+            "NFSv3",
+            "rx"
+          ],
+          [
+            "SMB3-clear",
+            "tx"
+          ]
+        ],
+        "ids": {
+          "adverse": 357,
+          "benefit": 355,
+          "neutral": 354,
+          "no_tx": 358,
+          "sparse": 356
+        },
+        "losses": [
+          "adverse"
+        ],
+        "phase_half": 1
+      }
+    ],
+    "incomplete": {
+      "benefit_ACK2": {
+        "cpu_gain_on_loss": 3,
+        "cpu_loss_ns": null,
+        "ids": [
+          77,
+          207,
+          337
+        ],
+        "loss": 3,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 2,
+          "gap_1": 2,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 14,
+        "pct": 21.428571428571427,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 207,
+          "maximum": 900,
+          "median": 900,
+          "p95": 900
+        },
+        "tie": 0
+      },
+      "benefit_TSO8": {
+        "cpu_gain_on_loss": 3,
+        "cpu_loss_ns": null,
+        "ids": [
+          76,
+          206,
+          336
+        ],
+        "loss": 3,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 2,
+          "gap_1": 2,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 14,
+        "pct": 21.428571428571427,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 206,
+          "maximum": 900,
+          "median": 900,
+          "p95": 900
+        },
+        "tie": 0
+      },
+      "benefit_heads": {
+        "cpu_gain_on_loss": 3,
+        "cpu_loss_ns": null,
+        "ids": [
+          73,
+          203,
+          333
+        ],
+        "loss": 3,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 3,
+          "gap_1": 3,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 2
+        },
+        "n": 14,
+        "pct": 21.428571428571427,
+        "service_loss_ge_ns": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 203,
+          "maximum": 2175,
+          "median": 2175,
+          "p95": 2175
+        },
+        "tie": 0
+      },
+      "benefit_hold": {
+        "cpu_gain_on_loss": 3,
+        "cpu_loss_ns": null,
+        "ids": [
+          75,
+          205,
+          335
+        ],
+        "loss": 3,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 2,
+          "gap_1": 2,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 14,
+        "pct": 21.428571428571427,
+        "service_loss_ge_ns": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 75,
+          "maximum": 7260,
+          "median": 900,
+          "p95": 7260
+        },
+        "tie": 0
+      },
+      "benefit_missed": {
+        "cpu_gain_on_loss": 3,
+        "cpu_loss_ns": null,
+        "ids": [
+          74,
+          204,
+          334
+        ],
+        "loss": 3,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 2,
+          "gap_1": 2,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 14,
+        "pct": 21.428571428571427,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 204,
+          "maximum": 900,
+          "median": 900,
+          "p95": 900
+        },
+        "tie": 0
+      },
+      "neutral_missed": {
+        "cpu_gain_on_loss": 1,
+        "cpu_loss_ns": null,
+        "ids": [
+          78
+        ],
+        "loss": 1,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 1,
+          "gap_1": 0,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 14,
+        "pct": 7.142857142857143,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 78,
+          "maximum": 440,
+          "median": 440,
+          "p95": 440
+        },
+        "tie": 0
+      }
+    },
+    "intersections": {
+      "adverse>benefit": {
+        "appeared": 0,
+        "cleared": 47,
+        "persisted": 9
+      },
+      "adverse>neutral": {
+        "appeared": 0,
+        "cleared": 56,
+        "persisted": 0
+      },
+      "adverse>no_tx": {
+        "appeared": 0,
+        "cleared": 39,
+        "persisted": 17
+      },
+      "adverse>sparse": {
+        "appeared": 0,
+        "cleared": 43,
+        "persisted": 13
+      },
+      "benefit>adverse": {
+        "appeared": 47,
+        "cleared": 0,
+        "persisted": 9
+      },
+      "benefit>neutral": {
+        "appeared": 0,
+        "cleared": 9,
+        "persisted": 0
+      },
+      "benefit>no_tx": {
+        "appeared": 8,
+        "cleared": 0,
+        "persisted": 9
+      },
+      "benefit>sparse": {
+        "appeared": 4,
+        "cleared": 0,
+        "persisted": 9
+      },
+      "neutral>adverse": {
+        "appeared": 56,
+        "cleared": 0,
+        "persisted": 0
+      },
+      "neutral>benefit": {
+        "appeared": 9,
+        "cleared": 0,
+        "persisted": 0
+      },
+      "neutral>no_tx": {
+        "appeared": 17,
+        "cleared": 0,
+        "persisted": 0
+      },
+      "neutral>sparse": {
+        "appeared": 13,
+        "cleared": 0,
+        "persisted": 0
+      },
+      "no_tx>adverse": {
+        "appeared": 39,
+        "cleared": 0,
+        "persisted": 17
+      },
+      "no_tx>benefit": {
+        "appeared": 0,
+        "cleared": 8,
+        "persisted": 9
+      },
+      "no_tx>neutral": {
+        "appeared": 0,
+        "cleared": 17,
+        "persisted": 0
+      },
+      "no_tx>sparse": {
+        "appeared": 4,
+        "cleared": 8,
+        "persisted": 9
+      },
+      "sparse>adverse": {
+        "appeared": 43,
+        "cleared": 0,
+        "persisted": 13
+      },
+      "sparse>benefit": {
+        "appeared": 0,
+        "cleared": 4,
+        "persisted": 9
+      },
+      "sparse>neutral": {
+        "appeared": 0,
+        "cleared": 13,
+        "persisted": 0
+      },
+      "sparse>no_tx": {
+        "appeared": 8,
+        "cleared": 4,
+        "persisted": 9
+      }
+    },
+    "panel": {
+      "adverse": {
+        "cpu_gain_on_loss": 0,
+        "cpu_loss_ns": {
+          "first_max_id": 56,
+          "maximum": 63780,
+          "median": 21270.0,
+          "p95": 61830
+        },
+        "ids": [
+          4,
+          9,
+          14,
+          19,
+          30,
+          35,
+          40,
+          45,
+          56,
+          61,
+          66,
+          71,
+          82,
+          87,
+          92,
+          97,
+          108,
+          113,
+          118,
+          123,
+          134,
+          139,
+          144,
+          149,
+          160,
+          165,
+          170,
+          175,
+          186,
+          191,
+          196,
+          201,
+          212,
+          217,
+          222,
+          227,
+          238,
+          243,
+          248,
+          253,
+          264,
+          269,
+          274,
+          279,
+          290,
+          295,
+          300,
+          305,
+          316,
+          321,
+          326,
+          331,
+          342,
+          347,
+          352,
+          357
+        ],
+        "loss": 56,
+        "loss_counts": {
+          "busy": 56,
+          "end": 7,
+          "gap_0": 24,
+          "gap_1": 23,
+          "p95_0": 26,
+          "p95_1": 27,
+          "peer95": 12,
+          "peer_max": 12
+        },
+        "n": 56,
+        "pct": 100.0,
+        "service_loss_ge_ns": [
+          44,
+          1,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 66,
+          "maximum": 13370,
+          "median": 1130.0,
+          "p95": 5886
+        },
+        "tie": 0
+      },
+      "benefit": {
+        "cpu_gain_on_loss": 9,
+        "cpu_loss_ns": null,
+        "ids": [
+          54,
+          64,
+          95,
+          184,
+          189,
+          194,
+          199,
+          314,
+          324
+        ],
+        "loss": 9,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 4,
+          "gap_1": 6,
+          "p95_0": 1,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 56,
+        "pct": 16.071428571428573,
+        "service_loss_ge_ns": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 54,
+          "maximum": 12100,
+          "median": 900,
+          "p95": 12100
+        },
+        "tie": 0
+      },
+      "neutral": {
+        "cpu_gain_on_loss": 0,
+        "cpu_loss_ns": null,
+        "ids": [],
+        "loss": 0,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 0,
+          "gap_1": 0,
+          "p95_0": 0,
+          "p95_1": 0,
+          "peer95": 0,
+          "peer_max": 0
+        },
+        "n": 56,
+        "pct": 0.0,
+        "service_loss_ge_ns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "service_loss_ns": null,
+        "tie": 56
+      },
+      "no_tx": {
+        "cpu_gain_on_loss": 15,
+        "cpu_loss_ns": {
+          "first_max_id": 57,
+          "maximum": 5200,
+          "median": 3720.0,
+          "p95": 5200
+        },
+        "ids": [
+          57,
+          67,
+          98,
+          109,
+          119,
+          161,
+          171,
+          187,
+          192,
+          197,
+          202,
+          239,
+          249,
+          291,
+          301,
+          317,
+          327
+        ],
+        "loss": 17,
+        "loss_counts": {
+          "busy": 2,
+          "end": 0,
+          "gap_0": 3,
+          "gap_1": 6,
+          "p95_0": 6,
+          "p95_1": 5,
+          "peer95": 1,
+          "peer_max": 1
+        },
+        "n": 56,
+        "pct": 30.357142857142858,
+        "service_loss_ge_ns": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 57,
+          "maximum": 10790,
+          "median": 190,
+          "p95": 10790
+        },
+        "tie": 0
+      },
+      "sparse": {
+        "cpu_gain_on_loss": 13,
+        "cpu_loss_ns": null,
+        "ids": [
+          55,
+          65,
+          96,
+          185,
+          190,
+          195,
+          200,
+          211,
+          221,
+          315,
+          325,
+          341,
+          351
+        ],
+        "loss": 13,
+        "loss_counts": {
+          "busy": 0,
+          "end": 0,
+          "gap_0": 5,
+          "gap_1": 8,
+          "p95_0": 1,
+          "p95_1": 0,
+          "peer95": 1,
+          "peer_max": 1
+        },
+        "n": 56,
+        "pct": 23.214285714285715,
+        "service_loss_ge_ns": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "service_loss_ns": {
+          "first_max_id": 55,
+          "maximum": 10740,
+          "median": 250,
+          "p95": 10740
+        },
+        "tie": 0
+      }
+    },
+    "signatures": {
+      "adverse": 35,
+      "adverse+no_tx": 8,
+      "benefit+sparse+adverse+no_tx": 9,
+      "sparse+adverse": 4
+    }
+  },
+  "fit_allowed": false,
+  "incomplete_design": "84 rows identified by expanded design. TSO8 and ACK2 collapse onto the legacy control. No five-profile comparison.",
+  "input_sha256": {
+    "after": "c3cb3dcab9dc139ffa3fb1900c2005fa3242d3acd96b7d8583c30a4d011c92c7",
+    "before": "e1bd8a7cbf2d857ed1c9d83fad1febca55601758f5fdf814b4d1441d4b091f54"
+  },
+  "panel_design": "56 complete geometries, 5 profiles each. Profiles may change eligibility as well as cost.",
+  "profile_axes": [
+    "rx_ns",
+    "tx_ns",
+    "fill16_ns",
+    "drain32_ns",
+    "eligible_every_n"
+  ],
+  "profiles": {
+    "adverse": [
+      10,
+      15,
+      480,
+      800,
+      4
+    ],
+    "benefit": [
+      -65,
+      -45,
+      320,
+      480,
+      1
+    ],
+    "neutral": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "no_tx": [
+      -65,
+      0,
+      320,
+      480,
+      0
+    ],
+    "sparse": [
+      -65,
+      -45,
+      320,
+      480,
+      4
+    ]
+  },
+  "schema": "eth06-profile90-v1",
+  "scope": "111/111 minus 000/000. ID as in freeze-89-v1. Any increase is loss.",
+  "service_thresholds_ns": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "severity": "Positive deltas only. Service is max within case excluding CPU and drain horizon. First max ID, median, nearest rank p95."
+}

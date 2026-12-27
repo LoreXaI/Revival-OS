@@ -1,0 +1,77 @@
+{
+  "attachments": {
+    "cache.json": "bf8f8ca5ee8ebd5a83fd639d7538eb0e0b6e7a50030b48c0d07c0e7252d984c2",
+    "dynamic.json": "3741edb54f21aa317afad50320139ebc56310d4bff26bc96ba0780f996eda506",
+    "magnitudes.csv": "becb521d297d33bafc4848cf4b60984b685831eebba1d2010eeabaad35e60b2a",
+    "pages.json": "260c43f41527450fdf3f4a2214142dc608c47ecdef28d46e6dd7f28b06657bc5",
+    "prices.json": "509d30ae940de7420159416ae5a1e93f3cb5165c9568a74545c3741371a4a6fc",
+    "static.json": "3e88e91cd6a9ba883d3281fe53928a38f2612d0bf9df2b3a915f9d43de5b4c09",
+    "tails.json": "4aa59f2915519e2fc8e5870f56b0c95a65159e552d2243475da4944574bc88a6"
+  },
+  "baseline": "931645d502db126cd9fc2100b33c8970a5eae4eb",
+  "campaign": "ETH-06 F6",
+  "code": "c491d4c28e628903834cb9131bcbbdcad7a94b72",
+  "conditions": "TS-419P+ H3 Linux 6.12.119. Synthetic 2 x 512 KiB. Historical 364 simultaneous cases each, 336 distinct before. 60 isolated after. Dynamic steps drained between offers, interface roles exchanged virtually.",
+  "fit_allowed": false,
+  "h3": {
+    "build/mm/page_alloc.o": "1a71c0187cca8b66721ccc73505fec85f4cdb37b0318073324838c354ab0ec6a",
+    "build/net/core/skbuff.o": "8600a9a61ffdb31bd539edc0c29ccba1bed2b64254abb025b46e60ed768a0573",
+    "source/include/linux/mm_types.h": "b6c9428a15b2cc09dfb170dc23c7b321b31c92ac042983cad3d3b0c621f4dd64",
+    "source/mm/page_alloc.c": "a4f1cd1b2f51e7d71f22fe244e6fa91da38a70f77a9f0ca93891c89d02d730c8"
+  },
+  "limits": "Simulation and offline diagnostic only. No F6 physical data. No inference of packet identity or universal stock advantage. No change to 89 forecast or validation. No SCHED-01.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "mem01": {
+    "campaign_sha256": "7ab1e9500865061addaf6ccd1eb269477719000b68caa00b6c80fcb60d580217",
+    "commit": "29214f170259a58575da8ffac3a038b355db3cd1",
+    "pages_sha256": "dbc6c91dea417d9dfaa9b11179bf2e322172b5111130c7079a84fb25b17991e6"
+  },
+  "physical": false,
+  "private": {
+    "cache_seal": "3d9bb4e316af8ac63b27a6fc2e9abaa3c837107ac708a249a42a0f34a46c9264",
+    "cells": "6b2337feaba282e9485bcd13545b6ac02ce00711f5d22ddf6cfd023c680331e8",
+    "decisions": "de455d16b648a5ff8cc36bce8bd508d050e0264f1b0ffe39f8b6a27de439772e",
+    "legacy": "e1bd8a7cbf2d857ed1c9d83fad1febca55601758f5fdf814b4d1441d4b091f54",
+    "pages": "1e4bd1f2b6cd92608d5f3ac1ea86b2680e9a6d7914e7e34e8c97bab38e1a1398"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 with saved 89 cells.json and legacy.json. See testing/eth06-f6.md for offline reconstruction.",
+    "python3 -B -m eth06.f6_dynamic90 \"$GRID\" \"$WORK/decisions.json\" 10",
+    "python3 -B -m eth06.f6_pages90 \"$GRID\" \"$WORK/pages.json\" 10",
+    "python3 -B -m eth06.f6_page_rank90 \"$GRID\" \"$WORK/pages.json\" \"$REPORT\"",
+    "python3 -B -m eth06.f6_reduce90 \"$GRID\" \"$WORK/decisions.json\" \"$REPORT\"",
+    "See eth06/f6_driver/cache90/README.md for ARM inputs. Actual H3 build requires private toolchain and exact sources."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f5_84/ethernet.py": "3dc8ebf8d26082ca2b10fd88deed343eb74b0de5e26f4ec1a5946ed6c42143d9",
+    "tools/kirkwood-sim/qk01/eth06/f6_ablation.py": "e136841900fd56363c0b112c418fffb62c88a2dfb5473b7119077d948a483a44",
+    "tools/kirkwood-sim/qk01/eth06/f6_cal89.py": "e09bff746b620d4616eb347441798477c95785b0a38b9824006ecc2b920edac9",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/README.md": "0b8b4bca7e037b451971101b621ee8b90ff9102d00a109a1f042cdbff8616e4c",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/cache90.h": "2fd9e99f038ec657dc581b23e383afe364d285e6830f94ee9639ed9272950f0e",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/fixture.inc": "2a23cd0a44c74662fb5320a1669679125111149fce2f70de748b34246bfbd98b",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/overlay.py": "38d0bbdc05504febbb46110863e7af7756aeec1f792d6d838aa1c143e08bb142",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/scope.inc": "7923137de4840e252e0e42a55e87aa1325303d1ce55e852efdcb01ccd42cae2b",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/stats.inc": "46c19444ae76a3f5fd98451c3bbf0c0ee72f10fcfe44137050f2e6055320c4be",
+    "tools/kirkwood-sim/qk01/eth06/f6_driver/cache90/verify.py": "2e06602da0993ac5b4b60285ce624023dab848fcb1345323cc6ed2b4316d1fcc",
+    "tools/kirkwood-sim/qk01/eth06/f6_dynamic90.py": "b137c22978d1a4ff00811f511f14b0bea06e9474ecbd0bb385ee8728153585d5",
+    "tools/kirkwood-sim/qk01/eth06/f6_factor.py": "d4ff900620b9d9b3745f0e0ec2e444cfd3dcda8a47a9d6e06322919cb98dceab",
+    "tools/kirkwood-sim/qk01/eth06/f6_oracle90.py": "b6b874a8e8e53e9e806f6d5203db5d2155bd386f4c423f28f572b915b0047d14",
+    "tools/kirkwood-sim/qk01/eth06/f6_page_rank90.py": "2ff0ed9ca54cc59046628543da9ef85f3446c14cace8b6bae75008df2b3ed4da",
+    "tools/kirkwood-sim/qk01/eth06/f6_pages90.py": "ff278e431ae971601dcf1775237a7746748c3986dfc0f66436bfbe89ee7fefd7",
+    "tools/kirkwood-sim/qk01/eth06/f6_price90.py": "5f0d614ed5ad9f5d8168e7f78199a9607cf80ed675286b6b803b036edf49ea4d",
+    "tools/kirkwood-sim/qk01/eth06/f6_reduce90.py": "5ee85f6d2b0b5aa3161f87b4bad74a69441c8ae08ac92a510091b796f4f2dc44",
+    "tools/kirkwood-sim/qk01/eth06/f6_tails90.py": "6845881f224349fd053981c442cb4a026e013c563c9450722639d41023947815",
+    "tools/kirkwood-sim/qk01/eth06/ports.py": "7d30bf99e73e95423f619059dac2c7e34331e2ac70098c1b577e21f46a528fb0",
+    "tools/kirkwood-sim/qk01/eth06/test_f6_dynamic90.py": "97f7711463123589e069b7d0c3f4e0e4edcc904f2854eb5c02e6f0bd8d368157",
+    "tools/kirkwood-sim/qk01/eth06/test_f6_oracle90.py": "8f991c97df6a5287b2f59468e08faf62b11821153c438d6ed8e63a51952b4f0d",
+    "tools/kirkwood-sim/qk01/eth06/test_f6_pages90.py": "82d2a0b169d2884e5fb876d434c1257563f8996b8e61d932e8feb616029df4a7",
+    "tools/kirkwood-sim/qk01/eth06/test_f6_price90.py": "a7bdf8b9722064780bec4eb2ad004e55befadd0fe29511dfa63bb8d2b1131ec2",
+    "tools/kirkwood-sim/qk01/eth06/test_f6_tails90.py": "12184996f4cf6bece3d515ccee01822cd5c663534db9c7194107ffefb8531e5a",
+    "wiki/docs/testing/evidence/eth06/freeze-89-v1/comparison.json": "46efc5351b6657ff34d8820e92867821fb3d1aaf341d559d04fe1a49768d20db",
+    "wiki/docs/testing/evidence/eth06/freeze-89-v1/forecast.json": "2a50598e3ff67b325ad51f8a17fdb69e63d8371a32cac461363fd2cd5ed060c3",
+    "wiki/docs/testing/evidence/eth06/freeze-89-v1/manifest.json": "a6b2d5964659de23a561a1dfda845020751644cad7f2642440c8d0fd4832a7f7"
+  },
+  "topic": "eth06",
+  "units": "ns for paired costs, us for CSV magnitudes, pct vs comparator. Signals in blocks, cache in SKB heads. No measured H3 cycle costs.",
+  "version": "adaptive-90-v1"
+}

@@ -2,6 +2,8 @@
 
 **ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) [Ablazione sui 364 scenari e selezione delle prove](eth06-f6.md#quali-patch-resistono-alla-prova-di-ablazione).
 
+[F6, cache delle teste e frammenti dati](eth06-f6.md#r1-e-riciclo-tx-richiedono-una-scelta-adattiva). Nessuna nuova prova fisica. Restano i 38 obiettivi e i controlli statici.
+
 **Turno 85** · [Confronto F2 e F5 con le previsioni congelate](eth06.md#che-cosa-cambia-per-f6-dopo-eth-t0). GE0, 14 finestre valide su 17. Due confronti OFF/ON/OFF completi a memoria costante. Nessuna ricalibrazione o promozione.
 
 **[Bilancio dei 38 obiettivi dopo 84e](#punto-di-controllo-sui-38-obiettivi).** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) include la correzione funzionale storage. H3 mantiene S1 incrementale e TSO/GSO nativi. La [serie Account](eth06.md#ripresa-dopo-la-qualifica-account) su `cf20505` e la [revisione 14](evidence/eth06/operational-v1/objectives.tsv) conservano i propri riferimenti. La qualifica locale di direct è positiva. Le decisioni di promozione restano sospese.

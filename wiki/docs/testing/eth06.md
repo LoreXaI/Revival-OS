@@ -12,6 +12,8 @@
 
 ## Quali patch meritano la qualifica F6?
 
+**Analisi 90.** [F6, cache delle teste e frammenti dati](eth06-f6.md#r1-e-riciclo-tx-richiedono-una-scelta-adattiva) · [SHA256SUMS.txt](evidence/eth06/adaptive-90-v1/SHA256SUMS.txt) · [cache.json](evidence/eth06/adaptive-90-v1/cache.json) · [dynamic.json](evidence/eth06/adaptive-90-v1/dynamic.json) · [magnitudes.csv](evidence/eth06/adaptive-90-v1/magnitudes.csv) · [manifest.json](evidence/eth06/adaptive-90-v1/manifest.json) · [pages.json](evidence/eth06/adaptive-90-v1/pages.json) · [prices.json](evidence/eth06/adaptive-90-v1/prices.json) · [static.json](evidence/eth06/adaptive-90-v1/static.json) · [tails.json](evidence/eth06/adaptive-90-v1/tails.json)
+
 **Lotto 89, prima del banco.** [SHA256SUMS.txt](evidence/eth06/freeze-89-v1/SHA256SUMS.txt) · [ablation.json](evidence/eth06/freeze-89-v1/ablation.json) · [after-losses.csv](evidence/eth06/freeze-89-v1/after-losses.csv) · [after.csv](evidence/eth06/freeze-89-v1/after.csv) · [before-losses.csv](evidence/eth06/freeze-89-v1/before-losses.csv) · [before.csv](evidence/eth06/freeze-89-v1/before.csv) · [calibration.json](evidence/eth06/freeze-89-v1/calibration.json) · [clock.json](evidence/eth06/freeze-89-v1/clock.json) · [comparison.json](evidence/eth06/freeze-89-v1/comparison.json) · [fixtures.json](evidence/eth06/freeze-89-v1/fixtures.json) · [forecast.json](evidence/eth06/freeze-89-v1/forecast.json) · [manifest.json](evidence/eth06/freeze-89-v1/manifest.json) · [pareto.json](evidence/eth06/freeze-89-v1/pareto.json) · [smb.json](evidence/eth06/freeze-89-v1/smb.json)
 
 
