@@ -99,7 +99,7 @@ Il controllo legge prima i selettori, omette le modifiche già soddisfatte e riu
 
 ## Che cosa è stato verificato sul NAS nel turno 85?
 
-**Il TS-419P+ ha avviato il kernel diagnostico ETH-T0 con la P4 derivata e il RAID1.** Al controllo del 27 dicembre 2026 il volume era in lettura e scrittura, i due membri in sync, la protezione aggiornata e i servizi previsti attivi. L'esperimento lascia invariati i parametri prestazionali del driver. Questa tappa documenta l'avvio. Il [confronto F2 e F5](#che-cosa-cambia-per-f6-dopo-eth-t0) riporta i risultati e i limiti della misura della perturbazione. Il rientro a H3/P4 richiede verifica separata.
+**Il TS-419P+ ha avviato il kernel diagnostico ETH-T0 con la P4 derivata e il RAID1.** Al controllo del 27 dicembre 2026 il volume era in lettura e scrittura, i due membri in sync, la protezione aggiornata e i servizi previsti attivi. L'esperimento lascia invariati i parametri prestazionali del driver. Questa tappa documenta l'avvio. Il [confronto F2 e F5](#che-cosa-cambia-per-f6-dopo-eth-t0) riporta i risultati e i limiti della misura della perturbazione. Il [rientro a H3/P4](#come-si-e-chiuso-il-rientro-a-h3p4) è verificato separatamente.
 
 [Avvio e componenti](evidence/eth06/t0-85-start-v1/startup.json) · [Replay del lettore F1](evidence/eth06/t0-85-start-v1/history-replay.json) · [Provenienza e limiti](evidence/eth06/t0-85-start-v1/manifest.json) · [Impronte](evidence/eth06/t0-85-start-v1/SHA256SUMS.txt)
 
@@ -114,7 +114,17 @@ Il controllo legge prima i selettori, omette le modifiche già soddisfatte e riu
 
 Il [lettore del turno 85](https://github.com/LoreXaI/Revival-OS/tree/59a7bfc09f294c01ca8e9fe5491dc6e4bb401abf/tools/kirkwood-sim/qk01/eth06/t0_85) ha ritrovato gli stessi tick CPU e conteggi IRQ in 16 gruppi F1 storici con 24 flussi. La coppia condivide il bordo CPU. Gli otto gruppi RX consentono il controllo di compatibilità con il contatore softnet. Il rapporto IPv4 richiede finestre proprie. Questi dati di sviluppo rimangono esclusi dalla [validazione F5](#quali-previsioni-puo-verificare-eth-t0).
 
-Per il rientro conservare la [coppia H3/P4 e le verifiche di recupero](#quale-rischio-comporta-il-passaggio-a-qts). Il ripristino della sola p1 lascerebbe in NOR il kernel diagnostico. Richiedere le riletture della nuova sessione, poi un controllo indipendente di avvio, volumi, servizi, protezioni e rimozione delle risorse temporanee. SD1 resta una prova distinta.
+### Come si è chiuso il rientro a H3/P4?
+
+**Il NAS è rientrato in H3/P4.** Il controllo finale ha confermato la stessa impronta di p1 del backup, 41 file di sistema, RAID1 integro e inattivo, protezioni e servizi. B ha ritirato il servizio TFTP temporaneo e rilasciato il banco.
+
+[Esito del rientro](evidence/eth06/t0-85-return-v1/return.json) · [Manifesto e procedura di verifica](evidence/eth06/t0-85-return-v1/manifest.json) · [Impronte](evidence/eth06/t0-85-return-v1/SHA256SUMS.txt)
+
+Con dischi e USB fuori dal NAS, nella sessione QTS di ritorno le due letture iniziali concordano. Entrambe le riletture finali confermano kernel H3, riempimento e RootFS1 previsti. Il confronto byte per byte con la prima lettura della stessa sessione conferma la conservazione delle regioni protette. Questo confronto non misura gli effetti del precedente passaggio vendor.
+
+B ha ripristinato la sola p1 sul PC e attesta la conservazione di GPT e p2 durante la scrittura. Il controllo indipendente ha confrontato l'impronta di p1 rilevata sul NAS con quella del backup. Al soccorso H3 in RAM sono seguite la verifica con la sola USB e quella con RAID1. Prima della conferma USB, tre controlli si erano chiusi in fase di avvio con codice 127 e uscita vuota. Non permettono di attribuire una causa o di dedurre tre avvii falliti.
+
+Per un turno futuro è preferibile valutare il ripristino di p1 dal soccorso del NAS. B ha verificato la firma del pacchetto di ritorno con la chiave integrata. L'inserimento a caldo e la scrittura da soccorso restano provati in ARM926, da confermare sull'hardware. La sola p1 non cambia il kernel in NOR. SD1 resta una prova distinta.
 
 ## Quale rischio comporta il passaggio a QTS?
 

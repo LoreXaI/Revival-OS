@@ -1,0 +1,18 @@
+{
+  "attachments": {
+    "return.json": "494fd0339a22d3546ed621d3ce7815f96306ec980a8e7df1e83406176f96d4aa"
+  },
+  "campaign": "ETH-06 85, physical return to H3/P4 on TS-419P+, Linux 6.12.119",
+  "code": "eb35ccf16efa2e04158308a12a4e84e40891f037",
+  "fit_allowed": false,
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "reproduce": "Using the private archive, compare both initial reads and both post-write reads with eth06.t0_85.history.pair. Use physical.verify_write with pair-return and direction return. Bind rescue, USB and RAID reports to the matching script and stdout hashes, check final p1 against the USB custody receipt and verify the router removal receipt. Public receipts omit device identities.",
+  "scope": "Only the return leg. No live access in review. B attests PC write with GPT and p2 unchanged. The final running p1 digest is compared with the pre-test USB receipt. No new RAID backup or test of recovery from the NAS.",
+  "sources": {
+    "measurement_manifest_sha256": "759df6b227aeae5e89e184aefd3d0b1ebc48ab222eb0526da159dcf5ab7cf0be",
+    "private_reduction_sha256": "f4374ff97ee8c3466b3eeacf9982ccd582d3c9ac7f8ac881665667cf17e3fa00",
+    "startup_manifest_sha256": "3a1c4374f21a273adb5e3cadd1cf0a5c6b23c0e9397529ca6316c04f93f64a64"
+  },
+  "topic": "eth06",
+  "version": "t0-85-return-v1"
+}

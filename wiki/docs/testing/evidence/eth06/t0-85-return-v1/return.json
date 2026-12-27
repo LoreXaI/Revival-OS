@@ -1,0 +1,40 @@
+{
+  "boots": [
+    "H3 RAM rescue",
+    "P4 USB only",
+    "P4 with RAID1"
+  ],
+  "fit_allowed": false,
+  "nor": {
+    "direction": "return",
+    "final_reads": 2,
+    "initial_reads": 2,
+    "kernel_padding_B": 169692,
+    "kernel_sha256": "180279fab746aa9adb491fd4dc784abf2aa5590e24dbe06dda0d8d420d2a2b6c",
+    "protected_bytes_equal": true,
+    "rootfs1_sha256": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a"
+  },
+  "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "quiet_verified": true,
+  "raid": "healthy-idle",
+  "receipt_sha256": {
+    "admission": "b208972305d928ade1573c5e658263d8179f210fbb2014f79fbd26fb488de154",
+    "program": "51ef2f5b18478c01a256c478f3a660a9d249b5eb4a05c4fcaeed80a2fdff7a11",
+    "raid": "66a701ee5d6ff16256971231bd4d3387fb8d81f387ceb125798d317c78575665",
+    "rescue": "1ce7ced3caa988e197100b052a3b256d0930e5f6cfe6b5106c120954f4e84843",
+    "router": "f78dd798421c4d5fc08938058c4253659104003d1c789dcb0f55b20a3f245ff3",
+    "usb": "44d353422ac25ea95a4b6f23831075287974e9c05119c7b79b3fa73e1e4f5d9c",
+    "usb_incomplete_1": "4f46b70a4827097c97845172ba75a2f64f18b9acdfd04ef1a6bd21d181243840",
+    "usb_incomplete_2": "4f46b70a4827097c97845172ba75a2f64f18b9acdfd04ef1a6bd21d181243840",
+    "usb_incomplete_3": "4f46b70a4827097c97845172ba75a2f64f18b9acdfd04ef1a6bd21d181243840"
+  },
+  "runtime_pins": 41,
+  "schema": "eth06-return-85-v1",
+  "scope": "physical return H3/P4 only, no performance data",
+  "tftp_removed": true,
+  "usb_prior_incomplete_rc": [
+    127,
+    127,
+    127
+  ]
+}
