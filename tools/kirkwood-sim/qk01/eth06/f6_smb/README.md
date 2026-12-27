@@ -36,3 +36,18 @@ python3 -B -m unittest eth06.f6_smb.test_limit
 Il [delta di configurazione del turno 84](../../../../../wiki/docs/testing/evidence/eth06/turn84-v1/read-1024.patch) riproduce le impronte 8 MiB e 1 MiB del guest 86. Quel guest provava il demone ordinario. La configurazione D va invece costruita dal responsabile del banco. Dopo il controllo del profilo isolato e prima di registrare le impronte di staging, `limit.read_limit(control, pin, size)` restituisce i byte invariati per 8 MiB o aggiunge la singola direttiva per 1 MiB. Il chiamante attesta host, restrizioni, identità, nome, permessi, credenziali effimere, cifratura e hash a ogni passaggio. Per il ritorno ripartire sempre dai byte originali.
 
 A parità di READ e con una richiesta in volo, separare il limite del server dal buffer client. Con un GET di 49 MiB attendersi 7 READ a 8 MiB con coda da 1 MiB, oppure 49 READ a 1 MiB. Controllare nuova sessione, firma, cifratura, provider, crediti osservabili, impronta, ritardi di consegna e CPU. Separare le verifiche di percorso con traccia dal costo a traccia spenta. Non dedurre il provider dalla sola integrità. Verificare anche la consegna sotto concorrenza. La copia Linux da 4.097 MiB resta subordinata a SD1 coerente attraverso i rinnovi. Conservare separatamente il sintomo Windows. Nessuna autorizzazione al banco e nessun cambiamento alla candidata.
+
+## Riduzione del turno applicativo 92
+
+Il banco di B usa il lettore [delivery92](delivery92.py) dopo la verifica indipendente di custodia, identità del client e impronta del file. Conservare CSV originali, tabella delle READ, ricevute e manifest nel laboratorio privato. Verificare i pin prima dell'uso. Non pubblicare identificatori di albero o socket.
+
+La configurazione del server e il buffer esplicito del client cambiano insieme. L'ordine Direct120 è 8, 1, 1, 8 MiB. Il confronto misura le due configurazioni a QD1 osservata. Il controllo con buffer automatico resta separato. Il tempo fra due consegne comprende le attese del client, il servizio remoto e il trasferimento. La latenza del callback va dal termine di submit al termine di recv. La latenza nel campo sink_metrics misura invece la sola scrittura locale. Per 7 e 49 osservazioni il p99 empirico al rango superiore coincide col massimo. Il minimo su cinque secondi manca se la finestra utile è troppo corta.
+
+[session92](session92.py) riusa le misure di CPU del worker e del sistema. Le due coppie di bordi hanno ampiezze diverse. La CPU del sistema copre anche il lavoro fuori dal GET. Le due differenze appaiate sono sempre 1 meno 8 MiB, con segno interpretato per metrica. Il controllo di continuità del socket, la prova del percorso CESA, le guardie e il rilascio restano di competenza del banco. Nessuna promozione automatica.
+
+Dalla radice QK-01, con le cartelle private delle sessioni storiche 81d e 86. Il replay usa le impronte delle due sessioni fisiche storiche e del lotto guest, senza aprire connessioni.
+
+```bash
+python3 -B -m eth06.f6_smb.replay92 "$ARCHIVE_81D" "$ARCHIVE_86_SMB"
+python3 -B -m unittest eth06.f6_smb.test_delivery92 eth06.f6_smb.test_limit
+```
