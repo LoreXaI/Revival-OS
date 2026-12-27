@@ -441,3 +441,17 @@
 }
 #files-table.files-grid td:last-child .files-icon { transform: scale(1.25); }
 #files-table.files-grid td:last-child button:not(:hover) { color: color-mix(in srgb, var(--fg) 48%, var(--muted)); }
+
+#files-other {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding: 10px 6px 0;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: .82rem;
+}
+#files-other summary { padding-block: 6px; cursor: pointer; color: var(--fg); font-weight: 650; }
+#files-other p { margin-block: 6px; }
+#files-other ul { list-style: none; padding: 0; margin: 0; }
+#files-other li { display: grid; padding-block: 5px; }
+#files-other strong { color: var(--fg); }

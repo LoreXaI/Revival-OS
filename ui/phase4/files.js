@@ -280,7 +280,36 @@
     openFolder(folder.share, path);
   });
 
+  const other = find("other");
+  function resetOther() {
+    other.open = false;
+    find("other-disks").replaceChildren();
+    find("other-time").textContent = find("other-help").textContent = "";
+  }
+
+  document.addEventListener("revival-session-paused", resetOther);
+  other.addEventListener("toggle", () => {
+    if (!other.open || other.hidden) return resetOther();
+    // Only consult the administrator's previous inventory. Never load storage here.
+    const snapshot = window.revivalDashboard.knownOtherDisks?.();
+    const help = find("other-help");
+    if (!snapshot || !Number.isFinite(snapshot.at) || !Array.isArray(snapshot.disks)) {
+      help.textContent = "Apri Volumi e RAID per consultare l’inventario, poi torna qui.";
+      return;
+    }
+    find("other-time").textContent = "Inventario del " + dateFormat.format(performance.timeOrigin + snapshot.at);
+    find("other-disks").replaceChildren(...snapshot.disks.map(disk => {
+      const item = node("li");
+      item.append(node("strong", disk.model || "Disco"), node("span", disk.device + " · " + size(disk.size_bytes)));
+      return item;
+    }));
+    help.textContent = snapshot.disks.length
+      ? "L’inventario può includere il disco di sistema. Non distingue USB ed eSATA. Per aprire i file usa le posizioni autorizzate."
+      : "L’inventario non riportava altri dischi.";
+  });
+
   function forgetPlaces() {
+    resetOther();
     editPath(false);
     shares = folder = undefined;
     shareSelect.replaceChildren();
@@ -754,6 +783,8 @@
   more.addEventListener("click", () => openFolder(folder.share, folder.path, folder.next_offset));
   document.addEventListener("revival-view", ({detail}) => {
     const showing = detail.view === "files";
+    other.hidden = !showing || detail.administrator !== true;
+    if (other.hidden) resetOther();
     if (showing === active) return;
     active = showing;
     if (active) {

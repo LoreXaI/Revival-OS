@@ -208,6 +208,24 @@ def exercise(driver, url):
         wait_text("#files-permission", "Lettura e scrittura")
         assert run("return !document.querySelector('#files-mkdir').disabled && !!document.querySelector('.files-grip')")
         assert run("return document.querySelector('#files-share').selectedOptions[0].textContent") == "Volume dati"
+        reads = len(Fixture.reads)
+        resources = run("return performance.getEntriesByType('resource').length")
+        click("#files-other summary")
+        wait_text("#files-other-help", "Apri Volumi e RAID")
+        click("#files-other summary")
+        eventually(lambda: run("return !document.querySelector('#files-other-help').textContent"))
+        run("window.snapshots = 0; window.revivalDashboard.knownOtherDisks = () => { window.snapshots++;"
+            "return {at: performance.now(), disks: [{device:'/dev/sdf',model:'Supporto 6',size_bytes:1073741824}]}; };")
+        assert run("return window.snapshots === 0")
+        click("#files-other summary")
+        wait_text("#files-other-disks", "Supporto 6")
+        assert run("return window.snapshots === 1 && !document.querySelector('#files-other-disks button') && "
+                   "!document.querySelector('#files-share').textContent.includes('Supporto 6')")
+        run("document.dispatchEvent(new CustomEvent('revival-view',{detail:{view:'files',administrator:false}}))")
+        assert run("return document.querySelector('#files-other').hidden && !document.querySelector('#files-other-disks li')")
+        run("document.dispatchEvent(new CustomEvent('revival-view',{detail:{view:'files',administrator:true}}))")
+        assert len(Fixture.reads) == reads
+        assert run("return performance.getEntriesByType('resource').length") == resources
         click('#files-shortcuts [data-file-path="amule"]')
         wait_text("#files-entries", "completato.iso")
         wait_text("#files-guidance", "sola lettura")
@@ -422,4 +440,4 @@ if __name__ == "__main__":
             finally:
                 process.terminate()
                 server.shutdown()
-    print("PASS Firefox adaptive roots, paths, local filter and views, mkdir, moves, rename, delete, read-only and revocation")
+    print("PASS Firefox cached admin disks, adaptive roots, paths, local filter and views, mkdir, moves, rename, delete, read-only and revocation")
