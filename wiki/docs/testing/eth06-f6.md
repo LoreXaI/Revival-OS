@@ -1,5 +1,7 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
+[Piano offline dei quattro profili su 91 R4](#quali-confronti-richiedono-ancora-la-91-r4)
+
 [Riarmo NAPI simultaneo a 100/100](#il-riarmo-condizionale-e-stato-esercitato-su-entrambe-le-porte)
 
 [Cache SKB e confronti fra le due porte](#cosa-cambia-nella-cache-sul-kirkwood)
@@ -168,6 +170,47 @@ R1 e il percorso di riciclo entrano in funzione in entrambi i versi. Nella 51 e 
 Il confronto fisico fra HTTP e NFS a domanda equivalente e quello SMB con HTTPS a ruoli scambiati restano scoperti. La precedente verifica di convivenza F4.3 usava una sola disposizione. La copia Windows da 4 GB e la copia Linux da 4.097 MiB bloccata da SD1 richiedono riscontri distinti. Restano validi i [38 obiettivi](eth06-coverage.md). Nessun selettore diagnostico entra nella candidata.
 
 [SHA256SUMS.txt](evidence/eth06/char-94-v1/SHA256SUMS.txt) · [comparisons.json](evidence/eth06/char-94-v1/comparisons.json) · [cost.json](evidence/eth06/char-94-v1/cost.json) · [counts.json](evidence/eth06/char-94-v1/counts.json) · [flows.json](evidence/eth06/char-94-v1/flows.json) · [manifest.json](evidence/eth06/char-94-v1/manifest.json) · [receipts.json](evidence/eth06/char-94-v1/receipts.json) · [sockets.json](evidence/eth06/char-94-v1/sockets.json)
+
+## Quali confronti richiedono ancora la 91 R4?
+
+**Prima del ritorno a H3 resta da confrontare R1 e riarmo NAPI sugli stessi servizi.** Il supplemento 95 riusa il kernel diagnostico presente sul TS-419P+, P4 e il cablaggio del turno 94. È un piano verificato offline. Le dodici posizioni non rappresentano dodici nuove osservazioni. La validazione, le 52 posizioni con quattro esclusioni, la prova condizionale e le previsioni conservano i rispettivi esiti. Nessuna nuova programmazione NOR è necessaria per questi confronti.
+
+| Posizioni | Carico utile in RAM | Selettore su ciascuna porta, in ordine |
+| --- | --- | --- |
+| 1–4 | RX isolato su GE1 dal portatile fidato, 16 MiB a 2 MiB/s, scritture da 64 KiB | 000, 010, 100, 110 |
+| 5–8 | GET cifrato da 49 MiB sul listener isolato D di GE0, S1 Direct120 e riuso del socket, 49 READ da 1 MiB a profondità uno. GE1 senza indirizzo e silente | 100, 110, 000, 010 |
+| 9–12 | Stesso GET su GE0 dentro la stessa dose RX su GE1. Sulla GE1 anche un GET HTTPS da 4 MiB fra prima e ultima consegna SMB | 110, 100, 010, 000 |
+
+Il primo bit abilita il riarmo condizionale, il secondo R1 al refill RX. Il terzo rimane a zero. Il riciclo TX ha dato variazioni di segno opposto e resta escluso. I profili sono simmetrici. Anche la porta di gestione cambia impostazione durante RX isolato. Il riferimento 000/000 include i rami compilati di R4. H3 ordinario resta un riferimento diverso. L’RX cadenzato permette di confrontare il costo a pari offerta, senza stimare la saturazione.
+
+**Prima del carico.** B verifica identità di avvio, root e moduli, guardie, quiete del PC, servizi, array sano inattivo e dischi in standby. Mantiene i vincoli sui canali di gestione, i soli socket previsti e il rientro dei due indirizzi al rispettivo stato iniziale. La rete di prova GE1 richiede identità del peer, nessun inoltro e indirizzo temporaneo con scadenza. Le porte TCP ruotano con attesa residua prima del riuso. Nel blocco SMB isolato la fase dei pacchetti di fondo GE1 serve solo a scegliere l’istante di partenza. Ogni variazione dei contatori su quella porta esclude la finestra.
+
+**Durante e dopo.** T0, F2.5, cache91 ed eBPF restano spenti. Prima di ogni selezione e al termine verificare 000/000, generazioni rilasciate e sonde disarmate. Si salta la scrittura se il valore è già raggiunto e garantito dal custode. Per i profili attivi si scrivono le due porte a flussi fermi e se ne richiede la rilettura prima del GO. Restano le guardie di salute e IRQ, gli arresti per errori e copertura mancante, l’integrità completa e i controlli finali. Un’interruzione anche dopo il traffico richiede il rilascio del proprietario, di servizi, file e lease, con verifica indipendente. Un rientro corretto non recupera una finestra esclusa.
+
+### Come leggere il fattoriale
+
+Per ogni metrica si confrontano separatamente i quattro valori di ogni carico. Il contributo di R1 si legge da 010 meno 000 e 110 meno 100. Il contributo del riarmo si legge da 100 meno 000 e 110 meno 010. L’interazione vale 110 meno 100 meno 010 più 000. Segni e unità si conservano. La combinazione deve aggiungere valore rispetto alla migliore scelta semplice. In caso di discordanza o di confronto incompleto la decisione resta aperta.
+
+- **R1.** Cercare risparmio di CPU globale a parità di lavoro nell’RX e nel carico misto, verificando il costo del processo separatamente. Un guadagno del solo processo ricevente non basta.
+- **Riarmo NAPI.** Verificare assenza di stalli e regressioni di servizio a entrambi i livelli di R1. A sonde spente il flusso non prova che si sia verificato un completamento negato. Il [riscontro condizionale](#il-riarmo-condizionale-e-stato-esercitato-su-entrambe-le-porte) resta l’evidenza di percorso. Nessuna replica per attendere un diniego su GE1.
+- **Continuità e affidabilità.** Registrare progressi di tutti i flussi, throughput, tempo alla prima consegna, pause fra consegne e conteggio degli intervalli SMB di almeno 500 ms. Conservare errori e ritrasmissioni dei rispettivi mittenti, DSACK e timeout ove disponibili. Il TCP_INFO del client HTTPS non fornisce le ritrasmissioni del server.
+- **Contabilità.** Conservare vettori di tick, tempo softirq e intervalli originali. Nel misto usare la CPU globale ai bordi RX e riportare separatamente i bordi SMB, senza sommarli. La CPU del worker Samba è misurata sul proprio intervallo. Il comando HTTPS è compreso fra due istanti del PC. Per confrontare RX e GET si usa l’intervallo interno ricavato dai tre scambi di clock, assumendo che lo scarto resti negli estremi osservati. L’insufficienza del margine esclude la simultaneità.
+
+Una sola osservazione per cella lascia confusi ordine e variabilità. I [due GET precedenti](evidence/eth06/live-92-v1/physical.json) a pari impostazioni hanno dato pause massime di 112,751 e 307,429 ms. Differenze piccole o una sola riduzione delle ritrasmissioni non giustificano l’integrazione. Il criterio applicativo richiede integrità, progresso sotto concorrenza, coerenza dei contrasti e assenza di peggioramenti rilevanti agli altri servizi. I costi degli osservatori spenti e il riscaldamento preventivo dei ring non sono isolati. Ogni modifica ammessa richiederà ancora una build senza selettori e la sua regressione.
+
+### Quali verifiche restano possibili dopo H3?
+
+| Area | Copertura e limite |
+| --- | --- |
+| R4, percorsi RX e TX | I casi 51 e 52 attestano il percorso R1 e le chiamate di riciclo nelle due disposizioni. Mancano intervalli precedenti alle misure con due giri TX dimostrati su entrambe le porte. Il confronto dei selettori sul medesimo avvio è specifico di R4. |
+| SATA-01B | DTB e pinmux identificati, quattro porte 7042 e due SoC enumerate con le due LAN. Restano parziali inventario e log del soccorso, associazione completa dei due membri al 7042, verifica elettrica delle prese eSATA, delle baie e dei LED. La prova completa richiede supporti dedicati e il DTB adatto. Il rientro H3 ripristina il DTB originale. |
+| EDMA e ext4 | Le impronte di RootFS1 e p1 confermano i moduli H3 originali. Mancano gli attributi diagnostici del turno 85. Un contatore degli errori a zero non attesta il valore di forced_shutdown. Per osservarli occorre una composizione diversa. |
+| Riconnessione Ethernet | La correzione sperimentale richiede un’altra p1. Nel guest a IP cambiato SMB e NFS rimangono legati al vecchio indirizzo. La qualificazione non dipende dai selettori. Nessun distacco di GE0. |
+| P4 e casi lunghi | Dopo H3 restano la verifica di READ da 1 MiB nei servizi ordinari, la coerenza SD1 durante l’intera copia, il GET Linux da 4.097 MiB e il caso Windows da 4 GB. L’interruzione SD1 a 1.048 MiB rimane esclusa. |
+
+Il piano di ripristino H3/P4 già verificato è conservato. B mantiene l’esclusiva e il rientro fisico richiede presidio. L’[audit](evidence/eth06/plan-95-v1/audit.json) si basa su attestazioni archiviate. I replay usano attributi simulati, pipe e una prova TLS su loopback con il binario ARM di P4. Restano da verificare il collegamento al trasporto operativo di B e le scadenze nell’esecuzione reale.
+
+[SHA256SUMS.txt](evidence/eth06/plan-95-v1/SHA256SUMS.txt) · [audit.json](evidence/eth06/plan-95-v1/audit.json) · [manifest.json](evidence/eth06/plan-95-v1/manifest.json) · [replay.json](evidence/eth06/plan-95-v1/replay.json) · [rows.json](evidence/eth06/plan-95-v1/rows.json)
 
 ## Il riarmo condizionale è stato esercitato su entrambe le porte?
 

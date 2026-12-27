@@ -1,5 +1,7 @@
 # ETH-06 · Registro di copertura
 
+[Piano offline dei quattro profili su 91 R4](eth06-f6.md#quali-confronti-richiedono-ancora-la-91-r4) · Supplemento F6 entro i 38 obiettivi. Nessun nuovo risultato sul silicio.
+
 [Riarmo NAPI simultaneo a 100/100](eth06-f6.md#il-riarmo-condizionale-e-stato-esercitato-su-entrambe-le-porte) · F2.5, F2.6 e F6.1. Rifiuto e riarmo omesso confermati su GE0. Su GE1 nessun rifiuto osservato.
 
 [Cache SKB e confronti fra le due porte](eth06-f6.md#cosa-cambia-nella-cache-sul-kirkwood) · Misure su 91 R4 dopo il sigillo di validazione. Restano distinti costo locale, servizio e scelta per la candidata.

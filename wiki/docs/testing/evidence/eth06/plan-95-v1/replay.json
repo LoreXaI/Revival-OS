@@ -1,0 +1,50 @@
+{
+  "archives_separate": [
+    {
+      "duration_ns": 4010808546,
+      "id": "92-b1-r3",
+      "max_gap_ns": 112750590,
+      "retrans": 0
+    },
+    {
+      "duration_ns": 4208295425,
+      "id": "92-b2",
+      "max_gap_ns": 307428864,
+      "retrans": 526
+    },
+    {
+      "id": "94-46",
+      "rx_progress": 16,
+      "rx_verified_B": 16777216
+    }
+  ],
+  "check_groups": {
+    "application_and_strict_binding": 10,
+    "combined_custody": 5,
+    "reducer": 6,
+    "rx_barrier": 3,
+    "rx_isolated": 9
+  },
+  "controls": {
+    "application_profiles": 8,
+    "arm_awk_synthetic": 48,
+    "arm_syntax": 192,
+    "foreign_cert_rejected": true,
+    "lighttpd_arm_tls_positive_B": 4194304,
+    "rx_profiles": 4,
+    "tcp_info_private_max_B_per_read": 256,
+    "tcp_info_read_count": 2,
+    "tls_progress_records": 64
+  },
+  "limits": "Loopback ARM TLS is separate from the mock service in the linked fixture. No live timings, offload provider, real transport, live operator decision, or NAS access.",
+  "linked_fixture": {
+    "method": "time-shifted 92 CSV, bounded pipes, synthetic TLS, idempotent return",
+    "profile": "110/110",
+    "reads": 49,
+    "rx_progress": 16,
+    "simulated": true,
+    "smb_records": 198,
+    "ssl_progress": 64
+  },
+  "physical_windows_95": 0
+}

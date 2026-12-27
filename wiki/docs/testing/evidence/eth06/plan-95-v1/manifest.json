@@ -1,0 +1,33 @@
+{
+  "attachments": {
+    "audit.json": "1cb48999bb04294a60cfcfd1ee0da633e6ecba751e2e579063c0558d66168060",
+    "replay.json": "91ce7844ebd0c8e39c726e6cf1ef31eea64187c7b09a812853454d89ea771d15",
+    "rows.json": "d750954034465d14ddac782f98d015bd0ab697be0c09e60326a3487284847467"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "d46b557db85d4695a1b70e6c5c3149069cf6d491",
+  "conditions": "TS-419P+ 91 R4/P4 planned only. Same boot, original fixed services, private D Direct120 with socket reuse. Standby and no I/O. No cache timing, T0, F2.5, or TX recycling.",
+  "limits": "No fit, promotion or permission. Clock hull conditional on bounded offset. Peer TCP_INFO cannot supply HTTPS server retransmissions. Single observations confound profile with order.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "private": {
+    "SHA256SUMS": "8fc4d657204dca7cf54875f6753babcbe6193098ad2fcee2438b5585c39eab93",
+    "app/SHA256SUMS": "a7b2b3ff17a40572ec08ac88387d8647734ba626dac388ceed0847c2095169f4",
+    "audit/SHA256SUMS": "ff825d1c9dae6e8961a3ae03c0b8b37540cff4ab0cd472ef8993425267dc21c5",
+    "audit/evidence95.json": "3a41c3516457433a562737c42e97672be6e092106741df67fac87393e8e2c122",
+    "check.log": "22f29308e8bb78f8bad087d60b39018b190f8139a2182de823da57810e1f1707",
+    "combined/SHA256SUMS": "1af4de5bbf02da22c5404759e2ae5fdbcb09ed9c8741147c4f4c1fccaf2ebde6",
+    "isolated/SHA256SUMS": "a5d5b2a4fb267649d269c25a4cf78072e6e165b9982f5815145f94ab73996172"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m unittest eth06.test_supplement95 and compare eth06.supplement95.plan() to rows.json rows. Check 3 groups of four symmetric modes, TX recycling and probes off.",
+    "Historical only. Compare replay.json with live-92-v1/physical.json and char-94-v1. Ring rows are cumulative within each diagnostic interval and cannot attest warmup before timing. Use the private laboratory for byte-exact archive replay.",
+    "In the private kit verify SHA256SUMS and all submanifests, then run check.sh with the documented local Q, K, E and P4 inputs. Confirm TLS against P4 ARM on loopback and rejection of the foreign certificate. Validate the simulated combined window independently."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/supplement95.py": "b72dec134bebd032fb6f1cacc4843b6707e2c599bc8b3f0a62c1831784689fa7",
+    "tools/kirkwood-sim/qk01/eth06/test_supplement95.py": "41b20b7219bd1de8357cab167bd9453a42622c008c3225f5f9e681b0949b5006"
+  },
+  "topic": "eth06",
+  "units": "MiB, MiB/s, bytes, ns, 100 ticks/s for NAS process and global ticks. Counts and SHA-256.",
+  "version": "plan-95-v1"
+}

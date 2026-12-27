@@ -1,0 +1,170 @@
+{
+  "excluded": [
+    7,
+    28,
+    49,
+    50
+  ],
+  "guard_after_rearm": {
+    "cache91_inactive": true,
+    "cleanup_verified": true,
+    "ge1_address_absent": true,
+    "integrity": true,
+    "postflight_verified": true,
+    "two_post": true,
+    "zero_io_wake": true
+  },
+  "last_state_52": {
+    "cache": [
+      0,
+      0
+    ],
+    "ge1_address_absent": true,
+    "h3_return": "pending attended operator",
+    "kernel": "R4 diagnostic",
+    "owner_released": true,
+    "relay_absent": true,
+    "selectors": [
+      "000",
+      "000"
+    ],
+    "standby_and_protections_verified": true,
+    "t0_f25_disarmed": true,
+    "tftp_retired": true,
+    "usb": "P4 on existing media",
+    "zero_io_wake": true
+  },
+  "limits": "Last receipts only. No present liveness claim. No new physical results.",
+  "manifests_verified": {
+    "conditional_rearm": 46,
+    "eth06-t0-91-r4-characterization": 69,
+    "eth06-t0-91-r4-characterization-r2": 234,
+    "eth06-t0-91-r4-characterization-r3": 440,
+    "eth06-t0-91-r4-characterization-r4": 441,
+    "eth06-t0-91-r4-characterization-r5": 476,
+    "eth06-t0-91-r4-characterization-r6": 300,
+    "eth06-t0-91-r4-characterization-r7": 40,
+    "eth06-t0-91-r4-characterization-r8": 95,
+    "validation": 212
+  },
+  "module_difference": {
+    "ext4.ko": {
+      "85": {
+        "marker": "ext4_attr_forced_shutdown",
+        "marker_present": true,
+        "sha256": "bb83c1c65ca43caaa930206fa53558539f88d9eb3cc4db311fcdf47e1a9c1672"
+      },
+      "94": {
+        "marker": "ext4_attr_forced_shutdown",
+        "marker_present": false,
+        "sha256": "20a9f76d3c237ed75f976884f4d1347a3d856288370b1cc35967c218cdf7cd36"
+      }
+    },
+    "sata_mv.ko": {
+      "85": {
+        "marker": "dev_attr_edma_diag",
+        "marker_present": true,
+        "sha256": "7f7546e5d56bf16b32b829c031fa164922d54305e37d8b212818a0ef90fa9dd4"
+      },
+      "94": {
+        "marker": "dev_attr_edma_diag",
+        "marker_present": false,
+        "sha256": "5602fdb349bd6f4842f71c6f33419deddd190b955d671a4ceda3ed81e7c73b68"
+      }
+    }
+  },
+  "new_access": false,
+  "objectives": 38,
+  "p4_network": {
+    "etc/init.d/S40revival-network": "candidate unchanged, reconnect different",
+    "etc/revival/network-carrier": "absent in P4",
+    "etc/revival/network-event": "candidate unchanged, reconnect different",
+    "sbin/firstboot-network": "candidate unchanged, reconnect different",
+    "usr/libexec/revival/network-native": "candidate unchanged, reconnect different"
+  },
+  "reconnect_image_guest_sha256": "caeea79e7701196b55cae490885897e0397deb95fb1a1a395f4357e9689138ac",
+  "repos": {
+    "candidate": "c6535ed",
+    "reconnect": "bf75fd0",
+    "sata": "e655546",
+    "sim": "a1c75f6"
+  },
+  "ring_rows": [
+    {
+      "denied": 0,
+      "failed": 0,
+      "port": 0,
+      "prior_warmup_confirmed": false,
+      "rx_advanced": 1153,
+      "rx_refill": 1153,
+      "test": "51",
+      "tx_reclaimed": 24041
+    },
+    {
+      "denied": 3,
+      "failed": 0,
+      "port": 1,
+      "prior_warmup_confirmed": false,
+      "rx_advanced": 11785,
+      "rx_refill": 11785,
+      "test": "51",
+      "tx_reclaimed": 457
+    },
+    {
+      "denied": 0,
+      "failed": 0,
+      "port": 0,
+      "prior_warmup_confirmed": false,
+      "rx_advanced": 11952,
+      "rx_refill": 11952,
+      "test": "52",
+      "tx_reclaimed": 837
+    },
+    {
+      "denied": 1,
+      "failed": 0,
+      "port": 1,
+      "prior_warmup_confirmed": false,
+      "rx_advanced": 551,
+      "rx_refill": 551,
+      "test": "52",
+      "tx_reclaimed": 23815
+    },
+    {
+      "denied": 1,
+      "failed": 0,
+      "port": 0,
+      "prior_warmup_confirmed": false,
+      "rx_advanced": 11957,
+      "rx_refill": 11957,
+      "test": "100/100",
+      "tx_reclaimed": 634
+    },
+    {
+      "denied": 0,
+      "failed": 0,
+      "port": 1,
+      "prior_warmup_confirmed": false,
+      "rx_advanced": 11784,
+      "rx_refill": 11784,
+      "test": "100/100",
+      "tx_reclaimed": 405
+    }
+  ],
+  "schema": "eth06-R4-readiness-v1",
+  "source_turns": [
+    85,
+    94
+  ],
+  "wiki_checked": {
+    "app-94-v1": 3,
+    "char-94-v1": 7,
+    "debian-v1": 4,
+    "eth06-94-v1": 3,
+    "napi-94-v1": 2,
+    "physical-94-v1": 6,
+    "rearm-94-v1": 2,
+    "start-94-v1": 4,
+    "v1": 3
+  }
+}
