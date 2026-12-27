@@ -4,6 +4,8 @@ La RC25 include rTorrent nell’immagine di sistema. aMule 3.2.7 e Revival Media
 
 ## rTorrent e riuso dei file
 
+Nella candidata 1.91, [Annulla download](../flows/torrent-update.md#come-si-eliminano-i-file-di-un-download-incompleto) aggiunge la pulizia selettiva per i nuovi download incompleti. Il comando storico **Rimuovi sessione** ora si chiama **Rimuovi dalla coda**.
+
 L’istanza gestita conserva coda e avanzamento sulla partizione di stato. Scrive i dati direttamente nella destinazione del torrent sul volume verificato, dove rimangono i file completati. **Aggiungi torrent** gestisce file `.torrent` e link magnet. Per un magnet, rTorrent risolve prima i metadati e poi applica i controlli sui percorsi usati per i file `.torrent`. La destinazione indicata dalla dashboard incorpora la cartella approvata e l’eventuale sottocartella scelta. [Impostazioni rTorrent](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/config/domains/rtorrent.json) · [Gestore rTorrent](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/revival-rtorrent) · [Controllore della Download Station](https://github.com/LoreXaI/Revival-OS/blob/main/apps/rtorrent/web/revival-torrents.cpp)
 
 **Candidata 1.91 da `7879199`.** Dopo **Aggiungi** puoi chiudere la dashboard. Il NAS cerca i metadati e avvia il download se la destinazione è libera e il volume consente nuove scritture. Per un magnet già risolto da una versione precedente usa **Avvia download**. Se i percorsi si sovrappongono a file o sessioni già presenti, controlla le opzioni di riuso prima di confermare.

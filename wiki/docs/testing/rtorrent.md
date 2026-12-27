@@ -2,9 +2,34 @@
 
 Per distinguere la mancata partenza del servizio al boot dalla ricerca dei metadati, vedere [Avvio di rTorrent in P4](p4.md#avvio-di-rtorrent).
 
+## Annullare un download
+
+**Candidata 1.91, da `9c82e36`.** [Annulla download](../flows/torrent-update.md#come-si-eliminano-i-file-di-un-download-incompleto) propone la cancellazione dei soli file attribuibili a una nuova sessione incompleta. **Rimuovi dalla coda** conserva i dati. Un magnet con destinazione libera continua a partire in autonomia. Il pannello **File trovati sul NAS** distingue quanti file esistono da quanti dati sono stati verificati.
+
+### Perché ci sono file prima di ricevere i dati?
+
+Nella prova ARM926 un magnet sintetico risolto aveva zero file nella destinazione finale. Al primo avvio dei dati rTorrent ne ha creati 581 con zero byte ricevuti e zero pezzi validi. Rimossa la voce conservando i file, il successivo inserimento ha trovato tutti i percorsi e chiesto conferma. La presenza dei nomi può derivare da un precedente avvio. Il conteggio da solo non rivela la provenienza e non identifica aggiornamenti remoti.
+
+### Come si decide cosa eliminare?
+
+La scelta esplicita segue il precedente di [qBittorrent](https://github.com/qbittorrent/qBittorrent/blob/master/src/gui/deletionconfirmationdialog.cpp#L38-L78). Da [Transmission](https://github.com/transmission/transmission/blob/main/libtransmission/torrent-files.cc#L248-L333) deriva l’idea di isolare i file selezionati prima della cancellazione. Rakshasa rTorrent gestisce la voce tramite [d.erase](https://github.com/rakshasa/rtorrent/blob/v0.9.8/src/command_download.cc#L660). Revival aggiunge una prova di creazione per evitare di includere file riutilizzati. Una scansione per nome, dimensione o estensione temporanea non offre questa garanzia.
+
+- Per ogni sessione abilitata il gestore apre un registro privato con una generazione di 40 byte. La libreria registra 20 byte per ogni creazione accertata. Usa apertura esclusiva per i file, controllo di proprietario, tipo, percorso, inode e data di nascita. Non serve un osservatore permanente. Se manca il registro o il filesystem non fornisce l’identità necessaria, i file privi di prova restano sul volume.
+- L’anteprima calcola gli elementi eliminabili e quelli da conservare. La conferma è vincolata alla generazione e all’insieme selezionato. Il gestore risolve i percorsi dai metadati di sessione, esclude sovrapposizioni e collegamenti e ricontrolla il piano dopo l’arresto e la chiusura. Una conferma superata richiede una nuova lettura.
+- La pulizia sposta un file per volta in una directory privata sullo stesso volume e ricontrolla l’identità prima della rimozione. Elimina solo directory registrate e vuote. Rivalida la protezione del volume per lotti di 32 e rimuove la sessione per ultima. Un’interruzione può lasciare file già eliminati o un file isolato nella directory `.revival-cancel-…`. Controllare coda e cartella prima di procedere. Non c’è ripetizione automatica.
+- Il registro riguarda la creazione. Una modifica esterna sullo stesso inode può restare indistinguibile da una scrittura del download. Evitare scritture concorrenti e scegliere la sola rimozione dalla coda in caso di dubbio. Il ritorno alla p1 precedente non ripristina dati eliminati.
+
+### Quali controlli sono passati?
+
+RT-MAGNET-05 ha usato rTorrent ARM in qemu-arm su loopback, destinazioni sintetiche e Firefox sul PC. Dopo il riavvio del demone, eliminati 581 file su 581. Con un file preesistente e uno sostituito, eliminati 579 su 581 e conservati entrambi e un file estraneo. Verificati anche protezione storage, registro troncato, link, cartella di isolamento occupata e conferma scaduta. La prima prova con la maschera del servizio impediva di attraversare la directory. La creazione ora applica 0700 e ripristina subito la maschera precedente.
+
+In Firefox i comandi restano distinti, la finestra riporta i conteggi e **Indietro** riceve il fuoco iniziale. Il conteggio aggregato non elenca i nomi. La prova funzionale non misura il tempo di pulizia su RAID. Restano da verificare la p1 assemblata, l’aggiornamento e il ritorno sul dispositivo. Usare esclusivamente file sintetici per il collaudo.
+
+[Esiti](evidence/rtorrent/magnet-v5/results.json) · [Manifesto](evidence/rtorrent/magnet-v5/manifest.json) · [Impronte](evidence/rtorrent/magnet-v5/SHA256SUMS.txt)
+
 ## Richieste dei magnet nella candidata 1.91
 
-**Dopo la 96, da `ca65e7d`.** Download Station raggruppa le richieste dei metadati in chiaro quando il peer è già disponibile. L’intervento riduce alcune attese fra richieste. La ricerca di un peer disponibile, il controllo dei file esistenti e la decisione di avvio restano invariati. La 96 installata sul NAS e la stabile 1.90 precedono questa modifica.
+**Dopo la 96, da `ca65e7d`.** Download Station raggruppa le richieste dei metadati in chiaro quando il peer è già disponibile. L’intervento riduce alcune attese fra richieste. La ricerca di un peer disponibile, il controllo dei file esistenti e la decisione di avvio restano invariati. La composizione iniziale 96 e la stabile 1.90 precedono questa modifica.
 
 Con un peer sintetico e 590.000 byte di metadati in 37 blocchi, abbiamo invertito l’ordine delle prove in due avvii di QEMU ARM926. I tempi vanno dalla prima richiesta completa all’ultima risposta inviata dal peer.
 
@@ -19,11 +44,72 @@ Con una banda di 128 KiB/s entrambe impiegano circa 4,58 s. A 250 ms il guadagno
 - La libreria conserva la finestra nativa e rispetta un limite positivo inferiore dichiarato con `reqq`. Con un annuncio di una richiesta, la versione precedente poteva averne sei pendenti. Un peer che accetta più di quanto dichiara può risultare più lento.
 - Per i peer che si presentano come `-lt0D80-` viene inviata una richiesta in chiaro alla volta. Nel confronto locale con un seed rTorrent con libtorrent 0.13.8, tre trasferimenti su tre sono arrivati a 37 blocchi. Il controllo si è fermato al primo entro gli 8 s osservati.
 - Un secondo peer può fornire un blocco rifiutato dal primo. Con un solo peer che lo rifiuta, la ricerca può restare pendente. Nessun nuovo ciclo di tentativi.
-- Il percorso cifrato MSE mantiene il comportamento precedente. Entro 8 s la coppia di rTorrent cifrati non ha completato la ricerca né con la 96 né con il nuovo richiedente. La correzione sperimentale lato seed è separata. Non occorre cambiare la configurazione di cifratura.
+- Nella prima integrazione in chiaro il percorso cifrato MSE manteneva il comportamento precedente. Entro 8 s la coppia di rTorrent cifrati non ha completato la ricerca né con la 96 né con il nuovo richiedente. La correzione sperimentale lato seed è separata. Non occorre cambiare la configurazione di cifratura.
+
+### Perché la prima risposta cifrata poteva andare persa?
+
+**Candidata 1.91, da `51f5e37`.** La correzione del richiedente è stata integrata dopo la prova locale `ff8f146`. Gli allegati descrivono quella fase rispetto alla base `8bdba75`. Il banco usa due processi rTorrent in qemu-arm ARM926 su loopback, 590.000 byte di metadati sintetici e arresto prima dei dati. Anche con il seed P4 originale il richiedente aggiornato riceve tutti i 37 blocchi.
+
+**Stallo a zero blocchi.** In libtorrent 0.13.8 il bitfield indica quali
+pezzi possiede il peer. Al richiedente dei metadati basta scartarlo. Se è
+arrivato in più letture, i byte già presenti nel buffer hanno già attraversato
+il normale percorso MSE. Quelli letti direttamente dal socket in
+`read_skip_bitfield()` venivano invece scartati senza far avanzare il flusso.
+La correzione segue `down_chunk_skip()` e tratta una sola volta i nuovi byte
+effettivamente letti. Non cambia la negoziazione o il formato dei messaggi.
+
+Con il corpo del bitfield ritardato di 120 ms dal solo seed di prova,
+il client con una richiesta pendente scrive 25 byte di corpo. Il seed
+elabora la richiesta del blocco 0 e scrive i 16.430 byte del corpo della
+risposta. Il client scarta separatamente 1 byte e legge altri 64 byte,
+ma non elabora il primo blocco. Con lo stesso limite e la correzione
+elabora tutti i 37 blocchi. Le tracce riguardano il laboratorio. Mancano
+quelle dei due estremi per il magnet originale.
+
+**Stallo dopo il primo blocco.** Con la sola correzione di lettura, il
+seed P4 può ancora sospendere le letture quando arrivano più richieste e
+la prima risposta è in attesa di scrittura. Il client riusa anche in MSE
+il limite di una richiesta già applicato in chiaro al solo prefisso
+`-lt0D80-`. Gli altri identificativi conservano la finestra cifrata nativa.
+Il backport sul seed resta un controllo di laboratorio.
+
+| Seed con bitfield separato, MSE obbligatoria | Blocchi completati entro 8 s |
+|---|---:|
+| Client della candidata in chiaro, percorso MSE originale | 0/37 |
+| Solo limite a una richiesta | 0/37 in entrambe le prove |
+| Solo lettura corretta | 1/37 |
+| Entrambi gli interventi | 37/37 in entrambe le prove |
+
+Il confronto fra il solo limite e i due interventi ha ordine A/B/B/A.
+In chiaro entrambi completano il trasferimento. Senza ritardo indotto,
+il controllo da 65 byte con il solo limite si ferma a zero. Il client
+corretto gestisce anche 59 byte già nel buffer e 6 letti separatamente.
+Il caso da 129 byte passa anche con 18 letture da 7 e l’ultima da 3.
+
+**Conferma separata senza sonde o ritardi imposti.** Tutte le 16 coppie
+hanno risolto il nome, ricevuto 37 blocchi e rispettato la pausa prima dei
+dati. Quattro connessioni MSE usano il seed P4, quattro il seed con la
+variante upstream e quattro la nuova libreria su entrambi i lati. Altre
+quattro usano P4 in chiaro. Verifiche aggiuntive su memoria, file ordinari,
+padding, ripresa, hash errato e scritture brevi sono riportate nell’estratto.
+
+**Costo e limiti.** Il limite può rallentare un peer funzionante con lo stesso
+prefisso. Con 80 ms per domanda, senza vincolo di banda, il simulatore stima
+2.960 ms con una richiesta contro 560 ms con la coda nativa, assumendo che
+entrambe progrediscano. È un costo teorico. Nessuna previsione sui tempi
+del NAS, sulla scoperta dei peer o sui rifiuti. Non sono stati aggiunti
+timer, tentativi o processi. Restano da qualificare la p1 completa e i
+peer reali, compreso il caso di rifiuto con una sola sorgente.
+
+**Riproducibilità.** La sola aggiunta di `magnet-mse.patch` dopo `magnet-batch.patch` ha prodotto due librerie ARM identiche da 944.400 byte. L’inversione del delta ha riprodotto la prima versione in chiaro. Dopo l’aggiunta di `created-files.patch` due ricostruzioni parziali sugli archivi P4 hanno prodotto la stessa libreria `afb9dce6` con 989 simboli esportati, sette dipendenze e SONAME invariati. Altre otto coppie hanno completato 37 blocchi ciascuna, quattro in chiaro e quattro MSE. Sono le prove di [RT-MAGNET-05](#annullare-un-download), separate dalle 16 precedenti.
+
+[Confronti e controlli](evidence/rtorrent/bep9-mse-v2/results.json) ·
+[Manifesto](evidence/rtorrent/bep9-mse-v2/manifest.json) ·
+[Impronte](evidence/rtorrent/bep9-mse-v2/SHA256SUMS.txt)
 
 ### Verifica della build e prova sul NAS
 
-La ricetta `apps/rtorrent/cesa/build.sh` applica `magnet-batch.patch` dopo `magnet-buffered-bitfield.patch`. Per preparare la p1, ricostruire la libreria e passarla con `REVIVAL_CESA_LIBTORRENT`. Verificare che `/usr/lib/libtorrent.so.21.0.0` nell’immagine corrisponda all’artefatto appena prodotto. Il riuso diretto della libreria della 96 salterebbe la modifica. La ricostruzione ARM delle unità interessate ha riprodotto il binario testato, con la stessa interfaccia ELF e le stesse dipendenze. Superati sette controlli di protocollo, tre cicli di rilascio della memoria e quattro prove su dati ordinari, padding e ripresa.
+La ricetta `apps/rtorrent/cesa/build.sh` applica `magnet-batch.patch` dopo `magnet-buffered-bitfield.patch`. Per preparare la p1, includere anche le patch MSE e di registrazione dei file, aggiornare insieme launcher, gestore, broker e dashboard, ricostruire la libreria e passarla con `REVIVAL_CESA_LIBTORRENT`. Verificare che `/usr/lib/libtorrent.so.21.0.0` nell’immagine corrisponda all’artefatto appena prodotto. Il riuso diretto della libreria della 96 salterebbe la modifica. La ricostruzione ARM delle unità interessate ha riprodotto il binario testato, con la stessa interfaccia ELF e le stesse dipendenze. Superati sette controlli di protocollo, tre cicli di rilascio della memoria e quattro prove su dati ordinari, padding e ripresa.
 
 Dopo l’aggiornamento della p1, verificare la versione avviata e provare un magnet nuovo con una sorgente disponibile. Annotare separatamente il tempo fino al nome, l’avvio dei dati, eventuali richieste di conferma e il comportamento di un normale file torrent. Una voce già risolta può riutilizzare i metadati. Per il ritorno usare il pacchetto della [composizione di riferimento](p4.md#come-si-passa-dalla-96-alla-191-consolidata). La patch non richiede conversioni delle sessioni o modifiche della NOR.
 

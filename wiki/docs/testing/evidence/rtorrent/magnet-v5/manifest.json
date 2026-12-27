@@ -1,0 +1,58 @@
+{
+  "attachments": {
+    "results.json": "fe677c34fb10b7167537d3d6ed50c05971f72c99bf33698ac0e950a3ac159fb9"
+  },
+  "base": "8bdba7591515ca70f85b681cca91c3c22b744a04",
+  "campaign": "RT-MAGNET-05",
+  "code": "9c82e36548dd7048754bc786d1abac712727e4dc",
+  "main": "6e617046795c67d2855106d51abc57a8c45a60d4",
+  "mse": "51f5e37bc8bbdf7d30aea9f27bc36f721603593e",
+  "private_sha256": {
+    "automatic-final.log": "1ade389876fc6d0f5bdb14bd9a09f419d71b6530e06e3456e8b24001235c4880",
+    "clean.log": "549dfb4a4531e1cbab72a82c9646c2dea4ec741133f1e0a4259985380ffe433c",
+    "confirm.log": "1f11ac2638f9dee5b5ab7aa599183886daddbed7c009405000c63796ab5e5b74",
+    "current.sh": "2b9b117eba32f5bb67e7224587b496984c06d03b0b656f417b778b47e7828175",
+    "extended-final.log": "632d80111c2a14ba9905a2855e970ecb6af210b10a9ec4f938d465bdfb72018b",
+    "full.log": "240a8a99458dd9c9e2f02c30ac433147a2edd0543da5619377fbb5ef1726531b",
+    "mse-ref-1.json": "5bffa2978ba141cd20b8ba1a89f39a4e9a2481572ebdac6e9fc2d7e77a918941",
+    "mse-ref-513.json": "36b847f0798135a1f0fa6e3678eef5062a0d24f0fc43dbd5040ddd38df82edef",
+    "mse-v2-1.json": "5c5107f3bf0ec453ba8e94ee7b236a9efd54541be28b0b5699cf5f99a57a3ddf",
+    "mse-v2-513.json": "5382d211cc4aa45e3f3e199cd5c5b0b6c19c7f8ccf5ac8ec72a746e4b2454ad6",
+    "other.sh": "88108ac86d98f349d3577fbb979a5aa29b48f377160e64f90b35abacbba53072",
+    "other2.log": "47738e56733046f2e7411553f0bb4cbd10391a826349247123ec23ddb35707cb",
+    "plain-ref-1.json": "ba6db563442b867fcfef04152b902803c577151d87d5ca5a607faa496f4d6eb0",
+    "plain-ref-513.json": "a2a16bb384b454ca952a109ad5b96b00bd5ae1c93930224f1bfd405af3c4da9e",
+    "plain-v2-1.json": "2704240df7247120d0cfcbaa9aba70e1291d7c8d9fe56d09fdf8f909781a2c02",
+    "plain-v2-513.json": "8452b821a5fc5b4b75474a66a105502d9ad33549fbd986f7fdccc12844f9d0a8",
+    "qual2.log": "5ba2a913570aeeed29c3d6cb8602df11af964ba7ed860a14dff95c9d8a166e43",
+    "qualify": "cca4a30edff89de4746b7b7208a0018cb35f37fd653df3f4d8f65f95ef01a007",
+    "reduce.py": "9350b9f5e717811cea98c973f61b491e12dc1fcb8cdd5fcd6a8645b812bf1cad",
+    "relink.py": "c4a5943ec4a3add7be7bbb6eb1fff47046d9a27675905b675256512f4c856f19"
+  },
+  "reproduce": [
+    "Applicare la serie hardware-direct di apps/rtorrent/cesa/build.sh al sorgente originale. Eseguito anche il link parziale con gli archivi P4.",
+    "apps/rtorrent/web/test-rtorrent-reuse.py --extended con e senza --automatic. Usare il client ARM e la libreria abbinata.",
+    "apps/rtorrent/web/test-rtorrent-web.py e buildroot/full-system/storage-protection/test-client-dispatch.py. Eseguire i test di admin-broker e management-cgi e ui/phase4/test-settings.py.",
+    "Ripresa dei profili MSE e plain di RT-BEP9-04, due seed e due geometrie. Il deposito privato serve per rigenerare il link parziale e rileggere i log completi."
+  ],
+  "review": "5b913f58ae624dcd43e03459479ade2feb52d82b",
+  "sha256": {
+    "libtorrent-0.13.8.tar.gz": "ed115a28f4ae8cfcd33b94a597c076ca74fd549867a26e4fac9505c27288e983",
+    "libtorrent-rebuild.so.21": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+    "libtorrent.so.21": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+    "revival-torrents": "34bbc63b15d588e961657c176d1c86348f0aa5b10cc2dbf92ff8680a3ece774b"
+  },
+  "sources": {
+    "code": "9c82e36548dd7048754bc786d1abac712727e4dc",
+    "files_sha256": {
+      "apps/rtorrent/cesa/created-files.h": "612124c4bd77874c18f52e3869530227b164dd7fac871df68a048bfaf81868c4",
+      "apps/rtorrent/cesa/created-files.patch": "e59dc435d258e5611c28da65c6aad8532c33cda381c94768d3e6630d29609324",
+      "apps/rtorrent/web/revival-torrents.cpp": "de23d50af3d7b2df5ff8be518e522a37d87945408e343aeab6611f6ea756a9af",
+      "apps/rtorrent/web/test-rtorrent-reuse.py": "66b0699999f0ab82e84fc3df951a3e411c48a25c9b38df9cd8d36f6f08c7894d",
+      "ui/phase4/test-settings.py": "fecc8913ba70f10a03eda8d77b112a01e5c1fb3dca66cd8a7c4dbd7977230d53"
+    }
+  },
+  "topic": "rtorrent",
+  "transform": "Estrarre le righe PASS, i conteggi delle asserzioni di cleanup_checks e i campi client, seed, rtorrent, mode, sent, received, paused, metadata_bytes dei JSON. Numero pezzi dal nome della prova. Nessun percorso utente.",
+  "version": "magnet-v5"
+}

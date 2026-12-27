@@ -1,0 +1,146 @@
+{
+  "campaign": "RT-MAGNET-05",
+  "checks": {
+    "automatic-final.log": [
+      "581 files cancelled after daemon restart, storage veto and stale confirmation protected",
+      "reused, replaced and unrelated files retained, symlink, hardlink and torn receipt rejected",
+      "automatic new/reuse/existing, changed file set and owner confirmation, separate path and legacy Full",
+      "browser closed, new and custom downloads completed, existing data protected",
+      "a resolved magnet uses the automatic plan and preserves Standard",
+      "581 local files after start with zero data, preserved on removal and detected on re-add",
+      "Standard and Full remain per session across restart and concurrent in-place completion"
+    ],
+    "extended-final.log": [
+      "verify-only leaves absent files absent and preserves oversized and short payloads",
+      "native restart stays stopped and normal Start creates zero-length files",
+      "failed initial open, nonempty directory refused, owner traversal restored",
+      "magnet metadata resolves within its isolated directory after restart",
+      "total and partial overlap, in-place verification and unchanged data",
+      "restart, confirmation, superseded session and session-only removal",
+      "interrupted update keeps prior session protected across restart",
+      "recheck detects an intervening edit and allows only an explicitly confirmed download",
+      "locked operations reject contention and simultaneous uploads create one session",
+      "inherited, standard and full completion on a controlled loopback peer",
+      "standard rejects an altered piece received from the loopback seeder",
+      "Standard and Full remain per session across restart and concurrent in-place completion",
+      "magnet metadata-only through restart, reuse preview and explicit data confirmation"
+    ],
+    "full.log": [
+      "Firefox navigation, telemetry, settings, users, HTTPS/TLS, IPv4, logs, storage, power, remote access, rTorrent, packages and Revival Media"
+    ],
+    "other2.log": [
+      "known request, different UID/GID, oversized packet, unknown operation and version",
+      "management action isolation and connection address independent of Host",
+      "acquisition and recheck routing, veto before start, lost reply, restoration",
+      "ARM rTorrent SCGI list, paging, raw torrent, magnet, priority, peers, start/pause, hash check, keep files"
+    ]
+  },
+  "interop": [
+    {
+      "client": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "metadata_bytes": 590000,
+      "mode": "mse",
+      "paused": true,
+      "payload_pieces": 1,
+      "received": 37,
+      "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+      "seed": "8f1fdf1336efc2285c80ece598ce033e878685aae7b91481c2a231a0bfb131fb",
+      "sent": 37
+    },
+    {
+      "client": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "metadata_bytes": 590000,
+      "mode": "mse",
+      "paused": true,
+      "payload_pieces": 513,
+      "received": 37,
+      "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+      "seed": "8f1fdf1336efc2285c80ece598ce033e878685aae7b91481c2a231a0bfb131fb",
+      "sent": 37
+    },
+    {
+      "client": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "metadata_bytes": 590000,
+      "mode": "mse",
+      "paused": true,
+      "payload_pieces": 1,
+      "received": 37,
+      "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+      "seed": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "sent": 37
+    },
+    {
+      "client": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "metadata_bytes": 590000,
+      "mode": "mse",
+      "paused": true,
+      "payload_pieces": 513,
+      "received": 37,
+      "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+      "seed": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "sent": 37
+    },
+    {
+      "client": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "metadata_bytes": 590000,
+      "mode": "plain",
+      "paused": true,
+      "payload_pieces": 1,
+      "received": 37,
+      "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+      "seed": "8f1fdf1336efc2285c80ece598ce033e878685aae7b91481c2a231a0bfb131fb",
+      "sent": 37
+    },
+    {
+      "client": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "metadata_bytes": 590000,
+      "mode": "plain",
+      "paused": true,
+      "payload_pieces": 513,
+      "received": 37,
+      "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+      "seed": "8f1fdf1336efc2285c80ece598ce033e878685aae7b91481c2a231a0bfb131fb",
+      "sent": 37
+    },
+    {
+      "client": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "metadata_bytes": 590000,
+      "mode": "plain",
+      "paused": true,
+      "payload_pieces": 1,
+      "received": 37,
+      "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+      "seed": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "sent": 37
+    },
+    {
+      "client": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "metadata_bytes": 590000,
+      "mode": "plain",
+      "paused": true,
+      "payload_pieces": 513,
+      "received": 37,
+      "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+      "seed": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+      "sent": 37
+    }
+  ],
+  "limits": [
+    "Nessuna prova di interruzione elettrica o di recupero automatico di una cancellazione parziale.",
+    "Nessuna misura MSE sul NAS o attribuzione di provenienza per file storici."
+  ],
+  "restart_cancel": {
+    "received_bytes": 0,
+    "removed": 581,
+    "session_removed": true,
+    "synthetic_files": 581
+  },
+  "reuse_cancel": {
+    "other_file_untouched": true,
+    "removed": 579,
+    "retained_replaced": 1,
+    "retained_reused": 1,
+    "torrent_files": 581
+  },
+  "scope": "qemu-arm ARM926, loopback e file sintetici. Firefox sul PC. Nessun aggiornamento fisico."
+}
