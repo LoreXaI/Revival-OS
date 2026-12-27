@@ -75,3 +75,13 @@ python3 -B -m eth06.t0_85.report85 "$B/vendor85" "$OUT"
 ```
 
 Il rapporto esporta i risultati senza inventario degli avvii. Per il solo RX misto legge tutti gli eventi della banca e calcola percentili al rango superiore, istogrammi e conteggi dei poll con dati della tupla. Separare i conteggi della porta, i segmenti TCP e i passaggi in softnet. Non usare il rapporto tra segmenti e poll come misura GRO. I dati pubblici permettono di ricontrollare le differenze e gli errori. La riproduzione dalle ricevute di origine richiede gli archivi privati.
+
+### Quale ACK segue la fine di ciascun blocco da 64 KiB?
+
+Dopo il confronto congelato, il comando seguente legge la sola finestra fisica 7 già acquisita. Non serve un nuovo trasferimento.
+
+```sh
+python3 -B -m eth06.t0_85.ack85 "$B/vendor85" "$OUT/ack.json"
+```
+
+Per ciascuna delle 512 scritture si usa il primo segmento RX che termina esattamente sul confine e il primo ACK cumulativo TX che lo copre. In questa traccia sono verificabili tutti i confini. Conservare il primo arrivo anche in presenza di un duplicato. Il riduttore rifiuta buchi, sovrapposizioni parziali, ACK che saltano il confine e regressioni di tempo. Rango intero superiore per i percentili. L'intervallo comprende il percorso locale da prima di GRO all'ingresso del driver in TX. Non identifica istanti sul cavo o timer del peer. L'analisi è esplorativa, senza riutilizzo della validazione.

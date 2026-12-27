@@ -168,3 +168,20 @@ class Analysis(unittest.TestCase):
         out = detail(decode_v2.header(head),raw)
         self.assertEqual((out['polls_with_target_data'],out['at_budget']),(2,1))
         self.assertIsNone(out['gro_aggregation'])
+
+    def test_exact_ack_boundaries(self):
+        from .ack85 import boundaries
+        rx = dict(ns=1, kind='rx', payload_B=4, seq=0, begin_id=1)
+        dup = dict(rx, ns=5, begin_id=2)
+        ack = dict(ns=6, kind='tx', payload_B=0, ack=4)
+        other = dict(rx, ns=7, seq=4)
+        last = dict(ack, ns=8, ack=8)
+        out = boundaries([rx,dup,ack,other,last], 8, 4)
+        self.assertEqual(out['first_tail_to_ack_ns'], [5,1])
+        self.assertEqual(out['repeats'], [dict(end_B=4, length_B=4, elapsed_ns=4,
+                                              other_poll=True, covered_before_repeat=False)])
+        self.assertTrue(boundaries([rx,ack,dict(dup,ns=7)],4,4)['repeats'][0]['covered_before_repeat'])
+        for bad in ([rx,other,last], [rx,ack], [rx,ack,dup], [rx,dict(dup,seq=1)],
+                    [rx,dict(ack,ack=5)], [dict(rx,payload_B=5),ack,other,last]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                boundaries(bad, 8, 4)
