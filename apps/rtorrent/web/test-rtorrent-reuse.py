@@ -259,6 +259,7 @@ def bridge_checks(args, root):
         automatic_checks(args, root, call, rows, payload)
         background_magnet_check(args, root, call, rows, payload)
         automatic_magnet_check(args, root, call, rows, payload)
+        removed_magnet_check(args, root, call, rows)
         forced_update_checks(args, root, call, rows, payload, explicit_standard=True)
         return
     legacy_magnet_directory(args, root, call, rows)
@@ -580,6 +581,46 @@ def automatic_magnet_check(args, root, call, rows, payload):
         assert existing["existing"] and existing["hash"] == digest
         assert not rpc("d.state", digest) and not rpc("d.is_active", digest)
     print("PASS a resolved magnet uses the automatic plan and preserves Standard")
+
+
+def removed_magnet_check(args, root, call, rows):
+    # No peer available for payload after admission. Paths can exist even
+    # when zero payload bytes have been transferred and no session remains.
+    name = "RemovedMagnet"
+    entries = [(f"sample-{n:04d}", b"x" * 1024) for n in range(581)]
+    digest, manifest = metainfo(name, entries)
+    uri = f"magnet:?xt=urn:btih:{digest}&tr=http%3A%2F%2F127.0.0.1%3A1%2Fannounce"
+    options = {"hash": digest, "mode": "auto", "verify_only": False, "completion": "standard"}
+    seed_root = root / "removed-seed"
+    target = root / "downloads" / name
+    write_fixture(seed_root / "downloads" / name, entries)
+    with daemon(args, seed_root, config=CONFIG) as seed, \
+            daemon(args, root, settings=("system.file.allocate.set=0",), config=CONFIG) as rpc:
+        seed("load.raw_start", "", xmlrpc.client.Binary(manifest))
+        wait_for("seed ready", lambda: seed("d.is_active", digest))
+        for attempt in range(2):
+            assert call("prepare-magnet", {"magnet": uri, "mode": "auto"})["hash"] == digest
+            wait_for("query active", lambda: rpc("d.is_active", digest))
+            rpc("add_peer", digest, f"127.0.0.1:{seed('network.listen.port', '')}")
+            wait_for("metadata ready", lambda: not rpc("d.is_meta", digest))
+            assert rows()[digest]["metadata_only"]
+            if not attempt:
+                assert not target.exists()
+                assert call("inspect-magnet", options)["existing_files"] == 0
+                assert call("apply-magnet", options)["accepted"]
+                wait_for("file list open", lambda: rpc("d.is_active", digest))
+                assert rpc("d.down.total", digest) == 0 and rpc("d.completed_chunks", digest) == 0
+            else:
+                review = call("apply-magnet", options)
+                assert review["review"] and not review["accepted"] and review["plan"] == "reuse"
+                assert review["existing_files"] == len(entries) and not review["conflicts"]
+                assert not rpc("d.state", digest)
+            before = sha_tree(target)
+            assert len(before) == len(entries)
+            assert call("remove", {"hash": digest})["accepted"]
+            assert digest not in rows() and sha_tree(target) == before
+            assert not (root / "downloads" / f"Torrent-{digest}").exists()
+    print("PASS 581 local files after start with zero data, preserved on removal and detected on re-add")
 
 
 def import_lock_checks(args, root, call, rows, payload):

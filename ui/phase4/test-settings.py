@@ -1548,7 +1548,7 @@ def exercise_torrents(run, screenshot, press, screenshots):
     click(remove)
     assert value("#torrents-remove-dialog", "open")
     assert value("#torrents-remove-name") == "Torrent trascinato · BBBBBBBB"
-    assert "restano sul volume" in value("#torrents-remove-description")
+    assert "restano sul volume, anche quelli vuoti o incompleti" in value("#torrents-remove-description")
     assert run("return document.activeElement.value === 'cancel'")
     click('#torrents-remove-dialog button[value="cancel"]')
     assert Fixture.torrent_actions[-1] == ("add-file", b"dropped-file")
@@ -1826,6 +1826,14 @@ def exercise_torrents(run, screenshot, press, screenshots):
     wait_text("#torrents-add-preview", "Magnet con file esistenti")
     assert value("#torrents-add-panel", "open") and not value("#torrents-add-check-row", "hidden")
     assert shared["metadata_only"]
+    assert value("#torrents-add-heading") == "File trovati sul NAS"
+    preview = "#torrents-add-preview"
+    assert "File sul NAS · 2 su 3" in value(preview) and "file vuoti o incompleti" in value(preview)
+    assert "parti mancanti o diverse" in value(preview)
+    click("#torrents-add-check")
+    assert "senza modificare" in value(preview)
+    click("#torrents-add-separate")
+    assert "resteranno intatti" in value(preview) and "senza modificare" not in value(preview)
     assert value("#torrents-magnet-form", "hidden")
     assert Fixture.torrent_actions[before:] == [("apply-magnet", {
         "hash": shared_hash, "start": True})]

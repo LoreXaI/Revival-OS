@@ -3903,11 +3903,16 @@ async function configurationRequest(domain, action, body) {
     const reviewMagnet = !fromFile && !!plan && plan !== "new";
     addPanel.querySelector(".torrent-source").hidden = reviewMagnet;
     magnetForm.hidden = fromFile || reviewMagnet;
-    writeText(find("add-heading"), reviewMagnet ? "File già presenti" : "Aggiungi torrent");
+    writeText(find("add-heading"), reviewMagnet
+      ? (plan === "reuse" ? "File trovati sul NAS" : "Percorsi condivisi") : "Aggiungi torrent");
     const separate = addSeparate.checked;
     const ambiguous = plan === "ambiguous";
     const choosePrevious = ambiguous && inspectedTorrent.can_update !== false;
     const verify = !separate && (plan === "reuse" || plan === "update");
+    const reuseHint = addPreview.querySelector("[data-reuse-hint]");
+    if (reuseHint) writeText(reuseHint, separate ? "I file presenti resteranno intatti."
+      : addCheck.checked ? "rTorrent controllerà i pezzi senza modificare i file né scaricare dati."
+        : "rTorrent verificherà i file e scaricherà le parti mancanti o diverse nella stessa cartella.");
     const disabled = busy || !available;
     const destination = separate ? "" : inspectedTorrent?.directory;
 
@@ -4001,7 +4006,14 @@ async function configurationRequest(domain, action, body) {
       logical.className = "field-hint";
       addPreview.append(logical);
     }
-    if (plan.existing_files > 0) addPreview.append(node("p", "File già presenti · " + number(plan.existing_files)));
+    if (plan.existing_files > 0)
+      addPreview.append(node("p", "File sul NAS · " + number(plan.existing_files) + " su " + number(plan.file_count)));
+    if (plan.plan === "reuse") {
+      addPreview.append(node("p", "Anche un download interrotto può lasciare file vuoti o incompleti."));
+      const hint = node("p");
+      hint.dataset.reuseHint = "";
+      addPreview.append(hint);
+    }
     addPrevious.replaceChildren();
     if (plan.conflicts.length) {
       const label = node("p", "Percorsi condivisi");
@@ -4097,7 +4109,7 @@ async function configurationRequest(domain, action, body) {
 
   function queueMagnet(infoHash) {
     magnetLookup = null;
-    run(() => finishAdd(infoHash, "Magnet in coda. Il download partirà appena saranno disponibili i metadati."), addFailure, true);
+    run(() => finishAdd(infoHash, "Magnet in coda. Il download partirà dopo la ricerca se la destinazione è libera."), addFailure, true);
   }
 
   function startMagnet(torrent) {
