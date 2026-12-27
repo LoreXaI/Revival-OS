@@ -1,0 +1,189 @@
+{
+  "admitted": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8
+  ],
+  "attempts": [
+    {
+      "admitted": true,
+      "exposure": true,
+      "manifest_sha256": "a89a5d738e5e9c73825d24d45a7f866c617de26b2009f219a131b2e13473c701",
+      "outer_postflight_rc": 0,
+      "position": 1,
+      "preflight_to_postflight_ns": 48801130816,
+      "reason": null,
+      "source": "eth06-91-r4-supplement-95-r2"
+    },
+    {
+      "admitted": true,
+      "exposure": true,
+      "manifest_sha256": "4b297cba008797cea0311cddb9f1b12f024c5b3d9f53c3f9c23812baf258e59e",
+      "outer_postflight_rc": 0,
+      "position": 2,
+      "preflight_to_postflight_ns": 50968198799,
+      "reason": null,
+      "source": "eth06-91-r4-supplement-95-r2"
+    },
+    {
+      "admitted": true,
+      "exposure": true,
+      "manifest_sha256": "b2217a0979bf8a6a71825642466d94039a8543a37204ef9496863abbabba8425",
+      "outer_postflight_rc": 0,
+      "position": 3,
+      "preflight_to_postflight_ns": 50217701605,
+      "reason": null,
+      "source": "eth06-91-r4-supplement-95-r2"
+    },
+    {
+      "admitted": true,
+      "exposure": true,
+      "manifest_sha256": "16c4b0487bcc8f42d621c273a3cccad1058a6362caa6554033d14f82b523204d",
+      "outer_postflight_rc": 0,
+      "position": 4,
+      "preflight_to_postflight_ns": 53155772256,
+      "reason": null,
+      "source": "eth06-91-r4-supplement-95-r2"
+    },
+    {
+      "admitted": false,
+      "exposure": false,
+      "manifest_sha256": "a767f957893d45f9fc4d29a4a9a88dda4299d20aa7cca0db1a91bfffda745c1f",
+      "outer_postflight_rc": 0,
+      "position": 5,
+      "preflight_to_postflight_ns": 22917751859,
+      "reason": "internal-fdt-reference",
+      "source": "eth06-91-r4-supplement-95-r2"
+    },
+    {
+      "admitted": false,
+      "exposure": false,
+      "manifest_sha256": "9b2f0e5be3ded56c9c87b1c6778df1501108cea2a20f47fd5a8d908f5cb0e1f5",
+      "outer_postflight_rc": 0,
+      "position": 5,
+      "preflight_to_postflight_ns": 18877050759,
+      "reason": "port-binding",
+      "source": "eth06-91-r4-supplement-95-r3"
+    },
+    {
+      "admitted": false,
+      "exposure": true,
+      "manifest_sha256": "f704f01ef4bff8be6cd4d990ea3550e55adb78b4b4c8d0d67e4a5a4540a0d2ad",
+      "outer_postflight_rc": 0,
+      "position": 5,
+      "preflight_to_postflight_ns": 65496986608,
+      "reason": "after-f0-missing",
+      "source": "eth06-91-r4-supplement-95-r4"
+    },
+    {
+      "admitted": false,
+      "exposure": true,
+      "manifest_sha256": "3bf4fedcbe0c57965e2234149f01fed492560653c829ece085fb09db6f598350",
+      "outer_postflight_rc": 0,
+      "position": 6,
+      "preflight_to_postflight_ns": 71618180954,
+      "reason": "flight-storage-guard",
+      "source": "eth06-91-r4-supplement-95-r5"
+    },
+    {
+      "admitted": true,
+      "exposure": true,
+      "manifest_sha256": "d3932f4736fd84fc38733c49031a1a2b5866de0df240392e48122df1d6f60f32",
+      "outer_postflight_rc": 0,
+      "position": 7,
+      "preflight_to_postflight_ns": 89496775614,
+      "reason": null,
+      "source": "eth06-91-r4-supplement-95-r7"
+    },
+    {
+      "admitted": true,
+      "exposure": true,
+      "manifest_sha256": "5b83917d6c415229d63569df2ae964c2152f0f9ea362e8a2d8bf45752b203a6a",
+      "outer_postflight_rc": 0,
+      "position": 8,
+      "preflight_to_postflight_ns": 93825715640,
+      "reason": null,
+      "source": "eth06-91-r4-supplement-95-r7"
+    },
+    {
+      "admitted": false,
+      "exposure": false,
+      "manifest_sha256": "f9d03d02f2b8978eda0b68a5f440b85722bbf8bc5aea3ab9f674f92c87df1b8e",
+      "outer_postflight_rc": 0,
+      "position": 9,
+      "preflight_to_postflight_ns": 74226280722,
+      "reason": "pre-go-insufficient-clock",
+      "source": "eth06-91-r4-supplement-95-r7"
+    },
+    {
+      "admitted": false,
+      "exposure": true,
+      "manifest_sha256": "ac376595f9810844b5b2091dd23ae34cb1bcb572edb939050c4155e1c3d22b41",
+      "outer_postflight_rc": 0,
+      "position": 9,
+      "preflight_to_postflight_ns": 72780167320,
+      "reason": "mixed-closure",
+      "source": "eth06-91-r4-supplement-95-r8"
+    }
+  ],
+  "clock": "host-monotonic-ns",
+  "diagnostic_09": {
+    "admitted": false,
+    "application_limit_ns": 17500000000,
+    "exposed": true,
+    "final_census_ns": 17455435340,
+    "first_abort_ns": 18056641838,
+    "get_ns": 5261345118,
+    "guards_verified": false,
+    "margins_pc_ns": [
+      54634082,
+      5910824,
+      3283268748,
+      2647664128
+    ],
+    "marker_ns": 9354771120,
+    "prepare_ns": 5906985091,
+    "provisional": true,
+    "rx_ns": 7975041835,
+    "tls_peer_ns": 891383512
+  },
+  "exposed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "fit_allowed": false,
+  "local_r6": {
+    "exposure": false,
+    "gate_sha256": "546bb87c6a1181994100fd9a6008c9b23c51b7f8ba356a1f200ad16c590aad78",
+    "kit_sha256": "16dce6aa1a133117d99f3d86bb017b3d49fd5e84bbdfc0e35903e8d436a24e2f",
+    "reason": "unbound-helper-before-lock",
+    "receipt_sha256": "9a84231579b90a3d2b4fd5be73c3e7eaf14551b32883723e3df9f71d5d2c2b5d"
+  },
+  "post_load_exclusions": 3,
+  "pre_go_09": {
+    "both_connected_remaining_ns": 23623134998,
+    "exposure": false,
+    "last_check_ns": 24987078266,
+    "last_sync_remaining_ns": 23621032584,
+    "reason": "matrix-budget",
+    "require_ns": 24000000000
+  },
+  "pre_load_rejections": 5,
+  "prior_identity": {
+    "exposure": false,
+    "manifest_sha256": "6e5d1c88b9a406810ea39178d38120d49dbcdbf641a2af2beaa37685b79ec63f",
+    "reason": "boot-changed"
+  },
+  "schema": "eth06-95-operations-v1",
+  "slots": 12
+}

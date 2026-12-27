@@ -1,6 +1,8 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
-[Piano offline dei quattro profili su 91 R4](#quali-confronti-richiedono-ancora-la-91-r4)
+[Esito applicativo del lotto 95 e registro dei 38 obiettivi](#quali-patch-superano-il-confronto-applicativo)
+
+[Piano originale dei quattro profili su 91 R4](#quali-confronti-richiedono-ancora-la-91-r4)
 
 [Riarmo NAPI simultaneo a 100/100](#il-riarmo-condizionale-e-stato-esercitato-su-entrambe-le-porte)
 
@@ -173,7 +175,7 @@ Il confronto fisico fra HTTP e NFS a domanda equivalente e quello SMB con HTTPS 
 
 ## Quali confronti richiedono ancora la 91 R4?
 
-**Prima del ritorno a H3 resta da confrontare R1 e riarmo NAPI sugli stessi servizi.** Il supplemento 95 riusa il kernel diagnostico presente sul TS-419P+, P4 e il cablaggio del turno 94. È un piano verificato offline. Le dodici posizioni non rappresentano dodici nuove osservazioni. La validazione, le 52 posizioni con quattro esclusioni, la prova condizionale e le previsioni conservano i rispettivi esiti. Nessuna nuova programmazione NOR è necessaria per questi confronti.
+**Piano fissato prima del turno.** Il supplemento 95 confronta R1 e riarmo NAPI sugli stessi servizi. Riusa la 91 R4, P4 e il cablaggio del turno 94. Le dodici posizioni previste sono distinte dai [risultati ammessi](#quali-patch-superano-il-confronto-applicativo).
 
 | Posizioni | Carico utile in RAM | Selettore su ciascuna porta, in ordine |
 | --- | --- | --- |
@@ -210,7 +212,7 @@ Dopo il sigillo di B, verificare gli hash e usare `eth06.score95` da QK-01. Per 
 
 ### Come cambia il confronto dopo il riavvio?
 
-La prima ammissione del lotto 95 si è fermata al controllo del kernel. Gli otto file del manifesto documentano il veto prima di qualsiasi selezione o traffico. Nessuna delle dodici posizioni ha prodotto dati applicativi. Un riscontro separato ha trovato identiche le impronte delle note del kernel 91 R4 e della p1 P4, con un identificativo di avvio diverso. Il log disponibile in RAM non determina la causa del riavvio.
+La prima ammissione del lotto 95 si è fermata al controllo del kernel. Gli otto file del manifesto documentano il veto prima di qualsiasi selezione o traffico. Nessuna delle dodici posizioni ha prodotto dati applicativi. Un riscontro separato ha trovato identiche le impronte delle note del kernel 91 R4 e della p1 P4, con un identificativo di avvio diverso. L’operatore ha confermato di aver riavviato il NAS per recuperare l’indirizzo IP dopo il distacco del cavo. Il log RAM da solo non ne identificava la causa. Resta aperto il recupero automatico dell’indirizzo.
 
 La nuova attestazione ha verificato entrambe le LAN, array inattivo, standby, protezioni, sonde spente e selettori a zero. Il [vincolo di trasferimento](evidence/eth06/transfer-95-v1/binding.json) associa le dodici previsioni originali al nuovo avvio prima dei carichi. Il confronto previsto sulla sessione precedente resta senza osservazioni. Quello trasferito richiede che tutte le posizioni provengano dallo stesso nuovo avvio. Ordine, ipotesi e valori numerici sono invariati. Il riscontro indipendente del turno 94 rimane attribuito al proprio avvio.
 
@@ -227,6 +229,120 @@ Si acquisiscono i nove contatori di GE1 immediatamente fuori dai due lati della 
 Fuori da tale intervallo si registrano gli incrementi RX come diagnostica. Per tutta la custodia rimangono vincolanti integrità, collegamento e identità, GE1 senza indirizzo, assenza di TX, errori, scarti e regressioni dei contatori, controlli delle sessioni e di salute, IRQ, standby, due riscontri finali e ripristino. Resta possibile un effetto differito dell’attività precedente. I grezzi privati permettono di verificare le sei letture e gli intervalli. Nessuna autorizzazione di esecuzione è contenuta nel documento.
 
 [SHA256SUMS.txt](evidence/eth06/isolation-95-v1/SHA256SUMS.txt) · [manifest.json](evidence/eth06/isolation-95-v1/manifest.json) · [policy.json](evidence/eth06/isolation-95-v1/policy.json)
+
+### Quali patch superano il confronto applicativo?
+
+**Nessuna ottimizzazione del driver supera la selezione prestazionale.** Sul TS-419P+ con 91 R4 e P4, A e B concordano su sei finestre ammesse, tre diagnostiche escluse (05, 06 e 09) e tre mai eseguite (10–12). Il turno è chiuso. Le osservazioni non sono state replicate. Un recupero delle sole 05 e 06 non risolverebbe la mancanza del confronto misto.
+
+H3 resta il riferimento. R1 e riciclo TX rimangono sperimentali. Il riarmo condizionale ha una motivazione di correttezza distinta dal confronto prestazionale. Il kernel della candidata va verificato senza sonde. Il riscontro di rilascio conferma 000/000, GE0 equivalente, ritiro dell’indirizzo temporaneo GE1 e chiusura dei servizi di prova. Il passaggio NOR richiede il presidio del proprietario e un via specifico.
+
+#### Quali misure sono confrontabili?
+
+I profili si applicano a entrambe le porte. Il riferimento `000` è il kernel diagnostico 91 R4 con selettori a zero. Il codice compilato differisce da H3. `010` attiva R1 al refill RX, `100` condiziona il riarmo al completamento NAPI, `110` li combina. Riciclo TX, T0, F2.5, cache91 ed eBPF restano spenti. La validazione 94, le quattro esclusioni della caratterizzazione separata e la verifica condizionale del riarmo conservano i propri risultati.
+
+Il primo tentativo non aveva superato l’identità di avvio. Il [trasferimento delle previsioni](evidence/eth06/transfer-95-v1/binding.json) precede il primo carico sul nuovo avvio. Le quattro RX isolate si chiudono con 16 MiB ciascuna a domanda imposta di 2 MiB/s. Il dato misura il rispetto del ritmo richiesto. Per stimare capacità a domanda libera servirebbe un carico diverso.
+
+Due accessi alla posizione 05 si sono fermati prima del listener e del GET. Nel primo il controllo interno conservava il digest FDT di H3. La copia passiva di 11.828 B coincide byte per byte con l’albero 01B estratto dalla build R4, SHA-256 `5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a`. La correzione cambia solo quel riferimento in ingresso e uscita. Nel secondo la funzione di assemblaggio copiata aveva memorizzato la porta predefinita prima della rotazione della finestra. Il controllo locale ha rifiutato il disallineamento. Entrambe le volte il custode esterno ha attestato il rilascio e il controllo conclusivo è passato. I manifesti conservano anche i casi senza esposizione.
+
+La colonna CPU riporta millisecondi occupati e durata dell’intervallo in tick di 10 ms, esclusi idle e iowait dal numeratore. Il tempo softirq è già incluso. Nel misto si usa il perimetro di RX. Il sottoinsieme SMB è disponibile separatamente nel JSON. Il tempo del processo ricevente, quello del worker e i contatori di sistema coprono intervalli diversi. La prima consegna SMB è separata dalla pausa massima fra consegne. Il conteggio degli intervalli ≥500 ms comprende il primo. Le ritrasmissioni RX sono del mittente sul portatile, quelle SMB del NAS. Il TCP_INFO del destinatario HTTPS non dà le ritrasmissioni del server. I trattini indicano campi non applicabili o indisponibili.
+
+| Finestra e carico | Profilo | CPU occupata / intervallo (ms) | softirq (ms) | RX / worker SMB (ms per MiB) | SMB (MiB/s) | Prima / pausa massima SMB (ms) | HTTPS (MiB/s) | Ritrasmissioni RX / SMB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 01 RX | `000` | 2130 / 7970 | 60 | 13,06 / — | — | — / — | — | 5 / — |
+| 02 RX | `010` | 3500 / 7990 | 290 | 12,24 / — | — | — / — | — | 5 / — |
+| 03 RX | `100` | 1880 / 7970 | 30 | 12,51 / — | — | — / — | — | 0 / — |
+| 04 RX | `110` | 1800 / 7980 | 290 | 12,85 / — | — | — / — | — | 4 / — |
+| 05 SMB | `100` | esclusa | — | — | — | — | — | — |
+| 06 SMB | `110` | esclusa | — | — | — | — | — | — |
+| 07 SMB | `000` | 7430 / 8240 | 190 | — / 39,18 | 8,58 | 82,4 / 222,6 | — | — / 138 |
+| 08 SMB | `010` | 6980 / 8290 | 150 | — / 38,37 | 11,43 | 80,7 / 128,7 | — | — / 13 |
+| 09 misto | `110` | esclusa | — | — | — | — | — | — |
+| 10 misto | `100` | non avviata | — | — | — | — | — | — |
+| 11 misto | `010` | non avviata | — | — | — | — | — | — |
+| 12 misto | `000` | non avviata | — | — | — | — | — | — |
+
+#### Quali segnali emergono a carico isolato?
+
+**RX a ritmo imposto.** Tutte le configurazioni consegnano circa 2,007 MiB/s. La combinazione occupa 1.800 ms di CPU su 7.980 ms contro 2.130 su 7.970 del riferimento. La quota scende dal 26,73% al 22,56%. La differenza di −330 ms comprende −220 ms in user, −340 ms in system e +230 ms in softirq. Il cambio di contesto contabile non prova che lo stesso lavoro si sia spostato tra questi tre insiemi.
+
+Il segno dipende dalla presenza dell’altra patch. R1 da sola riduce il tempo del ricevitore di 0,822 ms/MiB ma aumenta il tempo occupato complessivo di 1.370 ms. Con riarmo già attivo, R1 aggiunge 0,339 ms/MiB al ricevitore e riduce di 80 ms il totale. I due effetti del riarmo sul totale valgono −250 e −1.700 ms. L’interazione osservata di −1.450 ms dipende fortemente dalla cella 010 e manca una replica per stimarne la variabilità.
+
+**SMB isolato.** Le posizioni 07 e 08 consentono una lettura descrittiva senza riarmo. Con R1 si passa da 8,58 a 11,43 MiB/s, da 222,6 a 128,7 ms di pausa massima e da 39,18 a 38,37 ms/MiB sul worker. I due intervalli CPU durano 8,24 e 8,29 s, più dei rispettivi GET. Si osservano 450 ms occupati in meno sul sistema e 40 ms in meno sul worker misurato separatamente. Le ritrasmissioni scendono da 138 a 13, equivalenti a 3,87 e 0,37 per mille segmenti dati. In entrambi i casi sono assenti RTO e DSACK nei contatori del mittente e pause da 500 ms. Ordine, ritmo delle raffiche e recupero TCP possono incidere sul risultato. Le esclusioni 05 e 06 impediscono di stimare l’interazione su SMB isolato.
+
+I campioni delle 07 e 08 sono racchiusi da intervalli GE1 silenti con margini iniziali di 3,792 e 4,014 s e finali di 5,179 e 4,688 s. In entrambi i casi il singolo incremento di 337 B cade dopo il secondo riscontro interno e prima del bordo successivo. Il nuovo protocollo permette di osservare l’attività esterna senza confonderla con il carico misurato.
+
+#### Cosa ha previsto il simulatore?
+
+A domanda RX imposta, l’errore assoluto medio è 0,00088 MiB/s e 3,48 ms sulla durata. La dose spiega gran parte dell’accordo. Il costo differenziale previsto per R1 è −0,53 ms, inferiore al tick CPU di 10 ms. Sui sei contrasti RX, per la CPU occupata il modello migliora due scarti rispetto alla differenza nulla, ne lascia tre uguali e ne peggiora uno. Per softirq i tre scarti che cambiano peggiorano.
+
+Su SMB il modello sovrastima la banda di 3,336 e 0,487 MiB/s nelle posizioni 07 e 08. Sottostima la pausa massima di 138,7 e 44,8 ms. Nessuna finestra mista ammessa permette di verificare la previsione concorrente. Coefficienti invariati.
+
+#### Quanto pesa la preparazione di un GET?
+
+| Caso escluso | Preparazione (s) | GET (s) | Chiusura (s) | Totale (s) | Intervallo metriche (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 05 · 100 | 42,631 | 4,894 | 18,039 | 65,565 | 12,601 |
+| 06 · 110 | 44,475 | 5,514 | 21,698 | 71,688 | 12,320 |
+
+Tempi monotoni sul PC dall’avvio della finestra al termine del controllo esterno. L’attesa di calendario precedente è esclusa. Le durate arrotondate possono differire di un millisecondo dal totale. Entrambe le prove sono escluse dal confronto, anche se il client ha ricevuto i 49 MiB con digest verificato separatamente. Il tempo dei controlli rende poco praticabile chiedere silenzio per l’intera custodia quando l’intervallo fra due trame è più breve della custodia stessa.
+
+- **05**. Dopo il rilascio del listener è mancata la ricevuta F0 interna. La chiusura del canale non consente di identificare il predicato. La verifica locale separata ha confermato il digest del file. GE1 ha ricevuto 337 B fra il bordo iniziale e il controllo conclusivo. L’esclusione rimane conforme al protocollo originale.
+- **06**. Il controllo F0 interno finale è passato. La verifica seguente si è fermata nello stadio `flight-storage-guard`. Comprende la lettura delle protezioni e i controlli di filesystem e array. I dati non localizzano la condizione transitoria. Il ripristino del profilo e il controllo esterno successivo sono attestati. Il veto resta vincolante.
+
+La [delimitazione approvata prima della 06](#quando-deve-restare-silenziosa-ge1-nel-lotto-95) separa l’isolamento prestazionale dalle protezioni operative. Nella 06 i nove contatori GE1 sono rimasti invariati per 21,091 s, con margini di 3,953 e 4,818 s attorno all’intero intervallo dei campioni. I 337 B fra il bordo iniziale e il controllo conclusivo sono quindi esterni alla misura. In un’osservazione passiva separata i contatori MAC hanno registrato una trama valida broadcast da 337 B, zero multicast, zero TX, errori e scarti. L’origine applicativa rimane ignota. Una trama di pari lunghezza non identifica da sola il protocollo. Nessuna variazione al profilo del portatile. Nelle finestre miste GE1 porta traffico previsto e si applicano i controlli originari di concorrenza.
+
+#### Come distinguere indisponibilità del banco e risultato della patch?
+
+Il file `operations.json` separa l’accesso fermato per identità di avvio, i veti prima del carico, i trasferimenti esclusi dopo l’esposizione e le finestre ammesse. Un caso mai partito non aumenta la dose e non equivale a una regressione del servizio.
+
+Il lanciatore R6 si è fermato sul PC prima del lock e di ogni accesso perché mancava un collegamento tra funzioni. La correzione è stata esercitata dal comando di ingresso fino al manifesto finale con trasporto simulato, sia a percorso completo sia con interruzione. Nella prima preparazione della 09 i due endpoint RX si sono connessi, ma senza via ai dati, READ o richiesta HTTPS. Il margine di 24,987 s prima di aprire la coppia è sceso a 23,623 s alla seconda connessione e a 23,621 s dopo la sincronizzazione, sotto la soglia richiesta di 24 s. Il limite avrebbe impedito l’avvio anche senza altri errori. La traccia esterna non identifica da sola la prima eccezione interna.
+
+Per le sole quattro finestre miste, il banco riunisce in una richiesta le quattro letture di ogni verifica a sonde spente. Lo stesso custode controlla la dimensione delle banche, l’indisponibilità attesa delle due catture, il profilo e i selettori su entrambe le interfacce sotto il proprio lock. Un errore generico di trasporto non prova che le catture siano disarmate. Restano distinti i due riscontri prima del via, i controlli in chiusura, il ripristino e le scadenze. A percorso completo si evitano 27 chiamate remote su nove verifiche. La variazione di orchestrazione è comune al blocco misto. I suoi tempi di custodia non sono un confronto a parità di condizioni con quelli delle finestre singole.
+
+Per la manutenzione del banco registrare separatamente il tempo fino all’ammissione, il tempo dei dati, il rilascio, le posizioni effettivamente esposte e quelle utilizzabili. Conservare il primo errore anche quando il rilascio fallisce. Provare il comando completo con trasporto interdetto, compresi gli errori nell’ultima fase, e verificare il margine residuo dopo la connessione di entrambi gli endpoint. La durata del GET da sola non stima il costo del turno.
+
+Nelle stesse quattro finestre il listener HTTPS viene preparato sotto le guardie interne durante la negoziazione SMB. La sua disponibilità deve essere confermata prima del censimento iniziale. La connessione RX parte dopo il censimento. Il via ai dati attende sempre il segnale di inizio del GET, con al massimo quattro secondi dal collegamento. Il comando SMB segue il via RX di almeno 50 ms. Il GET TLS si attiva alla prima consegna SMB. I limiti di 17,5 s per l’applicazione e 25 s per i lettori restano invariati. La verifica della sovrapposizione usa le osservazioni dei tre flussi, indipendentemente dal loro ordine di lancio.
+
+**09 con esposizione.** RX, SMB e HTTPS hanno trasferito i dati nella disposizione prevista. Il ricevitore ha coperto 7,975 s. Il GET da 49 MiB è durato 5,261 s. Il peer TLS ha misurato 0,891 s su 4 MiB. I margini conservativi sul clock del PC sono 54,63 ms fra inizio RX e GET, 5,91 ms fra primo sink SMB e inizio del comando HTTPS, 3.283,27 ms fra fine del comando e ultimo sink, 2.647,66 ms fra fine SMB e fine RX. La conversione dell’orologio RX presuppone che l’offset resti nell’inviluppo delle sincronizzazioni. Il riscontro è diagnostico.
+
+Il censimento finale è terminato a +17,455 s, appena 45 ms prima della scadenza applicativa. I lettori sono stati interrotti a +18,057 s senza la copertura conclusiva richiesta. È mancato anche il controllo interno F0 di uscita. L’errore registrato in chiusura non identifica da solo il primo guasto. Il rilascio del banco e il controllo esterno verificati separatamente non recuperano l’idoneità della misura.
+
+### Che cosa rimane nel registro delle integrazioni?
+
+Il [registro delle 38 voci](evidence/eth06/close-95-v1/obiettivi.csv) mantiene identificativi, ordine e testo del bilancio rev14. Il confine di ciascun lavoro dipende dalla build che lo può esercitare. Il registro conserva le attività anche quando il turno specifico è terminato. Ogni riga indica l’evidenza da ottenere prima di cambiare stato.
+
+| Dipendenza | Attività conservata | Condizione per decidere |
+| --- | --- | --- |
+| Rientro da R4 | Ripristinare la coppia H3 già verificata. B detiene il banco. Il passaggio vendor richiede il via esplicito di Lore e il suo presidio. | Riconfermare arresto sicuro e supporti fuori durante il recupero. Attestare QTS, mappa, due acquisizioni e due riletture, regioni protette nella sessione e soccorso RAM. Sulla stessa USB verificare p1 P4 e p2 corrente, poi RAID, mount, protezioni, servizi, gestione e rimozione TFTP. La copia storica di p2 non sostituisce lo stato corrente. |
+| Servizi ordinari P4 | Confrontare il limite READ da 1 MiB con l’impostazione di riferimento, mantenendo Direct120 e il riuso socket. Conservare separatamente PUT, provider effettivo, crediti e code dei client normali. | Misurare continuità, lavoro totale, completamento e impatto sugli altri servizi. I listener privati e la profondità imposta non dimostrano l’effetto con il client Windows. |
+| Coerenza SD1 | Riconciliare la generazione delle diagnostiche di entrambi i ruoli con la pubblicazione valutata, anche durante il rinnovo termico. Conservare i veti su dati futuri o stantii, disallineamenti, marcatori e guasti del produttore. | Qualificare in isolamento interruzioni e lettori su tutta la transizione. Un’ammissione iniziale fresca non basta. Il GET precedente si è fermato a 1.048 MiB per DIAG_FUTURE. Verificare poi i 4.097 MiB Linux con digest e rilascio, distinguendoli dagli arresti intermittenti della copia Windows da 4 GB. |
+| Servizi e rete su H3 | Concorrenza SMB/NFS, HTTP/NFS a pari domanda, SFTP, DLNA sul lettore originale, rTorrent e aMule con completamenti, scambio di ruoli SMB/HTTPS e isolamento GE1. | Tenere distinte domanda imposta e libera, RAM e RAID, GET e PUT, casi guest e servizi fisici. SMB in chiaro richiede isolamento dimostrato. Il check RAID concorrente resta vincolato a una manutenzione prevista. Nessun avvio artificiale di check o di TSO OFF a domanda libera. |
+| Riconnessione Ethernet | La correzione di gestione della portante richiede una p1 diversa. Nel guest a indirizzo cambiato SMB e NFS rimangono legati al precedente. | Verificare avvio senza cavo, DHCP con sola GE1, conservazione degli arresti espliciti, discovery, nuove connessioni e client NFS esterno. Il turno con gestione GE0 fissa non copre la riconnessione. |
+| DTB SATA-01B | Restano parziali l’inventario in soccorso con log pinctrl, reset e IRQ, l’associazione dei due membri a porte e ruoli sul 7042, la verifica delle prese eSATA, delle quattro baie, LED e comandi. | Il DTB H3 ripristina il mux originale. Le prove elettriche e di convivenza SATA/LAN richiedono 01B, supporti dedicati e dischi di produzione fuori. Conservare separatamente la prova di rinumerazione. |
+| Moduli diagnostici | EDMA e forced_shutdown erano osservabili nel turno 85. I moduli H3 di questa R4 non esportano gli attributi. Il valore di errors_count non determina forced_shutdown. | Servirebbe un abbinamento diagnostico coerente fra RootFS1 e p1, dato il caricamento anticipato di ext4. Distinguere l’osservazione EDMA spenta dalla misura del costo con sonda attiva. |
+| Driver e simulatore | Conservare i profili statici, le esclusioni del lotto 94, il riscontro condizionale del riarmo, le lacune sui giri dei ring, DMA, completamenti e costi delle sonde, i casi negativi di riciclo TX e le ipotesi adattive. | Confrontare errori e limiti per SIM-07. Preservare le validazioni già consumate, la riserva e le previsioni originali. Un costo locale o una previsione da sola non abilita la promozione. SCHED-01 rimane separata. |
+| Candidata 1.91 | Preservare la base P4 riconciliata e la ricetta H3 riproducibile. Restano da riconciliare gli artefatti conservati, la riproduzione integrale di p1 e il modo del CGI aMule. | Ogni delta approvato richiede build senza selettori sperimentali, regressione ARM926, qualifica dei consumatori, verifica sul NAS e rollback. Conservare sorgenti e riferimenti prima del riordino del repository. |
+
+#### Quanto si può riusare della custodia cumulativa?
+
+Il [pilota storico di cinque GET](eth06.md#cinque-get-consecutivi-su-h3) ha verificato sul ferro 245 MiB sullo stesso worker e socket. I 32,182 s decorrono dal primo lettore fino alla raccolta finale dei lettori. Non comprendono tutta la preparazione e il rilascio del banco. Il progresso rinnova l’inattività. Rimangono fissi i limiti di richiesta, sessione e supervisione.
+
+Per un confronto tra selettori si possono candidare al riuso la fixture, il materiale immutabile e il listener. Per conservare gli effetti di inizio connessione serve una nuova sessione TCP/SMB per profilo, con verifica dei crediti, del worker e del traffico residuo. Un unico socket trasferirebbe fra prove anche congestione, RTT, storia delle perdite e finestre TCP. Le due scritture dei selettori per porta sono distinte. Occorre drenare i flussi, verificare sonde e indirizzi, rileggere entrambi i valori e provare il ritorno automatico a 000/000 anche dopo perdita del canale fra le due scritture. Prima dell’adozione servono replay di interruzione e un confronto a parità di servizio. Il lotto 95 conserva la custodia per finestra.
+
+#### Come si verifica il confronto?
+
+Da `tools/kirkwood-sim/qk01` eseguire il replay sui file pubblici e le prove dei controlli.
+
+```sh
+python3 -B -m eth06.replay95 ../../../wiki/docs/testing/evidence/eth06
+python3 -B -m unittest eth06.test_replay95 eth06.test_isolation95 eth06.test_transfer95 eth06.test_score95 eth06.test_supplement95
+```
+
+Le righe di `observed.json` mantengono le dodici posizioni e l’indice dei manifesti. `custody.json` separa i tempi diagnostici delle esclusioni e le verifiche di isolamento. In `score.json` l’errore con segno è osservato meno previsto. I confronti CPU usano differenze. L’ipotesi nulla è assenza di differenza. Le sei differenze di ciascuna metrica riutilizzano quattro osservazioni e non costituiscono sei repliche indipendenti.
+
+La verifica pubblica controlla il vincolo con le previsioni, l’indice delle ammissioni, i tempi, i tick, le normalizzazioni TCP e il calcolo dei contrasti. La verifica dell’identità fisica e dell’integrità dei reperti richiede il deposito privato. Verificare ogni manifesto di lotto e di finestra, il legame al precedente, il profilo ai due bordi e la restituzione dei selettori. Rileggere i campioni originali con `supplement95`, verificare i sei riscontri GE1 dei GET isolati ammessi con `isolation95.review` e usare `transfer95.compare` sulla previsione originale e sulle due attestazioni di avvio. Il registro conserva l’ordine dei 38 obiettivi e l’esito precedente. La nuova colonna riguarda soltanto il supplemento.
+
+[SHA256SUMS.txt](evidence/eth06/close-95-v1/SHA256SUMS.txt) · [contrasts.json](evidence/eth06/close-95-v1/contrasts.json) · [custody.json](evidence/eth06/close-95-v1/custody.json) · [decision.json](evidence/eth06/close-95-v1/decision.json) · [forecast.json](evidence/eth06/close-95-v1/forecast.json) · [manifest.json](evidence/eth06/close-95-v1/manifest.json) · [obiettivi.csv](evidence/eth06/close-95-v1/obiettivi.csv) · [observed.json](evidence/eth06/close-95-v1/observed.json) · [operations.json](evidence/eth06/close-95-v1/operations.json) · [score.json](evidence/eth06/close-95-v1/score.json)
 
 ### Quali verifiche restano possibili dopo H3?
 

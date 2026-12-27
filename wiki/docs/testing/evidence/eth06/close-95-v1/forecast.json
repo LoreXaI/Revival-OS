@@ -1,0 +1,848 @@
+{
+  "authorizes": false,
+  "boot_proof_sha256": "8087b568d9084f8d0af8d908c9a9cb948dbd504758fb756893df70c278e66d81",
+  "fit_allowed": false,
+  "inputs": {
+    "live-92-v1/physical.json": "f7f065c93b8b6a8dbe2ff56ee8db6322b18c49e921edda8b70bd37c1200dde99",
+    "mixed84-v1/mixed.json": "6ca63bad6e633b9505535f49888e79b75a6e7c6f5e11e5e294dd875aa215e0be",
+    "plan-95-v1/rows.json": "d750954034465d14ddac782f98d015bd0ab697be0c09e60326a3487284847467"
+  },
+  "observations": 0,
+  "origin": "simulated prospective 91 R4/P4 same boot, not a second validation boot",
+  "private": {
+    "batch.py": "966bcdcd40420b1ca23ca535dc3638de036b8ece81d998ed1ba1dd9017712c33",
+    "contrasts.json": "b40bd51bd66e431f2114253d4f4ee98d991471a8a986446b79418cd356c9001e",
+    "freeze.py": "11a114f6192c4c445e3847db1eca59dde2abd320ad13684969c33cc149624292",
+    "replay.py": "5e046d6ae60959b93e1fd6ba86c7aec39a5795ccac9c9f35b618a909d370336e",
+    "simulations.json": "f391e42ab02860bbccbec47773d421dc7c539c8f21a7db6e972801ccdb5b862d"
+  },
+  "project": "e7a1a57776fe33c532b51ac280a510a0c473539f",
+  "reference": "primary",
+  "rows": [
+    {
+      "delta_only": {
+        "busy_ms": 0.0,
+        "softirq_ms": 0.0
+      },
+      "range_scenarios_only": {
+        "rx_MiB_s": [
+          2.007639800472641,
+          2.007639800472641
+        ],
+        "rx_first_MiB_ns": [
+          469208452,
+          469208452
+        ],
+        "rx_ns": [
+          7969557087,
+          7969557087
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 0,
+        "ge1_https_MiB": 0,
+        "ge1_rx_MiB_at_2_MiB_s": 16,
+        "position": 1,
+        "selectors": "000/000",
+        "workload": "rx"
+      },
+      "timing": {
+        "rx_MiB_s": 2.007639800472641,
+        "rx_first_MiB_ns": 469208452,
+        "rx_ns": 7969557087
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": -0.5299200000000042,
+        "softirq_ms": -0.5299200000000006
+      },
+      "range_scenarios_only": {
+        "rx_MiB_s": [
+          2.0076397903960967,
+          2.0076398659701784
+        ],
+        "rx_first_MiB_ns": [
+          469207322,
+          469208917
+        ],
+        "rx_ns": [
+          7969556827,
+          7969557127
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 0,
+        "ge1_https_MiB": 0,
+        "ge1_rx_MiB_at_2_MiB_s": 16,
+        "position": 2,
+        "selectors": "010/010",
+        "workload": "rx"
+      },
+      "timing": {
+        "rx_MiB_s": 2.0076398659701784,
+        "rx_first_MiB_ns": 469208917,
+        "rx_ns": 7969556827
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": 0.0,
+        "softirq_ms": 0.0
+      },
+      "range_scenarios_only": {
+        "rx_MiB_s": [
+          2.007639800472641,
+          2.007639800472641
+        ],
+        "rx_first_MiB_ns": [
+          469208452,
+          469208452
+        ],
+        "rx_ns": [
+          7969557087,
+          7969557087
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 0,
+        "ge1_https_MiB": 0,
+        "ge1_rx_MiB_at_2_MiB_s": 16,
+        "position": 3,
+        "selectors": "100/100",
+        "workload": "rx"
+      },
+      "timing": {
+        "rx_MiB_s": 2.007639800472641,
+        "rx_first_MiB_ns": 469208452,
+        "rx_ns": 7969557087
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": -0.5299200000000042,
+        "softirq_ms": -0.5299200000000006
+      },
+      "range_scenarios_only": {
+        "rx_MiB_s": [
+          2.0076397903960967,
+          2.0076398659701784
+        ],
+        "rx_first_MiB_ns": [
+          469207322,
+          469208917
+        ],
+        "rx_ns": [
+          7969556827,
+          7969557127
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 0,
+        "ge1_https_MiB": 0,
+        "ge1_rx_MiB_at_2_MiB_s": 16,
+        "position": 4,
+        "selectors": "110/110",
+        "workload": "rx"
+      },
+      "timing": {
+        "rx_MiB_s": 2.0076398659701784,
+        "rx_first_MiB_ns": 469208917,
+        "rx_ns": 7969556827
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": 0.0,
+        "softirq_ms": 0.0
+      },
+      "range_scenarios_only": {
+        "smb_MiB_s": [
+          7.963613806456473,
+          15.855114206143014
+        ],
+        "smb_first_ns": [
+          63043145,
+          125543145
+        ],
+        "smb_gap_ns": [
+          63071715,
+          125571715
+        ],
+        "smb_ge500ms": [
+          0,
+          0
+        ],
+        "smb_ns": [
+          3090485465,
+          6152985465
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 49,
+        "ge1_https_MiB": 0,
+        "ge1_rx_MiB_at_2_MiB_s": 0,
+        "position": 5,
+        "selectors": "100/100",
+        "workload": "smb"
+      },
+      "timing": {
+        "smb_MiB_s": 11.918316728571908,
+        "smb_first_ns": 83876479,
+        "smb_gap_ns": 83905049,
+        "smb_ge500ms": 0,
+        "smb_ns": 4111318831
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": -0.17640000000005784,
+        "softirq_ms": -0.176400000000001
+      },
+      "range_scenarios_only": {
+        "smb_MiB_s": [
+          7.963625920825837,
+          15.855162225886229
+        ],
+        "smb_first_ns": [
+          63043145,
+          125543145
+        ],
+        "smb_gap_ns": [
+          63071520,
+          125571520
+        ],
+        "smb_ge500ms": [
+          0,
+          0
+        ],
+        "smb_ns": [
+          3090476105,
+          6152976105
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 49,
+        "ge1_https_MiB": 0,
+        "ge1_rx_MiB_at_2_MiB_s": 0,
+        "position": 6,
+        "selectors": "110/110",
+        "workload": "smb"
+      },
+      "timing": {
+        "smb_MiB_s": 11.91834386237085,
+        "smb_first_ns": 83876479,
+        "smb_gap_ns": 83904854,
+        "smb_ge500ms": 0,
+        "smb_ns": 4111309471
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": 0.0,
+        "softirq_ms": 0.0
+      },
+      "range_scenarios_only": {
+        "smb_MiB_s": [
+          7.963613806456473,
+          15.855114206143014
+        ],
+        "smb_first_ns": [
+          63043145,
+          125543145
+        ],
+        "smb_gap_ns": [
+          63071715,
+          125571715
+        ],
+        "smb_ge500ms": [
+          0,
+          0
+        ],
+        "smb_ns": [
+          3090485465,
+          6152985465
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 49,
+        "ge1_https_MiB": 0,
+        "ge1_rx_MiB_at_2_MiB_s": 0,
+        "position": 7,
+        "selectors": "000/000",
+        "workload": "smb"
+      },
+      "timing": {
+        "smb_MiB_s": 11.918316728571908,
+        "smb_first_ns": 83876479,
+        "smb_gap_ns": 83905049,
+        "smb_ge500ms": 0,
+        "smb_ns": 4111318831
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": -0.17640000000005784,
+        "softirq_ms": -0.176400000000001
+      },
+      "range_scenarios_only": {
+        "smb_MiB_s": [
+          7.963625920825837,
+          15.855162225886229
+        ],
+        "smb_first_ns": [
+          63043145,
+          125543145
+        ],
+        "smb_gap_ns": [
+          63071520,
+          125571520
+        ],
+        "smb_ge500ms": [
+          0,
+          0
+        ],
+        "smb_ns": [
+          3090476105,
+          6152976105
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 49,
+        "ge1_https_MiB": 0,
+        "ge1_rx_MiB_at_2_MiB_s": 0,
+        "position": 8,
+        "selectors": "010/010",
+        "workload": "smb"
+      },
+      "timing": {
+        "smb_MiB_s": 11.91834386237085,
+        "smb_first_ns": 83876479,
+        "smb_gap_ns": 83904854,
+        "smb_ge500ms": 0,
+        "smb_ns": 4111309471
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": -0.7334200000000237,
+        "softirq_ms": -0.7317199999999957
+      },
+      "range_scenarios_only": {
+        "https_MiB_s": [
+          3.0668255631926513,
+          3.071656153010945
+        ],
+        "https_first_ns": [
+          15566492,
+          15977048
+        ],
+        "https_gap_ns": [
+          22405489,
+          22741345
+        ],
+        "https_ns": [
+          1302229091,
+          1304280246
+        ],
+        "margin_0_ns": [
+          49650195,
+          49652090
+        ],
+        "margin_1_ns": [
+          155471,
+          155471
+        ],
+        "margin_2_ns": [
+          953195586,
+          3954015025
+        ],
+        "margin_3_ns": [
+          1762075802,
+          4823880871
+        ],
+        "rx_MiB_s": [
+          2.0076397903960967,
+          2.0076398659701784
+        ],
+        "rx_first_MiB_ns": [
+          469207322,
+          470955869
+        ],
+        "rx_ns": [
+          7969556827,
+          7969557127
+        ],
+        "smb_MiB_s": [
+          7.957799593868826,
+          15.828530084044752
+        ],
+        "smb_first_ns": [
+          63183745,
+          125613445
+        ],
+        "smb_gap_ns": [
+          63265955,
+          125752210
+        ],
+        "smb_ge500ms": [
+          0,
+          0
+        ],
+        "smb_ns": [
+          3095675956,
+          6157481025
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 49,
+        "ge1_https_MiB": 4,
+        "ge1_rx_MiB_at_2_MiB_s": 16,
+        "position": 9,
+        "selectors": "110/110",
+        "workload": "mixed"
+      },
+      "timing": {
+        "https_MiB_s": 3.0673758271895917,
+        "https_first_ns": 15566492,
+        "https_gap_ns": 22741345,
+        "https_ns": 1304046268,
+        "margin_0_ns": 49652090,
+        "margin_1_ns": 155471,
+        "margin_2_ns": 1952725239,
+        "margin_3_ns": 3803245602,
+        "rx_MiB_s": 2.0076398659701784,
+        "rx_first_MiB_ns": 469208917,
+        "rx_ns": 7969556827,
+        "smb_MiB_s": 11.903861812586827,
+        "smb_first_ns": 83916254,
+        "smb_gap_ns": 84129686,
+        "smb_ge500ms": 0,
+        "smb_ns": 4116311225
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": 0.0,
+        "softirq_ms": 0.0
+      },
+      "range_scenarios_only": {
+        "https_MiB_s": [
+          3.0668346864762555,
+          3.0713382287275626
+        ],
+        "https_first_ns": [
+          15566492,
+          15977048
+        ],
+        "https_gap_ns": [
+          22414394,
+          22615283
+        ],
+        "https_ns": [
+          1302363889,
+          1304276366
+        ],
+        "margin_0_ns": [
+          49651365,
+          49651365
+        ],
+        "margin_1_ns": [
+          155471,
+          155471
+        ],
+        "margin_2_ns": [
+          953281772,
+          3954043881
+        ],
+        "margin_3_ns": [
+          1761910378,
+          4823788860
+        ],
+        "rx_MiB_s": [
+          2.007639800472641,
+          2.007639800472641
+        ],
+        "rx_first_MiB_ns": [
+          469208452,
+          470969409
+        ],
+        "rx_ns": [
+          7969557087,
+          7969557087
+        ],
+        "smb_MiB_s": [
+          7.9575854730966835,
+          15.828058306381733
+        ],
+        "smb_first_ns": [
+          63187805,
+          125615475
+        ],
+        "smb_gap_ns": [
+          63267726,
+          125767676
+        ],
+        "smb_ge500ms": [
+          0,
+          0
+        ],
+        "smb_ns": [
+          3095768227,
+          6157646709
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 49,
+        "ge1_https_MiB": 4,
+        "ge1_rx_MiB_at_2_MiB_s": 16,
+        "position": 10,
+        "selectors": "100/100",
+        "workload": "mixed"
+      },
+      "timing": {
+        "https_MiB_s": 3.0668346864762555,
+        "https_first_ns": 15566492,
+        "https_gap_ns": 22615283,
+        "https_ns": 1304276366,
+        "margin_0_ns": 49651365,
+        "margin_1_ns": 155471,
+        "margin_2_ns": 1952723353,
+        "margin_3_ns": 3803016345,
+        "rx_MiB_s": 2.007639800472641,
+        "rx_first_MiB_ns": 469208452,
+        "rx_ns": 7969557087,
+        "smb_MiB_s": 11.903198114879729,
+        "smb_first_ns": 83917559,
+        "smb_gap_ns": 84186982,
+        "smb_ge500ms": 0,
+        "smb_ns": 4116540742
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": -0.7334200000000237,
+        "softirq_ms": -0.7317199999999957
+      },
+      "range_scenarios_only": {
+        "https_MiB_s": [
+          3.0668255631926513,
+          3.071656153010945
+        ],
+        "https_first_ns": [
+          15566492,
+          15977048
+        ],
+        "https_gap_ns": [
+          22405489,
+          22741345
+        ],
+        "https_ns": [
+          1302229091,
+          1304280246
+        ],
+        "margin_0_ns": [
+          49650195,
+          49652090
+        ],
+        "margin_1_ns": [
+          155471,
+          155471
+        ],
+        "margin_2_ns": [
+          953195586,
+          3954015025
+        ],
+        "margin_3_ns": [
+          1762075802,
+          4823880871
+        ],
+        "rx_MiB_s": [
+          2.0076397903960967,
+          2.0076398659701784
+        ],
+        "rx_first_MiB_ns": [
+          469207322,
+          470955869
+        ],
+        "rx_ns": [
+          7969556827,
+          7969557127
+        ],
+        "smb_MiB_s": [
+          7.957799593868826,
+          15.828530084044752
+        ],
+        "smb_first_ns": [
+          63183745,
+          125613445
+        ],
+        "smb_gap_ns": [
+          63265955,
+          125752210
+        ],
+        "smb_ge500ms": [
+          0,
+          0
+        ],
+        "smb_ns": [
+          3095675956,
+          6157481025
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 49,
+        "ge1_https_MiB": 4,
+        "ge1_rx_MiB_at_2_MiB_s": 16,
+        "position": 11,
+        "selectors": "010/010",
+        "workload": "mixed"
+      },
+      "timing": {
+        "https_MiB_s": 3.0673758271895917,
+        "https_first_ns": 15566492,
+        "https_gap_ns": 22741345,
+        "https_ns": 1304046268,
+        "margin_0_ns": 49652090,
+        "margin_1_ns": 155471,
+        "margin_2_ns": 1952725239,
+        "margin_3_ns": 3803245602,
+        "rx_MiB_s": 2.0076398659701784,
+        "rx_first_MiB_ns": 469208917,
+        "rx_ns": 7969556827,
+        "smb_MiB_s": 11.903861812586827,
+        "smb_first_ns": 83916254,
+        "smb_gap_ns": 84129686,
+        "smb_ge500ms": 0,
+        "smb_ns": 4116311225
+      }
+    },
+    {
+      "delta_only": {
+        "busy_ms": 0.0,
+        "softirq_ms": 0.0
+      },
+      "range_scenarios_only": {
+        "https_MiB_s": [
+          3.0668346864762555,
+          3.0713382287275626
+        ],
+        "https_first_ns": [
+          15566492,
+          15977048
+        ],
+        "https_gap_ns": [
+          22414394,
+          22615283
+        ],
+        "https_ns": [
+          1302363889,
+          1304276366
+        ],
+        "margin_0_ns": [
+          49651365,
+          49651365
+        ],
+        "margin_1_ns": [
+          155471,
+          155471
+        ],
+        "margin_2_ns": [
+          953281772,
+          3954043881
+        ],
+        "margin_3_ns": [
+          1761910378,
+          4823788860
+        ],
+        "rx_MiB_s": [
+          2.007639800472641,
+          2.007639800472641
+        ],
+        "rx_first_MiB_ns": [
+          469208452,
+          470969409
+        ],
+        "rx_ns": [
+          7969557087,
+          7969557087
+        ],
+        "smb_MiB_s": [
+          7.9575854730966835,
+          15.828058306381733
+        ],
+        "smb_first_ns": [
+          63187805,
+          125615475
+        ],
+        "smb_gap_ns": [
+          63267726,
+          125767676
+        ],
+        "smb_ge500ms": [
+          0,
+          0
+        ],
+        "smb_ns": [
+          3095768227,
+          6157646709
+        ]
+      },
+      "spec": {
+        "F25": false,
+        "T0": false,
+        "cache_mode": [
+          0,
+          0
+        ],
+        "fit_allowed": false,
+        "ge0_get_MiB_at_read_1_MiB_qd1": 49,
+        "ge1_https_MiB": 4,
+        "ge1_rx_MiB_at_2_MiB_s": 16,
+        "position": 12,
+        "selectors": "000/000",
+        "workload": "mixed"
+      },
+      "timing": {
+        "https_MiB_s": 3.0668346864762555,
+        "https_first_ns": 15566492,
+        "https_gap_ns": 22615283,
+        "https_ns": 1304276366,
+        "margin_0_ns": 49651365,
+        "margin_1_ns": 155471,
+        "margin_2_ns": 1952723353,
+        "margin_3_ns": 3803016345,
+        "rx_MiB_s": 2.007639800472641,
+        "rx_first_MiB_ns": 469208452,
+        "rx_ns": 7969557087,
+        "smb_MiB_s": 11.903198114879729,
+        "smb_first_ns": 83917559,
+        "smb_gap_ns": 84186982,
+        "smb_ge500ms": 0,
+        "smb_ns": 4116540742
+      }
+    }
+  ],
+  "scenarios": {
+    "ack2": [
+      "benefit",
+      12,
+      true
+    ],
+    "adverse": [
+      "adverse",
+      12,
+      false
+    ],
+    "fast": [
+      "benefit",
+      16,
+      false
+    ],
+    "neutral": [
+      "neutral",
+      12,
+      false
+    ],
+    "primary": [
+      "benefit",
+      12,
+      false
+    ],
+    "slow": [
+      "benefit",
+      8,
+      false
+    ]
+  },
+  "schema": "eth06-prospective-95-v1",
+  "unsupported": {
+    "absolute_system_cpu": null,
+    "application_stalls_outside_model": null,
+    "dsack": null,
+    "loss_recovery": null,
+    "network_faults": null,
+    "physical_denials": null,
+    "process_cpu": null,
+    "retransmissions": null,
+    "rto": null,
+    "rx_recv_syscall_max_gap": null
+  }
+}

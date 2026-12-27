@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+[Quali patch superano il confronto applicativo?](eth06-f6.md#quali-patch-superano-il-confronto-applicativo) · [SHA256SUMS.txt](evidence/eth06/close-95-v1/SHA256SUMS.txt) · [contrasts.json](evidence/eth06/close-95-v1/contrasts.json) · [custody.json](evidence/eth06/close-95-v1/custody.json) · [decision.json](evidence/eth06/close-95-v1/decision.json) · [forecast.json](evidence/eth06/close-95-v1/forecast.json) · [manifest.json](evidence/eth06/close-95-v1/manifest.json) · [obiettivi.csv](evidence/eth06/close-95-v1/obiettivi.csv) · [observed.json](evidence/eth06/close-95-v1/observed.json) · [operations.json](evidence/eth06/close-95-v1/operations.json) · [score.json](evidence/eth06/close-95-v1/score.json)
+
 [Quando deve restare silenziosa GE1 nel lotto 95?](eth06-f6.md#quando-deve-restare-silenziosa-ge1-nel-lotto-95) · [SHA256SUMS.txt](evidence/eth06/isolation-95-v1/SHA256SUMS.txt) · [manifest.json](evidence/eth06/isolation-95-v1/manifest.json) · [policy.json](evidence/eth06/isolation-95-v1/policy.json)
 
 [Come cambia il confronto dopo il riavvio?](eth06-f6.md#come-cambia-il-confronto-dopo-il-riavvio) · [SHA256SUMS.txt](evidence/eth06/transfer-95-v1/SHA256SUMS.txt) · [binding.json](evidence/eth06/transfer-95-v1/binding.json) · [manifest.json](evidence/eth06/transfer-95-v1/manifest.json)

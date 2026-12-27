@@ -1,0 +1,33 @@
+{
+  "attachments": {
+    "contrasts.json": "b40bd51bd66e431f2114253d4f4ee98d991471a8a986446b79418cd356c9001e",
+    "custody.json": "58411a6e11033360333ea0592d5d176e57951856260008d8bde1a1bd50761385",
+    "decision.json": "2fe9837781a9a8106bd80128c95b2b01ab12bc1e3f7bc31d92eb8ae14a4cda84",
+    "forecast.json": "8b4b5c758f019a62ab90dcb30074860bdb22b726590009b7154b308adf96b015",
+    "obiettivi.csv": "794a02a2c71b59549351bb43443738f0a17b4146597d062f12926a78d121ad4b",
+    "observed.json": "88e1bf7d284998251c243475dc6e1be1e0f48273bf157dd61f35baab59ee3ceb",
+    "operations.json": "19c9c910dcfc10c22a518c95dee4fb616394afd929b30bee34a5edaf6bd2966d",
+    "score.json": "4caa9428b20562c8ee46a61569fcee0ff166adbf150967f7e607352e06987115"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "8ff27f8a200131fe591ffc2da819053221e3229d",
+  "conditions": "TS-419P+ 91 R4/P4. One post-restart boot. Isolated RAM. Two interfaces at 1 Gbit/s. 000, 010, 100, 110. Probes off. Original and transferred forecast immutable.",
+  "limits": "Single exposure per service and profile. Missing observations left absent. Operational safety vetoes retained throughout custody. No fit. No inference of physical loss location or NAPI event from uninstrumented progress.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.replay95 ../../../wiki/docs/testing/evidence/eth06.",
+    "Run python3 -B -m unittest eth06.test_replay95 eth06.test_isolation95 eth06.test_transfer95 eth06.test_score95 eth06.test_supplement95.",
+    "Public replay checks counters, timings, doses and score against the prior forecast and transfer. To verify the original captures, use the private batch manifests in observed.json receipt_indexes, verify every child and the boot, then use supplement95, isolation95.review and transfer95.compare."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/isolation95.py": "3ba8bf9ba00663852b8f4476e3241e16d71f3ae80796621a506e718fb69d94c8",
+    "tools/kirkwood-sim/qk01/eth06/replay95.py": "e0a7b71c29de921c3d853053f3d81a6a06f63a4be7f22573ef5fd19debe88678",
+    "tools/kirkwood-sim/qk01/eth06/score95.py": "3ba6af12e8cdda3d249faab7026ad50b9885d532e3260af1dd3b4cc309fa7b51",
+    "tools/kirkwood-sim/qk01/eth06/supplement95.py": "b72dec134bebd032fb6f1cacc4843b6707e2c599bc8b3f0a62c1831784689fa7",
+    "tools/kirkwood-sim/qk01/eth06/test_replay95.py": "94a14364ace5ab6c930cef33e81f0dd2a77890695609ee68d75b43205acfbcb1",
+    "tools/kirkwood-sim/qk01/eth06/transfer95.py": "b1bfb4309e16afc054329689341cc02cb944948ca139ad58992e4fe779db7ed0"
+  },
+  "topic": "eth06",
+  "units": "ns, MiB/s, bytes, tick 10 ms, counts, CPU in ms, SHA-256",
+  "version": "close-95-v1"
+}

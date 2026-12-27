@@ -1,6 +1,8 @@
 # ETH-06 · Registro di copertura
 
-[Piano offline dei quattro profili su 91 R4](eth06-f6.md#quali-confronti-richiedono-ancora-la-91-r4) · Supplemento F6 entro i 38 obiettivi. Nessun nuovo risultato sul silicio.
+[Esito applicativo del lotto 95 e registro dei 38 obiettivi](eth06-f6.md#quali-patch-superano-il-confronto-applicativo)
+
+[Piano originale dei quattro profili su 91 R4](eth06-f6.md#quali-confronti-richiedono-ancora-la-91-r4) · Condizioni fissate prima del confronto fisico.
 
 [Riarmo NAPI simultaneo a 100/100](eth06-f6.md#il-riarmo-condizionale-e-stato-esercitato-su-entrambe-le-porte) · F2.5, F2.6 e F6.1. Rifiuto e riarmo omesso confermati su GE0. Su GE1 nessun rifiuto osservato.
 
