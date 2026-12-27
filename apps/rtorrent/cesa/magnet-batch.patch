@@ -1,0 +1,76 @@
+BEP 9, Rakshasa libtorrent 0.13.8 after magnet-buffered-bitfield.
+Coalesce delegated requests and respect conservative peer limits.
+
+--- a/src/protocol/extensions.cc
++++ b/src/protocol/extensions.cc
+@@ -279,6 +279,10 @@
+ 
+ bool
+ ProtocolExtension::parse_handshake() {
++  // No advertised limit until the first handshake supplies one.
++  if (is_initial_handshake())
++    m_maxQueueLength = 0;
++
+   ExtHandshakeMessage message;
+   static_map_read_bencode(m_read, m_readPos, message);
+ 
+@@ -312,8 +316,11 @@
+       m_peerInfo->set_listen_port(port);
+   }
+ 
+-  if (message[key_reqq].is_value())
+-    m_maxQueueLength = message[key_reqq].as_value();
++  if (message[key_reqq].is_value()) {
++    const int64_t limit = message[key_reqq].as_value();
++    if (limit > 0 && limit <= std::numeric_limits<uint32_t>::max())
++      m_maxQueueLength = static_cast<uint32_t>(limit);
++  }
+ 
+   if (message[key_metadataSize].is_value())
+     m_download->set_metadata_size(message[key_metadataSize].as_value());
+--- a/src/protocol/peer_connection_metadata.cc
++++ b/src/protocol/peer_connection_metadata.cc
+@@ -330,7 +330,24 @@
+ 
+   } else if (m_extensions->has_pending_message() && m_up->can_write_extension() &&
+              send_ext_message()) {
+-    // Same.
++    // A successful delegation in this pass leaves m_tryRequest set.
++    // Pack only our metadata requests, within the existing queue and MSG
++    // buffer. Preserve the normal extension path for a deferred read or a
++    // body that does not fit. Keep encrypted writes on the original path.
++    while (m_tryRequest && !is_encrypted() &&
++           (m_extensions->is_invalid() || !m_extensions->is_complete()) &&
++           m_extensionMessage.length() <= m_up->buffer()->reserved_left()) {
++      m_up->buffer()->write_range(m_extensionMessage.data(), m_extensionMessage.end());
++      m_extensionMessage.clear();
++      m_up->set_last_command(ProtocolBase::NONE);
++
++      if (!m_up->can_write_extension())
++        break;
++
++      m_tryRequest = try_request_metadata_pieces();
++      if (!m_tryRequest || !send_ext_message())
++        break;
++    }
+   }
+ 
+   if (is_encrypted())
+@@ -437,6 +454,17 @@
+   if (request_list()->pipe_size() >= (pipeSize + 10) / 2)
+     return false;
+ 
++  // 0.13.8 can stop reading if two BEP 9 requests reach its single
++  // pending reply slot together. Only constrain this exact peer family.
++  // Never interpret a large reqq as permission to increase our window.
++  if (!is_encrypted()) {
++    const uint32_t limit = std::memcmp(peer_info()->id().data(), "-lt0D80-", 8) == 0
++      ? 1 : m_extensions->max_queue_length();
++    if (limit && request_list()->queued_size() + request_list()->unordered_size() +
++                 request_list()->stalled_size() >= limit)
++      return false;
++  }
++
+   // DEBUG:
+ //   if (!request_list()->queued_size() < pipeSize || !m_up->can_write_extension() ||
+   if (!m_up->can_write_extension() || m_extensions->has_pending_message())
