@@ -14,7 +14,7 @@ La lente e Ctrl K cercano fra le pagine del ruolo corrente. Da 1320 pixel il men
 * **Esplora file** offre griglia, elenco, percorso, filtro e cestino per voce con conferma definitiva. Si possono eliminare cartelle vuote. Il filtro opera sulle voci già caricate. Altri dischi usa l'ultima lettura amministrativa, con orario. Non identifica con certezza il trasporto USB o eSATA. Restano navigabili solo le radici autorizzate sotto Dati.
 * **Permessi per cartella** incrocia persona, gruppi e regole SMB dei percorsi superiori. L'accesso finale dipende dal protocollo e dai permessi del filesystem. NFS usa la politica per client.
 * **Rete** separa traffico totale e singole interfacce sui campioni già raccolti. **Hardware** genera sul PC un JSON di valori selezionati con anteprima. I log filtrati hanno un'esportazione separata e possono contenere dati personali. **Aggiornamenti** distingue le immagini di sistema dal ritorno di un'applicazione.
-* **Download Station** conserva l'avvio automatico e l'importazione selettiva. Non cambia il motore BitTorrent. I dettagli delle porte aMule restano nella pagina distribuita con l'app.
+* **Download Station** conserva l'avvio automatico e l'importazione selettiva. La [modifica delle richieste dei magnet](rtorrent.md#richieste-dei-magnet-nella-candidata-191) è stata integrata successivamente nella libreria di rTorrent. I dettagli delle porte aMule restano nella pagina distribuita con l'app.
 
 ## Quali limiti sono emersi?
 

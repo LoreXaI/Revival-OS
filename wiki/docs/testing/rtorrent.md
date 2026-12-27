@@ -2,6 +2,33 @@
 
 Per distinguere la mancata partenza del servizio al boot dalla ricerca dei metadati, vedere [Avvio di rTorrent in P4](p4.md#avvio-di-rtorrent).
 
+## Richieste dei magnet nella candidata 1.91
+
+**Dopo la 96, da `ca65e7d`.** Download Station raggruppa le richieste dei metadati in chiaro quando il peer è già disponibile. L’intervento riduce alcune attese fra richieste. La ricerca di un peer disponibile, il controllo dei file esistenti e la decisione di avvio restano invariati. La 96 installata sul NAS e la stabile 1.90 precedono questa modifica.
+
+Con un peer sintetico e 590.000 byte di metadati in 37 blocchi, abbiamo invertito l’ordine delle prove in due avvii di QEMU ARM926. I tempi vanno dalla prima richiesta completa all’ultima risposta inviata dal peer.
+
+| Ritardo aggiunto per domanda | Libreria 96 | Libreria candidata |
+|---|---:|---:|
+| 10 ms | 133,5 / 115,8 ms | 101,4 / 93,3 ms |
+| 80 ms | 755,4 / 748,3 ms | 589,6 / 584,0 ms |
+| 250 ms | 1.910,9 / 1.910,9 ms | 1.777,4 / 1.801,1 ms |
+
+Con una banda di 128 KiB/s entrambe impiegano circa 4,58 s. A 250 ms il guadagno resta sotto la soglia sperimentale di un giro intero. I tempi osservati non prevedono la durata di una ricerca su Internet.
+
+- La libreria conserva la finestra nativa e rispetta un limite positivo inferiore dichiarato con `reqq`. Con un annuncio di una richiesta, la versione precedente poteva averne sei pendenti. Un peer che accetta più di quanto dichiara può risultare più lento.
+- Per i peer che si presentano come `-lt0D80-` viene inviata una richiesta in chiaro alla volta. Nel confronto locale con un seed rTorrent con libtorrent 0.13.8, tre trasferimenti su tre sono arrivati a 37 blocchi. Il controllo si è fermato al primo entro gli 8 s osservati.
+- Un secondo peer può fornire un blocco rifiutato dal primo. Con un solo peer che lo rifiuta, la ricerca può restare pendente. Nessun nuovo ciclo di tentativi.
+- Il percorso cifrato MSE mantiene il comportamento precedente. Entro 8 s la coppia di rTorrent cifrati non ha completato la ricerca né con la 96 né con il nuovo richiedente. La correzione sperimentale lato seed è separata. Non occorre cambiare la configurazione di cifratura.
+
+### Verifica della build e prova sul NAS
+
+La ricetta `apps/rtorrent/cesa/build.sh` applica `magnet-batch.patch` dopo `magnet-buffered-bitfield.patch`. Per preparare la p1, ricostruire la libreria e passarla con `REVIVAL_CESA_LIBTORRENT`. Verificare che `/usr/lib/libtorrent.so.21.0.0` nell’immagine corrisponda all’artefatto appena prodotto. Il riuso diretto della libreria della 96 salterebbe la modifica. La ricostruzione ARM delle unità interessate ha riprodotto il binario testato, con la stessa interfaccia ELF e le stesse dipendenze. Superati sette controlli di protocollo, tre cicli di rilascio della memoria e quattro prove su dati ordinari, padding e ripresa.
+
+Dopo l’aggiornamento della p1, verificare la versione avviata e provare un magnet nuovo con una sorgente disponibile. Annotare separatamente il tempo fino al nome, l’avvio dei dati, eventuali richieste di conferma e il comportamento di un normale file torrent. Una voce già risolta può riutilizzare i metadati. Per il ritorno usare il pacchetto della [composizione di riferimento](p4.md#come-si-passa-dalla-96-alla-191-consolidata). La patch non richiede conversioni delle sessioni o modifiche della NOR.
+
+[Misure e regressioni](evidence/rtorrent/bep9-191/results.json) · [Manifesto](evidence/rtorrent/bep9-191/manifest.json) · [Impronte](evidence/rtorrent/bep9-191/SHA256SUMS.txt)
+
 ## Avvio automatico dopo la ricerca
 
 **Candidata 1.91 · RT-MAGNET-04 · 7879199.** **Aggiungi** autorizza il download del nuovo magnet nella destinazione scelta. Chiudere la pagina non interrompe la ricerca. Al ricevimento dei metadati il NAS riusa il controllo dei percorsi dei file torrent. Una destinazione libera permette l’avvio immediato. Se ci sono dati o sessioni sovrapposte resta la [scelta sulla destinazione](../flows/torrent-update.md). I magnet precedenti senza richiesta di avvio restano fermi. Per quelli già risolti basta **Avvia download** se la cartella è libera.

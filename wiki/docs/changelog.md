@@ -8,7 +8,8 @@ Prima raccolta delle modifiche rispetto alla [stabile 1.90](testing/v1.90.md). I
 
 - **[Dashboard 1.91](testing/console-191.md)**. I sorgenti integrano le nuove viste, il modello locale delle risorse e la guida alle baie. Il frontale SVG riproduce sul PC una prova importata. La versione installata sul NAS resta la 96.
 - **[Identifica disco](testing/console-191.md#quale-comportamento-e-previsto-dopo-la-qualifica)**. Scelto il LED verde di attività per i dischi installati. Dopo la qualifica fisica, il comando è previsto immediato per un disco attivo e con conferma esplicita per un disco in standby. Per un vano vuoto basta il frontale grafico. Il pilotaggio dei LED rossi è rinviato alla gestione hardware e allarmi.
-- **[Percorso verso l’uso quotidiano](testing/p4.md#come-si-passa-dalla-96-alla-191-consolidata)**. Resta da completare la modifica BitTorrent prima di fissare la build per la prova ARM926 di aggiornamento e ritorno alla 96. L’installazione ordinaria prevista lascia invariata la NOR.
+- **[Magnet in Download Station](testing/rtorrent.md#richieste-dei-magnet-nella-candidata-191)**. rTorrent raggruppa le richieste in chiaro e limita quelle simultanee con i peer meno compatibili. Verificato in ARM926. La ricerca cifrata MSE resta aperta.
+- **[Percorso verso l’uso quotidiano](testing/p4.md#come-si-passa-dalla-96-alla-191-consolidata)**. Ricostruire la p1 con la nuova libtorrent prima di fissare la build per la prova ARM926 di aggiornamento e ritorno alla 96. L’installazione ordinaria prevista lascia invariata la NOR.
 
 ### Candidata 96 sul TS-419P+
 

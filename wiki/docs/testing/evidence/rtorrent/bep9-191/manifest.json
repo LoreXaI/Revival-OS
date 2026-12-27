@@ -1,0 +1,59 @@
+{
+  "attachments": {
+    "results.json": "2cf375224a70deeb94b63b4bd51196f6231465ce7b22111b0d37564c381a1b22"
+  },
+  "conditions": [
+    "QEMU ARM926 VersatilePB Linux 6.12.119 256 MiB, loopback isolato, 590000 B, 37 blocchi",
+    "01/02 ordine opposto, 03 banda e controlli, 04/05 limite effettivo sei, 06/07/08 reqq 1/2/4. Clock Kirkwood senza fit.",
+    "Interop separata con due processi qemu-arm su loopback, seed 0.13.8 P4, metadati con campo source lungo, SCGI locale, limite 8 s, log attivo.",
+    "La suite ha eseguito prove funzionali parallele su CPU distinte. Nessuna equivalenza di costo col NAS."
+  ],
+  "limits": [
+    "I tempi escludono la scoperta del peer.",
+    "MSE incompleta anche sul controllo. Nessun aggiornamento o prova sul NAS."
+  ],
+  "reproduce": [
+    "Dalla revisione locale del banco seguire tools/rt-bep9/README.md sezione Seconda revisione e review.py, archivio RT-BEP9-02/f.",
+    "Estratto senza aggregare le righe. I primi due gruppi sono in ordine inverso. La regressione locale ripete i tre comandi di regress.sh dai sorgenti della candidata.",
+    "Archivio RT-BEP9-03/c, applicazione della serie della ricetta hardware-direct sul tar fissato e confronto delle due unità modificate con la ricostruzione ARM su base P4."
+  ],
+  "sources": {
+    "bench": "70416dd7e49d676520c1e7d51b6d4518956cebdb",
+    "candidate": "ca65e7dae6e0003b828dbaf9d7293a4cf693f605",
+    "experiment": "79cbeec",
+    "libtorrent": "2ce1b10cad768495648164e56b9feb8b165578ec4ab417c525c311b381522578",
+    "patch": "89c6dcc94cd06822a45670234de283c027481a2f1f07c59c2e2a325bd3f47209",
+    "primary": "wiki/docs/testing/evidence/rtorrent/bep9-v2/results.json",
+    "raw_guests": [
+      "5a28619bd60acee127b2deabe540b31cfc7f67edeea38e10cfef436e03c55659",
+      "533b14dd4f849c10c857935a36a8c300c7a1418432d6ef3f6559a78a93b878ee",
+      "8fb53ef8118bedc306ba8a5901465bd1c985e90edecae56e33dbe50591c1d588",
+      "80879a0850e60f80d0b73303610634170b20cf7fb0e0b23405589e93d763303f",
+      "8a6a4d528cc10272cea9565bda08fdabeb6234db6d1df14791bd399ff6cafcd1",
+      "813a40282f58df02b3b30b026352690c4ba22d9bf8da050fdc570559e50b5878",
+      "6b464be679a569fca0f8f5398d99a65bf5f36f1d5e2e3c458267b6b68850796d",
+      "055f6251f31a8b09e0c58571f31d58c3ee08940edd18a5028000f0448da36bfb"
+    ],
+    "regression": {
+      "memory.jsonl": "8e434a99201bf1e90f3208eb99cab20f75c8edfcd34e54e85aca2d0a35247354",
+      "padding.log": "72bbde7e14770c323f642e4a800b3c519ae4cdbfcf88ade92a65532df5b3e4bf",
+      "wire.jsonl": "bfff8fb63dd539cc29f6f8baa0ef0a17490c53af4968f6c6fb8865a60282f13f"
+    },
+    "rollback": "8f1fdf1336efc2285c80ece598ce033e878685aae7b91481c2a231a0bfb131fb",
+    "sha256": "f75600ad1ded2fdb4832cc68b859fe956b3b8d028e9e14e4153bba3ce1ce6e01",
+    "source_archive": "ed115a28f4ae8cfcd33b94a597c076ca74fd549867a26e4fac9505c27288e983"
+  },
+  "topic": "rtorrent",
+  "units": {
+    "client_cpu_ns": "tempo CPU del client prima del caricamento fino al controllo finale",
+    "delay_ms": "ritardo al peer in ms",
+    "hwm_kib": "VmHWM in KiB",
+    "interop": "states contiene is_encrypted e is_obfuscated. sent conta deleghe, received blocchi elaborati. ref è P4, a/b/c sono tre processi nuovi.",
+    "kib_s": "KiB/s utili, zero senza limite",
+    "load_check_ns": "caricamento fino al controllo SCGI",
+    "peak": "richieste pendenti viste dal peer",
+    "time": "ns monotoni guest, cattura realtime. Clock del log interop in secondi.",
+    "transfer_ns": "prima richiesta completa fino a ultimo invio del peer"
+  },
+  "version": "bep9-191"
+}

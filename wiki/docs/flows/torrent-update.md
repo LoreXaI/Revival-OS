@@ -8,3 +8,5 @@
 L'aggiornamento sul posto può sostituire i file della versione precedente anche se viene interrotto. **Verifica soltanto**, quando proposta, controlla i dati senza scaricare o modificare i file esistenti. Quando rimuovi una sessione sostituita, usa la rimozione della sola sessione per conservare i dati condivisi.
 
 La dimensione della raccolta, il padding virtuale e i byte ricevuti rappresentano misure diverse. Il [collaudo del padding](../testing/rc25.md) documenta il loro confronto su un torrent sintetico. [Integrazione rTorrent](https://github.com/LoreXaI/Revival-OS/blob/main/apps/rtorrent/README.md)
+
+Nella [candidata 1.91 dopo la 96](../testing/rtorrent.md#richieste-dei-magnet-nella-candidata-191) rTorrent può richiedere più blocchi dei metadati insieme in chiaro. Se il magnet tarda, distingui il tempo per trovare una sorgente da quello necessario per ricevere il nome e l’elenco dei file.
