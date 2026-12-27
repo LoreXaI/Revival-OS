@@ -117,6 +117,7 @@ with tempfile.TemporaryDirectory(prefix="revival-rtorrent-web-") as work:
         if reuse:
             assert summary.pop("reuse_magnet_supported") is completion
         assert summary.pop("automatic_import_supported") is (reuse and completion)
+        assert summary.pop("cleanup_supported") is True
         if "padding_sizes_supported" in summary:
             assert summary.pop("padding_sizes_supported") is True
         assert empty == {"torrents": [], "truncated": False, "next_offset": None,
@@ -142,6 +143,7 @@ with tempfile.TemporaryDirectory(prefix="revival-rtorrent-web-") as work:
         assert item()["name"] == path.name
         assert item()["directory"] == str(downloads)
         assert not item()["started"]
+        assert call("remove", {"hash": digest, "cleanup": True}, 4)["error"] == "torrent_cleanup_unavailable"
         duplicate = call("add-file", data, 4)
         assert duplicate["error"] == "torrent_duplicate" and duplicate["hash"] == digest
         assert call("peers", {"hash": digest})["peers"] == []

@@ -555,7 +555,8 @@ static void handle_management(int client, unsigned char *request, size_t length,
     }
     char *const args[] = {"busybox", "timeout", "-k", "3",
                           (torrent_file || operation == MANAGEMENT_TORRENT_INSPECT_MAGNET ||
-                           operation == MANAGEMENT_TORRENT_APPLY_MAGNET) ? "60" :
+                           operation == MANAGEMENT_TORRENT_APPLY_MAGNET ||
+                           operation == MANAGEMENT_TORRENT_REMOVE) ? "60" :
                           (operation == MANAGEMENT_TORRENT_ADD || operation == MANAGEMENT_TORRENT_PREPARE_MAGNET) ? "16" :
                           torrent ? "12" : catalog ? "5" : "120", (char *)path,
                           (char *)operations[operation], argument, native_network ? port_text : *offset ? offset : NULL, NULL};

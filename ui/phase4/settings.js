@@ -3074,6 +3074,7 @@ async function configurationRequest(domain, action, body) {
   let networkController;
   let networkData;
   let pendingRemoval;
+  const keepFilesText = find("remove-description").textContent;
   let inspectedTorrent;
   let magnetLookup;
   // Keep only the selected destination and verification option for this view.
@@ -3228,6 +3229,12 @@ async function configurationRequest(domain, action, body) {
     updateAddForm();
     for (const control of controls) {
       const action = control.dataset.torrentCommand;
+      if (action === "cancel") {
+        control.hidden = summary.cleanup_supported !== true;
+        control.disabled = control.hidden || active || !available || !torrent || torrent.complete ||
+          torrent.verify_only || torrent.metadata_only || torrent.metadata_pending || protectedSession(torrent);
+        continue;
+      }
       if (action === "resume" && torrent?.metadata_only) {
         const pending = torrent.metadata_pending;
         control.disabled = active || !available || !automaticImport() || protectedSession(torrent) ||
@@ -3824,12 +3831,32 @@ async function configurationRequest(domain, action, body) {
     }
   }
 
+  function showRemoval(torrent, preview) {
+    pendingRemoval = {hash: torrent.hash};
+    if (preview) {
+      pendingRemoval.cleanup = true;
+      pendingRemoval.confirmation = preview.confirmation;
+    }
+    const kept = preview?.kept === 1 ? " Un altro file del torrent resterà sul NAS."
+      : preview?.kept ? " Altri " + number(preview.kept) + " file del torrent resteranno sul NAS." : "";
+    const files = preview?.files === 1 ? "il file creato" : "i " + number(preview?.files ?? 0) + " file creati";
+    writeText(find("remove-heading"), preview ? "Annulla download" : "Rimuovi dalla coda");
+    writeText(find("remove-description"), preview
+      ? "Vuoi rimuovere la voce dalla coda ed eliminare definitivamente " + files + " da questo download?" + kept
+      : keepFilesText);
+    writeText(find("remove-submit"), preview ? "Elimina " + number(preview.files) + " file" : "Rimuovi sessione");
+    writeText(removeDialog.querySelector('[value="cancel"]'), preview ? "Indietro" : "Annulla");
+    removeDialog.returnValue = "";
+    find("remove-name").textContent = torrentLabel(torrent);
+    removeDialog.showModal();
+  }
+
   function post(action, body, headers, verify = false) {
     if (!available) return;
     const adding = action === "add" || action === "add-file" || action === "apply-magnet";
     if (adding) addMessage("");
     run(async () => {
-      const timeout = action === "add-file" || action === "apply-magnet" ? 60_000 : 20_000;
+      const timeout = body?.cleanup || action === "add-file" || action === "apply-magnet" ? 60_000 : 20_000;
       const data = await window.revivalDashboard.request(base + "?action=" + action, body, AbortSignal.timeout(timeout), headers);
       if (adding) {
         if (data.accepted !== true || !hash(data.hash)) throw new Error("rTorrent non ha confermato il caricamento.");
@@ -3839,7 +3866,8 @@ async function configurationRequest(domain, action, body) {
         if (data.accepted !== true) throw new Error("rTorrent non ha confermato il comando.");
         const feedback = {
           resume: body.retry_metadata ? "Riavvio della ricerca richiesto." : "Avvio richiesto.", pause: "Pausa richiesta.", stop: "Arresto richiesto.",
-          remove: "Sessione rimossa. I file restano sul volume.",
+          remove: body?.cleanup ? "Download annullato. File eliminati · " + number(data.removed) + "."
+            : "Sessione rimossa. I file restano sul volume.",
         }[action];
         if (await refresh() && feedback) {
           if (action === "remove" && entries.some(entry => entry.torrent.hash === body.hash))
@@ -4385,10 +4413,18 @@ async function configurationRequest(domain, action, body) {
     if (!torrent) return;
     const action = button.dataset.torrentCommand;
     if (action === "remove") {
-      pendingRemoval = torrent.hash;
-      removeDialog.returnValue = "";
-      find("remove-name").textContent = torrentLabel(torrent);
-      removeDialog.showModal();
+      showRemoval(torrent);
+    } else if (action === "cancel") {
+      run(async () => {
+        const preview = await window.revivalDashboard.request(base + "?action=remove",
+          {hash: torrent.hash, cleanup: true}, AbortSignal.timeout(60_000));
+        if (!visible() || selectedTorrent()?.hash !== torrent.hash) return;
+        if (preview.hash !== torrent.hash || !hash(preview.confirmation) ||
+            !Number.isSafeInteger(preview.files) || preview.files < 1 ||
+            !Number.isSafeInteger(preview.kept) || preview.kept < 0)
+          throw new Error("Impossibile verificare i file da eliminare.");
+        showRemoval(torrent, preview);
+      });
     } else if (action === "resume" && torrent.metadata_only) {
       if (torrent.metadata_pending) post("resume", {hash:torrent.hash, retry_metadata:true});
       else startMagnet(torrent);
@@ -4399,9 +4435,9 @@ async function configurationRequest(domain, action, body) {
     }
   }));
   removeDialog.addEventListener("close", () => {
-    const hash = pendingRemoval;
+    const request = pendingRemoval;
     pendingRemoval = null;
-    if (removeDialog.returnValue === "remove" && hash) post("remove", {hash});
+    if (removeDialog.returnValue === "remove" && request) post("remove", request);
   });
   magnetForm.addEventListener("submit", event => {
     event.preventDefault();

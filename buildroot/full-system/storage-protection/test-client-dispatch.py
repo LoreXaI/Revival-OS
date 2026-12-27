@@ -17,6 +17,7 @@ assert 'acquisition_required = starts_download(method, route, body, length);' in
 assert am.index('acquisition_required && !revival_revalidate') < am.index('curl_easy_perform(curl)')
 source = """
 #include <cassert>
+#include <unistd.h>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -48,7 +49,7 @@ void start(Rpc& rpc) {
     string hash="new";
     std::vector<string> held{"old"};
     struct { bool explicitMode=true,verifyOnly=false; } options;
-""" + snippet(rt, "    const auto cancelUnstarted", "    try {\n        setString") + snippet(rt,
+""" + snippet(rt, "    std::string createdPath;", "    try {\n        setString") + snippet(rt,
     "    if (options.explicitMode && !options.verifyOnly) {\n        try", "    return options.explicitMode") + """
 }
 void resume(Rpc& rpc){

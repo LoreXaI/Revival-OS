@@ -103,7 +103,7 @@ def daemon(args, root, settings=(), config=None):
     command = arm_command(args)
     if args.trace:
         command += ["-strace"]
-    command += [str(args.rtorrent), "-n"]
+    command += ["-E", f"REVIVAL_TORRENT_SESSION={root / 'session'}", str(args.rtorrent), "-n"]
     if config:
         command += ["-O", f"import={config}"]
     command += ["-b", "127.0.0.1", "-d", str(root / "downloads"),
@@ -256,6 +256,7 @@ def bridge_checks(args, root):
     pending.unlink()
     payload = [("shared", b"u" * PIECE), ("unchanged", b"v" * PIECE)]
     if args.automatic:
+        cleanup_checks(args, root, call, rows)
         automatic_checks(args, root, call, rows, payload)
         background_magnet_check(args, root, call, rows, payload)
         automatic_magnet_check(args, root, call, rows, payload)
@@ -330,6 +331,9 @@ def bridge_checks(args, root):
     with daemon(args, root, config=CONFIG) as rpc:
         wait_for("interrupted sessions restored", lambda: {previous, replacement} <= rows().keys())
         assert rows()[previous]["protected_by"] == replacement
+        for info_hash in (previous, replacement):
+            assert call("remove", {"hash": info_hash, "cleanup": True},
+                        allowed=(4,))["error"] == "torrent_cleanup_unavailable"
         assert not rows()[replacement]["active"]
         rpc("d.start", previous)
         rpc("scheduler.simple.update", previous)
@@ -529,6 +533,8 @@ def background_magnet_check(args, root, call, rows, payload):
                     assert rows()[digest]["completion_policy"] == request["completion"]
                     rpc("add_peer", digest, peer)
                     wait_for("payload completed", lambda: rpc("d.complete", digest))
+                    assert call("remove", {"hash": digest, "cleanup": True},
+                                allowed=(4,))["error"] == "torrent_cleanup_unavailable"
                     assert all((target / path).read_bytes() == contents for path, contents in payload)
                 assert watcher.poll() is None
                 assert call("remove", {"hash": digest})["accepted"]
@@ -605,11 +611,14 @@ def removed_magnet_check(args, root, call, rows):
             wait_for("metadata ready", lambda: not rpc("d.is_meta", digest))
             assert rows()[digest]["metadata_only"]
             if not attempt:
+                assert call("remove", {"hash": digest, "cleanup": True},
+                            allowed=(4,))["error"] == "torrent_cleanup_unavailable"
                 assert not target.exists()
                 assert call("inspect-magnet", options)["existing_files"] == 0
                 assert call("apply-magnet", options)["accepted"]
                 wait_for("file list open", lambda: rpc("d.is_active", digest))
                 assert rpc("d.down.total", digest) == 0 and rpc("d.completed_chunks", digest) == 0
+                assert call("remove", {"hash": digest, "cleanup": True})["files"] == len(entries)
             else:
                 review = call("apply-magnet", options)
                 assert review["review"] and not review["accepted"] and review["plan"] == "reuse"
@@ -621,6 +630,82 @@ def removed_magnet_check(args, root, call, rows):
             assert digest not in rows() and sha_tree(target) == before
             assert not (root / "downloads" / f"Torrent-{digest}").exists()
     print("PASS 581 local files after start with zero data, preserved on removal and detected on re-add")
+
+
+def cleanup_checks(args, root, call, rows):
+    entries = [(f"nested/sample-{i:04d}", b"x" * 1024) for i in range(581)]
+    digest, manifest = metainfo("Cancel", entries)
+    opt = {"mode": "auto", "verify_only": False, "completion": "standard"}
+    cancel = {"hash": digest, "cleanup": True}
+    folder = root / "downloads" / "Cancel"
+    receipt = root / "session" / (digest + ".revival-created")
+    with daemon(args, root, config=CONFIG) as rpc:
+        assert call("add-file", manifest, opt)["accepted"]
+        wait_for("ready to cancel", lambda: rpc("d.is_active", digest))
+        assert not rpc("d.down.total", digest)
+        assert call("list")["summary"]["cleanup_supported"]
+        assert receipt.stat().st_size >= 40 + 581 * 20, receipt.stat().st_size
+        before = sha_tree(folder)
+        review = call("remove", cancel)
+        assert review["files"] == 581 and review["kept"] == 0
+        assert rpc("d.is_active", digest) and sha_tree(folder) == before
+        confirmed = cancel | {"confirmation": review["confirmation"]}
+        assert call("remove", cancel | {"confirmation": "0"*40}, allowed=(4,))["error"] == "torrent_cleanup_changed"
+        assert call("remove", confirmed | {"path": "untrusted"}, allowed=(2,))["error"] == "invalid_request"
+        pending = root / "storage/pending"
+        pending.touch()
+        assert call("remove", confirmed, allowed=(3,))["error"] == "storage_protection_active"
+        pending.unlink()
+        assert rpc("d.is_active", digest) and sha_tree(folder) == before
+    with daemon(args, root, config=CONFIG) as rpc:
+        assert call("remove", cancel) == review
+        scratch = folder / (".revival-cancel-" + review["confirmation"])
+        scratch.mkdir()
+        (scratch / "foreign").write_bytes(b"keep")
+        assert call("remove", confirmed, allowed=(4,))["error"] == "torrent_cleanup_partial"
+        assert not rpc("d.is_active", digest) and (scratch / "foreign").read_bytes() == b"keep"
+        (scratch / "foreign").unlink()
+        scratch.rmdir()
+        assert sha_tree(folder) == before
+        assert call("remove", confirmed)["removed"] == 581
+        assert digest not in rows() and not folder.exists() and not receipt.exists()
+    print("PASS 581 files cancelled after daemon restart, storage veto and stale confirmation protected")
+
+    with daemon(args, root, config=CONFIG) as rpc:
+        folder.mkdir()
+        (folder / "nested").mkdir()
+        first, second, third = (folder / path for path, _ in entries[:3])
+        first.write_bytes(b"existing")
+        extra = folder / "unrelated"
+        extra.write_bytes(b"unrelated")
+        reuse = call("add-file", manifest, opt)
+        assert reuse["review"] and reuse["existing_files"] == 1
+        assert call("add-file", manifest, opt | {"confirmation": reuse["confirmation"]})["accepted"]
+        wait_for("reuse open", lambda: rpc("d.is_active", digest))
+        preview = call("remove", cancel)
+        assert preview["files"] == 580 and preview["kept"] == 1
+        assert call("stop", {"hash": digest})["accepted"]
+        second.unlink()
+        second.symlink_to(extra)
+        assert call("remove", cancel, allowed=(4,))["error"] == "torrent_destination"
+        second.unlink()
+        os.link(extra, second)
+        assert call("remove", cancel, allowed=(4,))["error"] == "torrent_destination"
+        second.unlink()
+        second.write_bytes(b"replacement")
+        assert call("remove", cancel | {"confirmation": preview["confirmation"]}, allowed=(4,))["error"] == "torrent_cleanup_changed"
+        assert third.exists()
+        preview = call("remove", cancel)
+        assert preview["files"] == 579 and preview["kept"] == 2
+        raw = receipt.read_bytes()
+        receipt.write_bytes(raw[:-1])
+        assert call("remove", cancel, allowed=(4,))["error"] == "torrent_cleanup_unavailable"
+        receipt.write_bytes(raw)
+        assert call("remove", cancel | {"confirmation": preview["confirmation"]})["removed"] == 579
+        assert digest not in rows() and not third.exists()
+        assert first.read_bytes() == b"existing" and second.read_bytes() == b"replacement"
+        assert extra.read_bytes() == b"unrelated" and len(sha_tree(folder)) == 3
+    print("PASS reused, replaced and unrelated files retained, symlink, hardlink and torn receipt rejected")
 
 
 def import_lock_checks(args, root, call, rows, payload):

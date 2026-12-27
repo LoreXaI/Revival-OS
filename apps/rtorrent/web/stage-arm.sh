@@ -49,7 +49,7 @@ stage_dir=$(realpath -e -- "$stage")
 # Bind this particular bridge to the storage admission API it was built with.
 (
     cd "$project/../../.."
-    sha256sum apps/rtorrent/web/revival-torrents.cpp buildroot/full-system/storage-protection/admission.h
+    sha256sum apps/rtorrent/web/revival-torrents.cpp apps/rtorrent/cesa/created-files.h buildroot/full-system/storage-protection/admission.h
     cd "$stage_dir/root"
     sha256sum usr/sbin/revival-torrents
 ) >"$stage/bridge.sha256"

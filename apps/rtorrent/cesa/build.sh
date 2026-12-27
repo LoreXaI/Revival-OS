@@ -41,6 +41,8 @@ patch -d "$tree" --fuzz=0 -p1 < "$here/block-failed-budget.patch"
 patch -d "$tree" --fuzz=0 -p1 < "$here/cesa-confirm-unexpected-digest.patch"
 patch -d "$tree" --fuzz=0 -p1 < "$here/read-only-hash-check.patch"
 patch -d "$tree" --fuzz=0 -p1 < "$here/padding-requests.patch"
+patch -d "$tree" --fuzz=0 -p1 < "$here/created-files.patch"
+cp -- "$here/created-files.h" "$tree/src/torrent/data/"
 # Both variants modify internal headers. The pinned checkout disables dependency tracking.
 make -C "$tree/src" clean > "$output/clean.log" 2>&1
 cp -- "$here/revival-cesa-piece.h" "$tree/src/data/"

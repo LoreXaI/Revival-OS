@@ -639,6 +639,7 @@ set -- /bin/su -s /bin/sh revival -c '
         if [ "$upload_slots" -ne 0 ]; then set -- "$@" -O "throttle.max_uploads.global.set=$upload_slots"; fi
         if [ "$download_slots" -ne 0 ]; then set -- "$@" -O "throttle.max_downloads.global.set=$download_slots"; fi
     fi
+    export REVIVAL_TORRENT_SESSION=/run/revival-rtorrent/session
     exec /usr/bin/rtorrent "$@"
 ' revival-rtorrent "$address" "$download_default" "$daemon" "$acceleration" \
     "$settings" "${torrent_upload:-0}" "${torrent_download:-0}" "${torrent_port:-0}" \

@@ -687,7 +687,7 @@
 #torrents .torrent-command:not(:disabled):is(:hover, :focus-visible) {
   color: var(--accent); background: var(--accent-bg); border-color: var(--line);
 }
-#torrents .torrent-command[data-torrent-command="remove"]:not(:disabled):is(:hover, :focus-visible) {
+#torrents .torrent-command:is([data-torrent-command="remove"], [data-torrent-command="cancel"]):not(:disabled):is(:hover, :focus-visible) {
   color: var(--danger); background: var(--rail);
 }
 .torrent-command span { position: relative; display: grid; place-items: center; inline-size: 1rem; block-size: 1rem; }
@@ -709,6 +709,12 @@
   content: ""; position: absolute; inset: 3px 1px auto auto;
   inline-size: 4px; block-size: 4px; border-block-end: 1.5px solid; border-inline-end: 1.5px solid;
 }
+.torrent-command[data-torrent-command="cancel"] span::before,
+.torrent-command[data-torrent-command="cancel"] span::after {
+  content: ""; position: absolute; inline-size: 13px; block-size: 2px; background: currentColor;
+  transform: rotate(45deg);
+}
+.torrent-command[data-torrent-command="cancel"] span::after { transform: rotate(-45deg); }
 .torrent-command[data-torrent-command="remove"] span::before {
   inline-size: 9px; block-size: 9px; margin-block-start: 4px;
   border: 1.5px solid currentColor; border-block-start: 0; border-radius: 0 0 2px 2px;

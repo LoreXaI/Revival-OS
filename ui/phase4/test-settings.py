@@ -611,6 +611,7 @@ class Fixture(BaseHTTPRequestHandler):
             summary["incremental_policy_supported"] = True
         if self.torrent_automatic_import_supported:
             summary["automatic_import_supported"] = True
+            summary["cleanup_supported"] = True
         return self.write(200, {"torrents": self.torrents if offset == "0" else [second], "summary": summary,
                                 "truncated": offset == "0", "next_offset": len(self.torrents) if offset == "0" else None})
 
@@ -747,6 +748,12 @@ class Fixture(BaseHTTPRequestHandler):
         if action in {"pause", "stop", "resume", "remove"}:
             torrent = next(torrent for torrent in self.torrents if torrent["hash"] == body["hash"])
             if action == "remove":
+                if body.get("cleanup"):
+                    if "confirmation" not in body:
+                        return self.write(200, {"hash": body["hash"], "files": 2, "kept": 1, "confirmation": "D"*40})
+                    assert body["confirmation"] == "D"*40
+                    self.torrents.remove(torrent)
+                    return self.write(200, {"accepted": True, "removed": 2, "kept": 1})
                 self.torrents.remove(torrent)
             else:
                 if torrent.get("verify_only"):
@@ -1543,6 +1550,8 @@ def exercise_torrents(run, screenshot, press, screenshots):
     assert run("return torrentDropPrevented && torrentDropHighlight === 'true' && "
                "document.querySelector('#torrents-dropzone').dataset.drop === undefined")
     assert Fixture.torrent_actions[-1] == ("add-file", b"dropped-file")
+    cancel = '[data-torrent-command="cancel"]'
+    assert value(cancel, "hidden")
     remove = '[data-torrent-command="remove"]'
     eventually(lambda: not value(remove, "disabled"))
     click(remove)
@@ -1611,6 +1620,28 @@ def exercise_torrents(run, screenshot, press, screenshots):
     assert Fixture.torrent_actions[before:] == [("add-file", b"automatic-new", {
         "mode": "auto", "verify_only": False, "completion": "standard"})]
     assert Fixture.torrents[0]["completion_policy"] == "full"
+
+    eventually(lambda: not value(cancel, "disabled"))
+    assert not value(cancel, "hidden")
+    before = len(Fixture.torrent_actions)
+    click(cancel)
+    wait_text("#torrents-remove-heading", "Annulla download")
+    assert run("return document.activeElement.value === 'cancel'")
+    assert "definitivamente" in value("#torrents-remove-description")
+    assert "2 file creati" in value("#torrents-remove-description") and "Un altro file" in value("#torrents-remove-description")
+    if screenshots:
+        eventually(lambda: run("return getComputedStyle(document.querySelector('#torrents-remove-dialog')).opacity === '1'"))
+        (screenshots / "revival-torrent-cancel.png").write_bytes(b64decode(screenshot()))
+    click('#torrents-remove-dialog button[value="cancel"]')
+    eventually(lambda: not value("#torrents-remove-dialog", "open"))
+    preview = {"hash": "E" * 40, "cleanup": True}
+    assert Fixture.torrent_actions[before:] == [("remove", preview)]
+    click(cancel)
+    eventually(lambda: value("#torrents-remove-dialog", "open"))
+    click("#torrents-remove-submit")
+    wait_text("#torrents-state", "Download annullato")
+    assert Fixture.torrent_actions[before:] == [
+        ("remove", preview), ("remove", preview), ("remove", preview | {"confirmation": "D" * 40})]
 
     open_add()
     upload("automatic-reuse")

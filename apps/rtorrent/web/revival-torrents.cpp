@@ -9,6 +9,8 @@
 #include <xmlrpc-c/base.h>
 #include "../../../buildroot/full-system/storage-protection/admission.h"
 
+#include "../cesa/created-files.h"
+#include <map>
 #include <algorithm>
 #include <cerrno>
 #include <charconv>
@@ -641,6 +643,7 @@ void summaryRuntime(json_t* summary) {
         json_object_set_new(summary, "reuse_magnet_supported", json_boolean(completion));
     }
     json_object_set_new(summary, "completion_policy_supported", json_boolean(completion));
+    json_object_set_new(summary, "cleanup_supported", json_true());
     json_object_set_new(summary, "automatic_import_supported", json_boolean(reuse && completion));
     json_object_set_new(summary, "incremental_policy_supported", json_boolean(incremental));
     if (padding) json_object_set_new(summary, "padding_sizes_supported", json_true());
@@ -1344,6 +1347,24 @@ void ensureMagnetParents(const std::string& base, std::string_view relative) {
     }
 }
 
+// The session directory is private. A missing, old or partial receipt never
+// grants permission to delete a file. No receipt is needed for queue removal.
+struct CleanupUnavailable {};
+struct CleanupChanged {};
+struct CleanupPartial {};
+
+std::string beginReceipt(Rpc& rpc, const std::string& hash, const std::string& directory, std::string& id) {
+    const auto path = revival_files::receipt(sessionDirectory(rpc), hash);
+    Descriptor fd{open(path.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600)};
+    if (fd.fd < 0) return {};
+    torrent::Object generation(hash + directory + std::to_string(
+        std::chrono::steady_clock::now().time_since_epoch().count()));
+    id = hexHash(torrent::object_sha1(&generation));
+    if (write(fd.fd, id.data(), id.size()) == static_cast<ssize_t>(id.size())) return path;
+    unlink(path.c_str());
+    return {};
+}
+
 Json admitTorrent(Rpc& rpc, const TorrentMetadata& metadata, std::string input,
                   const ImportOptions& options, bool inspect, const std::string& probeFolder = {}) {
     if (options.explicitMode && !reuseCapability(rpc)) throw Rejected{};
@@ -1414,8 +1435,10 @@ Json admitTorrent(Rpc& rpc, const TorrentMetadata& metadata, std::string input,
     waitLoaded(hash);
     std::vector<std::string> held;
     held.reserve(plan.conflicts.size());
+    std::string createdPath;
     const auto cancelUnstarted = [&]() {
         rpc.call("d.erase", target(rpc, hash).get());
+        if (!createdPath.empty()) unlink(createdPath.c_str());
         // The payload could only have been opened for reading. A failed
         // release leaves its predecessor blocked until reviewed again.
         for (const auto& predecessor : held) {
@@ -1425,6 +1448,11 @@ Json admitTorrent(Rpc& rpc, const TorrentMetadata& metadata, std::string input,
     try {
         setString(rpc, "d.tied_to_file.set", hash, "");
         setString(rpc, "d.directory_base.set", hash, plan.directory);
+        if (options.explicitMode && plan.conflicts.empty() && !options.verifyOnly) {
+            std::string generation;
+            createdPath = beginReceipt(rpc, hash, plan.directory, generation);
+            if (!createdPath.empty()) setCustom(rpc, hash, "revival_created", generation);
+        }
         setCustom(rpc, hash, "revival_replaces", options.previous);
         setCustom(rpc, hash, "revival_completion", options.completion);
         setCustom(rpc, hash, "revival_hold", options.verifyOnly ? "verify" : "pending");
@@ -1810,7 +1838,167 @@ void removeImport(Rpc& rpc, const std::string& hash) {
         durableSession(rpc, hash, hold);
         for (const auto& predecessor : predecessors) releaseSessionHold(rpc, predecessor, hash);
     }
+    const auto receipt = revival_files::receipt(sessionDirectory(rpc), hash);
     rpc.call("d.erase", target(rpc, hash).get());
+    unlink(receipt.c_str());
+}
+
+// Resolve every component below the managed root using directory descriptors.
+// The request contains only the info hash and confirmation, never a path.
+struct LocalEntry {
+    Descriptor parent{open(JAIL_ROOT DOWNLOAD_ROOT, O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC | O_RDONLY)};
+    std::string name;
+    LocalEntry(const std::string& path) {
+        if (parent.fd < 0 || !ownedDownloadPath(path)) throw Destination{};
+        size_t start = sizeof(DOWNLOAD_ROOT);
+        for (;;) {
+            auto end = path.find('/', start);
+            if (end == path.npos) break;
+            Descriptor next{openat(parent.fd, path.substr(start, end - start).c_str(),
+                                   O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC | O_RDONLY)};
+            if (next.fd < 0) throw Destination{};
+            std::swap(next.fd, parent.fd);
+            start = end + 1;
+        }
+        name = path.substr(start);
+    }
+    std::string id(const std::string& path, bool directory) const {
+        Descriptor fd{openat(parent.fd, name.c_str(), O_PATH | O_NOFOLLOW | O_CLOEXEC)};
+        return revival_files::identity(fd.fd, path, directory);
+    }
+};
+
+struct CleanupPlan {
+    std::string directory;
+    std::vector<std::pair<std::string,std::string>> files;
+    std::map<std::string,std::string> folders;
+    std::string confirmation;
+    int kept = 0;
+};
+
+CleanupPlan cleanupPlan(Rpc& rpc, const std::string& hash) {
+    if (property(rpc, hash, "d.revival_metadata_only") || property(rpc, hash, "d.is_meta") ||
+        property(rpc, hash, "d.complete") || !custom(rpc, hash, "revival_hold").empty() ||
+        !custom(rpc, hash, "revival_replaces").empty() || !custom(rpc, hash, "revival_superseded").empty())
+        throw CleanupUnavailable{};
+    const auto generation = custom(rpc, hash, "revival_created");
+    if (!hashValid(generation)) throw CleanupUnavailable{};
+    const auto session = sessionDirectory(rpc);
+    const auto ledger = readSessionFile(revival_files::receipt(session, hash));
+    if (ledger.size() % 20 || ledger.compare(0, 40, generation)) throw CleanupUnavailable{};
+    std::set<std::string> created;
+    for (size_t i = 40; i < ledger.size(); i += 20) created.insert(ledger.substr(i, 20));
+    const auto metadata = validateTorrent(readSessionFile(session + '/' + hash + ".torrent"), true);
+    if (metadata.identity.hash != hash) throw Rejected{};
+    const auto dir = normalizeDirectory(rpc.text(rpc.call("d.directory", target(rpc, hash).get()).get()));
+    if (dir.empty()) throw Destination{};
+    const auto plan = planImport(rpc, metadata, {}, dir);
+    if (!plan.conflicts.empty()) throw Collision{plan.conflicts.front().hash};
+
+    CleanupPlan result;
+    result.directory = dir;
+    std::string snapshot = generation;
+    std::set<std::string> folders;
+    PathInspection inspect;
+    for (const auto& file : metadata.files) {
+        const auto path = dir + '/' + file;
+        if (!inspect.fileExists(path)) continue;
+        auto id = LocalEntry(path).id(path, false);
+        if (!created.count(id)) {
+            ++result.kept;
+            continue;
+        }
+        snapshot += id;
+        result.files.emplace_back(path, id);
+        auto parent = path.substr(0, path.rfind('/'));
+        while (parent.size() >= dir.size() && folders.insert(parent).second) {
+            if (parent == dir) break;
+            parent.resize(parent.rfind('/'));
+        }
+    }
+    if (result.files.empty()) throw CleanupUnavailable{};
+    const auto base = defaultDirectory(rpc);
+    for (const auto& path : folders) {
+        if (atOrBelow(base, path)) continue;
+        const auto id = LocalEntry(path).id(path, true);
+        if (created.count(id)) result.folders.emplace(path, id);
+    }
+    torrent::Object token(snapshot + ':' + std::to_string(result.kept));
+    result.confirmation = hexHash(torrent::object_sha1(&token));
+    return result;
+}
+
+// Move one entry at a time into a private directory on the same filesystem.
+// Recheck the moved inode before unlinking it. Never overwrite a replacement
+// when putting back a file that raced the original check.
+void deleteCreatedFiles(const CleanupPlan& plan) {
+    LocalEntry staging(plan.directory + "/.revival-cancel-" + plan.confirmation);
+    const int root = staging.parent.fd;
+    if (!revival_revalidate(&acquisition)) throw StorageChanged{};
+    // The broker inherits the SCGI socket umask (0117) which strips directory traversal.
+    const mode_t prior = umask(0077);
+    const int made = mkdirat(root, staging.name.c_str(), 0700);
+    umask(prior);
+    if (made) throw CleanupChanged{};
+    Descriptor scratch{openat(root, staging.name.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)};
+    struct stat st{};
+    if (scratch.fd < 0 || fstat(scratch.fd, &st) || st.st_uid != PEER_UID || (st.st_mode & 077))
+        throw CleanupChanged{};
+    try {
+        size_t count = 0;
+        for (const auto& [path, id] : plan.files) {
+            if (count++ % 32 == 0 && !revival_revalidate(&acquisition)) throw StorageChanged{};
+            LocalEntry file(path);
+            if (file.id(path, false) != id) throw CleanupChanged{};
+            const auto leaf = file.name.c_str();
+            if (renameat2(file.parent.fd, leaf, scratch.fd, leaf, RENAME_NOREPLACE)) throw CleanupPartial{};
+            Descriptor moved{openat(scratch.fd, leaf, O_PATH | O_NOFOLLOW | O_CLOEXEC)};
+            if (revival_files::identity(moved.fd, path, false) != id || unlinkat(scratch.fd, leaf, 0)) {
+                if (renameat2(scratch.fd, leaf, file.parent.fd, leaf, RENAME_NOREPLACE)) throw CleanupPartial{};
+                throw CleanupChanged{};
+            }
+        }
+    } catch (...) {
+        unlinkat(root, staging.name.c_str(), AT_REMOVEDIR);
+        throw;
+    }
+    if (unlinkat(root, staging.name.c_str(), AT_REMOVEDIR)) throw CleanupPartial{};
+    size_t count = 0;
+    for (auto it = plan.folders.rbegin(); it != plan.folders.rend(); ++it) {
+        if (count++ % 32 == 0 && !revival_revalidate(&acquisition)) throw StorageChanged{};
+        LocalEntry folder(it->first);
+        if (folder.id(it->first, true) != it->second) throw CleanupChanged{};
+        if (unlinkat(folder.parent.fd, folder.name.c_str(), AT_REMOVEDIR) && errno != ENOTEMPTY)
+            throw CleanupPartial{};
+    }
+}
+
+Json cancelDownload(Rpc& rpc, const std::string& hash, const std::string& confirmation) {
+    if (!revival_permit(&acquisition)) throw StorageChanged{};
+    ImportLock lock;
+    auto plan = cleanupPlan(rpc, hash);
+    if (confirmation.empty())
+        return Json(json_pack("{s:s,s:s,s:i,s:i}", "hash", hash.c_str(), "confirmation", plan.confirmation.c_str(),
+                              "files", static_cast<int>(plan.files.size()), "kept", plan.kept));
+    if (confirmation != plan.confirmation) throw CleanupChanged{};
+    if (!revival_revalidate(&acquisition)) throw StorageChanged{};
+    rpc.call("d.stop", target(rpc, hash).get());
+    rpc.call("d.close", target(rpc, hash).get());
+    if (property(rpc, hash, "d.is_open") || property(rpc, hash, "d.is_active") ||
+        property(rpc, hash, "d.state") || property(rpc, hash, "d.hashing")) throw CleanupChanged{};
+    durableSession(rpc, hash, "");
+    plan = cleanupPlan(rpc, hash);
+    if (confirmation != plan.confirmation) throw CleanupChanged{};
+    try {
+        deleteCreatedFiles(plan);
+        if (!revival_revalidate(&acquisition)) throw StorageChanged{};
+        removeImport(rpc, hash);
+    } catch (...) {
+        // No automatic repeat after a potentially partial destructive action.
+        throw CleanupPartial{};
+    }
+    return Json(json_pack("{s:b,s:i,s:i}", "accepted", true, "removed", static_cast<int>(plan.files.size()),
+                          "kept", plan.kept));
 }
 
 Json pieceMap(Rpc& rpc, xmlrpc_value* args, const std::string& hash) {
@@ -1961,6 +2149,11 @@ Json command(std::string_view action, int offset, const char* importOptions) {
         return magnetAdmission(hash, {}, false, false, true);
     if (action == "inspect-magnet" || action == "apply-magnet")
         return magnetAdmission(hash, parseOptions(body.get(), true), action == "inspect-magnet");
+    if (action == "remove" && json_is_true(json_object_get(body.get(), "cleanup"))) {
+        auto* confirm = json_object_get(body.get(), "confirmation");
+        if (fields != (confirm ? 3u : 2u) || (confirm && !hashValid(field(confirm)))) throw Invalid{};
+        return cancelDownload(rpc, hash, confirm ? field(confirm) : std::string{});
+    }
     rpc.string(args.get(), hash);
     if (action == "peers" || action == "files" || action == "trackers") {
         auto* start = json_object_get(body.get(), "offset");
@@ -2082,6 +2275,12 @@ int main(int argc, char** argv) {
         return error(4, "torrent_session_protected", "La sessione è bloccata dall’aggiornamento dei file.", protectedSession.hash);
     } catch (const VerificationPending&) {
         return error(4, "torrent_verification_pending", "La verifica deve concludersi e il download richiede conferma.");
+    } catch (const CleanupUnavailable&) {
+        return error(4, "torrent_cleanup_unavailable", "Nessun file eliminabile con certezza. Puoi rimuovere la sessione dalla coda.");
+    } catch (const CleanupChanged&) {
+        return error(4, "torrent_cleanup_changed", "Il download è cambiato. Controlla la coda prima di confermare.");
+    } catch (const CleanupPartial&) {
+        return error(4, "torrent_cleanup_partial", "Pulizia interrotta. Alcuni file potrebbero essere già stati eliminati. Controlla la cartella e la coda.");
     } catch (const ImportReview&) {
         return error(4, "torrent_import_review", "I file o le sessioni coinvolte sono cambiati. Aggiorna l’anteprima.");
     } catch (const Busy&) {

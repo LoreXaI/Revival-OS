@@ -33,7 +33,7 @@ gzip -dc -- "$inputs/services/images/rootfs.cpio.gz" >"$work/services.cpio"
     # P4 admission immediately before an RPC. Tie the staged ELF to our tree.
     (
         cd "$repo"
-        sha256sum apps/rtorrent/web/revival-torrents.cpp buildroot/full-system/storage-protection/admission.h
+        sha256sum apps/rtorrent/web/revival-torrents.cpp apps/rtorrent/cesa/created-files.h buildroot/full-system/storage-protection/admission.h
         cd "$inputs/rtorrent-web/root"
         sha256sum usr/sbin/revival-torrents
     ) >"$work/bridge.sha256"
