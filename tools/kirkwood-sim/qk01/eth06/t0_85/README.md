@@ -57,3 +57,21 @@ python3 -B -m unittest eth06.t0_85.test_evidence eth06.t0_85.test_turn
 Dopo la consegna verificare il sigillo dell’intero lotto, la distinta del custode, l’avvio e il profilo. Solo allora chiamare `window.window(root, manifest, item, boot, ifindex, profile, externally_attested=True)` per ogni finestra completa. Passare il dizionario delle impronte relative e la riga del risultato. La funzione restituisce riga per `controls.contrast`, contatori per `gro.proxy` se RX e durate dei controlli. Tenere separati i tempi degli endpoint sul NAS, quelli dei due comandi sul PC e i bordi CPU. Le operazioni di controllo su GE0 possono contribuire agli IRQ e ai poll. L’esportazione delle banche segue il bordo finale. La banca classica conta l’intera porta, F2.5 filtra la tupla prevista. Mantenere mancante il rapporto IPv4 se non è disponibile una finestra dedicata ammissibile.
 
 Conservare ciascun arresto o caso mai iniziato. Un eventuale confronto incompleto OFF → ON → OFF resta escluso dalla quantificazione della perturbazione. Registrare separatamente il verdetto di ogni finestra primaria T0 secondo il [protocollo F5](../f5_84/README.md). Il riduttore non apre le previsioni, non applica correzioni di costo e non interviene sul driver.
+
+## Riprodurre il bilancio del turno 85
+
+Usare Python 3 dalla radice di QK-01 e una destinazione privata nuova. B ha sigillato un’unica sessione di validazione, con sei directory di esecuzione. Il primo tentativo si è fermato prima del traffico. I successivi hanno conservato i risultati precedenti. Il file consolidato fissa le 17 posizioni, le esclusioni e le impronte di tutti i manifesti. Nessun programma qui descritto esegue il codice del custode.
+
+```sh
+python3 -B -m eth06.t0_85.reduce85 "$B/vendor85" "$OUT"
+```
+
+Confrontare la ricevuta privata con la copia sigillata. La proiezione conserva solo i quattro casi primari per il confronto F5 e registra gli altri separatamente. La guardia attesta la copertura con due serie di campioni e le loro scadenze. I gruppi estratti prima del rilascio, le ricevute di rientro e le impronte vanno verificati insieme. Una finestra non ammissibile per cadenza rimane fuori dal punteggio. Il ritardo già accumulato al completamento di ciascun MiB è un limite inferiore al massimo ritardo di inizio del blocco successivo. Escludere l’ultimo MiB dal calcolo perché non c’è un blocco successivo.
+
+Il confronto è già stato eseguito una volta con il comando `review` di [F5](../f5_84/README.md), il commit congelato indicato in `reduce85.BASE`, il digest `reduce85.FORECAST` e il registro privato precedente. Per verificare l’estratto usare il risultato originale conservato `review-private.json` in `OUT`. Non registrare di nuovo il lotto né usare il registro aggiornato per ritentare la validazione.
+
+```sh
+python3 -B -m eth06.t0_85.report85 "$B/vendor85" "$OUT"
+```
+
+Il rapporto esporta i risultati senza inventario degli avvii. Per il solo RX misto legge tutti gli eventi della banca e calcola percentili al rango superiore, istogrammi e conteggi dei poll con dati della tupla. Separare i conteggi della porta, i segmenti TCP e i passaggi in softnet. Non usare il rapporto tra segmenti e poll come misura GRO. I dati pubblici permettono di ricontrollare le differenze e gli errori. La riproduzione dalle ricevute di origine richiede gli archivi privati.

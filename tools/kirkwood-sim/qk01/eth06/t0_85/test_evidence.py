@@ -90,7 +90,9 @@ class Evidence(unittest.TestCase):
             (folder/f['id']).mkdir()
             group['pair_sha256'][i] = store(folder/f['id']/'pair.json', json.dumps(pair).encode())
         guard = dict(delta=dict(cpu_ticks=[1,0,1,7,0,0,1,0,0,0], irq=90),
-                     guard_verified=True, cleanup_verified=True, integrity=True,
+                     coverage={r:dict(samples=3, post_sample=True, max_reply_gap_ns=100,
+                             silence_limit_ns=limit*10**9) for r,limit in [('health',9),('irq',3)]},
+                     cleanup_verified=True, integrity=True,
                      postflight_verified=True,zero_io_wake=True,two_post=True,fit_allowed=False)
         objects = {'group.json':group, 'guard.json':guard,
                    'hook-connected.json':dict(phase='connected',hook_begin_pc_ns=1,hook_end_pc_ns=2),
@@ -143,3 +145,26 @@ class Clocks(unittest.TestCase):
         ctl['stop_pc_before_ns'] = 35
         with self.assertRaises(ValueError):
             timing(arm, stop, [(1011,1090)], ctl)
+
+
+class Analysis(unittest.TestCase):
+    def test_lag_bound(self):
+        from .reduce85 import lag
+        # The next period is measured from the initial clock, not the last mark.
+        sent = dict(rate_MiB_s=4, MiB=3, start_ns=1000000000,
+                    progress_ns=[1235000000,1590000000,1735000000],
+                    lag_ns=90008000, gap_ns=120000000, cpu_ns=10000000)
+        out = lag(sent)
+        self.assertEqual((out['after_MiB'],out['lower_bound_ns'],out['slack_to_max_ns']),
+                         (2,90000000,8000))
+        with self.assertRaises(ValueError):
+            lag(dict(sent,lag_ns=1))
+
+    def test_mixed_accounting(self):
+        from .report85 import detail
+        from ..f25.clock import decode_v2
+        from .test_turn import events
+        head,raw = events(65*1448)
+        out = detail(decode_v2.header(head),raw)
+        self.assertEqual((out['polls_with_target_data'],out['at_budget']),(2,1))
+        self.assertIsNone(out['gro_aggregation'])

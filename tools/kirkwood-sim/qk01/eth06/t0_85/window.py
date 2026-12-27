@@ -35,12 +35,12 @@ def timing(arm, drain, intervals, ctl):
     return out
 
 
-def window(root, manifest, item, boot, ifindex, profile, *, externally_attested):
+def window(root, manifest, item, boot, ifindex, profile, *, externally_attested, alias="eth06-t0-85-val"):
     """Caller verifies session seal, gate, boot, split, profile and actual feature state."""
     require(externally_attested is True, 'external verification missing')
     name, case, label = item['id'], item['case'], item['phase']
     phase = LABELS[label]
-    require(item['status'] == 'complete' and name == f'eth06-t0-85-val-{label}-{case}'
+    require(item['status'] == 'complete' and name == f'{alias}-{label}-{case}'
             and case in ('tx-single','rx-single','tx-pair','rx-pair')
             and (phase != 'mixed' or case == 'rx-single'), 'window identity')
     folder = Path(root)/name
@@ -53,9 +53,14 @@ def window(root, manifest, item, boot, ifindex, profile, *, externally_attested)
         return json.loads(read(folder/file, pin(file)))
 
     guard = doc('guard.json')
-    require(all(guard[k] is True for k in ('guard_verified','cleanup_verified','integrity',
+    require(all(guard[k] is True for k in ('cleanup_verified','integrity',
             'postflight_verified','zero_io_wake','two_post')) and guard['fit_allowed'] is False,
             'external guard')
+    for role, limit in [('health', 9_000_000_000), ('irq', 3_000_000_000)]:
+        proof = guard['coverage'][role]
+        require(proof['post_sample'] is True and proof['samples'] >= 2
+                and 0 <= proof['max_reply_gap_ns'] <= proof['silence_limit_ns'] == limit,
+                'guard cadence')
     require(read(folder/'control-owner-return.txt', pin('control-owner-return.txt')) ==
             b'verified\n', 'custodian release')
     require(item['hooks']['group_sha256'] == pin('group.json'), 'group hook binding')
