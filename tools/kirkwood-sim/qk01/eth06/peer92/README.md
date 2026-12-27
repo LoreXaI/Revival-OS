@@ -82,3 +82,30 @@ cumulativo osservato sul Ryzen dopo i dati. Il dump QEMU serve solo al confronto
 degli header e dell'ordine per verso. I contatori di scheda del guest restano
 separati dai segmenti TCP sul TAP. Gli scarti RX del guest possono riguardare
 il ritorno anche a catture concordi. Nessun fit dei coefficienti fisici.
+
+## Come verificare la ricezione su P4?
+
+Lotto successivo 94, con NAS H3/P4 già in standby e osservatore igb sul PC.
+I replay seguenti non si collegano al NAS e non richiedono privilegi.
+B è la radice privata eth-06/b, LIVE contiene gli allegati live-92-v1.
+
+```sh
+python3 -B -m eth06.f6_smb.extras94 "$B/f6-p4-app-combinations-r2" "$LIVE/physical.json"
+python3 -B -m eth06.peer92.receive94 "$B/f6-p4-peer-diagnostic"
+python3 -B -m unittest discover -s eth06/peer92 -t .
+```
+
+Per rivedere il confronto preservare i tre GET OFF, ON, OFF nella sequenza
+originaria. Non integrare la terna nel quintetto o nella serie ABBA. La
+sonda usa il medesimo oggetto a due agganci del guest inverso e il loader
+di pack.py con eno1. B ha conservato i sei ethtool -k e la firma del socket.
+Il censimento della connessione del proxy lega la porta effimera al flusso.
+
+Il riduttore richiede una READ in volo per associare gli intervalli del server
+alle risposte cifrate. La lunghezza comprende i 4 B del trasporto, 52 B della
+trasformazione e 80 B della risposta oltre ai dati. I byte arrivati dopo una
+discontinuità possono essere ritardati o ritrasmessi. Una ripetizione osservata
+richiede sovrapposizione di intervalli già visti sullo stesso verso. La durata
+di un episodio va dall'apertura del primo buco al recupero di tutti i buchi
+ancora aperti. Le durate individuali possono sovrapporsi. Gli ACK osservati
+all'uscita dal PC non danno il tempo in cui il NAS li riceve.
