@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "decision.json": "909e2e680d60e287cf6605f0b85b25b2bfa9fcf62bf59e677c42a59e507c0884"
+  },
+  "campaign": "ETH-06 F6",
+  "conditions": "TS-419P+, P4 with diagnostic 91 R4 after the 52 cases. RX/RX 100/100, 16 MiB per port at 2 MiB/s, T0 step 97. No performance use.",
+  "limits": "No rejected completion on GE1. A null count for later progress means no sampled omission permitting event ordering.",
+  "reproduce": [
+    "Check SHA256SUMS.txt. Project each port from sources.path at sources.commit. Read suppressed from f6, count progress_offsets_ns as milestones. Both ports require positive completion_denied equal to suppressed and verified payload progress."
+  ],
+  "sources": {
+    "commit": "a1c75f655575d5456de4ab7775ae5fa363fd2354",
+    "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+    "manifest_sha256": "95cd82d9fea5acab57aea4d7ac77d515d875e91d9a082f37502f4802f7ff5215",
+    "path": "wiki/docs/testing/evidence/eth06/rearm-94-v1/ports.json",
+    "sha256": "f5669b296935a4fd71cf2ea0db4b5cf2ae3e2516d1861322b40e60578e46dbbc"
+  },
+  "topic": "p4",
+  "units": "Counts, bytes and milestones of 1 MiB.",
+  "version": "napi-94-v1"
+}
