@@ -1,0 +1,42 @@
+{
+  "controller": "monotonic PC",
+  "counter_order": [
+    "rx_bytes",
+    "tx_bytes",
+    "rx_packets",
+    "tx_packets",
+    "rx_errors",
+    "tx_errors",
+    "rx_dropped",
+    "tx_dropped",
+    "multicast"
+  ],
+  "custody": "No decreasing counter, TX, error, drop, lease or addressing on GE1. Keep all other protections.",
+  "excluded": "f704f01ef4bff8be6cd4d990ea3550e55adb78b4b4c8d0d67e4a5a4540a0d2ad",
+  "fit_allowed": false,
+  "intervals": [
+    "preflight",
+    "before",
+    "pre-reader",
+    "post-reader",
+    "after",
+    "postflight"
+  ],
+  "measurement": "hull of both census RPCs, endpoint sampling brackets for host and NAS, worker and GET",
+  "minimum_margin_ns": 1000000000,
+  "new_loads_at_definition": 0,
+  "positions": [
+    6,
+    7,
+    8
+  ],
+  "prior": [
+    "19b988ec0b30dfe5244c96b6f958ce84b175f2f4563ae81edbcbaee669af724f",
+    "4c2c1de1559c341f5c1eb69ec0f5aaf3a3114545c6fd596825f3471313379a36",
+    "9ac597596b297b152e434523a78e33669e663a2fd41ab56d7b8adce8b7763c45"
+  ],
+  "prior_admission_changes": 0,
+  "quiet": "both inner snapshots outside 92 reader lifetimes, all nine GE1 deltas zero",
+  "schema": "eth06-95-isolation-policy-v1",
+  "transfer_sha256": "aaeac78352bbf0ecf73875d59bbd4e5d63ae9388489cf2699cbb3c2c46f4c8e6"
+}

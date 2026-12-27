@@ -216,6 +216,18 @@ La nuova attestazione ha verificato entrambe le LAN, array inattivo, standby, pr
 
 [SHA256SUMS.txt](evidence/eth06/transfer-95-v1/SHA256SUMS.txt) · [binding.json](evidence/eth06/transfer-95-v1/binding.json) · [manifest.json](evidence/eth06/transfer-95-v1/manifest.json)
 
+### Quando deve restare silenziosa GE1 nel lotto 95?
+
+**Revisione prospettica per 06–08, approvata prima della ripresa.** Cambia esclusivamente l’intervallo di isolamento prestazionale di GE1 nelle tre prove SMB singole ancora da eseguire. La regola iniziale su tutta la custodia resta quella applicata alla 05. Nessun cambiamento alle quattro RX, al misto 09–12, alla matrice, ai contrasti o ai valori previsti.
+
+Nella 05 il GET da 49 MiB è durato 4,894 s. Dal via alla prima richiesta sono trascorsi 42,632 s e dalla fine del GET al controllo finale circa 18,039 s, per un totale di 65,565 s. La trama in ingresso di 337 B fra i controlli esterni ha una cadenza osservata vicina ai 64 s. Se la periodicità permane, è impossibile collocare 65,565 s interamente fra due arrivi. La verifica interna successiva al rilascio del listener è terminata senza il riscontro richiesto. Mancano dati per attribuire il veto a quella trama. La finestra resta esclusa, anche con digest conforme.
+
+Si acquisiscono i nove contatori di GE1 immediatamente fuori dai due lati della sorveglianza interna. Si usa il tempo monotono del PC fra **fine della prima acquisizione** e **inizio della seconda**. Al suo interno devono ricadere i lettori e tutti i campioni, comprese entrambe le chiamate di censimento, le richieste e risposte per CPU e TCP dei due estremi, i bordi del worker e tutte le consegne. Serve almeno un secondo libero su ciascun lato dell’insieme dei campioni. Ogni variazione dei nove contatori fra le due letture esclude la misura. Un dato mancante o un margine insufficiente ha lo stesso effetto.
+
+Fuori da tale intervallo si registrano gli incrementi RX come diagnostica. Per tutta la custodia rimangono vincolanti integrità, collegamento e identità, GE1 senza indirizzo, assenza di TX, errori, scarti e regressioni dei contatori, controlli delle sessioni e di salute, IRQ, standby, due riscontri finali e ripristino. Resta possibile un effetto differito dell’attività precedente. I grezzi privati permettono di verificare le sei letture e gli intervalli. Nessuna autorizzazione di esecuzione è contenuta nel documento.
+
+[SHA256SUMS.txt](evidence/eth06/isolation-95-v1/SHA256SUMS.txt) · [manifest.json](evidence/eth06/isolation-95-v1/manifest.json) · [policy.json](evidence/eth06/isolation-95-v1/policy.json)
+
 ### Quali verifiche restano possibili dopo H3?
 
 | Area | Copertura e limite |

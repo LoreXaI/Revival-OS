@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+[Quando deve restare silenziosa GE1 nel lotto 95?](eth06-f6.md#quando-deve-restare-silenziosa-ge1-nel-lotto-95) · [SHA256SUMS.txt](evidence/eth06/isolation-95-v1/SHA256SUMS.txt) · [manifest.json](evidence/eth06/isolation-95-v1/manifest.json) · [policy.json](evidence/eth06/isolation-95-v1/policy.json)
+
 [Come cambia il confronto dopo il riavvio?](eth06-f6.md#come-cambia-il-confronto-dopo-il-riavvio) · [SHA256SUMS.txt](evidence/eth06/transfer-95-v1/SHA256SUMS.txt) · [binding.json](evidence/eth06/transfer-95-v1/binding.json) · [manifest.json](evidence/eth06/transfer-95-v1/manifest.json)
 
 [Previsioni congelate delle dodici finestre](eth06-f6.md#come-verificare-le-previsioni-delle-dodici-finestre) · [SHA256SUMS.txt](evidence/eth06/freeze-95-v1/SHA256SUMS.txt) · [commitment.json](evidence/eth06/freeze-95-v1/commitment.json) · [manifest.json](evidence/eth06/freeze-95-v1/manifest.json)

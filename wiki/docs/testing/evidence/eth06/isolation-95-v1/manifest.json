@@ -1,0 +1,20 @@
+{
+  "attachments": {
+    "policy.json": "13f84589584e7b52f939da8fde3849d6fe852134c8270a198c0315cdb58c04f6"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "c00221e3d8495ce9d7bc54d8da88f7550a27dc99",
+  "conditions": "Prospective amendment after slot 05, before 06. TS-419P+, R4/P4. Only remaining GE0 SMB D standalone trials.",
+  "limits": "Outside the measurement envelope, RX accounting is diagnostic only. This does not isolate delayed work from previous traffic. No re-admission, fit or authorization.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m unittest eth06.test_isolation95. Check the original boot and all custody manifests separately. Apply isolation95.review only to sessions 06\u201308."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/isolation95.py": "3ba8bf9ba00663852b8f4476e3241e16d71f3ae80796621a506e718fb69d94c8",
+    "tools/kirkwood-sim/qk01/eth06/test_isolation95.py": "90b0a75ab7d31332d51c5b49f3bc0b066ff9804afc87d96f1f8972136f027b92"
+  },
+  "topic": "eth06",
+  "units": "ns, MiB/s, bytes, tick 10 ms, counts, CPU in ms, SHA-256",
+  "version": "isolation-95-v1"
+}
