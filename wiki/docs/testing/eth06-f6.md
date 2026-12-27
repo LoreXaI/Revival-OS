@@ -8,6 +8,8 @@ Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.
 
 Per ridurre le copie valutare [i lotti di S1 Direct](#quale-lotto-interno-conviene-a-s1-direct) separatamente dalla READ. Resta aperto il [caso Windows da 4 GB](#come-verificare-gli-arresti-della-copia-windows-da-4-gb).
 
+Per il confronto fra protocolli, vedere [percorsi Linux e syscall osservate](#quali-servizi-evitano-il-passaggio-del-file-in-spazio-utente) e [condizioni da confrontare](#quali-confronti-portare-al-banco).
+
 ## Quanto conta la dimensione delle READ?
 
 Il client Linux ha negoziato i cinque limiti richiesti e ha emesso tutte le READ della dimensione prevista, compresa la coda. Dieci GET cifrati da 49 MiB, 490 MiB complessivi, con un solo albero SMB per GET e tutti i digest corretti. Un avvio QEMU ARM926 VersatilePB con 256 MiB, 8139cp e RAID1 ext4 sintetico in RAM. Sulla derivata P4 la prova ha usato il demone ordinario `/usr/sbin/smbd`, con ammissione RAID adattata alla fixture. La configurazione è stata ripristinata.
@@ -246,6 +248,54 @@ Il controllo storico su F1 è più accurato in RX. L'errore assoluto medio del m
 
 Il [modello ACK e coda](evidence/eth06/f6-86-v1/ack.json) considera anche la possibilità che il duplicato anticipi l'ACK osservato. Togliendo idealmente il solo rinvio dell'ACK spariscono 54 delle 162 repliche simulate nella griglia di 864 casi. Il conteggio dipende dalla griglia e non stima una probabilità. Allargare la coda può nascondere il ritardo al produttore mentre la consegna resta ferma. Manca l'attribuzione temporale tra ingresso in send, coda, disponibilità del thread, risveglio e ACK al peer.
 
+## Quali servizi evitano il passaggio del file in spazio utente?
+
+**HTTP statico e ReadyMedia hanno prove dirette di sendfile. NFSv3 è il controllo più interessante per lo splice interno al kernel.** La via di Samba dipende dalla protezione del messaggio. HTTPS, SFTP e le applicazioni peer richiedono lavoro sui dati nel processo. Per attribuire un beneficio comune al driver, confrontare anche un percorso da file che già evita la copia applicativa.
+
+La revisione incrocia [server e percorsi Linux](https://github.com/LoreXaI/Revival-OS/blob/2cefd307e4a21e95c5485bb68eda9430a727d519/tools/kirkwood-sim/qk01/eth06/F6-PERCORSI.md), [streaming e peer](https://github.com/LoreXaI/Revival-OS/blob/2cefd307e4a21e95c5485bb68eda9430a727d519/tools/kirkwood-sim/qk01/eth06/F6-CONVIVENZA.md) e [lotti SMB/CESA](#quale-lotto-interno-conviene-a-s1-direct). TX e RX sono visti dal NAS. La colonna prova indica il livello massimo di attribuzione per la chiamata descritta. Un ELF che importa un simbolo indica disponibilità. Un ritorno positivo legato ai descrittori e alla quantità trasferita ne attesta l'uso in quella prova. Rimangono intestazioni, controllo del protocollo, gestione delle pagine, eventuali copie interne, checksum e DMA.
+
+| ID e servizio | Payload e primitive | Prova, limite e confronto utile |
+|---|---|---|
+| F3.2a HTTP | TX statico con writev per intestazioni e sendfile64 per file. Ripiego a buffer possibile. | [ELF P4 in QEMU user](evidence/eth06/paths-88-v1/paths.json). Controllare backend predefinito e writev sullo stesso oggetto. Nessuna apertura HTTP sulla LAN. |
+| F3.2b HTTPS | Lettura a blocchi fino a 16 KiB, SSL_write e socket. KTLS assente in H3. | TLS 1.3 verificato. Confrontare suite a identica autenticazione, separando handshake, dati statici e CGI. PUT statico respinto. |
+| F3.3 NFSv3 TCP | TX in nfsd, possibile splice dalla cache delle pagine o lettura iterativa. SunRPC può usare MSG_SPLICE_PAGES in entrambi i casi. RX usa scrittura iterativa. | Entrambi i rami nel modulo H3. La scelta sulla singola READ rimane ignota. Fissare rsize, wsize, profondità e stabilità, misurare COMMIT e drenaggio. |
+| F3.4 SMB cifrato | VFS e iovec in spazio utente. S1 interviene sulla READ. Restano copie in AF_ALG. | [Percorso Direct su H3](eth06.md#sei-coppie-stock-e-direct-su-h3). Separare taglia della READ, profondità e lotto. PUT da trattare a parte. |
+| F3.5 SMB senza cifratura | La firma obbligatoria esclude sendfile in lettura. In RX verificare l'idoneità di recvfile e del percorso tramite pipe prima di attribuire splice. | [RC25 in guest isolato](https://github.com/LoreXaI/Revival-OS/blob/5a193c8a1ffefe823bb6e562b49ed6c7b6202528/docs/evidence/protocol-efficiency/samba.md#L69) senza firma né cifratura, AIO lettura spento. Tre coppie, 0 contro 128 sendfile riusciti per 8 MiB, CPU 52,50 ms/MiB in entrambi. Firma e cifratura dei singoli PDU del [turno 83](evidence/eth06/turn83-v1/sign.json) non attestate dalla sola negoziazione. |
+| F3.6 SFTP | read/write con buffer e posizionamento per richiesta. SSH aggiunge incapsulamento, autenticazione e cifratura. | Sottosistema standalone su pipe verificato nei due sensi. Per le suite usare le [sessioni complete](evidence/eth06/turn83-v1/protocol.json) e distinguere il servizio dati dalla gestione. |
+| F3.7 DLNA | Range con sendfile64 e ripiego read/write. Catalogo e scansione separati dal figlio HTTP. | 18 ritorni positivi per 171.619 B cumulativi nella fixture storica. Le [39 richieste per fase col film](evidence/eth06/turn83-v1/decode.json) appartengono a un altro test. |
+| F3.8a rTorrent | mmap dei pezzi e socket send/recv. Restano trasferimenti TCP, fault, hash e writeback. | Sorgenti e import ELF, [8 MiB e 256 pezzi nel guest](evidence/eth06/turn83-v1/rtorrent.json). Isolare il recheck senza traffico. Nessuna prova di sendfile o MSG_ZEROCOPY nel trasferimento. |
+| F3.8b aMule | Asio, ricezione fino a 256 KiB e copia applicativa. File mappabile. Pubblicazione tramite rename o copia a blocchi di 128 KiB con sincronizzazione fra mount distinti. | Sorgenti e [12 MiB su due guest](evidence/eth06/turn83-v1/amule.json). Separare trasferimento, hash, rename e copia completa. L'uso di mmap non elimina la copia lato socket. |
+
+### Quanto cambia il percorso con lo stesso file?
+
+[Tracce ridotte del lotto 88](evidence/eth06/paths-88-v1/paths.json), 4 MiB sintetici confrontati byte per byte. I binari ARM e le librerie TLS controllati coincidono con la p1 P4. QEMU user in modalità ARM926 usa il kernel del PC. Le tracce riguardano chiamate del programma ARM fra apertura e chiusura del file. I conteggi riportano ritorni positivi. Nessun tempo della prova con tracciamento viene trasferito al Kirkwood.
+
+| Stesso oggetto | Operazioni sul file | Altra attività osservata |
+|---|---:|---|
+| HTTP predefinito | 17 sendfile64 | Un writev di 253 B per le intestazioni |
+| HTTP con backend writev | 257 preadv | Un writev di intestazioni e 257 write per il corpo |
+| HTTPS TLS 1.3 | 257 preadv | 258 write sul socket dopo apertura, inclusi dati TLS di controllo |
+| SFTP GET e PUT | 128 read e 128 write rispettivamente | Un trasferimento per verso, blocchi 32 KiB, profondità uno, trasporto locale su pipe |
+
+Il controllo HTTP aggiunge **497 operazioni riuscite** sul file e sul socket rispetto al percorso predefinito. A 4 MiB/s, per spiegare un punto percentuale di core con un solo fattore servirebbero circa 20,1 µs per operazione aggiuntiva oppure 2,38 ns per byte. Sono soglie di sensibilità alternative. Il tempo di ciascuna operazione include lavoro diverso. Nelle due varianti con preadv si osservano anche 258 chiamate ARM 392 non implementate dall'emulatore, escluse dal conto. H3 espone preadv2 e Lighttpd può usare RWF_NOWAIT. Usare lo stesso percorso logico del file fra tmpfs ed ext4, perché i prefissi della directory possono cambiare il ramo scelto.
+
+### Dove si contendono il core?
+
+Il [riesame della concorrenza](evidence/eth06/paths-88-v1/study.json) ricostruisce i confronti dai dati originali. Nel [guest RAID1 con due 8139cp](evidence/eth06/turn83-v1/dual.json) a domanda libera NFS impiega il 57–62% in più insieme a SMB. NFS termina prima della consegna del primo MiB SMB. Una durata comune dei processi da sola non dimostra progressione simultanea dei payload. A 125 ms per MiB e per servizio la sovrapposizione minima è 3,302 e 3,504 s. NFS impiega il 5,1–6,3% in più, mentre il segno cambia per SMB scambiando i ruoli. Mancano repliche per attribuire l'effetto alla porta. Sul [Kirkwood con GE0 e GE1](evidence/eth06/mixed84-v1/mixed.json) HTTPS da 4 MiB rientra nell'intervallo SMB da 49 MiB. Mancano singoli equivalenti a quella coppia e ruoli invertiti.
+
+**Rete simulata.** Si riproducono esattamente i 12 controlli H3 del modello [NAPI](evidence/eth06/f6-86-v1/napi.json) e si confrontano altre 24 condizioni con indisponibilità iniziale del core di 250 µs o 1 ms. Stessi 512 KiB, scritture 64 KiB, domanda totale 4 o 64 MiB/s, uno o due flussi sulla stessa porta o due porte. A 64 MiB/s le due porte in RX passano da 88 a 85 poll con attesa iniziale di 1 ms, ma il peggiore p95 fra le porte sale da 0,837 a 1,394 ms. **Meno poll possono accompagnarsi a maggiore latenza.** Il tempo contabile residuo per MiB passa da 10,98 a 9,02 ms. È il periodo nominale meno la CPU simulata incluso il drenaggio, normalizzato per dose. Non equivale a tempo contiguo disponibile per un servizio. Il profilo a 64 MiB/s è imposto e il blocco è sintetico.
+
+**Storage simulato.** Il [confronto appaiato](evidence/eth06/paths-88-v1/storage.json) riusa [QK-01](qk01.md) con 9.317 trame e 3.404 operazioni dei membri RAID1. A emissioni fisse si azzerano solo le richieste ai membri, con tre allineamenti, produttori software o CESA e bus FIFO a 256 MiB/s. Nella variante CESA centrale, aggiungendo lo storage il p95 dell'attesa di un altro task durante i GET passa da 255 a 258 µs. Sui 453 istanti abbinati, 61 peggiorano e 52 migliorano. Lo scarto peggiore è +703 µs. Il controllo senza richieste ai membri non riproduce un filesystem tmpfs. Non c'è retroazione sui tempi di emissione e non si confrontano le percentuali CPU di orizzonti diversi.
+
+### Quali confronti portare al banco?
+
+La [matrice filtrabile](evidence/eth06/paths-88-v1/matrix.csv) comprende 15 percorsi direzionali, due supporti, due porte primarie, due profili e quattro configurazioni. Le 480 righe definiscono condizioni confrontabili entro gli stessi 38 obiettivi. Nessuna riga autorizza un carico. Usare TX e RX dal punto di vista del NAS. Per isolare il trasporto il compagno è un secondo flusso omogeneo nello stesso verso. Poi sostituirlo con il servizio concorrente esplicitando verso, dose e intervallo comune.
+
+1. **A parità di domanda totale**, singolo 32 MiB a 4 MiB/s contro due flussi da 16 MiB a 2 MiB/s ciascuno, sulla stessa porta e poi su porte distinte. **A parità di servizio**, confrontare anche ciascun flusso con il proprio singolo da 16 MiB a 2 MiB/s. Ripetere il disegno a domanda libera separando durata e sovrapposizione. Nessuna attribuzione se cambia anche il client senza controllo incrociato.
+2. **A parità di file**, distinguere tmpfs, cache calda e RAID1 con I/O confermato dai membri. Vincolare identità, allocazione, spazio, protezioni, metodi ammessi, digest e rientro. Per le scritture distinguere ultima consegna, sincronizzazione e durata del drenaggio. Non aprire un secondo export NFS, né rendere accessibili servizi privati attraverso GE1. Servizi e livelli di protezione non isolabili restano nel guest.
+3. **Per la continuità**, conservare i profili naturali distinti dalla griglia sintetica. Riprendere SMB + NFS cadenzati e SMB + HTTPS a ruoli scambiati. Sul film confrontare sola decodifica, recheck, rename e copia fra mount. Misurare massima pausa, p99, minimi su 1 e 5 s e recupero per entrambi i servizi. Separare le uscite FFmpeg dalla presentazione reale. Confermare il GET lungo da 4.097 MiB solo con SD1 coerente.
+4. **Per la scelta F6**, una proposta comune al driver deve conservare integrità e progresso di entrambi i servizi e mostrare beneficio oltre S1. Prima confrontare il riarmo in condizioni MISSED e il refill RX con HTTP o DLNA e NFS, poi con servizio protetto e peer concorrente. Contabilizzare CPU globale e dei processi, IRQ, softirq, perdite, ritrasmissioni e occupazione delle code. Un vantaggio esclusivo del confezionamento S1 resta una scelta SMB.
+
 ## Graduatoria per la qualifica
 
 La priorità combina beneficio osservabile al client, CPU, latenza, rischi di correttezza, complessità e costo della verifica. Le modifiche al driver sono ipotesi circoscritte da confrontare con H3. L'[analisi di sorgenti, precedenti netdev e alternative Marvell](https://github.com/LoreXaI/Revival-OS/blob/8e920262bdea2741f33c2f7590527715ea192e88/tools/kirkwood-sim/qk01/eth06/F6-LINUX.md) documenta anche le strade già scartate.
@@ -264,6 +314,20 @@ La priorità combina beneficio osservabile al client, CPU, latenza, rischi di co
 Il criterio per promuovere SMB è un beneficio di continuità ripetibile rispetto a 8 MiB senza degradare integrità, CPU totale, banda sostenuta o convivenza. Una regressione o un confronto inconcludente lascia il riferimento invariato. Il ramo sperimentale contiene il modello e le prove. La decisione di integrazione resta F6.2.
 
 ## Riproduzione
+
+Per il lotto 88 usare il codice `2cefd30` con i [sei allegati](eth06.md#quali-patch-meritano-la-qualifica-f6) depositati successivamente. Da `tools/kirkwood-sim/qk01` i replay verificano anche le impronte delle serie storiche.
+
+```sh
+V=../../../wiki/docs/testing/evidence/eth06/paths-88-v1
+(cd "$V" && sha256sum -c SHA256SUMS.txt)
+python3 -B -m eth06.f6_protocols
+python3 -B -m eth06.f6_io
+python3 -B -m unittest eth06.test_f6_protocols
+```
+
+Per una nuova osservazione su PC servono QEMU user ARM926 nella variabile QEMU, root ARM, immagine P4 verificata, OpenSSL, sftp e debugfs. Usare `python3 -B -m eth06.f6_paths "$ROOT" "$IMAGE" "$NEW"` con directory nuova privata. Il riduttore `python3 -B -m eth06.f6_paths reduce "$NEW" "$MEDIA_TRACE"` richiede anche il log storico privato di ReadyMedia. Conservare solo localmente i log originali. Nel deposito sono conservati lunghezze e risultati delle chiamate pertinenti, senza PID, percorsi o certificati. Le impronte dei grezzi dipendono dall'esecuzione.
+
+### Controlli del lotto 87
 
 Per il lotto 87 usare il codice `d50332f` e gli [allegati S1](eth06.md#quali-patch-meritano-la-qualifica-f6) depositati successivamente. Da `tools/kirkwood-sim/qk01` il replay rigenera in memoria le tabelle e le confronta byte per byte. L'inventario statico di H3 richiede gli ELF e i moduli dell'archivio privato per ripetere l'estrazione.
 

@@ -246,6 +246,8 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | F3.9 | Storage | Prime misure TCP e SMB in RAM. I due file da 96 MiB sono rimasti offline. Successivamente il [caso F3.4](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) ha allocato 4 GiB + 1 MiB su RAID1 in una cartella privata. I GET lunghi -05, -06 e -10 sono esclusi. La vista isolata di D non copre NFS. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
 | F3.10 | Manutenzione | [GET più lento nel guest durante il controllo RAID1](eth06.md#quanto-incide-un-controllo-raid-durante-il-get). Nessuna manutenzione fisica avviata. | Ripetere solo i casi discriminanti durante un check sano programmato o concordato. Niente ricostruzioni forzate. |
 
+Il [confronto dei percorsi Linux](eth06-f6.md#quali-servizi-evitano-il-passaggio-del-file-in-spazio-utente) integra F3.2a–F3.9 e F4.3 con le prove di sendfile e lettura in memoria, il replay delle coppie fra servizi e i controlli [a dose equivalente](eth06-f6.md#quali-confronti-portare-al-banco). Il lotto 88 conserva il bilancio storico e le 38 voci. Nessuna cella progettata vale come qualifica fisica.
+
 ### Decisioni separate per Samba
 
 Il [bilancio funzionale MEM-03](mem03-close.md) attesta il lavoro evitato. La decisione sistemica richiede F0 ripetibile. La qualifica locale non dipende da ETH-T0 o GE1. A3 verifica gli esiti di B1 su SMB isolato, NFS a 8 MiB/s e NFS libero, con sei READ da 8 MiB e un residuo da 1 MiB per GET da 49 MiB.

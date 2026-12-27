@@ -1,0 +1,481 @@
+objective,service,side,medium,primary,secondary,contrast,profile,streams,MiB_per_stream,MiB_s_per_stream,mechanism,scope,status,eligible_live
+F3.2a,HTTP,tx,tmpfs,GE0,,aggregate,paced,1,32,4,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE0,,aggregate,free,1,32,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE0,,individual,paced,1,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE0,,individual,free,1,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE0,GE0,concurrent,free,2,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE0,GE1,concurrent,free,2,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE1,,aggregate,paced,1,32,4,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE1,,aggregate,free,1,32,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE1,,individual,paced,1,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE1,,individual,free,1,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE1,GE0,concurrent,free,2,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,tmpfs,GE1,GE1,concurrent,free,2,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE0,,aggregate,paced,1,32,4,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE0,,aggregate,free,1,32,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE0,,individual,paced,1,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE0,,individual,free,1,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE0,GE0,concurrent,paced,2,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE0,GE0,concurrent,free,2,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE0,GE1,concurrent,paced,2,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE0,GE1,concurrent,free,2,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE1,,aggregate,paced,1,32,4,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE1,,aggregate,free,1,32,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE1,,individual,paced,1,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE1,,individual,free,1,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE1,GE0,concurrent,paced,2,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE1,GE0,concurrent,free,2,16,,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE1,GE1,concurrent,paced,2,16,2,sendfile64,guest-file,design-only,False
+F3.2a,HTTP,tx,RAID1,GE1,GE1,concurrent,free,2,16,,sendfile64,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE0,,aggregate,paced,1,32,4,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE0,,aggregate,free,1,32,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE0,,individual,paced,1,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE0,,individual,free,1,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE0,GE0,concurrent,free,2,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE0,GE1,concurrent,free,2,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE1,,aggregate,paced,1,32,4,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE1,,aggregate,free,1,32,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE1,,individual,paced,1,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE1,,individual,free,1,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE1,GE0,concurrent,free,2,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,tmpfs,GE1,GE1,concurrent,free,2,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE0,,aggregate,paced,1,32,4,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE0,,aggregate,free,1,32,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE0,,individual,paced,1,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE0,,individual,free,1,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE0,GE0,concurrent,paced,2,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE0,GE0,concurrent,free,2,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE0,GE1,concurrent,paced,2,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE0,GE1,concurrent,free,2,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE1,,aggregate,paced,1,32,4,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE1,,aggregate,free,1,32,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE1,,individual,paced,1,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE1,,individual,free,1,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE1,GE0,concurrent,paced,2,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE1,GE0,concurrent,free,2,16,,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE1,GE1,concurrent,paced,2,16,2,preadv+TLS,guest-file,design-only,False
+F3.2b,HTTPS,tx,RAID1,GE1,GE1,concurrent,free,2,16,,preadv+TLS,guest-file,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE0,,aggregate,paced,1,32,4,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE0,,aggregate,free,1,32,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE0,,individual,paced,1,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE0,,individual,free,1,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE0,GE0,concurrent,free,2,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE0,GE1,concurrent,free,2,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE1,,aggregate,paced,1,32,4,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE1,,aggregate,free,1,32,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE1,,individual,paced,1,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE1,,individual,free,1,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE1,GE0,concurrent,free,2,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,tmpfs,GE1,GE1,concurrent,free,2,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE0,,aggregate,paced,1,32,4,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE0,,aggregate,free,1,32,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE0,,individual,paced,1,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE0,,individual,free,1,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE0,GE0,concurrent,paced,2,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE0,GE0,concurrent,free,2,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE0,GE1,concurrent,paced,2,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE0,GE1,concurrent,free,2,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE1,,aggregate,paced,1,32,4,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE1,,aggregate,free,1,32,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE1,,individual,paced,1,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE1,,individual,free,1,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE1,GE0,concurrent,paced,2,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE1,GE0,concurrent,free,2,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE1,GE1,concurrent,paced,2,16,2,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,tx,RAID1,GE1,GE1,concurrent,free,2,16,,nfsd splice or iter / stable write,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE0,,aggregate,paced,1,32,4,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE0,,aggregate,free,1,32,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE0,,individual,paced,1,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE0,,individual,free,1,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE0,GE0,concurrent,free,2,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE0,GE1,concurrent,free,2,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE1,,aggregate,paced,1,32,4,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE1,,aggregate,free,1,32,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE1,,individual,paced,1,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE1,,individual,free,1,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE1,GE0,concurrent,free,2,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,tmpfs,GE1,GE1,concurrent,free,2,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE0,,aggregate,paced,1,32,4,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE0,,aggregate,free,1,32,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE0,,individual,paced,1,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE0,,individual,free,1,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE0,GE0,concurrent,paced,2,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE0,GE0,concurrent,free,2,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE0,GE1,concurrent,paced,2,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE0,GE1,concurrent,free,2,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE1,,aggregate,paced,1,32,4,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE1,,aggregate,free,1,32,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE1,,individual,paced,1,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE1,,individual,free,1,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE1,GE0,concurrent,paced,2,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE1,GE0,concurrent,free,2,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE1,GE1,concurrent,paced,2,16,2,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.3,NFSv3,rx,RAID1,GE1,GE1,concurrent,free,2,16,,nfsd iter_write + stability,kernel-conditional,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE0,,aggregate,paced,1,32,4,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE0,,aggregate,free,1,32,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE0,,individual,paced,1,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE0,,individual,free,1,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE0,GE0,concurrent,free,2,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE0,GE1,concurrent,free,2,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE1,,aggregate,paced,1,32,4,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE1,,aggregate,free,1,32,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE1,,individual,paced,1,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE1,,individual,free,1,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE1,GE0,concurrent,free,2,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,tmpfs,GE1,GE1,concurrent,free,2,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE0,,aggregate,paced,1,32,4,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE0,,aggregate,free,1,32,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE0,,individual,paced,1,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE0,,individual,free,1,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE0,GE0,concurrent,paced,2,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE0,GE0,concurrent,free,2,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE0,GE1,concurrent,paced,2,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE0,GE1,concurrent,free,2,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE1,,aggregate,paced,1,32,4,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE1,,aggregate,free,1,32,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE1,,individual,paced,1,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE1,,individual,free,1,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE1,GE0,concurrent,paced,2,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE1,GE0,concurrent,free,2,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE1,GE1,concurrent,paced,2,16,2,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,tx,RAID1,GE1,GE1,concurrent,free,2,16,,protected buffers / S1 read only,H3-tx,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE0,,aggregate,paced,1,32,4,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE0,,aggregate,free,1,32,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE0,,individual,paced,1,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE0,,individual,free,1,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE0,GE0,concurrent,free,2,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE0,GE1,concurrent,free,2,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE1,,aggregate,paced,1,32,4,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE1,,aggregate,free,1,32,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE1,,individual,paced,1,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE1,,individual,free,1,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE1,GE0,concurrent,free,2,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,tmpfs,GE1,GE1,concurrent,free,2,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE0,,aggregate,paced,1,32,4,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE0,,aggregate,free,1,32,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE0,,individual,paced,1,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE0,,individual,free,1,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE0,GE0,concurrent,paced,2,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE0,GE0,concurrent,free,2,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE0,GE1,concurrent,paced,2,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE0,GE1,concurrent,free,2,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE1,,aggregate,paced,1,32,4,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE1,,aggregate,free,1,32,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE1,,individual,paced,1,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE1,,individual,free,1,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE1,GE0,concurrent,paced,2,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE1,GE0,concurrent,free,2,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE1,GE1,concurrent,paced,2,16,2,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.4,SMB3-S1,rx,RAID1,GE1,GE1,concurrent,free,2,16,,SMB encrypted PUT + storage,verify-separately,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE0,,aggregate,paced,1,32,4,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE0,,aggregate,free,1,32,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE0,,individual,paced,1,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE0,,individual,free,1,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE0,GE0,concurrent,free,2,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE0,GE1,concurrent,free,2,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE1,,aggregate,paced,1,32,4,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE1,,aggregate,free,1,32,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE1,,individual,paced,1,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE1,,individual,free,1,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE1,GE0,concurrent,free,2,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,tmpfs,GE1,GE1,concurrent,free,2,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE0,,aggregate,paced,1,32,4,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE0,,aggregate,free,1,32,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE0,,individual,paced,1,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE0,,individual,free,1,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE0,GE0,concurrent,paced,2,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE0,GE0,concurrent,free,2,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE0,GE1,concurrent,paced,2,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE0,GE1,concurrent,free,2,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE1,,aggregate,paced,1,32,4,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE1,,aggregate,free,1,32,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE1,,individual,paced,1,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE1,,individual,free,1,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE1,GE0,concurrent,paced,2,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE1,GE0,concurrent,free,2,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE1,GE1,concurrent,paced,2,16,2,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,tx,RAID1,GE1,GE1,concurrent,free,2,16,,signed buffers / unsigned control only,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE0,,aggregate,paced,1,32,4,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE0,,aggregate,free,1,32,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE0,,individual,paced,1,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE0,,individual,free,1,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE0,GE0,concurrent,free,2,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE0,GE1,concurrent,free,2,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE1,,aggregate,paced,1,32,4,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE1,,aggregate,free,1,32,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE1,,individual,paced,1,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE1,,individual,free,1,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE1,GE0,concurrent,free,2,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,tmpfs,GE1,GE1,concurrent,free,2,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE0,,aggregate,paced,1,32,4,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE0,,aggregate,free,1,32,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE0,,individual,paced,1,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE0,,individual,free,1,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE0,GE0,concurrent,paced,2,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE0,GE0,concurrent,free,2,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE0,GE1,concurrent,paced,2,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE0,GE1,concurrent,free,2,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE1,,aggregate,paced,1,32,4,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE1,,aggregate,free,1,32,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE1,,individual,paced,1,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE1,,individual,free,1,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE1,GE0,concurrent,paced,2,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE1,GE0,concurrent,free,2,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE1,GE1,concurrent,paced,2,16,2,SMB signed PUT + storage,isolated-only,design-only,False
+F3.5,SMB3-clear,rx,RAID1,GE1,GE1,concurrent,free,2,16,,SMB signed PUT + storage,isolated-only,design-only,False
+F3.6,SFTP,tx,tmpfs,GE0,,aggregate,paced,1,32,4,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE0,,aggregate,free,1,32,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE0,,individual,paced,1,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE0,,individual,free,1,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE0,GE0,concurrent,free,2,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE0,GE1,concurrent,free,2,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE1,,aggregate,paced,1,32,4,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE1,,aggregate,free,1,32,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE1,,individual,paced,1,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE1,,individual,free,1,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE1,GE0,concurrent,free,2,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,tmpfs,GE1,GE1,concurrent,free,2,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE0,,aggregate,paced,1,32,4,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE0,,aggregate,free,1,32,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE0,,individual,paced,1,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE0,,individual,free,1,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE0,GE0,concurrent,paced,2,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE0,GE0,concurrent,free,2,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE0,GE1,concurrent,paced,2,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE0,GE1,concurrent,free,2,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE1,,aggregate,paced,1,32,4,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE1,,aggregate,free,1,32,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE1,,individual,paced,1,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE1,,individual,free,1,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE1,GE0,concurrent,paced,2,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE1,GE0,concurrent,free,2,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE1,GE1,concurrent,paced,2,16,2,read/write,guest-pipes,design-only,False
+F3.6,SFTP,tx,RAID1,GE1,GE1,concurrent,free,2,16,,read/write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE0,,aggregate,paced,1,32,4,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE0,,aggregate,free,1,32,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE0,,individual,paced,1,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE0,,individual,free,1,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE0,GE0,concurrent,free,2,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE0,GE1,concurrent,free,2,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE1,,aggregate,paced,1,32,4,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE1,,aggregate,free,1,32,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE1,,individual,paced,1,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE1,,individual,free,1,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE1,GE0,concurrent,free,2,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,tmpfs,GE1,GE1,concurrent,free,2,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE0,,aggregate,paced,1,32,4,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE0,,aggregate,free,1,32,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE0,,individual,paced,1,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE0,,individual,free,1,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE0,GE0,concurrent,paced,2,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE0,GE0,concurrent,free,2,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE0,GE1,concurrent,paced,2,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE0,GE1,concurrent,free,2,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE1,,aggregate,paced,1,32,4,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE1,,aggregate,free,1,32,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE1,,individual,paced,1,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE1,,individual,free,1,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE1,GE0,concurrent,paced,2,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE1,GE0,concurrent,free,2,16,,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE1,GE1,concurrent,paced,2,16,2,write,guest-pipes,design-only,False
+F3.6,SFTP,rx,RAID1,GE1,GE1,concurrent,free,2,16,,write,guest-pipes,design-only,False
+F3.7,DLNA,tx,tmpfs,GE0,,aggregate,paced,1,32,4,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE0,,aggregate,free,1,32,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE0,,individual,paced,1,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE0,,individual,free,1,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE0,GE0,concurrent,free,2,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE0,GE1,concurrent,free,2,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE1,,aggregate,paced,1,32,4,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE1,,aggregate,free,1,32,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE1,,individual,paced,1,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE1,,individual,free,1,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE1,GE0,concurrent,free,2,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,tmpfs,GE1,GE1,concurrent,free,2,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE0,,aggregate,paced,1,32,4,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE0,,aggregate,free,1,32,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE0,,individual,paced,1,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE0,,individual,free,1,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE0,GE0,concurrent,paced,2,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE0,GE0,concurrent,free,2,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE0,GE1,concurrent,paced,2,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE0,GE1,concurrent,free,2,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE1,,aggregate,paced,1,32,4,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE1,,aggregate,free,1,32,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE1,,individual,paced,1,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE1,,individual,free,1,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE1,GE0,concurrent,paced,2,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE1,GE0,concurrent,free,2,16,,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE1,GE1,concurrent,paced,2,16,2,sendfile64 Range,historical-guest,design-only,False
+F3.7,DLNA,tx,RAID1,GE1,GE1,concurrent,free,2,16,,sendfile64 Range,historical-guest,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE0,,aggregate,paced,1,32,4,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE0,,aggregate,free,1,32,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE0,,individual,paced,1,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE0,,individual,free,1,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE0,GE0,concurrent,free,2,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE0,GE1,concurrent,free,2,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE1,,aggregate,paced,1,32,4,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE1,,aggregate,free,1,32,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE1,,individual,paced,1,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE1,,individual,free,1,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE1,GE0,concurrent,free,2,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,tmpfs,GE1,GE1,concurrent,free,2,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE0,,aggregate,paced,1,32,4,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE0,,aggregate,free,1,32,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE0,,individual,paced,1,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE0,,individual,free,1,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE0,GE0,concurrent,paced,2,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE0,GE0,concurrent,free,2,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE0,GE1,concurrent,paced,2,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE0,GE1,concurrent,free,2,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE1,,aggregate,paced,1,32,4,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE1,,aggregate,free,1,32,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE1,,individual,paced,1,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE1,,individual,free,1,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE1,GE0,concurrent,paced,2,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE1,GE0,concurrent,free,2,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE1,GE1,concurrent,paced,2,16,2,mmap+socket,source,design-only,False
+F3.8a,rTorrent,tx,RAID1,GE1,GE1,concurrent,free,2,16,,mmap+socket,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE0,,aggregate,paced,1,32,4,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE0,,aggregate,free,1,32,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE0,,individual,paced,1,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE0,,individual,free,1,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE0,GE0,concurrent,free,2,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE0,GE1,concurrent,free,2,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE1,,aggregate,paced,1,32,4,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE1,,aggregate,free,1,32,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE1,,individual,paced,1,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE1,,individual,free,1,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE1,GE0,concurrent,free,2,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,tmpfs,GE1,GE1,concurrent,free,2,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE0,,aggregate,paced,1,32,4,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE0,,aggregate,free,1,32,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE0,,individual,paced,1,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE0,,individual,free,1,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE0,GE0,concurrent,paced,2,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE0,GE0,concurrent,free,2,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE0,GE1,concurrent,paced,2,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE0,GE1,concurrent,free,2,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE1,,aggregate,paced,1,32,4,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE1,,aggregate,free,1,32,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE1,,individual,paced,1,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE1,,individual,free,1,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE1,GE0,concurrent,paced,2,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE1,GE0,concurrent,free,2,16,,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE1,GE1,concurrent,paced,2,16,2,recv + mapped piece + hash,source,design-only,False
+F3.8a,rTorrent,rx,RAID1,GE1,GE1,concurrent,free,2,16,,recv + mapped piece + hash,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE0,,aggregate,paced,1,32,4,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE0,,aggregate,free,1,32,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE0,,individual,paced,1,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE0,,individual,free,1,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE0,GE0,concurrent,free,2,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE0,GE1,concurrent,free,2,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE1,,aggregate,paced,1,32,4,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE1,,aggregate,free,1,32,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE1,,individual,paced,1,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE1,,individual,free,1,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE1,GE0,concurrent,free,2,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,tmpfs,GE1,GE1,concurrent,free,2,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE0,,aggregate,paced,1,32,4,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE0,,aggregate,free,1,32,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE0,,individual,paced,1,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE0,,individual,free,1,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE0,GE0,concurrent,paced,2,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE0,GE0,concurrent,free,2,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE0,GE1,concurrent,paced,2,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE0,GE1,concurrent,free,2,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE1,,aggregate,paced,1,32,4,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE1,,aggregate,free,1,32,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE1,,individual,paced,1,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE1,,individual,free,1,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE1,GE0,concurrent,paced,2,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE1,GE0,concurrent,free,2,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE1,GE1,concurrent,paced,2,16,2,Asio+socket,source,design-only,False
+F3.8b,aMule,tx,RAID1,GE1,GE1,concurrent,free,2,16,,Asio+socket,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE0,,aggregate,paced,1,32,4,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE0,,aggregate,free,1,32,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE0,,individual,paced,1,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE0,,individual,free,1,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE0,GE0,concurrent,paced,2,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE0,GE0,concurrent,free,2,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE0,GE1,concurrent,paced,2,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE0,GE1,concurrent,free,2,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE1,,aggregate,paced,1,32,4,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE1,,aggregate,free,1,32,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE1,,individual,paced,1,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE1,,individual,free,1,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE1,GE0,concurrent,paced,2,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE1,GE0,concurrent,free,2,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE1,GE1,concurrent,paced,2,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,tmpfs,GE1,GE1,concurrent,free,2,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE0,,aggregate,paced,1,32,4,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE0,,aggregate,free,1,32,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE0,,individual,paced,1,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE0,,individual,free,1,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE0,GE0,concurrent,paced,2,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE0,GE0,concurrent,free,2,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE0,GE1,concurrent,paced,2,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE0,GE1,concurrent,free,2,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE1,,aggregate,paced,1,32,4,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE1,,aggregate,free,1,32,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE1,,individual,paced,1,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE1,,individual,free,1,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE1,GE0,concurrent,paced,2,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE1,GE0,concurrent,free,2,16,,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE1,GE1,concurrent,paced,2,16,2,Asio receive + verification + publish,source,design-only,False
+F3.8b,aMule,rx,RAID1,GE1,GE1,concurrent,free,2,16,,Asio receive + verification + publish,source,design-only,False

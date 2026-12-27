@@ -1,0 +1,52 @@
+{
+  "attachments": {
+    "matrix.csv": "740a6b353096d656260b0993f61f5b2766d5e1efe2a2cec8969a2ea2201244a5",
+    "paths.json": "a6b5860d13668d0b38983d959ac6648e651e2dbefaa40e348f71a8a867d6d94b",
+    "storage.json": "faf387bfa23dc47aa94bd8513670af95e6610af518d76f1e84e70e2d2349b32e",
+    "study.json": "f4b0f92432facac22863912415d66556c44474edf9ac4210a5133b61f9afce98"
+  },
+  "campaign": "ETH-06 F3/F4/F6, lotto 88",
+  "code": "2cefd307e4a21e95c5485bb68eda9430a727d519",
+  "fit_allowed": false,
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "origin": "Development only. QEMU user on host Linux 7.0.0-56, historical guest/H3 and hypothetical timing kept separate.",
+  "physical_run": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 with wiki evidence, python3 -B -m eth06.f6_protocols",
+    "python3 -B -m eth06.f6_io",
+    "python3 -B -m unittest eth06.test_f6_protocols",
+    "New observation with lab QEMU set: python3 -B -m eth06.f6_paths ROOT P4_EXT4 NEW",
+    "python3 -B -m eth06.f6_paths reduce NEW MEDIA_TRACE. Raw hashes vary."
+  ],
+  "sources": {
+    "private_run_sha256": "089b2f26d86c20e41ed9ac10913e336439fe304ac2e2ae44ef5929982ad495e7",
+    "protocols": {
+      "balance84-v1/obiettivi.csv": "890209463bba50b569cae526071c716f921369a142b27f2349cd352e0a370202",
+      "f6-86-v1/napi.json": "e204d3bc84c3f65cf7cc29d6297c3d8c1cadcae5a8ec6ca2ab49e6991122d1b9",
+      "mixed84-v1/mixed.json": "6ca63bad6e633b9505535f49888e79b75a6e7c6f5e11e5e294dd875aa215e0be",
+      "operational-v1/http.json": "e82c14e54c15c0eab671e5a56f5703948fe94aa6ee61a05105cc5b6a2e2b7508",
+      "operational-v1/https.json": "9cd383b17baecd699e445031166bb0dc742f8a35ec3713bc89be96493f27aa38",
+      "paths-88-v1/paths.json": "a6b5860d13668d0b38983d959ac6648e651e2dbefaa40e348f71a8a867d6d94b",
+      "s1-87-v1/layouts.json": "1be8de714c88462aeda5298e789718ca9d25201abb8286bf6172533f61a01e4c",
+      "turn83-v1/amule.json": "3a31449d8c019c42f124e5d7295f12695844b124bc456e0c8c84ecd45e423c8c",
+      "turn83-v1/decode.json": "27adb1c363e73f2b81fddd7bf0b58a60f8c1eef67064425e17955f26de117342",
+      "turn83-v1/dual.json": "bb7037f9b597ad09cac4d0e6b7abfc1883a28f02b980494ed5391f2519d5b17a",
+      "turn83-v1/protocol.json": "b02e7f60358a51091c91921d9a9ef6545b886f62fc600b7f16c542a95d12e396",
+      "turn83-v1/rtorrent.json": "39ec6662f6295226b654fad2d6ef02bd6d0af02d4520a658fa8be76cca595614",
+      "turn83-v1/sign.json": "b61ac4dac368563eccd0b8db39327fe261cfdf4f656574e3ca82bbb29750f673"
+    },
+    "qemu_user_sha256": "fb33bdb2d95dcbe87c958c98edba56ff3370fac56b9d9555d1c7c09ca60e130c",
+    "qk01": {
+      "core-v1/members.json.gz": "3eda9786a4b5d54cb33987d22290ba2ceb6a5927e7793d938d3a5c94fabd684f",
+      "core-v1/results.json": "a31d714fa8766d91102cfea37a93bbd4861de3286355458cb5de58037c38eca9",
+      "net-v1/geometry.json.gz": "1598fbd70f95950c765576254dedee77d0e19f19e7601a87023a6efc5c470f81"
+    },
+    "reference": "b654f3035ebda34740b6be807292eccdad1e1795",
+    "traces": "Original SHA256 per file in paths.json. Private QEMU logs, historical ReadyMedia trace and P4 inputs required for extraction."
+  },
+  "topic": "eth06",
+  "transform": "Restrict file transfers to matching descriptors after file open and before close. Keep return values and independent byte checks. Recompute paired intervals, no change to 38 IDs. Matrix is a design, not completed trials. Storage counterfactual removes only member events.",
+  "units": "B, MiB, ns. Gaps and elapsed time within a clock. CPU from simulated scenarios only for new contrasts.",
+  "version": "paths-88-v1"
+}

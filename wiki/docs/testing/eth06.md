@@ -14,6 +14,10 @@
 
 La [graduatoria motivata](eth06-f6.md) propone 1 MiB come primo limite di lettura da qualificare. Confronta 960 e 1.920 KiB con i tagli binari sullo stesso oggetto. La verifica del blocco 189 distingue la reazione del ricevitore al duplicato dalla programmazione della sonda del mittente. Il turno 85 conserva il proprio esito di validazione.
 
+Il [lotto 88](eth06-f6.md#quali-servizi-evitano-il-passaggio-del-file-in-spazio-utente) confronta nove servizi nei 38 obiettivi esistenti. Raccoglie le chiamate dei binari ARM, i riscontri storici su copie e concorrenza e le sensibilità simulate del core con due interfacce e storage.
+
+- **Percorsi e confronti** · [SHA256SUMS.txt](evidence/eth06/paths-88-v1/SHA256SUMS.txt) · [manifest.json](evidence/eth06/paths-88-v1/manifest.json) · [matrix.csv](evidence/eth06/paths-88-v1/matrix.csv) · [paths.json](evidence/eth06/paths-88-v1/paths.json) · [storage.json](evidence/eth06/paths-88-v1/storage.json) · [study.json](evidence/eth06/paths-88-v1/study.json)
+
 Il [lotto 87](eth06-f6.md#quale-lotto-interno-conviene-a-s1-direct) confronta la geometria inversa con READ standard, separa raccolta Samba, costo AF_ALG e TDMA e mantiene fra gli obiettivi gli [arresti del trasferimento da 4 GB](eth06-f6.md#come-verificare-gli-arresti-della-copia-windows-da-4-gb). Risultati offline, nessuna selezione definitiva.
 
 - **S1 e integrità** · [arm.csv](evidence/eth06/s1-87-v1/arm.csv) · [ops.csv](evidence/eth06/s1-87-v1/ops.csv) · [arm-faults.csv](evidence/eth06/s1-87-v1/arm-faults.csv) · [ops-faults.csv](evidence/eth06/s1-87-v1/ops-faults.csv) · [pressure.csv](evidence/eth06/s1-87-v1/pressure.csv)

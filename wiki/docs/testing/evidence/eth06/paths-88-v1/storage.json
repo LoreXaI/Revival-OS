@@ -1,0 +1,223 @@
+{
+  "fit_allowed": false,
+  "frames": 9317,
+  "inputs": {
+    "core-v1/members.json.gz": "3eda9786a4b5d54cb33987d22290ba2ceb6a5927e7793d938d3a5c94fabd684f",
+    "core-v1/results.json": "a31d714fa8766d91102cfea37a93bbd4861de3286355458cb5de58037c38eca9",
+    "net-v1/geometry.json.gz": "1598fbd70f95950c765576254dedee77d0e19f19e7601a87023a6efc5c470f81"
+  },
+  "limits": [
+    "QK-01 RAID1 open loop, same emissions and scheduler probes in GET intervals.",
+    "Suppress member events only. Not a tmpfs execution or throughput prediction.",
+    "Horizon after GETs differs. No comparison of whole-run CPU fractions."
+  ],
+  "member_ops": 3404,
+  "results": [
+    {
+      "alignment": "early",
+      "no_io": {
+        "max_ns": 5253922,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 4314300,
+        "p99_ns": 4705283,
+        "positive": 399,
+        "sum_ns": 555871134
+      },
+      "paired_ns": {
+        "max_ns": 4554105,
+        "min_ns": -4671469,
+        "n": 453,
+        "negative": 81,
+        "p95_ns": 563210,
+        "p99_ns": 762749,
+        "positive": 134,
+        "sum_ns": 5740872
+      },
+      "provider": "software",
+      "with_io": {
+        "max_ns": 5253922,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 4343795,
+        "p99_ns": 4705283,
+        "positive": 401,
+        "sum_ns": 561612006
+      }
+    },
+    {
+      "alignment": "early",
+      "no_io": {
+        "max_ns": 886341,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 273050,
+        "p99_ns": 559370,
+        "positive": 125,
+        "sum_ns": 21046254
+      },
+      "paired_ns": {
+        "max_ns": 657313,
+        "min_ns": -886341,
+        "n": 453,
+        "negative": 52,
+        "p95_ns": 169500,
+        "p99_ns": 370008,
+        "positive": 69,
+        "sum_ns": 1699336
+      },
+      "provider": "cesa",
+      "with_io": {
+        "max_ns": 883948,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 263943,
+        "p99_ns": 442896,
+        "positive": 139,
+        "sum_ns": 22745590
+      }
+    },
+    {
+      "alignment": "center",
+      "no_io": {
+        "max_ns": 5562360,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 4204827,
+        "p99_ns": 4833273,
+        "positive": 396,
+        "sum_ns": 545996130
+      },
+      "paired_ns": {
+        "max_ns": 4087343,
+        "min_ns": -4637771,
+        "n": 453,
+        "negative": 101,
+        "p95_ns": 494637,
+        "p99_ns": 962663,
+        "positive": 117,
+        "sum_ns": 1087999
+      },
+      "provider": "software",
+      "with_io": {
+        "max_ns": 5562360,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 4254918,
+        "p99_ns": 4655397,
+        "positive": 399,
+        "sum_ns": 547084129
+      }
+    },
+    {
+      "alignment": "center",
+      "no_io": {
+        "max_ns": 899715,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 255372,
+        "p99_ns": 607742,
+        "positive": 132,
+        "sum_ns": 22985112
+      },
+      "paired_ns": {
+        "max_ns": 702726,
+        "min_ns": -578526,
+        "n": 453,
+        "negative": 52,
+        "p95_ns": 191892,
+        "p99_ns": 301542,
+        "positive": 61,
+        "sum_ns": 2846979
+      },
+      "provider": "cesa",
+      "with_io": {
+        "max_ns": 899715,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 258189,
+        "p99_ns": 678249,
+        "positive": 147,
+        "sum_ns": 25832091
+      }
+    },
+    {
+      "alignment": "late",
+      "no_io": {
+        "max_ns": 5069256,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 4298128,
+        "p99_ns": 4795224,
+        "positive": 388,
+        "sum_ns": 554348370
+      },
+      "paired_ns": {
+        "max_ns": 3363581,
+        "min_ns": -4475213,
+        "n": 453,
+        "negative": 88,
+        "p95_ns": 646597,
+        "p99_ns": 1198583,
+        "positive": 127,
+        "sum_ns": -116995
+      },
+      "provider": "software",
+      "with_io": {
+        "max_ns": 5295591,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 4254955,
+        "p99_ns": 4761056,
+        "positive": 395,
+        "sum_ns": 554231375
+      }
+    },
+    {
+      "alignment": "late",
+      "no_io": {
+        "max_ns": 811989,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 289932,
+        "p99_ns": 666236,
+        "positive": 144,
+        "sum_ns": 26740733
+      },
+      "paired_ns": {
+        "max_ns": 632932,
+        "min_ns": -671797,
+        "n": 453,
+        "negative": 50,
+        "p95_ns": 180064,
+        "p99_ns": 263944,
+        "positive": 58,
+        "sum_ns": -10481
+      },
+      "provider": "cesa",
+      "with_io": {
+        "max_ns": 816555,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 278438,
+        "p99_ns": 632932,
+        "positive": 155,
+        "sum_ns": 26730252
+      }
+    }
+  ],
+  "schema": "eth06-apps-io-v1",
+  "source_kind": "scenario"
+}
