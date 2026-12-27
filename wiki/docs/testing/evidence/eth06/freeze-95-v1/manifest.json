@@ -1,0 +1,28 @@
+{
+  "attachments": {
+    "commitment.json": "15b39b09abda853cf4930304d099dd4be9f172c9bfee4ba3fd6bd415c6f0b326"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "e7a1a57776fe33c532b51ac280a510a0c473539f",
+  "conditions": "TS-419P+ 91 R4/P4 simulation. Same intended boot as 94, locked plan-95-v1. No hardware observation or permission.",
+  "limits": "Conditional service proxies. No tuning on 94 validation. Position and order are confounded. Private numeric results and replay pending handoff by B.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m unittest eth06.test_score95 eth06.test_supplement95 and verify the input hashes against the listed evidence files.",
+    "After handoff, check private SHA256SUMS. Set E to the ETH-06 evidence directory and PYTHONPATH to qk01 at the source revision. In the private archive run python3 -B batch.py with a fresh output filename and compare to simulations.json. Verify freeze.py using the original boot proof under the ETH-06 laboratory root L.",
+    "Use score95.project on verified supplement95 outputs and score95.score against forecast_sha256 with the pinned boot proof. Preserve separately excluded or missing rows."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f5_84/ethernet.py": "3dc8ebf8d26082ca2b10fd88deed343eb74b0de5e26f4ec1a5946ed6c42143d9",
+    "tools/kirkwood-sim/qk01/eth06/f6_cal89.py": "e09bff746b620d4616eb347441798477c95785b0a38b9824006ecc2b920edac9",
+    "tools/kirkwood-sim/qk01/eth06/f6_factor.py": "d4ff900620b9d9b3745f0e0ec2e444cfd3dcda8a47a9d6e06322919cb98dceab",
+    "tools/kirkwood-sim/qk01/eth06/f6_layout.py": "877ecfa4d91ece54144734601c7c4a95ec67ab21dbdea427c70efbd6fa961fc9",
+    "tools/kirkwood-sim/qk01/eth06/ports.py": "7d30bf99e73e95423f619059dac2c7e34331e2ac70098c1b577e21f46a528fb0",
+    "tools/kirkwood-sim/qk01/eth06/score95.py": "3ba6af12e8cdda3d249faab7026ad50b9885d532e3260af1dd3b4cc309fa7b51",
+    "tools/kirkwood-sim/qk01/eth06/supplement95.py": "b72dec134bebd032fb6f1cacc4843b6707e2c599bc8b3f0a62c1831784689fa7",
+    "tools/kirkwood-sim/qk01/eth06/test_score95.py": "c79f779e7042e96bac6d48c53bcfeb5a221a2cddd0a61a768a34ca35e5418cfb"
+  },
+  "topic": "eth06",
+  "units": "ns, MiB/s, counts, CPU contrasts in ms, SHA-256",
+  "version": "freeze-95-v1"
+}

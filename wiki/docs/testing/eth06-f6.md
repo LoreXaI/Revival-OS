@@ -198,6 +198,16 @@ Per ogni metrica si confrontano separatamente i quattro valori di ogni carico. I
 
 Una sola osservazione per cella lascia confusi ordine e variabilità. I [due GET precedenti](evidence/eth06/live-92-v1/physical.json) a pari impostazioni hanno dato pause massime di 112,751 e 307,429 ms. Differenze piccole o una sola riduzione delle ritrasmissioni non giustificano l’integrazione. Il criterio applicativo richiede integrità, progresso sotto concorrenza, coerenza dei contrasti e assenza di peggioramenti rilevanti agli altri servizi. I costi degli osservatori spenti e il riscaldamento preventivo dei ring non sono isolati. Ogni modifica ammessa richiederà ancora una build senza selettori e la sua regressione.
 
+### Come verificare le previsioni delle dodici finestre?
+
+**Il lotto 95 ha una previsione per ogni riga del [piano](evidence/eth06/plan-95-v1/rows.json), fissata prima delle osservazioni.** B riceve le sole impronte. I valori e il programma di simulazione restano nel deposito privato di A fino alla consegna del lotto. Il [vincolo di verifica](evidence/eth06/freeze-95-v1/commitment.json) lega le previsioni al piano, alla prova di avvio e al codice di confronto. L’avvio è lo stesso del turno 94. Lo scopo è una verifica prospettica su nuovi carichi. La validazione precedente rimane separata e invariata.
+
+Il replay usa un solo core e il bus condiviso, con traffico nelle due direzioni su GE1 nel misto. Riproduce dosi, ordine, selettori e dipendenze fra RX, READ SMB e HTTPS. Per ogni posizione esegue un caso primario e cinque sensibilità ai costi, alla cadenza degli ACK e al servizio Samba. Due esecuzioni complete producono file identici. Le ipotesi sulle attese usano riferimenti storici [SMB](evidence/eth06/live-92-v1/physical.json) e [HTTPS](evidence/eth06/mixed84-v1/mixed.json). Restano approssimati cifratura, consegne, ordine dei task e sincronizzazione fra host. Le sensibilità non hanno valore di intervalli di confidenza.
+
+Dopo il sigillo di B, verificare gli hash e usare `eth06.score95` da QK-01. Per ogni finestra ammessa riportare osservato meno previsto ed errore assoluto su tempi, throughput e progressi. Nei blocchi completi confrontare i sei contrasti anche con la previsione di effetto nullo. Per la CPU valutare solo differenze, tenendo distinta la durata NAPI simulata dal tempo softirq complessivo. Nel misto usare i bordi RX per il sistema. Per un’esclusione conservare motivazione e lacuna, senza calcolare il fattoriale incompleto. Ritrasmissioni, dinieghi reali, costi assoluti dei processi e stalli esterni al modello restano misure da acquisire. Nessun adattamento dei coefficienti o scelta del caso più favorevole dopo aver visto i risultati.
+
+[SHA256SUMS.txt](evidence/eth06/freeze-95-v1/SHA256SUMS.txt) · [commitment.json](evidence/eth06/freeze-95-v1/commitment.json) · [manifest.json](evidence/eth06/freeze-95-v1/manifest.json)
+
 ### Quali verifiche restano possibili dopo H3?
 
 | Area | Copertura e limite |
