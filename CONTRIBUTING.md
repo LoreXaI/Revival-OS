@@ -29,6 +29,6 @@ For editorial changes check accuracy, links and rendering. For behavior changes 
 | `main` | Reviewed integration. Use the latest stable firmware release tag for production sources. |
 | `maintenance/1.90` | Fixes for the stable firmware, starting at `v1.90`. Apply relevant fixes forward to the candidate and main. |
 | `candidate/1.91` | Stabilization and evidence for the 1.91 series. Each published preview gets its own immutable tag. |
-| `feature/manager-workload` | Follow-up desktop work on activity reporting and package review. The initial implementation is already in the candidate. |
+| `experimental/kirkwood-sim` | Simulator, QK-01 ARM926 bridge, datasets, hardware evidence and diagnostic tools. |
 
 External contributions still use forks and supervised review. Mention the intended line in the PR. Only the integrator publishes release tags. Firmware and Manager versions advance independently. A branch push grants no TUF authorization. Keep provisioned images, signing material and raw device records outside Git.

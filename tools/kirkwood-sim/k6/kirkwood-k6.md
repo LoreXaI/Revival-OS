@@ -15,6 +15,6 @@ Tutto il risparmio teorico trovato nella griglia si ottiene già variando il sol
 ## Materiali riproducibili
 
 - [Protocollo, comandi e consegna A6](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-sim/tools/kirkwood-sim/k6)
-- [ML-01 e diagnosi](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-policy/tools/kirkwood-policy/diagnosis)
-- [ML-02, griglia e vincoli](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-policy/tools/kirkwood-policy/ml02)
+- [ML-01 e diagnosi](https://github.com/LoreXaI/Revival-OS/tree/5bfeb84e1419a6cafd056df096acfec58e2bac1d/tools/kirkwood-policy/diagnosis)
+- [ML-02, griglia e vincoli](https://github.com/LoreXaI/Revival-OS/tree/5bfeb84e1419a6cafd056df096acfec58e2bac1d/tools/kirkwood-policy/ml02)
 - [SATA-06 e recupero isolato del controller](https://github.com/LoreXaI/Revival-OS/tree/e59c357c24b91d59f337e7b0a034f603fa247321/docs/evidence/v1.91-rc1/sata-mv/k6)
