@@ -32,6 +32,15 @@ Il [quintetto fisico](evidence/eth06/physical-94-v1/extras.json) prosegue il [co
 
 **IOV120 a 1 MiB con una READ in volo dà il minor intervallo massimo.** Supera i due Direct120 precedenti a pari profondità di 0,242 e 0,815 MiB/s. La CPU del worker cambia di +30 e −10 ms a risoluzione di 10 ms. I due riferimenti hanno 0 e 526 ritrasmissioni NAS. Una sola esposizione per variante e riferimenti separati impediscono di attribuire il vantaggio al DSO o al provider crittografico. Il limite di 1 MiB da solo permette 16 READ in volo con questo client. Il picco di throughput coincide con intervalli fra consegne fino a 304 ms. Le pause di oltre un secondo sono possibili anche con zero ritrasmissioni in entrambi i versi.
 
+**Continuità nei dodici GET ammessi.** Per riprodurre il conteggio unire `admitted` di [physical.json](evidence/eth06/live-92-v1/physical.json), `rows` di [extras.json](evidence/eth06/physical-94-v1/extras.json) e `windows` di [igb.json](evidence/eth06/physical-94-v1/igb.json). Verificare 12 ID e 12 impronte di traccia distinti. Raggruppare per `cap_B` e contare i delta di `delivery_ns` da almeno 500 ms, includendo il tempo fino alla prima consegna.
+
+| Limite READ | GET con almeno un intervallo ≥ 500 ms | Intervalli ≥ 500 ms | Estremi dei massimi fra consegne, esclusa la prima |
+|---|---:|---:|---:|
+| 1 MiB | 0 su 8 | 0 | 91,376–307,429 ms |
+| 8 MiB | 4 su 4 | 21 | 666,660–1.559,463 ms |
+
+Il segnale di continuità a 1 MiB attraversa più configurazioni. Contare le finestre descrive la copertura, senza attribuire loro il peso di repliche a parità di client, DSO e osservatore. Nei due confronti Direct120 QD1 a ordine invertito il throughput varia di −0,402 e +2,098 MiB/s e la CPU globale occupata nell'intervallo più ampio varia di +470 e −1.210 ms. Resta da dimostrare la tenuta sotto concorrenza e sulla copia lunga. La configurazione in produzione resta invariata.
+
 ### Quali eventi si vedono sul ricevitore?
 
 La [terna indipendente dal quintetto](evidence/eth06/physical-94-v1/igb.json) usa Direct120, 1 MiB, QD1, stessa dose e digest. Sul Ryzen Linux 7.0.0-56-generic con igb, i sei inventari degli offload ai bordi coincidono. GRO rimane attivo. Solo nella finestra centrale due tracepoint registrano i metadati del socket fra proxy e NAS, all'ingresso di GRO software e alla trasmissione dal PC. I 38.258 record includono 35.630 RX e 2.628 TX. Nessuno scarto della sonda, 35.553 eventi dati dal NAS, massimo 1.448 byte per evento, nessuna finestra zero.
