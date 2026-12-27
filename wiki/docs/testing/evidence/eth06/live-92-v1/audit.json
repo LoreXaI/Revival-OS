@@ -1,0 +1,7422 @@
+{
+  "cases": [
+    {
+      "ack_ns": 42901624,
+      "acks_before_end": [],
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 0,
+        "data_segs_out": 42,
+        "dsack_dups": 0,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": null,
+      "first_tail_to_ack_ns": 38107871,
+      "hold_actual_ns": 0,
+      "hold_ns": 0,
+      "immediate": false,
+      "index": 1,
+      "phase": "OFF1",
+      "prefix_B": 5792,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 1,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 41,
+      "srtt_us": 901,
+      "transcript": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 19780,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 33970,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 48500,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 59110,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 72800,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 83781,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 93841,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 106101,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 116351,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 125211,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 136191,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 146701,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 158861,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 175472,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 191432,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 212812,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 229052,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 242352,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 24,
+          "ns": 252382,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 261682,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 273823,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 16,
+          "ns": 283613,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 292583,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 304123,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 313853,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 324093,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 333423,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 342533,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 353753,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 362674,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 371174,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 382544,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 392424,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 403444,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 412154,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 422454,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 440714,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 450285,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 24,
+          "ns": 461085,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 24,
+          "ns": 469985,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 4793753,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 5
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 42901624,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "warmup_ns": 140586544
+    },
+    {
+      "ack_ns": 1293164,
+      "acks_before_end": [
+        28960,
+        39096
+      ],
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 0,
+        "data_segs_out": 42,
+        "dsack_dups": 0,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": null,
+      "first_tail_to_ack_ns": 877240,
+      "hold_actual_ns": 0,
+      "hold_ns": 0,
+      "immediate": true,
+      "index": 2,
+      "phase": "OFF1",
+      "prefix_B": 5792,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 42,
+      "srtt_us": 932,
+      "transcript": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 16610,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 30910,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 43690,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 52500,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 63640,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 74741,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 83861,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 95491,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 105161,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 116021,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 124631,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 133331,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 143511,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 152091,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 162402,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 172792,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 182052,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 192692,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 202272,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 211122,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 222602,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 24,
+          "ns": 232472,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 245522,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 254803,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 263443,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 274463,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 282983,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 293043,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 301603,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 309773,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 320183,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 328683,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 337043,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 347194,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 356214,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 368584,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 377974,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 386374,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 396354,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 24,
+          "ns": 404834,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 415924,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 1
+        },
+        {
+          "ack": 28960,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 429325,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 39096,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 663407,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 1293164,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 1
+        }
+      ],
+      "warmup_ns": 133473185
+    },
+    {
+      "ack_ns": 186982,
+      "acks_before_end": [],
+      "delta": {
+        "bytes_acked": 376,
+        "bytes_retrans": 0,
+        "data_segs_out": 1,
+        "dsack_dups": 0,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": null,
+      "first_tail_to_ack_ns": 186982,
+      "hold_actual_ns": 0,
+      "hold_ns": 0,
+      "immediate": true,
+      "index": 3,
+      "phase": "OFF1",
+      "prefix_B": 65160,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 1,
+      "srtt_us": 1003,
+      "transcript": [
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 186982,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "warmup_ns": 134405695
+    },
+    {
+      "ack_ns": 6063897,
+      "acks_before_end": [
+        28960
+      ],
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 376,
+        "data_segs_out": 43,
+        "dsack_dups": 1,
+        "total_retrans": 1,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": 510696,
+      "first_tail_to_ack_ns": 5645633,
+      "hold_actual_ns": 19580086,
+      "hold_ns": 18000000,
+      "immediate": false,
+      "index": 4,
+      "phase": "OFF1",
+      "prefix_B": 5792,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 42,
+      "srtt_us": 1029,
+      "transcript": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 17510,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 29380,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 43300,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 53820,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 63651,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 74641,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 84441,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 95341,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 105091,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 114141,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 125031,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 133751,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 144631,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 155722,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 165002,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 175862,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 185042,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 193822,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 204312,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 212932,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 223372,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 16,
+          "ns": 232092,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 24,
+          "ns": 240953,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 250773,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 259553,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 269763,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 278463,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 286383,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 296763,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 305503,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 314183,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 328553,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 338544,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 349114,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 358164,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 367224,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 378224,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 386934,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 395874,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 24,
+          "ns": 406614,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 418264,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 28960,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 598456,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 5553201,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 376,
+          "seq": 65160,
+          "ts_delta": 6
+        },
+        {
+          "ack": 65536,
+          "dsack": true,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 6063897,
+          "options": [
+            1,
+            1,
+            8,
+            1,
+            1,
+            5
+          ],
+          "sacks": [
+            [
+              65160,
+              65536
+            ]
+          ],
+          "ts_delta": 5
+        }
+      ],
+      "warmup_ns": 134350105
+    },
+    {
+      "ack_ns": 4972965,
+      "acks_before_end": [],
+      "arm_to_fire_ns": 4781513,
+      "arms": 49,
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 376,
+        "data_segs_out": 43,
+        "dsack_dups": 1,
+        "total_retrans": 1,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": 211792,
+      "fires": 1,
+      "first_tail_to_ack_ns": 4547300,
+      "hold_actual_ns": 0,
+      "hold_ns": 0,
+      "immediate": false,
+      "index": 5,
+      "phase": "ON",
+      "prefix_B": 5792,
+      "rearms": 23,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 42,
+      "srtt_us": 988,
+      "tail_arm": {
+        "accepted": true,
+        "armed": true,
+        "ca": 0,
+        "cwnd": 47,
+        "deadline_changed": true,
+        "event": "schedule_exit",
+        "expires_tick": 138,
+        "expiry_delta_ticks": 4,
+        "lost": 0,
+        "mss": 1448,
+        "ns": -42910,
+        "nxt": 65536,
+        "packets": 42,
+        "pending": 5,
+        "rearm": false,
+        "retrans": 0,
+        "rto": 201,
+        "sacked": 0,
+        "srtt_us": 988.625,
+        "ssthresh": 42,
+        "tick": 134,
+        "tlp_retrans": false,
+        "una": 5792,
+        "wnd": 747008
+      },
+      "timeline": [
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 328,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7833946,
+          "nxt": 5792,
+          "packets": 4,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1083.125,
+          "ssthresh": 42,
+          "tick": 126,
+          "tlp_retrans": false,
+          "una": 0,
+          "wnd": 735424
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 131,
+          "expiry_delta_ticks": 5,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7832506,
+          "nxt": 5792,
+          "packets": 4,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1083.125,
+          "ssthresh": 42,
+          "tick": 126,
+          "tlp_retrans": false,
+          "una": 0,
+          "wnd": 735424
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 131,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7517742,
+          "nxt": 5792,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 988.625,
+          "ssthresh": 42,
+          "tick": 126,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_exit",
+          "expires_tick": 131,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7516892,
+          "nxt": 5792,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 988.625,
+          "ssthresh": 42,
+          "tick": 126,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 335,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -53160,
+          "nxt": 65160,
+          "packets": 41,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 988.625,
+          "ssthresh": 42,
+          "tick": 134,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 138,
+          "expiry_delta_ticks": 4,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -51850,
+          "nxt": 65160,
+          "packets": 41,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 988.625,
+          "ssthresh": 42,
+          "tick": 134,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 335,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -43920,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 988.625,
+          "ssthresh": 42,
+          "tick": 134,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 138,
+          "expiry_delta_ticks": 4,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -42910,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 988.625,
+          "ssthresh": 42,
+          "tick": 134,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "probe_enter",
+          "expires_tick": 138,
+          "lost": 0,
+          "mss": 1448,
+          "new_B": 0,
+          "ns": 4738603,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 5,
+          "retrans": 0,
+          "retransmit_B": 376,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 988.625,
+          "ssthresh": 42,
+          "tick": 139,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "end": 65536,
+          "err": 0,
+          "event": "retransmit",
+          "expires_tick": 138,
+          "in_probe": true,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 4748243,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "seq": 65160,
+          "srtt_us": 988.625,
+          "ssthresh": 42,
+          "tick": 139,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "probe_exit",
+          "expires_tick": 340,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 4749913,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 988.625,
+          "ssthresh": 42,
+          "tick": 139,
+          "tlp_retrans": true,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 340,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 4998226,
+          "nxt": 65536,
+          "packets": 0,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1490.125,
+          "ssthresh": 42,
+          "tick": 139,
+          "tlp_retrans": true,
+          "una": 65536,
+          "wnd": 698400
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_exit",
+          "expires_tick": 340,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 4999266,
+          "nxt": 65536,
+          "packets": 0,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1490.125,
+          "ssthresh": 42,
+          "tick": 139,
+          "tlp_retrans": true,
+          "una": 65536,
+          "wnd": 698400
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 379,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 43075626,
+          "nxt": 65537,
+          "packets": 1,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1490.125,
+          "ssthresh": 42,
+          "tick": 177,
+          "tlp_retrans": true,
+          "una": 65536,
+          "wnd": 747008
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": false,
+          "event": "schedule_exit",
+          "expires_tick": 379,
+          "expiry_delta_ticks": 202,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 43076876,
+          "nxt": 65537,
+          "packets": 1,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1490.125,
+          "ssthresh": 42,
+          "tick": 177,
+          "tlp_retrans": true,
+          "una": 65536,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 379,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 43298459,
+          "nxt": 65537,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1332.375,
+          "ssthresh": 42,
+          "tick": 177,
+          "tlp_retrans": true,
+          "una": 65537,
+          "wnd": 747008
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_exit",
+          "expires_tick": 379,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 43299489,
+          "nxt": 65537,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1332.375,
+          "ssthresh": 42,
+          "tick": 177,
+          "tlp_retrans": true,
+          "una": 65537,
+          "wnd": 747008
+        }
+      ],
+      "transcript": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 21411,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 33951,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 52281,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 63451,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 74601,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 87971,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 98162,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 109802,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 119102,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 131162,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 141812,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 150392,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 160442,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 170132,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 178522,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 189763,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 198973,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 207963,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 218743,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 226913,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 237223,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 24,
+          "ns": 246073,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 254873,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 265763,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 274253,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 284704,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 293734,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 302434,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 313154,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 324274,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 332964,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 343654,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 353214,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 363884,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 372775,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 380815,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 390915,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 399615,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 409545,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 24,
+          "ns": 417645,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 425665,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 4761173,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 376,
+          "seq": 65160,
+          "ts_delta": 5
+        },
+        {
+          "ack": 65536,
+          "dsack": true,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 4972965,
+          "options": [
+            1,
+            1,
+            8,
+            1,
+            1,
+            5
+          ],
+          "sacks": [
+            [
+              65160,
+              65536
+            ]
+          ],
+          "ts_delta": 0
+        }
+      ],
+      "verified": {
+        "rx": {
+          "count": 37,
+          "gso_multi": 0,
+          "max_span_ns": 17791
+        },
+        "tx": {
+          "count": 418,
+          "gso_multi": 0,
+          "max_span_ns": 508926
+        }
+      },
+      "warmup_ns": 133280182
+    },
+    {
+      "ack_ns": 1231444,
+      "acks_before_end": [],
+      "arm_to_fire_ns": null,
+      "arms": 49,
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 0,
+        "data_segs_out": 42,
+        "dsack_dups": 0,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": null,
+      "fires": 0,
+      "first_tail_to_ack_ns": 598367,
+      "hold_actual_ns": 0,
+      "hold_ns": 0,
+      "immediate": true,
+      "index": 6,
+      "phase": "ON",
+      "prefix_B": 5792,
+      "rearms": 21,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 42,
+      "srtt_us": 1005,
+      "tail_arm": {
+        "accepted": true,
+        "armed": true,
+        "ca": 0,
+        "cwnd": 49,
+        "deadline_changed": true,
+        "event": "schedule_exit",
+        "expires_tick": 140,
+        "expiry_delta_ticks": 5,
+        "lost": 0,
+        "mss": 1448,
+        "ns": -35460,
+        "nxt": 65536,
+        "packets": 42,
+        "pending": 5,
+        "rearm": false,
+        "retrans": 0,
+        "rto": 202,
+        "sacked": 0,
+        "srtt_us": 1005.375,
+        "ssthresh": 37,
+        "tick": 135,
+        "tlp_retrans": false,
+        "una": 5792,
+        "wnd": 443424
+      },
+      "timeline": [
+        {
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_enter",
+          "expires_tick": 329,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -8017178,
+          "nxt": 5792,
+          "packets": 4,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1096.625,
+          "ssthresh": 37,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 0,
+          "wnd": 431840
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 49,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 132,
+          "expiry_delta_ticks": 5,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -8015748,
+          "nxt": 5792,
+          "packets": 4,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1096.625,
+          "ssthresh": 37,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 0,
+          "wnd": 431840
+        },
+        {
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_enter",
+          "expires_tick": 132,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7660794,
+          "nxt": 5792,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1005.375,
+          "ssthresh": 37,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 443424
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_exit",
+          "expires_tick": 132,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7659294,
+          "nxt": 5792,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1005.375,
+          "ssthresh": 37,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 443424
+        },
+        {
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_enter",
+          "expires_tick": 337,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -45980,
+          "nxt": 65160,
+          "packets": 41,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1005.375,
+          "ssthresh": 37,
+          "tick": 135,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 443424
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 49,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 140,
+          "expiry_delta_ticks": 5,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -44630,
+          "nxt": 65160,
+          "packets": 41,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1005.375,
+          "ssthresh": 37,
+          "tick": 135,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 443424
+        },
+        {
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_enter",
+          "expires_tick": 337,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -36500,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1005.375,
+          "ssthresh": 37,
+          "tick": 135,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 443424
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 49,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 140,
+          "expiry_delta_ticks": 5,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -35460,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1005.375,
+          "ssthresh": 37,
+          "tick": 135,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 443424
+        },
+        {
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_enter",
+          "expires_tick": 140,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 1248044,
+          "nxt": 65536,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1048.25,
+          "ssthresh": 37,
+          "tick": 136,
+          "tlp_retrans": false,
+          "una": 65536,
+          "wnd": 443424
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_exit",
+          "expires_tick": 140,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 1249084,
+          "nxt": 65536,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1048.25,
+          "ssthresh": 37,
+          "tick": 136,
+          "tlp_retrans": false,
+          "una": 65536,
+          "wnd": 443424
+        },
+        {
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_enter",
+          "expires_tick": 376,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 38831489,
+          "nxt": 65537,
+          "packets": 1,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1048.25,
+          "ssthresh": 37,
+          "tick": 174,
+          "tlp_retrans": false,
+          "una": 65536,
+          "wnd": 443424
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 49,
+          "deadline_changed": false,
+          "event": "schedule_exit",
+          "expires_tick": 376,
+          "expiry_delta_ticks": 202,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 38832709,
+          "nxt": 65537,
+          "packets": 1,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1048.25,
+          "ssthresh": 37,
+          "tick": 174,
+          "tlp_retrans": false,
+          "una": 65536,
+          "wnd": 443424
+        },
+        {
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_enter",
+          "expires_tick": 376,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 39139792,
+          "nxt": 65537,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 956.25,
+          "ssthresh": 37,
+          "tick": 174,
+          "tlp_retrans": false,
+          "una": 65537,
+          "wnd": 443424
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 49,
+          "event": "schedule_exit",
+          "expires_tick": 376,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 39140612,
+          "nxt": 65537,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 956.25,
+          "ssthresh": 37,
+          "tick": 174,
+          "tlp_retrans": false,
+          "una": 65537,
+          "wnd": 443424
+        }
+      ],
+      "transcript": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 18420,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 30070,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 40010,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 53251,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 63271,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 74641,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 84751,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 94721,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 114881,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 133742,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 150922,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 171192,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 188742,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 210652,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 227313,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 242343,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 260583,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 276693,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 297333,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 314234,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 330304,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 16,
+          "ns": 351874,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 24,
+          "ns": 368484,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 386124,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 404495,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 420875,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 440515,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 456415,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 470215,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 490995,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 508686,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 529866,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 547706,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 558456,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 574976,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 585607,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 594467,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 605087,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 613617,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 24,
+          "ns": 624427,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 633077,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 1231444,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "verified": {
+        "rx": {
+          "count": 35,
+          "gso_multi": 0,
+          "max_span_ns": 10740
+        },
+        "tx": {
+          "count": 418,
+          "gso_multi": 0,
+          "max_span_ns": 823279
+        }
+      },
+      "warmup_ns": 134337474
+    },
+    {
+      "ack_ns": 162732,
+      "acks_before_end": [],
+      "arm_to_fire_ns": null,
+      "arms": 40,
+      "delta": {
+        "bytes_acked": 376,
+        "bytes_retrans": 0,
+        "data_segs_out": 1,
+        "dsack_dups": 0,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": null,
+      "fires": 0,
+      "first_tail_to_ack_ns": 162732,
+      "hold_actual_ns": 0,
+      "hold_ns": 0,
+      "immediate": true,
+      "index": 7,
+      "phase": "ON",
+      "prefix_B": 65160,
+      "rearms": 15,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 1,
+      "srtt_us": 1084,
+      "tail_arm": {
+        "accepted": true,
+        "armed": true,
+        "ca": 0,
+        "cwnd": 47,
+        "deadline_changed": false,
+        "event": "schedule_exit",
+        "expires_tick": 338,
+        "expiry_delta_ticks": 202,
+        "lost": 0,
+        "mss": 1448,
+        "ns": -32310,
+        "nxt": 65536,
+        "packets": 1,
+        "pending": 5,
+        "rearm": false,
+        "retrans": 0,
+        "rto": 202,
+        "sacked": 0,
+        "srtt_us": 1084.875,
+        "ssthresh": 42,
+        "tick": 136,
+        "tlp_retrans": false,
+        "una": 65160,
+        "wnd": 178912
+      },
+      "timeline": [
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 329,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -9155721,
+          "nxt": 65160,
+          "packets": 45,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1105.125,
+          "ssthresh": 42,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 0,
+          "wnd": 178912
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 132,
+          "expiry_delta_ticks": 5,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -9154371,
+          "nxt": 65160,
+          "packets": 45,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1105.125,
+          "ssthresh": 42,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 0,
+          "wnd": 178912
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 132,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -8606765,
+          "nxt": 65160,
+          "packets": 29,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1043.25,
+          "ssthresh": 42,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 23168,
+          "wnd": 178912
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": false,
+          "event": "schedule_exit",
+          "expires_tick": 132,
+          "expiry_delta_ticks": 5,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -8605795,
+          "nxt": 65160,
+          "packets": 29,
+          "pending": 5,
+          "rearm": true,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1043.25,
+          "ssthresh": 42,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 23168,
+          "wnd": 178912
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 132,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7839196,
+          "nxt": 65160,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1084.875,
+          "ssthresh": 42,
+          "tick": 128,
+          "tlp_retrans": false,
+          "una": 65160,
+          "wnd": 178912
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_exit",
+          "expires_tick": 132,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7838316,
+          "nxt": 65160,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1084.875,
+          "ssthresh": 42,
+          "tick": 128,
+          "tlp_retrans": false,
+          "una": 65160,
+          "wnd": 178912
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 338,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -33700,
+          "nxt": 65536,
+          "packets": 1,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1084.875,
+          "ssthresh": 42,
+          "tick": 136,
+          "tlp_retrans": false,
+          "una": 65160,
+          "wnd": 178912
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": false,
+          "event": "schedule_exit",
+          "expires_tick": 338,
+          "expiry_delta_ticks": 202,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -32310,
+          "nxt": 65536,
+          "packets": 1,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1084.875,
+          "ssthresh": 42,
+          "tick": 136,
+          "tlp_retrans": false,
+          "una": 65160,
+          "wnd": 178912
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 338,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 178292,
+          "nxt": 65536,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 976.375,
+          "ssthresh": 42,
+          "tick": 136,
+          "tlp_retrans": false,
+          "una": 65536,
+          "wnd": 181824
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_exit",
+          "expires_tick": 338,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 179252,
+          "nxt": 65536,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 976.375,
+          "ssthresh": 42,
+          "tick": 136,
+          "tlp_retrans": false,
+          "una": 65536,
+          "wnd": 181824
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 375,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 37576765,
+          "nxt": 65537,
+          "packets": 1,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 976.375,
+          "ssthresh": 42,
+          "tick": 174,
+          "tlp_retrans": false,
+          "una": 65536,
+          "wnd": 181824
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": false,
+          "event": "schedule_exit",
+          "expires_tick": 375,
+          "expiry_delta_ticks": 201,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 37578105,
+          "nxt": 65537,
+          "packets": 1,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 976.375,
+          "ssthresh": 42,
+          "tick": 174,
+          "tlp_retrans": false,
+          "una": 65536,
+          "wnd": 181824
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 375,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 37932109,
+          "nxt": 65537,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 899.125,
+          "ssthresh": 42,
+          "tick": 174,
+          "tlp_retrans": false,
+          "una": 65537,
+          "wnd": 181824
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_exit",
+          "expires_tick": 375,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 37933079,
+          "nxt": 65537,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 899.125,
+          "ssthresh": 42,
+          "tick": 174,
+          "tlp_retrans": false,
+          "una": 65537,
+          "wnd": 181824
+        }
+      ],
+      "transcript": [
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 162732,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "verified": {
+        "rx": {
+          "count": 29,
+          "gso_multi": 0,
+          "max_span_ns": 10960
+        },
+        "tx": {
+          "count": 418,
+          "gso_multi": 0,
+          "max_span_ns": 521376
+        }
+      },
+      "warmup_ns": 135943521
+    },
+    {
+      "ack_ns": 5037296,
+      "acks_before_end": [],
+      "arm_to_fire_ns": 4832184,
+      "arms": 48,
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 376,
+        "data_segs_out": 43,
+        "dsack_dups": 1,
+        "total_retrans": 1,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": 201672,
+      "fires": 1,
+      "first_tail_to_ack_ns": 4661101,
+      "hold_actual_ns": 19109821,
+      "hold_ns": 18000000,
+      "immediate": false,
+      "index": 8,
+      "phase": "ON",
+      "prefix_B": 5792,
+      "rearms": 22,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 42,
+      "srtt_us": 957,
+      "tail_arm": {
+        "accepted": true,
+        "armed": true,
+        "ca": 0,
+        "cwnd": 47,
+        "deadline_changed": true,
+        "event": "schedule_exit",
+        "expires_tick": 139,
+        "expiry_delta_ticks": 4,
+        "lost": 0,
+        "mss": 1448,
+        "ns": -33010,
+        "nxt": 65536,
+        "packets": 42,
+        "pending": 5,
+        "rearm": false,
+        "retrans": 0,
+        "rto": 201,
+        "sacked": 0,
+        "srtt_us": 957.625,
+        "ssthresh": 42,
+        "tick": 135,
+        "tlp_retrans": false,
+        "una": 5792,
+        "wnd": 747008
+      },
+      "timeline": [
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 329,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7597733,
+          "nxt": 5792,
+          "packets": 4,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1052.25,
+          "ssthresh": 42,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 0,
+          "wnd": 735424
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 132,
+          "expiry_delta_ticks": 5,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7596263,
+          "nxt": 5792,
+          "packets": 4,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 202,
+          "sacked": 0,
+          "srtt_us": 1052.25,
+          "ssthresh": 42,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 0,
+          "wnd": 735424
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 132,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7313600,
+          "nxt": 5792,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 957.625,
+          "ssthresh": 42,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_exit",
+          "expires_tick": 132,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -7312630,
+          "nxt": 5792,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 957.625,
+          "ssthresh": 42,
+          "tick": 127,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 336,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -43120,
+          "nxt": 65160,
+          "packets": 41,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 957.625,
+          "ssthresh": 42,
+          "tick": 135,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 139,
+          "expiry_delta_ticks": 4,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -41830,
+          "nxt": 65160,
+          "packets": 41,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 957.625,
+          "ssthresh": 42,
+          "tick": 135,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 336,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -34000,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 957.625,
+          "ssthresh": 42,
+          "tick": 135,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": true,
+          "event": "schedule_exit",
+          "expires_tick": 139,
+          "expiry_delta_ticks": 4,
+          "lost": 0,
+          "mss": 1448,
+          "ns": -33010,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 957.625,
+          "ssthresh": 42,
+          "tick": 135,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "probe_enter",
+          "expires_tick": 139,
+          "lost": 0,
+          "mss": 1448,
+          "new_B": 0,
+          "ns": 4799174,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 5,
+          "retrans": 0,
+          "retransmit_B": 376,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 957.625,
+          "ssthresh": 42,
+          "tick": 140,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "end": 65536,
+          "err": 0,
+          "event": "retransmit",
+          "expires_tick": 139,
+          "in_probe": true,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 4809364,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "seq": 65160,
+          "srtt_us": 957.625,
+          "ssthresh": 42,
+          "tick": 140,
+          "tlp_retrans": false,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "probe_exit",
+          "expires_tick": 341,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 4810924,
+          "nxt": 65536,
+          "packets": 42,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 201,
+          "sacked": 0,
+          "srtt_us": 957.625,
+          "ssthresh": 42,
+          "tick": 140,
+          "tlp_retrans": true,
+          "una": 5792,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 341,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 24154867,
+          "nxt": 65536,
+          "packets": 0,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 204,
+          "sacked": 0,
+          "srtt_us": 3838.0,
+          "ssthresh": 42,
+          "tick": 159,
+          "tlp_retrans": true,
+          "una": 65536,
+          "wnd": 698400
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_exit",
+          "expires_tick": 341,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 24156067,
+          "nxt": 65536,
+          "packets": 0,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 204,
+          "sacked": 0,
+          "srtt_us": 3838.0,
+          "ssthresh": 42,
+          "tick": 159,
+          "tlp_retrans": true,
+          "una": 65536,
+          "wnd": 698400
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 382,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 43306729,
+          "nxt": 65537,
+          "packets": 1,
+          "pending": 1,
+          "retrans": 0,
+          "rto": 204,
+          "sacked": 0,
+          "srtt_us": 3838.0,
+          "ssthresh": 42,
+          "tick": 178,
+          "tlp_retrans": true,
+          "una": 65536,
+          "wnd": 747008
+        },
+        {
+          "accepted": true,
+          "armed": true,
+          "ca": 0,
+          "cwnd": 47,
+          "deadline_changed": false,
+          "event": "schedule_exit",
+          "expires_tick": 382,
+          "expiry_delta_ticks": 204,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 43307809,
+          "nxt": 65537,
+          "packets": 1,
+          "pending": 5,
+          "rearm": false,
+          "retrans": 0,
+          "rto": 204,
+          "sacked": 0,
+          "srtt_us": 3838.0,
+          "ssthresh": 42,
+          "tick": 178,
+          "tlp_retrans": true,
+          "una": 65536,
+          "wnd": 747008
+        },
+        {
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_enter",
+          "expires_tick": 382,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 43550242,
+          "nxt": 65537,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 204,
+          "sacked": 0,
+          "srtt_us": 3389.25,
+          "ssthresh": 42,
+          "tick": 178,
+          "tlp_retrans": true,
+          "una": 65537,
+          "wnd": 747008
+        },
+        {
+          "accepted": false,
+          "armed": false,
+          "ca": 0,
+          "cwnd": 47,
+          "event": "schedule_exit",
+          "expires_tick": 382,
+          "lost": 0,
+          "mss": 1448,
+          "ns": 43551272,
+          "nxt": 65537,
+          "packets": 0,
+          "pending": 5,
+          "retrans": 0,
+          "rto": 204,
+          "sacked": 0,
+          "srtt_us": 3389.25,
+          "ssthresh": 42,
+          "tick": 178,
+          "tlp_retrans": true,
+          "una": 65537,
+          "wnd": 747008
+        }
+      ],
+      "transcript": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 17321,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 28831,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 38861,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 48281,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 57691,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 66691,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 75631,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 84521,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 93881,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 102642,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 111822,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 120792,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 129832,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 138352,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 147342,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 156942,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 166282,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 175382,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 184292,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 193223,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 201683,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 24,
+          "ns": 210163,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 218623,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 227003,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 235723,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 244093,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 253143,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 261593,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 270213,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 278544,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 287064,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 295754,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 304724,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 313594,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 322954,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 332084,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 341334,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 350204,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 359224,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 24,
+          "ns": 367474,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 376195,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 4835624,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 376,
+          "seq": 65160,
+          "ts_delta": 5
+        },
+        {
+          "ack": 65536,
+          "dsack": true,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 5037296,
+          "options": [
+            1,
+            1,
+            8,
+            1,
+            1,
+            5
+          ],
+          "sacks": [
+            [
+              65160,
+              65536
+            ]
+          ],
+          "ts_delta": 0
+        }
+      ],
+      "verified": {
+        "rx": {
+          "count": 36,
+          "gso_multi": 0,
+          "max_span_ns": 19109261
+        },
+        "tx": {
+          "count": 418,
+          "gso_multi": 0,
+          "max_span_ns": 786899
+        }
+      },
+      "warmup_ns": 134282272
+    },
+    {
+      "ack_ns": 5314218,
+      "acks_before_end": [
+        18824,
+        34752
+      ],
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 376,
+        "data_segs_out": 43,
+        "dsack_dups": 1,
+        "total_retrans": 1,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": 169641,
+      "first_tail_to_ack_ns": 4598780,
+      "hold_actual_ns": 0,
+      "hold_ns": 0,
+      "immediate": false,
+      "index": 9,
+      "phase": "OFF2",
+      "prefix_B": 5792,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 42,
+      "srtt_us": 966,
+      "transcript": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 26030,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 42260,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 56510,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 76791,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 90871,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 104221,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 127431,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 143021,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 160212,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 176852,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 191292,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 211562,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 226262,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 244032,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 261573,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "ack": 18824,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 273363,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 298423,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 319913,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 334033,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 347824,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 362954,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 376504,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 16,
+          "ns": 399404,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 24,
+          "ns": 414404,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 428435,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 445385,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "ack": 34752,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 455945,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 474505,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 492245,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 506265,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 520166,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 539246,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 553246,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 568056,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 586276,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 601676,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 619167,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 633317,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 647627,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 665617,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 680927,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 24,
+          "ns": 699468,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 715438,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 5144577,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 376,
+          "seq": 65160,
+          "ts_delta": 6
+        },
+        {
+          "ack": 65536,
+          "dsack": true,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 5314218,
+          "options": [
+            1,
+            1,
+            8,
+            1,
+            1,
+            5
+          ],
+          "sacks": [
+            [
+              65160,
+              65536
+            ]
+          ],
+          "ts_delta": 5
+        }
+      ],
+      "warmup_ns": 134442445
+    },
+    {
+      "ack_ns": 1174223,
+      "acks_before_end": [],
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 0,
+        "data_segs_out": 42,
+        "dsack_dups": 0,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": null,
+      "first_tail_to_ack_ns": 812339,
+      "hold_actual_ns": 0,
+      "hold_ns": 0,
+      "immediate": true,
+      "index": 10,
+      "phase": "OFF2",
+      "prefix_B": 5792,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 42,
+      "srtt_us": 956,
+      "transcript": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 17580,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 29880,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 40540,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 50410,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 59210,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 67860,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 76620,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 85341,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 93821,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 101961,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 110581,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 119431,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 128111,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 137051,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 145531,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 154101,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 162941,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 171362,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 179352,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 187542,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 195242,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 24,
+          "ns": 203722,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 212212,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 220992,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 229952,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 238602,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 247012,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 255382,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 263653,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 271833,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 280243,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 288903,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 297003,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 304983,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 312723,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 320923,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 328883,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 336853,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 345333,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 24,
+          "ns": 353174,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 361884,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 1174223,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "warmup_ns": 134178152
+    },
+    {
+      "ack_ns": 193152,
+      "acks_before_end": [],
+      "delta": {
+        "bytes_acked": 376,
+        "bytes_retrans": 0,
+        "data_segs_out": 1,
+        "dsack_dups": 0,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": null,
+      "first_tail_to_ack_ns": 193152,
+      "hold_actual_ns": 0,
+      "hold_ns": 0,
+      "immediate": true,
+      "index": 11,
+      "phase": "OFF2",
+      "prefix_B": 65160,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 1,
+      "srtt_us": 1202,
+      "transcript": [
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 193152,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "warmup_ns": 136903762
+    },
+    {
+      "ack_ns": 5712333,
+      "acks_before_end": [],
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 376,
+        "data_segs_out": 43,
+        "dsack_dups": 1,
+        "total_retrans": 1,
+        "total_rto": 0
+      },
+      "duplicate_to_ack_ns": 174802,
+      "first_tail_to_ack_ns": 5339299,
+      "hold_actual_ns": 19100851,
+      "hold_ns": 18000000,
+      "immediate": false,
+      "index": 12,
+      "phase": "OFF2",
+      "prefix_B": 5792,
+      "rx_delta": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1,
+        "TCPFastRetrans": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 0,
+        "TCPRetransFail": 0,
+        "TCPTimeouts": 0,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "rx_fifo_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "sent_pending": 42,
+      "srtt_us": 1023,
+      "transcript": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 17210,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 28220,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 38440,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 47900,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 57060,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 65950,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 74300,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 83561,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 92361,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 101321,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 109931,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 118651,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 127041,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 136201,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 146201,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 155491,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 164821,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 173642,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 182412,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 191272,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 199732,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 24,
+          "ns": 208622,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 217232,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 225902,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 234602,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 243412,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 252432,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 261112,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 269923,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 278543,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 286913,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 295383,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 304133,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 312783,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 321523,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 330163,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 338863,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 347583,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 355994,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 24,
+          "ns": 364574,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 373034,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 5537531,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 376,
+          "seq": 65160,
+          "ts_delta": 6
+        },
+        {
+          "ack": 65536,
+          "dsack": true,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 5712333,
+          "options": [
+            1,
+            1,
+            8,
+            1,
+            1,
+            5
+          ],
+          "sacks": [
+            [
+              65160,
+              65536
+            ]
+          ],
+          "ts_delta": 0
+        }
+      ],
+      "warmup_ns": 134226532
+    }
+  ],
+  "delivery_sha256": "13f3673c003129d5fdb2a73f5c8517d62b018c86d072193e8d1c0429b7b34644",
+  "fit_allowed": false,
+  "hz": 1000,
+  "pins": {
+    "10005.bin": "fdf0bafdcc8d9d008a0b1cee686ba4b34b53e3fd6f47c22c2e064fa1ae891ad7",
+    "10005.json": "355a36989430dae92cb6317cf9e40464895b986158326469f43d834eb6bafd4b",
+    "10006.bin": "4ddc62e0da460c67c8c0be46ab7014215e188c46732cc26cda9c8fbd310a4bb5",
+    "10006.json": "acbd6f4bc6153e6268a3843ce40194b1b07bc35d1e8030cccaa03855dd8a2155",
+    "10007.bin": "a727e23418ae8a948cc0de171865463d4c3937327ed7ea20154e94b22a2f8546",
+    "10007.json": "5bbcd29f15b071aecf643f7c9ae3e1acc5953568a4afe9765d85559d62b11502",
+    "10008.bin": "648887051d8a53fa12324ae26e95a92535288f84c92479273027de6b242c9dc6",
+    "10008.json": "59be4c0778b9745e9923f6276cb9f8e76d3ca72676ac6b482de48d61f41e5e4c",
+    "tap-10001.json": "6472fda935b0b5c546bdb213da663d3ec3fe2b97fe4b601c43c94e1e597e703e",
+    "tap-10002.json": "6dc6da6f4c52e01d6d48ccfe49f85c22afe84de640cbeeb71b65602b8a7e032e",
+    "tap-10003.json": "d364e9c4b893d6c0defc92a0ec995033b6d08a6a247d00a8703df65d9ef9a48e",
+    "tap-10004.json": "6d72b4e5292e2b7d8f624f58f9c62cb1ada5da818e4eabfc71362ad7bd7460be",
+    "tap-10005.json": "fe6976a5c9048e4347d1065de01f56014fe810981549018473547565a2e08878",
+    "tap-10006.json": "8f76460b435aa262a68f8b096ddda1fa2b4e40f87f37a11df47306ed90a7b8ba",
+    "tap-10007.json": "5a2ebcce9d3c5facd5b0e195d9bf089ac138a7219a4d8593d3e152b1c7d3513e",
+    "tap-10008.json": "34bacb8074c2e1684f4472144f2fc6d46bf83442ca47f7bac2dda66f9fd180fe",
+    "tap-10009.json": "960b7305f0e537dd1a77a11a90c58e5bbf6b66803c79440785d25d7fb9410702",
+    "tap-10010.json": "486f9e3f58fc77a333bbb432bb5bc6daa4d1fffd9a965e4597eaed28e9c8af1b",
+    "tap-10011.json": "8d038579784ccfddf20db1b53b5598056cca8b8da5897c2b8f659234bf4f6f22",
+    "tap-10012.json": "bfaf87e4fdd0df39cee798af0cd17237bd71b1d938d0f65f0c716ca8b7de2503"
+  },
+  "qualification": "guest replay only",
+  "schema": "eth06-peer92-guest-v1",
+  "selection_allowed": false
+}

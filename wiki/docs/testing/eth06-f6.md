@@ -1,14 +1,66 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
+[Consegne SMB, ritrasmissioni e QK-TCP nelle due direzioni](#le-pause-smb-richiedono-ritrasmissioni)
+
 **Selezione statica 89 confermata.** [Riduzione appaiata e READ su P4](#come-confrontare-i-costi-senza-cambiare-la-sonda) · [Diagnostica 91 e timer Orion](#quanto-costa-osservare-la-cache-napi) · [Cache, prezzi e verifiche dinamiche](#r1-e-riciclo-tx-richiedono-una-scelta-adattiva) · [Ablazione e decisioni](#quali-patch-resistono-alla-prova-di-ablazione) · [Turno fisico proposto](#quali-prove-possono-cambiare-la-decisione). Nessuna promozione.
 
 [Collaudi](index.md) · [Registro dei 38 obiettivi](eth06-coverage.md) · [Dossier e allegati](eth06.md#quali-patch-meritano-la-qualifica-f6) · [MEM-03](mem03-close.md)
 
-Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.119. Le prove aggiunte sono offline. La validazione F5 del turno 85 conserva intatti i suoi 14 esiti ammessi su 17, le esclusioni e le previsioni originali. Le revisioni fino a 88 escludevano la sessione dalla taratura. La revisione 89 ne riusa un derivato per lo sviluppo. La prossima verifica indipendente richiede un altro avvio e osservazioni nuove.
+Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.119. Il lotto 92 comprende anche quattro GET fisici su H3/P4. Il confronto fra NIC del lotto 93 avviene nel guest. La validazione F5 del turno 85 conserva intatti i suoi 14 esiti ammessi su 17, le esclusioni e le previsioni originali. Le revisioni fino a 88 escludevano la sessione dalla taratura. La revisione 89 ne riusa un derivato per lo sviluppo. La prossima verifica indipendente richiede un altro avvio e osservazioni nuove.
 
 Per ridurre le copie valutare [i lotti di S1 Direct](#quale-lotto-interno-conviene-a-s1-direct) separatamente dalla READ. Resta aperto il [caso Windows da 4 GB](#come-verificare-gli-arresti-della-copia-windows-da-4-gb).
 
 Per il confronto fra protocolli, vedere [percorsi Linux e syscall osservate](#quali-servizi-evitano-il-passaggio-del-file-in-spazio-utente) e [condizioni da confrontare](#quali-confronti-portare-al-banco).
+
+## Le pause SMB richiedono ritrasmissioni?
+
+**No, nel laboratorio QK-TCP inverso.** Otto GET cifrati integri, con pause fino a 1,48 s fra consegne e zero ritrasmissioni dei dati dal guest. Il caso fisico di 526 ritrasmissioni rimane da attribuire. Si possono studiare separatamente la continuità del client e il recupero TCP. La diagnosi lascia invariati i coefficienti, le scelte di produzione e la riserva indipendente.
+
+### Che cosa mostra P4?
+
+Nel [lotto 92](evidence/eth06/live-92-v1/physical.json) H3/P4 GE0 con dischi in standby, B ha eseguito quattro GET cifrati da RAM di 49 MiB con Direct120, un nuovo socket per GET e una sola READ in volo. A variazione concorde di limite server e buffer client corrispondono 7 o 49 READ. Il primo tentativo B1 si è fermato prima delle READ, il secondo è integro ma senza il controllo finale completo. Entrambi restano esclusi. Le quattro finestre ammesse conservano il verdetto originario.
+
+| Ordine | READ MiB | MiB/s | Massimo fra consegne ms | CPU worker ms | Ritrasmissioni NAS | Fuori ordine PC |
+|---|---:|---:|---:|---:|---:|---:|
+| A8 | 8 | 12,62 | 666,66 | 1.860 | 192 | 1.309 |
+| B1 r3 | 1 | 12,22 | 112,75 | 1.880 | 0 | 0 |
+| B2 | 1 | 11,64 | 307,43 | 1.920 | 526 | 35 |
+| A2 | 8 | 9,55 | 1.156,69 | 1.830 | 7 | 226 |
+
+In entrambi gli ordini 1 MiB riduce il massimo fra consegne. La banda cambia segno e la CPU del worker aumenta. Su B2 sono 761.648 B ritrasmessi, 147,98 segmenti ogni 10.000 originali stimati e un RTO. La READ 42 trascorre circa 67,66 ms prima del primo header e 237,46 ms nel trasferimento al proxy. Manca l’istante del timeout. Su A2 la READ 2 attende circa 1.055 ms prima del primo header. Il maggior numero di ritrasmissioni e la pausa più lunga cadono in GET diversi.
+
+Lo [storico MEM-03, SYS-01 ed ETH-06](evidence/eth06/live-92-v1/history.json) comprende queste quattro finestre una volta sola. Sono 209 GET su 85 socket in 27 gruppi. Le sessioni da cinque GET conservano un solo delta TCP. Su 42 socket si osservano ritrasmissioni, 5.972 complessive e quattro timeout registrati. Per 77 socket è disponibile la stima dei segmenti originali da data_segs_out meno total_retrans. Si confrontano i byte ritrasmessi per MiB e il numero per 10.000 segmenti. I mancanti rimangono nulli.
+
+Con almeno quattro socket nello stesso gruppo si calcolano correlazione, ranghi e sensibilità togliendo un socket alla volta. In MEM03-close-AA, 12 socket, il coefficiente di Pearson fra byte ritrasmessi per MiB e banda è −0,082 e con la pausa massima +0,210. In SYS01-APPv2, 12 socket con tempi esclusi dal confronto prestazionale, i valori sono +0,689 e −0,485. Nei due gruppi ETH06-diag quattro socket ciascuno hanno pause lunghe anche senza ritrasmissioni. La correlazione può dipendere dal ritmo delle raffiche, dalla disponibilità del core o dalla profondità. I delta ai bordi non attribuiscono FastRetrans a singole READ.
+
+### Quale meccanismo si riproduce nella direzione del blocco 189?
+
+[Ryzen mittente, ARM926 ricevente](evidence/eth06/live-92-v1/audit.json), quattro casi in ogni fase OFF, ON, OFF. Sul PC Linux 7.0.0-56-generic a 1.000 Hz, libbpf distingue ingresso e ritorno della pianificazione, armamento effettivo, riprogrammazione, scatto e ritrasmissione riuscita. Il controllo indipendente TAP verifica i due versi. Nel caso 5 senza interventi sulla coda, 42 segmenti pendenti coprono 59.744 B. SRTT 988,625 µs, scadenza a quattro tick, scatto dopo 4,782 ms. La sonda ripete i 376 B dell’intervallo relativo [65160, 65536), senza avanzamento di snd_nxt. Sul TAP il segmento ricompare dopo 4,336 ms, seguito da ACK e DSACK dopo 211,792 µs. DelayedACKLost e TCPDSACKOldSent aumentano entrambi di uno. La sequenza permette che il duplicato solleciti l’ACK.
+
+Il controllo con ACK immediato arma a cinque tick e quello con un solo segmento a 202 tick. Nessuno dei due scatta. Il controllo con trattenimento artificiale dell’ACK è distinto. Nel caso spontaneo le ripetizioni nelle tre fasi sono 0, 1, 1. La perturbazione rimane indeterminata. Il lotto 85 non disponeva delle stesse osservazioni sul mittente. I 3.947,170 µs del blocco 189 restano compatibili con il meccanismo.
+
+### Quanto cambia con virtio-net?
+
+Per il verso inverso si usa il medesimo kernel ARM926 Linux 6.12.119 a 100 Hz, 256 MiB, Samba P4, fixture RAM e client Linux reale. Prima [8139cp](evidence/eth06/live-92-v1/rtl.json), poi [virtio-net](evidence/eth06/live-92-v1/virtio.json). Ciascuna NIC ha un avvio e una TAP NAPI isolati. GRO sul Ryzen attivo, MTU 1500, vhost spento. Non sono disponibili il Marvell e la sua accelerazione CESA. Nel guest manca ethtool. Ogni sessione negozia la READ richiesta. QD è la profondità massima osservata, con finestra predefinita fino a 16 MiB oppure buffer esplicito pari alla READ.
+
+| NIC | READ MiB | QD | MiB/s | Prima consegna ms | Max fra consegne ms | Scarti RX guest |
+|---|---:|---:|---:|---:|---:|---:|
+| 8139cp | 8 | 1 | 10,90 | 751,31 | 937,39 | 0 |
+| 8139cp | 1 | 1 | 10,37 | 93,02 | 203,92 | 0 |
+| 8139cp | 1 | 16 | 10,58 | 750,60 | 317,08 | 0 |
+| 8139cp | 8 | 2 | 11,04 | 1.548,03 | 857,20 | 124 |
+| virtio-net | 8 | 1 | 10,51 | 816,59 | 873,15 | 0 |
+| virtio-net | 1 | 1 | 10,06 | 93,59 | 195,87 | 0 |
+| virtio-net | 1 | 16 | 10,12 | 305,32 | 306,38 | 0 |
+| virtio-net | 8 | 2 | 10,54 | 1.633,35 | 1.476,73 | 0 |
+
+Il dump indipendente di QEMU e gli eventi eBPF prima di GRO e in uscita sul Ryzen coincidono per 421.195 osservazioni TCP. Il confronto include ordine per verso, sequenze, lunghezze, ACK, flag, finestra e opzioni. Zero perdite della sonda. Payload TCP fino a 1.448 B. Nessun buco, sovrapposizione, SACK o DSACK per i dati del server e nessuna finestra zero del client. Nel guest RetransSegs, TCPFastRetrans, TCPLossProbes, TCPSackRecovery e TCPTimeouts rimangono invariati. Il campo TCPRACKReorder manca. I contatori di scheda con segmentazione delegata non sono un denominatore equivalente al TAP.
+
+**Il verso opposto è diverso.** A QD16 il Ryzen ripete due intervalli da 169 B con 8139cp e uno con virtio-net dopo 13,647, 24,126 e 14,393 ms. Seguono DSACK del guest per gli stessi intervalli. In questa direzione non erano armati gli agganci ai timer. Gli scarti in RX del guest riguardano il traffico diretto ad ARM. Il campo drop di /proc/net/dev somma rx_dropped e rx_missed_errors. Con 8139cp e QD2 i 16.625 eventi in uscita dal Ryzen corrispondono a 16.501 pacchetti ricevuti più 124 scarti contabilizzati nel guest. Non si identificano i singoli ACK mancanti. La [prima esposizione 8139cp](evidence/eth06/live-92-v1/controls.json), senza dump finale a causa del parser di chiusura, conserva 17 e 207 scarti nei due casi predefiniti. È separata dal confronto completo.
+
+**Consegna e disponibilità del core.** A QD2 entrambe le NIC completano prima la risposta 2, poi la 1. Prima della prima consegna il Ryzen ha già visto 16.777.746 B dati TCP. A QD16 con 8139cp l’ordine iniziale è 4, 7, 1. TCP resta in ordine. Il replay associa i dati alle finestre temporali fra consegne, senza assegnare i byte cifrati a una specifica READ. Il p50 delle distanze fra arrivi dati nel GET è 4,59–4,73 µs su 8139cp e 6,37–6,56 µs su virtio-net. Le attese in coda CPU di QEMU, sommate per i thread presenti a entrambi i bordi, vanno da 0,42 a 4,20 ms per GET. Non misurano il tempo bloccato, la deschedulazione del client o il costo della cifratura.
+
+Una sola esposizione completa per cella, ordine fisso e sonde accese. Il confronto conferma che le pause possono presentarsi anche senza scarti osservati. Rimangono da distinguere il ritmo di produzione ARM, il costo crittografico e l’attesa di consegna ordinata. Un TCP libero cambierebbe la domanda e non spiegherebbe il caso B2. Le misure restano diagnostiche. [Metodo e provenienza](evidence/eth06/live-92-v1/manifest.json) · [Impronte](evidence/eth06/live-92-v1/SHA256SUMS.txt).
 
 ## Quanto conta la dimensione delle READ?
 

@@ -1,0 +1,63 @@
+{
+  "attachments": {
+    "audit.json": "9e875d22fdb1c0c18787bbd8f773f04a6d620c9eb3ba0e426e60decac15db370",
+    "controls.json": "f947a00b0644c97898fb846c12dee2ba4fb47dcd42198a82d233a4b02a52ec0d",
+    "history.json": "b0112d2966b92a9345865efab7bacc9fc1248b80df55faae64e8517274c686da",
+    "physical.json": "f7f065c93b8b6a8dbe2ff56ee8db6322b18c49e921edda8b70bd37c1200dde99",
+    "rtl.json": "92d826c45482ee32ea32511086060beddca6b4a51aa51e2a961b46578d2101c5",
+    "virtio.json": "07189c36dadca050d175bad4a1ea11608cb6e53637a456a7c7d0684a95239f17"
+  },
+  "campaign": "ETH-06 F6",
+  "code": "69fbc8a08b04b9cd9907421cbe4349d956399650",
+  "conditions": "H3/P4 Direct120 GE0 QD1 49 MiB ABBA and historical TCP_INFO. QK-TCP Ryzen 7.0.0-56-generic and ARM926 Linux 6.12.119. Inverse guest P4 fixture, 256 MiB, TAP NAPI MTU1500 GRO on, QEMU vhost off. No Marvell or physical network in QEMU.",
+  "limits": "History contains the four physical GETs once. No timing transfer. QEMU fixed order, one exposure per cell with paired traces. Private captures withheld. No fit or promotion.",
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "private": {
+    "a/f6-92/inverse/build-kernel.sh": "52812a7219a4c5bf7346fd60736ff766be93158bd3e3d8726e5c94ee2a831339",
+    "a/f6-92/inverse/general.log": "c556d6c4a580f5783c8d58fe28eb60a6136cb77d30f10c968df4ef1c365a409a",
+    "a/f6-92/inverse/sample.log": "bf9f32a8c16d30ba36ef380e6da9f82846d457b4b90953c0fcb26519ee9188f0",
+    "a/f6-92/inverse/test.log": "d9d734ee1c2de67b748aeef1c4126433aa438ad8375ca953916f12b1df11414d",
+    "a/f6-92/live/ledger.json": "b868f568df0e46b6578320e6cd4443c678b1054d7c4f5cbae38910e9cdd967ed",
+    "a/f6-92/peer/index.json": "1ab09404a71876b26d82f45bbdcf93006f3cefbeff35239eca7a7153a3f5f4f7",
+    "b/f6-p4-app-r3/delivery-92.json": "8aa5b9d8b115673cabad49b7a0a0e58c2bd47e3b10701c80a3ce38966a70678f",
+    "b/f6-peer92-pc/TAP92-SHA256SUMS": "bd4ac1abb0a8a5e104afce0df88fe229d933171ae042083642db56b52cac9660",
+    "b/f6-peer92-pc/guest-captures-02/delivery.json": "13f3673c003129d5fdb2a73f5c8517d62b018c86d072193e8d1c0429b7b34644",
+    "b/f6-peer93-pc-r2/SHA256SUMS": "ebfc028848d42ea9566b53c1c9ba816a6c64186772273354c8c06c78e8b0ebc6",
+    "b/f6-peer93-pc-r2/delivery.json": "ef4dc627ebc3d7568650c4607d7901da69259d830af034cda6dbfc9b9e917318",
+    "b/f6-peer93-pc-r2/inverse-captures-02/SHA256SUMS": "af8357c30308c78d2f7eef938a8c54105dee5507d10f379f344bd6019f731e17",
+    "b/f6-peer93-pc/rtl-01-diagnostic.json": "04d3cc361591b3a8b444c3f0596e9aa4482e55782e37352e5356190bc35f8a6e"
+  },
+  "reproduce": [
+    "Private archive required. From qk01, T=b/f6-peer93-pc-r2, Y=b/f6-peer92-pc, N=a/f6-92, B=b under ETH-06.",
+    "python3 -B -m eth06.f6_smb.physical92 \"$B\" \"$N/live/ledger.json\"",
+    "From lab-results with PYTHONPATH set to qk01 run python3 -B -m eth06.peer92.history \"$N/peer/index.json\"",
+    "python3 -B -m eth06.peer92.audit \"$Y/guest-output-02\" \"$Y/guest-captures-02\"",
+    "python3 -B -m eth06.peer92.reduce93 \"$T/rtl-output-02\" \"$T/inverse-captures-02\" 8139cp",
+    "python3 -B -m eth06.peer92.reduce93 \"$T/virtio-output-02\" \"$T/inverse-captures-02\" virtio-net",
+    "python3 -B -m unittest discover -s eth06/peer92 -t ."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/delivery92.py": "f89984dd992d12bb5bb9bdc81608b270b8bfec2fce11266f8107d3890656519f",
+    "tools/kirkwood-sim/qk01/eth06/f6_smb/physical92.py": "b7f6ff761bbcc2f0be0f88129fa7aff2e7a6e0258c8691325c71ae3b42eba211",
+    "tools/kirkwood-sim/qk01/eth06/peer92/README.md": "5cb9d6a78f9ff67f5d3c9a70349915faee1e1a66baac6453dbd18b1ff37a5767",
+    "tools/kirkwood-sim/qk01/eth06/peer92/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/kirkwood-sim/qk01/eth06/peer92/audit.py": "4b731bf9b74b04d626ba0d3c799e69047ed51a0d31e70a8a8d5467c575078091",
+    "tools/kirkwood-sim/qk01/eth06/peer92/btf_offsets.py": "d671f299b2fd03b78f48b67e4b82c97c51e58b027e704c0d174ba6a14b9a5373",
+    "tools/kirkwood-sim/qk01/eth06/peer92/decode.py": "e30d4a2dedcd84954cb9b6dcc350f7f3df198d433cae5308b80b00cba8a5cf11",
+    "tools/kirkwood-sim/qk01/eth06/peer92/guest.py": "c363952286678f5be8e9318d555886400fe4d4789cbca28fc15a5a53096a627e",
+    "tools/kirkwood-sim/qk01/eth06/peer92/history.py": "abdace5b87c3f7b3026f74f8008b9246ef0b84498560192248fc31a948002f9d",
+    "tools/kirkwood-sim/qk01/eth06/peer92/observer.c": "6ac6b222629552dce3a291b3b3c13ab7843af1dc6317bdb60fcbfe3fcc03b671",
+    "tools/kirkwood-sim/qk01/eth06/peer92/observer.py": "0e1ae2f8f2b837b8ecd942011c3c09a4470aec07f9c8a563717324b3950016fc",
+    "tools/kirkwood-sim/qk01/eth06/peer92/pack.py": "4b964c9f46dcd2f88581de7bbde1bc461e3cb3cec373374ae6e1ac22b3e28cce",
+    "tools/kirkwood-sim/qk01/eth06/peer92/pack93.py": "6197ab4adf6ecf172f8e365a5e1f8584b570a9dbff04a66054543173ffff5e46",
+    "tools/kirkwood-sim/qk01/eth06/peer92/reduce93.py": "eb95b0ef358940aa395f1179e4c83cde717630f37ddf5d8eeaccf24ae38d6951",
+    "tools/kirkwood-sim/qk01/eth06/peer92/replay.py": "741ed95e9431a67c9eab7b7be88ad70797c1657eb9de1fb35fbc03b6aeb84a01",
+    "tools/kirkwood-sim/qk01/eth06/peer92/smb93.py": "b6c21f19b1448dee6afa7a5d685d042d6631ff2c4f202b87f40438d671aaf4cf",
+    "tools/kirkwood-sim/qk01/eth06/peer92/test_peer.py": "95d0cc5910cd8d895c6d7e91195995d3e961075cdf77e7a4982e9e7262ed38d4",
+    "tools/kirkwood-sim/qk01/eth06/peer92/test_reverse.py": "e850c880d20145959a4837b6331d97f65b844ef4eca3520bbc166d0c38d76946",
+    "tools/kirkwood-sim/qk01/eth06/sequence.py": "0a7a4a28c78be557bc307dda4ac52d3bd21f9ee0b7838769a754c6c3462fb8a8"
+  },
+  "topic": "eth06",
+  "units": "B, ns relative to client begin for GET, us SRTT, timing in kernel ticks for scheduled expiry. Throughput MiB/s. Window raw. Data ranges [start,end) relative to ISN+1.",
+  "version": "live-92-v1"
+}

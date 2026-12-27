@@ -1,0 +1,96 @@
+{
+  "checks": "9 targeted, 99 general, sample validated",
+  "config_delta": [
+    " FAILOVER n -> y",
+    " NET_FAILOVER n -> y",
+    " VIRTIO_PCI n -> y",
+    "+BLK_MQ_VIRTIO y",
+    "+CRYPTO_DEV_VIRTIO n",
+    "+HW_RANDOM_VIRTIO n",
+    "+NSM n",
+    "+SCSI_VIRTIO n",
+    "+SND_VIRTIO n",
+    "+VIRTIO y",
+    "+VIRTIO_ANCHOR y",
+    "+VIRTIO_BALLOON n",
+    "+VIRTIO_BLK n",
+    "+VIRTIO_DEBUG n",
+    "+VIRTIO_INPUT n",
+    "+VIRTIO_NET y",
+    "+VIRTIO_PCI_LEGACY y",
+    "+VIRTIO_PCI_LIB y",
+    "+VIRTIO_PCI_LIB_LEGACY y"
+  ],
+  "fit_allowed": false,
+  "guest_config": "25e325204ecf23f92cd9527856bf2085f0a79118a63be50d0969a5f4d9fa9a54",
+  "guest_inputs": {
+    "8139cp": {
+      "01-edges.json": "c21774fd332c09a63b1c1b889bed9a3832c79f2fbff4420a236d4e8a752fedc3",
+      "01-read-tree.csv": "f9e869146f09c8bd0c2e0ef057740ce895a9d4b3209d5040b4bf0f3179c9abe0",
+      "01-trace.csv": "d737fb68a31385300beed9ab57ce22d89b784db46aecc7e5571acaae6b7fb4ec",
+      "02-edges.json": "2d4ee951f3fb404d862d9369847dd987765a73a858541a880afa61c224a63ab1",
+      "02-read-tree.csv": "80143da8a26c45149e9ae636a102ca690aa0e91541db25cdbc4ec701b81344c5",
+      "02-trace.csv": "e4a9827c16143a893304186882ba02201b03c5afaa684c18c6bab3a536a9d08b",
+      "03-edges.json": "0757247c064676ee4f942304dbe7fdd9e803d267b02616164afae5fca7494f6b",
+      "03-read-tree.csv": "e7a6121f3bf73703b7bcbdfbfca1d5b1b563ad235a2ed9ebd849b529c54804a0",
+      "03-trace.csv": "ca5d950133fbc35d50b5f5a09dcc7fdf7541163ed231114fc99270e41586ba49",
+      "04-edges.json": "e329c9ddfc590f4c5a2344766c4d634dcfbd881115b19cc00fcf4a460ab7a04e",
+      "04-read-tree.csv": "84a7b8c09e7f1881feecb6aefb6cbf1d784398fa899efce9493b5c89060af5ea",
+      "04-trace.csv": "3ab00f95af42568ca035cfb5bda056cada14dd05eac6b4fc27d9f7e7f6137cac",
+      "log.jsonl": "67fc38bfd89d728a66966525ef9746f545d53dfa4b278865f408cd60588a845d",
+      "tap.pcap": "de717d3e52a2209a000f23156da3c88730b05ffcfabfc8370b0ec0f23acfd2b3"
+    },
+    "virtio-net": {
+      "01-edges.json": "e66cf6073016d273d3c648d05b2ccc719c7044b90425f1264aa7aef9dbd482e1",
+      "01-read-tree.csv": "d8053ad320028a24db7ec2e3d8d4060fe739edc1ef2dff0dd6242dda723852e3",
+      "01-trace.csv": "f6d32607ef723e6932aa159a0f7ada88a4daa6e74073468edbcbaae536edaf66",
+      "02-edges.json": "03b54a25a12867bcca5053d5b83fbed2e94e9aa803274b187e3e5c41ef1c1563",
+      "02-read-tree.csv": "fc59ee5698c4e23d9f7204284b22d5b58d303e53bfe3e95198f49ffe5f221947",
+      "02-trace.csv": "244cfa36325fecbb00cd0e4f0bc6892c9f0680a7c7776c311aefaa85dae2d6ab",
+      "03-edges.json": "626f0a0a399671d1bf6f5eac6b6564ff84f03861ca1c6697359ed55e75d68fb1",
+      "03-read-tree.csv": "427663ffe1d97c8641aefc8a5dfac026b2ccea9474bc250cf97f5745b46e38c1",
+      "03-trace.csv": "5f2e886f12b60192ae926b239fc8ac21ec5a929895d9ec43b73dad11e759ec9e",
+      "04-edges.json": "387cf470727f28d1219890d1e6f1319e52f86a9dcac36a30ddb8603cc42e04b1",
+      "04-read-tree.csv": "d4ad6d29470661ab1352c8a89458c09cf3414c6e27f8f4b407e03376822b3069",
+      "04-trace.csv": "f2f60b96cb1b7e155ed036b4698ce65c030978ddfd9aeaaeb85a5479ad8a96a4",
+      "log.jsonl": "df438396da8f2f5de4ea6c4621600526a8669bc8928f210e8b89d14665041aa0",
+      "tap.pcap": "92340c79544c99c0cc2fe59f73a837ad79664182a178c2785eed09960dc89b1a"
+    }
+  },
+  "guest_kernel": "1db7203d22e39ff070b60020da94e7a8c74c65c5298cb6f013e3e176fb875176",
+  "guest_netdev_fields": "rx bytes packets errors drop+missed fifo frame compressed multicast, tx bytes packets errors dropped fifo collisions carrier compressed",
+  "loader": "bd1a9e356e9405ff7cc96c1f7e25bf12dad78bbc20570cc79af4a95b06a196f5",
+  "partial_8139cp": [
+    {
+      "cap_MiB": 8,
+      "guest_retrans": 0,
+      "guest_rx_drop": 0,
+      "qd1": true,
+      "slot": 1
+    },
+    {
+      "cap_MiB": 1,
+      "guest_retrans": 0,
+      "guest_rx_drop": 0,
+      "qd1": true,
+      "slot": 2
+    },
+    {
+      "cap_MiB": 1,
+      "guest_retrans": 0,
+      "guest_rx_drop": 17,
+      "qd1": false,
+      "slot": 3
+    },
+    {
+      "cap_MiB": 8,
+      "guest_retrans": 0,
+      "guest_rx_drop": 207,
+      "qd1": false,
+      "slot": 4
+    }
+  ],
+  "partial_reason": "Root digest OK, controller interrupted pcap transfer before DONE. No paired TAP. Excluded.",
+  "schema": "qk-tcp-inverse93-v1",
+  "selection_allowed": false
+}
