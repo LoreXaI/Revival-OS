@@ -1,0 +1,799 @@
+{
+  "authorizes": false,
+  "forecast": false,
+  "fit": false,
+  "after_independent_seal_only": true,
+  "validation_rows": 0,
+  "source": "f6-94-plan/README.md + eth06-f6 at 140d7a5",
+  "constraints": [
+    "Schedule by phase, not across unrelated phases. No validation reuse.",
+    "Warm-up separate. The path checks may be scheduled before equivalent OFF cases as separate witnesses.",
+    "Each cost profile mode 1 boundary shared once, one single block TX/RX. Each page must have a unique generation per port.",
+    "Missing same-turn and same-work pairs stay missing. Do not mix direction/profile or substitute any timing.",
+    "Baseline drift across clock windows and regression not identifiable from one point per cell.",
+    "Remaining modified singles and combinations conditional on matchable decision. Applications separately guarded.",
+    "Restore 000/000 and all monitors OFF. Honor all guard and lease terms."
+  ],
+  "rows": [
+    {
+      "position": 1,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 2,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 3,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 4,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 5,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        4,
+        4
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 6,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 7,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        5,
+        5
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 8,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 9,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        6,
+        6
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 10,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 11,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        2,
+        2
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 12,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 13,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        3,
+        3
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 14,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 15,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/000",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 16,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/000",
+      "cache_mode": [
+        4,
+        4
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 17,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/000",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 18,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/000",
+      "cache_mode": [
+        2,
+        2
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 19,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/000",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 20,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 21,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/010",
+      "cache_mode": [
+        4,
+        4
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 22,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 23,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/010",
+      "cache_mode": [
+        2,
+        2
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 24,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/010",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 25,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/000",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 26,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/000",
+      "cache_mode": [
+        4,
+        4
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 27,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/000",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 28,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/000",
+      "cache_mode": [
+        2,
+        2
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 29,
+      "phase": "cost",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/000",
+      "cache_mode": [
+        1,
+        1
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 30,
+      "phase": "both-off",
+      "GE0_GE1": "RX/RX",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 31,
+      "phase": "both-off",
+      "GE0_GE1": "RX/RX",
+      "selectors": "100/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 32,
+      "phase": "both-off",
+      "GE0_GE1": "RX/RX",
+      "selectors": "000/100",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 33,
+      "phase": "both-off",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 34,
+      "phase": "both-off",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 35,
+      "phase": "both-off",
+      "GE0_GE1": "TX/RX",
+      "selectors": "000/010",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 36,
+      "phase": "both-off",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 37,
+      "phase": "both-off",
+      "GE0_GE1": "RX/TX",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 38,
+      "phase": "both-off",
+      "GE0_GE1": "RX/TX",
+      "selectors": "010/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 39,
+      "phase": "both-off",
+      "GE0_GE1": "RX/TX",
+      "selectors": "000/001",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 40,
+      "phase": "both-off",
+      "GE0_GE1": "RX/TX",
+      "selectors": "010/001",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 41,
+      "phase": "single-off",
+      "GE0_GE1": "TX/-",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 32,
+      "MiB_s_per_flow": 4,
+      "proof": ""
+    },
+    {
+      "position": 42,
+      "phase": "single-off",
+      "GE0_GE1": "TX/-",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 43,
+      "phase": "single-off",
+      "GE0_GE1": "-/TX",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 32,
+      "MiB_s_per_flow": 4,
+      "proof": ""
+    },
+    {
+      "position": 44,
+      "phase": "single-off",
+      "GE0_GE1": "-/TX",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 45,
+      "phase": "single-off",
+      "GE0_GE1": "-/RX",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 32,
+      "MiB_s_per_flow": 4,
+      "proof": ""
+    },
+    {
+      "position": 46,
+      "phase": "single-off",
+      "GE0_GE1": "-/RX",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 47,
+      "phase": "single-off",
+      "GE0_GE1": "RX/-",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 32,
+      "MiB_s_per_flow": 4,
+      "proof": ""
+    },
+    {
+      "position": 48,
+      "phase": "single-off",
+      "GE0_GE1": "RX/-",
+      "selectors": "000/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": false,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": ""
+    },
+    {
+      "position": 49,
+      "phase": "path",
+      "GE0_GE1": "RX/RX",
+      "selectors": "100/000",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": true,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": "ifindex, f6_stats and poll banks before release"
+    },
+    {
+      "position": 50,
+      "phase": "path",
+      "GE0_GE1": "RX/RX",
+      "selectors": "000/100",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": true,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": "ifindex, f6_stats and poll banks before release"
+    },
+    {
+      "position": 51,
+      "phase": "path",
+      "GE0_GE1": "TX/RX",
+      "selectors": "001/010",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": true,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": "ifindex, f6_stats and poll banks before release"
+    },
+    {
+      "position": 52,
+      "phase": "path",
+      "GE0_GE1": "RX/TX",
+      "selectors": "010/001",
+      "cache_mode": [
+        0,
+        0
+      ],
+      "T0": true,
+      "F25": false,
+      "MiB_per_flow": 16,
+      "MiB_s_per_flow": 2,
+      "proof": "ifindex, f6_stats and poll banks before release"
+    }
+  ]
+}

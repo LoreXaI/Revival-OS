@@ -1,5 +1,7 @@
 # ETH-06 F6 · Quali modifiche meritano la qualifica?
 
+[Avvio di 91 R4 e perimetro del turno 94](#quale-configurazione-ha-raggiunto-il-banco)
+
 [Buchi TCP e cinque configurazioni SMB su P4](#dove-cadono-i-buchi-tcp-su-p4)
 
 [Consegne SMB, ritrasmissioni e QK-TCP nelle due direzioni](#le-pause-smb-richiedono-ritrasmissioni)
@@ -8,11 +10,27 @@
 
 [Collaudi](index.md) · [Registro dei 38 obiettivi](eth06-coverage.md) · [Dossier e allegati](eth06.md#quali-patch-meritano-la-qualifica-f6) · [MEM-03](mem03-close.md)
 
-Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.119. Ai quattro GET fisici del lotto 92 su H3/P4 seguono cinque confronti applicativi e tre GET diagnostici. Il confronto fra NIC del lotto 93 avviene nel guest. La validazione F5 del turno 85 conserva intatti i suoi 14 esiti ammessi su 17, le esclusioni e le previsioni originali. Le revisioni fino a 88 escludevano la sessione dalla taratura. La revisione 89 ne riusa un derivato per lo sviluppo. La prossima verifica indipendente richiede un altro avvio e osservazioni nuove.
+Studio sul ramo sperimentale Kirkwood Simulator, candidata 1.91 r5 e Linux 6.12.119. Ai quattro GET fisici del lotto 92 su H3/P4 seguono cinque confronti applicativi e tre GET diagnostici. Il confronto fra NIC del lotto 93 avviene nel guest. La validazione F5 del turno 85 conserva intatti i suoi 14 esiti ammessi su 17, le esclusioni e le previsioni originali. Le revisioni fino a 88 escludevano la sessione dalla taratura. La revisione 89 ne riusa un derivato per lo sviluppo. Il turno 94 ha un nuovo avvio. La verifica indipendente usa soltanto le osservazioni riservate a questo scopo.
 
 Per ridurre le copie valutare [i lotti di S1 Direct](#quale-lotto-interno-conviene-a-s1-direct) separatamente dalla READ. Resta aperto il [caso Windows da 4 GB](#come-verificare-gli-arresti-della-copia-windows-da-4-gb).
 
 Per il confronto fra protocolli, vedere [percorsi Linux e syscall osservate](#quali-servizi-evitano-il-passaggio-del-file-in-spazio-utente) e [condizioni da confrontare](#quali-confronti-portare-al-banco).
+
+## Quale configurazione ha raggiunto il banco?
+
+**Il TS-419P+ ha avviato il kernel diagnostico 91 R4 sulla root P4 esistente.** Il [riscontro di avvio](evidence/eth06/start-94-v1/boot.json) riguarda Linux 6.12.119, DTB SATA-01B e RootFS1 H3. I selettori sono a `000/000`, la sonda cache è spenta su entrambe le porte e le banche T0 e F2.5 sono vuote. Il kit 89 rimane archiviato. Questa build sperimentale resta separata dalla candidata 1.91.
+
+Con USB e dischi fuori, B ha acquisito due copie NOR concordi in QTS. Dopo la programmazione ha riscontrato altre due letture esatte. Il kernel lascia 161.772 B nel limite dei sette blocchi. U-Boot, ambiente e configurazione coincidono byte per byte con la copia iniziale della sessione. Rispetto all'archivio rc11 i dieci byte diversi in NAS Config appartengono ai tempi e al contatore di mount ext2 e all'ultimo accesso dell'inode 12. Il confronto storico da solo non identifica quando siano cambiati.
+
+Il soccorso in RAM ha confermato il kernel. B e l'operatore hanno reinserito insieme USB e vassoi a macchina spenta. Al primo avvio con i supporti, SSH non ha raggiunto il NAS e il display indicava un indirizzo link-local. Dopo il ritiro del TFTP temporaneo e un avvio ordinario con la sola GE0, l'indirizzo abituale è tornato disponibile. La causa resta aperta. Ricollegata GE1, B ha verificato entrambe le porte a 1 Gbit/s, p1 in sola lettura, p2 abbinata, RAID1 sano e inattivo, servizi e protezioni. I dischi giravano ancora al controllo di avvio.
+
+### Come si separano prova e caratterizzazione?
+
+I due trasferimenti preliminari in RAM da 8 MiB a sonde spente precedono la validazione. La sessione monouso 89/91 riserva quattro casi su GE0 con GE1 collegata e silente. T0 osserva un poll ogni 97, a partire dal primo. Contano i totali interni di IRQ e poll. L'archivio delle previsioni, il confronto e il registro delle sessioni rimangono separati dalla scelta delle patch.
+
+La [sequenza di caratterizzazione](evidence/eth06/start-94-v1/sequence.json) elenca soltanto le 52 posizioni successive al sigillo. Prevede 29 finestre di costo, 11 a doppia porta e 8 singole a sonde spente, più 4 riscontri dei percorsi con T0. Le posizioni indicano il piano. I riscontri dei percorsi possono precedere le finestre da interpretare. Restano da attestare le esecuzioni effettive e il rientro H3/P4.
+
+Il [riduttore di blocco](https://github.com/LoreXaI/Revival-OS/blob/411f740393f91fd200ae3571951a1a205cf3e434/tools/kirkwood-sim/qk01/eth06/f6_cost94.py) verifica 27 generazioni per porta su pagine sintetiche. Confronta TX e RX separatamente, tenendo fissa l'altra porta. Senza uguale esposizione lascia vuoto il risparmio per operazione. Un'unica pagina di modo 2 per combinazione non identifica una regressione entro il profilo. La sottrazione del riferimento a vuoto del modo 4 verifica la sensibilità del risultato. I modi 5 e 6 mantengono le proprie unità. [Condizioni e riproduzione](evidence/eth06/start-94-v1/manifest.json) · [Impronte](evidence/eth06/start-94-v1/SHA256SUMS.txt).
 
 ## Dove cadono i buchi TCP su P4?
 
@@ -39,6 +57,8 @@ Il [quintetto fisico](evidence/eth06/physical-94-v1/extras.json) prosegue il [co
 | 1 MiB | 0 su 8 | 0 | 91,376–307,429 ms |
 | 8 MiB | 4 su 4 | 21 | 666,660–1.559,463 ms |
 
+**Quanto tempo serve per consegnare lo stesso volume?** Il [ricalcolo sui dodici GET](evidence/eth06/start-94-v1/delivery.json) prende sei intervalli consecutivi da 8 MiB per copia e separa l'ultimo MiB. A READ da 1 MiB i 48 intervalli durano tutti almeno 500 ms, con mediana 646,485 ms. A READ da 8 MiB superano o raggiungono la soglia 21 intervalli su 24, con mediana 633,154 ms. Nel primo gruppo il client segnala il progresso anche fra due confini. La mediana fra consegne, prima compresa, è 80,019 ms su 392 intervalli contro 627,555 ms su 28. I dati sostengono aggiornamenti più frequenti. La velocità a pari volume e la tenuta della copia Windows restano questioni distinte.
+
 Il segnale di continuità a 1 MiB attraversa più configurazioni. Contare le finestre descrive la copertura, senza attribuire loro il peso di repliche a parità di client, DSO e osservatore. Nei due confronti Direct120 QD1 a ordine invertito il throughput varia di −0,402 e +2,098 MiB/s e la CPU globale occupata nell'intervallo più ampio varia di +470 e −1.210 ms. Resta da dimostrare la tenuta sotto concorrenza e sulla copia lunga. La configurazione in produzione resta invariata.
 
 ### Quali eventi si vedono sul ricevitore?
@@ -59,7 +79,7 @@ La finestra ON è più veloce di entrambi gli OFF. Una sola terna, con variabili
 
 ### Che cosa è pronto prima della transizione?
 
-Il [replay delle coppie R4 e H3](evidence/eth06/physical-94-v1/pair-replay.json) verifica in memoria andata, ritorno, divergenza della NOR iniziale e rilettura finale errata. I [controlli di laboratorio](evidence/eth06/physical-94-v1/checks.json) includono prove offline di avvio, custodia e recupero. Restano da verificare sul silicio il nuovo avvio e i percorsi effettivi. La p1 P4 resta invariata, la copia storica di p2 serve al soccorso. Il kit 89 rimane disponibile come ripiego prima della scelta fisica. La validazione monouso 89/91 precede la caratterizzazione. I [tempi di 85](evidence/eth06/physical-94-v1/tempi85.json) servono solo alla pianificazione e comprendono anche finestre escluse.
+Il [replay delle coppie R4 e H3](evidence/eth06/physical-94-v1/pair-replay.json) verifica in memoria andata, ritorno, divergenza della NOR iniziale e rilettura finale errata. I [controlli di laboratorio](evidence/eth06/physical-94-v1/checks.json) includono prove offline di avvio, custodia e recupero. L'[avvio del turno 94](#quale-configurazione-ha-raggiunto-il-banco) ha poi confermato la configurazione sul silicio. I percorsi effettivi richiedono riscontri sotto carico. La p1 P4 resta invariata, la copia storica di p2 serve al soccorso. Il kit 89 rimane disponibile come ripiego prima della scelta fisica. La validazione monouso 89/91 precede la caratterizzazione. I [tempi di 85](evidence/eth06/physical-94-v1/tempi85.json) servono solo alla pianificazione e comprendono anche finestre escluse.
 
 [Manifesto, sorgenti e riproduzione](evidence/eth06/physical-94-v1/manifest.json) · [Impronte](evidence/eth06/physical-94-v1/SHA256SUMS.txt)
 

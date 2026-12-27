@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+[Avvio di 91 R4 e perimetro del turno 94](eth06-f6.md#quale-configurazione-ha-raggiunto-il-banco) · [boot.json](evidence/eth06/start-94-v1/boot.json) · [delivery.json](evidence/eth06/start-94-v1/delivery.json) · [sequence.json](evidence/eth06/start-94-v1/sequence.json) · [manifest.json](evidence/eth06/start-94-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/start-94-v1/SHA256SUMS.txt)
+
 [Buchi TCP e cinque configurazioni SMB su P4](eth06-f6.md#dove-cadono-i-buchi-tcp-su-p4) · [SHA256SUMS.txt](evidence/eth06/physical-94-v1/SHA256SUMS.txt) · [checks.json](evidence/eth06/physical-94-v1/checks.json) · [extras.json](evidence/eth06/physical-94-v1/extras.json) · [igb.json](evidence/eth06/physical-94-v1/igb.json) · [manifest.json](evidence/eth06/physical-94-v1/manifest.json) · [pair-replay.json](evidence/eth06/physical-94-v1/pair-replay.json) · [tempi85.json](evidence/eth06/physical-94-v1/tempi85.json)
 
 [Consegne SMB, ritrasmissioni e QK-TCP nelle due direzioni](eth06-f6.md#le-pause-smb-richiedono-ritrasmissioni) · [SHA256SUMS.txt](evidence/eth06/live-92-v1/SHA256SUMS.txt) · [audit.json](evidence/eth06/live-92-v1/audit.json) · [controls.json](evidence/eth06/live-92-v1/controls.json) · [history.json](evidence/eth06/live-92-v1/history.json) · [manifest.json](evidence/eth06/live-92-v1/manifest.json) · [physical.json](evidence/eth06/live-92-v1/physical.json) · [rtl.json](evidence/eth06/live-92-v1/rtl.json) · [virtio.json](evidence/eth06/live-92-v1/virtio.json)

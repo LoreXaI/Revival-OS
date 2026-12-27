@@ -1,5 +1,7 @@
 # ETH-06 · Registro di copertura
 
+[Avvio di 91 R4 e perimetro del turno 94](eth06-f6.md#quale-configurazione-ha-raggiunto-il-banco) · Confermato l’avvio diagnostico. Restano 38 obiettivi e le esclusioni precedenti, compresa SD1.
+
 [Buchi TCP e cinque configurazioni SMB su P4](eth06-f6.md#dove-cadono-i-buchi-tcp-su-p4) · Otto nuovi GET fisici, compresa la terna di osservazione. Restano 38 obiettivi. Ancora aperte la copia lunga sotto SD1, la segnalazione Windows e la selezione sul silicio.
 
 [Consegne SMB, ritrasmissioni e QK-TCP nelle due direzioni](eth06-f6.md#le-pause-smb-richiedono-ritrasmissioni) · Quattro GET fisici P4 e otto GET in guest con doppia cattura. Rimangono aperte l’attribuzione delle ritrasmissioni TX e la copia lunga sotto SD1. Restano 38 obiettivi.

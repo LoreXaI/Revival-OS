@@ -1,0 +1,76 @@
+{
+  "fit_allowed": false,
+  "groups": [
+    {
+      "cap_MiB": 1,
+      "common_8MiB": {
+        "ge_500ms": 48,
+        "max_ns": 877983018,
+        "median_ns": 646484887.0,
+        "min_ns": 589560771,
+        "n": 48
+      },
+      "delivery": {
+        "ge_500ms": 0,
+        "max_ns": 307428864,
+        "median_ns": 80018966.0,
+        "min_ns": 361284,
+        "n": 392
+      },
+      "ids": [
+        "eth06-f6-92-d-b1-r3",
+        "eth06-f6-92-d-b2",
+        "eth06-f6-92-extra-iov120-1-r2",
+        "eth06-f6-92-extra-iov132-1-r2",
+        "eth06-f6-92-extra-d-default-1-r2",
+        "eth06-f6-92-p4-igb-01-off-before",
+        "eth06-f6-92-p4-igb-01-on",
+        "eth06-f6-92-p4-igb-01-off-after"
+      ],
+      "tail_1MiB": {
+        "ge_500ms": 0,
+        "max_ns": 104210448,
+        "median_ns": 80040965.5,
+        "min_ns": 78674617,
+        "n": 8
+      }
+    },
+    {
+      "cap_MiB": 8,
+      "common_8MiB": {
+        "ge_500ms": 21,
+        "max_ns": 1559463059,
+        "median_ns": 633154012.0,
+        "min_ns": 72300918,
+        "n": 24
+      },
+      "delivery": {
+        "ge_500ms": 21,
+        "max_ns": 1559463059,
+        "median_ns": 627555255.5,
+        "min_ns": 72300918,
+        "n": 28
+      },
+      "ids": [
+        "eth06-f6-92-d-a8",
+        "eth06-f6-92-d-a2",
+        "eth06-f6-92-extra-first128-8-r2",
+        "eth06-f6-92-extra-d-default-8-r2"
+      ],
+      "tail_1MiB": {
+        "ge_500ms": 0,
+        "max_ns": 82186966,
+        "median_ns": 80210928.0,
+        "min_ns": 78680987,
+        "n": 4
+      }
+    }
+  ],
+  "note": "Same 12 encrypted RAM GETs. Client clock from begin. Six complete intervals of 8 MiB per GET, 1 MiB tail separate. Pooled descriptive counts, not independent samples.",
+  "schema": "eth06-progress94-v1",
+  "sources": {
+    "live-92-v1/physical.json": "f7f065c93b8b6a8dbe2ff56ee8db6322b18c49e921edda8b70bd37c1200dde99",
+    "physical-94-v1/extras.json": "71f042f83f628ee3b1a75a8b701ac7bbaa67f5d5e5d8e33cb3703bf7437707b0",
+    "physical-94-v1/igb.json": "1d6078c34372a316a8518cdf15fe6ec0ed127a357fdd3626c2422f06855e22d4"
+  }
+}

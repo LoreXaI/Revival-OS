@@ -1,0 +1,92 @@
+{
+  "boot": {
+    "cache": [
+      0,
+      0
+    ],
+    "f6": [
+      "000",
+      "000"
+    ],
+    "network_Mbit_s": [
+      1000,
+      1000
+    ],
+    "p2": "bound",
+    "power_at_boot_check": "spinning",
+    "raid1": "in sync, idle, rw, ext4 errors 0",
+    "root": "p1 ro",
+    "storage": "PCI 4 + SoC 2, DTB SATA-01B",
+    "t0_f25_banks_empty": true
+  },
+  "fit_allowed": false,
+  "forward": {
+    "config": {
+      "adjacent_identical": 0,
+      "distinct_regions": 1,
+      "field_changes": {
+        "inode12_i_atime": 1,
+        "s_mnt_count": 1,
+        "s_mtime": 1,
+        "s_wtime": 1
+      },
+      "mount_increments": {
+        "30": 1
+      },
+      "offset_changes": {
+        "0x2588": 1,
+        "0x2589": 1,
+        "0x258a": 1,
+        "0x42c": 1,
+        "0x42d": 1,
+        "0x42e": 1,
+        "0x430": 1,
+        "0x431": 1,
+        "0x432": 1,
+        "0x434": 1
+      },
+      "pairs": 1,
+      "unclassified_bytes": 0,
+      "versus_rc11_bytes_changed": {
+        "10": 1
+      }
+    },
+    "nor_sha256": "c1c44cae64081619a14a660f497a962967274e5e5ae2ea251938d57212f93ce3",
+    "receipt_sha256": "a4f9678fe03351ac93a18e13c0ebbec021059a9e071e5fea5dfc7a2a2e18468c",
+    "result": {
+      "direction": "forward",
+      "kernel_padding_B": 161772,
+      "kernel_sha256": "5f8fdd38e90bceabef392ab0d5f8c3cb7db45f710b86ddd56879ed3e53563d0f",
+      "protected_bytes_equal": true,
+      "rootfs1_sha256": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a"
+    }
+  },
+  "known_cause_of_connectivity_failure": false,
+  "missed_ssh_sha256": "163eed8e22d832638c6599022f5d73db1a50019d28c31a8898b36a054e6aedb1",
+  "model": "TS-419P+",
+  "notes_sha256": "85c8771ac0fdc1ceafe49a67d7b0e2f9313a30235ff806c3f83c1a2f5dac6247",
+  "origin": "physical",
+  "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "private_receipts": {
+    "poweroff": "804b7dd9ed2770461ad8ec5ff994c73a2c53d2378396f9a6c3697954393b3f36",
+    "r4-boot": "8087b568d9084f8d0af8d908c9a9cb948dbd504758fb756893df70c278e66d81",
+    "r4-rescue": "183b9590ed6070fd77b5451d9457bf699d8ae443d2d608b5e1739a23fe76b4b3",
+    "router-ready": "1598cf10950de26b7616fcd6a22b9839e5f919f59bdb61f1ae940aa9afc19f47",
+    "router-released": "f78dd798421c4d5fc08938058c4253659104003d1c789dcb0f55b20a3f245ff3"
+  },
+  "production": false,
+  "progression": [
+    "P4 safe storage",
+    "QTS recovery without media",
+    "two matching initial NOR reads",
+    "R4 program and two matching readbacks",
+    "R4 rescue in RAM",
+    "SSH unavailable on first boot with media",
+    "temporary TFTP removed",
+    "normal boot GE0 and verified P4 after GE1 reconnection"
+  ],
+  "return_tested_this_turn": false,
+  "schema": "eth06-r4-start94-v1",
+  "usb_written_by_installer": false,
+  "version": "1.91 r5 diagnostic 91 R4"
+}
