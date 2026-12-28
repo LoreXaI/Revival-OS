@@ -1,5 +1,7 @@
 # Collaudi
 
+**[SIM-07C · Origine delle ritrasmissioni](sim07c.md)** · Dal mittente al lettore attraverso la coda Ethernet. [Raffiche, timer e riscontri](sim07c-meccanismi.md).
+
 **[Origine delle ritrasmissioni](ritrasmissioni.md)** · Confronto fra i due estremi TCP, geometria SMB e pause di servizio.
 
 **[SIM-07 · Concorrenza su un core](sim07.md)** · Tempo fra consegne SMB e avanzamento degli altri servizi durante la verifica RAID. [SIM-07B](sim07.md#sim-07b-quali-attese-riusciamo-a-spiegare) approfondisce le pause TCP e i segnali di saturazione.

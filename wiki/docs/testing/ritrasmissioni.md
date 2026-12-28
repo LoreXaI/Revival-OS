@@ -1,5 +1,7 @@
 # Dove nascono le ritrasmissioni?
 
+[SIM-07C](sim07c.md) mette alla prova le ipotesi con due ARM926, code controllate e controlli diretti di ETH-06.
+
 **In ricezione il NAS ha visto arrivare due volte la stessa coda prima di confermarla. In trasmissione il PC ha visto buchi che si chiudono con dati marcati più tardi dal mittente.** Il primo caso punta al ritardo del riscontro. Il secondo rende più probabile la mancata consegna degli originali rispetto al solo riordino. Nessuna traccia identifica ancora il componente che li perde.
 
 Indagine retrospettiva del 28 dicembre 2026 su TS-419P+, da r3 a H3/P4 e 91 R4 diagnostica, QEMU ARM926 e simulatore. Integra [ETH-06](eth06-coverage.md), [F6](eth06-f6.md) e [SIM-07B](sim07.md#che-cosa-precede-il-recupero-tcp). Le campagne hanno configurazioni diverse. Nessuna qualifica della candidata 96 o della stabile 1.90. Nessun nuovo accesso fisico, fit o cambio di configurazione.
