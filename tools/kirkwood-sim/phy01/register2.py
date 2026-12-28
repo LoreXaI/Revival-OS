@@ -7,6 +7,9 @@ from .transfer import read
 CHANGES = {
     "MD01":("smentita sul ferro in isolamento","96 senza client intenzionali. Progresso 35,976 MiB/s su 47,87 s dopo assestamento. Massimo sostenibile e costo netto restano aperti.", "solo"),
     "MD02":("parziale","Il massimo di sistema è 195,31 MiB/s e il massimo campionato riportato dal kernel è 38,03 MiB/s in isolamento. Nessuna osservazione interna delle singole decisioni.", "solo"),
+    "MD03":("rinviata","Custodia e annullamento provati sul check isolato a limiti invariati. Nessun confronto con NFS o ritiro di un tetto temporaneo sulla 96.", "solo"),
+    "MD10":("rinviata","La seconda serie include una pausa da 299 ms a 1 MiB anche senza check. Nessuna serie fisica durante il check per verificare la periodicità di B05.", "report"),
+    "MD11":("parziale nel guest","Custodia del file anonimo provata in ARM926. Restano da verificare la lettura anticipata e il costo sui concorrenti con dischi reali.", "reader"),
     "MD04":("identità verificata","Impronte delle note md-mod e raid1 conformi ai due ELF della p1 corrente. Il percorso di contesa richiede S5.", "report"),
     "MD06":("parziale","Avvio isolato e annullamento confermati sul ferro dopo due veti prima del comando. Nove campioni, CPU globale 100%. Mancano i tempi dei singoli task.", "solo"),
     "NET11":("compatibile","155 e 260 repliche in GET distinti, deficit aggregati dello stesso numero di segmenti. Nessuna cronologia trasferibile al caso storico da 526.", "report"),
@@ -31,7 +34,7 @@ ADDED = [
 
 DECISIONS = {
     "08-1": ("compatibile ma non discriminata", "Il profilo nativo resta lontano dal tetto sui campioni lenti. Per distinguere causa 1 e 3 serve S5, a parità di cap effettivo e geometria.", "resume-v1/solo"),
-    "08-2": ("rinviata", "Il nuovo BAAB su 96 è senza manutenzione. Non permette l’attribuzione delle pause a MD.", "resume-v1/report"),
+    "08-2": ("rinviata", "Manutenzione e GET acquisiti separatamente. Prima del confronto servono guardie comuni e collaudo dei tempi di rilascio.", "resume-v1/mixed"),
     "08-3": ("parziale nel guest", "S7 ricostruisce attese da transizioni complete. Non si può censire ogni task eseguibile nell’istante del controllo.", "phy01-sonde"),
     "08-4": ("non osservabile in v1", "Il tempo della singola richiesta include altre fasi. Nessuna attribuzione alle barriere da soli intervalli.", "phy01-sonde"),
     "08-5": ("differita", "Nessuna correlazione fisica verificata fra attese per il limite e pause a pari servizio. Misurare anche il costo di tutti i risvegli.", "resume-v1/freeze"),
