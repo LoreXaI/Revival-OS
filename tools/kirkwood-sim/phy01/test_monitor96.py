@@ -70,3 +70,68 @@ class TestReduction(unittest.TestCase):
                     reduce_window(frames)
         with self.assertRaises(ValueError):
             reduce_window(orig[:1])
+
+
+class Plateau(unittest.TestCase):
+    def setUp(self):
+        self.data = [fixture() for _ in range(3)]
+        for idx,w in enumerate(self.data):
+            for f in w:
+                f["uptime"] += 30*idx
+                f["uptime_end"] += 30*idx
+                if idx != 1:
+                    f.update(sync_action="idle",sync_speed=None,sync_completed="none",done_kib=None,total_kib=None)
+
+    def test_isolated(self):
+        from .plateau import isolated
+        result = isolated(*self.data)
+        self.assertFalse(result["above_ten"])
+        self.assertEqual(result["background_sensitivity_ms_per_MiB"],[0,0])
+        lo,hi=result["solo"]["endpoint_bounds_MiB_s"]
+        self.assertLess(lo,1)
+        self.assertGreater(hi,1)
+        self.assertEqual(result["solo"]["first_half_MiB_s"],1)
+        self.assertFalse(result["solo"]["target_40s"])
+
+    def test_drift(self):
+        from .plateau import isolated
+        for key,bad in (("array_diskseq",12),("boot_sha256","b"*64),("sync_speed_max","200000 (local)")):
+            data=copy.deepcopy(self.data)
+            for s in data[-1]:
+                s[key]=bad
+            with self.assertRaises(ValueError):
+                isolated(*data)
+
+    def test_net(self):
+        from .plateau import epoch
+        samples = self.data[1]
+        for i,s in enumerate(samples):
+            s.update(smb_nfs_connections=[0,0], eth0_net_dev=[i]*16)
+            s["irq"]["storage"]=10*i
+        row = epoch(samples)
+        self.assertEqual(row["net_dev_delta"],[2]*16)
+        self.assertEqual(row["irq_groups"]["storage"],20)
+        self.assertIsNone(row["softirq_groups"]["cesa"])
+        samples[1]["smb_nfs_connections"]=[0,1]
+        with self.assertRaises(ValueError):
+            epoch(samples)
+
+    def test_primary(self):
+        from .plateau import screen
+        before,solo,after = [],[],[]
+        for n, w in enumerate([before]*2+[solo]*9+[after]*2):
+            s=copy.deepcopy(self.data[1 if w is solo else 0][1])
+            s.update(uptime=n*5.1,uptime_end=n*5.1+.05,smb_nfs_connections=[0,0],eth0_net_dev=[n]*16)
+            if w is solo:
+                s.update(done_kib=n*5000)
+            for d in s["members"]:
+                d["stat"][2]=n*10000
+            s["cpu"]=[n*t for t in s["cpu"]]
+            w.append(s)
+        self.assertTrue(screen(before,solo,after)["primary_metrics_complete"])
+        self.assertFalse(screen(before,solo[:1]+solo[-2:],after)["primary_metrics_complete"])
+        solo[-1]["uptime"]=solo[0]["uptime"]+40
+        self.assertFalse(screen(before,solo,after)["primary_metrics_complete"])
+        after[0]["cpu"][0]=0
+        with self.assertRaises(ValueError):
+            screen(before,solo,after)
