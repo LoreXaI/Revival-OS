@@ -1,5 +1,7 @@
 # Kirkwood su un core · fase 4
 
+**[Riscontro PHY-01 sulla 96](transfer96/README.md)** · Replay dei due versi, accumulo pre-GRO, costo per READ e geometria TCP. [Esiti](../../wiki/docs/testing/phy01.md).
+
 **[Replay TCP](tcp_replay/README.md)** · Previsione della prima scrittura e distinzione fra consegna dei dati e chiusura.
 
 **[MEM-04B](mem04b/README.md)** · Concorrenza, HTTP e ammissione TCP durante una scrittura. [Esiti](../../wiki/docs/testing/mem04b.md).
