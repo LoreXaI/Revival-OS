@@ -1,0 +1,494 @@
+{
+  "compiler": "13.3.0",
+  "decisions_arm": 690,
+  "decisions_host": 552,
+  "flags": [
+    "-DEXTRACTED_MD",
+    "-fno-strict-aliasing",
+    "-fno-builtin",
+    "-Os",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-stack-protector",
+    "-march=armv5te",
+    "-mfloat-abi=soft",
+    "-marm",
+    "-mtune=xscale",
+    "-mapcs",
+    "-mno-sched-prolog",
+    "-fno-omit-frame-pointer",
+    "-fconserve-stack",
+    "-static"
+  ],
+  "functions_B": {
+    "__bitmap_equal": 112,
+    "bitmap": 84,
+    "four": 204,
+    "lines": 80,
+    "reference": 64,
+    "single": 120
+  },
+  "hashes": {
+    "__bitmap_equal": "7e4a9441aeb3618cce783a481d235773dcc63e2076ea2c4d6984b4d981d6269b",
+    "reference": "63127aed706bc12c3477f4fbf4722ba28edf6ffa7f567a3f815f8fc279a6fcde"
+  },
+  "predicates": 159746,
+  "qemu": "qemu-arm version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.3)",
+  "rows": [
+    {
+      "difference": -1,
+      "length": 4096,
+      "method": "reference",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 32778,
+        "single": 0
+      },
+      "steps": 32778
+    },
+    {
+      "difference": -1,
+      "length": 4096,
+      "method": "single",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 0,
+        "single": 7183
+      },
+      "steps": 7183
+    },
+    {
+      "difference": -1,
+      "length": 4096,
+      "method": "four",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 5393,
+        "lines": 0,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 5393
+    },
+    {
+      "difference": -1,
+      "length": 4096,
+      "method": "bitmap",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 7179,
+        "bitmap": 15,
+        "four": 0,
+        "lines": 0,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 7194
+    },
+    {
+      "difference": -1,
+      "length": 4096,
+      "method": "lines",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 2314,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 2314
+    },
+    {
+      "difference": 0,
+      "length": 4096,
+      "method": "reference",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 12,
+        "single": 0
+      },
+      "steps": 12
+    },
+    {
+      "difference": 0,
+      "length": 4096,
+      "method": "single",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 0,
+        "single": 17
+      },
+      "steps": 17
+    },
+    {
+      "difference": 0,
+      "length": 4096,
+      "method": "four",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 29,
+        "lines": 0,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 29
+    },
+    {
+      "difference": 0,
+      "length": 4096,
+      "method": "bitmap",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 14,
+        "bitmap": 15,
+        "four": 0,
+        "lines": 0,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 29
+    },
+    {
+      "difference": 0,
+      "length": 4096,
+      "method": "lines",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 16,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 16
+    },
+    {
+      "difference": 31,
+      "length": 4096,
+      "method": "reference",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 260,
+        "single": 0
+      },
+      "steps": 260
+    },
+    {
+      "difference": 31,
+      "length": 4096,
+      "method": "single",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 0,
+        "single": 66
+      },
+      "steps": 66
+    },
+    {
+      "difference": 31,
+      "length": 4096,
+      "method": "four",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 50,
+        "lines": 0,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 50
+    },
+    {
+      "difference": 31,
+      "length": 4096,
+      "method": "bitmap",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 63,
+        "bitmap": 15,
+        "four": 0,
+        "lines": 0,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 78
+    },
+    {
+      "difference": 31,
+      "length": 4096,
+      "method": "lines",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 25,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 25
+    },
+    {
+      "difference": 4095,
+      "length": 4096,
+      "method": "reference",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 32772,
+        "single": 0
+      },
+      "steps": 32772
+    },
+    {
+      "difference": 4095,
+      "length": 4096,
+      "method": "single",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 0,
+        "single": 7178
+      },
+      "steps": 7178
+    },
+    {
+      "difference": 4095,
+      "length": 4096,
+      "method": "four",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 5384,
+        "lines": 0,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 5384
+    },
+    {
+      "difference": 4095,
+      "length": 4096,
+      "method": "bitmap",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 7175,
+        "bitmap": 15,
+        "four": 0,
+        "lines": 0,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 7190
+    },
+    {
+      "difference": 4095,
+      "length": 4096,
+      "method": "lines",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 2311,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 2311
+    },
+    {
+      "difference": -1,
+      "length": 3584,
+      "method": "reference",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 28682,
+        "single": 0
+      },
+      "steps": 28682
+    },
+    {
+      "difference": -1,
+      "length": 3584,
+      "method": "single",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 0,
+        "single": 6287
+      },
+      "steps": 6287
+    },
+    {
+      "difference": -1,
+      "length": 3584,
+      "method": "four",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 4721,
+        "lines": 0,
+        "reference": 0,
+        "single": 0
+      },
+      "steps": 4721
+    },
+    {
+      "difference": -1,
+      "length": 3584,
+      "method": "bitmap",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 13,
+        "four": 0,
+        "lines": 0,
+        "reference": 28682,
+        "single": 0
+      },
+      "steps": 28695
+    },
+    {
+      "difference": -1,
+      "length": 3584,
+      "method": "lines",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 2,
+        "reference": 28682,
+        "single": 0
+      },
+      "steps": 28684
+    },
+    {
+      "difference": 510,
+      "length": 511,
+      "method": "reference",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 4092,
+        "single": 0
+      },
+      "steps": 4092
+    },
+    {
+      "difference": 510,
+      "length": 511,
+      "method": "single",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 0,
+        "reference": 28,
+        "single": 910
+      },
+      "steps": 938
+    },
+    {
+      "difference": 510,
+      "length": 511,
+      "method": "four",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 695,
+        "lines": 0,
+        "reference": 28,
+        "single": 0
+      },
+      "steps": 723
+    },
+    {
+      "difference": 510,
+      "length": 511,
+      "method": "bitmap",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 13,
+        "four": 0,
+        "lines": 0,
+        "reference": 4092,
+        "single": 0
+      },
+      "steps": 4105
+    },
+    {
+      "difference": 510,
+      "length": 511,
+      "method": "lines",
+      "outside": 5,
+      "slots": {
+        "__bitmap_equal": 0,
+        "bitmap": 0,
+        "four": 0,
+        "lines": 2,
+        "reference": 4092,
+        "single": 0
+      },
+      "steps": 4094
+    }
+  ],
+  "source": {
+    "drivers/md/raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+    "lib/bitmap.c": "c616e82207126892621e6285f1d29690b1da0c8f167cab3b9ec898b559942806"
+  }
+}

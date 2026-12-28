@@ -1,0 +1,460 @@
+{
+  "conditional_1MiB_splice": [
+    {
+      "fills_min": 16,
+      "rpc": 16,
+      "rpc_KiB": 64
+    },
+    {
+      "fills_min": 16,
+      "rpc": 8,
+      "rpc_KiB": 128
+    },
+    {
+      "fills_min": 16,
+      "rpc": 4,
+      "rpc_KiB": 256
+    },
+    {
+      "fills_min": 16,
+      "rpc": 2,
+      "rpc_KiB": 512
+    },
+    {
+      "fills_min": 16,
+      "rpc": 1,
+      "rpc_KiB": 1024
+    }
+  ],
+  "conditional_cold_8MiB_by_read_KiB": {
+    "1024": {
+      "N": {
+        "contiguous": 8,
+        "disjoint": 16,
+        "first_KiB": 1024,
+        "reads": 8
+      },
+      "S": {
+        "contiguous": 8,
+        "disjoint": 16,
+        "first_KiB": 1024,
+        "reads": 8
+      }
+    },
+    "120": {
+      "N": {
+        "contiguous": 64,
+        "disjoint": 64,
+        "first_KiB": 128,
+        "reads": 69
+      },
+      "S": {
+        "contiguous": 32,
+        "disjoint": 32,
+        "first_KiB": 256,
+        "reads": 69
+      }
+    },
+    "128": {
+      "N": {
+        "contiguous": 64,
+        "disjoint": 64,
+        "first_KiB": 128,
+        "reads": 64
+      },
+      "S": {
+        "contiguous": 32,
+        "disjoint": 32,
+        "first_KiB": 256,
+        "reads": 64
+      }
+    },
+    "180": {
+      "N": {
+        "contiguous": 46,
+        "disjoint": 46,
+        "first_KiB": 180,
+        "reads": 46
+      },
+      "S": {
+        "contiguous": 32,
+        "disjoint": 32,
+        "first_KiB": 256,
+        "reads": 46
+      }
+    },
+    "256": {
+      "N": {
+        "contiguous": 32,
+        "disjoint": 32,
+        "first_KiB": 256,
+        "reads": 32
+      },
+      "S": {
+        "contiguous": 32,
+        "disjoint": 32,
+        "first_KiB": 256,
+        "reads": 32
+      }
+    },
+    "512": {
+      "N": {
+        "contiguous": 16,
+        "disjoint": 16,
+        "first_KiB": 512,
+        "reads": 16
+      },
+      "S": {
+        "contiguous": 16,
+        "disjoint": 16,
+        "first_KiB": 512,
+        "reads": 16
+      }
+    },
+    "540": {
+      "N": {
+        "contiguous": 16,
+        "disjoint": 31,
+        "first_KiB": 540,
+        "reads": 16
+      },
+      "S": {
+        "contiguous": 16,
+        "disjoint": 31,
+        "first_KiB": 540,
+        "reads": 16
+      }
+    },
+    "64": {
+      "N": {
+        "contiguous": 64,
+        "disjoint": 64,
+        "first_KiB": 128,
+        "reads": 128
+      },
+      "S": {
+        "contiguous": 33,
+        "disjoint": 33,
+        "first_KiB": 128,
+        "reads": 128
+      }
+    },
+    "8192": {
+      "N": {
+        "contiguous": 7,
+        "disjoint": 19,
+        "first_KiB": 1280,
+        "reads": 1
+      },
+      "S": {
+        "contiguous": 7,
+        "disjoint": 19,
+        "first_KiB": 1280,
+        "reads": 1
+      }
+    }
+  },
+  "conditional_nfsd": {
+    "H3_MemTotal_KiB": 514616,
+    "at_512_low_MiB_B": 131072,
+    "default_B": 65536
+  },
+  "observed_pages_inside_then_total": {
+    "arm": {
+      "map": {
+        "0": [
+          [
+            49,
+            64
+          ],
+          [
+            49,
+            64
+          ]
+        ],
+        "1": [
+          [
+            256,
+            288
+          ],
+          [
+            256,
+            288
+          ]
+        ],
+        "2": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "map_random": {
+        "0": [
+          [
+            49,
+            64
+          ],
+          [
+            49,
+            64
+          ]
+        ],
+        "1": [
+          [
+            256,
+            288
+          ],
+          [
+            256,
+            288
+          ]
+        ],
+        "2": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "send_1_pages": {
+        "0": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "1": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "2": [
+          [
+            32,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      },
+      "send_256_pages": {
+        "0": [
+          [
+            256,
+            288
+          ],
+          [
+            256,
+            288
+          ]
+        ],
+        "1": [
+          [
+            256,
+            320
+          ],
+          [
+            256,
+            320
+          ]
+        ],
+        "2": [
+          [
+            256,
+            288
+          ],
+          [
+            256,
+            288
+          ]
+        ]
+      }
+    },
+    "host": {
+      "map": {
+        "0": [
+          [
+            49,
+            64
+          ],
+          [
+            49,
+            64
+          ]
+        ],
+        "1": [
+          [
+            256,
+            288
+          ],
+          [
+            256,
+            288
+          ]
+        ],
+        "2": [
+          [
+            32,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      },
+      "map_random": {
+        "0": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "1": [
+          [
+            256,
+            256
+          ],
+          [
+            256,
+            256
+          ]
+        ],
+        "2": [
+          [
+            32,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      },
+      "send_1_pages": {
+        "0": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "1": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "2": [
+          [
+            32,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      },
+      "send_256_pages": {
+        "0": [
+          [
+            256,
+            288
+          ],
+          [
+            256,
+            288
+          ]
+        ],
+        "1": [
+          [
+            256,
+            320
+          ],
+          [
+            256,
+            320
+          ]
+        ],
+        "2": [
+          [
+            256,
+            288
+          ],
+          [
+            256,
+            288
+          ]
+        ]
+      }
+    }
+  },
+  "r3_NFS": {
+    "D": {
+      "all_md_read_sectors": 1515984,
+      "nominal_less_verified_B": 1048576,
+      "ops": 11040,
+      "rx_per_op_B": 65664.0,
+      "verified_MiB": 689
+    },
+    "H": {
+      "all_md_read_sectors": 0,
+      "nominal_less_verified_B": 1048576,
+      "ops": 15936,
+      "rx_per_op_B": 65664.0,
+      "verified_MiB": 995
+    },
+    "N": {
+      "all_md_read_sectors": 1873432,
+      "nominal_less_verified_B": 1048576,
+      "ops": 14624,
+      "rx_per_op_B": 65664.0,
+      "verified_MiB": 913
+    },
+    "U": {
+      "all_md_read_sectors": 1331544,
+      "nominal_less_verified_B": 1048576,
+      "ops": 10112,
+      "rx_per_op_B": 65664.0,
+      "verified_MiB": 631
+    }
+  },
+  "sha256": {
+    "docs/evidence/v1.91-rc1/smb-server-data/physical-idle-controls.json": "bb1bfa4c32b5d9fb6ba97fafe7cfa9fa13cf3351e11cf40e8be05b8ab92b9bd4",
+    "services_arm.txt": "64e1b03cc5bec953bae1f3b20c4c3bcc1d32e1e54bb5b45c28e3530fe083d684",
+    "services_host.txt": "07cc27bc61f590b3436fedaa421f991dc3dbdd7833eee025785921b0adc1d9f8",
+    "wiki/docs/testing/evidence/mem04/v1/memory.json": "aa4b801bb3a7fc3fdb71f444ee71059546be6298555a516e9985319f67931380"
+  }
+}
