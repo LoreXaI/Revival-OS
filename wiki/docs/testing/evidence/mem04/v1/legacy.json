@@ -1,0 +1,672 @@
+{
+  "base": "29214f170259a58575da8ffac3a038b355db3cd1",
+  "files": 141,
+  "fragment_archive": {
+    "ack_R2": {
+      "cpu_sync_B": 1179648,
+      "dev_sync_B": 1179648,
+      "packets": 768,
+      "peak_pages": 128,
+      "residual_pages": 128
+    },
+    "ack_R3": {
+      "cpu_sync_B": 1179648,
+      "dev_sync_B": 1179648,
+      "packets": 768,
+      "peak_pages": 144,
+      "residual_pages": 128
+    },
+    "ack_R4": {
+      "cpu_sync_B": 1572864,
+      "dev_sync_B": 1572864,
+      "packets": 768,
+      "peak_pages": 64,
+      "residual_pages": 64
+    },
+    "ack_R4C": {
+      "cpu_sync_B": 1572864,
+      "dev_sync_B": 1572864,
+      "packets": 768,
+      "peak_pages": 80,
+      "residual_pages": 64
+    },
+    "alternate_R2": {
+      "cpu_sync_B": 1179648,
+      "dev_sync_B": 1474560,
+      "packets": 768,
+      "peak_pages": 320,
+      "residual_pages": 224
+    },
+    "alternate_R3": {
+      "cpu_sync_B": 1179648,
+      "dev_sync_B": 1179648,
+      "packets": 768,
+      "peak_pages": 208,
+      "residual_pages": 128
+    },
+    "alternate_R4": {
+      "cpu_sync_B": 1572864,
+      "dev_sync_B": 2359296,
+      "packets": 768,
+      "peak_pages": 256,
+      "residual_pages": 128
+    },
+    "alternate_R4C": {
+      "cpu_sync_B": 1572864,
+      "dev_sync_B": 1572864,
+      "packets": 768,
+      "peak_pages": 144,
+      "residual_pages": 64
+    },
+    "pair_R2": {
+      "cpu_sync_B": 1179648,
+      "dev_sync_B": 1474560,
+      "packets": 768,
+      "peak_pages": 320,
+      "residual_pages": 224
+    },
+    "pair_R3": {
+      "cpu_sync_B": 1179648,
+      "dev_sync_B": 1179648,
+      "packets": 768,
+      "peak_pages": 208,
+      "residual_pages": 128
+    },
+    "pair_R4": {
+      "cpu_sync_B": 1572864,
+      "dev_sync_B": 2097152,
+      "packets": 768,
+      "peak_pages": 192,
+      "residual_pages": 144
+    },
+    "pair_R4C": {
+      "cpu_sync_B": 1572864,
+      "dev_sync_B": 1572864,
+      "packets": 768,
+      "peak_pages": 144,
+      "residual_pages": 64
+    }
+  },
+  "historical": {
+    "endpoints": {
+      "eth06-f6-92-d-b1-r3": {
+        "data_segs_out": 35538,
+        "pc_data_segs_in": 35538,
+        "rwnd_limited": 0,
+        "total_retrans": 0,
+        "total_rto": 0,
+        "wnd_B": [
+          64512,
+          1765376
+        ]
+      },
+      "eth06-f6-92-d-b2": {
+        "data_segs_out": 36071,
+        "pc_data_segs_in": 35545,
+        "rwnd_limited": 0,
+        "total_retrans": 526,
+        "total_rto": 1,
+        "wnd_B": [
+          64512,
+          1828864
+        ]
+      }
+    },
+    "reads": 49,
+    "rx": {
+      "batches": 141,
+      "changed": 4853,
+      "empty_bulk": 31,
+      "gets": 82496,
+      "heads": 2256
+    },
+    "shift": 10,
+    "tx": {
+      "fclone": 4515,
+      "flushes": 20,
+      "puts": 837,
+      "tx_napi": 5352
+    },
+    "with_prior": {
+      "field_decreases": 19,
+      "retractions": 0,
+      "transitions": 2362
+    },
+    "within_read": {
+      "field_decreases": 18,
+      "retractions": 0,
+      "transitions": 2313
+    }
+  },
+  "hybrid": {
+    "cells": 10950,
+    "checks": 17,
+    "equal_outputs_despite_distinct_decisions": {
+      "17000114": 18
+    },
+    "executions": 9564,
+    "immediate": {
+      "admission": {
+        "both": 15
+      },
+      "base": 15,
+      "control": [
+        "R1",
+        0,
+        0
+      ],
+      "saving_pct": 15.257416,
+      "ties": 0,
+      "variant": [
+        "full",
+        64,
+        0
+      ],
+      "wins": 15
+    },
+    "modes": {
+      "expensive": {
+        "base": 71,
+        "best_pool_coverage": 30,
+        "copy_wins": [
+          {
+            "capacity": 32,
+            "copied": 84,
+            "cut": 64,
+            "packets": 537,
+            "saving_pct": 12.621896,
+            "seed": 17000311,
+            "ties": 1
+          }
+        ],
+        "invalid": [
+          17000109,
+          17000114,
+          17000314,
+          17000414
+        ],
+        "universal_pools": 0,
+        "wins": {
+          "R1": 41,
+          "R2": 20,
+          "R3C": 1,
+          "R4": 9
+        }
+      },
+      "middle": {
+        "base": 71,
+        "best_pool_coverage": 30,
+        "copy_wins": [
+          {
+            "capacity": 64,
+            "copied": 65,
+            "cut": 64,
+            "packets": 157,
+            "saving_pct": 5.066626,
+            "seed": 17000013,
+            "ties": 6
+          },
+          {
+            "capacity": 8,
+            "copied": 153,
+            "cut": 96,
+            "packets": 153,
+            "saving_pct": 2.410362,
+            "seed": 17000014,
+            "ties": 54
+          }
+        ],
+        "invalid": [
+          17000109,
+          17000114,
+          17000314,
+          17000414
+        ],
+        "universal_pools": 0,
+        "wins": {
+          "R1": 40,
+          "R2": 19,
+          "R3C": 2,
+          "R4": 10
+        }
+      },
+      "optimistic": {
+        "base": 71,
+        "best_pool_coverage": 31,
+        "copy_wins": [
+          {
+            "capacity": 96,
+            "copied": 133,
+            "cut": 96,
+            "packets": 390,
+            "saving_pct": 5.150465,
+            "seed": 17000407,
+            "ties": 5
+          }
+        ],
+        "invalid": [
+          17000109,
+          17000114,
+          17000314,
+          17000414
+        ],
+        "universal_pools": 0,
+        "wins": {
+          "R1": 32,
+          "R2": 7,
+          "R4": 31,
+          "R4C": 1
+        }
+      }
+    },
+    "paired_middle": [
+      {
+        "admission": {
+          "both": 18,
+          "neither": 41,
+          "right": 12
+        },
+        "base": 71,
+        "control": [
+          "full",
+          64,
+          0
+        ],
+        "saving_pct": -9.877953,
+        "ties": 0,
+        "variant": [
+          "full",
+          64,
+          96
+        ],
+        "wins": 0
+      },
+      {
+        "admission": {
+          "both": 7,
+          "left": 11,
+          "neither": 39,
+          "right": 14
+        },
+        "base": 71,
+        "control": [
+          "full",
+          64,
+          0
+        ],
+        "saving_pct": -7.392028,
+        "ties": 0,
+        "variant": [
+          "half",
+          64,
+          0
+        ],
+        "wins": 0
+      },
+      {
+        "admission": {
+          "both": 19,
+          "left": 2,
+          "neither": 50
+        },
+        "base": 71,
+        "control": [
+          "half",
+          64,
+          0
+        ],
+        "saving_pct": -7.468027,
+        "ties": 0,
+        "variant": [
+          "half",
+          64,
+          96
+        ],
+        "wins": 1
+      },
+      {
+        "admission": {
+          "both": 11,
+          "left": 3,
+          "neither": 50,
+          "right": 7
+        },
+        "base": 71,
+        "control": [
+          "full",
+          32,
+          0
+        ],
+        "saving_pct": 3.265517,
+        "ties": 6,
+        "variant": [
+          "full",
+          64,
+          0
+        ],
+        "wins": 5
+      },
+      {
+        "admission": {
+          "both": 12,
+          "neither": 57,
+          "right": 2
+        },
+        "base": 71,
+        "control": [
+          "full",
+          16,
+          0
+        ],
+        "saving_pct": 5.815746,
+        "ties": 4,
+        "variant": [
+          "full",
+          32,
+          0
+        ],
+        "wins": 8
+      }
+    ],
+    "r2_checked": 675
+  },
+  "index": "fb0dcf9e4824d2a3d71ce3de2d0ba3c951b147ba80e72400a5683d5a1f827211",
+  "m1": {
+    "cells": 10440,
+    "common": {
+      "test": 51,
+      "train": 204,
+      "validation": 90
+    },
+    "eligible_middle": {
+      "R0/0": 345,
+      "R1/0": 345,
+      "R2/128": 30,
+      "R2/16": 58,
+      "R2/160": 30,
+      "R2/256": 30,
+      "R2/32": 47,
+      "R2/512": 30,
+      "R2/64": 32,
+      "R2/8": 55,
+      "R2/96": 30,
+      "R2T/128": 30,
+      "R2T/16": 58,
+      "R2T/160": 30,
+      "R2T/256": 30,
+      "R2T/32": 53,
+      "R2T/512": 30,
+      "R2T/64": 34,
+      "R2T/8": 56,
+      "R2T/96": 30,
+      "R3/128": 93,
+      "R3/16": 112,
+      "R3/160": 93,
+      "R3/256": 93,
+      "R3/32": 107,
+      "R3/512": 93,
+      "R3/64": 93,
+      "R3/8": 111,
+      "R3/96": 93
+    },
+    "traces": {
+      "test": 60,
+      "train": 210,
+      "validation": 90
+    }
+  },
+  "private_files": 64,
+  "returns": {
+    "double_checks": 90,
+    "equal_lifetime": {
+      "apart": {
+        "bulk_requests": 1,
+        "drops": 0,
+        "failures": 0,
+        "held_after_last_poll": 64,
+        "map": 64,
+        "max_deficit": 0,
+        "packets": 128,
+        "rest_cache": 0,
+        "rest_pages": 192,
+        "rest_ptr": 64,
+        "retired_max": 0,
+        "reused": 64,
+        "ring_full": 0,
+        "sync_cpu": 128,
+        "sync_dev": 192
+      },
+      "together": {
+        "bulk_requests": 1,
+        "drops": 0,
+        "failures": 0,
+        "held_after_last_poll": 0,
+        "map": 64,
+        "max_deficit": 0,
+        "packets": 128,
+        "rest_cache": 0,
+        "rest_pages": 143,
+        "rest_ptr": 15,
+        "retired_max": 0,
+        "reused": 64,
+        "ring_full": 49,
+        "sync_cpu": 128,
+        "sync_dev": 192
+      }
+    },
+    "life_checks": 324,
+    "long_checks": 220,
+    "witnesses": [
+      {
+        "bulk": 16,
+        "bulk_requests": 0,
+        "drops": 0,
+        "failures": 0,
+        "first": 15,
+        "held_after_last_poll": 0,
+        "map": 0,
+        "max_deficit": 0,
+        "packets": 46,
+        "rest_cache": 0,
+        "rest_pages": 128,
+        "rest_ptr": 0,
+        "retired_max": 0,
+        "reused": 46,
+        "ring_full": 0,
+        "second": 31,
+        "slots": 31,
+        "sync_cpu": 46,
+        "sync_dev": 46
+      },
+      {
+        "bulk": 64,
+        "bulk_requests": 0,
+        "drops": 0,
+        "failures": 0,
+        "first": 15,
+        "held_after_last_poll": 0,
+        "map": 0,
+        "max_deficit": 0,
+        "packets": 46,
+        "rest_cache": 0,
+        "rest_pages": 128,
+        "rest_ptr": 0,
+        "retired_max": 0,
+        "reused": 46,
+        "ring_full": 0,
+        "second": 31,
+        "slots": 31,
+        "sync_cpu": 46,
+        "sync_dev": 46
+      },
+      {
+        "bulk": 16,
+        "bulk_requests": 1,
+        "drops": 0,
+        "failures": 0,
+        "first": 15,
+        "held_after_last_poll": 0,
+        "map": 16,
+        "max_deficit": 0,
+        "packets": 46,
+        "rest_cache": 2,
+        "rest_pages": 130,
+        "rest_ptr": 0,
+        "retired_max": 15,
+        "reused": 32,
+        "ring_full": 14,
+        "second": 31,
+        "slots": 32,
+        "sync_cpu": 46,
+        "sync_dev": 62
+      },
+      {
+        "bulk": 64,
+        "bulk_requests": 1,
+        "drops": 0,
+        "failures": 0,
+        "first": 15,
+        "held_after_last_poll": 0,
+        "map": 64,
+        "max_deficit": 0,
+        "packets": 46,
+        "rest_cache": 50,
+        "rest_pages": 178,
+        "rest_ptr": 0,
+        "retired_max": 15,
+        "reused": 32,
+        "ring_full": 14,
+        "second": 31,
+        "slots": 32,
+        "sync_cpu": 46,
+        "sync_dev": 110
+      },
+      {
+        "bulk": 16,
+        "bulk_requests": 0,
+        "drops": 0,
+        "failures": 0,
+        "first": 16,
+        "held_after_last_poll": 0,
+        "map": 0,
+        "max_deficit": 0,
+        "packets": 47,
+        "rest_cache": 0,
+        "rest_pages": 128,
+        "rest_ptr": 0,
+        "retired_max": 15,
+        "reused": 47,
+        "ring_full": 0,
+        "second": 31,
+        "slots": 32,
+        "sync_cpu": 47,
+        "sync_dev": 47
+      },
+      {
+        "bulk": 64,
+        "bulk_requests": 0,
+        "drops": 0,
+        "failures": 0,
+        "first": 16,
+        "held_after_last_poll": 0,
+        "map": 0,
+        "max_deficit": 0,
+        "packets": 47,
+        "rest_cache": 0,
+        "rest_pages": 128,
+        "rest_ptr": 0,
+        "retired_max": 15,
+        "reused": 47,
+        "ring_full": 0,
+        "second": 31,
+        "slots": 32,
+        "sync_cpu": 47,
+        "sync_dev": 47
+      },
+      {
+        "bulk": 16,
+        "bulk_requests": 1,
+        "drops": 0,
+        "failures": 0,
+        "first": 15,
+        "held_after_last_poll": 0,
+        "map": 16,
+        "max_deficit": 0,
+        "packets": 79,
+        "rest_cache": 15,
+        "rest_pages": 143,
+        "rest_ptr": 0,
+        "retired_max": 15,
+        "reused": 78,
+        "ring_full": 1,
+        "second": 64,
+        "slots": 78,
+        "sync_cpu": 79,
+        "sync_dev": 95
+      },
+      {
+        "bulk": 64,
+        "bulk_requests": 1,
+        "drops": 0,
+        "failures": 0,
+        "first": 15,
+        "held_after_last_poll": 0,
+        "map": 64,
+        "max_deficit": 0,
+        "packets": 79,
+        "rest_cache": 63,
+        "rest_pages": 191,
+        "rest_ptr": 0,
+        "retired_max": 15,
+        "reused": 78,
+        "ring_full": 1,
+        "second": 64,
+        "slots": 78,
+        "sync_cpu": 79,
+        "sync_dev": 143
+      },
+      {
+        "bulk": 16,
+        "bulk_requests": 0,
+        "drops": 0,
+        "failures": 0,
+        "first": 15,
+        "held_after_last_poll": 0,
+        "map": 0,
+        "max_deficit": 0,
+        "packets": 79,
+        "rest_cache": 0,
+        "rest_pages": 128,
+        "rest_ptr": 0,
+        "retired_max": 15,
+        "reused": 79,
+        "ring_full": 0,
+        "second": 64,
+        "slots": 79,
+        "sync_cpu": 79,
+        "sync_dev": 79
+      },
+      {
+        "bulk": 64,
+        "bulk_requests": 0,
+        "drops": 0,
+        "failures": 0,
+        "first": 15,
+        "held_after_last_poll": 0,
+        "map": 0,
+        "max_deficit": 0,
+        "packets": 79,
+        "rest_cache": 0,
+        "rest_pages": 128,
+        "rest_ptr": 0,
+        "retired_max": 15,
+        "reused": 79,
+        "ring_full": 0,
+        "second": 64,
+        "slots": 79,
+        "sync_cpu": 79,
+        "sync_dev": 79
+      }
+    ]
+  }
+}
