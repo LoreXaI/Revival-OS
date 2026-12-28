@@ -178,3 +178,27 @@ Gli intervalli sono tra osservazioni software. Il programma non identifica
 la stessa porzione del mirror né il fronte hardware. Il contenuto di
 `sata96-params.sh` è un frammento di sola lettura per il prossimo inventario
 passivo di B, con `sys` già verificata. Non apre alcuna sessione.
+
+#### Costo della notifica SATA e perturbazione
+
+Da `tools/kirkwood-sim`, con E come sopra, usare i cinque sorgenti Linux
+6.12.119 identificati da `arm.json` in un albero LINUX, GCC ARM 13.3.0
+(variabile CC, toolchain statica del laboratorio), nm e qemu-arm 10.2.1.
+La prova riusa l’estrattore con digest di SATA-MV, senza accessi al banco.
+
+```sh
+python3 -B phy01/sata_cost/measure.py "$LINUX" "$CC" qemu-arm | cmp - "$E/arm.json"
+python3 -B phy01/sata_cost/interpret.py "$E" | cmp - "$E/cost.json"
+python3 -B -m unittest phy01.test_sata_cost
+```
+
+Per ogni profilo si contano i passi fra le etichette `cost_first` inclusa e
+`cost_last` esclusa su due percorsi ARM926 uguali. Il conteggio comprende
+gli slot condizionali e i sostituti RAM delle primitive reali. Versioni o
+allineamenti diversi possono cambiare anche i blocchi di codice visitati.
+`irq_off`, `irq` e `irq_tags` appartengono al prototipo compatto. `events_off`
+ed `events` isolano un esempio di append in RAM con i campi S5.21–23.
+Sono confronti della fixture. Mancano il percorso IRQ generico, il clock
+reale, la sincronizzazione, la coda del completamento, i costi della cache
+e del bus. Nessun formato qui proposto è accettato dal decoder PY01 v1.
+Per i limiti e le prove risolutive vedere la wiki PHY-01, sonde SATA.
