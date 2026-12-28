@@ -63,3 +63,23 @@ Per MD_GUEST usare la cartella privata con inputs, md.console e run.log. inputs 
 python3 -B buildroot/full-system/storage-maintenance/test-md-load-qemu.py "$IMAGES" \
     --qemu "$QEMU_SYSTEM_ARM" --cc "$CC" --console "$NEW/md.console" > "$NEW/run.log"
 ```
+
+## Come si verifica la cadenza dei gruppi e degli ACK?
+
+La soglia fissa di 12.057 ns separa i gruppi per singola READ. Sono esclusi il primo e l’ultimo gruppo. Sui gruppi interni da 16 si esamina il solo ACK cumulativo nel tratto fra due inizi successivi. La regola richiede che copra esattamente i byte contigui del gruppo, a MSS pieno, dopo il suo ultimo segmento. Un gruppo non pieno resta nel denominatore ACK, ma esce dalla stima del periodo a segmenti pieni. clock.py non ricava la soglia dal nuovo traffico. L'esercizio del vecchio archivio è solo una regressione.
+
+Dalla radice del simulatore, con OFF uguale al deposito privato di B e V alla cartella di evidenze phy01/v3, usare i seguenti comandi. I test su ETH-06 e scorecard funzionano anche senza dati privati.
+
+```bash
+python3 -B -m unittest phy01.test_clock phy01.test_igb
+python3 -B -m phy01.scorecard | cmp - "$V/scorecard.json"
+BLOCK="$OFF/phy01-igb96-01"
+PIN=6e16f752076ebce3858405c7eed38695f15ec9cf4e962cc3fe64433c2099f100
+ON=deb3003f02557bfd843ab9ad780a32eb52b5de4a42dca189513a84b6cc999992
+python3 -B -m phy01.igb "$BLOCK" "$PIN" | cmp - "$V/igb.json"
+python3 -B -m phy01.clock --block "$BLOCK" --block-sha256 "$PIN" \
+    --session "$BLOCK/phy01-igb96-01-on" --session-sha256 "$ON" \
+    --observer on-status.json | cmp - "$V/clock.json"
+```
+
+igb.py rilegge l'intera sequenza di autorizzazione, geometria e integrità e confronta i due controlli. clock.py richiede anche la copertura del socket e i sei file di configurazione restano nel blocco privato. Il confronto del tempo ON con il punto medio dei controlli è descrittivo. Preservare separatamente primo sink, massimo fra sink successivi e massimo compreso il primo.
