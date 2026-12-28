@@ -168,6 +168,20 @@ def start_veto(folder,pin,gate):
                 scope="No check speed. Original controller result retained. Separate receipt for later temporary file cleanup. Lock state at cleanup is not a chronology.")
 
 
+def native_receipts(files):
+    """Check all four primitive results, even if the outer exit code is green."""
+    rows = files["hooks.log"].splitlines()
+    require(rows.count(b"start native_rc 0")==1 and rows.count(b"cancel native-reply")==1
+            and rows.count(b"post idle")==2 and rows[-1]==b"post idle", "native receipts")
+    start = rows.index(b"start native_rc 0")
+    cancel = rows.index(b"cancel native-reply")
+    require(start < cancel < rows.index(b"post idle") and
+            any(row.startswith(b"owned thermal ") for row in rows[start:cancel]), "owner")
+    require(files["observation"]==b"" and files["intent"] and
+            files["cancel-attempt"]==b"once\n", "withdrawal")
+    return dict(native_start_ack=True, withdrawal="cancelled_verified", idle_confirmations=2)
+
+
 def replay(folder,pin,gate):
     files,plan=bundle(folder,pin,gate)
     status=json.loads(files["result.json"])
@@ -187,6 +201,10 @@ def replay(folder,pin,gate):
         require(all(r["boot_sha256"]==plan["identity"] for r in rows),"boot")
         stacks.append(rows)
     report=screen(*stacks)
+    report["receipts"]=native_receipts(files)
+    require(ctrl["final"]=="cancelled_verified" and ctrl["measurement"] is not None, "control final")
+    for key in ("span_s","progress_KiB","mdstat_MiB_s","balance_error_pct"):
+        require(ctrl["measurement"][key]==report["solo"][key], "wire and archive differ")
     report["intervals"]=timeline(stacks[1])
     report.update(manifest_sha256=pin,verified_files=len(files),gate_sha256=gate,
                   elapsed_from_armed_ms=events,runner_eligible=status["timing_eligible"],

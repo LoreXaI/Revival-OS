@@ -115,3 +115,18 @@ class Bench(unittest.TestCase):
         self.assertEqual(row["link"]["Mbps"],1000)
         self.assertNotIn("private",json.dumps(result))
         self.assertNotIn("since_previous_end_s",row)
+
+
+class Withdrawal(unittest.TestCase):
+    def test_native_receipts(self):
+        from .native96 import native_receipts
+        hooks = (b"start native_rc 0\nowned thermal 120 90 23 90 26\n"
+                 b"cancel native-reply\npost idle\npost idle\n")
+        data = {"hooks.log":hooks, "observation":b"", "intent":b"inodes\n",
+                "cancel-attempt":b"once\n"}
+        self.assertEqual(native_receipts(data)["idle_confirmations"],2)
+        for key,bad in [("intent",b""),("observation",b"passed 0\n"),("cancel-attempt",b""),
+                        ("hooks.log",hooks.replace(b"post idle\n",b"",1)),
+                        ("hooks.log",hooks.replace(b"owned thermal",b"settling thermal"))]:
+            with self.assertRaises(ValueError):
+                native_receipts(dict(data,**{key:bad}))
