@@ -1,6 +1,6 @@
 # PHY-01 · Quali previsioni reggono sul Kirkwood?
 
-**28 dicembre 2026 · Primo blocco, 1.91 sperimentale, kernel 96.** A pari flusso TX da RAM, l'i3 restituisce meno segmenti TCP del Ryzen e sul NAS si osservano meno interrupt. Cambiando ordine, il segno della differenza di CPU globale si inverte. Nessuna decisione sul driver o sul limite ordinario di Samba. Per le misure interne vedere il [gruppo diagnostico differito](phy01-sonde.md).
+**28 dicembre 2026 · TCP e SMB, 1.91 sperimentale, kernel 96.** A pari flusso TX da RAM, l'i3 restituisce meno segmenti TCP del Ryzen e sul NAS si osservano meno interrupt. Cambiando ordine, il segno della differenza di CPU globale si inverte. Nella prima coppia SMB la READ da 1 MiB riduce la pausa massima dell'83% e la banda del 5,09%. Il confronto inverso è incompleto. Nessuna decisione sul driver o sul limite ordinario di Samba. Per le misure interne vedere il [gruppo diagnostico differito](phy01-sonde.md).
 
 ## Che cosa è stato recuperato?
 
@@ -35,6 +35,29 @@ TCP_INFO sui due socket concorda sui segmenti di ritorno, senza payload applicat
 
 **Qualità e ritorno.** Ogni lotto ha 83 artefatti verificati. 128 MiB integri, nessuna ritrasmissione, nessun fuori ordine TCP. Due scarti MIB RX sul NAS nel primo Ryzen, zero negli altri tre casi. Mancano prove per attribuirli al flusso. Il residuo R sul Ryzen vale 109 e 88 pacchetti, nella fascia storica bassa. Rimane aperta la [famiglia B2](ritrasmissioni.md). La CPU globale in tabella include la sorveglianza su 8,67–9,37 s. Le finestre del processo sono più strette. La CPU nei tick del trasferimento è rispettivamente 15,75%, 22,60%, 16,35%, 22,00%. Nessun risparmio globale ripetibile. Rientro verificato dopo ogni finestra, zero settori letti o scritti su MD e membri, dischi in standby, servizi invariati, protezioni attive. Nessun cambio di configurazione da annullare.
 
+## Quanto costa la continuità SMB?
+
+[Tempi e contatori](evidence/phy01/v2/smb.json) · [Controverifica ed esclusione](evidence/phy01/v2/closure.json) · [Manifesto del secondo blocco](evidence/phy01/v2/manifest.json) · [Impronte](evidence/phy01/v2/SHA256SUMS.txt)
+
+Sul medesimo avvio 96, servizio isolato S1 Direct120, firma obbligatoria e cifratura SMB 3.1.1 CCM. Per ogni sessione un GET da RAM di 49 MiB, albero nuovo, client Linux su Ryzen attraverso il proxy. Il massimo negoziato e la profondità sono verificati sui log del client. Con 8 MiB si contano sei READ piene e una da 1 MiB. Con 1 MiB sono tutte piene. Profondità uno in ogni caso. Nessuna ritrasmissione del socket NAS, nessun fuori ordine TCP sul PC nelle tre finestre valide.
+
+| Posizione | READ MiB | Durata s | MiB/s | Prima consegna ms | Max ms | Intervalli ≥500 ms | CPU worker ms/MiB | CPU globale ms¹ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A8 | 8 | 3,781 | 12,96 | 618,14 | 629,68 | 6/7 | 35,92 | 4.790 |
+| B1 | 1 | 3,984 | 12,30 | 79,96 | 106,93 | 0/49 | 38,37 | 4.890 |
+| B2 | 1 | 3,962 | 12,37 | 82,55 | 96,89 | 0/49 | 38,16 | 4.460 |
+| A2 | 8 | esclusa | — | — | — | — | — | — |
+
+¹ La CPU globale comprende la custodia in un intervallo più ampio. I crediti minimi sono rispettivamente 8.064, 8.176 e 8.176. Non emerge esaurimento dei crediti. La prima attesa è inclusa nel massimo.
+
+**Confronto descrittivo A8–B1.** Prima consegna anticipata, massimo ridotto dell'83,02% e zero intervalli da almeno mezzo secondo a 1 MiB. La quarta previsione fallisce di poco. Rapporto di banda 0,94910 contro il minimo fissato a 0,95. Durata +202,78 ms e CPU del worker +120 ms per GET. La mediana dei sei tratti pieni riportati a 8 MiB passa da 615,76 a 644,26 ms, con 643,39 ms nella seconda osservazione a 1 MiB. La consegna più frequente spiega il miglioramento della continuità anche quando lo stesso volume richiede più tempo. B2 nella tabella è una posizione del piano, distinta dal caso storico delle 526 ritrasmissioni.
+
+Le pause maggiori cadono sulle READ 6, 42 e 41. Fra inoltro della richiesta dal client e intestazione della risposta osservata dal proxy trascorrono rispettivamente 536,00, 95,39 e 85,47 ms. Il punto di osservazione non separa produzione, cifratura e rete. Nessun picco da 150 o 200 ms nelle due serie da 49, meno del minimo di quattro richiesto per il test di periodicità. Check inattivo. Nessuna conclusione sulla periodicità durante manutenzione.
+
+**Perché manca A2?** Il quarto campione di salute ha trovato il marcatore pending alla seconda verifica, assente in ingresso. Stessa generazione ai due estremi della lettura. Il codice registrato è PENDING, distinto dal precedente DIAG_FUTURE. I 49 MiB erano consegnati con integrità verificata separatamente da B. La copertura richiesta non è completa. Nessun reinserimento o sostituzione. I 180 artefatti del lotto e i risultati di B sono stati ricontrollati. Rientro verificato nelle quattro finestre, contatori RAID e risvegli invariati, listener rimosso e protezioni normali ai bordi finali.
+
+Due tentativi antecedenti, entrambi senza GET, restano nel registro. Il [primo veto](evidence/phy01/v2/admission.json) è compatibile con due impronte precedenti della p1, riprodotte fuori dall'elenco di 17 file. I due bordi ora controllano tutti i 21 file. Nel [secondo](evidence/phy01/v2/reader-veto.json) il lettore di laboratorio incorporava il digest precedente del produttore di salute. Con i file reali della p1 la prova ARM926 ha riprodotto il rifiuto. Il nuovo ELF coincide col vecchio salvo quella stringa. Il controllo di transazione resta attivo. Nessun aggiornamento del firmware.
+
 ## Il check si ferma a 10 MiB/s?
 
 [Riduzione dei 76 campioni r3](evidence/phy01/v1/md.json) · Un solo check sano precedente alla profondità MD 4, due esposizioni per limite. Ogni fase comprende 40 s di assestamento e 65 s di SMB cifrato, NFS diretto offerto fino a 8 MiB/s, DLNA, aperture di directory e telemetria HTTPS. Il client SMB usa iosize 65536, insufficiente per dedurre le READ effettive. Verificati 776 MiB SMB e 5.186 MiB NFS, 80 aperture e 220 risposte HTTPS.
@@ -50,6 +73,12 @@ TCP_INFO sui due socket concorda sui segmenti di ritorno, senza payload applicat
 Mediane per colonna. Nativo ereditato 200.000 KiB/s, minimo 1.000 KiB/s. Sequenza nativo, 32, 16, 24, 8, 16, 24, 32, 8, nativo. Avanzamento in MiB/s dai KiB di mdstat sul tempo fra letture. 26 campioni preliminari, 44 durante il carico, sei esterni. Intervalli effettivi di 15,04–30,44 s prima e 45,86–61,38 s durante. I periodi brevi includono transitori e attività di fondo. Il bilancio dei settori dei due membri al netto del volume chiude entro lo 0,666%. Un tetto universale di 10 MiB/s è smentito. La massima sostenuta e il costo netto sulla 96 restano da qualificare.
 
 Il primo confronto sulla 96 richiede RAID sano, dischi già in rotazione, stato fresco, controllo della proprietà del check fino alla quiete e ripristino anche alla perdita del canale. L'osservazione di un check ordinario conserva la titolarità dello scheduler. Il vecchio esecutore r3 non copre le protezioni correnti. Separare limite di velocità, profondità MD, profondità dei dischi e politica di contesa. Il confronto con [SIM-07B](sim07.md) richiede fondo, check isolato e progresso dei membri prima della finestra SMB.
+
+### Quali garanzie di annullamento sono già provate?
+
+[Riscontro ARM926](evidence/phy01/v2/guest.json) con [test della candidata](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/storage-maintenance/test-md-load-qemu.py). Su Linux 6.12.119 VersatilePB, due dischi SCSI virtuali da 256 MiB limitati a 32 MiB/s ciascuno, RAID1 metadata 1.0, ext4. Diciotto copie verificate fra il primo e l'ultimo campione interno. Check concluso, zero discrepanze. Quattro annullamenti del proprio lavoro con checkpoint liberati e ripristino delle quattro combinazioni di mount. Lavoro sostitutivo e richiesta scaduta lasciati terminare senza attribuzione. L'ammissione sintetica overdue non riproduce il calendario o SMART. Il test estrae funzioni correnti del gestore, usa FIFO e osservatore reale, senza riprodurre tutto il journal dello scheduler.
+
+I 32 casi separati su BusyBox ARM con controllo simulato hanno coperto anche perdita della conferma e stato incerto. Manca una custodia a scadenza autonoma della prova fuori calendario con rientro dimostrato anche a canale perso. Per la 96 si può osservare un check ordinario già autorizzato oppure completare tale custodia. Nessun check attivo ai bordi del banco. Non si anticipa il calendario e non si usa l'arresto generale per interrompere un singolo lavoro.
 
 ## Le pause tornano ogni otto richieste?
 

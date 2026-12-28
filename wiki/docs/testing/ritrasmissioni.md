@@ -1,6 +1,6 @@
 # Dove nascono le ritrasmissioni?
 
-[PHY-01](phy01.md#quanto-cambia-la-ricezione) aggiunge quattro finestre GE0 sulla 96 a ritmo imposto. Nei due ordini di prova il numero di segmenti di ritorno varia con il ricevitore, senza repliche TCP. B2 rimane aperto.
+[PHY-01](phy01.md#quanto-cambia-la-ricezione) aggiunge quattro finestre GE0 sulla 96 a ritmo imposto. Nei due ordini di prova il numero di segmenti di ritorno varia con il ricevitore, senza repliche TCP. Anche nei [tre GET validi](phy01.md#quanto-costa-la-continuita-smb) le ritrasmissioni sono zero, con massimi da 97 a 630 ms. B2 rimane aperto.
 
 Il [replay TCP](tcp-replay.md) distingue cinque casi, compreso il recupero a zero byte in chiusura, e localizza le attese SMB.
 
@@ -8,7 +8,7 @@ Il [replay TCP](tcp-replay.md) distingue cinque casi, compreso il recupero a zer
 
 **In ricezione il NAS ha visto arrivare due volte la stessa coda prima di confermarla. In trasmissione il PC ha visto buchi che si chiudono con dati marcati più tardi dal mittente.** Il primo caso punta al ritardo del riscontro. Il secondo rende più probabile la mancata consegna degli originali rispetto al solo riordino. Nessuna traccia identifica ancora il componente che li perde.
 
-Indagine retrospettiva del 28 dicembre 2026 su TS-419P+, da r3 a H3/P4 e 91 R4 diagnostica, QEMU ARM926 e simulatore. Integra [ETH-06](eth06-coverage.md), [F6](eth06-f6.md) e [SIM-07B](sim07.md#che-cosa-precede-il-recupero-tcp). Le campagne hanno configurazioni diverse. Nessuna qualifica della candidata 96 o della stabile 1.90. Nessun nuovo accesso fisico, fit o cambio di configurazione.
+Indagine retrospettiva del 28 dicembre 2026 su TS-419P+, da r3 a H3/P4 e 91 R4 diagnostica, QEMU ARM926 e simulatore. Integra [ETH-06](eth06-coverage.md), [F6](eth06-f6.md) e [SIM-07B](sim07.md#che-cosa-precede-il-recupero-tcp). Le campagne hanno configurazioni diverse. La retrospettiva precede i riscontri della 96 documentati in PHY-01. Nessuna qualifica della stabile 1.90, taratura o cambio di configurazione.
 
 ## Quali osservazioni separano i due versi?
 

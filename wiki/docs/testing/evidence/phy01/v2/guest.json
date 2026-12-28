@@ -1,0 +1,189 @@
+{
+  "columns": [
+    "done_sectors",
+    "total_sectors",
+    "md_sectors_read",
+    "md_sectors_written",
+    "copies"
+  ],
+  "console_sha256": "cd9c3cd93257238b54e47196698720392058193bbd72461f09ee5e1d998954ac",
+  "fit_allowed": false,
+  "markers": [
+    "DIRECT_START_BLOCKED",
+    "OBSERVED passed",
+    "OWNED rw:ro 32640 / 522112",
+    "RESTORED rw:ro",
+    "OWNED ro:ro 32640 / 522112",
+    "RESTORED ro:ro",
+    "OWNED ro:rw 32640 / 522112",
+    "RESTORED ro:rw",
+    "OWNED rw:rw 32640 / 522112",
+    "RESTORED rw:rw",
+    "FINISHED replace",
+    "FINISHED timeout"
+  ],
+  "physical": false,
+  "positions_sectors": {
+    "ro:ro": 32640,
+    "ro:rw": 32640,
+    "rw:ro": 32640,
+    "rw:rw": 32640
+  },
+  "progress": [
+    [
+      0,
+      522112,
+      56156,
+      37148,
+      26
+    ],
+    [
+      32640,
+      522112,
+      58492,
+      38184,
+      27
+    ],
+    [
+      65280,
+      522112,
+      61052,
+      39604,
+      28
+    ],
+    [
+      97920,
+      522112,
+      63108,
+      41652,
+      29
+    ],
+    [
+      97920,
+      522112,
+      66148,
+      45380,
+      30
+    ],
+    [
+      130560,
+      522112,
+      68452,
+      48456,
+      31
+    ],
+    [
+      163200,
+      522112,
+      70500,
+      51532,
+      32
+    ],
+    [
+      195840,
+      522112,
+      72548,
+      54608,
+      34
+    ],
+    [
+      228480,
+      522112,
+      75396,
+      59088,
+      35
+    ],
+    [
+      228480,
+      522112,
+      76932,
+      61528,
+      36
+    ],
+    [
+      261120,
+      522112,
+      78980,
+      63836,
+      37
+    ],
+    [
+      293760,
+      522112,
+      80996,
+      66914,
+      38
+    ],
+    [
+      293760,
+      522112,
+      82788,
+      71012,
+      38
+    ],
+    [
+      326400,
+      522112,
+      84836,
+      74090,
+      39
+    ],
+    [
+      359040,
+      522112,
+      87172,
+      77168,
+      41
+    ],
+    [
+      391680,
+      522112,
+      89220,
+      80246,
+      42
+    ],
+    [
+      424320,
+      522112,
+      91236,
+      83324,
+      42
+    ],
+    [
+      424320,
+      522112,
+      92772,
+      86402,
+      43
+    ],
+    [
+      456960,
+      522112,
+      95364,
+      89480,
+      45
+    ],
+    [
+      489600,
+      522112,
+      97380,
+      90518,
+      45
+    ]
+  ],
+  "result_sha256": "8cd4f2971a59e0e0b695cf753328230c056a942b90c0a26b69698df00ac40a5a",
+  "schema": "phy01-md-guest-v1",
+  "sources": {
+    "arm-linux-gcc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "observe-md.c": "38b407a2a1f3f780e1e20be1fef4ff60ca53bed2aabebfc1bf76bb6c18441324",
+    "qemu-system-arm": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "revival-storage-maintenance": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44",
+    "rootfs.ext4": "53d0f3c3965a621775a082bafcff5872c04f40272eb51cee35f3010e702d2f66",
+    "storage-raid-common.sh": "bb7a9812e3003ae1629deac64abb731278b4f8ce9e64920c60ccbfa24c373f10",
+    "test-md-load-qemu.py": "3b27b826c369c4f13a030b376644f3f9c495c59841e6cb1f89dbe5753584a26e",
+    "test-raid-startup-qemu.py": "dfa01ceae7b6d029a4fcf40c203aa4a9cac9684d7658730c9fab2b138bc04a38",
+    "versatile-pb.dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "zImage": "08d1eae07f3530dc5c324fec5a5eee0248640bae8d44f408c3306ad684dceca9"
+  },
+  "verified_copies_between_positive_samples": 18
+}

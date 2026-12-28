@@ -1,0 +1,142 @@
+{
+  "attachments": {
+    "admission.json": "f88968fd814c427224845ac462f0929ab072d8feb9a1becf2ede6dbaecf5271b",
+    "closure.json": "7fb7883bf3f3e063b1cab3beda442908078625aefd967b0e93bf454bc89749b6",
+    "guest.json": "d4d85704940017694024e550eca5350cb5e6bf90f3a52f9552e90cc20acff0a7",
+    "reader-veto.json": "39ab64a76d6ab874e0bd5e4bed45d1c60efc233faa88c86d751ebed740c73251",
+    "smb.json": "4b8b7a4413706c8020d37720fc0748ce1bbd6a891685177730c30bc1b1b09388"
+  },
+  "branch": "experimental/kirkwood-sim",
+  "campaign": "PHY-01",
+  "code": "8b403aae27b2cc38e34c99c94244358c8fab6301",
+  "conditions": "Single boot 96, 49 MiB encrypted Direct120 RAM, QD1 8/1/1/8, GE0 switched to Ryzen. Independent MD guest Linux 6.12.119 2x256 MiB ephemeral SCSI.",
+  "limits": "Two pre-load vetoes, final GET excluded. No balanced estimate, no fit, no production settings. Guest is functional only. Replaying raw measurements requires private archives.",
+  "private": {
+    "guest01": "cd9c3cd93257238b54e47196698720392058193bbd72461f09ee5e1d998954ac",
+    "native": "8f112a96ca23778c84ab750cc4a3665a74f0530dcffbe171fc934e4068e6831b",
+    "phy01-smb96-abba-01": "0f8d7614aaed1dcbdbb2ceac0750532a5cd455de965cc132717af9c7cc430446",
+    "phy01-smb96-abba-01-r2": "e76bddafb06654057c6898e71ab5b6e0759e3cadddd3d28627b56fe398320858",
+    "phy01-smb96-abba-01-r3": "731335276c852196a80e5945d036e4ecbd22561d968dc8a29062e74b67b268fa",
+    "smb96-SHA256SUMS": "34097b470f0fc5b9ce20fb10d3973a843943e9e10359bb46ce085b167460f996",
+    "smb96-r2-SHA256SUMS": "e6a105ff4bc6c2eee4961647453a0acfe51584aa5910c2abd3d507ccc7037df0",
+    "smb96-r3-SHA256SUMS": "02dc9b4ae041198df6498c554dc3b7fd48d8ddda8d36c4bde88f45dcef653d25",
+    "smb96-r3-review.json": "d1194451848894fc2ff0c0f4a9a48973773c5ab93dee5550e7461b2969e3336e"
+  },
+  "reproduce": [
+    "cd tools/kirkwood-sim",
+    "python3 -B -m unittest discover -s phy01 -t .",
+    "python3 -B -m phy01.closure $OFF",
+    "python3 -B -m phy01.smb $OFF/phy01-smb96-abba-01-r3 731335276c852196a80e5945d036e4ecbd22561d968dc8a29062e74b67b268fa",
+    "python3 -B -m phy01.guest $MD_GUEST",
+    "See phy01/README.md for archive inputs."
+  ],
+  "sources": {
+    "campaign_base": "553006a21ad7d46116de42f1863ecd013c34e1dd",
+    "candidate": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+    "code": [
+      {
+        "path": "tools/kirkwood-sim/phy01/README.md",
+        "sha256": "34e547989e276a3498617a7e9a77339b392b821464080707f5e93fba529eb511"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/closure.py",
+        "sha256": "bf2823be2cad42febc257a820a6a0c201a484ff0a50d43ea5e793feb398fa777"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/contrast.py",
+        "sha256": "b3dc2d33050fe2c287b43e0cd684f900a8fb190d05eddee419ff2b69bdd64a37"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/freeze.py",
+        "sha256": "97b35f185beaacacd67161fbb55a4390d2cabf0f4c440a602ac1ed08f9a54f40"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/guest.py",
+        "sha256": "c8ad7a722ebb3c584c92228f3033d95dda4c2ceda41f04f05bc9b88e341d2372"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/layout96.py",
+        "sha256": "858d01312022fb002e618b9a55d367b8b1ef06a1524476e84cb9dab8d6e6fa3a"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/md.py",
+        "sha256": "4cd2e5165f20f484d304ae18e16103511658d40e77f64ea2173febea935e27a8"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/memory.py",
+        "sha256": "df06a1f9a88a98eebc287f57ae915c6989900162a3ab9c1274f8d8fe62540349"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/monitor96.py",
+        "sha256": "98b9eae7bbfde7534f0716a69306cfadad0845906a337293cd4c71cc42eaad5a"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/period.py",
+        "sha256": "4470feb6d6dd603d6c9fc80efd4759e84d6edbd87e3588ce1ac7f289d0a887b9"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/build.sh",
+        "sha256": "204d6b7b6ea2111bf098c8c4a8d7d5b598e40763f47433413cda079d8f3f597f"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/faults.c",
+        "sha256": "da01f36feca809867e671de2311c6477fa81dc910a823277c29fccd7fcf13c52"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/fixture.py",
+        "sha256": "f61b6335f8cddfe01fbc67caacd9d208635b208ac82aaeed24c797a99959d210"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/reader96.c",
+        "sha256": "abbfa4d21657d8ab4166519c453e9f7fa19126b02e6c31ad25ded03e1b04046d"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/selftest.py",
+        "sha256": "cc0e4634547649ac2746a4d62797c4e673146fb8254508eb9d9f9afc1a6ff0db"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader_report.py",
+        "sha256": "503a8cd6f739886dfead302bc41a1d95fb7c9e987b890c1294029bbf37600ef7"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/smb.py",
+        "sha256": "1c9175595163787d007e275b324cdc0e78d6c2895a171b8859b67585d2a702d2"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/test_monitor96.py",
+        "sha256": "6bb1fe8693e5ca437ecfb4f74df9311b4ba7313a26b3a0393c4f5c4ac0c95ef2"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/test_phy01.py",
+        "sha256": "839d402a36e8dc3529efaa3339580c0ab635bf45bfc9bf1415b4406ad58744dd"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/test_smb.py",
+        "sha256": "e8180afb46d66840bfc3cd234c47cb2425b4b13b406447e9780ca951b3a872e6"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/transfer.py",
+        "sha256": "fdc85f189671a6024e9fde143c99fc8133d9fa700af0fd47902945c8cf0af886"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/tx.py",
+        "sha256": "c695526bdc2d2c08c1df6001877f7bb059b34ed8ff2d93fd11d034705144b0bb"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/windows.py",
+        "sha256": "38365d362b9055d8d9726f0d738af7d3f0fc73b089338493dba1ad46f1f3f5c5"
+      }
+    ],
+    "layout": "5668d6a",
+    "main": "6e617046795c67d2855106d51abc57a8c45a60d4",
+    "mem04b": "275b1c6bef03c964db1e02f6793b601cbf90885e",
+    "prior": "1404c4d44ab2e9cdc18de3478f61fa5a4dd24668"
+  },
+  "topic": "phy01",
+  "units": "B, MiB, ns, ms/MiB, MiB/s, 512-byte sectors, USER_HZ 100. Counts for reads, retransmissions and credits.",
+  "version": "v2"
+}
