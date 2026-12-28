@@ -149,3 +149,5 @@ python3 -B -m phy01.native96 check "$MD/phy01-r2-md96-solo-03" \
 ~~~
 
 Il rapporto separa i delta nelle finestre dai due intervalli senza campioni interni. I settori sono da 512 B. I valori di `sync_speed` in KiB/s sono stime del kernel. La velocità logica è il delta KiB da mdstat diviso per la durata e per 1.024. I due dischi eseguono ciascuno il confronto sullo stesso volume logico. Evitare di sommarli per ricavare banda utile. Le catture ai bordi e le letture di /proc comprendono il lavoro del banco. I tempi delle fasi di ammissione e rientro sono riportati separatamente. La serie contiene un solo check interrotto su richiesta con doppia attestazione finale.
+
+Le durate del blocco SMB isolato e del controllo MD isolato si combinano solo per stimare il tempo richiesto al banco. Con il deposito privato eseguire `python3 -B -m phy01.mixed96 "$LAB/phy-01-r2/physical" "$E" | cmp - "$E/mixed.json"`. Le proiezioni ignorano i costi di transizione e non qualificano una prova simultanea.

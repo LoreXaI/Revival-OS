@@ -147,3 +147,11 @@ class Withdrawal(unittest.TestCase):
         self.assertEqual(end["array"]["write_sectors"],0)
         self.assertEqual([x["write_sectors"] for x in end["members"]],[4,4])
         self.assertEqual(json.loads((ROOT/"queues.json").read_bytes())["queue"],item["inventory"]["queue"])
+
+
+class DurationBudget(unittest.TestCase):
+    def test_isolated_clocks(self):
+        from .mixed96 import project
+        self.assertEqual(project(12_000_000_000,4_000_000_000),dict(zip("1235",[12,16,20,28])))
+        with self.assertRaises(ValueError):
+            project(2,3)
