@@ -8,6 +8,7 @@ from ..__main__ import PUBLIC as V1
 from ..__main__ import dump, matrix
 from ..measure import check, digest
 from . import barrier, carry, deadline, drbd, observed, pacing, resumes, sectors
+from .pressure import reduce as pressure
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = V1.parent / "v2"
@@ -51,9 +52,14 @@ def main():
     other = matrix(extra / "deadline") if extra else read("matrix-deadline")
     third = matrix(extra / "sectors") if extra else read("matrix-sectors")
     fourth = matrix(extra / "carry") if extra else read("matrix-carry")
+    fifth = matrix(extra / "pressure") if extra else read("matrix-pressure")
+    sixth = matrix(extra / "classes") if extra else read("matrix-classes")
+    cpu = pressure.extract(extra / "pressure") if extra else read("cpu")
     controls = matrix(None)
     check(len(raw) == 20 and set(raw) == {"-".join(z) for z in observed.ZONES})
-    for a, b in zip(geometry + other + third + fourth, controls * 4, strict=True):
+    for a, b in zip(
+        geometry + other + third + fourth + fifth + sixth, controls * 6, strict=True
+    ):
         check(
             all(
                 a[k] == b[k]
@@ -76,6 +82,10 @@ def main():
         ("matrix-deadline", other),
         ("matrix-sectors", third),
         ("matrix-carry", fourth),
+        ("matrix-pressure", fifth),
+        ("matrix-classes", sixth),
+        ("cpu", cpu),
+        ("pressure", pressure.report(cpu)),
         ("carry", carry.report()),
         ("drbd", drbd.report()),
         ("sectors", sectors.report()),
@@ -85,7 +95,7 @@ def main():
         ("sessions", raw),
         ("scores", observed.report(raw)),
     ]:
-        if name in ("sessions", "scores"):
+        if name in ("sessions", "scores", "cpu", "pressure"):
             value = json.loads(dump(value))
         text = dump(value)
         if args.generate:

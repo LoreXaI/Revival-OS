@@ -13,11 +13,16 @@ def main():
     parser.add_argument("tree", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument(
-        "--profile", choices=("deadline", "gate", "sectors", "carry"), default="gate"
+        "--profile",
+        choices=("deadline", "gate", "sectors", "carry", "pressure", "classes"),
+        default="gate",
     )
     args = parser.parse_args()
     kernel = smoke.load_kernel(args.tree, smoke.LAB / "images")
-    expected = (Path(__file__).parent / "images.sha256").read_text().splitlines()
+    base = Path(__file__).parent
+    if args.profile in ("pressure", "classes"):
+        base = base / "pressure"
+    expected = (base / "images.sha256").read_text().splitlines()
     if (
         sha256(kernel.zimage.read_bytes()).hexdigest() + f"  {args.profile}.img"
         not in expected

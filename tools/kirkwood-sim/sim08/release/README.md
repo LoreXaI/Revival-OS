@@ -155,3 +155,61 @@ Le richieste già impegnate possono ancora completarsi durante il
 sonno. Il modello di stop rappresenta l'annullamento esplicito, non
 tutti i percorsi d'errore MD. I [controlli DRBD](DRBD.md) sono
 separati dalle immagini.
+
+## Misura della domanda CPU
+
+[Audit](CPU.md) e [piano](pressure/PLAN.md). Su una copia di lavoro
+dopo build.sh e helpers.sh salvare il file stock dello scheduler.
+Eseguire da tools/kirkwood-sim e conservare i moduli abbinati come sopra.
+
+```sh
+cp "$WORK/linux/kernel/sched/core.c" "$WORK/core.stock"
+python3 -B -m sim08.release.pressure.guest build "$WORK"
+make -C "$WORK/linux" O="$WORK/build" LOCALVERSION=-arm926-md-lab -j6 zImage modules
+cp "$WORK/build/arch/arm/boot/zImage" "$IMAGES/pressure.img"
+(cd "$IMAGES" && grep "  pressure.img$" "$SIM/sim08/release/pressure/images.sha256" | sha256sum -c -)
+cd "$LAB"
+PYTHONPATH="$SIM" "$PY" -B -m sim08.release.pressure.guest "$OUT" "$PHASE" "$IMAGES/pressure.img" "$PROBE"
+```
+
+PROBE off o on, albero addendum/pressure/PHASE-PROBE. Usare anche
+matrix.py con profilo pressure. Entrambi i bracci hanno S5, il ramo
+OFF mantiene i controlli di attivazione. Solo il secondo registra il
+gruppo 7 locale. Il riduttore separa questi record dopo la verifica
+di sequenza, maschera e lunghezza. Riesegue i controlli S5 sul
+sottoinsieme conservando il contatore di perdite. Nel pubblico
+`scheduler` contiene tempo relativo al via MD in ns e sito 1
+(cond_resched fra controlli), 2 (prima del calcolo della velocità)
+o 0 (tick). Per 1 e 2 seguono nr_running, solo, need_resched,
+softirq pendente, ritorno della cessione, cambi del thread, durata
+trascorsa in ns e nr_running dopo. Per 0 seguono nr_running, classe
+del task corrente secondo tick_columns da idle in poi, need_resched e
+softirq pendente. Il clock di entrata precede le letture, il record è
+scritto al ritorno. Il tick campiona il task interrotto, inclusi
+eventuali tempi IRQ attribuiti a quel contesto. Il sito 2 include le
+rivalutazioni dopo sospensione. Nel campo prefix compaiono durata del
+divario in ns, controlli osservabili nei primi 50 ms e quanti di questi
+segnalavano altra domanda. Una finestra senza campioni resta mancante.
+
+Dopo questi controlli una seconda immagine classificata usa `classify`
+al posto di `build`, stessa copia con core.stock conservato. Salvare
+come classes.img e verificare entrambe le immagini con images.sha256
+della directory pressure. Due ulteriori prove on in sequenza early e
+late, cartelle early-classes e late-classes. Solo nel guest di diagnosi
+7.18 conta una volta ogni 61 passaggi i task accodati diversi dal
+corrente per classe. La lista RCU può cambiare durante la lettura.
+Le classi pubbliche conservano istante relativo, sito, numero pronto
+prima e dopo, conteggi raid1d, altri md, smbd, worker, altri kernel,
+altri, durata in ns. Il riduttore separa le scansioni coerenti con
+entrambi i contatori. I prefissi del nome sono indizi di ruolo.
+La quarta colonna di prefix è il numero di controlli possibili nella
+finestra di 50 ms, includendo quelli non attribuibili con certezza.
+La sesta matrice usa il profilo classes, deposito addendum/classes/matrix.
+L'attività concorrente sul PC, comprese le qualifiche senza NIC, può
+incidere sul confronto temporale. Entrambe le matrici diagnostiche
+eseguono il controllo funzionale senza attivare i record di pressione.
+
+L'estensione usa 7.16–18 e 5.12–15 esclusivamente nei profili locali
+indicati dalle impronte, con schemi diversi da altre sonde in sviluppo.
+La stessa coppia gruppo-evento non identifica il formato senza la build.
+La selezione delle classi è esplorativa, successiva alle coppie ON/OFF.
