@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+from copy import deepcopy
+from unittest import TestCase
+
+from . import DATA, arm, contrast, physical, read
+
+
+class Campaign(TestCase):
+    def test_partial_or_wrong_order(self):
+        for op in ("cut", "flip", "warm", "zero"):
+            doc = read(DATA / "guest.json")
+            rows = doc["boots"]["96"]["rows"]
+            if op == "cut":
+                rows.pop()
+            elif op == "flip":
+                rows.reverse()
+            elif op == "warm":
+                rows[0]["edges"][0]["pages"][1] = 1
+            else:
+                rows[0]["reads"][0]["MiB_ns"][0] = 0
+            with self.assertRaises(ValueError):
+                arm.report(doc)
+
+    def test_no_import_of_guest_timing(self):
+        d = read(DATA / "counters.json")
+        result = physical.report(d)
+        p = result["measured"]["full"]
+        self.assertEqual(p["logical_MiB"], 1722.1875)
+        self.assertEqual(p["physical_MiB"], 3445.3125)
+        self.assertEqual(sum(m["merges"] for m in p["members"]), 26112)
+        self.assertEqual(p["reads"], 29006)
+        self.assertEqual(p["storage_irq"], 28998)
+        self.assertEqual(result["smb"][-1]["tcp_nas"]["bytes_retrans"], 260 * 1448)
+        altered = deepcopy(d)
+        altered["samples"][4]["members"][1][2] += 1
+        with self.assertRaises(ValueError):
+            physical.report(altered)
+
+    def test_support(self):
+        for name in ("guest", "shifted"):
+            d = arm.report(read(DATA / (name + ".json")))
+            self.assertEqual(len(d["cache"]), 36)
+            self.assertTrue(
+                all(r["pairs"] == 6 for g in d["groups"].values() for r in g.values())
+            )
+            self.assertEqual(sum(contrast.whole(d["cache"])["saved_ticks"]), 52)
+            for x in d["cache"]:
+                self.assertEqual(x["hot_pages"] * 8 + x["more_sectors"], 49152)
+            for keys in ("FHJL", "GIKM"):
+                arrays = [d["groups"]["A"][k]["reads"] for k in keys]
+                self.assertEqual(arrays[1:], arrays[:-1])
+
+    def test_observer(self):
+        d = arm.comparison(read(DATA / "control.json"))
+        self.assertGreater(d["0"]["A"]["compare_ms"], 6 * d["4096"]["A"]["compare_ms"])
+        self.assertLess(abs(d["0"]["E"]["rest_ms"] - d["0"]["A"]["rest_ms"]), 1)
+
+    def test_credit(self):
+        d = contrast.pressure()["G13_isolated_full_MSS"]
+        for row in d:
+            self.assertEqual(
+                1448 * row["segments"] + row["tail_excluded_B"], row["batch_KiB"] * 1024
+            )
+            self.assertEqual(
+                row["completion_ns"] is None, row["first_drop"] is not None
+            )

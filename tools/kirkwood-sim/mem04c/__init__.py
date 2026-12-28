@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """MEM-04C. Public replay is read-only. Acquisition is a separate entry point."""
-from pathlib import Path
+
 import hashlib
 import json
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 E = HERE.parents[2] / "wiki/docs/testing/evidence"
@@ -25,4 +26,7 @@ def read(path):
 
 
 def dump(data):
-    return json.dumps(data, sort_keys=True, indent=2, allow_nan=False, ensure_ascii=False) + "\n"
+    return (
+        json.dumps(data, sort_keys=True, indent=2, allow_nan=False, ensure_ascii=False)
+        + "\n"
+    )
