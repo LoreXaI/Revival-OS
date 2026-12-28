@@ -3,10 +3,10 @@
 
 import asyncio
 import json
-from pathlib import Path
 import struct
 import sys
 import time
+from pathlib import Path
 from unittest.mock import patch
 
 import inputs
@@ -34,19 +34,29 @@ def challenge():
 
 def plan():
     return [
-        dict(
-            source=i,
-            size=65536,
-            writes=1,
-            count=12,
-            rate=4,
-            wire_mbps=100,
-            pause_ms=100,
-            mode="hold" if scenario == "hold" else "native",
-            scenario=scenario,
-        )
+        {
+            "source": i,
+            "size": 65536,
+            "writes": 1,
+            "count": 12,
+            "rate": 4,
+            "wire_mbps": 100,
+            "pause_ms": 100,
+            "mode": "hold" if scenario == "hold" else "native",
+            "scenario": scenario,
+        }
         for i in [0, 1]
-        for scenario in "start drop short late hold split shifted shared end".split()
+        for scenario in [
+            "start",
+            "drop",
+            "short",
+            "late",
+            "hold",
+            "split",
+            "shifted",
+            "shared",
+            "end",
+        ]
     ]
 
 
@@ -92,15 +102,15 @@ class Bridge(run.Conditioner):
         if options.startswith(b"\x01\x01\x08\x0a"):
             stamp = struct.unpack_from("!I", options, 4)[0]
             ts = _distance(stamp, self.ts0.setdefault(side, stamp))
-        row = dict(
-            in_ns=now - self.origin,
-            wire_ns=due - self.origin,
-            out_ns=None,
-            edge=start,
-            B=n,
-            ts=ts,
-            sack=sacks,
-        )
+        row = {
+            "in_ns": now - self.origin,
+            "wire_ns": due - self.origin,
+            "out_ns": None,
+            "edge": start,
+            "B": n,
+            "ts": ts,
+            "sack": sacks,
+        }
         self.rows.append(row)
         if not data:
             return due, row

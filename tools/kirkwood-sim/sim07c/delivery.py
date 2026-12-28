@@ -145,19 +145,20 @@ def acquire(lab, work):
     sources = json.loads((work / "sources.json").read_bytes())
     for name in ("disk/seed.dtb", "disk/disk.ext4", "disk/root/init"):
         check(digest(work / name) == sources[name], "modified fixture")
-    with (work / "guest.jsonl").open("x") as out, (work / "guest.log").open("x") as log:
-        with (
-            redirect_stdout(out),
-            redirect_stderr(log),
-            patch.multiple(
-                run,
-                Conditioner=guest.Bridge,
-                relay=guest.relay,
-                forward=guest.forward,
-                FIELDS=run.FIELDS + EXTRA,
-            ),
-        ):
-            asyncio.run(run.run(lab, work / "disk", plan))
+    with (
+        (work / "guest.jsonl").open("x") as out,
+        (work / "guest.log").open("x") as log,
+        redirect_stdout(out),
+        redirect_stderr(log),
+        patch.multiple(
+            run,
+            Conditioner=guest.Bridge,
+            relay=guest.relay,
+            forward=guest.forward,
+            FIELDS=run.FIELDS + EXTRA,
+        ),
+    ):
+        asyncio.run(run.run(lab, work / "disk", plan))
 
 
 def extract(work):

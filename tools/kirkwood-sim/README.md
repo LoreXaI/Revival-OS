@@ -1,5 +1,7 @@
 # Kirkwood su un core · fase 4
 
+**[SIM-07C](sim07c/README.md)** · Geometria TCP, code Ethernet e lettore su due guest isolati. [Esiti](../../wiki/docs/testing/sim07c.md).
+
 **[SIM-07](sim07/README.md)** · Continuità SMB, concorrenza fra servizi, rete e avanzamento di Linux MD su un core. [Prove e limiti](../../wiki/docs/testing/sim07.md).
 **[SIM-07B](sim07b/README.md)** · Previsione della contesa RAID, recupero TCP e indicatori di saturazione nello stesso dossier.
 
