@@ -55,6 +55,64 @@ Rispetto agli OFF aggregati la mediana ON sale di 2,61 ms di durata e 2,43 ms di
 - Apertura concorrente, input invalido, isolamento per porta, saturazione, scadenza e morte del processo verificati. Dopo il recupero differito della memoria il descrittore ancora aperto restituisce ENODATA e conserva l'esclusiva fino alla chiusura. Il primo test aggiuntivo ha superato il limite della shell ed è escluso. Due comandi distinti hanno poi verificato abbandono e S5.
 - Il test generico di soccorso cercava /state. Conservato il fallimento e riusato l'adattatore per /var/lib/revival-state. Writer ARM926 con chiavi effimere, p1 reali in file ordinari, andata e ritorno, p2 sintetica e GPT invariate, preparazione SWUpdate e formati Samba verificati.
 
+## Serve una configurazione diversa per distinguere attesa e lavoro di MD?
+
+**Per ricostruire gli intervalli bastano S5 e S7 del kit v1 con cronologia completa.** Per confrontarli con i contatori diretti `run_delay` e `pcount` è servito un guest separato. Le tre immagini QEMU sono distinte dalla build Kirkwood. Questo controllo lascia invariati il kit per B, la candidata e il regolatore.
+
+[Contatori e tempi](evidence/phy01-diag/sched-v1/results.json) · [Manifesto e replay](evidence/phy01-diag/sched-v1/manifest.json) · [Impronte](evidence/phy01-diag/sched-v1/SHA256SUMS.txt)
+
+### Quali dati sono disponibili in Linux 6.12.119?
+
+| Simboli CONFIG | H3/96 e DIAG Kirkwood e6f1dd08 | SIM-08 nativo e DIAG ARM926 da0aea5b | Solo guest sched-v1 67bec6d9 |
+| --- | --- | --- | --- |
+| SCHED_INFO, SCHEDSTATS | n | n | y |
+| TASK_DELAY_ACCT, TASKSTATS | n | n | n |
+| IRQ_TIME_ACCOUNTING, VIRT_CPU_ACCOUNTING | n | n | n |
+| PREEMPT, PREEMPT_VOLUNTARY | n | n | n |
+| PREEMPT_NONE, TICK_CPU_ACCOUNTING, HZ_PERIODIC | y | y | y |
+| HZ | 100 | 100 | 100 |
+| /proc/PID/schedstat | escluso dalla build | ENOENT osservato | tre campi letti |
+
+I simboli nascosti non selezionati valgono n. Le opzioni HAVE indicano capacità della piattaforma. Sulla 96 sono stati controllati configurazione risolta, auto.conf, autoconf.h, System.map e corrispondenza delle note del kernel con il precedente preflight PHY-01. Nessuna nuova lettura del NAS. In fs/proc/base.c sia la voce PID sia la voce del singolo thread richiedono SCHED_INFO. Il guest SIM-08 nativo è 2f02f1d6. La variante separata aafa74e1, riprodotta byte per byte, abilita SCHEDSTATS che seleziona SCHED_INFO. Con kernel.sched_schedstats ancora a zero la lettura restituisce già tempo di esecuzione, attesa in coda in ns e numero di ingressi sulla CPU. L'accounting aggiuntivo ha effetti anche con i gruppi spenti. Il costo incrementale sul Kirkwood resta da misurare.
+
+### Cosa si ricava dai punti di controllo?
+
+Nel guest DIAG v1 con controllo esplicito RAID1 metadata 1.0, due dischi SCSI virtuali da 64 MiB, limite 8.192 KiB/s e circa 3 s di domanda CPU, S7 ha ricostruito 226 coppie uscita e rientro. Tra il primo e l'ultimo punto S5 risultano 224,866 ms pronti in coda. La misura riguarda una parte del check. Il thread è stato poi lasciato terminare, con zero disallineamenti e array arrestato.
+
+Nella prova distinta sched-v1, durante 4,563 s tra estremi omologhi, sono disponibili 339 calcoli di velocità, 19 ingressi e 18 uscite di attesa. In entrambe le catture nessun record perso e ultima attesa aperta al termine, esclusa dalle durate complete. I confronti seguenti usano gli stessi estremi **entro il solo avvio sched-v1**.
+
+| Misura | Dal task MD | Ricostruzione S7 |
+| --- | ---: | ---: |
+| Attesa pronto in coda | run_delay +247,105 ms | 246,092 ms |
+| Esecuzione | sum_exec_runtime +93,682 ms | 91,875 ms tra passaggi sul core |
+| Intervalli bloccati | non deducibili da run_delay | 4.224,879 ms |
+| Ingressi | pcount +175 | 175 ingressi e 175 uscite |
+| Cambi di contesto | 151 volontari e 24 involontari | 151 uscite con stato 2 e 24 con stato 0 |
+
+Il tempo bloccato include le sospensioni deliberate e altre attese. Attribuirlo interamente ai dischi falserebbe il bilancio. Cinque risvegli con il task ancora corrente restano separati. La diversa posizione dei punti di misura e l'aggiornamento a scatti di sum_exec_runtime limitano il confronto. Gli intervalli sul core possono includere interrupt. Senza SCHED_INFO, sum_exec_runtime e i due conteggi dei cambi di contesto sono comunque disponibili nel kernel. Questi ultimi sono esposti anche da `/proc/TID/status`. Usare lo stesso thread vivo agli estremi.
+
+La sonda legge al controllo della velocità e ai bordi delle attese. Su questa CPU singola `!single_task_running()` indica altra domanda eseguibile in 360 campioni su 376. Non distingue raid1d dai servizi esterni. `need_resched()` è zero in tutti i campioni. Può cambiare prima del campione successivo e lo scheduler azzera il flag prima dell'evento di cambio. Per stabilire la frequenza delle richieste servirebbe osservarne anche l'impostazione. Nessuna soglia decisionale per SIM-08 è deducibile da questo test.
+
+Il [controllo indipendente SIM-08 v2](https://github.com/LoreXaI/Revival-OS/blob/fa5584868267a878c435308a48194b7b20d2193d/wiki/docs/testing/sim08.md) distingue i task su altri avvii. Fuori GET, md0_raid1 era pronto in 131 campioni su 131, smbd in zero. Durante il GET erano presenti rispettivamente in 101 e 103 campioni su 103. Evitare scansioni dei task a ogni controllo del firmware. S7 può identificare chi ha eseguito lavoro incrociando i PID già noti con i cambi di contesto. L'identità completa dei task pronti in un istante resta una misura diversa. In particolare nr_running non risulta esportata ai moduli della 96.
+
+Il record privato al profilo sched-v1 usa il numero 5.12. SIM-08 v2 gli assegna un altro significato. Vincolare schema, impronta dell'immagine e grezzi prima della decodifica. Il parser di base rifiuta l'estensione. Ricetta e test in kernel/phy01/sched al commit 14e6337.
+
+### Quanto costa leggere i contatori IRQ?
+
+I percorsi ordinari di kernel/irq/chip.c e kernel/softirq.c incrementano già i conteggi. Un softirq eseguito può servire più eventi. I file procfs espongono conteggi per linea o vettore e aggregati. Il tempo CPU per categoria ha granularità di tick. S7 aggiunge l'ingresso e l'uscita delle softirq e S1 copre l'IRQ Marvell sul target. Manca una cronologia generale della durata di tutte le IRQ hardware.
+
+Nel guest SIM-08 nativo, dopo il riscaldamento, otto serie da 128 aperture, letture fino a EOF e chiusure per file, in ordine alternato e ruotato. Mediana delle medie di serie in microsecondi per operazione, a sonde spente e prima del carico.
+
+| File | Tempo trascorso | CPU del lettore |
+| --- | ---: | ---: |
+| /dev/null | 93,00 | 92,68 |
+| /proc/interrupts | 219,64 | 219,32 |
+| /proc/softirqs | 122,90 | 122,55 |
+| /proc/stat | 210,38 | 209,48 |
+| /proc/self/status | 225,49 | 225,15 |
+
+Usare letture ai bordi della finestra, riutilizzando quelle delle guardie ove disponibili. La formattazione e il costo delle chiamate sono inclusi. Nessuna sottrazione del controllo vuoto. Il costo unitario di gestione dell'interrupt e quello della lettura su silicio rimangono aperti. Le istantanee successive dei file non sono atomiche.
+
 ## Cosa serve prima di un turno fisico?
 
 Seguire la scheda kernel/phy01/HANDOFF-B.md e la ricetta kernel/phy01/README.md nel commit f313f74. Verificare in laboratorio l'esecutore completo e i suoi guasti, poi costruire e verificare le firme effettive per entrambi i versi. Solo B può operare sul banco dopo autorizzazione. L'abbinamento è NOR e2868ea4 con p1 9e3f6bfd e ritorno ec53dde3 con b4a5403a. Cambiare solo la NOR lascerebbe i moduli operativi ordinari dopo switch_root. Senza MODVERSIONS né scaricamento dei moduli, uname da solo è insufficiente.

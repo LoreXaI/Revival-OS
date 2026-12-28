@@ -1,0 +1,139 @@
+{
+  "attachments": {
+    "results.json": "cd5ac44b892841794b8ca48dfd389feb6828b034ff09a6fa211a1a8960fc81d9"
+  },
+  "conditions": "Linux 6.12.119 UP 100 Hz, 256 MiB. Otto blocchi da 128 letture complete. Solo diag e plus con S5+S7 e check RAID1 a 8192 KiB/s su dischi sintetici.",
+  "limits": "Nessuna misura di costo fisico o promozione. Una finestra parziale per guest MD. 5.12 privato al profilo, incompatibile con SIM-08 v2.",
+  "outcome": "ENOENT in SIM-08 e DIAG. Variante guest separata con schedstat e 175 cambi di contesto riscontrati da S7. Entrambi gli array temporanei chiusi.",
+  "raw_sha256": {
+    "build.log": "8cbb9e38d1a1a7a1f24749bffd5e4cd8429fe9fae66b2368b1cded32eaa7e32f",
+    "build2.log": "f88d293fe50b982732df8d7be3b8eaca006e1ae1c749d84fcec633ae52ad5990",
+    "config-plus": "67bec6d91aa947470429f5c3b33566a02e4a5524fd3ab40ec24448127cdeddd4",
+    "diag.log": "bc3db8f5ca0cda3a052cc8dcbb6be7ab472d4f0b27af82c14b1667621dbdb3c3",
+    "diag/check.bin": "fab35ab26c3b80d92aeef409f6694fdc720d9df2915816c8c498cf37238fdb80",
+    "diag/console": "1f388472abca45f6ca7b48f00a42b39d7dfabbc9fce831cca7ea9a032bc838ca",
+    "diag/cost.bin": "0effab36d4700ba94d04eeb0970322a07e0db0ae0e1b94924bd2cc9cf649e0d4",
+    "diag/native-after.bin": "0474bd7e6a1050434a6f0ecf0b74210faaef2f714cd1932795627600aadcabae",
+    "diag/native-before.bin": "f83e1cb6a8e94284375fad79aff86ddcf99c0a061fed64eff2a4c0d735a36b36",
+    "native.log": "eb7f077a82080d34e53ff6dddd8be4bd95e17805bf50f4580deff142d1b5df4d",
+    "native/console": "b890400c822b61004a03a692e53af5a6de5433ea8be5acf7a41d5c531d215173",
+    "native/cost.bin": "b6dce260eeb0be83a9d1aa7b32d76a983ee65e29dd4e3cede9199d1d25970ac0",
+    "native/native-after.bin": "1184bd296fdabf5f593382dfaf3653cff7c0fc1777a2b1e9d744a304cc32f4cc",
+    "native/native-before.bin": "e56c8bf919257b49e53cfe3c50c5ce38247fc3a3514693788c45dfa6299a66d5",
+    "plan.md": "7fd3de38e3a459785540478c8f29873e5a11f6387b5c64ea32280009e114ea17",
+    "plus.img": "aafa74e142622b0d94559617040cd72d29be261da13ecbf053b70f1c8ce29423",
+    "plus.log": "e1d04eb692cc27e98a8bd99703accab386c730a1f30d8e856e227fe7a295a9af",
+    "plus/check.bin": "09882ab280555815e80c5a1a78a28ecbff3b615480b4cd7e33f7eebaf44752ff",
+    "plus/console": "4f8762c2e23fbed2a136f385323061c070e398e21d5dbae7c8e3a909761c72c9",
+    "plus/cost.bin": "3419f5eb5775427b391e7435995ee06587e82843bd9482c90e52f1bae46f46f4",
+    "plus/native-after.bin": "5264ea9b6b601543a582a55cecd8f079d2e22ccc48300c05b31a3d2ebf653f61",
+    "plus/native-before.bin": "ef0889c96fe2eea62f358e98cb5e5e4924ee00b6f69c8f20b40580bafbf286b9"
+  },
+  "reproduce": "kernel/phy01/sched/README.md. report.py LAB OUT richiede deposito privato con build 96, preflight, kit, SIM-08 e grezzi. Pubblici estratto, sorgenti e test sintetico.",
+  "scope": "H3/96 da configurazione risolta e preflight precedente. Tre avvii ARM926 VersatilePB offline.",
+  "sources": {
+    "kernel/candidate-191/build.sh": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/candidate-191/build.sh",
+      "sha256": "eb8e19d6ea5b954fbc3770688619ae40a2b1a71084ac1ae8f42ff534d14fe856"
+    },
+    "kernel/phy01/apply.sh": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/apply.sh",
+      "sha256": "78d744ff408f0f558dd6a40522d1af682087dc139866c00fa296fe19b81bc81a"
+    },
+    "kernel/phy01/collect.c": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/collect.c",
+      "sha256": "004db7fa8c9139277d7a143149bea9593f9921db705f5b59f60198bdef002e08"
+    },
+    "kernel/phy01/guest.py": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/guest.py",
+      "sha256": "9bd8dd726e63b3c247a0bb4d4bcad8df00076c4fa28eeb862d2ec12d07b980eb"
+    },
+    "kernel/phy01/reduce.py": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/reduce.py",
+      "sha256": "64b0804d58d415b29f77401183de138a5ffcea6075527351b5d16768cbab9f16"
+    },
+    "kernel/phy01/s5.json": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/s5.json",
+      "sha256": "fb913dc1c18dcdc7a56ea47d31aedf9b57b63d0d29671190659d44843674a8a5"
+    },
+    "kernel/phy01/s5.patch": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/s5.patch",
+      "sha256": "fc73d6bdc97f848dcd2ce73b04499a272d4a4275f4a3079fca50cd05c81f31b7"
+    },
+    "kernel/phy01/s67.json": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/s67.json",
+      "sha256": "0ab374225ece76f0c71e150d17565c4152229b56d77c6b41ee72413370ebaa2e"
+    },
+    "kernel/phy01/s67.patch": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/s67.patch",
+      "sha256": "816e0ca614d16a8c4f7a8c2b9cc17d8c88745aea53c9b900d484ac7cc84406dd"
+    },
+    "kernel/phy01/sched/README.md": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/sched/README.md",
+      "sha256": "3a6f7f0bfe16d0d1b6c4c2d50633e415b0639fec464b9d100c6cbdc3aad80701"
+    },
+    "kernel/phy01/sched/build.py": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/sched/build.py",
+      "sha256": "cb347cfc5cac8ed8d605edcd901be9c679f89884f540902a93cdfa8c08fde4f6"
+    },
+    "kernel/phy01/sched/cost.c": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/sched/cost.c",
+      "sha256": "28145f9c6d7410d7b04592878bd3efe2194e52d34aff28b5ce89c309155d235e"
+    },
+    "kernel/phy01/sched/extend.py": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/sched/extend.py",
+      "sha256": "ca139036aba8438692fe36a25c40d759d3c5eeb502550a19772748b2f1ea04ae"
+    },
+    "kernel/phy01/sched/report.py": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/sched/report.py",
+      "sha256": "5ed2dc680a348508db371f58405164d9bbeea1ecf03c189270ce2458647b095e"
+    },
+    "kernel/phy01/sched/sched-v1.json": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/sched/sched-v1.json",
+      "sha256": "624b45f704d056f8e99538c50266fe05a6ead957d0f207ee6806ea5bcc1d0bfb"
+    },
+    "kernel/phy01/sched/test.sh": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/sched/test.sh",
+      "sha256": "3e5bd9e2338a29c7023c23a43390faef4b27815b4ca0122fdc16e01e5517259f"
+    },
+    "kernel/phy01/sched/test_report.py": {
+      "commit": "14e63372aa6da5aff00bfcb83750a99050517240",
+      "path": "kernel/phy01/sched/test_report.py",
+      "sha256": "2c343a9b2cbc9e0518522eac658b806e70bd33cc714c5cd16d18781c1c92665f"
+    },
+    "tools/kirkwood-sim/sim08/images.sha256": {
+      "commit": "9e52631b3af53acc0c8043062bd249f06affd193",
+      "path": "tools/kirkwood-sim/sim08/images.sha256",
+      "sha256": "4f5b4b3caa32c7f6b822cd328c4429865edba540228a2c37446150ec8e11b2dd"
+    },
+    "wiki/docs/testing/evidence/sim08/v2/pressure.json": {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/evidence/sim08/v2/pressure.json",
+      "sha256": "4db40fe72ed6a489f53fe91038f2c018d1c56d4e475c7da3a3b2a72107dc161c"
+    },
+    "wiki/docs/testing/sim08.md": {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/sim08.md",
+      "sha256": "f1a3c1dcbf3fc49eed6f0ca5653410cba182ab70165eb045642e4c5d240ede11"
+    }
+  },
+  "topic": "PHY-01-DIAG",
+  "units": "Costi min/mediana/max su medie di blocco in microsecondi e byte. Dati del thread in ns e conteggi. schedstat in ordine runtime, delay, pcount.",
+  "version": "sched-v1"
+}
