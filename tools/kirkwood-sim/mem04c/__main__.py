@@ -14,6 +14,7 @@ from . import (
     contrast,
     dump,
     geometry,
+    page,
     physical,
     read,
     sata,
@@ -64,6 +65,7 @@ def verify(archive=None, phy=None):
         == "".join(f"{sha(p)}  {p.name}\n" for p in sorted(DATA.glob("*.json"))),
         "inventory",
     )
+    page.verify(read(DATA / "page.json"))
     if phy is not None:
         check(
             physical.archive(phy) == read(DATA / "counters.json"), "physical counters"

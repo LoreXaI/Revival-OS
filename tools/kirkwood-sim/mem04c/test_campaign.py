@@ -91,3 +91,14 @@ class Campaign(TestCase):
                 self.assertGreater(
                     min(pair[k] for k in ["busy", "process_ns", "wall_ns"]), 0
                 )
+
+    def test_correct_polarity_path(self):
+        from . import page
+
+        doc = read(DATA / "page.json")
+        page.verify(doc)
+        row = next(x for x in doc["rows"] if x["method"] == "bitmap")
+        row["slots"]["reference"] = row["slots"]["__bitmap_equal"]
+        row["slots"]["__bitmap_equal"] = 0
+        with self.assertRaises(ValueError):
+            page.verify(doc)
