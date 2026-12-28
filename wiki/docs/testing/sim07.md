@@ -1,5 +1,7 @@
 # SIM-07 · Cosa rallenta quando il NAS è occupato?
 
+Il [replay TCP](tcp-replay.md) localizza le pause da 221 e 212 ms all’interno dei GET e le confronta con la chiusura HTTP.
+
 [SIM-07C](sim07c.md) verifica quali buchi raggiungono il lettore, la dinamica delle code e il percorso Ethernet.
 
 [Dove nascono le ritrasmissioni?](ritrasmissioni.md) · Riscontri sui due estremi TCP e prove di geometria.

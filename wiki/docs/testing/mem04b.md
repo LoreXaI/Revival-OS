@@ -2,6 +2,8 @@
 
 **28 dicembre 2026 · Solo QEMU ARM926, Linux 6.12.119.** Conservare l'autotuning Linux. Un budget effettivo di 2 MiB elimina molte riprese del produttore. Nella verifica finale con una copia locale, il risparmio di CPU del produttore equivale a circa **l'1% del tempo dei due lavori**. Samba cifrato, copia locale e richieste HTTP interattive non dimostrano un aumento ripetibile della capacità utile del NAS.
 
+Il [replay TCP](tcp-replay.md) conserva la mappa predittiva e verifica la firma di chiusura anche sulle serie precedenti.
+
 Questa estensione di [MEM-04](mem04.md) verifica tre domande sul ramo experimental/kirkwood-sim. Il [laboratorio](https://github.com/LoreXaI/Revival-OS/tree/1a569882593495831055e5cfd540d1eb132bf3c3/tools/kirkwood-sim/mem04b) usa la base 4470af4 e il Metodo 1.1 di main 6e61704. La candidata 96, i servizi reali, i client e la rete fisica restano invariati. I tempi appartengono al laboratorio. Non si presume che Samba raggiunga qui i 13 MiB/s dell'esempio di progetto.
 
 ## Chi guadagna sul singolo core?

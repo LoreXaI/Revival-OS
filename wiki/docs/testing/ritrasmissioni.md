@@ -1,5 +1,7 @@
 # Dove nascono le ritrasmissioni?
 
+Il [replay TCP](tcp-replay.md) distingue cinque casi, compreso il recupero a zero byte in chiusura, e localizza le attese SMB.
+
 [SIM-07C](sim07c.md) mette alla prova le ipotesi con due ARM926, code controllate e controlli diretti di ETH-06.
 
 **In ricezione il NAS ha visto arrivare due volte la stessa coda prima di confermarla. In trasmissione il PC ha visto buchi che si chiudono con dati marcati più tardi dal mittente.** Il primo caso punta al ritardo del riscontro. Il secondo rende più probabile la mancata consegna degli originali rispetto al solo riordino. Nessuna traccia identifica ancora il componente che li perde.

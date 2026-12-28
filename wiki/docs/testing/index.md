@@ -1,5 +1,7 @@
 # Collaudi
 
+**[Replay TCP · Dove cade la pausa?](tcp-replay.md)** · Classificazione delle ritrasmissioni e previsione della prima scrittura.
+
 **[MEM-04B · Memoria TCP e servizi concorrenti](mem04b.md)** · Samba, HTTP e rilascio del credito durante la scrittura.
 
 **[MEM-04 · RAM e lavoro utile](mem04.md)** · [Ammissione TCP e Samba](mem04-tcp.md) · [Precedenti e alternative](mem04-fonti.md).
