@@ -51,3 +51,42 @@ class Functional(unittest.TestCase):
                 self.assertEqual((r["pre_pages"], r["steps"]), (target,128))
         for a,b,c,d in data["space"].values():
             self.assertEqual((a,c),(b,d))
+
+
+class Bench(unittest.TestCase):
+    def test_control(self):
+        from .native96 import MILESTONES, milestones
+        times=[0,5,50,35051,78000,78001,80001,80002]
+        rows=[f"{label} {ms}" for label,ms in zip(MILESTONES,times,strict=True)]
+        rows[-1]+=" cancelled_verified"
+        def encode(entries):
+            return ("\n".join(entries)+"\n").encode()
+        raw=encode(rows)
+        pc=encode([f"{n+10} {r}" for n,r in enumerate(rows)])
+        self.assertEqual(milestones(raw,pc)[0]["FINAL"],80002)
+        with self.assertRaises(ValueError):
+            milestones(raw,pc.replace(b"STOP",b"EXPIRED"))
+        for old,new in ((b"35051",b"35049"),(b"cancelled_verified",b"unverified"),
+                        (b"STOP",b"EXPIRED"),(b"80001",b"80000")):
+            with self.assertRaises(ValueError):
+                milestones(raw.replace(old,new),pc.replace(old,new))
+
+    def test_priorities(self):
+        from .native96 import snapshot
+        data={"fields":dict(uptime_begin="1021.00 2",connections="0 0",sync_action="idle",
+            power_0="spinning",power_1="spinning",publication="1010",attribute_0="720 25",
+            attribute_1="720 23"), "rc":17, "query_sha256":"a"*64,
+            "threads":[dict(tid=4242,start_ticks=5454,name="irq-cesa",nice=0,rt_priority=50,policy=1)]}
+        row=snapshot(data)
+        self.assertEqual(row["attribute_age_s"],[301,301])
+        self.assertEqual(row["publication_age_s"],11)
+        self.assertNotIn("4242",json.dumps(row))
+        self.assertEqual(row["observed"][0]["rt_priority"],50)
+
+    def test_register(self):
+        from .register2 import register
+        data=register()
+        self.assertEqual(len(data["original_questions"]),60)
+        self.assertEqual(len(data["extensions"]),6)
+        self.assertEqual(len(set(x["id"] for x in data["extensions"])),6)
+        self.assertTrue(all(x["outcome"] and x["record"] for x in data["extensions"]))

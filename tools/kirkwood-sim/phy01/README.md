@@ -108,3 +108,15 @@ python3 -B phy01/reader/audit.py "$A/mem96/v3" | cmp - "$E/reader.json"
 ~~~
 
 Per la riproduzione integrale usare le fixture isolate dei due depositi, la versione p1 indicata nel manifesto e una destinazione nuova per boot. Le console contengono i risultati dei singoli guasti. Il riduttore per la custodia conserva il digest del riduttore privato originario. Nel caso lettore l'input sintetico è il file 1, epoca 0 di MEM-04. L'ordine N/N poi N/S/S/N va verificato separatamente per residenza iniziale. Il controllo a freddo usa DONTNEED sul solo file di prova già sincronizzato e privo di altri utilizzatori. I due programmi C richiedono un ambiente di laboratorio esterno per autorizzazione, sicurezza, trasporto e rientro. L'esito del guest riguarda il protocollo, senza stime di velocità del NAS.
+
+## Come verificare le acquisizioni RAID fuori linea?
+
+Da `tools/kirkwood-sim`, con il manifesto della ripresa, usare la riduzione del registro anche senza il deposito privato. Per le osservazioni di B occorre la sequenza originale, comprese le esclusioni.
+
+~~~sh
+python3 -B -m phy01.register2 | cmp - "$E/register.json"
+MD="$LAB/phy-01-r2/physical/md96"
+python3 -B -m phy01.native96 edges "$MD"/survey-*.json | cmp - "$E/edges.json"
+~~~
+
+Per un blocco completo, `python3 -B -m phy01.native96 check "$ARCHIVE" "$MANIFEST_SHA" "$GATE_SHA"` richiede sia l'impronta del manifesto sia quella dell'autorizzazione esterna. Il criterio di ammissione metrica è fissato da plateau.screen. Richiede 2/9/2 campioni di fondo, check e ritorno, almeno 40 secondi al netto della risoluzione e dell’ampiezza dei campioni, intervalli entro 9 secondi, progresso in ogni tratto e bilancio dei membri entro il 2%. Il riduttore espone anche i contatori di scrittura e limita l'inferenza di isolamento alle porte 445 e 2049 campionate. Custodia e identità precedono il giudizio sulle metriche. Un avvio incerto o una cancellazione priva di conferma non producono una velocità. Le letture della temperatura rimangono distinte dagli aggiornamenti degli attributi.
