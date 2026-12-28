@@ -16,7 +16,6 @@ OLD={
     'drivers/md/md-mod.ko':'212c0b97a5dd1718cb6ec135deccc915ffec3f81f4b0984e01f4b6c5f502131c',
     'drivers/crypto/marvell/cesa/marvell-cesa.ko':'01da445cada7adc181c48cdfb3e3b4083affcbe9f05d0de64abeaace95c3346c'}
 def cpio(raw, replacements):
-    out=bytearray()
     for path,sha in OLD.items():
         name=(LIB+'kernel/'+path).encode()+b'\0'
         require(raw.count(name)==1,'unique CPIO entry')

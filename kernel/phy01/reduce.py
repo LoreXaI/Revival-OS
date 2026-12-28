@@ -51,20 +51,24 @@ def decode(data, mask, port, *, partial=False):
 def md(rows):
     # Start recording before check. Discard left-censored wait and speed samples.
     hz={}
-    edges=[]
     waits={}
     speeds=slow=marks=unanchored=0
     sample=[]
+    arrays=[]
     for t,pid,tag,x in rows:
         k=(pid,x.get('minor'))
         if tag=='md_begin':
             hz[k]=x['hz']
+            arrays.append(dict(max_sectors=(x['max_hi'] << 32) | x['max_lo'],
+                               start_sector=(x['start_hi'] << 32) | x['start_lo'],
+                               window_sectors=x['window'],depth=x['depth'],hz=x['hz']))
         if tag=='md_mark':
             marks+=1
         if tag=='md_speed':
             if k not in hz:
                 unanchored+=1
                 continue
+            require(hz[k]>0,"MD clock")
             seconds=((x['jiffies']-x['mark']) & 0xffffffff)//hz[k]+1
             speed=((x['done_lo']-x['mark_cnt_lo']) & 0xffffffff)//2//seconds+1
             require(speed==x['currspeed'],'MD arithmetic')
@@ -78,9 +82,9 @@ def md(rows):
             for (tid,_),w in waits.items():
                 if tag=='sched_switch' and x['prev']==tid and w[2] is None:
                     w[2]=t
-                elif tag=='sched_wake' and x['task']==tid and w[2]!=None and w[3] is None:
+                elif tag=='sched_wake' and x['task']==tid and w[2] is not None and w[3] is None:
                     w[3]=t
-                elif tag=='sched_switch' and x['next']==tid and w[3]!=None and w[4] is None:
+                elif tag=='sched_switch' and x['next']==tid and w[3] is not None and w[4] is None:
                     w[4]=t
         elif tag=='md_wait_exit' and k in waits:
             why,at,out,wake,resume=waits.pop(k)
@@ -88,8 +92,27 @@ def md(rows):
             sample.append(dict(reason=why,elapsed_ns=t-at,
                                first_blocked_ns=None if wake is None else wake-out,
                                first_ready_ns=None if resume is None else resume-wake))
-    return dict(checked=speeds,unanchored=unanchored,over_limit=slow,marks=marks,
+    return dict(arrays=arrays,checked=speeds,unanchored=unanchored,over_limit=slow,marks=marks,
                 waits=sample,open_at_end=len(waits))
+
+def rearm(rows):
+    # A result can follow an IRQ that arrived immediately after writel().
+    pending = {}
+    counts = Counter()
+    for ns, _, tag, x in rows:
+        if tag == 'napi_request':
+            port = x['ifindex']
+            require(port not in pending, 'overlapping NAPI decisions')
+            pending[port] = ns
+        elif tag == 'napi_result':
+            require(x['granted'] in (0,1), 'completion')
+            require(x['granted'] or not x['mask_written'], 'forbidden rearm')
+            if pending.pop(x['ifindex'], None) is None:
+                counts['left_open'] += 1
+            else:
+                counts['granted' if x['granted'] else 'denied'] += 1
+    return dict(counts, right_open=len(pending))
+
 
 def rings(rows):
     # S2-only or S1+S2. Never pair an unsuccessful attempt by ordinal alone.
@@ -117,7 +140,7 @@ def rings(rows):
                     pending[slot]=(pending[slot][0],ns)
             elif slot in pending:
                 begin,observed=pending.pop(slot)
-                require(observed!=None,'missing returned ownership')
+                require(observed is not None,'missing returned ownership')
                 durations.append(observed-begin)
             else:
                 left+=1
@@ -126,6 +149,8 @@ def rings(rows):
 
 def summary(data,mask,port):
     report,rows=decode(data,mask,port)
+    if mask&1:
+        report['napi']=rearm(rows)
     if mask&16:
         report['md']=md(rows)
     if mask&2:
