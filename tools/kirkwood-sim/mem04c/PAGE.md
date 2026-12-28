@@ -1,0 +1,3 @@
+# MEM-04C · Previsione confronto RAID1
+
+Solo laboratorio. Ipotesi anteriore alle tracce. Riprodurre il corpo del riferimento 96 fino all'identità delle istruzioni ARM. Su due pagine da 4096 byte identiche, riduzione di almeno il 50% degli slot ARM per un percorso a 32 bit. Valutare gruppi di quattro parole, senza presumere che aiutino davanti a un errore precoce. Prevedere controllo di discordanza iniziale e finale, coda byte, zero, parziali, pagine protette e fallback disallineato. Richiedere zero divergenze sul predicato e sulla decisione di process_checks. Qualunque errore esclude l'ipotesi. Nessun coefficiente temporale ricavato contando istruzioni, nessuna modifica al codice Linux o a dati RAID.
