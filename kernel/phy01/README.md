@@ -65,3 +65,5 @@ bash "$J/rescue.sh" "$LAB" "$O/usb"
 Il launcher 4ebf7dec applica rescue-r4.patch db59ed21 al test 3477c020. Occorrono runtime di recupero, fixture RC25, spazio temporaneo di almeno 7 GiB e chiavi effimere generate dal test. Il primo tentativo col percorso generico /state resta escluso. Il derivato 48421c6d verifica /var/lib/revival-state. Il kernel EHCI di soccorso 4e87cb81 e il writer ebf4db61 esercitano installazione, ritorno e preparazione USB. La nuova CPIO sul Kirkwood resta da avviare.
 
 Sul deposito originale X usare `python3 -B kernel/phy01/audit.py "$X"` e confrontare il JSON con audit.json. Richiede anche la controverifica di B, i log, il collector, le immagini e gli artefatti effettivi. Una nuova esecuzione avrà cronologie e firme di laboratorio proprie.
+
+Per il riscontro separato di contabilità dello scheduler e costo di procfs vedere [S5 e S7 nel guest ARM926](sched/README.md).

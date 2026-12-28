@@ -18,10 +18,11 @@ def main():
     mode_args=parser.add_mutually_exclusive_group()
     mode_args.add_argument('--extra',action='store_true')
     mode_args.add_argument('--control',action='store_true')
+    mode_args.add_argument('--sched',choices=['native','diag','plus'])
     a=parser.parse_args()
     base=a.output.resolve()
     base.mkdir(mode=0o700)
-    mode='control' if a.control else ('extra' if a.extra else 'diag')
+    mode=a.sched or ('control' if a.control else ('extra' if a.extra else 'diag'))
     for f in (a.images/'rootfs.ext4',a.images/'versatile-pb.dtb',a.qemu,a.cc,a.kernel):
         print(f.name,sha256(f.read_bytes()).hexdigest())
     with tempfile.TemporaryDirectory() as tmp, (base/'console').open('w',buffering=1) as log:
@@ -32,7 +33,12 @@ def main():
         for src in ('collect','reap' if a.extra else 'fixture'):
             sp.run([a.cc,'-Os','-Wall','-Werror','-static','-s',here/(src+'.c'),'-o',files/src],check=True)
             print(src,sha256((files/src).read_bytes()).hexdigest())
-        shutil.copyfile(here/'guest.sh',files/'test')
+        if a.sched:
+            sp.run([a.cc,'-Os','-Wall','-Werror','-static','-s',here/'sched/cost.c','-o',files/'cost'],check=True)
+            print('cost',sha256((files/'cost').read_bytes()).hexdigest())
+            shutil.copyfile(here/'sched/test.sh',files/'test')
+        else:
+            shutil.copyfile(here/'guest.sh',files/'test')
         sp.run(['mkfs.ext4','-Fq','-d',files,work/'tools.raw','16M'],check=True)
         sp.run(['mkfs.ext4','-Fq',work/'results.raw','64M'],check=True)
         cmd=['-M','versatilepb','-cpu','arm926','-m','256','-nographic','-no-reboot',
@@ -50,12 +56,18 @@ def main():
             fix['shell'](g,'mount -o ro,noload /dev/sdd /mnt')
             if a.extra:
                 fix['shell'](g,'/mnt/reap')
+            if a.sched:
+                fix['shell'](g,'sh -ex /mnt/test '+mode+' proc')
             fix['shell'](g,'sh -ex /mnt/test '+mode)
             fix['shell'](g,'umount /mnt')
         fix['boot'](str(a.qemu),cmd,log,check)
         if not a.control:
             names=['tcp'+str(i) for i in range(1,6)]+['g'+str(i) for i in (1,2,4,8,32,64,127)]
             exports = ['solo'] if a.extra else names+['md','filter','burst']
+            if a.sched:
+                exports=['cost','native-before','native-after']
+                if a.sched!='native':
+                    exports+=['check']
             for name in exports:
                 target=base/(name+'.bin')
                 sp.run(['debugfs','-R','dump /'+target.name+' '+target.name,work/'results.raw'],cwd=base,check=True)
