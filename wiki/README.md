@@ -1,5 +1,7 @@
 # Wiki di Revival OS
 
+**Ramo experimental/sched-01.** [Quaderno SCHED-01](docs/testing/sched01.md) · Ricerca documentale. Le sezioni seguenti provengono dalla candidata 1.91 a `c2d0cab`.
+
 **Candidata 1.91 r5.** [Consegna dei campioni storage e recupero dopo contesa](docs/testing/sys-01-functional.md) · [Avvio e ripristino di Samba S1](docs/testing/samba-s1.md) · [Indice delle qualifiche](docs/testing/index.md).
 
 La candidata 1.91 include il [riepilogo delle concessioni Samba per account](docs/testing/accounts.md) e le [aree private opzionali sul RAID](docs/testing/private-areas.md). La [wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md) raccoglie la documentazione consolidata.

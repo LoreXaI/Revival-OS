@@ -1,0 +1,39 @@
+commit	file	riga	testo
+c2d0cab	docs/evidence/storage-native/application-ioprio.md	31	| Periodico + fondo BE | 259,28 / 395,27 / 395,27 | 14,5 / 1.073,5 | 0,011 / 0,807 / 0,817 | 209 | 25,46 | 78,4% |
+c2d0cab	docs/evidence/storage-native/application-ioprio.md	32	| Periodico + fondo IDLE | 62,43 / 66,43 / 66,51 | 99 / 985,5 | 0,074 / 0,741 / 0,815 | 209 | 25,35 | 78,2% |
+c2d0cab	docs/evidence/storage-native/application-ioprio.md	53	| Periodico | 3,95–3,97 s | 4,28–4,34 s |
+c2d0cab	docs/evidence/storage-native/application-ioprio.md	54	| Continuo | 3,97–3,98 s | 10,65–10,95 s |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	21	| B · streaming + scanner ordinario | 59,6 / 107,3 / 113,6 | 18,0 | 20,13 | 21,52 | 136,94 |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	22	| C · streaming + scanner IDLE | 56,0 / 99,0 / 135,4 | 18,4 | 20,02 | 26,16 | 137,40 |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	28	| 1 | 124,0 → 91,6 | 26,05 → 23,37 |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	29	| 2 | 95,8 → 95,6 | 20,94 → 25,96 |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	30	| 3 | 118,8 → 102,4 | 22,10 → 26,66 |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	31	| 4 | 93,0 → 138,8 | 20,71 → 26,35 |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	42	| B5 · streaming + scanner ordinario | 64,4 / 128,0 / 165,8 | 18,87 | 28,24 |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	43	| C5 · streaming + scanner IDLE | 73,2 / 124,3 / 138,9 | 19,84 | 32,89 |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	44	| C6 · streaming + scanner IDLE | 71,2 / 129,0 / 142,7 | 20,04 | 29,94 |
+c2d0cab	docs/evidence/storage-native/readymedia-ioprio-physical.md	45	| B6 · streaming + scanner ordinario | 73,4 / 143,3 / 184,5 | 20,06 | 30,80 |
+c2d0cab	wiki/docs/testing/performance.md	25	| HTTPS AES-128-GCM → ChaCha20-Poly1305 | 6,35 → 14,67 | 156,78 → 68,28 | Lighttpd statico mTLS, file da 744,10 MiB su RAID1, due repliche per suite |
+c2d0cab	wiki/docs/testing/performance.md	46	- **Recheck rTorrent con Samba AES-CCM in parallelo.** Nella qualifica del passaggio ad AF_ALG diretto sul Kirkwood, la mediana del recheck è passata da **23,13 a 27,22 MiB/s** su tre repliche bilanciate. Il caso con entrambe le applicazioni attive è ripreso nella [qualifica CESA RC25](rc25.md#cesa-sul-kirkwood).
+c2d0cab	wiki/docs/testing/performance.md	48	- **Hash aMule.** Nel banco in RAM, il carico AICH + MD4 è passato da **26,44 a 41,49 MiB/s**, con CPU di processo da 33,23 a 11,38 ms/MiB. L'accelerazione riguarda le foglie AICH. La qualifica del pacchetto completo misura separatamente integrità e ciclo di vita. [Qualifica app](rc25.md#immagine-finale-e-aggiornamento-amule)
+fa55848	wiki/docs/testing/sim08.md	144	| Prima, originale | 32,696 | 2/16 | 64 | 11,375 | 1.272 | 3,70 | 7,866 | 218,26 |
+fa55848	wiki/docs/testing/sim08.md	145	| Prima, tick 100 ms | 32,020 | 0/84 | 10,625 | 7,5625 | 1.296 | 3,80 | 7,362 | 200,66 |
+fa55848	wiki/docs/testing/sim08.md	146	| Prima, riporto | 32,094 | 0/118 | 7 | 6,375 | 1.333 | 3,94 | 7,066 | 176,45 |
+fa55848	wiki/docs/testing/sim08.md	147	| Inversa, riporto | 32,091 | 0/123 | 8 | 5,875 | 1.276 | 3,74 | 7,551 | 156,86 |
+fa55848	wiki/docs/testing/sim08.md	148	| Inversa, tick 100 ms | 32,003 | 0/82 | 10,125 | 7,375 | 1.300 | 3,72 | 7,174 | 193,84 |
+fa55848	wiki/docs/testing/sim08.md	149	| Inversa, originale | 33,286 | 1/15 | 64 | 11 | 1.315 | 3,89 | 7,232 | 240,79 |
+fa55848	wiki/docs/testing/sim08.md	175	| Altri pronti prima del controllo velocità | 1.836/1.866 | 1.729/1.729 | 1.928/1.953 | 1.670/1.670 |
+fa55848	wiki/docs/testing/sim08.md	177	| Almeno due task pronti al tick | 257/726 | 518/663 | 234/762 | 480/613 |
+fa55848	wiki/docs/testing/sim08.md	193	| md0_raid1 presente | 131/131 | 101/103 |
+fa55848	wiki/docs/testing/sim08.md	194	| smbd presente | 0/131 | 103/103 |
+fa55848	wiki/docs/testing/sim08.md	195	| Solo md0_raid1 oltre al thread di check | 110/131 | 0/103 |
+c20d25e	wiki/docs/testing/phy01-diag.md	86	| Attesa pronto in coda | run_delay +247,105 ms | 246,092 ms |
+c20d25e	wiki/docs/testing/phy01-diag.md	87	| Esecuzione | sum_exec_runtime +93,682 ms | 91,875 ms tra passaggi sul core |
+c20d25e	wiki/docs/testing/phy01-diag.md	88	| Intervalli bloccati | non deducibili da run_delay | 4.224,879 ms |
+c20d25e	wiki/docs/testing/phy01-diag.md	89	| Ingressi | pcount +175 | 175 ingressi e 175 uscite |
+fa55848	wiki/docs/testing/phy01.md	50	| A8 | 8 | 3,781 | 12,96 | 618,14 | 629,68 | 6/7 | 35,92 | 4.790 |
+fa55848	wiki/docs/testing/phy01.md	51	| B1 | 1 | 3,984 | 12,30 | 79,96 | 106,93 | 0/49 | 38,37 | 4.890 |
+fa55848	wiki/docs/testing/phy01.md	52	| B2 | 1 | 3,962 | 12,37 | 82,55 | 96,89 | 0/49 | 38,16 | 4.460 |
+fa55848	wiki/docs/testing/phy01.md	75	| Passo mediano, tutte le taglie | 191,967 µs | 191,971 µs | Descrittivo |
+fa55848	wiki/docs/testing/phy01.md	77	| ACK cumulativo esattamente allineato | 1.436/1.467 | 1.469/1.501 | Almeno 90% con almeno 30 gruppi |
+fa55848	wiki/docs/testing/phy01.md	95	| Nativo | 29,48 | 10,44 | 12,00 | 99,62% | 100,00% |

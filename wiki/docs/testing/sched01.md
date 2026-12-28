@@ -1,0 +1,100 @@
+# SCHED-01 · Quanto coordinamento serve a Revival OS?
+
+**Quaderno di ricerca · 28 dicembre 2026 · TS-419P+, ARM926 single-core.** Prima di progettare un coordinatore, misurare la contesa che rimane dopo aver eliminato il lavoro evitabile e distribuito meglio i lotti nei singoli sottosistemi. Se i produttori locali proteggono già le consegne e fanno avanzare la manutenzione, è accettabile conservare il sistema attuale.
+
+Ramo `experimental/sched-01` derivato da `candidate/1.91` a `c2d0cab`. Ricognizione di C secondo il [Metodo 1.1 di main](https://github.com/LoreXaI/Revival-OS/blob/6e61704/wiki/docs/testing/metodo-laboratorio.md). **Nessun mandato implementativo, nuova sonda, accesso al banco o scelta di architettura.** La [composizione 96](p4.md) resta distinta dalle modifiche successive della candidata e dalla stabile. Le pagine ereditate descrivono le rispettive versioni.
+
+[Indice dei collaudi](index.md) · [Laboratorio ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md) · [Prove e riproduzione](#prove)
+
+## Quali domande possono cambiare la decisione?
+
+| Filone | Domanda discriminante | Quando fermarsi |
+|---|---|---|
+| [R1 · Domanda computazionale](sched01-servizi.md#domanda) | Chi è pronto e quanto tarda a ricevere il core? | Se il segnale scambia il worker MD per un cliente, tenerlo diagnostico |
+| [R2 · Distribuzione temporale](sched01-ritmo.md#ritmo) | Lo stesso lavoro distribuito meglio attenua le pause? | Se il vantaggio si perde a pari avanzamento o nel drenaggio |
+| [R3 · Dipendenze](sched01-servizi.md#dipendenze) | Quale completamento sblocca il servizio? | Se la regolazione allunga la barriera, anticipare il controllo all'ammissione |
+| [R4 · Capacità utile](sched01-ritmo.md#costo) | Quale operazione si può eliminare a parità di funzionalità? | Se i cicli ricompaiono altrove o il vantaggio è solo un ritorno anticipato |
+| [R5 · Endpoint](sched01-ritmo.md#endpoint) | Il NAS può assorbire ritmi diversi senza modificare i client? | Se serve configurare il peer o manca trasferibilità a un profilo indipendente |
+| [R6 · Avanzamento minimo](sched01-servizi.md#politica) | Quale arretrato cresce a domanda continua? | Se la soluzione protegge un servizio bloccando un altro lavoro ammissibile |
+| [R7 · Sistemi embedded e spaziali](sched01-confronti.md) | Quale limite resta utile dopo un ritardo o un ciclo mancato? | Se ci si affida a parallelismo o garanzie temporali assenti sul NAS |
+
+### Che cosa offre già Revival?
+
+Le [classi P0–P5 e il contratto firmato](sched01-servizi.md#contratto) coprono responsabilità diverse. Esistono due classi operative di lancio, un confine selettivo per lo scanner, telemetria, ammissione della manutenzione e gestione dei rinvii. Il confronto con `ad9648d` trova **15 file identici** nei due riferimenti, fra cui il verificatore, i due launcher, le patch Media, l'osservatore e il gestore della manutenzione. La verifica riguarda i file elencati due volte nel manifesto. Non attesta i pacchetti installati né l'identità di tutto il firmware.
+
+Il primo candidato al riuso è il confine fra richiesta del pacchetto e autorità del sistema. Un'applicazione può dichiarare un lavoro differibile ammesso dal profilo. Il firmware conserva il controllo di priorità, integrità, isolamento e risorse. Se un worker alterna compiti ordinari e differibili, va identificato il confine fra operazioni prima di assegnargli una politica globale.
+
+## Quando una priorità più bassa aiuta entrambi?
+
+Nella [prova ARM926](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/docs/evidence/storage-native/application-ioprio.md) con coda media di circa 25 sul membro, passando il fondo da BE a IDLE il p95 del lettore periodico scende da 395,27 a 66,43 ms. La banda totale rimane vicina a 0,82 MiB/s. A dose fissa di 1.024 letture di fondo, con lettore continuo la durata sale da 3,97–3,98 a 10,65–10,95 s. Il banco dimostra la possibilità di ripartire capacità.
+
+Sul [TS-419P+ storico RC25](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/docs/evidence/storage-native/readymedia-ioprio-physical.md), ReadyMedia 1.3.3 con adapter sul figlio scanner prima di SQLite, CPU attiva 91,4–94,2% e profondità media per membro fino a 0,292. I picchi brevi restano possibili. Tutti i 1.374 Range sulle 25 finestre hanno dato HTTP 206 e contenuto atteso, 1.016 durante la scansione. Solo le coppie con streaming e scanner entrano nel confronto seguente. La variabile era la classe **I/O**, distinta dalla modifica del nice.
+
+| Range per sessione | Coppie ordinaria → IDLE | p95 mediano ms | p99 mediano ms | Durata scanner mediana s | p95 in calo | p95 e durata entrambi in calo |
+|---|---:|---|---|---|---:|---:|
+| 52 | 4 | 107,3 → 99,0 | 113,6 → 135,4 | 21,52 → 26,16 | 3/4 | 1/4 |
+| 150 | 2 | 135,6 → 126,6 | 175,2 → 140,8 | 29,52 → 31,41 | 2/2 | 1/2 |
+
+**Rilettura per coppia.** Nella seconda breve il p95 cala di appena 0,2 ms e lo scanner impiega 5,02 s in più. Nella quarta peggiorano entrambi. Nella sesta, lunga, scendono di 14,3 ms e 0,86 s. Nelle brevi p99 equivale al massimo. Nelle lunghe p50 sale da 68,9 a 72,2 ms. Le ultime due colonne sono conteggi descrittivi ricavati a posteriori dalle cifre arrotondate, senza soglia di significatività. Tenere separati i due carichi. **Resta il riferimento I/O ordinario.** Una riapertura richiede evidenza che il lettore attenda proprio la coda governata e che il fondo rispetti il suo termine.
+
+## Come distinguere le tre architetture?
+
+Il confronto utile parte dal sistema invariato, poi dalla migliore combinazione locale fissa già verificata. Se in futuro una correzione MD o una riduzione delle copie supera la propria qualifica, diventa parte del secondo riferimento. Misurare il vantaggio **aggiuntivo** del coordinamento. In [ML-02](https://github.com/LoreXaI/Revival-OS/blob/6e61704/wiki/docs/testing/laboratorio.md) il risparmio CPU simulato dello 0,524% su cinque carichi nuovi era accompagnato dalla violazione del vincolo di durata in validazione. Resta il fisso 64/64/64 in quel confronto.
+
+| Architettura aperta | Informazione e decisione | Risultato che la favorirebbe | Rischio da provocare |
+|---|---|---|---|
+| Centralizzata | Un componente confronta domanda, età dei lavori e risorse, poi assegna budget | Risolve un conflitto fra produttori invisibile osservandoli separatamente | Campione stantio, ritardo di pubblicazione, arresto del coordinatore, costo del risveglio sul solo core |
+| Distribuita | Ogni produttore applica regole native vicino alle sue code | Ottiene lo stesso risultato con minore CPU e senza comunicazione per richiesta | Due produttori giudicano libero lo stesso margine e ripartono insieme |
+| Ibrida | Politica lenta per ammissione e debito, limiti veloci locali per lotti e completamenti | Anche dopo il miglior controllo locale riduce i rinvii lunghi sotto interferenza senza penalizzare i picchi brevi | Il controllo lento e quello locale correggono due volte lo stesso scostamento, oscillano o si aspettano a vicenda |
+
+**Prima prova discriminante da progettare.** Confrontare check esplicito isolato, servizio isolato e check con SMB cifrato da RAM, poi aggiungere un lettore NFS. Variare la fase dei client a dose costante. Separatamente considerare scanner già ammesso e arrivo successivo del lettore HTTP. Preservare i lock e i veti reali. Confrontare carico sostenuto, breve stallo e rientro. Se l'interazione sparisce sfasando i produttori, confrontare anche un semplice sfasamento fisso. Se persiste solo con disco lento, seguire i completamenti prima di attribuirla alla CPU.
+
+**Criteri da congelare prima di un mandato di prova.**
+
+1. Fissare build, domanda per servizio, integrità, termine di manutenzione, costo massimo dell'osservazione, tolleranze e ripiego. Stimare la dispersione dal riferimento ripetuto e invertire gli ordini. Riservare un carico e una fase indipendenti. Escludere errori di contenuto, finestre incomplete e disallineamenti di clock per le sole inferenze coinvolte. Conservare tutti i veti e gli esiti negativi.
+2. Registrare prima consegna, pause ai medesimi traguardi in byte, distribuzione delle latenze con numerosità, CPU per lavoro utile, RAM di picco e trattenuta, avanzamento per ogni servizio, età dell'arretrato e tempo fino all'ultimo completamento. Contare rinvii, risvegli vuoti e costo dei controlli. Tenere distinti completamento applicativo, rilascio delle risorse e ritorno al riposo.
+3. Richiedere almeno un miglioramento oltre la dispersione senza violazioni degli altri vincoli. Se cambia solo chi aspetta, descrivere una scelta di servizio. Se diminuiscono i cicli globali sul medesimo lavoro, verificare che la capacità liberata serva davvero un concorrente. Ripetere il confronto togliendo il coordinatore e mantenendo le ottimizzazioni locali.
+4. A parità di esito preferire la soluzione con meno stato, risvegli e dipendenze. Con campioni mancanti o vecchi, arresto o errore di un produttore, conservare le protezioni native, il rilascio del lavoro impegnato e l'autorità dei gestori esistenti. Nessuna promozione automatica.
+
+## Come aggiungere i riscontri di A e B?
+
+Partire dai risultati autorizzati di **96 ordinaria**. B conserva l'esclusiva sul banco. A può verificare la copertura diagnostica già predisposta rispetto alla domanda residua. Il quaderno non avvia prove né richiede nuovo firmware.
+
+| Se i dati già raccolti mostrano… | Aggiornamento utile | Lacuna da lasciare esplicita |
+|---|---|---|
+| Check, progresso e pause applicative contemporanei | Annotare velocità configurata ed effettiva, fase e consegne su intervalli comuni con controlli isolati | Una correlazione temporale non separa attesa per velocità, dispositivo e core. Prima di proporre altre sonde verificare [S5 e S7](https://github.com/LoreXaI/Revival-OS/blob/c20d25e/kernel/phy01/s5.md) e i clock |
+| Pausa senza ritrasmissione | Confrontare prima consegna, stessa quantità di dati e massimo tra consegne | Se manca la produzione interna del messaggio, lasciare aperto il tratto applicativo |
+| Classe applicativa dichiarata | Conservare versione del pacchetto, profilo, task, fase e priorità se disponibili | Bundle ammesso, marcatore e priorità effettiva sono verifiche distinte |
+
+Per ogni contributo annotare filone, commit e configurazione, origine fisica/guest/modello, domanda, previsione anteriore o analisi retrospettiva, controllo, estremi e unità, esito anche negativo, incertezza, fonte immutabile e decisione che cambierebbe. Allegare solo estratti anonimizzati. C mantiene il quaderno sul ramo. L'eventuale trasferimento delle conoscenze consolidate al registro di main resta successivo alla revisione autorizzata.
+
+## Prove e riproduzione {#prove}
+
+[Sei coppie ReadyMedia](evidence/sched01/v1/coppie.tsv) · [Estratto dalle tabelle originali](evidence/sched01/v1/estratto.tsv) · [Manifesto, commit e trasformazioni](evidence/sched01/v1/manifest.json) · [SHA-256](evidence/sched01/v1/SHA256SUMS.txt)
+
+Sono riduzioni di risultati versionati. Il registro del [laboratorio](https://github.com/LoreXaI/Revival-OS/tree/fa55848/wiki/docs/testing) distingue [SIM-08](https://github.com/LoreXaI/Revival-OS/blob/fa55848/wiki/docs/testing/sim08.md), [MEM-04B](https://github.com/LoreXaI/Revival-OS/blob/fa55848/wiki/docs/testing/mem04b.md), [replay TCP](https://github.com/LoreXaI/Revival-OS/blob/fa55848/wiki/docs/testing/tcp-replay.md) e [PHY-01](https://github.com/LoreXaI/Revival-OS/blob/fa55848/wiki/docs/testing/phy01.md). Nessuna nuova esecuzione dei banchi. Per ricostruire i conteggi sottrarre B ordinaria da C IDLE nelle due colonne per ogni coppia indicata. Contare per taglia le righe con delta p95 negativo e quelle con entrambi i delta negativi.
+
+Nella directory degli allegati del sito basta `sha256sum -c SHA256SUMS.txt`. Per verificare anche la provenienza dalla radice di un clone che contenga i cinque commit indicati, utilizzare Python 3 e Git.
+
+```sh
+(
+cd wiki/docs/testing/evidence/sched01/v1 || exit 1
+sha256sum -c SHA256SUMS.txt || exit 1
+python3 - <<'PY'
+import csv, hashlib, json, subprocess
+records = json.load(open("manifest.json", encoding="utf-8"))["sources"]
+texts = {}
+for r in records:
+    ref, path = r["commit"], r["path"]
+    data = subprocess.check_output(["git", "show", ref + ":" + path])
+    if hashlib.sha256(data).hexdigest() != r["sha256"]:
+        raise SystemExit(path)
+    if path.endswith(".md"):
+        texts[ref[:7], path] = data.decode().splitlines()
+for r in csv.DictReader(open("estratto.tsv", encoding="utf-8"), delimiter="\t"):
+    if texts[r["commit"], r["file"]][int(r["riga"])-1] != r["testo"]:
+        raise SystemExit(r["file"])
+print(len(records), "fonti verificate")
+PY
+)
+```

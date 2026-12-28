@@ -1,5 +1,9 @@
 # Revival OS
 
+**Laboratorio · [SCHED-01, quaderno di ricerca](testing/sched01.md)** · Sette filoni sulla contesa del single-core. Ramo `experimental/sched-01`, senza modifiche operative. [Wiki ufficiale di main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md).
+
+## Documentazione ereditata dalla candidata 1.91
+
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
 
 **1.91 sperimentale · composizione 96 sul TS-419P+.** [Avvio, servizi e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas) · [Changelog della candidata 1.91](changelog.md) · [Componenti e verifiche P4](testing/p4.md)
