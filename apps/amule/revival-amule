@@ -23,7 +23,7 @@ remember_failure() {
     local pending
     pending=$(mktemp "$runtime/failure.XXXXXXXX") || return
     if printf '%s\n' "$1" >"$pending"; then mv -fT -- "$pending" "$runtime/last-error"; fi
-    logger -t revival-amule -- "$1" || :
+    logger -t revival-amule -- "$1${amule_error_detail:+ $amule_error_detail}" || :
 }
 
 fail() {
@@ -176,9 +176,21 @@ raid_ready() {
 }
 
 amule_storage_ready() {
+    amule_gate_reason=receipt_unavailable
     [ -r /usr/lib/revival/storage-protection.sh ] || return 1
     . /usr/lib/revival/storage-protection.sh
-    storage_guard && [ "$protect_fresh:$protect_p2p" = 1:0 ]
+    if ! storage_guard || [ "$protect_fresh" != 1 ]; then
+        if storage_unsettled /run/revival-storage-protection; then amule_gate_reason=publication_pending; fi
+        return 1
+    fi
+    if [ "$protect_p2p" = 0 ]; then return 0; fi
+    amule_gate_reason=policy_blocked
+    return 1
+}
+
+amule_launch_veto() {
+    amule_error_detail="stage=$1 detail=$amule_gate_reason"
+    fail 3 storage_protection_active
 }
 
 # Keep the original admission across the whole launch. A newer publication
@@ -190,6 +202,7 @@ amule_launch_guard() {
     local next_format next_revision next_inode next_stamp next_decision
     amule_storage_ready || return 1
     [ "$original" != "$protect_token" ] || return 0
+    amule_gate_reason=admission_changed
     IFS=' ' read -r format revision inode stamp decision <<EOF
 $original
 EOF
@@ -323,10 +336,13 @@ start() {
     local launch_token
     if ! amule_storage_ready; then
         if [ "${1:-}" = boot ]; then return 0; fi
-        fail 3 storage_protection_active
+        amule_launch_veto admission
     fi
     launch_token=$protect_token
-    if [ "${1:-}" = resume ] && [ "$launch_token" != "$2" ]; then fail 3 storage_protection_active; fi
+    if [ "${1:-}" = resume ] && [ "$launch_token" != "$2" ]; then
+        amule_gate_reason=admission_changed
+        amule_launch_veto resume
+    fi
     validated_settings
     if [ "${1:-}" = boot ] && [ "$autostart" != true ]; then return 0; fi
     [ "$enabled" = true ] || fail 3 service_disabled
@@ -346,7 +362,7 @@ start() {
         fail 4 package_materialization_failed
     versions=$(cat "$amule_payload/.version")
     [ "$version" = "$versions" ] || fail 3 package_changed
-    amule_launch_guard "$launch_token" || fail 3 storage_protection_active
+    amule_launch_guard "$launch_token" || amule_launch_veto materialization
     nohup "$0" worker "$version" "$launch_token" </dev/null >"$runtime/start.log" 2>&1 7>&- 8>&- &
     worker_pid=$!
     worker_stamp=$(proc_start "$worker_pid") || fail 4 service_start_failed
@@ -546,8 +562,10 @@ prepare_jail() {
         mkdir "$jail/storage/$directory"
         mounts="$jail/storage/$directory $mounts"
     done
-    "$storage" "$incoming_dir" "$temp_dir" "$min_free_mib" "$raid_device" "$fs_uuid" "$raid_mount" ||
+    if ! "$storage" "$incoming_dir" "$temp_dir" "$min_free_mib" "$raid_device" "$fs_uuid" "$raid_mount"; then
+        amule_error_detail="stage=storage-directory detail=directory_rejected"
         fail 4 raid_path_invalid
+    fi
     # Read the kernel mount IDs inside the completed jail once per worker.
     # Separate bind mounts on one device still require a cross-mount copy.
     mount_layout=$(awk '
@@ -626,7 +644,7 @@ worker() {
     exec 9> "$service_lock"
     flock -n 9 || fail 3 service_busy
     report_errors=yes
-    amule_launch_guard "$launch_token" || fail 3 storage_protection_active
+    amule_launch_guard "$launch_token" || amule_launch_veto worker
     [ "$(active_version)" = "$expected" ] && [ "$(cat "$amule_payload/.version")" = "$expected" ] ||
         fail 3 package_changed
     [ -x "$amule_payload/bin/amuled" ] && [ -x "$amule_payload/bin/amuleapi" ] ||
@@ -656,7 +674,7 @@ worker() {
     secret=$(random_hex 32)
     printf '%s\n' "$secret" | grep -Eq '^[0-9a-f]{64}$' || fail 4 random_unavailable
     printf '%s\n' "$secret" | "$enter" amuleapi --config-dir=/api-state --set-admin-pass-stdin 9>&-
-    amule_launch_guard "$launch_token" || fail 3 storage_protection_active
+    amule_launch_guard "$launch_token" || amule_launch_veto engine
     "$enter" amuled -c /state --log-file=/logs/amuled.log >/dev/null 2>&1 9>&- &
     core=$! ; core_start=$(proc_start "$core")
     limit=10

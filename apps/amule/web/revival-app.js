@@ -1,8 +1,8 @@
-import { api, bulkFailures, setUnauthorizedHandler } from "./api.js";
+import { api, setUnauthorizedHandler } from "./api.js";
 import { data } from "./events.js";
 import { searches } from "./searches.js";
 import { html, render, useState, useEffect, useStore, useRef } from "./dom.js";
-import { Placeholder, toast } from "./components.js";
+import { Placeholder } from "./components.js";
 import { formatSpeed } from "./format.js";
 import { t, terr } from "./i18n.js";
 import { Icon } from "./icons.js";
@@ -136,26 +136,34 @@ function Summary() {
 function AddLink() {
   const [link, setLink] = useState("");
   const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
   const submit = async event => {
     event.preventDefault();
     const value = String(new FormData(event.currentTarget).get("ed2k_link") || "").trim();
     if (busy || !value) return;
-    if (!value.startsWith("ed2k://|file|") || new TextEncoder().encode(value).length > 4096) {
-      toast("Inserisci un link eD2k a un file, entro 4096 byte.", "warn");
+    if (!/^ed2k:\/\/\|file\|[^|]+\|[0-9]+\|[0-9a-fA-F]{32}\|/.test(value) ||
+        new TextEncoder().encode(value).length > 4096) {
+      setMessage("Link eD2k non valido. Controlla il formato e il limite di 4096 byte.");
       return;
     }
     setBusy(true);
+    setMessage("Invio del link…");
     try {
       const result = await api.post("downloads", { links: [value] });
-      const failure = bulkFailures(result)[0];
-      if (failure) toast(terr(failure.error) || t("app_error"), "warn");
-      else {
+      const item = result?.results?.[0];
+      if (item?.ok === true) {
         setLink("");
-        toast(t("app_toast_link_added"), "success");
+        setMessage(t("app_toast_link_added"));
+        data.refresh("downloads");
+      } else if (item?.error?.code === "already_shared") {
+        setMessage("File già presente in Condivisi.");
+      } else {
+        setMessage(terr(item?.error) || t("app_error"));
       }
-      data.refresh("downloads");
     } catch (error) {
-      toast(terr(error) || t("app_error"), "error");
+      setMessage(error.code === "storage_protection_active"
+        ? "La protezione del volume dati impedisce di aggiungere il download."
+        : terr(error) || t("app_error"));
     } finally {
       setBusy(false);
     }
@@ -163,8 +171,10 @@ function AddLink() {
   return html`<form class="revival-add" onSubmit=${submit}>
     <label class="sr-only" for="amule-link">Link eD2k</label>
     <input id="amule-link" class="input" type="text" name="ed2k_link" placeholder="Inserisci collegamento ed2k://…"
-           maxlength="4096" required value=${link} onInput=${event => setLink(event.target.value)} />
+           maxlength="4096" required value=${link} aria-describedby="amule-link-message" disabled=${busy}
+           onInput=${event => { setLink(event.target.value); setMessage(""); }} />
     <button class="btn" type="submit" disabled=${busy}>Aggiungi</button>
+    <p id="amule-link-message" class="revival-add-message" role="status">${message}</p>
   </form>`;
 }
 
