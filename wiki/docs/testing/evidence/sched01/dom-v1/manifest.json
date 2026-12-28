@@ -1,0 +1,321 @@
+{
+  "topic": "sched01",
+  "version": "dom-v1",
+  "campaign": "SCHED-01 DOM-01–11",
+  "base": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+  "sources": [
+    {
+      "commit": "6e617046795c67d2855106d51abc57a8c45a60d4",
+      "path": "wiki/docs/testing/metodo-laboratorio.md",
+      "sha256": "5a8d7647ed33bff0087ba1bfa589852d9dbbb6d4e2857169fc2c59854e73724f"
+    },
+    {
+      "commit": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+      "path": "buildroot/patches/linux/linux.hash",
+      "sha256": "cecfa8e4cc31ef1209b931061cfb9b0705842da6e1d40cc1f93108bb26846fb3"
+    },
+    {
+      "commit": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+      "path": "wiki/docs/testing/evidence/sched01/dep-v1/adiacenza.tsv",
+      "sha256": "32e0fcf2a72fe3b362cb9f5b2f74df65d01661d34a8718024f1e312c166b85b1"
+    },
+    {
+      "commit": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+      "path": "wiki/docs/testing/evidence/sched01/dep-v1/gdb.tsv",
+      "sha256": "5fb20b85ecb81cf118befbb2235a15518b5f74332a35fe81802eec984d40685d"
+    },
+    {
+      "commit": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+      "path": "wiki/docs/testing/evidence/sched01/dep-v1/lettori.tsv",
+      "sha256": "8e698d3efdabc1defb0a8464e7cb8d6a0a547c3b27899485e9d5c9ce00427bc2"
+    },
+    {
+      "commit": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+      "path": "wiki/docs/testing/evidence/sched01/dep-v1/manifest.json",
+      "sha256": "808135f061099bb5cdc4cf3bd737c954eee2074b9212e07f067422c577b6f87c"
+    },
+    {
+      "commit": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+      "path": "wiki/docs/testing/evidence/sched01/dep-v1/media.tsv",
+      "sha256": "c16ee49cefea8e5f2f0c6823dad8166ebfd2bde67c83b3b373adc971074662e1"
+    },
+    {
+      "commit": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+      "path": "wiki/docs/testing/sched01-raid.md",
+      "sha256": "91b62e1ceba8ae4b77baeb815f417487378b47f3062b4ad6e873b6faa0f57762"
+    },
+    {
+      "commit": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+      "path": "wiki/docs/testing/sched01-ritmo.md",
+      "sha256": "d7b70e1353c50d7fed9ff18cda17d6e150b61eb9fe9f82c34e7e59ae93255699"
+    },
+    {
+      "commit": "8e69eaf790a7dfbfd25372052c0574a23b1ebe88",
+      "path": "wiki/docs/testing/sched01.md",
+      "sha256": "016f33ed522f6512d11a2f297f0320ac531ca3c7c89e80d8d29c030f6e19c279"
+    },
+    {
+      "commit": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+      "path": "kernel/phy01/s5.md",
+      "sha256": "cc3c3fab3fe530bbdae458a21546fac5878a48648748a43eb60eab8bcc18b193"
+    },
+    {
+      "commit": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+      "path": "kernel/phy01/s5.patch",
+      "sha256": "fc73d6bdc97f848dcd2ce73b04499a272d4a4275f4a3079fca50cd05c81f31b7"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/amule/README.md",
+      "sha256": "8fab9d641df0918eea708337e3d139d299e0d5f92611ff35add7ff4c8c5215fe"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/amule/apply-native-patches.sh",
+      "sha256": "d0b3199787ed6e56636e948b2eacd6515ce1aca1ccda4035b1a267651e3db276"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/amule/defaults.tsv",
+      "sha256": "d6fef4e1750d67e2e245c4b3869fed9b10e083ba8b0d3f26ce1624187dd987c2"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/amule/enter.c",
+      "sha256": "a43fb5578866d8fd0b27276d663d79e494299db0f602ba8f1ad522029d8e080a"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/amule/revival-amule",
+      "sha256": "2cfe1350ec20460b9ec35622ffadc5b370cfdabbdcf29ba199fbb53d26668d9a"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/media/engine-patches/0025-http-byte-ranges.patch",
+      "sha256": "09bb2ab8c7bfa0afe2fbda149188eb00150efb7e68120ac28f9498e92acd909a"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/rtorrent/cesa/hash-queue-cancel.patch",
+      "sha256": "d2ebb2bdfbbe08489394a24dcf59babb571efcbde76b2baf1108a0f4d07dab78"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/rtorrent/cesa/revival-cesa-piece.h",
+      "sha256": "e9cacc75bca9eb3615e485d92f4c3ef0d76a9a746963bc76183874e13e2548e9"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/rtorrent/web/revival-torrents.cpp",
+      "sha256": "de23d50af3d7b2df5ff8be518e522a37d87945408e343aeab6611f6ea756a9af"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/apps/app-identity.h",
+      "sha256": "b56efc9ed660230ca7b0e54b52305fc25e6acfa6ac66ff6d040e95822380a6f6"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/revival-nfs-read-only",
+      "sha256": "0e8988b5dba315aa4ff07189bc49d3ee2b340132f7f3237bf07683da0eeefd44"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "docs/evidence/storage-native/sata-block.md",
+      "sha256": "6d2e46bafed6c4c96a579be9136e3c1a794e793e80ec45d792ae65f1f85e9294"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "kernel/candidate-191/build.sh",
+      "sha256": "eb8e19d6ea5b954fbc3770688619ae40a2b1a71084ac1ae8f42ff534d14fe856"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "tools/kirkwood-sim/mem04/STORAGE.md",
+      "sha256": "0105775e59f48a0d11103e93674c2bdd90301a9b165daeb71217e0639a480be5"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "tools/kirkwood-sim/mem04/storage.c",
+      "sha256": "5cccf4114e1c48ccd6ce86c4cb314206775ed62947bb44d6b9bd9450df6d5e59"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "tools/kirkwood-sim/mem04/storage.py",
+      "sha256": "ff33063ea83ce7a22a35aefb3982002239b4e99eff9634988b42ca9360cb29d4"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "tools/kirkwood-sim/mem04/storage/acquire.py",
+      "sha256": "d5fb40516ddd37858a5e775f982203468bd4543edb4fb73acdae89c4493d6cbf"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "tools/kirkwood-sim/mem04/storage/contrast.py",
+      "sha256": "4f7154ddc0fb4b339ec9baafbe71158e7cd65e92a1bfbef2379b0da958c95174"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "tools/kirkwood-sim/phy01/reader/reader96.c",
+      "sha256": "abbfa4d21657d8ab4166519c453e9f7fa19126b02e6c31ad25ded03e1b04046d"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/evidence/mem04/v1/manifest.json",
+      "sha256": "d1abeb44c0c2f338900313346b2ed54021f9cea360c463048571a51f5e2c6034"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/evidence/mem04/v1/memory.json",
+      "sha256": "aa4b801bb3a7fc3fdb71f444ee71059546be6298555a516e9985319f67931380"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/evidence/mem04/v1/storage.json",
+      "sha256": "3046a701c83f8468adac5874ad67738adf0556a6a785d6651dcce01b3c16b876"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/evidence/phy01/v1/memory.json",
+      "sha256": "2dfdb3237dd57568a8fe35d10caf66d23e28f556c7882af99e57531004f4eec0"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/evidence/phy01/v1/reader.json",
+      "sha256": "255fc030caca3454193e74d290958d19eda5be0a66f0bedcccb5cb9d27fb471a"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/mem04.md",
+      "sha256": "ed638dfc8c73b9cd0faf95a8a44c21b7a8ebb9e20d7ee058bfc8456f0ff2d164"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/mem04b.md",
+      "sha256": "d431268373e651330552291b16a5570c46e7eb7204d306cea047695b795e1a07"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/phy01.md",
+      "sha256": "24c50dc9025ae1f7a2939e01555fbbc9ac45a4d10df47cb2e37f424698b27d2e"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/sim08.md",
+      "sha256": "f1a3c1dcbf3fc49eed6f0ca5653410cba182ab70165eb045642e4c5d240ede11"
+    }
+  ],
+  "scope": "Analisi statica e riduzione retrospettiva. Nessun nuovo carico. Candidata 96 distinta da RC25, fotografia H3 e guest. MEM-04C rimane da autorizzare.",
+  "conditions": "QEMU VersatilePB ARM926 singolo, 6.12.119-arm926-md-lab. ext4, sdb SCSI sintetico, rete assente. Due ordini e due taglie di RAM. Quattro avvii. Memoria senza swap attivo. NSRDDRSN in ogni avvio. Solo scansioni e relative dosi di lettura. Scritture e verifiche separate sono controllate in archivio ma escluse dai confronti.",
+  "linux_6_12_119": {
+    "mm/fadvise.c": "f05ef1386bb5d24b6fcb59bf2bf3dd7fe78e449df05e6266f9d704463b4aa2eb",
+    "mm/readahead.c": "415f9bad3f240660c62eb7add90a77862431bdda54dc3c4512a36c68f2bda147",
+    "mm/filemap.c": "2e04581da2ab2538601716d8262078a90b059d078dadf03c020caa22f0e7a3df",
+    "fs/ext4/readpage.c": "5c345e68b4b9fb1b8852960e5bbad1b1cfafcdfb8558ffc3e205d073c9288176",
+    "block/blk-core.c": "4d648edbb0913f9812855b91e22da4618373a35ab93ab875dcdb600de94ca831",
+    "block/blk-merge.c": "e028f4f1ac4a3593c62143c634515d9cf34bdf45cb13ebce6c34e9795bf6e1d0",
+    "block/blk-mq.c": "a2c2b71074149ba58d06ef3cca974350b2270b426ecc847885ee2bc4cbce6b0e",
+    "drivers/md/raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+    "drivers/ata/sata_mv.c": "a66456a982c5907c7fb01edac26da8555cdc0bf0c3777ccac7eb7183540f8577",
+    "mm/show_mem.c": "b619215741a2859e5e5b742713af41b130079e26dff51f68b2357188c3161291",
+    "mm/mincore.c": "ded6ff889675f899e51d8e7abe4bf31f15b4abca5c54805e0d49a960798276b6",
+    "mm/swap.c": "edb542ab61a33ecc6d438a256643b08679835b03628564e1fe4c4a94946c0d88",
+    "drivers/scsi/sym53c8xx_2/sym53c8xx.h": "7c78824e47685a6d8677b38575e7674728698a7a0a7b0bb8e0da1e4ff56bc675",
+    "drivers/scsi/sym53c8xx_2/sym_glue.c": "6ff422af8981c121059a37b1998f793e961757956ddf27b39dfddd793dcdea94"
+  },
+  "config": {
+    "guest": {
+      "sha256": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+      "lines": {
+        "106": "# CONFIG_PSI is not set",
+        "132": "# CONFIG_CGROUPS is not set",
+        "307": "CONFIG_HZ=100",
+        "448": "CONFIG_PAGE_SIZE_4KB=y",
+        "499": "# CONFIG_BLK_WBT is not set",
+        "517": "CONFIG_MQ_IOSCHED_DEADLINE=y",
+        "518": "CONFIG_MQ_IOSCHED_KYBER=y",
+        "519": "CONFIG_IOSCHED_BFQ=y",
+        "571": "CONFIG_COMPACTION=y",
+        "595": "# CONFIG_LRU_GEN is not set",
+        "1040": "CONFIG_SCSI_SYM53C8XX_2=y",
+        "1065": "CONFIG_MD_RAID1=y",
+        "2539": "CONFIG_EXT4_FS=y"
+      }
+    },
+    "H3-96": {
+      "sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+      "lines": {
+        "106": "# CONFIG_PSI is not set",
+        "132": "# CONFIG_CGROUPS is not set",
+        "323": "CONFIG_HZ=100",
+        "470": "CONFIG_PAGE_SIZE_4KB=y",
+        "518": "# CONFIG_BLK_WBT is not set",
+        "536": "CONFIG_MQ_IOSCHED_DEADLINE=y",
+        "537": "CONFIG_MQ_IOSCHED_KYBER=y",
+        "538": "# CONFIG_IOSCHED_BFQ is not set",
+        "592": "CONFIG_COMPACTION=y",
+        "616": "# CONFIG_LRU_GEN is not set",
+        "1057": "# CONFIG_SCSI_SYM53C8XX_2 is not set",
+        "1102": "CONFIG_SATA_MV=m",
+        "1169": "CONFIG_MD_RAID1=m",
+        "2679": "CONFIG_EXT4_FS=m",
+        "3364": "# CONFIG_BLK_DEV_IO_TRACE is not set"
+      }
+    }
+  },
+  "receipts_sha256": {
+    "early-192": {
+      "plan": "f1013bb2a5bbb3cb11ca9ee7c27f530d51ab7db2f0d34992e5512862b3aa9c04",
+      "end": "c356ab34843859be4304bd0790a48a60097381d9ce1ba45506210c66cb29f675",
+      "audit_sha256": "fe53cf7d1e3709530fe6f4de145403fe546fa04ea0562fe988aff2fa97306fde",
+      "console_sha256": "176bea9eb4ec729da3f15e5e859df88d2342c9a1d11c9f760e928892d124648f",
+      "disk_sha256": "38f1ae445c0f93a725e45f39310c6bac372fe0a46abc7dbc7fc7da8db74e1d77",
+      "start_sha256": "1cd98eb3b00d570fd3d310407d8b4ac4e5d2b8ce1bcb32e9ddab332c73cf8242"
+    },
+    "early-96": {
+      "plan": "f1013bb2a5bbb3cb11ca9ee7c27f530d51ab7db2f0d34992e5512862b3aa9c04",
+      "end": "c0bae9c04c84fd9b26ce2164ffc24484d13eeb2556826ba3a24fb4be10e0279b",
+      "audit_sha256": "7f033401898fd7bbbf0c381bb38f76d8fa7c6f3d535635137d3dd87f936e6068",
+      "console_sha256": "6b594d760751a16d2f6bf71e2baec11377ee379d68484e05a491e07e98aa65af",
+      "disk_sha256": "b7516ac17b243d778bc02a4b3ed595407f3de27b4166c09705a7d163a0f067f2",
+      "start_sha256": "57317bddd8cca57acbfe5023dce10a33879e96921b4c5de2b13552718557093a"
+    },
+    "later-192": {
+      "plan": "46767dd69848ee5e7285287ca255f254a78eb9e8156d20c4ce9dbbd63d10f11d",
+      "end": "0ffd039c93c285cb710c272303b6d0898f6e64e2f6c1cbde65bf28090badf5c7",
+      "audit_sha256": "f8c22628a277554e1d5f8092f50a8f2d38fbef8722b7edbd5bbec4f46121e830",
+      "console_sha256": "101bc6b155c85286d9eb2927b483a26b6de130abf8a58f9c5425de414575fc06",
+      "disk_sha256": "7cf5b9b5506f4b2c4bbb38105617ed963407d89a76ad4194e1652bd838f68c9e",
+      "start_sha256": "e4e838adad27ef022500df3a6059565c1d00b99233fdf7b9949ed2a7f189d422"
+    },
+    "later-96": {
+      "plan": "46767dd69848ee5e7285287ca255f254a78eb9e8156d20c4ce9dbbd63d10f11d",
+      "end": "865a49fec427acb039cfef73bb60e0d7226fa661724095aec591ef28f01746e0",
+      "audit_sha256": "a7b3ca823b97625f92260e603a64d3ff80dc4f3466c9a10f5ff660da35ced523",
+      "console_sha256": "f897fb8f8a16487adf285bc73ff0d7dcdae9aed2cc13f44d384e844f94ce81a4",
+      "disk_sha256": "cadaa4d7777e9746fac05e83af9b9f9fb930b3cc0377f64ac5d7c35587136808",
+      "start_sha256": "9764d81fddc264d4a5d0155299e4aada133e01abda150a2064c7cc2e58f41e19"
+    }
+  },
+  "preflight_96": {
+    "source": "PHY-01-R2/preflight-04.json, preflight.sh righe 43–44. Identità e impronte nel manifesto dep-v1. Selettori letti durante il preflight, nessuna deduzione sui parametri correnti.",
+    "member0_scheduler": "mq-deadline",
+    "member1_scheduler": "mq-deadline"
+  },
+  "units": "TSV, indici trial e posizione fase da zero. Settori di 512 B, pagine e blocchi di 4096 B, tempi interi ns, tick CPU a 100 Hz, RAM nominale in MiB. p50 p95 p99 al rango crescente ceil(n*p/100), nessuna interpolazione. Confronti S/N 1/0 e 6/7 a ordine e memoria fissi.",
+  "reproduce": [
+    "Usare git show del commit fa55848 completo in sources per estrarre storage.json. Eseguire python3 -B riduci.py storage.json e confrontare stdout con scansioni.tsv. Ripetere con --fasi prima del file per fasi.tsv. Richiede Python >= 3.10. Digest ingresso obbligatorio. Verifica del p95 in guest_storage di phy01/v1/memory.json con order, ram_MiB, normal e sequential.",
+    "Controllo privato aggiuntivo. Appendere il percorso della directory MEM-04 storage. early usa il primo piano, later la sua sottocartella. Verificare ricevute e file di ogni avvio, confrontare M4 ROW, STEP, EDGE delle 48 fasi con il JSON. CPU occupata come storico user+nice+system+irq+softirq+steal. Delta sdb ai bordi e durata start–end. Le colonne tot_ si riferiscono a cinque fasi, incluso il tempo fra fasi solo in tot_tempo_ns, tot_p95_bordi_ns e nei contatori da bordo iniziale a finale. tot_fasi_ns somma le durate separate.",
+    "Fasi. bordo_ns è il tempo dall’ultimo MiB della fase precedente all’inizio della corrente. Il primo vale zero. max_MiB indica la posizione interna da uno. Suffissi 0 e 1 prima e dopo, campi hot e scan da mincore, attiva e inattiva dalle liste file. Le quattro colonne prima_meta_ns…da_scan_bordi_ns sono p95 definiti solo sulla riga scan, zero altrove. Le prime due riguardano metà da 64 MiB, le altre la finestra da scan alla coda, escludendo il bordo in ingresso. Senza bordi si usano i soli passi originali.",
+    "Ranghi della dose. rango198_MiB indica il MiB interno da uno del passo al rango 198 o zero nelle altre fasi. ultimi11 conta i passi per fase dal rango 198 incluso al 208. A parità ordinare per cronologia. oltre_N conta i passi sopra il p95 della N di riferimento. Suffisso bordi per i quattro intervalli sommati al primo passo della fase seguente. Ogni sessione N/S verifica la coincidenza dei quattro maggiori passi con le quattro transizioni.",
+    "Estensioni. Sulle quattro immagini scratch.ext4 originali verificate, debugfs -R \"extents /scan\" senza -w. Trascrivere per foglia gli intervalli logici e fisici inclusivi e la lunghezza in blocchi. Controllare totale 32768 e allineamento a 64 blocchi. Immagini sintetiche finali, nessuna cronologia di mapping o indirizzi della macchina reale.",
+    "Ricalcolo da dep-v1. Sommare separatamente per volume MD e membri letture, settori e fusioni in media e lettori. Per gdb sommare lookup, insert, adiacenti_avanti. Per adiacenza sommare eventi, coppie_adiacenti e anche_sovrapposte, aggiungere 132 flush solo al totale delle operazioni. Nessuna unione fra campagne."
+  ],
+  "limits": "Cumulativi a inizio e fine fase. Nessuna assegnazione di I/O, IRQ, memoria o reclaim al singolo MiB. Le immagini richiedono archivio privato. Coefficienti CPU non identificati. Analisi retrospettiva, osservatori inclusi ai bordi, ordine ereditato e variabilità host. Nessuna validazione fisica delle ipotesi.",
+  "attachments": {
+    "estensioni.tsv": "c1d75c251d73ea0ca163beba4bc39991603a54a2d26d6cf894d5d7adcb5edaa9",
+    "fasi.tsv": "70d4103b26be4f7fa5160aeb0a5e0acad22eceb4eedc1e958b1638e38b4a1d5e",
+    "riduci.py": "aeedab3e3739ed45cad707c1bec0f1a1f8fc44086f663b1193cbd086d4f500c9",
+    "scansioni.tsv": "70a70f4269834cdeeb46bd5c3d522ec8974b99b2ba106be4abc789f17988475b"
+  }
+}

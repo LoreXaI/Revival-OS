@@ -6,6 +6,21 @@ Ramo `experimental/sched-01` derivato da `candidate/1.91` a `c2d0cab`. Ricognizi
 
 [Indice dei collaudi](index.md) · [Laboratorio ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md) · [Prove e riproduzione](#prove)
 
+## Quanta domanda può evitare il produttore? {#domanda}
+
+**Addendum DOM · Ricerca su `8e69eaf`.** Nel guest MEM-04 sono bastate le stesse letture applicative da 128 KiB con un suggerimento per apertura per passare da 8.196 a 4.104 letture completate sul dispositivo, a pari settori e con zero fusioni conteggiate. Si osserva un risparmio di CPU di processo dell'8,32% nella scansione e del 5,35% sul lavoro completo. Rimangono da misurare gli effetti sui servizi concorrenti e sul NAS fisico.
+
+| Domanda | Dove cercare la risposta |
+|---|---|
+| Dove si recupera lavoro? | [32 scansioni, costo dell'intera dose e revisione della priorità di DEP-03](sched01-domanda.md) |
+| Perché il p95 cambia segno? | [Residenza, storia degli accessi e fasi prima del trattamento](sched01-cache.md). A 192 MiB le regressioni passano da 4/4 sull'intera sessione a 1/4 dalla scansione senza intervalli fra fasi |
+| Quale limite può spezzare un lotto? | [Dalla richiesta alla page cache, BIO, RAID1, SCSI ed EDMA](sched01-geometria.md) |
+| Quale decisione richiede una vista comune? | [Otto produttori, il caso aMule e quattro scelte architetturali](sched01-produttori.md) |
+| Cosa è già stato tentato? | [Anticipo, aggregazione, ammissione e precedenti esterni](sched01-precedenti.md) |
+| Quali misure cambierebbero la decisione? | [Costi, inventario e ipotesi DOM-01–11](sched01-mem04c.md). MEM-04C rimane da autorizzare separatamente |
+
+**Estratti DOM v1** · [Scansioni e dosi](evidence/sched01/dom-v1/scansioni.tsv) · [160 fasi e ranghi](evidence/sched01/dom-v1/fasi.tsv) · [Extent del file sintetico](evidence/sched01/dom-v1/estensioni.tsv) · [Riduttore di archivio](evidence/sched01/dom-v1/riduci.py) · [Manifesto](evidence/sched01/dom-v1/manifest.json) · [SHA-256](evidence/sched01/dom-v1/SHA256SUMS.txt) · [Riproduzione](sched01-domanda.md#riproduzione)
+
 ## Dove si interrompe la propagazione della priorità? {#dep}
 
 **Addendum DEP · R1, R3 e R6, dal quaderno 6479951.** La priorità I/O può rimanere nel BIO anche quando il lavoro cambia esecutore. Può cambiare prima che il BIO nasca, se scrive il flusher o il journal. E può restare presente come numero, incidere sulla fusione delle richieste e perdere significato per il loro ordine di servizio. Nessuna di queste osservazioni quantifica da sola capacità recuperabile.

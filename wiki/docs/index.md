@@ -1,6 +1,6 @@
 # Revival OS
 
-**Laboratorio · [SCHED-01, quaderno di ricerca](testing/sched01.md)** · Sette filoni sulla contesa del single-core. Ramo `experimental/sched-01`, senza modifiche operative. [Wiki ufficiale di main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md).
+**Laboratorio · [SCHED-01, quaderno di ricerca](testing/sched01.md)** · [Formazione della domanda e riuso della cache](testing/sched01.md#domanda) · Sette filoni sulla contesa del single-core. Ramo `experimental/sched-01`, senza modifiche operative. [Wiki ufficiale di main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md).
 
 ## Documentazione ereditata dalla candidata 1.91
 

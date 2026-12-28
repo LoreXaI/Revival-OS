@@ -1,0 +1,71 @@
+# Dove prende forma una lettura prima di arrivare al disco?
+
+**SCHED-R3/R4 · Ispezione di Linux 6.12.119 per la candidata 96.** La prima opportunità sul percorso buffered è costruire meno BIO per gli stessi dati utili. Linux può già anticipare pagine e raccoglierle in un BIO prima che due richieste esistano nella coda del disco. Il contatore delle fusioni resta allora fermo. Lo stesso volume può anche tornare a dividersi fra MD, limiti della coda e segmenti DMA. Le [scansioni MEM-04](sched01-domanda.md) misurano il risultato sul dispositivo SCSI virtuale. L'attribuzione ai passaggi intermedi e il trasferimento al RAID1 rimangono aperti.
+
+[Quaderno](sched01.md) · [Priorità e RAID1](sched01-raid.md#bio) · [Scritture e journal](sched01-filesystem.md) · [Completamenti](sched01-completamenti.md)
+
+## Che cosa cambia a parità di read?
+
+**Codice del carico.** Il [lettore MEM-04](https://github.com/LoreXaI/Revival-OS/blob/fa5584868267a878c435308a48194b7b20d2193d/tools/kirkwood-sim/mem04/storage.c#L88-L129) riapre il file a ogni fase, legge 128 KiB per chiamata e confronta tutto il contenuto. Ogni scansione da 128 MiB comprende 1.024 letture complete. Il costo del confronto rimane anche se si dimezzano le operazioni del dispositivo. Il [disco di prova](https://github.com/LoreXaI/Revival-OS/blob/fa5584868267a878c435308a48194b7b20d2193d/tools/kirkwood-sim/mem04/storage/acquire.py#L84-L115) è ext4 con blocchi di 4 KiB su SCSI emulato, fuori dal percorso MD e Marvell.
+
+**Codice Linux.** Il riferimento iniziale di 128 KiB deriva da [VM_READAHEAD_PAGES](https://github.com/gregkh/linux/blob/v6.12.119/include/linux/pagemap.h#L1375). [L'aggiornamento della coda](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-settings.c#L61-L73) può alzarlo in funzione di `io_opt`. Il valore [configurabile](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-sysfs.c#L80-L97) è quello del dispositivo che sostiene il filesystem, normalmente MD per i dati. [fadvise](https://github.com/gregkh/linux/blob/v6.12.119/mm/fadvise.c#L79-L164) agisce sullo stato del file aperto, condiviso anche da descrittori duplicati. La cache dell'inode è comune anche fra aperture indipendenti.
+
+| Indicazione | Effetto pertinente e limite |
+|---|---|
+| NORMAL | Riprende la finestra base del dispositivo e toglie i flag RANDOM e NOREUSE. In MEM-04 il riferimento usa una nuova apertura senza consiglio. |
+| SEQUENTIAL | Imposta `f_ra.ra_pages` al doppio della base e toglie RANDOM. Ripeterlo non raddoppia ancora. La dimensione effettiva dipende da richiesta, storia e cache. |
+| NOREUSE | Imposta un flag consultato da [vma_has_recency](https://github.com/gregkh/linux/blob/v6.12.119/include/linux/mm_inline.h#L595-L605) per le mappature nel [recupero delle pagine](https://github.com/gregkh/linux/blob/v6.12.119/mm/rmap.c#L964-L984). Nel percorso [read buffered](https://github.com/gregkh/linux/blob/v6.12.119/mm/filemap.c#L2680-L2710) rimangono le chiamate a `folio_mark_accessed`. Il controllo con `mincore` usa [un'altra apertura](https://github.com/LoreXaI/Revival-OS/blob/fa5584868267a878c435308a48194b7b20d2193d/tools/kirkwood-sim/mem04/storage.c#L58-L77). Separare una futura prova mmap. |
+| DONTNEED | Può avviare writeback e tentare invalidazione del range. MEM-04 lo richiede dopo ogni MiB consumato, aggiungendo 128 consigli. La residenza successiva interessa anche il secondo lettore. |
+
+**Previsione condizionata.** File freddo dall'offset zero, pagine e folio da 4 KiB, finestra base da 128 KiB, nessun buco, errore o limite di memoria. La prima richiesta copre 32 pagine. [Il calcolo iniziale](https://github.com/gregkh/linux/blob/v6.12.119/mm/readahead.c#L355-L389) con [la scelta del limite](https://github.com/gregkh/linux/blob/v6.12.119/mm/readahead.c#L522-L578) dà queste firme.
+
+| Apertura | Pagine iniziali | Parte asincrona | Primo marcatore, indice da zero | Finestre ideali su 128 MiB |
+|---|---:|---:|---:|---:|
+| Ordinaria | 32 | 16 | 16 | 1.024 |
+| SEQUENTIAL | 64 | 32 | 32 | 512 |
+
+Il [marcatore](https://github.com/gregkh/linux/blob/v6.12.119/mm/readahead.c#L225-L290) può avviare la finestra seguente mentre resta da consumare la coda della precedente. [A regime sequenziale](https://github.com/gregkh/linux/blob/v6.12.119/mm/readahead.c#L610-L651) la parte asincrona può coprire tutta la nuova finestra. Il picco di dati anticipati può quindi attraversare più finestre. Una richiesta più grande del limite ordinario può a sua volta alzare il limite fino al minore fra la richiesta e `bdi->io_pages`, se quest'ultimo è maggiore della base. Variando la taglia applicativa si rischia così di variare anche il comportamento del controllo.
+
+Il modello di una sola operazione per finestra darebbe 8.192 e 4.096 completamenti in otto scansioni. Gli scarti aggregati osservati sono **+4 e +8**. Servono le dimensioni in ingresso a ext4 e in uscita sul dispositivo per capire quale passaggio introduca lo scarto. Le medie in byte per operazione da sole ammettono più distribuzioni.
+
+## Dove si può ancora evitare lavoro?
+
+**Mappa da codice.** I costi indicano quali conteggi distinguere. Lavoro per pagina, vettore o descrittore può scalare a gradini. I byte mossi dal dispositivo e i cicli del core richiedono contabilità distinte.
+
+| Passaggio e unità | Lavoro fisso e variabile | Decisione possibile, priorità e dipendenza |
+|---|---|---|
+| Applicazione e [VFS](https://github.com/gregkh/linux/blob/v6.12.119/fs/read_write.c#L549-L575), chiamata | Verifica, iteratore, posizione. Copia e verifica dei byte se previste. | Il servizio conosce range, residuo e cancellazione. Può rinviare la lettura seguente. [ext4](https://github.com/gregkh/linux/blob/v6.12.119/fs/ext4/file.c#L130-L148) separa I/O diretto e buffered. Qui opera ancora il chiamante. |
+| [Page cache](https://github.com/gregkh/linux/blob/v6.12.119/mm/filemap.c#L2536-L2600), folio | Lookup per lotto, riferimento e lock per folio, copia dei byte richiesti. | Un hit evita la lettura della pagina. Un miss avvia il riempimento. Un secondo task può attendere il folio già in corso con priorità scelta dal primo emittente. |
+| [Readahead](https://github.com/gregkh/linux/blob/v6.12.119/mm/readahead.c#L146-L190), finestra | Calcolo e plug per lotto, allocazione e inserimento per folio. RAM proporzionale alle pagine residenti. | Storia per apertura, prefisso già presente, EOF e memoria disponibile delimitano la serie. Il task che percorre il marcatore può generare altro I/O. La parte speculativa è il primo punto da ridurre sotto pressione. |
+| [Mapping ext4](https://github.com/gregkh/linux/blob/v6.12.119/fs/ext4/readpage.c#L237-L334), intervallo di blocchi | Ricerca della mappa e possibili letture di metadati. Riutilizzo del mapping per i blocchi seguenti, zeri nei buchi. | Contano i blocchi fisici consecutivi. Un confine fra extent da solo non prova una discontinuità. Un cambio di disposizione può interrompere il lotto nello stesso task. |
+| [BIO ext4](https://github.com/gregkh/linux/blob/v6.12.119/fs/ext4/readpage.c#L338-L390), vettori di memoria | Allocazione e invio per BIO, inserimento per folio. [Pagine compatibili](https://github.com/gregkh/linux/blob/v6.12.119/block/bio.c#L1148-L1174) possono allungare un vettore. | Discontinuità, vincolo di cifratura, vettori esauriti, flag EXT4_MAP_BOUNDARY o buco possono imporre un invio. `REQ_RAHEAD` accompagna il lotto. [submit_bio](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-core.c#L879-L910) deriva la priorità se manca. |
+| [MD](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/md.c#L427-L446) e [RAID1](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L1314-L1428), clone o parte | Limiti dell'array, scelta del membro, clonazione degli indici sui dati condivisi. Trasferimento per settore sul membro scelto. | La lettura ordinaria sana va di norma a un membro. Il clone mantiene la priorità. Blocchi difettosi e [limite della regione](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L1694-L1719) possono imporre split. Scritture replicate, retry e check hanno altri vincoli. Regolare il check prima della [barriera](sched01-raid.md#barriera). |
+| [Plug](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-core.c#L1140-L1166) e [blk-mq](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-mq.c#L3098-L3159), richiesta | Verifica limiti per segmento, tentativo di fusione, allocazione e tag per nuova richiesta. | Il plug del task è già aperto attorno alla chiamata al filesystem. Può svuotarsi anche prima della fine se il task si blocca. Dopo lo split sul membro, [prima si cerca nel plug, poi nello scheduler](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-mq.c#L2959-L2969). |
+| [mq-deadline](https://github.com/gregkh/linux/blob/v6.12.119/block/mq-deadline.c#L108-L128), coda del membro se attivo | Inserimento, selezione e dispatch per richiesta. Durata di occupazione dipendente anche dai byte e dal disco. | Opera sulle richieste ancora accodate. BE4 e BE7 condividono la classe, ma il [confronto per fusione](sched01-raid.md#merge) vede il valore completo. I comandi già inviati dipendono da dispositivo e completamenti. |
+| [SCSI](https://github.com/gregkh/linux/blob/v6.12.119/drivers/scsi/sd.c#L1335-L1449) e [libata](https://github.com/gregkh/linux/blob/v6.12.119/drivers/ata/libata-scsi.c#L1565-L1649), comando | Preparazione e traduzione, indirizzo e quantità di blocchi. | Si può differire per risorse o tag indisponibili. [NCQ](https://github.com/gregkh/linux/blob/v6.12.119/drivers/ata/libata-core.c#L738-L782) può marcare alta priorità per RT se abilitata. Il comando ATA non distingue BE4 da BE7. |
+| [Scatter-gather SCSI](https://github.com/gregkh/linux/blob/v6.12.119/drivers/scsi/scsi_lib.c#L1160-L1187), [mapping DMA](https://github.com/gregkh/linux/blob/v6.12.119/drivers/ata/libata-core.c#L4780-L4810) ed [EDMA](https://github.com/gregkh/linux/blob/v6.12.119/drivers/ata/sata_mv.c#L1750-L1785) | Tabella per tag, preparazione per segmento e descrittore, trasferimento dei byte. | Gli indirizzi DMA governano i tagli. [Pubblicato il comando](https://github.com/gregkh/linux/blob/v6.12.119/drivers/ata/sata_mv.c#L2298-L2328), preservare buffer e mapping fino alla restituzione. NCQ può cambiare l'ordine del servizio. |
+| [Completamento](https://github.com/gregkh/linux/blob/v6.12.119/drivers/ata/sata_mv.c#L2765-L2825), IRQ, tag, BIO e folio | Costo per ingresso, risposta e chiusura del BIO, lavoro per folio e possibili risvegli. | Un ingresso può svuotare più risposte. [RAID1](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L363-L401) risolve il clone o rinvia il retry. [ext4](https://github.com/gregkh/linux/blob/v6.12.119/fs/ext4/readpage.c#L69-L80) rende disponibili i folio. Il lettore riprende quando può riottenere il core. |
+
+## Quale limite può comparire fra 512 KiB e 1 MiB?
+
+**Configurazione.** Sulla build H3/96 con impronta `e6f1dd08`, pagine da 4 KiB, ext4, RAID1 e `sata_mv` modulari, mq-deadline compilato. Nove sorgenti della replica di build coincidono byte per byte con Linux v6.12.119. Da entrambe le radici il comando seguente restituisce `58fe7792054cbaf4d047ed6450e70ec3e560562003b48429b7193d050b6568e3`.
+
+```bash
+sha256sum mm/{fadvise,readahead,filemap}.c fs/ext4/readpage.c \
+  block/{blk-core,blk-merge,blk-mq}.c drivers/{md/raid1,ata/sata_mv}.c | sha256sum
+```
+
+La [composizione](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/kernel/candidate-191/build.sh#L22-L36) comprende anche modifiche a MD e sysfs ext4. L'[inventario fisico RC25](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/docs/evidence/storage-native/sata-block.md#inventario-passivo-della-rc25-in-servizio) riportava 128 KiB di anticipazione e 1.280 KiB di `max_sectors_kb` su MD e membri, 31 di profondità SCSI e 62 richieste sui membri. Sono valori storici da riaccertare sulla 96.
+
+**Ipotesi di soglia.** Su disco contiguo, per un range allineato e composto da pagine distinte da 4 KiB, queste sono le richieste alla memoria se ciascuna pagina richiede un segmento separato.
+
+| Range | Pagine | Con limite di 128 segmenti per richiesta |
+|---|---:|---|
+| 128 KiB | 32 | Restano 96 posizioni |
+| 256 KiB | 64 | Restano 64 posizioni |
+| 512 KiB | 128 | Si raggiunge il limite |
+| 1 MiB | 256 | Servono almeno due richieste in questa ipotesi |
+
+[Il BIO](https://github.com/gregkh/linux/blob/v6.12.119/include/linux/bio.h#L13-L21) può ospitare fino a 256 vettori. [SCSI](https://github.com/gregkh/linux/blob/v6.12.119/drivers/scsi/scsi_lib.c#L2009-L2022) riceve da [sata_mv](https://github.com/gregkh/linux/blob/v6.12.119/drivers/ata/sata_mv.c#L657-L673) un limite di 128 segmenti. La [tabella EDMA](https://github.com/gregkh/linux/blob/v6.12.119/drivers/ata/sata_mv.c#L132-L142) dispone di 256 descrittori per tag e il driver divide ai confini DMA da 64 KiB. Un taglio in descrittori può lasciare intatto il comando. Pagine fisicamente adiacenti possono ridurre il numero di segmenti necessari. Viceversa una coda più restrittiva, gli extent o il confine [RAID1 di 2¹⁷ settori](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.h#L9-L10) da 512 B, cioè 64 MiB, possono dividere prima. La soglia di 512 KiB resta condizionata alla disposizione della memoria.
+
+**Discriminante per MEM-04C.** A parità di letture utili, tenere distinti byte richiesti, pagine anticipate e consumate, BIO per dimensione, numero di segmenti, tagli per causa, richieste per membro, comandi e descrittori. [Lo split generico](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-merge.c#L108-L132) marca il prefisso `REQ_NOMERGE`. Prima di attribuire un'occasione persa a DEP-03, escludere questo caso e verificare [limiti di byte e segmenti](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-merge.c#L319-L355). I contatori di fusione [richiesta–richiesta](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-merge.c#L830-L839) e [BIO–richiesta](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-merge.c#L1040-L1048) registrano successi. Non contano né i vettori raccolti in un singolo BIO né i rifiuti. Se crescono solo le pagine residenti mentre il numero di comandi rimane invariato, cade la previsione di risparmio per comando. Resta da controllare il costo a monte e l'effetto sul secondo lettore.
