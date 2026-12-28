@@ -34,6 +34,10 @@ Il pacchetto Revival aMule 3.2.7 usa il motore upstream aMule 3.2.0 in modalità
 
 Nella candidata 1.91 un rinnovo della protezione del volume consente di proseguire un avvio già autorizzato se tutte le protezioni sono libere e le ultime generazioni di blocco coincidono. Una protezione in corso o una revoca interposta ferma l’avvio. Download Station indica l’attesa della protezione e distingue il servizio disabilitato, che va abilitato in **Impostazioni → aMule**.
 
+Il log `revival-amule` indica la fase del rifiuto. Distingue la pubblicazione in corso, una ricevuta indisponibile, il blocco corrente, la variazione dell’ammissione e il rifiuto della cartella dati. Per diagnosticare un caso sul NAS, usare la riga del tentativo corrispondente.
+
+In **Trasferimenti**, il modulo eD2k mostra l’esito di **Aggiungi** accanto al campo. Un link accettato entra in coda e il trasferimento dipende dalle fonti disponibili. Se il motore rifiuta un singolo link e il gateway verifica lo stesso hash e la stessa dimensione fra i file condivisi completi, il modulo indica **File già presente in Condivisi**. Un link con formato evidentemente errato o un blocco della protezione del volume riceve un messaggio specifico. Dopo un rifiuto il testo resta nel campo.
+
 La Web UI usa la sessione amministrativa HTTPS di Revival. I processi interni di controllo e API ascoltano su loopback. Il supervisore può ripristinare la sola API e conservare il processo del motore e la coda. La 3.2.7 rende disponibile **Ricarica** quando un modulo web manca o resta in attesa. Le porte peer rilevate descrivono lo stato locale del servizio. Una verifica della raggiungibilità dall’esterno richiede un riscontro separato. [Gateway HTTPS](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/amule-gateway.c) · [Avvio Web UI](https://github.com/LoreXaI/Revival-OS/blob/main/apps/amule/web/revival-boot.js) · [Prove Firefox](https://github.com/LoreXaI/Revival-OS/blob/main/apps/amule/web/test-ui.py)
 
 ## Revival Media e ReadyMedia

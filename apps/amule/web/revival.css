@@ -107,9 +107,11 @@
 .revival-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .revival-back:focus-visible { outline: 2px solid #87e4d1; outline-offset: 2px; }
 .revival-view { min-height: 0; overflow: visible; padding: .85rem 0 1.5rem; }
-.revival-add { display: flex; gap: .55rem; margin-block-end: .7rem; }
-.revival-add .input { flex: 1; min-width: 0; }
+.revival-add { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-end: .7rem; }
+.revival-add .input { flex: 1 1 0; min-width: 0; }
 .revival-add .btn { flex: 0 0 auto; color: var(--accent); }
+.revival-add-message { flex-basis: 100%; margin: 0; }
+.revival-add-message:empty { position: absolute; }
 .revival-status {
   display: flex;
   align-items: center;

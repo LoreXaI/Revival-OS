@@ -7,6 +7,7 @@
 #include <jansson.h>
 #include <regex.h>
 #include <stdio.h>
+#include <strings.h>
 #include <sys/file.h>
 #include <syslog.h>
 #include <time.h>
@@ -489,6 +490,85 @@ static bool internal_auth_error(long code, const struct bytes *result)
     return reason && !strcmp(reason, "rate_limited");
 }
 
+static bool link_identity(const char *link, char hash[33], json_int_t *size)
+{
+    const char prefix[] = "ed2k://|file|";
+    if (!link || strncmp(link, prefix, sizeof(prefix) - 1))
+        return false;
+    const char *name = link + sizeof(prefix) - 1, *separator = strchr(name, '|');
+    if (!separator || separator == name)
+        return false;
+    const char *length = separator + 1;
+    const size_t digits = strspn(length, "0123456789");
+    if (!digits || digits > 18 || length[digits] != '|')
+        return false;
+    *size = strtoll(length, NULL, 10);
+    const char *digest = length + digits + 1;
+    if (*size <= 0 || strspn(digest, "0123456789abcdefABCDEF") != 32 || digest[32] != '|')
+        return false;
+    const char *end = digest + 33;
+    if (!strncmp(end, "h=", 2)) {
+        end += 2;
+        if (strspn(end, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz234567") != 32 || end[32] != '|')
+            return false;
+        end += 33;
+    }
+    if (strcmp(end, "/"))
+        return false;
+    memcpy(hash, digest, 32);
+    hash[32] = '\0';
+    return true;
+}
+
+/* The native API groups invalid links and known files under one rejection.
+ * A single read can confirm the latter. Never resend the add or infer an
+ * invalid link when the read cannot confirm a matching shared file. */
+static void describe_shared_link(const char *input, size_t length, struct bytes *result,
+                                 const char *bearer, int64_t deadline)
+{
+    if (!result->data)
+        return;
+    json_auto_t *body = json_loadb(input, length, JSON_REJECT_DUPLICATES, NULL);
+    json_auto_t *reply = json_loadb(result->data, result->length, JSON_REJECT_DUPLICATES, NULL);
+    json_t *links = json_object_get(body, "links"), *entries = json_object_get(reply, "results");
+    if (json_array_size(links) != 1 || json_array_size(entries) != 1)
+        return;
+    json_t *entry = json_array_get(entries, 0), *error = json_object_get(entry, "error");
+    const char *reason = json_string_value(json_object_get(error, "code"));
+    const char *identifier = json_string_value(json_object_get(entry, "id"));
+    const char *link = json_string_value(json_array_get(links, 0));
+    char hash[33];
+    json_int_t size;
+    if (!json_is_false(json_object_get(entry, "ok")) || !reason || strcmp(reason, "amuled_rejected") ||
+        !identifier || !link || strcmp(identifier, link) || !link_identity(link, hash, &size))
+        return;
+    int64_t now = monotonic_ms();
+    if (now < 0 || now >= deadline)
+        return;
+    if (deadline - now > 1500)
+        deadline = now + 1500;
+    char route[sizeof("api/v1/shared/") + 32];
+    snprintf(route, sizeof(route), "api/v1/shared/%s", hash);
+    struct bytes shared = {0};
+    long status = request(route, "GET", NULL, 0, bearer, false, &shared, deadline);
+    json_auto_t *file = status == 200 && shared.data ?
+        json_loadb(shared.data, shared.length, JSON_REJECT_DUPLICATES, NULL) : NULL;
+    free(shared.data);
+    json_t *confirmed_hash = json_object_get(file, "hash");
+    if (json_string_length(confirmed_hash) != 32 || strcasecmp(json_string_value(confirmed_hash), hash) ||
+        json_integer_value(json_object_get(file, "size_bytes")) != size ||
+        !json_is_false(json_object_get(file, "incomplete")) ||
+        json_object_set_new(entry, "error", json_pack("{s:s,s:s}", "code", "already_shared",
+                            "message", "The file is already shared.")))
+        return;
+    char *encoded = json_dumps(reply, JSON_COMPACT);
+    if (encoded) {
+        free(result->data);
+        result->data = encoded;
+        result->length = strlen(encoded);
+    }
+}
+
 int main(void)
 {
     int64_t started = monotonic_ms();
@@ -549,6 +629,8 @@ int main(void)
             explicit_bzero(rejected, sizeof(rejected));
         }
     }
+    if (code == 207 && !strcmp(method, "POST") && !strcmp(route, "downloads"))
+        describe_shared_link(body, length, &result, bearer, deadline);
     explicit_bzero(bearer, sizeof(bearer));
     if (code == -409) {
         free(result.data);

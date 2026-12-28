@@ -30,6 +30,7 @@ class Fixture:
         for original, substitute in (
             ("/usr/lib/revival/storage-protection.sh", "./reader"),
             ("/usr/sbin/revival-apps materialize amule", "materialize"),
+            ("/run/revival-storage-protection", "."),
         ):
             self.functions = self.functions.replace(original, substitute)
 
@@ -59,6 +60,10 @@ class Fixture:
         # Use a distinct exit status to distinguish a rejected decision from a shell error.
         self.check(name, 'amule_launch_guard "$1" || exit 41', token, expected=0 if permitted else BLOCKED)
 
+    def rejected(self, token, reason):
+        self.check(reason, 'if amule_launch_guard "$1"; then exit 42; fi; test "$amule_gate_reason" = "$2"',
+                   token, reason)
+
 
 def decision_cases(fixture):
     original = fixture.receipt()
@@ -77,9 +82,9 @@ def decision_cases(fixture):
         bits[i] = 1
         history[i] = 11
         fixture.receipt(revision=11, bits=bits, history=history)
-        fixture.permit(f"new blocking bit {i}", original, False)
+        fixture.rejected(original, "policy_blocked" if i == 0 else "admission_changed")
         fixture.receipt(revision=12, history=history)
-        fixture.permit(f"revocation and recovery between reads for bit {i}", original, False)
+        fixture.rejected(original, "admission_changed")
 
     fixture.receipt(revision=11)
     fields = original.split(" ")
@@ -92,10 +97,10 @@ def decision_cases(fixture):
     for name in ("pending", "overflow"):
         blocker = fixture.path / name
         blocker.touch()
-        fixture.permit(name, original, False)
+        fixture.rejected(original, "publication_pending")
         blocker.unlink()
     fixture.clock(431)
-    fixture.permit("expired current receipt", original, False)
+    fixture.rejected(original, "receipt_unavailable")
     fixture.clock(101)
     (fixture.path / "gate").write_text("v1 99 0 0 0 0 0\n")
     fixture.permit("mismatched gate and proof", original, False)

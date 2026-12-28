@@ -28,6 +28,7 @@ class BrowserFixture(Fixture):
     engine = {"installed": False, "running": False}
     actions = []
     calls = []
+    link_reply = (202, {"results": [{"ok": True}]})
     engine_reads = []
     ports_supported = True
     download_offsets = []
@@ -185,7 +186,7 @@ class BrowserFixture(Fixture):
             self.engine.update(transition=action == "start", api_ready=False, running=False)
             return self.write(202, {"accepted": True, "action": action})
         self.actions.append(("downloads", body))
-        return self.write(202, {"results": [{"ok": True}]})
+        return self.write(*self.link_reply)
 
     def do_PATCH(self):  # pylint: disable=invalid-name
         if not urlsplit(self.path).path.startswith("/amule/api/v1/downloads/"):
@@ -365,10 +366,28 @@ def exercise(driver, base, screenshots):
             BrowserFixture.queue.append({**BrowserFixture.queue[0], "hash": f"{index:032x}",
                                          "name": f"Elemento di prova {index}",
                                          "status": "completed" if index == 100 else "downloading"})
-        link = "ed2k://|file|Demo|1024|22222222222222222222222222222222|/"
-        run("const input=document.querySelector('#amule-link'); input.value=" + json.dumps(link) +
-            "; input.dispatchEvent(new Event('input',{bubbles:true})); input.form.requestSubmit()")
+        def add_link(value):
+            run("const input=document.querySelector('#amule-link'); input.value=" + json.dumps(value) +
+                "; input.dispatchEvent(new Event('input',{bubbles:true})); input.form.requestSubmit()")
+
+        link = "ed2k://|file|Demo%20AICH|9023306514|" + "2" * 32 + "|h=" + "A" * 32 + "|/"
+        add_link("ed2k://|file|invalido|123|hash|/")
+        assert run("return document.querySelector('#amule-link-message').textContent.includes('non valido')")
+        assert not any(action == "downloads" for action, _ in BrowserFixture.actions)
+        BrowserFixture.link_reply = (409, {"error": "storage_protection_active"})
+        add_link(link)
+        eventually(lambda: run("return document.querySelector('#amule-link-message').textContent.includes('protezione del volume')"))
+        assert run("return document.querySelector('#amule-link').value") == link
+        BrowserFixture.link_reply = (207, {"results": [{"ok": False, "error": {"code": "already_shared"}}]})
+        add_link(link)
+        eventually(lambda: run("return document.querySelector('#amule-link-message').textContent === 'File già presente in Condivisi.'"))
+        assert run("return document.querySelector('#amule-link').value") == link
+        BrowserFixture.link_reply = (202, {"results": [{"ok": True}]})
+        add_link(link)
         eventually(lambda: ("downloads", {"links": [link]}) in BrowserFixture.actions)
+        eventually(lambda: run("return document.querySelector('#amule-link').value === '' && "
+                               "!!document.querySelector('#amule-link-message').textContent"))
+        assert sum(action == "downloads" for action, _ in BrowserFixture.actions) == 3
         eventually(lambda: run("return Boolean(document.querySelector('.revival-pagination'))"))
         run("document.querySelector('.revival-pagination button:last-child').click()")
         eventually(lambda: 100 in BrowserFixture.download_offsets)

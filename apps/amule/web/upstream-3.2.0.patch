@@ -143,7 +143,17 @@ index d526c56..fb3c63d 100644
    }
  
    let resp;
-@@ -137,7 +139,7 @@ async function request(method, path, { body, useEtag = false, noGate = false } =
+@@ -108,7 +110,8 @@ async function request(method, path, { body, useEtag = false, noGate = false } =
+ 
+   if (!resp.ok) {
+-    const err = (payload && payload.error) ||
++    const reason = (payload && payload.error) ||
+       (Array.isArray(payload?.results) && payload.results.find((r) => r && !r.ok && r.error)?.error) || {};
++    const err = typeof reason === "string" ? { code: reason } : reason;
+     // 401 (cookie gone / expired / revoked) and the auth limiter's own 429
+     // are terminal for this session. Match 429 on the code, not the status:
+     // other endpoints answer 429 for their own throttles and must not log the
+@@ -137,7 +140,7 @@ async function request(method, path, { body, useEtag = false, noGate = false } =
  // that arrives. Do NOT reach for Number.MAX_SAFE_INTEGER here -- the server
  // rejects anything above the ceiling, and a value that large would round on
  // the way through a float anyway.
