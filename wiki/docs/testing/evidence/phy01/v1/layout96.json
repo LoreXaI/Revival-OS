@@ -1,0 +1,52 @@
+{
+  "artifacts": {
+    "notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+    "obj/System.map": "eec9d87e93af4268b3de9d99c5dd0d35a087eb15f113ac26f634cf2f3fafb2ae",
+    "obj/arch/arm/boot/compressed/vmlinux": "0759e30b36d2d12cbe9898b961bb1bb842c84ddf12d7564f265111bb1c51ba1b",
+    "obj/arch/arm/boot/zImage": "a94678e0d7991f0738a6539902b8519e9b1a46e7880d5a50ca7a2c4e23146530",
+    "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+    "obj/vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d"
+  },
+  "compiler": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+  "guest_section": "ed59108b6379a6a653fc606c1b31b413d5cba8561e95b57659e504c5c10c1e33",
+  "independent_builds": [
+    "a",
+    "b"
+  ],
+  "inputs": {
+    ".config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "include/generated/autoconf.h": "942cd756bdc0dc52f2da696a3e74fe5fd8184e777d344487fb0827990bb40a47",
+    "net/core/skbuff.o": "8600a9a61ffdb31bd539edc0c29ccba1bed2b64254abb025b46e60ed768a0573"
+  },
+  "kit": "8753aeb4cb1dd0a606d899ade4aa7a28f24e6b627808a97a394b85085f6eab60",
+  "normalized_flags": "706458d463a44e6e02c8b7163c50246f28e9d5b926faa9e2be04cb8883551467",
+  "objcopy": "0b7f70b745a1b3729a9ec95b2bd2de01727db5394ea9077beed07f95ddd74e58",
+  "probe": "e27ed843c295bc3909072e26493ef840bdde5fa082215c7bc2ee98bcda4a6324",
+  "result": {
+    "adapted": "7a2fdae98f91473b334597afad77dd0ec8e3e1e2d83b8f9e470326e47f4efff3",
+    "binary": "57e52519a3825f405f5da2057eb84153cde2962cd5e9131e00ff7a3b5768b9f5",
+    "bytes": {
+      "aligned_shared_info": 256,
+      "aligned_sk_buff": 192,
+      "cache_line": 32,
+      "end_offset": 288,
+      "gro_max_head_pad": 258,
+      "initial_truesize": 736,
+      "max_tcp_header": 224,
+      "pointer": 4,
+      "sk_buff": 176,
+      "skb_shared_info": 248,
+      "small_head_cache_size": 544,
+      "small_head_size": 544,
+      "tcp_head_align": 480,
+      "tcp_truesize": 736,
+      "truesize_zero": 448
+    },
+    "control": "8600a9a61ffdb31bd539edc0c29ccba1bed2b64254abb025b46e60ed768a0573",
+    "object": "26c284c001e1c2b1d363864a57e6578da4daa65d1a173087a0c849d5f1839269",
+    "section": "0400000020000000b0000000f8000000c000000000010000e000000002010000e00100002002000020020000c001000020010000e0020000e0020000"
+  },
+  "scope": "static compiler constants only; dynamic allocation path unobserved",
+  "section_matches_guest": false,
+  "source_771": "3724d45a07046a754955d361dd0d1a375528ff9c6d81579e1ab902a5689fc10e"
+}

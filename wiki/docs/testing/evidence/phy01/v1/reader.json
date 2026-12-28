@@ -1,0 +1,1088 @@
+[
+  {
+    "arms": {
+      "arm": {
+        "conditions": [
+          "cold",
+          "warm"
+        ],
+        "immutable": true,
+        "order": "NNNSSN",
+        "reader_sha256": "67750b3cfb0322c98cff3f19c31d859ce6986b6868cfede89725b9e041d6511b",
+        "trace": {
+          "N": {
+            "advice": 0,
+            "close": 1,
+            "read": 1024,
+            "write_pipe": 1
+          },
+          "S": {
+            "advice": 1,
+            "close": 1,
+            "read": 1024,
+            "write_pipe": 1
+          }
+        },
+        "veto": {
+          "after": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 12,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "mincore-after",
+            "verified_B": 134217728
+          },
+          "atime": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "bad-data": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "content",
+            "verified_B": 131072
+          },
+          "bad-number": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "before": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 12,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "mincore-before",
+            "verified_B": 0
+          },
+          "cache": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "cache",
+            "verified_B": 0
+          },
+          "changed": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": 32768,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "changed",
+            "verified_B": 134217728
+          },
+          "close": {
+            "arm": "S",
+            "close_rc": -1,
+            "errno": 5,
+            "ok": false,
+            "post_pages": 32768,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "close",
+            "verified_B": 134217728
+          },
+          "follow": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "hardlink": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "hint": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 95,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "advice",
+            "verified_B": 0
+          },
+          "invalid-cache": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "mode": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "readerr": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 5,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "read",
+            "verified_B": 0
+          },
+          "seek": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "offset",
+            "verified_B": 0
+          },
+          "short": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "read",
+            "verified_B": 0
+          },
+          "sparse": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "unknown-arm": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "untrusted-channel": "channel",
+          "writable": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "wrong-device": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "identity",
+            "verified_B": 0
+          },
+          "wrong-inode": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "identity",
+            "verified_B": 0
+          },
+          "wrong-size": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          }
+        }
+      },
+      "host": {
+        "conditions": [
+          "cold",
+          "warm"
+        ],
+        "immutable": true,
+        "order": "NNNSSN",
+        "reader_sha256": "ba5c891acbc1e04830989120d80b2d3038614b1b14f0abf7dc705f3069942dbc",
+        "trace": {
+          "N": {
+            "advice": 0,
+            "close": 1,
+            "read": 1024,
+            "write_pipe": 1
+          },
+          "S": {
+            "advice": 1,
+            "close": 1,
+            "read": 1024,
+            "write_pipe": 1
+          }
+        },
+        "veto": {
+          "after": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 12,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "mincore-after",
+            "verified_B": 134217728
+          },
+          "atime": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "bad-data": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "content",
+            "verified_B": 131072
+          },
+          "bad-number": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "before": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 12,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "mincore-before",
+            "verified_B": 0
+          },
+          "cache": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "cache",
+            "verified_B": 0
+          },
+          "changed": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": 32768,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "changed",
+            "verified_B": 134217728
+          },
+          "close": {
+            "arm": "S",
+            "close_rc": -1,
+            "errno": 5,
+            "ok": false,
+            "post_pages": 32768,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "close",
+            "verified_B": 134217728
+          },
+          "follow": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "hardlink": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "hint": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 95,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "advice",
+            "verified_B": 0
+          },
+          "invalid-cache": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "mode": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "readerr": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 5,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "read",
+            "verified_B": 0
+          },
+          "seek": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "offset",
+            "verified_B": 0
+          },
+          "short": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "read",
+            "verified_B": 0
+          },
+          "sparse": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "unknown-arm": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "untrusted-channel": "channel",
+          "writable": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "wrong-device": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "identity",
+            "verified_B": 0
+          },
+          "wrong-inode": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "identity",
+            "verified_B": 0
+          },
+          "wrong-size": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          }
+        }
+      }
+    },
+    "fixture_sha256": "ed20bb07afae0eb24c543d6231a475f502ac679b98472b6f884cc11cf120d44d",
+    "host_functional_only": true,
+    "source_sha256": "65ff2913fd151d7962d38cc93631fc387ee281162e57e54a8ad329f86c699976"
+  },
+  {
+    "arms": {
+      "arm": {
+        "conditions": [
+          "cold",
+          "warm"
+        ],
+        "immutable": true,
+        "order": "NNNSSN",
+        "reader_sha256": "67750b3cfb0322c98cff3f19c31d859ce6986b6868cfede89725b9e041d6511b",
+        "trace": {
+          "N": {
+            "advice": 0,
+            "close": 1,
+            "read": 1024,
+            "write_pipe": 1
+          },
+          "S": {
+            "advice": 1,
+            "close": 1,
+            "read": 1024,
+            "write_pipe": 1
+          }
+        },
+        "veto": {
+          "after": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 12,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "mincore-after",
+            "verified_B": 134217728
+          },
+          "atime": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "bad-data": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "content",
+            "verified_B": 131072
+          },
+          "bad-number": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "before": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 12,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "mincore-before",
+            "verified_B": 0
+          },
+          "cache": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "cache",
+            "verified_B": 0
+          },
+          "changed": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": 32768,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "changed",
+            "verified_B": 134217728
+          },
+          "close": {
+            "arm": "S",
+            "close_rc": -1,
+            "errno": 5,
+            "ok": false,
+            "post_pages": 32768,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "close",
+            "verified_B": 134217728
+          },
+          "follow": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "hardlink": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "hint": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 95,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "advice",
+            "verified_B": 0
+          },
+          "invalid-cache": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "mode": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "readerr": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 5,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "read",
+            "verified_B": 0
+          },
+          "seek": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "offset",
+            "verified_B": 0
+          },
+          "short": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "read",
+            "verified_B": 0
+          },
+          "sparse": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "unknown-arm": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "untrusted-channel": "channel",
+          "writable": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "wrong-device": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "identity",
+            "verified_B": 0
+          },
+          "wrong-inode": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "identity",
+            "verified_B": 0
+          },
+          "wrong-size": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          }
+        }
+      },
+      "host": {
+        "conditions": [
+          "cold",
+          "warm"
+        ],
+        "immutable": true,
+        "order": "NNNSSN",
+        "reader_sha256": "ba5c891acbc1e04830989120d80b2d3038614b1b14f0abf7dc705f3069942dbc",
+        "trace": {
+          "N": {
+            "advice": 0,
+            "close": 1,
+            "read": 1024,
+            "write_pipe": 1
+          },
+          "S": {
+            "advice": 1,
+            "close": 1,
+            "read": 1024,
+            "write_pipe": 1
+          }
+        },
+        "veto": {
+          "after": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 12,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "mincore-after",
+            "verified_B": 134217728
+          },
+          "atime": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "bad-data": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "content",
+            "verified_B": 131072
+          },
+          "bad-number": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "before": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 12,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "mincore-before",
+            "verified_B": 0
+          },
+          "cache": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "cache",
+            "verified_B": 0
+          },
+          "changed": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": 32768,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "changed",
+            "verified_B": 134217728
+          },
+          "close": {
+            "arm": "S",
+            "close_rc": -1,
+            "errno": 5,
+            "ok": false,
+            "post_pages": 32768,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "close",
+            "verified_B": 134217728
+          },
+          "follow": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "hardlink": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "hint": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 95,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "advice",
+            "verified_B": 0
+          },
+          "invalid-cache": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "mode": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "readerr": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 5,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "read",
+            "verified_B": 0
+          },
+          "seek": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "offset",
+            "verified_B": 0
+          },
+          "short": {
+            "arm": "S",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": 32768,
+            "schema": "phy01-read-v1",
+            "stage": "read",
+            "verified_B": 0
+          },
+          "sparse": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          },
+          "unknown-arm": {
+            "arm": "?",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "args",
+            "verified_B": 0
+          },
+          "untrusted-channel": "channel",
+          "writable": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "flags",
+            "verified_B": 0
+          },
+          "wrong-device": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "identity",
+            "verified_B": 0
+          },
+          "wrong-inode": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "identity",
+            "verified_B": 0
+          },
+          "wrong-size": {
+            "arm": "N",
+            "close_rc": 0,
+            "errno": 0,
+            "ok": false,
+            "post_pages": -1,
+            "pre_pages": -1,
+            "schema": "phy01-read-v1",
+            "stage": "fixture",
+            "verified_B": 0
+          }
+        }
+      }
+    },
+    "fixture_sha256": "ed20bb07afae0eb24c543d6231a475f502ac679b98472b6f884cc11cf120d44d",
+    "host_functional_only": true,
+    "source_sha256": "d02c445a67f4355e68907628ffc21b1ce335d422df17af9061cd4488d66fa9af"
+  }
+]

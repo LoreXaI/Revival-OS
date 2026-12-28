@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "abs_worker_error_ms_per_MiB": 0.4830259374999999,
+      "diagnostic_APE_pct": 5.344311377245514,
+      "forecast_APE_pct": 7.305389221556879,
+      "irq": 3340,
+      "irq_minus_reverse": 1419,
+      "peer": "ryzen",
+      "ratio": 12.259239979177512,
+      "reverse": 1921,
+      "segment_error": -2
+    },
+    {
+      "abs_worker_error_ms_per_MiB": 0.2918076562499996,
+      "diagnostic_APE_pct": 8.02325581395349,
+      "forecast_APE_pct": 66.69767441860466,
+      "irq": 2150,
+      "irq_minus_reverse": 1425,
+      "peer": "i3",
+      "ratio": 32.48413793103448,
+      "reverse": 725,
+      "segment_error": -1
+    },
+    {
+      "abs_worker_error_ms_per_MiB": 0.05165062500000017,
+      "diagnostic_APE_pct": 3.3059548254620097,
+      "forecast_APE_pct": 47.18685831622176,
+      "irq": 2435,
+      "irq_minus_reverse": 1517,
+      "peer": "i3",
+      "ratio": 25.655773420479303,
+      "reverse": 918,
+      "segment_error": 0
+    },
+    {
+      "abs_worker_error_ms_per_MiB": 0.20817203125000017,
+      "diagnostic_APE_pct": 3.186624749928546,
+      "forecast_APE_pct": 2.429265504429834,
+      "irq": 3499,
+      "irq_minus_reverse": 1486,
+      "peer": "ryzen",
+      "ratio": 11.699453551912569,
+      "reverse": 2013,
+      "segment_error": -1
+    }
+  ],
+  "caveat": "Diagnostic uses measured reverse traffic after exposure. Different clocks for NIC IRQ and socket. Not an independent forecast or causal attribution.",
+  "fit_allowed": false,
+  "historical_irq_minus_reverse": [
+    1582,
+    1763,
+    1613,
+    1531
+  ],
+  "mean": {
+    "abs_worker_error_ms_per_MiB": 0.25866406249999996,
+    "diagnostic_APE_pct": 4.96503669164739,
+    "forecast_APE_pct": 30.904796865203284
+  },
+  "reference": [
+    {
+      "block": 1,
+      "original": 23550,
+      "pair_sha256": "8f9d4a34ec0615d32d3ab135e5bbbdbb6176b9bc4f3ca9f45e5c7ef0415c37e3",
+      "reverse": 1684,
+      "reverse_bytes": 0
+    },
+    {
+      "block": 2,
+      "original": 23551,
+      "pair_sha256": "b6d652f32f976216ae37b0d9a651dedeaea26633d3c3a70a489ba0dae0092496",
+      "reverse": 2061,
+      "reverse_bytes": 0
+    },
+    {
+      "block": 3,
+      "original": 23551,
+      "pair_sha256": "db600c81b4b1c08ef4e9af9e24b3af7f007ac8400044c40d20f4e696a6a15881",
+      "reverse": 2025,
+      "reverse_bytes": 0
+    },
+    {
+      "block": 4,
+      "original": 23552,
+      "pair_sha256": "cc86fb7b8e1b5c7b9a06e99544fade8f8127b12b39570e381f2551b357fefc51",
+      "reverse": 1649,
+      "reverse_bytes": 0
+    }
+  ],
+  "schema": "phy01-abba-1"
+}

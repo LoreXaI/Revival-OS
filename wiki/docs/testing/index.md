@@ -1,5 +1,7 @@
 # Collaudi
 
+**[PHY-01 · Riscontro fisico](phy01.md)** · [Misure per una sessione diagnostica separata](phy01-sonde.md).
+
 **[Replay TCP · Dove cade la pausa?](tcp-replay.md)** · Classificazione delle ritrasmissioni e previsione della prima scrittura.
 
 **[MEM-04B · Memoria TCP e servizi concorrenti](mem04b.md)** · Samba, HTTP e rilascio del credito durante la scrittura.

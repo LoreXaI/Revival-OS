@@ -1,5 +1,7 @@
 # Dove nascono le ritrasmissioni?
 
+[PHY-01](phy01.md#quanto-cambia-la-ricezione) aggiunge quattro finestre GE0 sulla 96 a ritmo imposto. Nei due ordini di prova il numero di segmenti di ritorno varia con il ricevitore, senza repliche TCP. B2 rimane aperto.
+
 Il [replay TCP](tcp-replay.md) distingue cinque casi, compreso il recupero a zero byte in chiusura, e localizza le attese SMB.
 
 [SIM-07C](sim07c.md) mette alla prova le ipotesi con due ARM926, code controllate e controlli diretti di ETH-06.

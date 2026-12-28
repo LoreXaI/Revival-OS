@@ -1,0 +1,164 @@
+{
+  "base": "553006a21ad7d46116de42f1863ecd013c34e1dd",
+  "clock": {
+    "cluster_ns": 12057,
+    "exact_ack_min_fraction": 0.9,
+    "group_mode": 16,
+    "interior_only": true,
+    "median_period_us": [
+      190,
+      194
+    ],
+    "method": "sim07c.ackclock.observed same inclusive holes, ACK between group starts, periods for interior full 16 to next start within READ. Require independent pre-GRO and transmit clocks on same host.",
+    "min_groups_of_16": 30,
+    "profile": "Ryzen igb adaptive multivector, pre-GRO no loss, MSS1448. GET 49 MiB QD1 1 MiB. RAM paced is a separate transfer test."
+  },
+  "fit_allowed": false,
+  "gaps": {
+    "control_periods": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "draws": 19999,
+    "min_peaks": 4,
+    "null": "Shuffle intact runs among legal starts uniformly, >=1 low between runs, test max count in one phase, any phase. Adjust across thresholds, windows and periods. Test exact spacing separately. Aliased time/volume until size and pace vary.",
+    "period": 8,
+    "phase": "free",
+    "profile": "49x1 MiB QD1. First maximum per contiguous supra-threshold run. 1-based.",
+    "seed": 7101,
+    "thresholds_ms": [
+      150,
+      200
+    ]
+  },
+  "memory": {
+    "elapsed_direction": "lower",
+    "guest_composite_savings_percent": {
+      "elapsed": [
+        2.82,
+        7.23
+      ],
+      "worker": [
+        2.67,
+        7.28
+      ]
+    },
+    "io_ratio": [
+      0.45,
+      0.55
+    ],
+    "p95": "open",
+    "profile": "Separate sequential fd, 128 MiB identical cold reader. A/A then ABBA. Composite 208 MiB separate.",
+    "worker_direction": "lower"
+  },
+  "raid": {
+    "physical_scope": "Healthy RAID1 at 100 ticks/s. Only matched RAM GET encrypted 49x1 QD1. Freeze pre-GET function. Cap vs reported vs logical sectors/s vs both members separate.",
+    "prior": {
+      "cap_KiB_s": [
+        null,
+        8192,
+        32768,
+        16384,
+        null
+      ],
+      "comparison_linear_only": {
+        "16": 0.9793721899240764,
+        "32": 0.9587443798481529,
+        "8": 0.9896860949620382
+      },
+      "criteria": {
+        "max_abs_error_ratio": 0.05,
+        "max_idle_rate_drift": 0.05,
+        "min_busy_pct_idle_GET": 90,
+        "pauses_ge500ms": 0,
+        "strict_order_MiB_s": [
+          8,
+          16,
+          32
+        ]
+      },
+      "decision": "Report errors at all three caps. Require smaller MAE than linear comparator and each ratio within 0.05, no idle drift above 5%, correct order. Continuity separate. No refit.",
+      "estimate": "MD CPU per MiB from pre-GET busy above first idle pre-period, normalized by mean member progress. 100 ticks/s. Ratio to first idle GET. No per-GET counters in predictor.",
+      "fit_allowed": false,
+      "function_sha256": "c877a3e7e07517f8a872d58cbea65dc24eb564dd3e59180b411eab05b041cd54",
+      "old_ratio_32": 0.9587443798481529,
+      "pre_s": 5,
+      "schema": "sim07b-pre-v1",
+      "secondary": "Last idle and mean idle sensitivity only. Clock edges and concurrent MD progress descriptive. Missing MD-only coverage or stalled members invalidate forecast. One cluster, guest costs only.",
+      "session": "sim07b-arm926-b05",
+      "source": "P4 ARM926 tmpfs noswap, encrypted GET 49 MiB, 1 MiB QD1 x49, RAID1 separate"
+    },
+    "transfer": "Strict SIM07B forecast using background and pre-GET same-cap member mean. Report standalone_ratio separately. Never substitute concurrent speed. No score without coverage."
+  },
+  "saturation": {
+    "aggregate_inversion": false,
+    "decision": "Any observed reversal needs paired confirmation above A/A variability in both orders. Single episodes descriptive.",
+    "guest_plateau_MiB_s": {
+      "smb_nfs": 47,
+      "smb_rx": 28
+    },
+    "profile": "Only same SIM07B offers, effective demand and common useful interval. Require rise and fall, terminal drain and progress of both."
+  },
+  "schema": "phy01-prior-1",
+  "smb": {
+    "one_vs_eight": "earlier first delivery, lower max gap, zero >=500ms, rate ratio >=0.95. Report durations, credits and worker CPU separately.",
+    "profile": "paired encrypted RAM 49 MiB 8 vs 1 MiB QD1 actual, idle then check, default separate"
+  },
+  "source_sha256": {
+    "phy01/freeze.py": "97b35f185beaacacd67161fbb55a4390d2cabf0f4c440a602ac1ed08f9a54f40",
+    "sim07/network.py": "5e8ac201da9608a10c60efc72202f8008a977e521515927320aa6b3480b8669c",
+    "sim07b/forecast.py": "c877a3e7e07517f8a872d58cbea65dc24eb564dd3e59180b411eab05b041cd54",
+    "sim07c/ackclock.py": "981054def90394718423801bff00c4bdce2c2212179f2434c846bd34081a22cb",
+    "sim07c/gro.py": "12c452838bd257b462782bc6395ee4704c8bab32045449973cab0018474923a5"
+  },
+  "split": "Archives for development. New eligible windows for validation only. Later independent boot reserved unobserved before any new fit.",
+  "tcp": {
+    "B2": "Two loss patterns consistent. No timing inference from totals.",
+    "D": "Only after last payload, no internal stall attributed. Frequency open.",
+    "mss_N_payload_budget_first": [
+      [
+        1448,
+        22,
+        46336,
+        48640,
+        48642
+      ],
+      [
+        1360,
+        23,
+        44880,
+        47184,
+        47186
+      ],
+      [
+        1200,
+        27,
+        44400,
+        46704,
+        46706
+      ]
+    ],
+    "profile": "MEM04B, equal MSS, 5+5+N and no concurrent ACK freeing. Missing internals unscored."
+  },
+  "tx": {
+    "irq_relative_tolerance": 0.15,
+    "network_ms_per_MiB": 1.48464,
+    "original_data_segments": 23552,
+    "port_irq": 3584,
+    "primary": "Ryzen",
+    "profile": "96 GE0 switched 1000 full MTU1500 native 32 MiB at 4 MiB/s, 512 writes 64 KiB, timestamps, MSS1448, OFF",
+    "residual": "If same residual definition as SIM07C, zero retransmissions at 19..431, higher incidence at 858..5332. No extrapolation between or beyond bands.",
+    "segment_tolerance": 1,
+    "transfer": "i3 separately. Compare endpoint effect incl. NIC and switch port. No statement about CPU count.",
+    "worker_ms_per_MiB": 4.0,
+    "worker_target": "score process CPU absolute error, global descriptive, independent clocks"
+  },
+  "unit": "session, paired contrasts clustered by boot"
+}

@@ -1,0 +1,593 @@
+{
+  "conditions": {
+    "cwnd_MSS": 10,
+    "interleaved_acks": false,
+    "memory_gate_only": true,
+    "send_B": 65536,
+    "window_B": 65160
+  },
+  "guest_storage": [
+    {
+      "N": {
+        "after_pages": [
+          6144,
+          32768,
+          0
+        ],
+        "busy_ticks": 98,
+        "cpu_ns": 958672122,
+        "drain_close_ns": 55000,
+        "elapsed_ns": 961411000,
+        "first_ns": 8208000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 9708000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 1024,
+        "scan_p95_ns": 7720000,
+        "session_p95_ns": 7823000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "S": {
+        "after_pages": [
+          6144,
+          32768,
+          0
+        ],
+        "busy_ticks": 94,
+        "cpu_ns": 915175246,
+        "drain_close_ns": 113000,
+        "elapsed_ns": 915760000,
+        "first_ns": 7641000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 8897000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 512,
+        "scan_p95_ns": 8202000,
+        "session_p95_ns": 8226000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "normal": 0,
+      "order": "early",
+      "pct_S_over_N_minus_one": {
+        "busy_ticks": -4.082,
+        "cpu_ns": -4.537,
+        "elapsed_ns": -4.748,
+        "max_ns": -8.354,
+        "read_B": 0.0,
+        "read_ops": -50.0,
+        "scan_p95_ns": 6.244,
+        "session_p95_ns": 5.151
+      },
+      "ram_MiB": 192,
+      "sequential": 1
+    },
+    {
+      "N": {
+        "after_pages": [
+          6144,
+          32768,
+          0
+        ],
+        "busy_ticks": 96,
+        "cpu_ns": 952296496,
+        "drain_close_ns": 56000,
+        "elapsed_ns": 953402000,
+        "first_ns": 7886000,
+        "flush": 0,
+        "iowait_ticks": 1,
+        "irq_ticks": 0,
+        "max_ns": 8459000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 1024,
+        "scan_p95_ns": 7635000,
+        "session_p95_ns": 7781000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "S": {
+        "after_pages": [
+          6144,
+          32768,
+          0
+        ],
+        "busy_ticks": 88,
+        "cpu_ns": 866210162,
+        "drain_close_ns": 71000,
+        "elapsed_ns": 866529000,
+        "first_ns": 7262000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 7529000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 512,
+        "scan_p95_ns": 7067000,
+        "session_p95_ns": 8202000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "normal": 7,
+      "order": "early",
+      "pct_S_over_N_minus_one": {
+        "busy_ticks": -8.333,
+        "cpu_ns": -9.04,
+        "elapsed_ns": -9.112,
+        "max_ns": -10.994,
+        "read_B": 0.0,
+        "read_ops": -50.0,
+        "scan_p95_ns": -7.439,
+        "session_p95_ns": 5.411
+      },
+      "ram_MiB": 192,
+      "sequential": 6
+    },
+    {
+      "N": {
+        "after_pages": [
+          6144,
+          13566,
+          0
+        ],
+        "busy_ticks": 109,
+        "cpu_ns": 990699956,
+        "drain_close_ns": 57000,
+        "elapsed_ns": 1062705000,
+        "first_ns": 8168000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 14865000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 1026,
+        "scan_p95_ns": 11368000,
+        "session_p95_ns": 12100000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "S": {
+        "after_pages": [
+          6144,
+          13607,
+          0
+        ],
+        "busy_ticks": 99,
+        "cpu_ns": 907912785,
+        "drain_close_ns": 56000,
+        "elapsed_ns": 970271000,
+        "first_ns": 7537000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 12976000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 512,
+        "scan_p95_ns": 9830000,
+        "session_p95_ns": 9830000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "normal": 0,
+      "order": "early",
+      "pct_S_over_N_minus_one": {
+        "busy_ticks": -9.174,
+        "cpu_ns": -8.356,
+        "elapsed_ns": -8.698,
+        "max_ns": -12.708,
+        "read_B": 0.0,
+        "read_ops": -50.097,
+        "scan_p95_ns": -13.529,
+        "session_p95_ns": -18.76
+      },
+      "ram_MiB": 96,
+      "sequential": 1
+    },
+    {
+      "N": {
+        "after_pages": [
+          6144,
+          14370,
+          0
+        ],
+        "busy_ticks": 108,
+        "cpu_ns": 993412199,
+        "drain_close_ns": 56000,
+        "elapsed_ns": 1055920000,
+        "first_ns": 8063000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 16205000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 1026,
+        "scan_p95_ns": 10593000,
+        "session_p95_ns": 10593000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "S": {
+        "after_pages": [
+          6144,
+          14419,
+          0
+        ],
+        "busy_ticks": 96,
+        "cpu_ns": 882445040,
+        "drain_close_ns": 56000,
+        "elapsed_ns": 940766000,
+        "first_ns": 7514000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 13102000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 512,
+        "scan_p95_ns": 9810000,
+        "session_p95_ns": 9835000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "normal": 7,
+      "order": "early",
+      "pct_S_over_N_minus_one": {
+        "busy_ticks": -11.111,
+        "cpu_ns": -11.17,
+        "elapsed_ns": -10.906,
+        "max_ns": -19.148,
+        "read_B": 0.0,
+        "read_ops": -50.097,
+        "scan_p95_ns": -7.392,
+        "session_p95_ns": -7.156
+      },
+      "ram_MiB": 96,
+      "sequential": 6
+    },
+    {
+      "N": {
+        "after_pages": [
+          6144,
+          32768,
+          0
+        ],
+        "busy_ticks": 97,
+        "cpu_ns": 945609038,
+        "drain_close_ns": 61000,
+        "elapsed_ns": 946649000,
+        "first_ns": 7858000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 7986000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 1024,
+        "scan_p95_ns": 7555000,
+        "session_p95_ns": 7680000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "S": {
+        "after_pages": [
+          6144,
+          32768,
+          0
+        ],
+        "busy_ticks": 89,
+        "cpu_ns": 870148164,
+        "drain_close_ns": 57000,
+        "elapsed_ns": 870975000,
+        "first_ns": 7545000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 9339000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 512,
+        "scan_p95_ns": 6972000,
+        "session_p95_ns": 7694000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "normal": 0,
+      "order": "later",
+      "pct_S_over_N_minus_one": {
+        "busy_ticks": -8.247,
+        "cpu_ns": -7.98,
+        "elapsed_ns": -7.994,
+        "max_ns": 16.942,
+        "read_B": 0.0,
+        "read_ops": -50.0,
+        "scan_p95_ns": -7.717,
+        "session_p95_ns": 0.182
+      },
+      "ram_MiB": 192,
+      "sequential": 1
+    },
+    {
+      "N": {
+        "after_pages": [
+          6144,
+          32768,
+          0
+        ],
+        "busy_ticks": 96,
+        "cpu_ns": 946565204,
+        "drain_close_ns": 56000,
+        "elapsed_ns": 946999000,
+        "first_ns": 7882000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 7882000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 1024,
+        "scan_p95_ns": 7573000,
+        "session_p95_ns": 7573000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "S": {
+        "after_pages": [
+          6144,
+          32768,
+          0
+        ],
+        "busy_ticks": 91,
+        "cpu_ns": 894057289,
+        "drain_close_ns": 56000,
+        "elapsed_ns": 894816000,
+        "first_ns": 7688000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 12460000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 512,
+        "scan_p95_ns": 7968000,
+        "session_p95_ns": 8039000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "normal": 7,
+      "order": "later",
+      "pct_S_over_N_minus_one": {
+        "busy_ticks": -5.208,
+        "cpu_ns": -5.547,
+        "elapsed_ns": -5.51,
+        "max_ns": 58.082,
+        "read_B": 0.0,
+        "read_ops": -50.0,
+        "scan_p95_ns": 5.216,
+        "session_p95_ns": 6.153
+      },
+      "ram_MiB": 192,
+      "sequential": 6
+    },
+    {
+      "N": {
+        "after_pages": [
+          0,
+          19466,
+          0
+        ],
+        "busy_ticks": 112,
+        "cpu_ns": 1012259749,
+        "drain_close_ns": 55000,
+        "elapsed_ns": 1094175000,
+        "first_ns": 8086000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 15383000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 1024,
+        "scan_p95_ns": 12818000,
+        "session_p95_ns": 12818000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "S": {
+        "after_pages": [
+          0,
+          20502,
+          0
+        ],
+        "busy_ticks": 100,
+        "cpu_ns": 900446122,
+        "drain_close_ns": 57000,
+        "elapsed_ns": 981585000,
+        "first_ns": 7491000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 13899000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 515,
+        "scan_p95_ns": 10238000,
+        "session_p95_ns": 11277000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "normal": 0,
+      "order": "later",
+      "pct_S_over_N_minus_one": {
+        "busy_ticks": -10.714,
+        "cpu_ns": -11.046,
+        "elapsed_ns": -10.29,
+        "max_ns": -9.647,
+        "read_B": 0.0,
+        "read_ops": -49.707,
+        "scan_p95_ns": -20.128,
+        "session_p95_ns": -12.022
+      },
+      "ram_MiB": 96,
+      "sequential": 1
+    },
+    {
+      "N": {
+        "after_pages": [
+          0,
+          19390,
+          0
+        ],
+        "busy_ticks": 107,
+        "cpu_ns": 973584370,
+        "drain_close_ns": 57000,
+        "elapsed_ns": 1043375000,
+        "first_ns": 7917000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 12713000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 1024,
+        "scan_p95_ns": 11157000,
+        "session_p95_ns": 11157000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "S": {
+        "after_pages": [
+          0,
+          20510,
+          0
+        ],
+        "busy_ticks": 97,
+        "cpu_ns": 889655287,
+        "drain_close_ns": 56000,
+        "elapsed_ns": 958838000,
+        "first_ns": 7371000,
+        "flush": 0,
+        "iowait_ticks": 0,
+        "irq_ticks": 0,
+        "max_ns": 12150000,
+        "over500": 0,
+        "read_B": 134217728,
+        "read_ops": 517,
+        "scan_p95_ns": 9257000,
+        "session_p95_ns": 9694000,
+        "softirq_ticks": 0,
+        "write_B": 0
+      },
+      "normal": 7,
+      "order": "later",
+      "pct_S_over_N_minus_one": {
+        "busy_ticks": -9.346,
+        "cpu_ns": -8.621,
+        "elapsed_ns": -8.102,
+        "max_ns": -4.429,
+        "read_B": 0.0,
+        "read_ops": -49.512,
+        "scan_p95_ns": -17.03,
+        "session_p95_ns": -13.113
+      },
+      "ram_MiB": 96,
+      "sequential": 6
+    }
+  ],
+  "predictions": [
+    {
+      "conditional_96_block_B": 48544,
+      "conditional_96_first_B": 48546,
+      "guest_block_B": 48640,
+      "guest_first_B": 48642,
+      "head_count": 3,
+      "mss_B": 1448,
+      "payload_B": 46336,
+      "tail_segments": 22
+    },
+    {
+      "conditional_96_block_B": 47088,
+      "conditional_96_first_B": 47090,
+      "guest_block_B": 47184,
+      "guest_first_B": 47186,
+      "head_count": 3,
+      "mss_B": 1360,
+      "payload_B": 44880,
+      "tail_segments": 23
+    },
+    {
+      "conditional_96_block_B": 46608,
+      "conditional_96_first_B": 46610,
+      "guest_block_B": 46704,
+      "guest_first_B": 46706,
+      "head_count": 3,
+      "mss_B": 1200,
+      "payload_B": 44400,
+      "tail_segments": 27
+    },
+    {
+      "conditional_96_block_B": 50752,
+      "conditional_96_first_B": 50754,
+      "guest_block_B": 50944,
+      "guest_first_B": 50946,
+      "head_count": 6,
+      "mss_B": 1448,
+      "payload_B": 46336,
+      "tail_segments": 22
+    }
+  ],
+  "selected_96": [
+    "WLAN"
+  ],
+  "selected_guest": [
+    "WLAN",
+    "IPV6_SIT"
+  ],
+  "static_size_B": {
+    "candidate96": {
+      "aligned_shared_info": 256,
+      "aligned_sk_buff": 192,
+      "cache_line": 32,
+      "end_offset": 288,
+      "gro_max_head_pad": 258,
+      "initial_truesize": 736,
+      "max_tcp_header": 224,
+      "pointer": 4,
+      "sk_buff": 176,
+      "skb_shared_info": 248,
+      "small_head_cache_size": 544,
+      "small_head_size": 544,
+      "tcp_head_align": 480,
+      "tcp_truesize": 736,
+      "truesize_zero": 448
+    },
+    "guest": {
+      "aligned_shared_info": 256,
+      "aligned_sk_buff": 192,
+      "cache_line": 32,
+      "end_offset": 320,
+      "gro_max_head_pad": 306,
+      "initial_truesize": 768,
+      "max_tcp_header": 288,
+      "pointer": 4,
+      "sk_buff": 176,
+      "skb_shared_info": 248,
+      "small_head_cache_size": 576,
+      "small_head_size": 576,
+      "tcp_head_align": 544,
+      "tcp_truesize": 768,
+      "truesize_zero": 448
+    }
+  },
+  "storage_input_sha256": "3046a701c83f8468adac5874ad67738adf0556a6a785d6651dcce01b3c16b876"
+}
