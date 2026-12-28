@@ -1,0 +1,128 @@
+{
+  "capture_sha256": "a350c38662ae6051202116b46030fd775fe2e839806c75a751799d61824ded61",
+  "observed": {
+    "adjacent_cross": {
+      "0->1": {
+        "le_us": {
+          "100": 2,
+          "250": 2,
+          "50": 2
+        },
+        "max_ns": 25000,
+        "n": 2
+      },
+      "1->0": {
+        "le_us": {
+          "100": 0,
+          "250": 0,
+          "50": 0
+        },
+        "max_ns": 1075000,
+        "n": 1
+      }
+    },
+    "drains": 4,
+    "fixed_cost_ns": null,
+    "issued_to_seen": {
+      "le_us": {
+        "100": 0,
+        "250": 0,
+        "50": 0
+      },
+      "max_ns": 1023000,
+      "n": 5
+    },
+    "left_open": 0,
+    "normal_nonempty_handler_bounds": [
+      2,
+      4
+    ],
+    "physical_pair_gap_ns": null,
+    "ports": {
+      "0": {
+        "callback_ns": 14000,
+        "gap": {
+          "le_us": {
+            "100": 0,
+            "250": 0,
+            "50": 0
+          },
+          "max_ns": 1100000,
+          "n": 1
+        },
+        "replies_per_drain": {
+          "1": 1,
+          "2": 1
+        }
+      },
+      "1": {
+        "callback_ns": 14000,
+        "gap": {
+          "le_us": {
+            "100": 0,
+            "250": 0,
+            "50": 0
+          },
+          "max_ns": 1100000,
+          "n": 1
+        },
+        "replies_per_drain": {
+          "1": 2
+        }
+      }
+    },
+    "replies_per_irq": null,
+    "right_open": 0
+  },
+  "ports": [
+    0,
+    1,
+    0,
+    1
+  ],
+  "possible_irq_counts": [
+    [
+      3,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      2
+    ]
+  ],
+  "possible_partitions": [
+    [
+      [
+        0,
+        1
+      ],
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  ],
+  "replies_per_drain": [
+    2,
+    1,
+    1,
+    1
+  ],
+  "synthetic": true
+}

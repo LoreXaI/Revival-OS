@@ -133,6 +133,24 @@ I membri verificano lo stesso intervallo. Il bilancio rispetto a due copie del p
 
 **Conseguenza per SIM-08.** Il denominatore di `sync_completed` vale 3.903.891.112 settori. Il numeratore resta zero mentre mdstat e i dischi avanzano. La soglia spaziale di un sedicesimo equivale a circa 119.137 MiB, contro circa 32 MiB nel guest da 1.048.448 settori. Nel ramo di riferimento la scadenza alternativa è di cinque minuti, oltre il tempo del check osservato. Non trasferire al NAS la cadenza dei checkpoint del guest. Servono ancora gli [eventi S5](phy01-sonde.md), soprattutto a limite vincolante, e SMB simultaneo per distinguere una pausa da regolazione da una pausa applicativa. La campagna patch MD resta differita.
 
+### Cosa misurano i 28.998 IRQ storage?
+
+**La frequenza media è 605,766 IRQ/s. Il numero di risposte per IRQ rimane ignoto.** Nella stessa finestra di 47,87 s i membri registrano 14.501 e 14.505 letture. Il rapporto 0,999724 IRQ per lettura riguarda il gruppo storage del campionatore, con più possibili sorgenti. Le statistiche dei dispositivi contano richieste completate a valle delle fusioni. Le letture dei contatori avvengono in sequenza. Negli otto intervalli la differenza letture meno IRQ vale +3, 0, 0, +4, −6, +4, −1 e +4. Interpretare il saldo di otto come otto casi certi di aggregazione sarebbe errato.
+
+La [campagna SATA-MV](sata-mv.md) confrontava A (0/0), B (2/50), C (2/100), D (4/100) ed E (4/250), in risposte e µs. Nei 96 confronti PCIe storici la chiamata al gestore diminuiva in 48 casi. In tutti e 48 peggiorava anche il p99 simulato. Il percorso integrato, distinto, dava 56 su 96. La possibilità di una risposta pendente nella simulazione di un arrivo concorrente con la conferma dipendeva dal modello del controller. Nessuno stallo fisico dimostrato.
+
+Abbiamo riutilizzato i conteggi di ciascun membro per intervallo, ipotizzando un arrivo per lettura. Il controllo sintetico A ha quindi 29.006 notifiche. Le diverse distribuzioni **non ricostruiscono gli istanti reali**.
+
+| Arrivi sintetici | Notifiche risparmiate rispetto ad A | Costo di attesa introdotto |
+|---|---:|---|
+| Equidistanti | 0 per B–E | Ogni risposta aspetta il timer |
+| Coppie distanti 25 µs | 14.494 per B–E | Media B/C/D/E di 12,523 / 12,554 / 87,508 / 237,508 µs |
+| Coppie distanti 75 µs | 0 con B, 14.494 con C | Il timer di B scade prima del secondo arrivo |
+
+Il modello storico dà precedenza al timer in caso di parità. **Per ora si conserva la configurazione installata.** Servono prima [l’identificazione dei lotti e il costo evitabile](phy01-sonde.md#quanto-si-puo-misurare-sul-7042). La prova sul firmware ordinario resta quella di solo-03. Nessun nuovo accesso o caricamento.
+
+[Delta IRQ](evidence/phy01/sata-v1/deltas.json) · [Confronti e scenari A–E](evidence/phy01/sata-v1/comparison.json) · [Moduli e configurazione](evidence/phy01/sata-v1/coverage.json) · [Controesempio S5](evidence/phy01/sata-v1/witness.json) · [Percorsi ARM926](evidence/phy01/sata-v1/arm.json) · [Soglie e continuità](evidence/phy01/sata-v1/cost.json) · [Manifesto e riproduzione](evidence/phy01/sata-v1/manifest.json) · [SHA-256](evidence/phy01/sata-v1/SHA256SUMS.txt)
+
 ### Come riprendere il confronto fra check e SMB?
 
 **Prova rinviata, nessuna esposizione mista.** Il controllo SMB richiede standby, RAID inattivo e contatori dei membri fermi. La misura del check isolato esclude connessioni SMB e NFS. Serve qualificare in ARM926 un profilo comune che riconosca lo specifico check in regime, entrambi i membri in rotazione e il solo socket del servizio RAM isolato sulla porta 1445. Mantenere le protezioni termiche, il veto per pubblicazioni incoerenti, la verifica di integrità e il controllo del rientro anche in caso di disconnessione o sostituzione del lavoro.

@@ -4,6 +4,8 @@
 
 Il TS-419P+ dispone di due controller SATA. Sulla r4 osservata, **tutte e quattro le porte ATA registrate appartengono al Marvell 88SX7042 PCIe**. Il controller integrato nel Kirkwood non ha completato l’inizializzazione.
 
+**Aggiornamento PHY-01 sulla 96.** La r4 resta il riferimento storico per i parametri attivi. Per la candidata con DTB SATA-01B consultare la [verifica delle notifiche del check](phy01.md#cosa-misurano-i-28998-irq-storage) e i [limiti di S5 e SATA-00](phy01-sonde.md#quanto-si-puo-misurare-sul-7042). La prova ARM926 usa registri simulati. La qualifica fisica di baie, LED ed eSATA rimane separata.
+
 La [fase 4 sul core condiviso](kirkwood-sim.md) integra il 7042 e il MAC Ethernet in un laboratorio offline separato.
 
 ## Fase 3 · simulare gli interrupt e le code SATA
