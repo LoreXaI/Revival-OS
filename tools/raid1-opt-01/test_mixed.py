@@ -48,3 +48,41 @@ class Timing(unittest.TestCase):
         s['delivered_ns'].pop()
         with self.assertRaises(ValueError):
             service(s)
+
+
+class Archive(unittest.TestCase):
+    def test_ctrl_and_mirror(self):
+        from tempfile import TemporaryDirectory
+        from custody import Path, SEQUENCE, timeline
+        with TemporaryDirectory() as d:
+            base = Path(d)
+            remote = [f'{tag} {t}' for tag,t in zip(SEQUENCE,[0,1,3000,40000,80000,80001,86000,86000])]
+            remote[-1] += ' cancelled_verified'
+            def write_events(rows):
+                (base/'events').write_text(''.join(f'{r}\n' for r in rows))
+            def write_mirror(rows):
+                (base/'events.pc').write_text(''.join(f'{i} {r}\n' for i,r in enumerate(rows)))
+            write_events(remote)
+            write_mirror(remote)
+            self.assertEqual(timeline(base)['STOP'],80000)
+            write_events(remote[:-1])
+            with self.assertRaises(ValueError):
+                timeline(base)
+            write_mirror(remote[:-1])
+            with self.assertRaises(ValueError):
+                timeline(base)
+
+    def test_manifest(self):
+        from tempfile import TemporaryDirectory
+        from custody import Path, sha256, verify, json
+        with TemporaryDirectory() as d:
+            base = Path(d)
+            proof = base/'result.json'
+            proof.write_text('{}')
+            raw = json.dumps({proof.name:sha256(proof.read_bytes()).hexdigest()}).encode()
+            (base/'manifest.json').write_bytes(raw)
+            pin = sha256(raw).hexdigest()
+            self.assertEqual(verify(base,pin),1)
+            proof.write_text('[]')
+            with self.assertRaises(ValueError):
+                verify(base,pin)
