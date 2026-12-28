@@ -36,3 +36,16 @@ class TestABBA(unittest.TestCase):
         self.rows[0]["proxy"]["header_to_drain_ns"][0] += 1
         with self.assertRaises(ValueError):
             split(self.rows[0])
+
+
+class TestPublished(unittest.TestCase):
+    def test_smb_projection(self):
+        path = PUBLIC.parent/"v2"/"smb.json"
+        if not path.exists():
+            self.skipTest("separate documentation checkout")
+        data = json.loads(path.read_bytes())
+        self.assertEqual(derived(data["rows"]), data["details"])
+        self.assertEqual(data["stop"]["slot"], "a2")
+        self.assertIsNone(data["paired"])
+        with self.assertRaises(ValueError):
+            contrast(data["rows"])
