@@ -20,6 +20,18 @@ DISK = {
 }
 
 
+def challenge():
+    for src in (0, 1):
+        template = plan()[9 * src]
+        yield template
+        for depth in (4, 8, 16, 24):
+            for shift in (-1, 1):
+                yield dict(template, scenario="shared", depth=depth, shift_ns=shift)
+        for overtake in (2, 8):
+            yield dict(template, scenario="short", overtake=overtake)
+        yield dict(template, scenario="end")
+
+
 def plan():
     return [
         dict(
@@ -53,7 +65,7 @@ class Bridge(run.Conditioner):
         self.saved = None
 
     def serve(self, arrival, cost):
-        if self.out - arrival + cost > 8 * 1538 * 80:
+        if self.out - arrival + cost > self.case.get("depth", 8) * 1538 * 80:
             return None
         self.out = max(arrival, self.out) + cost
         return self.out
@@ -100,7 +112,11 @@ class Bridge(run.Conditioner):
         if hit:
             self.reached = True
             if scenario in ("shared", "shifted", "split"):
-                begin = due - (5000000 if scenario == "shifted" else 0)
+                begin = (
+                    due
+                    + self.case.get("shift_ns", 0)
+                    - (5000000 if scenario == "shifted" else 0)
+                )
                 self.cross = [begin + i * 1538 * 80 for i in range(16)]
                 if scenario == "shifted":
                     prior = self.out
@@ -143,6 +159,7 @@ class Bridge(run.Conditioner):
                 )
             else:
                 self.saved = packet
+                self.remaining = self.case.get("overtake", 1)
             return None
         return finish, row
 
@@ -173,6 +190,9 @@ async def relay(pair, side, state, queue):
                 link.pending += 1
             await queue.put((frame, due, link, row))
             if link and link.saved and row and row["B"]:
+                link.remaining -= 1
+                if link.remaining:
+                    continue
                 await queue.put(link.saved)
                 link.saved = None
 
@@ -193,7 +213,7 @@ async def forward(sock, queue):
                 row["out_ns"] = now - link.origin
 
 
-def acquire(lab):
+def acquire(lab, extended=False):
     disk = lab / "lab-results/eth-06/a/qk2"
     pins = json.loads((inputs.HERE / "inputs.json").read_bytes())["sha256"]
     for key in ("qemu", "system_arm", "kernel", "kconfig", "dtb"):
@@ -203,8 +223,8 @@ def acquire(lab):
         if inputs.sha(disk / name) != pin:
             raise ValueError(name)
     with patch.multiple(run, Conditioner=Bridge, relay=relay, forward=forward):
-        asyncio.run(run.run(lab, disk, plan()))
+        asyncio.run(run.run(lab, disk, list(challenge()) if extended else plan()))
 
 
 if __name__ == "__main__":
-    acquire(Path(sys.argv[1]).resolve())
+    acquire(Path(sys.argv[1]).resolve(), sys.argv[2:] == ["--challenge"])
