@@ -1,0 +1,19 @@
+{
+  "session": "sim07-arm926-b03",
+  "reference": "1da9ebf, Case smb8/smb1, disk ram and ram-raid1-check, base",
+  "test": "ARM926 P4 isolated RAM SMB 49 MiB, QD1, -b 1048576 constant. One boot, no fit. MD RAID1 check capped 32768 KiB/s. Require both MD progress and check spanning GET for concurrent claims.",
+  "order": ["8-idle","1-idle","1-check","8-check","8-idle"],
+  "deliveries": {"8": 7, "1": 49},
+  "prediction": {
+    "8-idle": [12.2862,658580,6],
+    "1-idle": [12.1438,87077,0],
+    "1-check": [11.6428,90449,0],
+    "8-check": [11.728,684898,6]
+  },
+  "units": ["MiB/s","max gap us","count >=500 ms including first"],
+  "criteria": {
+    "continuity": "For each matched pair idle (first two) and check, 1 has zero pauses and max gap less than half of 8, 8 has 4 to 6 pauses. Require 1/8 rate >=0.90. Score each condition separately.",
+    "slowdown": "Predict positive slowdown for both caps. Use mean of 8 idle rates. Check/idle ratio predicted from table, tolerance 0.05 absolute. If bracket rates differ by as much as measured change, direction unresolved even if within tolerance."
+  },
+  "limitations": "Stress transfer to virtualized environment, not physical calibration. No absolute throughput, CPU or MD speed qualification. Shared RAM fixture and one boot. Keep failed or incomplete cases."
+}
