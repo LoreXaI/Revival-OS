@@ -31,3 +31,13 @@ durata della finestra, completamento check, CPU totale e residui.
 Escludere errori integrità, RAID degradato, mismatch, limite diverso,
 GET a cavallo di fine check, overflow, trigger monchi, mancato rientro.
 Mantenere gli scarti e separare controlli senza sonde e con sonde.
+
+## Sensibilità predefinita dopo il primo ordine
+
+Il risultato iniziale suggerisce un residuo alle scale brevi. Prova
+distinta a 5,25 e 5,75 s, due coppie, ordine invertito. Con denominatore
+a tick e pausa di 20 ms si attende un picco di completamenti in 100 ms
+inferiore al nativo e più risvegli. Richiedere gli stessi criteri del
+primo confronto per la continuità. Verificare annullamento, ripartenza e
+ripristino soltanto su array virtuali usa e getta. Non contare questa
+serie come conferma delle soglie a 100 ms. Variazioni host non controllate.
