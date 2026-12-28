@@ -66,6 +66,13 @@ def extract(base):
         reads.append({"read": row["read"], "duration_ns": last - t0, "acks": samples})
     fields = [
         "snd_cwnd",
+        "segs_in",
+        "segs_out",
+        "total_rto_time",
+        "total_rto_recoveries",
+        "rto",
+        "snd_mss",
+        "data_segs_out",
         "snd_wnd",
         "rwnd_limited",
         "sndbuf_limited",
@@ -88,6 +95,9 @@ def extract(base):
                 {
                     **{k: x["nas"]["tcp"][k] for k in fields},
                     "pc_rcv_wnd": x["pc"]["tcp"]["rcv_wnd"],
+                    "pc_segs_in": x["pc"]["tcp"]["segs_in"],
+                    "pc_segs_out": x["pc"]["tcp"]["segs_out"],
+                    "pc_data_segs_in": x["pc"]["tcp"]["data_segs_in"],
                 }
                 for x in json.loads(buf)["rows"]
             ],

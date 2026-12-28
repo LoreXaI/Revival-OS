@@ -1,0 +1,111 @@
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -274,0 +275 @@
++void g7_mark(struct sock *sk, char event, u32 detail);
+@@ -1062,0 +1064,2 @@
++
++	g7_mark(sk, 'W', size);
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -74,0 +75 @@
++void g7_mark(struct sock *sk, char event, u32 detail);
+@@ -3885,0 +3887 @@
++		g7_mark(sk, 'U', 0);
+@@ -3888,0 +3891 @@
++		g7_mark(sk, 'D', 0);
+@@ -3891,0 +3895 @@
++		g7_mark(sk, 'L', 0);
+@@ -3902,0 +3907 @@
++		g7_mark(sk, 'P', 0);
+@@ -4060,0 +4066,2 @@
++
++	g7_mark(sk, 'K', !!(flag & FLAG_DSACKING_ACK));
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -40,0 +41 @@
++void g7_mark(struct sock *sk, char event, u32 detail);
+@@ -51,0 +53,71 @@
++/* QEMU diagnostic only. One CPU, one connection at a time, no address or ISN. */
++#include <linux/proc_fs.h>
++#include <linux/seq_file.h>
++struct g7_row {
++	u64 ns;
++	u32 tick, due, una, nxt, write, wnd, cwnd, out, srtt8, mss, detail;
++	char event;
++};
++static struct g7_row g7_data[2048];
++static u32 g7_port, g7_base, g7_count, g7_tick;
++static u64 g7_start;
++
++void g7_mark(struct sock *sk, char event, u32 detail)
++{
++	struct tcp_sock *tp = tcp_sk(sk);
++	struct inet_connection_sock *icsk = inet_csk(sk);
++	u32 port = ntohs(inet_sk(sk)->inet_dport);
++	struct g7_row *r;
++
++	if (port < 10001 || port > 10072)
++		return;
++	if (port != g7_port) {
++		if (event != 'W')
++			return;
++		g7_base = tp->write_seq;
++		g7_tick = jiffies;
++		g7_start = ktime_get_ns();
++		g7_count = 0;
++		g7_port = port;
++	}
++	if (g7_count >= ARRAY_SIZE(g7_data)) {
++		g7_count = ARRAY_SIZE(g7_data) + 1;
++		return;
++	}
++	r = &g7_data[g7_count++];
++	r->event = event;
++	r->ns = ktime_get_ns() - g7_start;
++	r->tick = (u32)jiffies - g7_tick;
++	r->due = (u32)icsk->icsk_timeout - g7_tick;
++	r->una = tp->snd_una - g7_base;
++	r->nxt = tp->snd_nxt - g7_base;
++	r->write = tp->write_seq - g7_base;
++	r->wnd = tp->snd_wnd;
++	r->cwnd = tcp_snd_cwnd(tp);
++	r->out = tp->packets_out;
++	r->srtt8 = tp->srtt_us;
++	r->mss = tp->mss_cache;
++	r->detail = detail;
++}
++
++/* PID 1 reads after the transmit queue has drained. */
++static int g7_show(struct seq_file *m, void *unused)
++{
++	u32 n = g7_count, i;
++	seq_printf(m, "G7H %u %u\n", g7_port - 10001, n);
++	for (i = 0; i < min_t(u32, n, ARRAY_SIZE(g7_data)); i++) {
++		const struct g7_row *r = &g7_data[i];
++		seq_printf(m, "G7 %c %llu %u %u %u %u %u %u %u %u %u %u %u\n",
++			   r->event, r->ns, r->tick, r->due, r->una, r->nxt,
++			   r->write, r->wnd, r->cwnd, r->out, r->srtt8, r->mss, r->detail);
++	}
++	return 0;
++}
++
++static int __init g7_init(void)
++{
++	return proc_create_single("g7", 0400, NULL, g7_show) ? 0 : -ENOMEM;
++}
++late_initcall(g7_init);
++
++
+@@ -2928,0 +3001 @@
++	g7_mark(sk, 'A', timeout);
+@@ -3004,0 +3078 @@
++	g7_mark(sk, 'R', skb->len);
+@@ -3006,0 +3081,2 @@
++	if (!tp->tlp_retrans)
++		g7_mark(sk, 'N', 0);
+--- a/net/ipv4/tcp_timer.c
++++ b/net/ipv4/tcp_timer.c
+@@ -24,0 +25 @@
++void g7_mark(struct sock *sk, char event, u32 detail);
+@@ -697,0 +699 @@
++	g7_mark(sk, 'F', event);

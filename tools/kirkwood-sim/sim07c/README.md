@@ -1,6 +1,6 @@
 # SIM-07C · Riprodurre il percorso dal produttore al lettore
 
-Il [dossier di ricerca](../../../wiki/docs/testing/sim07c.md) riporta i risultati, i limiti e il confronto da proporre a B. Metodo 1.1, base c18f8df. L'estensione importa i costi SIM-07, la dinamica SIM-07B e gli strumenti QK-TCP ed ETH-06. Nessun coefficiente è ricalibrato. Le serie virtuali usano cinque coppie di avvii, 88 connessioni e 1.056 blocchi da 64 KiB. I modelli hanno risoluzioni diverse e si confrontano per condizioni ed eventi. Nessuna somma fra clock o conversione automatica del tempo ARM926 in tempo Kirkwood.
+Il [dossier di ricerca](../../../wiki/docs/testing/sim07c.md) riporta i risultati, i limiti e il confronto da proporre a B. Metodo 1.1, base c18f8df. L'estensione importa i costi SIM-07, la dinamica SIM-07B e gli strumenti QK-TCP ed ETH-06. Nessun coefficiente è ricalibrato. Le serie da G a G5 usano cinque coppie di avvii, 88 connessioni e 1.056 blocchi da 64 KiB. I modelli hanno risoluzioni diverse e si confrontano per condizioni ed eventi. Nessuna somma fra clock o conversione automatica del tempo ARM926 in tempo Kirkwood.
 
 ## Replay senza rete
 
@@ -12,7 +12,7 @@ python3 -B -m unittest discover -s sim07c -t .
 python3 -B -m sim07c | cmp - ../../wiki/docs/testing/evidence/sim07c/v1/report.json
 ```
 
-Per confrontare anche gli originali, ARCHIVE indica la radice privata dei risultati, con le directory eth-06 e sim-07c. La verifica di G, G2, G3, G4 e G5 è passiva. I decoder del ramo qk01 richiedono anche quella directory nel percorso di importazione.
+Per confrontare anche gli originali, ARCHIVE indica la radice privata dei risultati, con le directory eth-06 e sim-07c. La verifica dei 15 estratti è passiva. Per il censimento occorrono anche mem03-close e sys-01. I decoder del ramo qk01 richiedono anche quella directory nel percorso di importazione.
 
 ```sh
 PYTHONPATH=qk01 python3 -B -m sim07c --archive "$ARCHIVE"
@@ -27,6 +27,10 @@ PYTHONPATH=qk01 python3 -B -m sim07c --archive "$ARCHIVE"
 | Quando può partire una sonda? | [RX sul cavo e dopo il poll](RECEIVER.md) | receiver |
 | Si riesce a prevedere la coda? | [Prefissi W02–W04](GEOMETRY.md) | geometry |
 | Il vantaggio sopravvive a pari volume? | [Avanzamento SMB](PROGRESS.md), [contesa](FEEDBACK.md) | progress, feedback |
+| Quale limite e quale timer? | [G6](MSS.md), [G7](TIMERS.md) | mss, timers |
+| La stessa coda può ritardare o scartare? | [G8](PRESSURE.md), [G10](TRANSITION.md) | pressure, transition |
+| Che cosa identifica il rapporto 526/35? | [Vincoli](B2.md), [G9](JOINT.md), [TSO](TSO.md) | b2, joint, arithmetic, census, tso |
+| Da quale lato compare il 16? | [G11](HALF.md), [G12](GRO.md), [G13](CLOCK.md) | half, gro, ackclock |
 
 ## Come interpretare i tempi
 
@@ -69,3 +73,30 @@ python3 -B -m sim07b --verify
 python3 -B runner.py validate examples/sample
 python3 -B -m unittest discover
 ```
+
+## Altre serie
+
+G6 e G7 usano 72 connessioni ciascuna, G8 altre 72, G9 ne comprende 38 inclusi i quattro tentativi con errori RX e G10 ne aggiunge 36. G11 usa undici avvii singoli del guest Samba. G12 e G13 condividono la cattura storica. Per nuove prove, dopo aver preparato gli ingressi come sopra e la zImage diagnostica separata di G7, usare una destinazione nuova per ogni serie.
+
+```sh
+python3 -B - "$LAB" "$RUN" "$ZIMAGE_G7" <<'PY'
+from pathlib import Path
+import sys
+from sim07c import joint, mss, pressure, timers, transition, volume
+lab, out, z = map(Path, sys.argv[1:])
+mss.build(lab, out/'mss-g6')
+mss.acquire(lab, out/'mss-g6')
+timers.acquire(lab, out/'timers-g7', z)
+pressure.build(lab, out/'g8')
+pressure.acquire(lab, out/'g8')
+pressure.acquire(lab, pressure.continuation(out/'g8'), second=True)
+joint.acquire(lab, out/'joint-g9')
+joint.acquire(lab, out/'joint-g9b', second=True)
+volume.acquire(lab, out/'joint-g9c')
+transition.acquire(lab, out/'g10')
+PY
+```
+
+G10 verifica il digest del disco originale G8. Se un nuovo disco non è bit per bit uguale usare la fixture G8 attestata del deposito privato nella directory sorella, senza sovrascrivere la replica. Per G11 vedere [il profilo SMB](HALF.md). Le acquisizioni conservano le impronte delle versioni dei piani al momento della prova. Gli estratti pubblici servono al replay esatto. Le nuove connessioni hanno altri orari e possono seguire decisioni TCP diverse.
+
+[census.py](census.py) cerca la chiave snd_cwnd nei JSON ordinari non compressi fino a 100 MiB sotto le sei radici ROOTS, escludendo link simbolici. Le coppie di valori vengono espanse, i file identici per SHA-256 deduplicati. Le famiglie indicano la prima radice di reperimento e il tipo di proiezione. Sono comprese copie di estratti storici, tentativi parziali e osservazioni sovrapposte. Le frequenze descrivono il materiale conservato. Per ripetere il censimento aperto usare census.extract(archive), per il replay si selezionano le sole impronte pubblicate. In b2 le due prime colonne sono estremo e bordo, seguite dai campi numerici indicati in fields senza molteplicità. Non si conservano cookie, indirizzi o tempi assoluti.

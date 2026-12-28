@@ -1,0 +1,27 @@
+# G13 · A quale ritmo ritornano i riscontri?
+
+## Attese prima dell'incrocio
+
+Il massimo pre-GRO da 16, la periodicità prossima a 192 µs e gli avanzamenti cumulativi più frequenti sono già noti. Il confronto esplorativo entro il GET 94 ON usa la soglia di G12 e il clock comune alle due sonde locali. Per i gruppi interni da 14, 15 e 16, prima e dopo la separazione fra le READ 24 e 25, contare quanti hanno un solo ACK uscente nello stesso intervallo fra inizi. Verificare che i due bordi dell'avanzamento coincidano con quelli dei dati osservati nel gruppo. Mi aspetto una maggioranza di corrispondenze, salvo nella READ 47 oltre la prima discontinuità. In alternativa il PC potrebbe riscontrare i dati a coppie, in ritardo o con più ACK vicini. Tenere separati numero di ACK e byte cumulativi. Il campione finisce all'ultimo dato, nessuna imputazione oltre quel confine.
+
+Simulare un emettitore saturo con credito mobile fisso, linea seriale, arrivo, DMA, ring a descrittori, servizio a gruppi con intervallo minimo e rilascio del credito solo al ritorno degli ACK. Confrontare 0, 96, 192 e 256 µs, ACK per gruppo o ogni due segmenti, credito di 8, 16, 32 o 64 MSS. Se il periodo è importante, la taglia del gruppo dovrebbe muoversi a refill invariato. Se il refill è determinante, variarne il lotto a parità di resto deve cambiare le consegne. Ridurre separatamente i descrittori. Verificare anche la produzione lenta e la compressione nel percorso di ritorno a parità di generazione degli ACK. Nessun adattamento dei parametri agli errori e nessuna inferenza di probabilità di perdita fisica.
+
+## Risultati
+
+Il piano iniziale ha SHA-256 c01e3078fc6c4703cb1bda9cad3d50421938c29966f383fc15e7c4c77209b29b. [ackclock.py](ackclock.py) interseca gli eventi di [G12](GRO.md) e i riscontri di windows.json. Il tempo zero di entrambe le viste è il primo dato della READ. Si escludono il primo e l'ultimo gruppo. L'intervallo inizia al primo dato del gruppo e termina prima del primo dato del successivo. Si conta una corrispondenza solo se esiste un unico ACK, segue o coincide con l'ultimo dato, riscontra esattamente tutti i byte contigui di quel gruppo di MSS pieni a partire dal precedente ACK cumulativo. Le posizioni delle finestre TCP appartengono al clock locale della trasmissione del PC. Un nuovo ACK cumulativo non assicura che il NAS possa, debba o voglia emettere quegli stessi byte.
+
+| Insieme | Gruppi interni | Un solo ACK | Sia ordine sia confini esatti | Di cui esatti su gruppi di 16 |
+|---|---:|---:|---:|---:|
+| READ 1–24 | 1.168 | 1.106 | 1.061 | 690/705 |
+| READ 25–49 esclusa 47 | 1.139 | 1.106 | 1.080 | 726/736 |
+| READ 47 | 51 | 45 | 36 | 20/26 |
+
+Per le taglie 14, 15 e 16 le corrispondenze sono 205/222, 468/504 e 1.436/1.467. Nella 47, prima del gruppo contenente la prima discontinuità 35/36, poi 1/15. La metrica diventa severa in presenza di SACK e progressi cumulativi bloccati. L'effetto può essere una conseguenza della sequenza mancante. In appena 39 gruppi interni vi sono almeno due ACK entro 20 µs l'uno dall'altro. Non si considerano coppie a cavallo dei gruppi. La coincidenza con il passo di 16 in questo GET non predice gli scarti.
+
+## Modello separato
+
+724 MSS da 1.448 B, senza coda breve. Il mittente immette nella coda di linea quanto permette il minore fra produzione e credito fisso restituito dai riscontri. La linea serializza in 12.304 ns per trama. Un descrittore occupato all'arrivo diviene pronto dopo 1 µs di DMA. Un poll può iniziare alla prima disponibilità compatibile con il periodo minimo dal precedente inizio. Drena in ordine a 800 ns per descrittore, includendo i nuovi completamenti disponibili. I descrittori tornano al raggiungimento del lotto o allo svuotamento. Le parità temporali seguono l'ordine lessicografico degli eventi. Si interrompe al primo arrivo senza descrittore libero. Nessuna ipotesi sul recupero del segmento. I riscontri sono generati a fine servizio del gruppo, oppure anche ogni due dati serviti. Serializzazione di 720 ns per riscontro e 10 µs di ritorno aggiuntivo. Se abilitato, il ramo inverso trattiene gli ACK fino al primo multiplo del periodo prima di serializzarli. Nessun budget NAPI, algoritmo TCP Linux, TSQ, PAUSE, IRQ fisico o altro flusso. Il costo di servizio e i ritardi sono ipotesi.
+
+Con credito 32, ring 64, ACK per gruppo e periodo 192 µs compaiono 28 gruppi da 16 e 18 da 15 oltre ai due estremi. Cambiando refill fra 1, 8, 16 e 32 cambia l'occupazione, la distribuzione dei gruppi rimane uguale. Ring da otto, prima perdita alla decima trama. Riducendo il credito a otto il massimo rilascio si ferma a otto e la consegna termina a 17,488 ms invece di 9,041 ms. La simulazione parte da t=0 con il primo rilascio.
+
+A servizio immediato, mantenendo la stessa sequenza di emissioni di ACK singoli, un trattenimento inverso di periodo 192 µs aumenta il picco di ritorni in 20 µs da 2 a 16. Ogni ritorno libera un solo segmento. Con il solo drenaggio periodico basta un ACK a liberarli insieme. Entrambe le situazioni producono un picco di 16 immissioni dopo il credito iniziale. Con produzione ogni 350 µs il primo effetto sparisce. L'esempio distingue eventi accodati sul mittente, pacchetti sul filo, gruppi pre-GRO e passaggi del credito. Per confrontare i rami usare il report sotto ackclock, con 32 condizioni principali, 12 controlli di ring e quattro del ritorno. Alcuni riferimenti sono comuni.
