@@ -142,3 +142,41 @@ python3 -B steady.py --replay "$LAB/phy-01-diag-sched/diag/check.bin" | cmp - ..
 ~~~
 
 [Viste e bordi](evidence/phy01-diag/steady-v1/steady.json) · [Manifesto](evidence/phy01-diag/steady-v1/manifest.json) · [Impronte](evidence/phy01-diag/steady-v1/SHA256SUMS.txt)
+
+## Quanto costa confrontare le pagine RAID1?
+
+**Il check della candidata 96 e di DIAG v1 confronta un byte alla volta anche su pagine allineate.** Abbiamo verificato il codice macchina e il suo percorso su due pagine identiche. Rimane da misurare la quota di CPU sul Feroceon. S5/S7 non delimitano il ciclo. Questa verifica MEM-04C / PHY-01 lascia inalterati i due firmware.
+
+Il [precedente del 2018](https://lkml.rescloud.iu.edu/1810.1/02253.html) riguarda 128 RAID1 sotto carico. Il passaggio da circa il 50% al 4–10% era una quota del profilo ottenuto con perf. La [richiesta di verifica dell’architettura](https://lkml.rescloud.iu.edu/1810.1/02683.html) e la [risposta su x86_64](https://lkml.rescloud.iu.edu/1810.1/02893.html) circoscrivono il risultato. L’[intervento upstream del 2021](https://github.com/torvalds/linux/commit/291d47ccad191322524d77e0769dadcc8a811630) condiziona il confronto per parole al supporto efficiente degli accessi disallineati.
+
+### Quale percorso eseguono i due kernel?
+
+Le due configurazioni risolte hanno SHA-256 `e6f1dd08…`. CPU_FEROCEON, CPU_32v5, pagine da 4 KiB e PREEMPT_NONE attivi, MD_RAID1 modulare, HIGHMEM e IRQ_TIME_ACCOUNTING spenti. Il simbolo nascosto HAVE_EFFICIENT_UNALIGNED_ACCESS è assente, quindi disabilitato. Il [Kconfig ARM](https://github.com/gregkh/linux/blob/v6.12.119/arch/arm/Kconfig#L104) richiede MMU e una delle CPU v6, v6K o v7 per selezionarlo. L’allineamento dei puntatori a runtime non abilita il [ramo della funzione generica](https://github.com/gregkh/linux/blob/v6.12.119/lib/string.c#L654-L687) escluso in compilazione.
+
+| Immagine | vmlinux · SHA iniziale | p1 · SHA iniziale | memcmp | bcmp |
+|---|---|---|---|---|
+| 96 e p1 c2d0cab | e6413c73 | b4a5403a | c0340754 | c0340794 |
+| PHY-01-DIAG v1 | 7c6da053 | 9e3f6bfd | c0343b94 | c0343bd4 |
+
+Gli indirizzi sono quelli di collegamento. Il modulo installato `raid1.ko` è uguale nei due RootFS1 e nelle due p1, 40.124 byte, SHA iniziale `017fd7f2`. Verificare il modulo installato dopo lo strip. Nel disassemblato `process_checks` è incorporato in `raid1d`. La rilocazione `R_ARM_CALL` a `.text+0x57e8`, cioè `raid1d+0x9f8`, risolve direttamente il simbolo esportato `memcmp`. Anche `bcmp` esiste e richiama `memcmp`. Il chiamante usa r0 e r1 per gli indirizzi di pagina costruiti con shift di 12 bit e r2 per la lunghezza effettiva.
+
+Nel check richiesto esplicitamente, il pool prepara [pagine distinte per ciascuna copia](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1-10.c#L43-L60). Dopo le letture il worker entra in `sync_request_write`. [Il ciclo di confronto](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L2300-L2335) visita le pagine a ritroso fino alla prima differenza. Per due copie sane e uguali di un blocco intero di 64 KiB sono 16 chiamate da 4 KiB. Ogni pagina inizia allineata, senza garanzia di contiguità fra pagine. Restano distinti lunghezze parziali, errori e mismatch.
+
+I 64 byte del simbolo `memcmp` coincidono, SHA iniziale `63127aed`. Due esecuzioni degli stessi byte estratti, su pagine sintetiche distinte allineate in QEMU user ARM926, restituiscono zero. Per byte uguale si osservano confronto del limite e salto, due `LDRB`, sottrazione con flag, ritorno condizionale `LDMNE` non preso, incremento e salto al controllo. Una chiamata attraversa **32.778 posizioni di istruzione**, incluse le 4.096 posizioni del ritorno condizionale che non ripristina i registri. Le letture di byte sono 8.192. Il tempo del tracciamento non entra nella stima.
+
+### Che cosa rimane indistinguibile?
+
+S5.2 e S5.3 racchiudono la richiesta del produttore MD. S5.4 arriva al completamento logico, dopo il lavoro del worker nel caso sano. Le risposte EDMA S5.21–23 delimitano altre operazioni. Nessun identificativo collega univocamente confronto, allocazioni, singoli BIO, tag e richieste fuse. S7 registra risvegli e periodi sul core, comprese possibili interruzioni. La sottrazione dei tempi di attesa non isola `memcmp`.
+
+Rilettura del **guest** DIAG v1 già acquisito a 8 MiB/s, 5.161 record integri, 343 decisioni verificate. Lo stesso contesto emette 668 completamenti da 128 settori in 293 intervalli completi sul core. Tredici non contengono completamenti, 251 ne contengono uno e in due casi se ne contano 31. Dei 298,528 ms lordi nel contesto, 296,796 ms cadono in intervalli con almeno un completamento. Il tempo del confronto resta sconosciuto. L’identificazione per PID vale per questa registrazione controllata. Su un altro avvio occorre attestare ruolo e identità del worker.
+
+### Quale misura conviene fare prima?
+
+Alla dose di [solo-03 sulla 96](https://github.com/LoreXaI/Revival-OS/blob/48a762b/wiki/docs/testing/phy01.md#quanto-avanza-la-96-senza-client), 1.763.520 KiB in 47,87 s, l’ipotesi di due membri sani con pagine intere uguali equivale a circa 9.210 coppie di pagine e 301,88 milioni di posizioni di istruzione al secondo. I byte letti dalle due sorgenti equivalgono a 71,95 MiB/s. Il traffico verso la DRAM dipende dalle cache. I 29.006 completamenti di lettura sui membri sono a una granularità diversa.
+
+A 1,6 GHz nominali l’intero sistema dispone di 42,41 cicli per byte logico a quel ritmo. Per impegnare metà del core il confronto dovrebbe costare 21,21 cicli per byte. A 8, 12 o 16 cicli ipotetici corrisponderebbero rispettivamente 18,86%, 28,29% o 37,72%. Questi scenari non stimano i cicli reali né la capacità che una modifica restituirebbe ai servizi.
+
+1. **Prima discriminante sul Feroceon**, da proporre a B per una finestra separata autorizzata. Eseguire in RAM il corpo binario verificato, senza privilegi e senza accessi ai dischi. Variare riuso di pagine calde, insieme rotante più grande della cache, distanze virtuali e ordine delle coppie. Confrontare a dose uguale con il costo del ciclo di chiamata, controlli con prima e ultima differenza e coda parziale. Cronometrare lotti, CPU del processo e tempo trascorso. Verificare i risultati ed evitare che il compilatore elimini il lavoro. La prova non riproduce automaticamente la mappatura fisica, la storia DMA o l’interferenza dei servizi.
+2. **Per la quota nel check**, se il costo lo giustifica, due letture del clock intorno al solo ciclo sulle pagine per blocco, senza modificare la decisione. Un riepilogo di 64 B ogni 64 blocchi produrrebbe circa 576 B/s. Due eventi per pagina saturerebbero da soli i 65.535 record in 3,56 s. Un microsecondo supplementare per blocco varrebbe circa 0,058 punti di core. Misurare la perturbazione con parentesi vuota, sonde spente e OFF/ON/OFF. Restano inclusi il ciclo esterno ed eventuali IRQ. La [proposta S5](https://github.com/LoreXaI/Revival-OS/blob/cebb86ae12919b05a28ac675ae5539e7574aadec/kernel/phy01/s5.md) richiederebbe una variante separata e una nuova qualifica.
+
+[Risultati e ipotesi](evidence/phy01-diag/raid1-v1/result.json) · [Manifesto e riproduzione](evidence/phy01-diag/raid1-v1/manifest.json) · [SHA-256](evidence/phy01-diag/raid1-v1/SHA256SUMS.txt)

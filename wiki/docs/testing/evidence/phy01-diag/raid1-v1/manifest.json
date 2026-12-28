@@ -1,0 +1,121 @@
+{
+  "attachments": {
+    "result.json": "e9297e2037f722774b2b631a7945a5593670153097422e35d6eebcbbe7a7eb89"
+  },
+  "conditions": "TS-419P+ 96 c2d0cab and offline DIAG v1. Linux 6.12.119. Guest S5/S7 replay and separate QEMU user ARM926 equal-page instruction trace.",
+  "limits": "No comparator timing on NAS. Scheduling spans include other work. Inputs require private build kit. No new firmware, no runtime changes.",
+  "linux_sources": {
+    "arch/arm/Kconfig": "cad217faac426226e43b800b09d4d05253ffb284e666fe55b84692b5eb3d49c7",
+    "drivers/md/raid1-10.c": "8dc5d835ab007bc2d36ca02206a3e371b4b8693af88ec2f5c39656591dfe7b0c",
+    "drivers/md/raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+    "lib/string.c": "2da1a281a32bead0edec793dfb08d9e0dccc2b9a81727b278476c388416a473a"
+  },
+  "method": "6e617046795c67d2855106d51abc57a8c45a60d4",
+  "outcome": "One identical installed RAID1 module across two p1 and two RootFS1 images. Same scalar kernel comparator. S5 and S7 lack loop boundaries.",
+  "raw_sha256": {
+    ".config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "base": {
+      "RootFS1": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+      "module": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073",
+      "p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+      "vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d"
+    },
+    "diag": {
+      "RootFS1": "32f8171b478ce1e7916ba1b9d043f9050d39b2cae50cda177ef191247b255a41",
+      "module": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073",
+      "p1": "9e3f6bfd7f5dfa35168f81ee76fd5cb8217c99cc7bb89273610dbb14cecdd35c",
+      "vmlinux": "7c6da053e5d2f5fc1388316f8122f8dc181d56eea34a686898cfde179db437aa"
+    },
+    "diag/md.bin": "e934143f1e28e3c2f6c7be0591d123108f2d57e9557288c6039e274ecec279b4"
+  },
+  "reproduce": [
+    "Use the RAID1 section of kernel/phy01/README.md at cebb86a. Check module call with ARM objdump -dr and kernel symbols with nm -S.",
+    "Verify archived RootFS1 pair by zlib.decompress(blob,31) and CPIO newc payload SHA-256 of the same relative module path as on p1.",
+    "Compare source SHA-256 against the Linux tar.xz pinned in kernel/candidate-191/build.sh."
+  ],
+  "sources": [
+    {
+      "commit": "cebb86ae12919b05a28ac675ae5539e7574aadec",
+      "path": "kernel/phy01/README.md",
+      "sha256": "e408f0f40b22453b9c3884f58695c14f57f4213d72ae12fe62dd614202acdc96"
+    },
+    {
+      "commit": "cebb86ae12919b05a28ac675ae5539e7574aadec",
+      "path": "kernel/phy01/s5.md",
+      "sha256": "115edb5fce12f429005fd61790570b181b83ed2583853a9a76c167371c489d07"
+    },
+    {
+      "commit": "cebb86ae12919b05a28ac675ae5539e7574aadec",
+      "path": "kernel/phy01/raid1_compare.py",
+      "sha256": "cb8e1009fcb7c3471827d47d2f9cdbc272fdf16c621aad19dd239db0a7513112"
+    },
+    {
+      "commit": "cebb86ae12919b05a28ac675ae5539e7574aadec",
+      "path": "kernel/phy01/test_raid1_compare.py",
+      "sha256": "baa240ecda7cdc4434971599041d6165985012cad2cc964abd1d85eb6e27fbca"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/apply.sh",
+      "sha256": "78d744ff408f0f558dd6a40522d1af682087dc139866c00fa296fe19b81bc81a"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/s5.patch",
+      "sha256": "fc73d6bdc97f848dcd2ce73b04499a272d4a4275f4a3079fca50cd05c81f31b7"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/s5.json",
+      "sha256": "fb913dc1c18dcdc7a56ea47d31aedf9b57b63d0d29671190659d44843674a8a5"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/s67.patch",
+      "sha256": "816e0ca614d16a8c4f7a8c2b9cc17d8c88745aea53c9b900d484ac7cc84406dd"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/s67.json",
+      "sha256": "0ab374225ece76f0c71e150d17565c4152229b56d77c6b41ee72413370ebaa2e"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/s12.json",
+      "sha256": "afcada4dee51db3a7cb66abc68a4e0c6b6f025e233e4ba100b7e1d7bc8c68bba"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/s34.json",
+      "sha256": "dd6d94d66b12addc7aaa4c309ba7ec14a973acf3236abec88c3ea4325a4a427f"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/reduce.py",
+      "sha256": "64b0804d58d415b29f77401183de138a5ffcea6075527351b5d16768cbab9f16"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/phy01.c",
+      "sha256": "cccdba789a279f9164d90eeb951a7f72261dab6ea39c45bf616641380800e5f9"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/candidate-191/build.sh",
+      "sha256": "eb8e19d6ea5b954fbc3770688619ae40a2b1a71084ac1ae8f42ff534d14fe856"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/patches/6.12/series",
+      "sha256": "3e3dcfb6b6b03493262bad90c8be5c99521d0f090da9b0f212345c8b5ac01197"
+    },
+    {
+      "commit": "48a762bad7547be4ed66151727b001b01055c417",
+      "path": "wiki/docs/testing/evidence/phy01/resume-v1/solo.json",
+      "sha256": "b8f265fee7103bf78e585ea73bbbc729373098d94e9ab846031d8cd17aaeec11"
+    }
+  ],
+  "topic": "phy01-diag",
+  "units": "ns in guest, bytes, 4096-byte pages, ARM instruction slots. Conditional rates from solo-03 at nominal 1600 MHz.",
+  "version": "raid1-v1"
+}
