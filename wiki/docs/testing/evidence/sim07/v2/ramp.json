@@ -1,0 +1,1719 @@
+{
+  "block_B": 65536,
+  "fit": false,
+  "sample_us": 1000000,
+  "schema": "sim07b-lead-v1",
+  "source": "synthetic, GE0 QD1 RAM + GE1",
+  "tests": {
+    "ramp": {
+      "blind": {
+        "fn": 5,
+        "fp": 0,
+        "tn": 43,
+        "tp": 0
+      },
+      "budget": {
+        "fn": 1,
+        "fp": 1,
+        "tn": 42,
+        "tp": 4
+      },
+      "busy80": {
+        "fn": 2,
+        "fp": 5,
+        "tn": 38,
+        "tp": 3
+      },
+      "busy_slope": {
+        "fn": 3,
+        "fp": 12,
+        "tn": 31,
+        "tp": 2
+      },
+      "delivery": {
+        "fn": 4,
+        "fp": 3,
+        "tn": 40,
+        "tp": 1
+      }
+    },
+    "step": {
+      "blind": {
+        "fn": 10,
+        "fp": 0,
+        "tn": 29,
+        "tp": 0
+      },
+      "budget": {
+        "fn": 10,
+        "fp": 1,
+        "tn": 28,
+        "tp": 0
+      },
+      "busy80": {
+        "fn": 10,
+        "fp": 1,
+        "tn": 28,
+        "tp": 0
+      },
+      "busy_slope": {
+        "fn": 10,
+        "fp": 1,
+        "tn": 28,
+        "tp": 0
+      },
+      "delivery": {
+        "fn": 10,
+        "fp": 0,
+        "tn": 29,
+        "tp": 0
+      }
+    }
+  },
+  "traces": [
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        32,
+        20,
+        8,
+        8
+      ],
+      "jump": false,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 66,
+          "delivered_blocks": 128,
+          "idle_us": 335308,
+          "max_gap_us": 67659
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 347438,
+          "max_gap_us": 67909
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 350933,
+          "max_gap_us": 67909
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 68,
+          "delivered_blocks": 192,
+          "idle_us": 324101,
+          "max_gap_us": 69143
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 71,
+          "delivered_blocks": 256,
+          "idle_us": 289350,
+          "max_gap_us": 71041
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 72,
+          "delivered_blocks": 320,
+          "idle_us": 277720,
+          "max_gap_us": 72744
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 76,
+          "delivered_blocks": 384,
+          "idle_us": 239534,
+          "max_gap_us": 73057
+        },
+        {
+          "backlog_blocks": 2,
+          "busy_pct": 80,
+          "delivered_blocks": 446,
+          "idle_us": 199572,
+          "max_gap_us": 72845
+        },
+        {
+          "backlog_blocks": 2,
+          "busy_pct": 84,
+          "delivered_blocks": 512,
+          "idle_us": 160949,
+          "max_gap_us": 72845
+        },
+        {
+          "backlog_blocks": 53,
+          "busy_pct": 84,
+          "delivered_blocks": 525,
+          "idle_us": 157365,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 173,
+          "busy_pct": 85,
+          "delivered_blocks": 520,
+          "idle_us": 150923,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 355,
+          "busy_pct": 85,
+          "delivered_blocks": 522,
+          "idle_us": 150395,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 344,
+          "busy_pct": 85,
+          "delivered_blocks": 523,
+          "idle_us": 150081,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 137,
+          "busy_pct": 84,
+          "delivered_blocks": 527,
+          "idle_us": 157520,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 72,
+          "delivered_blocks": 265,
+          "idle_us": 280719,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 350933,
+          "max_gap_us": 67909
+        }
+      ],
+      "service": "rx",
+      "variant": "low"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        44,
+        44,
+        44,
+        8,
+        8,
+        8,
+        44,
+        44,
+        8,
+        8,
+        8
+      ],
+      "jump": true,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 66,
+          "delivered_blocks": 128,
+          "idle_us": 335308,
+          "max_gap_us": 67659
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 347438,
+          "max_gap_us": 67909
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 350933,
+          "max_gap_us": 67909
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 67,
+          "delivered_blocks": 128,
+          "idle_us": 334651,
+          "max_gap_us": 67292
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 347438,
+          "max_gap_us": 67909
+        },
+        {
+          "backlog_blocks": 181,
+          "busy_pct": 85,
+          "delivered_blocks": 523,
+          "idle_us": 152742,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 361,
+          "busy_pct": 85,
+          "delivered_blocks": 524,
+          "idle_us": 152457,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 540,
+          "busy_pct": 84,
+          "delivered_blocks": 525,
+          "idle_us": 157202,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 148,
+          "busy_pct": 85,
+          "delivered_blocks": 520,
+          "idle_us": 150531,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 73,
+          "delivered_blocks": 276,
+          "idle_us": 273106,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 347438,
+          "max_gap_us": 67909
+        },
+        {
+          "backlog_blocks": 181,
+          "busy_pct": 85,
+          "delivered_blocks": 523,
+          "idle_us": 152742,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 361,
+          "busy_pct": 85,
+          "delivered_blocks": 524,
+          "idle_us": 152457,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 82,
+          "delivered_blocks": 489,
+          "idle_us": 179195,
+          "max_gap_us": 73037
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 67,
+          "delivered_blocks": 128,
+          "idle_us": 334826,
+          "max_gap_us": 67292
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 347438,
+          "max_gap_us": 67909
+        }
+      ],
+      "service": "rx",
+      "variant": "low"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        32,
+        20,
+        8,
+        8
+      ],
+      "jump": false,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 351858,
+          "max_gap_us": 93118
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 352997,
+          "max_gap_us": 93118
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 352682,
+          "max_gap_us": 93118
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 68,
+          "delivered_blocks": 192,
+          "idle_us": 322262,
+          "max_gap_us": 96676
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 72,
+          "delivered_blocks": 256,
+          "idle_us": 279918,
+          "max_gap_us": 99272
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 76,
+          "delivered_blocks": 320,
+          "idle_us": 240196,
+          "max_gap_us": 102807
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 82,
+          "delivered_blocks": 384,
+          "idle_us": 183738,
+          "max_gap_us": 100449
+        },
+        {
+          "backlog_blocks": 3,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131188,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 70,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 201,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 396,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 655,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 722,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 597,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 280,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 84,
+          "delivered_blocks": 408,
+          "idle_us": 155891,
+          "max_gap_us": 100458
+        }
+      ],
+      "service": "rx",
+      "variant": "base"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        44,
+        44,
+        44,
+        8,
+        8,
+        8,
+        44,
+        44,
+        8,
+        8,
+        8
+      ],
+      "jump": true,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 351858,
+          "max_gap_us": 93118
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 352997,
+          "max_gap_us": 93118
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 352682,
+          "max_gap_us": 93118
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 64,
+          "delivered_blocks": 128,
+          "idle_us": 361662,
+          "max_gap_us": 93118
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 349130,
+          "max_gap_us": 93135
+        },
+        {
+          "backlog_blocks": 255,
+          "busy_pct": 85,
+          "delivered_blocks": 449,
+          "idle_us": 145882,
+          "max_gap_us": 102831
+        },
+        {
+          "backlog_blocks": 514,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131367,
+          "max_gap_us": 102831
+        },
+        {
+          "backlog_blocks": 773,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 456,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 139,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131095,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 75,
+          "delivered_blocks": 267,
+          "idle_us": 254328,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 254,
+          "busy_pct": 86,
+          "delivered_blocks": 450,
+          "idle_us": 144940,
+          "max_gap_us": 103178
+        },
+        {
+          "backlog_blocks": 510,
+          "busy_pct": 86,
+          "delivered_blocks": 448,
+          "idle_us": 140998,
+          "max_gap_us": 102831
+        },
+        {
+          "backlog_blocks": 193,
+          "busy_pct": 87,
+          "delivered_blocks": 445,
+          "idle_us": 131229,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 78,
+          "delivered_blocks": 321,
+          "idle_us": 215178,
+          "max_gap_us": 100458
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 128,
+          "idle_us": 349271,
+          "max_gap_us": 93118
+        }
+      ],
+      "service": "rx",
+      "variant": "base"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        32,
+        20,
+        8,
+        8
+      ],
+      "jump": false,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 70,
+          "delivered_blocks": 128,
+          "idle_us": 296492,
+          "max_gap_us": 122589
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 69,
+          "delivered_blocks": 128,
+          "idle_us": 309976,
+          "max_gap_us": 122650
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 67,
+          "delivered_blocks": 128,
+          "idle_us": 326953,
+          "max_gap_us": 122650
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 74,
+          "delivered_blocks": 192,
+          "idle_us": 262986,
+          "max_gap_us": 129043
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 81,
+          "delivered_blocks": 256,
+          "idle_us": 193145,
+          "max_gap_us": 136541
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 85,
+          "delivered_blocks": 320,
+          "idle_us": 154196,
+          "max_gap_us": 140601
+        },
+        {
+          "backlog_blocks": 15,
+          "busy_pct": 90,
+          "delivered_blocks": 369,
+          "idle_us": 96598,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 99,
+          "busy_pct": 91,
+          "delivered_blocks": 364,
+          "idle_us": 88333,
+          "max_gap_us": 140694
+        },
+        {
+          "backlog_blocks": 248,
+          "busy_pct": 91,
+          "delivered_blocks": 363,
+          "idle_us": 85526,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 460,
+          "busy_pct": 91,
+          "delivered_blocks": 364,
+          "idle_us": 90946,
+          "max_gap_us": 140408
+        },
+        {
+          "backlog_blocks": 729,
+          "busy_pct": 90,
+          "delivered_blocks": 371,
+          "idle_us": 96656,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 1066,
+          "busy_pct": 91,
+          "delivered_blocks": 367,
+          "idle_us": 90329,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 1215,
+          "busy_pct": 92,
+          "delivered_blocks": 363,
+          "idle_us": 84975,
+          "max_gap_us": 140694
+        },
+        {
+          "backlog_blocks": 1171,
+          "busy_pct": 91,
+          "delivered_blocks": 364,
+          "idle_us": 88664,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 931,
+          "busy_pct": 90,
+          "delivered_blocks": 368,
+          "idle_us": 95092,
+          "max_gap_us": 140694
+        },
+        {
+          "backlog_blocks": 688,
+          "busy_pct": 91,
+          "delivered_blocks": 371,
+          "idle_us": 94759,
+          "max_gap_us": 141101
+        }
+      ],
+      "service": "rx",
+      "variant": "high"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        44,
+        44,
+        44,
+        8,
+        8,
+        8,
+        44,
+        44,
+        8,
+        8,
+        8
+      ],
+      "jump": true,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 70,
+          "delivered_blocks": 128,
+          "idle_us": 296492,
+          "max_gap_us": 122589
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 69,
+          "delivered_blocks": 128,
+          "idle_us": 309976,
+          "max_gap_us": 122650
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 67,
+          "delivered_blocks": 128,
+          "idle_us": 326953,
+          "max_gap_us": 122650
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 71,
+          "delivered_blocks": 128,
+          "idle_us": 293362,
+          "max_gap_us": 122575
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 66,
+          "delivered_blocks": 128,
+          "idle_us": 336659,
+          "max_gap_us": 122651
+        },
+        {
+          "backlog_blocks": 342,
+          "busy_pct": 91,
+          "delivered_blocks": 362,
+          "idle_us": 86106,
+          "max_gap_us": 140985
+        },
+        {
+          "backlog_blocks": 680,
+          "busy_pct": 91,
+          "delivered_blocks": 366,
+          "idle_us": 87323,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 1018,
+          "busy_pct": 91,
+          "delivered_blocks": 366,
+          "idle_us": 93142,
+          "max_gap_us": 140870
+        },
+        {
+          "backlog_blocks": 775,
+          "busy_pct": 90,
+          "delivered_blocks": 371,
+          "idle_us": 95998,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 536,
+          "busy_pct": 91,
+          "delivered_blocks": 367,
+          "idle_us": 88385,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 300,
+          "busy_pct": 92,
+          "delivered_blocks": 364,
+          "idle_us": 84298,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 639,
+          "busy_pct": 91,
+          "delivered_blocks": 365,
+          "idle_us": 88624,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 974,
+          "busy_pct": 91,
+          "delivered_blocks": 369,
+          "idle_us": 94282,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 730,
+          "busy_pct": 91,
+          "delivered_blocks": 372,
+          "idle_us": 94890,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 492,
+          "busy_pct": 91,
+          "delivered_blocks": 366,
+          "idle_us": 88937,
+          "max_gap_us": 141101
+        },
+        {
+          "backlog_blocks": 257,
+          "busy_pct": 92,
+          "delivered_blocks": 363,
+          "idle_us": 84154,
+          "max_gap_us": 141101
+        }
+      ],
+      "service": "rx",
+      "variant": "high"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        16,
+        24,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        48,
+        32,
+        16,
+        8
+      ],
+      "jump": false,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 128,
+          "idle_us": 389316,
+          "max_gap_us": 64917
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 62,
+          "delivered_blocks": 128,
+          "idle_us": 383531,
+          "max_gap_us": 64917
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 128,
+          "idle_us": 390382,
+          "max_gap_us": 64917
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 62,
+          "delivered_blocks": 256,
+          "idle_us": 378524,
+          "max_gap_us": 65583
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 62,
+          "delivered_blocks": 384,
+          "idle_us": 380973,
+          "max_gap_us": 66151
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 66,
+          "delivered_blocks": 512,
+          "idle_us": 341361,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 2,
+          "busy_pct": 66,
+          "delivered_blocks": 574,
+          "idle_us": 342968,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 66,
+          "delivered_blocks": 642,
+          "idle_us": 340376,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 6,
+          "busy_pct": 69,
+          "delivered_blocks": 698,
+          "idle_us": 314720,
+          "max_gap_us": 66151
+        },
+        {
+          "backlog_blocks": 6,
+          "busy_pct": 68,
+          "delivered_blocks": 768,
+          "idle_us": 315588,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 25,
+          "busy_pct": 68,
+          "delivered_blocks": 813,
+          "idle_us": 315932,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 124,
+          "busy_pct": 70,
+          "delivered_blocks": 797,
+          "idle_us": 300754,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 82,
+          "busy_pct": 69,
+          "delivered_blocks": 810,
+          "idle_us": 309692,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 594,
+          "idle_us": 347054,
+          "max_gap_us": 66244
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 62,
+          "delivered_blocks": 256,
+          "idle_us": 377582,
+          "max_gap_us": 65665
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 128,
+          "idle_us": 394881,
+          "max_gap_us": 64917
+        }
+      ],
+      "service": "nfs",
+      "variant": "low"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        56,
+        56,
+        56,
+        8,
+        8,
+        8,
+        56,
+        56,
+        8,
+        8,
+        8
+      ],
+      "jump": true,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 128,
+          "idle_us": 389316,
+          "max_gap_us": 64917
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 62,
+          "delivered_blocks": 128,
+          "idle_us": 383531,
+          "max_gap_us": 64917
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 128,
+          "idle_us": 390382,
+          "max_gap_us": 64917
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 128,
+          "idle_us": 389899,
+          "max_gap_us": 64917
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 60,
+          "delivered_blocks": 128,
+          "idle_us": 395407,
+          "max_gap_us": 64873
+        },
+        {
+          "backlog_blocks": 88,
+          "busy_pct": 69,
+          "delivered_blocks": 808,
+          "idle_us": 309860,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 171,
+          "busy_pct": 68,
+          "delivered_blocks": 813,
+          "idle_us": 315884,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 270,
+          "busy_pct": 70,
+          "delivered_blocks": 797,
+          "idle_us": 300752,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 64,
+          "delivered_blocks": 398,
+          "idle_us": 357165,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 60,
+          "delivered_blocks": 128,
+          "idle_us": 395407,
+          "max_gap_us": 64873
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 60,
+          "delivered_blocks": 128,
+          "idle_us": 395407,
+          "max_gap_us": 64917
+        },
+        {
+          "backlog_blocks": 96,
+          "busy_pct": 70,
+          "delivered_blocks": 800,
+          "idle_us": 299885,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 182,
+          "busy_pct": 69,
+          "delivered_blocks": 810,
+          "idle_us": 309680,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 63,
+          "delivered_blocks": 310,
+          "idle_us": 369033,
+          "max_gap_us": 66233
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 128,
+          "idle_us": 390426,
+          "max_gap_us": 64917
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 128,
+          "idle_us": 389899,
+          "max_gap_us": 64917
+        }
+      ],
+      "service": "nfs",
+      "variant": "low"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        16,
+        24,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        48,
+        32,
+        16,
+        8
+      ],
+      "jump": false,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 408778,
+          "max_gap_us": 88501
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 407654,
+          "max_gap_us": 88501
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 407612,
+          "max_gap_us": 88415
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 62,
+          "delivered_blocks": 256,
+          "idle_us": 379347,
+          "max_gap_us": 89839
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 63,
+          "delivered_blocks": 384,
+          "idle_us": 374907,
+          "max_gap_us": 91177
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 66,
+          "delivered_blocks": 512,
+          "idle_us": 337084,
+          "max_gap_us": 91183
+        },
+        {
+          "backlog_blocks": 2,
+          "busy_pct": 66,
+          "delivered_blocks": 574,
+          "idle_us": 337621,
+          "max_gap_us": 91183
+        },
+        {
+          "backlog_blocks": 8,
+          "busy_pct": 69,
+          "delivered_blocks": 634,
+          "idle_us": 308855,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 2,
+          "busy_pct": 69,
+          "delivered_blocks": 710,
+          "idle_us": 305680,
+          "max_gap_us": 91527
+        },
+        {
+          "backlog_blocks": 29,
+          "busy_pct": 71,
+          "delivered_blocks": 741,
+          "idle_us": 285871,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 98,
+          "busy_pct": 70,
+          "delivered_blocks": 763,
+          "idle_us": 296780,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 251,
+          "busy_pct": 71,
+          "delivered_blocks": 743,
+          "idle_us": 286556,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 266,
+          "busy_pct": 71,
+          "delivered_blocks": 753,
+          "idle_us": 292832,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 25,
+          "busy_pct": 71,
+          "delivered_blocks": 753,
+          "idle_us": 290980,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 281,
+          "idle_us": 389067,
+          "max_gap_us": 91183
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 408592,
+          "max_gap_us": 88501
+        }
+      ],
+      "service": "nfs",
+      "variant": "base"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        56,
+        56,
+        56,
+        8,
+        8,
+        8,
+        56,
+        56,
+        8,
+        8,
+        8
+      ],
+      "jump": true,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 408778,
+          "max_gap_us": 88501
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 407654,
+          "max_gap_us": 88501
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 407612,
+          "max_gap_us": 88415
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 407612,
+          "max_gap_us": 88415
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 407612,
+          "max_gap_us": 88415
+        },
+        {
+          "backlog_blocks": 154,
+          "busy_pct": 71,
+          "delivered_blocks": 742,
+          "idle_us": 286215,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 297,
+          "busy_pct": 71,
+          "delivered_blocks": 753,
+          "idle_us": 292347,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 440,
+          "busy_pct": 71,
+          "delivered_blocks": 753,
+          "idle_us": 290968,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 67,
+          "delivered_blocks": 568,
+          "idle_us": 326379,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 407612,
+          "max_gap_us": 88501
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 407612,
+          "max_gap_us": 88501
+        },
+        {
+          "backlog_blocks": 142,
+          "busy_pct": 71,
+          "delivered_blocks": 754,
+          "idle_us": 291398,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 296,
+          "busy_pct": 71,
+          "delivered_blocks": 742,
+          "idle_us": 286662,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 64,
+          "delivered_blocks": 424,
+          "idle_us": 356970,
+          "max_gap_us": 91269
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 408675,
+          "max_gap_us": 88501
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 59,
+          "delivered_blocks": 128,
+          "idle_us": 407705,
+          "max_gap_us": 88504
+        }
+      ],
+      "service": "nfs",
+      "variant": "base"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        16,
+        24,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        48,
+        32,
+        16,
+        8
+      ],
+      "jump": false,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 64,
+          "delivered_blocks": 128,
+          "idle_us": 356680,
+          "max_gap_us": 114490
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 60,
+          "delivered_blocks": 128,
+          "idle_us": 398270,
+          "max_gap_us": 114740
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 60,
+          "delivered_blocks": 128,
+          "idle_us": 401225,
+          "max_gap_us": 114740
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 256,
+          "idle_us": 351945,
+          "max_gap_us": 117403
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 70,
+          "delivered_blocks": 384,
+          "idle_us": 302665,
+          "max_gap_us": 120560
+        },
+        {
+          "backlog_blocks": 2,
+          "busy_pct": 71,
+          "delivered_blocks": 510,
+          "idle_us": 289543,
+          "max_gap_us": 121160
+        },
+        {
+          "backlog_blocks": 1,
+          "busy_pct": 76,
+          "delivered_blocks": 577,
+          "idle_us": 243918,
+          "max_gap_us": 121375
+        },
+        {
+          "backlog_blocks": 5,
+          "busy_pct": 77,
+          "delivered_blocks": 636,
+          "idle_us": 234180,
+          "max_gap_us": 121805
+        },
+        {
+          "backlog_blocks": 63,
+          "busy_pct": 78,
+          "delivered_blocks": 646,
+          "idle_us": 224260,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 163,
+          "busy_pct": 76,
+          "delivered_blocks": 668,
+          "idle_us": 241185,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 351,
+          "busy_pct": 79,
+          "delivered_blocks": 644,
+          "idle_us": 212693,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 587,
+          "busy_pct": 76,
+          "delivered_blocks": 660,
+          "idle_us": 240527,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 697,
+          "busy_pct": 78,
+          "delivered_blocks": 658,
+          "idle_us": 224602,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 561,
+          "busy_pct": 78,
+          "delivered_blocks": 648,
+          "idle_us": 224642,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 149,
+          "busy_pct": 76,
+          "delivered_blocks": 668,
+          "idle_us": 241189,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 65,
+          "delivered_blocks": 277,
+          "idle_us": 347226,
+          "max_gap_us": 123101
+        }
+      ],
+      "service": "nfs",
+      "variant": "high"
+    },
+    {
+      "caps": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        56,
+        56,
+        56,
+        8,
+        8,
+        8,
+        56,
+        56,
+        8,
+        8,
+        8
+      ],
+      "jump": true,
+      "rows": [
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 64,
+          "delivered_blocks": 128,
+          "idle_us": 356680,
+          "max_gap_us": 114490
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 60,
+          "delivered_blocks": 128,
+          "idle_us": 398270,
+          "max_gap_us": 114740
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 60,
+          "delivered_blocks": 128,
+          "idle_us": 401225,
+          "max_gap_us": 114740
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 62,
+          "delivered_blocks": 128,
+          "idle_us": 375318,
+          "max_gap_us": 113925
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 62,
+          "delivered_blocks": 128,
+          "idle_us": 376077,
+          "max_gap_us": 114525
+        },
+        {
+          "backlog_blocks": 228,
+          "busy_pct": 76,
+          "delivered_blocks": 668,
+          "idle_us": 244216,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 481,
+          "busy_pct": 79,
+          "delivered_blocks": 643,
+          "idle_us": 212032,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 719,
+          "busy_pct": 76,
+          "delivered_blocks": 658,
+          "idle_us": 238991,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 187,
+          "busy_pct": 77,
+          "delivered_blocks": 660,
+          "idle_us": 227285,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 66,
+          "delivered_blocks": 315,
+          "idle_us": 339321,
+          "max_gap_us": 122886
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 64,
+          "delivered_blocks": 128,
+          "idle_us": 360575,
+          "max_gap_us": 114346
+        },
+        {
+          "backlog_blocks": 229,
+          "busy_pct": 76,
+          "delivered_blocks": 667,
+          "idle_us": 244630,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 476,
+          "busy_pct": 78,
+          "delivered_blocks": 649,
+          "idle_us": 216338,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 75,
+          "delivered_blocks": 604,
+          "idle_us": 253457,
+          "max_gap_us": 123531
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 61,
+          "delivered_blocks": 128,
+          "idle_us": 390820,
+          "max_gap_us": 114310
+        },
+        {
+          "backlog_blocks": 0,
+          "busy_pct": 64,
+          "delivered_blocks": 128,
+          "idle_us": 360575,
+          "max_gap_us": 114258
+        }
+      ],
+      "service": "nfs",
+      "variant": "high"
+    }
+  ]
+}

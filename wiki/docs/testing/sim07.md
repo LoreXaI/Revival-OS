@@ -4,6 +4,8 @@
 
 Il risultato orienta la scelta delle prossime verifiche. La previsione puntuale dei tempi fallisce in due dei quattro GET fisici storici. Restano aperti il limite Samba ordinario, la gestione del carico in produzione e la conferma fisica sotto contesa. Nessuna modifica al firmware o alle priorità.
 
+**[SIM-07B](#sim-07b-quali-attese-riusciamo-a-spiegare)** approfondisce la contesa RAID, i tempi TCP e gli indicatori per SCHED-01.
+
 ## Su quali evidenze si può decidere?
 
 | Domanda | Riscontro | Impiego |
@@ -112,6 +114,83 @@ La [riduzione TCP](evidence/sim07/v1/tcp.json) aggrega le sole 14 finestre valid
 - **TX.** SACK e recupero rapido ammettono perdita, ritardo dell'originale e riordino. Sul [GET con 526 ritrasmissioni](evidence/eth06/live-92-v1/physical.json), 761.648 B danno 1.448 B medi e un RTO. Manca l'allineamento evento per evento con il massimo della READ 42. Su un [altro GET con osservatore pre-GRO](evidence/eth06/physical-94-v1/igb.json) i tre buchi appartengono alla READ 47, con chiusura in 2,681 ms. La pausa massima di 113,429 ms appartiene alla READ 30 e 101,850 ms precedono il primo dato. I recuperi osservati non spiegano quel massimo.
 
 **Ipotesi da tenere aperta per SCHED-01.** Il ritardo del core può ritardare ACK e risveglio, provocare recuperi e creare altro lavoro. Un concorrente può anche ritardare contemporaneamente servizio e TCP. La riduzione della finestra di congestione può smorzare la coda. Per distinguere le ipotesi servono precedenza sullo stesso clock e stato del socket, andamento di coda, IRQ e softirq per byte utile, intervallo prima del primo dato, ACK, DSACK, cwnd, dati pendenti e avanzamento del concorrente. Separare perturbazione e risposta dopo il ritorno alla stessa offerta. Misurare se l'eccesso di lavoro decade, persiste o cresce fra intervalli successivi. La verifica discriminante è una piccola riduzione reversibile vicino al limite effettivo, in entrambi gli ordini e a composizione costante. Richiedere più byte utili complessivi, senza scaricare il costo sull'altro servizio. Mancano queste osservazioni per stabilire esistenza, soglia e stabilità del circuito sul silicio. Nessuna nuova campagna avviata.
+
+## SIM-07B · Quali attese riusciamo a spiegare?
+
+**Nel guest basta misurare il costo del controllo RAID prima del GET per ridurre fortemente l'errore di previsione.** Sulla rete fisica si distinguono ritardi prima della risposta, trasferimenti lenti e recuperi TCP. Mancano ancora i dati per assegnare alle ritrasmissioni la causa delle pause o fissare una soglia di regolazione. SIM-07B approfondisce i risultati precedenti nello stesso laboratorio. Le valutazioni v1, compreso l'errore di 29 punti, restano invariate.
+
+### Perché il controllo RAID pesa più del previsto?
+
+In B04, a 1 MiB, il modello con risorse autonome impegnava la CPU per il 57,1% a riposo del RAID. Il guest usa già il **97,6%** durante il GET isolato. Con il controllo si aggiungono 2,172 s al GET e 2,24 s al tempo CPU globale agli estremi, di cui 1,88 s in modalità sistema. A 8 MiB le differenze sono 2,121 s, 2,215 s e 2,00 s. I tre tempi si sovrappongono. Il modello originario aggiungeva solo 174 e 190 ms al servizio. B04 suggerisce un costo aggiuntivo di circa 10–12 ms CPU per MiB di avanzamento logico, con aggiornamenti a scatti.
+
+**Prova prospettica B05.** Prima di avviare ARM926 abbiamo [congelato la regola e i criteri](https://github.com/LoreXaI/Revival-OS/blob/c90d61ee403eb75d5d254b321c5542af18c40d77/tools/kirkwood-sim/sim07b/freeze.json). Stessa zImage e stessa P4 di B04, Linux 6.12.119 su VersatilePB, 256 MiB, sorgente tmpfs senza swap, RAID1 separato. Cinque GET cifrati da 49 MiB con una READ da 1 MiB in volo. Ordine di esecuzione in tabella. I primi cinque secondi prima di ogni GET forniscono il carico di fondo o il costo del controllo isolato. Si normalizza il tempo occupato sopra il fondo per la media dei MiB letti sui due membri. Si sottrae la quota richiesta al tetto nominale dalla capacità disponibile e si confronta con il primo GET a riposo.
+
+| Tetto RAID1 | GET MiB/s | Banda residua prevista | Osservata | Errore in punti, previsione meno misura | Pausa massima |
+|---|---:|---:|---:|---:|---:|
+| Riposo iniziale | 11,28 | riferimento | 100% | — | 102 ms |
+| 8 MiB/s | 10,33 | 92,40% | 91,59% | +0,81 | 154 ms |
+| 32 MiB/s | 8,13 | 69,15% | 72,07% | −2,92 | 222 ms |
+| 16 MiB/s | 9,34 | 83,71% | 82,77% | +0,93 | 209 ms |
+| Riposo finale | 11,29 | controllo | 100,08% | — | 101 ms |
+
+L'errore assoluto medio è **1,56 punti** contro 15,45 del riferimento lineare derivato dal vecchio rapporto a 32 MiB/s. Ordine corretto, tre errori sotto cinque punti, controlli a riposo stabili, 245 READ integre e zero intervalli di almeno 500 ms. Riportando a posteriori il rapporto B05 a 32 MiB/s sui due casi B04 si ottengono errori di +2,28 e +2,69 punti. Questa seconda lettura usa esiti già noti.
+
+Il costo aggiuntivo osservato per MiB medio letto rispetto ai due riposi è 8,77–9,58 ms CPU prima dei GET e 8,74–9,25 ms durante. La concordanza sostiene l'ipotesi di contesa CPU. I contatori comprendono kernel, dispositivi virtuali e lavoro di controllo. Il [codice MD](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/md.c) regola la velocità su intervalli. Anche nella [variante ARM del laboratorio](https://github.com/LoreXaI/Revival-OS/blob/6a0f597637bbe60f0d34ebebeec8c4e6813b5df4/buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch) il tetto può essere superato per periodi brevi. Un solo avvio, un GET per tetto e ordine fisso limitano il risultato al guest. Nessuna ricalibrazione del Kirkwood.
+
+### Perché 1 MiB è più regolare?
+
+Le [dieci tracce ARM926 del turno 86](evidence/eth06/f6-86-v1/smb.json) permettono di separare la cadenza delle consegne dalla velocità media. Ogni riga riporta due GET da 49 MiB. La profondità è il massimo di READ pendenti osservato. I massimi includono il tempo fino alla prima consegna.
+
+| READ KiB | QD1, massimo ms | QD1, MiB/s | Profondità predefinita osservata | Massimo ms | MiB/s |
+|---:|---:|---:|---:|---:|---:|
+| 960 | 95 | 11,40 | 18 | 334 | 11,44 |
+| 1.024 | 106 | 11,42 | 16 | 212 | 11,73 |
+| 1.920 | 180 | 11,59 | 9 | 688 | 11,76 |
+| 2.048 | 185 | 11,67 | 8 | 645 | 11,91 |
+| 8.192 | 683 | 11,94 | 2 | 1.265 | 11,72 |
+
+A QD1 il massimo segue da vicino il volume per risposta. Per ricevere 8 MiB in totale la mediana passa da 671 a 704 ms fra READ da 8 e 1 MiB. Nel secondo caso il client riceve otto consegne. Aggiungendo una singola attesa ipotetica di 200 ms nel punto peggiore si arriva rispettivamente a 883 e 306 ms. La geometria piccola lascia più margine. Questo calcolo non misura la probabilità di perdita.
+
+Con profondità predefinita, a 8 MiB i primi sei intervalli sono 1.265, 125, 1.228, 121, 1.225 e 124 ms. A 1 MiB ogni gruppo di otto risposte copre lo stesso volume in 589–772 ms, con massimo individuale di 212 ms. La velocità complessiva è praticamente uguale. I 960 KiB perdono parte del vantaggio a profondità 18. Il limite da 1 MiB resta la scelta da qualificare sui servizi ordinari. Restano aperti client Windows, copia lunga e concorrenza reale.
+
+**Cifratura e contesa.** Nelle 12 coppie simulate si mantengono gli stessi tempi totali di preparazione, DMA e CESA e si alternano CPU e lavoro autonomo per operazione prima della trasmissione. Con 1 MiB e RX concorrente, a prezzi di base, Samba resta a 9,99 MiB/s mentre RX scende da 27,79 a 26,36 MiB/s. Nel profilo alto RX invece migliora dell'8,46% e SMB perde il 5,44%. Cambiano i punti di cessione del core. Mancano tempi sincronizzati di CESA, occupazione dei ring, completamenti TX e singole READ sul NAS. La sensibilità al calendario impedisce una scelta sul solo costo medio.
+
+### Che cosa precede il recupero TCP?
+
+**Ricezione del NAS.** Nella finestra 7 del turno 85 si osservano 15 ACK con attesa di almeno 1 ms su 512. Undici ricadono nei 44 blocchi il cui ACK finale avanza di 65.536 B, quattro negli 80 con avanzamento di 59.744 B e zero negli altri 388. Il raggruppamento usa l'ACK già emesso. Non è un segnale disponibile in anticipo. In 501 blocchi su 512 i dati originali occupano tre poll, come nei 15 più lenti. Per questi 15 il 97,45% del tempo cumulativo dalla coda all'ACK cade dopo la fine del poll che ha ricevuto la coda.
+
+Nel blocco 189 quel poll termina a +50,935 µs. La copia arriva a +3.947,170 µs e l'ACK entra nel driver a +3.992,275 µs. Il duplicato può provocare l'ACK. Non si può attribuire l'intera attesa al poll, al timer o alla CPU. Fra i 15 casi lenti una sola coppia è adiacente e nessuna dista esattamente 16 blocchi, pari a 250 ms nominali. La concentrazione circolare degli ACK al tick da 10 ms vale 0,227 contro 0,247 a 9 ms. Un singolo duplicato non consente di stabilire una periodicità.
+
+**Trasmissione del NAS.** Su 209 GET e 85 socket storici, 77 hanno anche il conteggio dei pacchetti fuori ordine al PC. In 34 compaiono sia ritrasmissioni sia fuori ordine, nei restanti 43 mancano entrambi. Solo cinque dei 27 gruppi comprendono entrambi gli stati. La coincidenza binaria sul socket è forte, ma i conteggi non sono proporzionali e un buco può risultare da perdita o ritardo. Su otto socket mancano i contatori del ricevitore. Nei cinque GET Direct120 da 1 MiB QD1 esaminati il minimo di crediti resta 8.176.
+
+- **B2, 526 ritrasmissioni.** Dei 307,429 ms della READ 42, 67,664 ms precedono l'intestazione dopo il submit e 237,460 ms riguardano il transito del frame al proxy. Mediana 9,505 ms e secondo massimo 12,677 ms. I due campioni TCP distano 6,922 s. Un timeout, RTO di 210 ms ai bordi e 11 ms di recupero successivo allo scatto sono compatibili con questa scala. Non permettono di datare il timeout o dividere le 526 ritrasmissioni in episodi.
+- **Turno 94, cattura pre-GRO.** I tre buchi da 9, 9 e 12 MSS equivalenti sono aperti insieme nella READ 47. Tredici SACK, nessun DSACK, chiusura dell'episodio in 2,681 ms. I primi due intervalli fra rilevamenti sono 567 e 1.151 µs. Nel tratto precedente da 640 a 704 KiB il massimo è 15 eventi per 100 µs, contro una mediana di 16 nelle altre 48 READ. Il tratto, scelto a posteriori, non distingue una raffica eccezionale. Il massimo applicativo cade sulla READ 30.
+
+### La coda si amplifica? Conviene ridurre l'offerta?
+
+Il modello dinamico introduce due impulsi di lavoro da 3 ms, poi mantiene la domanda per osservare la coda. In RX il ritardo può far scattare la Loss Probe. In TX il solo ritardo uniforme conserva l'ordine. Per il recupero rapido servono perdita o sorpasso. Il ritardo selettivo è un'ipotesi esplicita. Ogni recupero aggiunge lavoro al passo successivo. Si confrontano anche costo nullo, assenza di impulso, un solo segmento pendente e attenuazione dell'offerta.
+
+Nelle 130 combinazioni, al 99% di domanda e costo base, il circuito aggiunge un evento RX e uno TX nei rispettivi scenari e le code si svuotano entro un secondo. Fra i livelli provati la coda cresce ancora negli ultimi otto passi al 99,95% a costo base e al 99,9% con costo moltiplicato per otto. Questi valori dipendono dal costo ipotizzato. Nello stress TX al 99,9% l'attenuazione riduce i recuperi da 55 a 44 e favorisce SMB, ma il totale passa da 7,924 a 6,530 MiB equivalenti di lavoro CPU servito. La simulazione non misura byte consegnati dal kernel.
+
+**Nessuna soglia di guadagno aggregato dimostrata.** Riducendo di 1, 2 o 4 raffiche su 64 con sfondo fisso si ottengono 448 confronti di fase. In 320 la sola offerta ridotta era già troppo piccola per migliorare. Negli altri 128, il miglior saldo a un secondo è −0,035 MiB RX e −0,038 MiB TX. Restano aperti tagli più fini e stabilità su periodi più lunghi.
+
+### Quali segnali può riusare SCHED-01?
+
+Su 16 flussi fisici e 592 decisioni del turno 84, il rallentamento del blocco precedente da 4 MiB anticipa **16 nuovi episodi su 30 con 79 falsi allarmi**. Spostando la base iniziale di 8 MiB si passa a 4 su 25. Nelle dodici sequenze sintetiche a passi di un secondo, consegnare meno del 98% della domanda intercetta 4 inizi su 5 in salita graduale con un falso allarme. CPU almeno all'80% ne intercetta 3 con cinque falsi allarmi. Al salto improvviso entrambi mancano tutti e dieci gli inizi.
+
+Per decidere serve conoscere insieme lavoro ammesso, progresso dei due servizi, arretrato e CPU nello stesso intervallo. La domanda è nota al generatore. I soli totali di `/proc/stat`, IRQ e TCP ai bordi dell'intera custodia non localizzano l'inizio di una pausa. Nessuna politica di regolazione o nuova sonda è stata attivata.
+
+### Come replicare SIM-07B?
+
+Da `tools/kirkwood-sim` eseguire `python3 -B -m sim07b --verify`. Il [codice e i contratti](https://github.com/LoreXaI/Revival-OS/tree/6a0f597637bbe60f0d34ebebeec8c4e6813b5df4/tools/kirkwood-sim/sim07b) descrivono anche le verifiche che richiedono l'archivio privato. Il replay pubblico usa gli estratti qui collegati.
+
+- [Guest B05](evidence/sim07/v2/sim07b-arm926-b05.json) e [bilancio RAID e previsioni](evidence/sim07/v2/raid.json)
+- [Geometrie e sensibilità a DMA e CESA](evidence/sim07/v2/geometry.json)
+- [Tempi locali RX](evidence/sim07/v2/rx-clock.json) e [analisi delle fasi](evidence/sim07/v2/chronology.json)
+- [Testimone TX anonimo](evidence/sim07/v2/witness.json) ed [episodi del ricevitore](evidence/sim07/v2/episodes.json)
+- [Retroazione e riduzione delle raffiche](evidence/sim07/v2/tcp.json)
+- [Segnali fisici](evidence/sim07/v2/signals.json) e [salite graduali e improvvise](evidence/sim07/v2/ramp.json)
+- [Manifesto, provenienza e limiti](evidence/sim07/v2/manifest.json) e [inventario SHA-256](evidence/sim07/v2/SHA256SUMS.txt)
 
 ## Dove si sospende il giudizio?
 

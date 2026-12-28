@@ -1,0 +1,600 @@
+{
+  "fit": false,
+  "frozen": "fb5bd747b4ea84cafb97356817679227b6c3d9853693c7192fe206942b9a3b72",
+  "guest": "669e1d70a4d4e21f1a7d38bea86bdee1261ce09909cd9b90714172f46d95ef72",
+  "historical": {
+    "comparison": {
+      "1": {
+        "apparent_extra_busy_s_per_mib": 0.01,
+        "delta_busy_s": 2.24,
+        "delta_s": 2.1717627860000004,
+        "delta_system_per_delta_busy": 0.8392857142857142,
+        "delta_system_s": 1.88,
+        "delta_ticks": [
+          31,
+          0,
+          188,
+          -7,
+          0,
+          0,
+          5,
+          0
+        ],
+        "original_model": {
+          "check_busy_pct": 61.673,
+          "check_mib_s": 58.2139,
+          "extra_other_s": 0.000464,
+          "extra_run_queue_s": 0.17318,
+          "extra_s": 0.173644,
+          "idle_busy_pct": 57.097,
+          "md_cpu_s": 0.27538
+        },
+        "outstanding_delta_s": 2.171814523,
+        "retrospective_only": {
+          "B05_at_32": 0.6914967897799053,
+          "actual": 0.668741058121334,
+          "error": 0.022755731658571254
+        }
+      },
+      "8": {
+        "apparent_extra_busy_s_per_mib": 0.011536458333333333,
+        "delta_busy_s": 2.215,
+        "delta_s": 2.1208227614999995,
+        "delta_system_per_delta_busy": 0.9029345372460498,
+        "delta_system_s": 2.0,
+        "delta_ticks": [
+          28.5,
+          0,
+          200,
+          -4,
+          -0.5,
+          0,
+          -7,
+          0
+        ],
+        "original_model": {
+          "check_busy_pct": 61.571,
+          "check_mib_s": 55.2891,
+          "extra_other_s": 0.008856,
+          "extra_run_queue_s": 0.180958,
+          "extra_s": 0.189814,
+          "idle_busy_pct": 57.54,
+          "md_cpu_s": 0.259644
+        },
+        "outstanding_delta_s": 2.1204257765,
+        "retrospective_only": {
+          "B05_at_32": 0.6914967897799053,
+          "actual": 0.6645621158838011,
+          "error": 0.026934673896104155
+        }
+      }
+    },
+    "controls": [
+      {
+        "cap": 8,
+        "cpu": {
+          "busy_pct": 98.26086956521739,
+          "busy_s": 4.52,
+          "duration_s": 4.6,
+          "ticks": [
+            272,
+            0,
+            155,
+            7,
+            1,
+            0,
+            25,
+            0
+          ]
+        },
+        "elapsed_s": 4.255386645,
+        "md_mib": 0.0,
+        "parts_ns": {
+          "recv_to_sink": 11787722,
+          "submit_to_recv": 4236695191,
+          "tail": 13271,
+          "to_submit": 6890461
+        },
+        "state": "idle"
+      },
+      {
+        "cap": 1,
+        "cpu": {
+          "busy_pct": 97.62419006479482,
+          "busy_s": 4.52,
+          "duration_s": 4.63,
+          "ticks": [
+            268,
+            0,
+            162,
+            11,
+            0,
+            0,
+            22,
+            0
+          ]
+        },
+        "elapsed_s": 4.384325251,
+        "md_mib": 0.0,
+        "parts_ns": {
+          "recv_to_sink": 13468980,
+          "submit_to_recv": 4360975104,
+          "tail": 139832,
+          "to_submit": 9741335
+        },
+        "state": "idle"
+      },
+      {
+        "cap": 1,
+        "cpu": {
+          "busy_pct": 99.41176470588235,
+          "busy_s": 6.76,
+          "duration_s": 6.8,
+          "ticks": [
+            299,
+            0,
+            350,
+            4,
+            0,
+            0,
+            27,
+            0
+          ]
+        },
+        "elapsed_s": 6.556088037,
+        "md_mib": 224.0,
+        "parts_ns": {
+          "recv_to_sink": 13878328,
+          "submit_to_recv": 6532789627,
+          "tail": 148791,
+          "to_submit": 9271291
+        },
+        "state": "check"
+      },
+      {
+        "cap": 8,
+        "cpu": {
+          "busy_pct": 99.2503748125937,
+          "busy_s": 6.62,
+          "duration_s": 6.67,
+          "ticks": [
+            296,
+            0,
+            346,
+            5,
+            0,
+            0,
+            20,
+            0
+          ]
+        },
+        "elapsed_s": 6.324449863,
+        "md_mib": 192.0,
+        "parts_ns": {
+          "recv_to_sink": 12764445,
+          "submit_to_recv": 6306035980,
+          "tail": 14020,
+          "to_submit": 5635418
+        },
+        "state": "check"
+      },
+      {
+        "cap": 8,
+        "cpu": {
+          "busy_pct": 97.5,
+          "busy_s": 4.29,
+          "duration_s": 4.4,
+          "ticks": [
+            263,
+            0,
+            137,
+            11,
+            0,
+            0,
+            29,
+            0
+          ]
+        },
+        "elapsed_s": 4.151867558,
+        "md_mib": 0.0,
+        "parts_ns": {
+          "recv_to_sink": 11115115,
+          "submit_to_recv": 4134525216,
+          "tail": 13990,
+          "to_submit": 6213237
+        },
+        "state": "idle"
+      }
+    ],
+    "fit": false
+  },
+  "schema": "sim07b-raid-v1",
+  "validation": {
+    "baseline_mae": 0.15450196798992652,
+    "continuity": true,
+    "mae": 0.015567109124731618,
+    "passed": true,
+    "rows": [
+      {
+        "cap": null,
+        "estimate": null,
+        "get": {
+          "cpu": {
+            "busy_pct": 97.63948497854076,
+            "busy_s": 4.55,
+            "duration_s": 4.66,
+            "ticks": [
+              273,
+              0,
+              153,
+              11,
+              0,
+              0,
+              29,
+              0
+            ]
+          },
+          "guest_s": 4.66,
+          "pc_range_s": [
+            4.571027393,
+            4.720855712
+          ],
+          "read_mib": [
+            0.0,
+            0.0
+          ]
+        },
+        "lead": {
+          "cpu": {
+            "busy_pct": 4.222648752399227,
+            "busy_s": 0.22,
+            "duration_s": 5.21,
+            "ticks": [
+              2,
+              0,
+              20,
+              498,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "guest_s": 5.210000000000001,
+          "pc_range_s": [
+            5.151636152,
+            5.270260406
+          ],
+          "read_mib": [
+            0.0,
+            0.0
+          ]
+        },
+        "max_gap_ms": 102.017491,
+        "pauses": 0,
+        "rate": 11.278389140584325
+      },
+      {
+        "audit": {
+          "get": {
+            "delta_busy_s_per_mean_member_mib": 0.009252761533463294,
+            "mean_member_mib_s": 9.580428286852584
+          },
+          "lead": {
+            "delta_busy_s_per_mean_member_mib": 0.008768768768768769,
+            "mean_member_mib_s": 7.958891013384326
+          }
+        },
+        "cap": 8,
+        "estimate": {
+          "background": 0.04222648752399227,
+          "cpu_s_per_mib": 0.009098695624607335,
+          "net_busy_s": 0.3787332053742803,
+          "ratio": 0.9240012758249231,
+          "solo_mib": 41.625,
+          "standalone_ratio": 0.9245360950909453
+        },
+        "get": {
+          "cpu": {
+            "busy_pct": 98.40954274353876,
+            "busy_s": 4.95,
+            "duration_s": 5.03,
+            "ticks": [
+              267,
+              0,
+              208,
+              7,
+              1,
+              0,
+              20,
+              0
+            ]
+          },
+          "guest_s": 5.020000000000003,
+          "pc_range_s": [
+            4.866078581,
+            5.083896646
+          ],
+          "read_mib": [
+            48.0625,
+            48.125
+          ]
+        },
+        "lead": {
+          "cpu": {
+            "busy_pct": 11.45038167938931,
+            "busy_s": 0.6,
+            "duration_s": 5.24,
+            "ticks": [
+              6,
+              0,
+              54,
+              464,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "guest_s": 5.229999999999997,
+          "pc_range_s": [
+            5.178254778,
+            5.296395526
+          ],
+          "read_mib": [
+            41.625,
+            41.625
+          ]
+        },
+        "max_gap_ms": 153.501516,
+        "pauses": 0,
+        "rate": 10.329393286817558,
+        "score": {
+          "actual": 0.9158571457379595,
+          "alternate_idle": 0.9154776514953162,
+          "baseline": 0.9896860949620382,
+          "baseline_error": 0.07382894922407868,
+          "error": 0.008144130086963575,
+          "expected": 0.9240012758249231,
+          "last_idle": 0.9150984716166135
+        }
+      },
+      {
+        "audit": {
+          "get": {
+            "delta_busy_s_per_mean_member_mib": 0.00873577360812058,
+            "mean_member_mib_s": 32.20087163232962
+          },
+          "lead": {
+            "delta_busy_s_per_mean_member_mib": 0.009202072538860104,
+            "mean_member_mib_s": 33.445009242144195
+          }
+        },
+        "cap": 32,
+        "estimate": {
+          "background": 0.04222648752399227,
+          "cpu_s_per_mib": 0.009233631351957011,
+          "net_busy_s": 1.6707101727447218,
+          "ratio": 0.6914967897799053,
+          "solo_mib": 180.9375,
+          "standalone_ratio": 0.6787534553453131
+        },
+        "get": {
+          "cpu": {
+            "busy_pct": 99.84101748807632,
+            "busy_s": 6.28,
+            "duration_s": 6.29,
+            "ticks": [
+              288,
+              0,
+              313,
+              1,
+              0,
+              0,
+              27,
+              0
+            ]
+          },
+          "guest_s": 6.310000000000002,
+          "pc_range_s": [
+            6.219126878,
+            6.445099018
+          ],
+          "read_mib": [
+            203.1875,
+            203.1875
+          ]
+        },
+        "lead": {
+          "cpu": {
+            "busy_pct": 34.99079189686925,
+            "busy_s": 1.9,
+            "duration_s": 5.43,
+            "ticks": [
+              5,
+              0,
+              185,
+              351,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "guest_s": 5.409999999999997,
+          "pc_range_s": [
+            5.275169491,
+            5.4819017
+          ],
+          "read_mib": [
+            180.9375,
+            180.9375
+          ]
+        },
+        "max_gap_ms": 222.043829,
+        "pauses": 0,
+        "rate": 8.12840877584861,
+        "score": {
+          "actual": 0.7207065365921116,
+          "alternate_idle": 0.7204079048867797,
+          "baseline": 0.9587443798481529,
+          "baseline_error": 0.23803784325604127,
+          "error": -0.02920974681220634,
+          "expected": 0.6914967897799053,
+          "last_idle": 0.7201095205607995
+        }
+      },
+      {
+        "audit": {
+          "get": {
+            "delta_busy_s_per_mean_member_mib": 0.009150326797385621,
+            "mean_member_mib_s": 17.545871559633017
+          },
+          "lead": {
+            "delta_busy_s_per_mean_member_mib": 0.009582689335394128,
+            "mean_member_mib_s": 15.463671128107105
+          }
+        },
+        "cap": 16,
+        "estimate": {
+          "background": 0.04222648752399227,
+          "cpu_s_per_mib": 0.009752497129821085,
+          "net_busy_s": 0.7887332053742803,
+          "ratio": 0.8370805289094417,
+          "solo_mib": 80.875,
+          "standalone_ratio": 0.8428421728954092
+        },
+        "get": {
+          "cpu": {
+            "busy_pct": 98.71559633027522,
+            "busy_s": 5.38,
+            "duration_s": 5.45,
+            "ticks": [
+              276,
+              0,
+              233,
+              7,
+              0,
+              0,
+              29,
+              0
+            ]
+          },
+          "guest_s": 5.450000000000003,
+          "pc_range_s": [
+            5.368951355,
+            5.503717716
+          ],
+          "read_mib": [
+            95.625,
+            95.625
+          ]
+        },
+        "lead": {
+          "cpu": {
+            "busy_pct": 19.274809160305338,
+            "busy_s": 1.01,
+            "duration_s": 5.24,
+            "ticks": [
+              5,
+              0,
+              96,
+              423,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "guest_s": 5.22999999999999,
+          "pc_range_s": [
+            5.181077221,
+            5.298915116
+          ],
+          "read_mib": [
+            80.875,
+            80.875
+          ]
+        },
+        "max_gap_ms": 209.049854,
+        "pauses": 0,
+        "rate": 9.33549576311716,
+        "score": {
+          "actual": 0.8277330784344168,
+          "alternate_idle": 0.8273900992491007,
+          "baseline": 0.9793721899240764,
+          "baseline_error": 0.15163911148965958,
+          "error": 0.009347450475024943,
+          "expected": 0.8370805289094417,
+          "last_idle": 0.827047404179526
+        }
+      },
+      {
+        "cap": null,
+        "estimate": null,
+        "get": {
+          "cpu": {
+            "busy_pct": 98.23788546255507,
+            "busy_s": 4.46,
+            "duration_s": 4.54,
+            "ticks": [
+              259,
+              0,
+              162,
+              8,
+              0,
+              0,
+              25,
+              0
+            ]
+          },
+          "guest_s": 4.539999999999992,
+          "pc_range_s": [
+            4.462565127,
+            4.598898554
+          ],
+          "read_mib": [
+            0.0,
+            0.0
+          ]
+        },
+        "lead": {
+          "cpu": {
+            "busy_pct": 4.780114722753348,
+            "busy_s": 0.25,
+            "duration_s": 5.23,
+            "ticks": [
+              6,
+              0,
+              19,
+              497,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "guest_s": 5.230000000000018,
+          "pc_range_s": [
+            5.171957094,
+            5.304882406
+          ],
+          "read_mib": [
+            0.0,
+            0.0
+          ]
+        },
+        "max_gap_ms": 101.475795,
+        "pauses": 0,
+        "rate": 11.287739633713567
+      }
+    ],
+    "tests": {
+      "beat_linear": true,
+      "busy_idle": true,
+      "errors": true,
+      "order": true,
+      "stable_idle": true
+    }
+  }
+}

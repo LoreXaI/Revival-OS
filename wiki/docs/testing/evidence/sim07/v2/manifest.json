@@ -1,0 +1,239 @@
+{
+  "attachments": {
+    "chronology.json": "17826aefc12c5d978e03f21eee4d0ce86f27af72de9dfaf5eeea292e36b48bd1",
+    "episodes.json": "e368f2a608b57996c23eb263eb18fd322763c97e16a9a0dcee234af0f55892ff",
+    "geometry.json": "88ba32a19d6dc125a8f1f78e80a49f794eb1010bdd4a550ad875abba4387220f",
+    "raid.json": "783192c08b13872e24382aa09547e28c8396acc8e75e9f83f90ec1533634205b",
+    "ramp.json": "95df4ff92548a27d140ad0f1db5bdeb00a1720c921f02a0182a379a2457f5391",
+    "rx-clock.json": "209dae8236dfdaee0a38a4c5b3f5d24de9ff236d990c5d4fd139b5db741c9f86",
+    "signals.json": "5cdabbaeea4e80d9276547187a091cb9e6292bf791d73eefad7a202699e1874c",
+    "sim07b-arm926-b05.json": "669e1d70a4d4e21f1a7d38bea86bdee1261ce09909cd9b90714172f46d95ef72",
+    "tcp.json": "fa51c990ea990f52c89dc8f6a4ae9b175762b3a14646188082d5c07c4ea64790",
+    "witness.json": "754bc197ed3c4f38fd7c807f1fb584b56eca8873f9413af00d55f247c411461a"
+  },
+  "branch": "experimental/kirkwood-sim",
+  "campaign": "SIM-07B",
+  "code_commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+  "conditions": {
+    "guest": "One ARM926 VersatilePB P4 Linux 6.12.119 256 MiB boot, encrypted 49 MiB GET from tmpfs without swap, QD1 READ 1 MiB. Separate RAID1 check 0/8192/32768/16384/0 KiB/s, 0 indicates idle. Conditional forecasts from MD alone.",
+    "history": "Existing ETH-06 archival evidence only. No NAS. RX observer NAS 85, TX observer PC 94 and endpoint deltas 92 on distinct acquisitions. Control 86 is virtual.",
+    "simulation": "SIM-05 single core and a separate TCP fluid queue. Hypothetical costs. No blind evaluation other than prospective guest B05 protocol.",
+    "units": "MiB=1048576 bytes. Time in suffix units. Per guest CPU tick 10 ms, sectors 512 B. Relative monotonic clocks per run. Fractions for scores, percentage points after scaling differences by 100."
+  },
+  "firmware_change": false,
+  "fit_allowed": false,
+  "forecast_commit": "c90d61ee403eb75d5d254b321c5542af18c40d77",
+  "legacy": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+  "limits": [
+    "No production thresholds, driver attribution, per-packet chronology of B2 or calibrated CESA cost.",
+    "Private guest images, full identities, raw socket and pre-GRO records retained outside Git. Only anonymized extracts. No hardware repeat.",
+    "Counterfactual TCP service in equivalent bytes is not application throughput. No tuning on this cluster or on historical validation."
+  ],
+  "private_receipts": {
+    "b05_inventory": "39755d4752902ad0d18a57fc426fa0b6f2be8cba3f6abecb940b6a8e302ae18e",
+    "driver85": "65ccd2cbd5bde7b9ae17bfcb160a3482a218e1ab2769b0f8648091bee2a9726b",
+    "eth06_85_inventory": "e6abe8a8e5d4066229c29f51fe2a4c84684a1e082331f86b7579f1aeb111d212",
+    "kernel_build": {
+      ".config": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+      "arch/arm/boot/zImage": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+      "source/drivers/md/md.c": "a35c725362a78ab10d8df88ec8b8823107c49895931f9a8905f97bde1112ced1",
+      "source/drivers/md/raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00"
+    }
+  },
+  "reproduce": [
+    "cd tools/kirkwood-sim",
+    "python3 -B -m unittest discover",
+    "python3 -B runner.py validate examples/sample",
+    "python3 -B -m sim07b --verify",
+    "python3 -B -m sim07 --verify --jobs 4"
+  ],
+  "sources": [
+    {
+      "commit": "c90d61ee403eb75d5d254b321c5542af18c40d77",
+      "path": "tools/kirkwood-sim/sim07b/forecast.py",
+      "sha256": "c877a3e7e07517f8a872d58cbea65dc24eb564dd3e59180b411eab05b041cd54"
+    },
+    {
+      "commit": "c90d61ee403eb75d5d254b321c5542af18c40d77",
+      "path": "tools/kirkwood-sim/sim07b/freeze.json",
+      "sha256": "fb5bd747b4ea84cafb97356817679227b6c3d9853693c7192fe206942b9a3b72"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/__main__.py",
+      "sha256": "cad728260ce1d85e9b6fcdc9231f446cf75711aae6bdd63d765a2dc8af331e21"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/chronology.py",
+      "sha256": "27e9d360a22ad57e2eefe68871aa9df6fadb47ee57b5cc6deb79a79dc29e9fcb"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/episodes.py",
+      "sha256": "411f9189728b3be2a3ab3947433a022ee35d7191cd2d207c7b1437035cc5c8ac"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/geometry.py",
+      "sha256": "dfc16136c2adbbb9a084b33262489d394d389c10413da2ecf58cbcd6205c9191"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/guest/reduce.py",
+      "sha256": "8f27f0ffb1d8f984fdd68e6729e6213876b8169aad97e376d2d088749b41832f"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/guest/runner.py",
+      "sha256": "6d5a407013129ee151cb58a8853475812db51aac3b85d8ef0f23bff63f2c2d6e"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/guest/verify.py",
+      "sha256": "39c94901d6bb2d52fde4ca33d774f5af0d50e503a3b64aa579b1ccb3266896f9"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/raid.py",
+      "sha256": "326af91bbe17a3fdaaeb8e7fb63c96ec7747bffb7cdaa5bcc05c85fb9170524d"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/ramp.py",
+      "sha256": "ecf0fc686e1b336be4674f2ce69ab93281b015d570271134ce296e62f0689866"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/signals.py",
+      "sha256": "db5c22ed077db26cf94740203cd68fdc4dc7a595dab856953668866cf54239df"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/tcp.py",
+      "sha256": "c4695e417dbaf65f2f23c0859ca33b6b7cf6c92935dae1846d2942f54b140797"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/test_analysis.py",
+      "sha256": "672c11b8565bb6fa2d3d2c92edb435e386221db99ad221015917afecaf41b418"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/test_episodes.py",
+      "sha256": "305f208815dbfc0614d45017e1737b0cdb51703884bab66a6e8195d44273bdea"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/test_signals.py",
+      "sha256": "24487608e335c67877d86c2f8f10cf7b1dcd00c6f64e610befacd98614d5086b"
+    },
+    {
+      "commit": "6a0f597637bbe60f0d34ebebeec8c4e6813b5df4",
+      "path": "tools/kirkwood-sim/sim07b/test_tcp.py",
+      "sha256": "58710cb266bceb1e2fd35543917e1186bba64e56b96247d901e3160518057699"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "tools/kirkwood-sim/sim07/engine.py",
+      "sha256": "53c74f7e1a430702139fa1c7c66238b897cba87af23ba17f7daf3973a57532ad"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "tools/kirkwood-sim/sim07/network.py",
+      "sha256": "5e8ac201da9608a10c60efc72202f8008a977e521515927320aa6b3480b8669c"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "tools/kirkwood-sim/sim07/model.py",
+      "sha256": "f508670ff623eae75f3b8d109332b80232f656eaf576519dc52474b363731337"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "tools/kirkwood-sim/sim07/tcp.py",
+      "sha256": "7daa2eee4d3a1106a42d2fa15f35905508ade9d2c770719c6ea959a4b2fef224"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "tools/kirkwood-sim/sim07/check.py",
+      "sha256": "152a11f6b5f4d672aba439c99f7e57e8d4bd4b68370f0bc6445a99d4c7a1d6b1"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "tools/kirkwood-sim/sim07/guest/b04/reduce.py",
+      "sha256": "f52f01e04206752d242419dae0cb391f4e04d34003211a867d60741a17fb3392"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "tools/kirkwood-sim/sim07/guest/b04/runner.py",
+      "sha256": "fc2e253e4972129c6efe5035dafd0cf37d075a756a5e3d04e6211f1f96ac1656"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/sim07/v1/predictions.json",
+      "sha256": "3e6deda3e181142c95801e6f3e5f508fef39faf4a724eb993dde8d2d598f0885"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/sim07/v1/sim07-arm926-b04.json",
+      "sha256": "fb0dce4c351c6f8d519481ad478a9bbd8a3ebe5194f76efa93fa56d90aaaeaa4"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/eth06/t0-85-v1/ack.json",
+      "sha256": "b910c3ffe88e2cd72123381ffa101c1b39caa7bea8fc2081f427ca1a2c11067b"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/eth06/f6-86-v1/smb.json",
+      "sha256": "4a8f17211c91fdadbf1a0acf01707d7eb59d741ba957cfc2409e44cc50a5f3cb"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/eth06/live-92-v1/history.json",
+      "sha256": "b0112d2966b92a9345865efab7bacc9fc1248b80df55faae64e8517274c686da"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/eth06/live-92-v1/physical.json",
+      "sha256": "f7f065c93b8b6a8dbe2ff56ee8db6322b18c49e921edda8b70bd37c1200dde99"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/eth06/physical-94-v1/igb.json",
+      "sha256": "1d6078c34372a316a8518cdf15fe6ec0ed127a357fdd3626c2422f06855e22d4"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/eth06/turn84-v1/ladder-84.json",
+      "sha256": "45704c76773927c118bddf9e17c1f91b4031a8c198f2411ee5435bb61c3d639f"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/eth06/turn84-v1/plateau-84a.json",
+      "sha256": "8c4850469e741d21153e5bb8f485e41840cfc709a7f7664f181730ec1e6bf065"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "wiki/docs/testing/evidence/eth06/f6-86-v1/ack-counters.json",
+      "sha256": "d4e98ac136c900f74f0f31175e5f537906148fe3b7007990a5ea754e27a53dd9"
+    },
+    {
+      "commit": "43987b6a66d3cd7f37e3bfd64b411ac444066b61",
+      "path": "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch",
+      "sha256": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28"
+    },
+    {
+      "commit": "6e617046795c67d2855106d51abc57a8c45a60d4",
+      "path": "wiki/docs/testing/metodo-laboratorio.md",
+      "sha256": "5a8d7647ed33bff0087ba1bfa589852d9dbbb6d4e2857169fc2c59854e73724f"
+    }
+  ],
+  "topic": "sim07",
+  "version": "v2"
+}
