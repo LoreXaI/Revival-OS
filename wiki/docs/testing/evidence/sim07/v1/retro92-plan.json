@@ -1,0 +1,87 @@
+{
+  "ancestry": "ABBA sullo stesso avvio, nessuna indipendenza fra le quattro sessioni",
+  "decoder_sha256": "f89984dd992d12bb5bb9bdc81608b270b8bfec2fce11266f8107d3890656519f",
+  "limits": [
+    "I grezzi e gli esiti delle pause sono storici. Le nuove misure sono derivabili dai grezzi.",
+    "La trasformazione può essere congelata prima della riduzione, ma il lotto non è una validazione fisica nuova.",
+    "Una coppia di intervalli per GET misura regolarità di consegna al sink del client, inclusi ritardi precedenti."
+  ],
+  "measure": {
+    "contrast": "secondo intervallo meno primo alla stessa dose di 16 MiB",
+    "delivery": "end_ns del sink che porta i byte cumulativi esattamente alla soglia",
+    "equal_intervals_mib": [
+      [
+        16,
+        32
+      ],
+      [
+        32,
+        48
+      ]
+    ],
+    "milestones_mib": [
+      16,
+      24,
+      32,
+      40,
+      48
+    ],
+    "origin": "inizio evento begin sul clock monotono del client",
+    "resolution": "soglie allineate a entrambi i READ, senza interpolazione",
+    "unit": "ns"
+  },
+  "not_for_fit": true,
+  "runner_sha256": "fef467e9ca3c79f5f5534d8779df49585397e6157c28b3a9920e389405d7bedc",
+  "schema": "sim07-retro92-v1",
+  "scope": "Derivazione storica da quattro GET D Direct120 QD1 già osservati",
+  "windows": [
+    {
+      "archive": "f6-p4-app",
+      "id": "a8",
+      "input_sha256": {
+        "get.csv": "9b1e10fb7110aed2668b46c3dd7bc505622bc471507158365788298ee30801d1",
+        "projection.json": "3bec769edd552910d8d8e9c43d52f24a6dbe3edd0b93095b0bb7890436187918",
+        "read-tree.csv": "6058b9c4bbf645d6073e87861e2ae3d2e19277f3388a956108f3cfb10ce9dc50",
+        "result.json": "b2d3f5910e09b2d70003b0ec0eb56376e15fc7f0b53a6038c2e0fbeda08f3171"
+      },
+      "manifest_sha256": "dfbb6e875f600e5545bda9f0a81633c3f6f5877dcff5d92760434ef3173da7f2",
+      "read_mib": 8
+    },
+    {
+      "archive": "f6-p4-app-r3",
+      "id": "b1-r3",
+      "input_sha256": {
+        "get.csv": "18c3e73f1c7550e78155d0718b0ebc3715c58774ab4c188e3d84a8f6c0a16a4b",
+        "projection.json": "37b69ae79ec8f14764b976cc665dc26676bf56460f482233ac8927c79cf57e10",
+        "read-tree.csv": "0b7a487137947fac8930be560adbd2737338a3b5cea7d294f14ce7269394cd8b",
+        "result.json": "86eff1fa9438ceb65512504dac57ca5cffd6977a726ad122eeb1ec8c3a319529"
+      },
+      "manifest_sha256": "0638af6134de17290671b52caec57356c9d81ffd6270d933e50657c0a316e5cf",
+      "read_mib": 1
+    },
+    {
+      "archive": "f6-p4-app-r3",
+      "id": "b2",
+      "input_sha256": {
+        "get.csv": "c8623393dc685725c8dd6e2a6e4b3ecca2a333f49a7010dbcc5ab2c1d5382583",
+        "projection.json": "05b177de21e8d3759b689bb1c1c09d39191d11f490b5d99652d1b93ece9525c1",
+        "read-tree.csv": "f612b3af45cd67ac1420388ba8ece1916f652e85f5ea75e3a6f1c0704da2b954",
+        "result.json": "946eb4641a308e4d7d6c65f28d7da207bc48ec58b7cb00ecd233f2e08a6457c1"
+      },
+      "manifest_sha256": "c7ae37d74d93a36f2bd904e42b6a23be1bf9661a161395a936fad9e2ede050f6",
+      "read_mib": 1
+    },
+    {
+      "archive": "f6-p4-app-r3",
+      "id": "a2",
+      "input_sha256": {
+        "get.csv": "c3baecd07bcc57637b22261a1bfaa43a4b74aa2b930dfe846a77ff8888bb58f4",
+        "projection.json": "23d7a514a98e81661ab14ae06a678842f5578c730322b32f52197506a80a944d",
+        "read-tree.csv": "ea8dc6c92c9d998e4ceabc92b236198577f5e6b6d731454b3600b0bbc79f2f14",
+        "result.json": "204184f3140b2d98f567f6d95315f97dd9b9047c21d98fb92ac7ad1c42384481"
+      },
+      "manifest_sha256": "a57801074cf2d0a7796fe111581a0b3f097eee78a8bab0b13c90cc74f40c9629",
+      "read_mib": 8
+    }
+  ]
+}

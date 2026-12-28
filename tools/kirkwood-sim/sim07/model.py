@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """One core, closed-loop requests, several independent clocks. Time in us."""
+from bisect import bisect_right
 from collections import Counter
 from dataclasses import dataclass, asdict
 from functools import lru_cache
@@ -93,7 +94,6 @@ def simulate(c, detail=False):
     total = c.mib*MIB
     cold = c.wake_us if disk['controller'] else 0
     marks = []
-    first = {}
 
     def periodic(label, duration, period, start):
         if duration:
@@ -107,9 +107,9 @@ def simulate(c, detail=False):
         batch = PROFILE[service][0]
         size = min(batch, total-data[key]) if key == 'primary' else batch
         net = COST(service, size, port, variant=c.variant, ack_every=c.ack_every)
-        first.setdefault(key, clock.now)
         extra = c.recovery_us if key == 'primary' and data[key] < total/2 <= data[key]+size else 0
-        delay = max(0, cold-clock.now) if net.direction == 'tx' else 0
+        block = disk['read'] if service not in ('rx', 'tx') else DISK('ram')['read']
+        delay = max(0, cold-clock.now) if block['member_mib'] else 0
 
         def done():
             data[key] += size
@@ -124,7 +124,7 @@ def simulate(c, detail=False):
             release = round(1e6*data[key]/MIB/c.rate) if key == 'rival' and c.rate else 0
             clock.later(max(0, release-clock.now), key, lambda: transfer(key))
 
-        clock.launch(key, stages(c, net, disk['read'], size, extra, delay), done)
+        clock.launch(key, stages(c, net, block, size, extra, delay), done)
 
     def md():
         def retire():
@@ -150,7 +150,9 @@ def simulate(c, detail=False):
                   completed=counters, switches=sum(x != y for x,y in zip(marks,marks[1:])))
     for k, times in sinks.items():
         gaps = [b-a for a,b in zip([0]+times,times)]
-        report[k] = dict(deliveries=len(times), bytes=data[k], MiB_s=round(1e6*data[k]/MIB/t,4),
+        unit = MIB if k == 'md' else PROFILE[streams[k][0]][0]
+        progress = min(data[k], bisect_right(times, 2000000)*unit) if t >= 2000000 else None
+        report[k] = dict(deliveries=len(times), bytes=data[k], bytes_at_2s=progress, MiB_s=round(1e6*data[k]/MIB/t,4),
                          first_us=times[0] if times else None, tail_unfinished_us=t-times[-1] if times else t,
                          max_gap_us=max(gaps,default=None), pauses_ge500ms=sum(v>=500000 for v in gaps))
     if detail:

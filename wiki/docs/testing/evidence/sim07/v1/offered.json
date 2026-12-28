@@ -1,0 +1,6075 @@
+{
+  "assumptions": "GE0 SMB 1 MiB QD1 plus GE1. No loss or congestion loop.",
+  "clocks_s": [
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      0,
+      5
+    ]
+  ],
+  "posthoc_nfs_high": [
+    {
+      "cap": 40,
+      "windows": [
+        {
+          "end_s": 5,
+          "nfs_B": 209059840,
+          "smb_B": 44040192
+        },
+        {
+          "end_s": 6,
+          "nfs_B": 251133952,
+          "smb_B": 52428800
+        },
+        {
+          "end_s": 10,
+          "nfs_B": 418709504,
+          "smb_B": 88080384
+        },
+        {
+          "end_s": 20,
+          "nfs_B": 838402048,
+          "smb_B": 177209344
+        },
+        {
+          "end_s": 30,
+          "nfs_B": 1257963520,
+          "smb_B": 265289728
+        },
+        {
+          "end_s": 40,
+          "nfs_B": 1676804096,
+          "smb_B": 354418688
+        }
+      ]
+    },
+    {
+      "cap": 41,
+      "windows": [
+        {
+          "end_s": 5,
+          "nfs_B": 214827008,
+          "smb_B": 44040192
+        },
+        {
+          "end_s": 6,
+          "nfs_B": 256704512,
+          "smb_B": 52428800
+        },
+        {
+          "end_s": 10,
+          "nfs_B": 429916160,
+          "smb_B": 88080384
+        },
+        {
+          "end_s": 20,
+          "nfs_B": 859373568,
+          "smb_B": 176160768
+        },
+        {
+          "end_s": 30,
+          "nfs_B": 1289027584,
+          "smb_B": 264241152
+        },
+        {
+          "end_s": 40,
+          "nfs_B": 1718681600,
+          "smb_B": 352321536
+        }
+      ]
+    },
+    {
+      "cap": 42,
+      "windows": [
+        {
+          "end_s": 5,
+          "nfs_B": 214761472,
+          "smb_B": 44040192
+        },
+        {
+          "end_s": 6,
+          "nfs_B": 256573440,
+          "smb_B": 52428800
+        },
+        {
+          "end_s": 10,
+          "nfs_B": 429588480,
+          "smb_B": 88080384
+        },
+        {
+          "end_s": 20,
+          "nfs_B": 859242496,
+          "smb_B": 176160768
+        },
+        {
+          "end_s": 30,
+          "nfs_B": 1288896512,
+          "smb_B": 264241152
+        },
+        {
+          "end_s": 40,
+          "nfs_B": 1718550528,
+          "smb_B": 352321536
+        }
+      ]
+    },
+    {
+      "cap": null,
+      "windows": [
+        {
+          "end_s": 5,
+          "nfs_B": 214761472,
+          "smb_B": 44040192
+        },
+        {
+          "end_s": 6,
+          "nfs_B": 256573440,
+          "smb_B": 52428800
+        },
+        {
+          "end_s": 10,
+          "nfs_B": 429588480,
+          "smb_B": 88080384
+        },
+        {
+          "end_s": 20,
+          "nfs_B": 859242496,
+          "smb_B": 176160768
+        },
+        {
+          "end_s": 30,
+          "nfs_B": 1288896512,
+          "smb_B": 264241152
+        },
+        {
+          "end_s": 40,
+          "nfs_B": 1718550528,
+          "smb_B": 352321536
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "cap": 2,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 12582912,
+          "smb_B": 106954752,
+          "useful_MiB_s": 19.0
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 89128960,
+          "useful_MiB_s": 19.0
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 89128960,
+          "useful_MiB_s": 19.0
+        }
+      ]
+    },
+    {
+      "cap": 8,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 50331648,
+          "smb_B": 103809024,
+          "useful_MiB_s": 24.5
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 87031808,
+          "useful_MiB_s": 24.6
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 87031808,
+          "useful_MiB_s": 24.6
+        }
+      ]
+    },
+    {
+      "cap": 12,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 75497472,
+          "smb_B": 99614720,
+          "useful_MiB_s": 27.833333333333332
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 83886080,
+          "useful_MiB_s": 28.0
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 82837504,
+          "useful_MiB_s": 27.8
+        }
+      ]
+    },
+    {
+      "cap": 16,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 100663296,
+          "smb_B": 97517568,
+          "useful_MiB_s": 31.5
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 81788928,
+          "useful_MiB_s": 31.6
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 80740352,
+          "useful_MiB_s": 31.4
+        }
+      ]
+    },
+    {
+      "cap": 18,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 113246208,
+          "smb_B": 93323264,
+          "useful_MiB_s": 32.833333333333336
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 78643200,
+          "useful_MiB_s": 33.0
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 77594624,
+          "useful_MiB_s": 32.8
+        }
+      ]
+    },
+    {
+      "cap": 20,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 125829120,
+          "smb_B": 93323264,
+          "useful_MiB_s": 34.833333333333336
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 78643200,
+          "useful_MiB_s": 35.0
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 77594624,
+          "useful_MiB_s": 34.8
+        }
+      ]
+    },
+    {
+      "cap": 21,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 132120576,
+          "smb_B": 93323264,
+          "useful_MiB_s": 35.833333333333336
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 78643200,
+          "useful_MiB_s": 36.0
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 77594624,
+          "useful_MiB_s": 35.8
+        }
+      ]
+    },
+    {
+      "cap": 22,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 138412032,
+          "smb_B": 93323264,
+          "useful_MiB_s": 36.833333333333336
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 78643200,
+          "useful_MiB_s": 37.0
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 77594624,
+          "useful_MiB_s": 36.8
+        }
+      ]
+    },
+    {
+      "cap": 23,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 144703488,
+          "smb_B": 93323264,
+          "useful_MiB_s": 37.833333333333336
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 78643200,
+          "useful_MiB_s": 38.0
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 77594624,
+          "useful_MiB_s": 37.8
+        }
+      ]
+    },
+    {
+      "cap": 24,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 150994944,
+          "smb_B": 93323264,
+          "useful_MiB_s": 38.833333333333336
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 78643200,
+          "useful_MiB_s": 39.0
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 77594624,
+          "useful_MiB_s": 38.8
+        }
+      ]
+    },
+    {
+      "cap": 25,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 157286400,
+          "smb_B": 93323264,
+          "useful_MiB_s": 39.833333333333336
+        },
+        {
+          "rival_B": 131072000,
+          "smb_B": 78643200,
+          "useful_MiB_s": 40.0
+        },
+        {
+          "rival_B": 131006464,
+          "smb_B": 77594624,
+          "useful_MiB_s": 39.7875
+        }
+      ]
+    },
+    {
+      "cap": 26,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 163512320,
+          "smb_B": 93323264,
+          "useful_MiB_s": 40.822916666666664
+        },
+        {
+          "rival_B": 136249344,
+          "smb_B": 78643200,
+          "useful_MiB_s": 40.9875
+        },
+        {
+          "rival_B": 136249344,
+          "smb_B": 77594624,
+          "useful_MiB_s": 40.7875
+        }
+      ]
+    },
+    {
+      "cap": 27,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 169803776,
+          "smb_B": 93323264,
+          "useful_MiB_s": 41.822916666666664
+        },
+        {
+          "rival_B": 141492224,
+          "smb_B": 78643200,
+          "useful_MiB_s": 41.9875
+        },
+        {
+          "rival_B": 141492224,
+          "smb_B": 77594624,
+          "useful_MiB_s": 41.7875
+        }
+      ]
+    },
+    {
+      "cap": 28,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 176095232,
+          "smb_B": 93323264,
+          "useful_MiB_s": 42.822916666666664
+        },
+        {
+          "rival_B": 146735104,
+          "smb_B": 78643200,
+          "useful_MiB_s": 42.9875
+        },
+        {
+          "rival_B": 146735104,
+          "smb_B": 77594624,
+          "useful_MiB_s": 42.7875
+        }
+      ]
+    },
+    {
+      "cap": 29,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 182321152,
+          "smb_B": 93323264,
+          "useful_MiB_s": 43.8125
+        },
+        {
+          "rival_B": 151912448,
+          "smb_B": 78643200,
+          "useful_MiB_s": 43.975
+        },
+        {
+          "rival_B": 151912448,
+          "smb_B": 77594624,
+          "useful_MiB_s": 43.775
+        }
+      ]
+    },
+    {
+      "cap": 30,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 188612608,
+          "smb_B": 93323264,
+          "useful_MiB_s": 44.8125
+        },
+        {
+          "rival_B": 157155328,
+          "smb_B": 78643200,
+          "useful_MiB_s": 44.975
+        },
+        {
+          "rival_B": 157089792,
+          "smb_B": 77594624,
+          "useful_MiB_s": 44.7625
+        }
+      ]
+    },
+    {
+      "cap": 31,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 194904064,
+          "smb_B": 93323264,
+          "useful_MiB_s": 45.8125
+        },
+        {
+          "rival_B": 162398208,
+          "smb_B": 78643200,
+          "useful_MiB_s": 45.975
+        },
+        {
+          "rival_B": 162332672,
+          "smb_B": 77594624,
+          "useful_MiB_s": 45.7625
+        }
+      ]
+    },
+    {
+      "cap": 32,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 201195520,
+          "smb_B": 93323264,
+          "useful_MiB_s": 46.8125
+        },
+        {
+          "rival_B": 167706624,
+          "smb_B": 78643200,
+          "useful_MiB_s": 46.9875
+        },
+        {
+          "rival_B": 167641088,
+          "smb_B": 77594624,
+          "useful_MiB_s": 46.775
+        }
+      ]
+    },
+    {
+      "cap": 33,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 34,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 35,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 36,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 37,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 38,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 39,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 40,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 41,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 42,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 43,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 44,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 45,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 46,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 47,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 48,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 49,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 50,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 51,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 52,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 53,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 54,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 56,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 60,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 64,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": null,
+      "service": "rx",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 205520896,
+          "smb_B": 93323264,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 171507712,
+          "smb_B": 78643200,
+          "useful_MiB_s": 47.7125
+        },
+        {
+          "rival_B": 171180032,
+          "smb_B": 77594624,
+          "useful_MiB_s": 47.45
+        }
+      ]
+    },
+    {
+      "cap": 2,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 12582912,
+          "smb_B": 74448896,
+          "useful_MiB_s": 13.833333333333334
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 62914560,
+          "useful_MiB_s": 14.0
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 61865984,
+          "useful_MiB_s": 13.8
+        }
+      ]
+    },
+    {
+      "cap": 8,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 50331648,
+          "smb_B": 70254592,
+          "useful_MiB_s": 19.166666666666668
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 58720256,
+          "useful_MiB_s": 19.2
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 58720256,
+          "useful_MiB_s": 19.2
+        }
+      ]
+    },
+    {
+      "cap": 12,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 75497472,
+          "smb_B": 67108864,
+          "useful_MiB_s": 22.666666666666668
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 56623104,
+          "useful_MiB_s": 22.8
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 55574528,
+          "useful_MiB_s": 22.6
+        }
+      ]
+    },
+    {
+      "cap": 16,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 100663296,
+          "smb_B": 62914560,
+          "useful_MiB_s": 26.0
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 52428800,
+          "useful_MiB_s": 26.0
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 52428800,
+          "useful_MiB_s": 26.0
+        }
+      ]
+    },
+    {
+      "cap": 18,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 113246208,
+          "smb_B": 61865984,
+          "useful_MiB_s": 27.833333333333332
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 52428800,
+          "useful_MiB_s": 28.0
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 51380224,
+          "useful_MiB_s": 27.8
+        }
+      ]
+    },
+    {
+      "cap": 20,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 125829120,
+          "smb_B": 61865984,
+          "useful_MiB_s": 29.833333333333332
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 30.0
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 51380224,
+          "useful_MiB_s": 29.8
+        }
+      ]
+    },
+    {
+      "cap": 21,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 132120576,
+          "smb_B": 61865984,
+          "useful_MiB_s": 30.833333333333332
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 52428800,
+          "useful_MiB_s": 31.0
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 51380224,
+          "useful_MiB_s": 30.8
+        }
+      ]
+    },
+    {
+      "cap": 22,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 138412032,
+          "smb_B": 61865984,
+          "useful_MiB_s": 31.833333333333332
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 52428800,
+          "useful_MiB_s": 32.0
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 51380224,
+          "useful_MiB_s": 31.8
+        }
+      ]
+    },
+    {
+      "cap": 23,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 144703488,
+          "smb_B": 61865984,
+          "useful_MiB_s": 32.833333333333336
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 52428800,
+          "useful_MiB_s": 33.0
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 51380224,
+          "useful_MiB_s": 32.8
+        }
+      ]
+    },
+    {
+      "cap": 24,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 150994944,
+          "smb_B": 61865984,
+          "useful_MiB_s": 33.833333333333336
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 52428800,
+          "useful_MiB_s": 34.0
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 51380224,
+          "useful_MiB_s": 33.8
+        }
+      ]
+    },
+    {
+      "cap": 25,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 157286400,
+          "smb_B": 61865984,
+          "useful_MiB_s": 34.833333333333336
+        },
+        {
+          "rival_B": 131072000,
+          "smb_B": 52428800,
+          "useful_MiB_s": 35.0
+        },
+        {
+          "rival_B": 131072000,
+          "smb_B": 51380224,
+          "useful_MiB_s": 34.8
+        }
+      ]
+    },
+    {
+      "cap": 26,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 163577856,
+          "smb_B": 61865984,
+          "useful_MiB_s": 35.833333333333336
+        },
+        {
+          "rival_B": 136314880,
+          "smb_B": 52428800,
+          "useful_MiB_s": 36.0
+        },
+        {
+          "rival_B": 136314880,
+          "smb_B": 51380224,
+          "useful_MiB_s": 35.8
+        }
+      ]
+    },
+    {
+      "cap": 27,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 169869312,
+          "smb_B": 61865984,
+          "useful_MiB_s": 36.833333333333336
+        },
+        {
+          "rival_B": 141557760,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.0
+        },
+        {
+          "rival_B": 141557760,
+          "smb_B": 51380224,
+          "useful_MiB_s": 36.8
+        }
+      ]
+    },
+    {
+      "cap": 28,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 29,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 30,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 31,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 32,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 33,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 34,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 35,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 36,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 37,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 38,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 39,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 40,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 41,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 42,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 43,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 44,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 45,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 46,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 47,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 48,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 49,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 50,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 51,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 52,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 53,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 54,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 56,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 60,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 64,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": null,
+      "service": "rx",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 174915584,
+          "smb_B": 61865984,
+          "useful_MiB_s": 37.635416666666664
+        },
+        {
+          "rival_B": 145817600,
+          "smb_B": 52428800,
+          "useful_MiB_s": 37.8125
+        },
+        {
+          "rival_B": 145752064,
+          "smb_B": 51380224,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 2,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 12582912,
+          "smb_B": 58720256,
+          "useful_MiB_s": 11.333333333333334
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 49283072,
+          "useful_MiB_s": 11.4
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 48234496,
+          "useful_MiB_s": 11.2
+        }
+      ]
+    },
+    {
+      "cap": 8,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 50331648,
+          "smb_B": 53477376,
+          "useful_MiB_s": 16.5
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 45088768,
+          "useful_MiB_s": 16.6
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 45088768,
+          "useful_MiB_s": 16.6
+        }
+      ]
+    },
+    {
+      "cap": 12,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 75497472,
+          "smb_B": 50331648,
+          "useful_MiB_s": 20.0
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 41943040,
+          "useful_MiB_s": 20.0
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 41943040,
+          "useful_MiB_s": 20.0
+        }
+      ]
+    },
+    {
+      "cap": 16,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 100663296,
+          "smb_B": 47185920,
+          "useful_MiB_s": 23.5
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 39845888,
+          "useful_MiB_s": 23.6
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 38797312,
+          "useful_MiB_s": 23.4
+        }
+      ]
+    },
+    {
+      "cap": 18,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 113246208,
+          "smb_B": 45088768,
+          "useful_MiB_s": 25.166666666666668
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 37748736,
+          "useful_MiB_s": 25.2
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 37748736,
+          "useful_MiB_s": 25.2
+        }
+      ]
+    },
+    {
+      "cap": 20,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 125763584,
+          "smb_B": 45088768,
+          "useful_MiB_s": 27.15625
+        },
+        {
+          "rival_B": 104792064,
+          "smb_B": 37748736,
+          "useful_MiB_s": 27.1875
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 37748736,
+          "useful_MiB_s": 27.2
+        }
+      ]
+    },
+    {
+      "cap": 21,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 131989504,
+          "smb_B": 45088768,
+          "useful_MiB_s": 28.145833333333332
+        },
+        {
+          "rival_B": 110034944,
+          "smb_B": 37748736,
+          "useful_MiB_s": 28.1875
+        },
+        {
+          "rival_B": 110034944,
+          "smb_B": 37748736,
+          "useful_MiB_s": 28.1875
+        }
+      ]
+    },
+    {
+      "cap": 22,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 138280960,
+          "smb_B": 45088768,
+          "useful_MiB_s": 29.145833333333332
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 37748736,
+          "useful_MiB_s": 29.2
+        },
+        {
+          "rival_B": 115277824,
+          "smb_B": 37748736,
+          "useful_MiB_s": 29.1875
+        }
+      ]
+    },
+    {
+      "cap": 23,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 24,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 25,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 26,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 27,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 28,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 29,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 30,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 31,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 32,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 33,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 34,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 35,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 36,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 37,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 38,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 39,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 40,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 41,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 42,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 43,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 44,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 45,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 46,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 47,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 48,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 49,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 50,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 51,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 52,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 53,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 54,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 56,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 60,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 64,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": null,
+      "service": "rx",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 143982592,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.052083333333332
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        },
+        {
+          "rival_B": 120061952,
+          "smb_B": 37748736,
+          "useful_MiB_s": 30.1
+        }
+      ]
+    },
+    {
+      "cap": 2,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 12582912,
+          "smb_B": 109051904,
+          "useful_MiB_s": 19.333333333333332
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 91226112,
+          "useful_MiB_s": 19.4
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 90177536,
+          "useful_MiB_s": 19.2
+        }
+      ]
+    },
+    {
+      "cap": 8,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 50331648,
+          "smb_B": 106954752,
+          "useful_MiB_s": 25.0
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 89128960,
+          "useful_MiB_s": 25.0
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 89128960,
+          "useful_MiB_s": 25.0
+        }
+      ]
+    },
+    {
+      "cap": 12,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 75497472,
+          "smb_B": 106954752,
+          "useful_MiB_s": 29.0
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 89128960,
+          "useful_MiB_s": 29.0
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 89128960,
+          "useful_MiB_s": 29.0
+        }
+      ]
+    },
+    {
+      "cap": 16,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 100663296,
+          "smb_B": 105906176,
+          "useful_MiB_s": 32.833333333333336
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 89128960,
+          "useful_MiB_s": 33.0
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 88080384,
+          "useful_MiB_s": 32.8
+        }
+      ]
+    },
+    {
+      "cap": 18,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 113246208,
+          "smb_B": 104857600,
+          "useful_MiB_s": 34.666666666666664
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 88080384,
+          "useful_MiB_s": 34.8
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 88080384,
+          "useful_MiB_s": 34.8
+        }
+      ]
+    },
+    {
+      "cap": 20,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 125829120,
+          "smb_B": 104857600,
+          "useful_MiB_s": 36.666666666666664
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 88080384,
+          "useful_MiB_s": 36.8
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 87031808,
+          "useful_MiB_s": 36.6
+        }
+      ]
+    },
+    {
+      "cap": 21,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 132120576,
+          "smb_B": 103809024,
+          "useful_MiB_s": 37.5
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 87031808,
+          "useful_MiB_s": 37.6
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 87031808,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 22,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 138412032,
+          "smb_B": 103809024,
+          "useful_MiB_s": 38.5
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 87031808,
+          "useful_MiB_s": 38.6
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 87031808,
+          "useful_MiB_s": 38.6
+        }
+      ]
+    },
+    {
+      "cap": 23,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 144703488,
+          "smb_B": 103809024,
+          "useful_MiB_s": 39.5
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 87031808,
+          "useful_MiB_s": 39.6
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 87031808,
+          "useful_MiB_s": 39.6
+        }
+      ]
+    },
+    {
+      "cap": 24,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 150994944,
+          "smb_B": 103809024,
+          "useful_MiB_s": 40.5
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 87031808,
+          "useful_MiB_s": 40.6
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 87031808,
+          "useful_MiB_s": 40.6
+        }
+      ]
+    },
+    {
+      "cap": 25,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 157286400,
+          "smb_B": 103809024,
+          "useful_MiB_s": 41.5
+        },
+        {
+          "rival_B": 131072000,
+          "smb_B": 87031808,
+          "useful_MiB_s": 41.6
+        },
+        {
+          "rival_B": 131006464,
+          "smb_B": 87031808,
+          "useful_MiB_s": 41.5875
+        }
+      ]
+    },
+    {
+      "cap": 26,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 163577856,
+          "smb_B": 103809024,
+          "useful_MiB_s": 42.5
+        },
+        {
+          "rival_B": 136314880,
+          "smb_B": 87031808,
+          "useful_MiB_s": 42.6
+        },
+        {
+          "rival_B": 136249344,
+          "smb_B": 87031808,
+          "useful_MiB_s": 42.5875
+        }
+      ]
+    },
+    {
+      "cap": 27,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 169869312,
+          "smb_B": 103809024,
+          "useful_MiB_s": 43.5
+        },
+        {
+          "rival_B": 141557760,
+          "smb_B": 87031808,
+          "useful_MiB_s": 43.6
+        },
+        {
+          "rival_B": 141492224,
+          "smb_B": 87031808,
+          "useful_MiB_s": 43.5875
+        }
+      ]
+    },
+    {
+      "cap": 28,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 176160768,
+          "smb_B": 103809024,
+          "useful_MiB_s": 44.5
+        },
+        {
+          "rival_B": 146800640,
+          "smb_B": 87031808,
+          "useful_MiB_s": 44.6
+        },
+        {
+          "rival_B": 146800640,
+          "smb_B": 87031808,
+          "useful_MiB_s": 44.6
+        }
+      ]
+    },
+    {
+      "cap": 29,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 182452224,
+          "smb_B": 103809024,
+          "useful_MiB_s": 45.5
+        },
+        {
+          "rival_B": 152043520,
+          "smb_B": 87031808,
+          "useful_MiB_s": 45.6
+        },
+        {
+          "rival_B": 152043520,
+          "smb_B": 87031808,
+          "useful_MiB_s": 45.6
+        }
+      ]
+    },
+    {
+      "cap": 30,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 188743680,
+          "smb_B": 103809024,
+          "useful_MiB_s": 46.5
+        },
+        {
+          "rival_B": 157286400,
+          "smb_B": 87031808,
+          "useful_MiB_s": 46.6
+        },
+        {
+          "rival_B": 157220864,
+          "smb_B": 87031808,
+          "useful_MiB_s": 46.5875
+        }
+      ]
+    },
+    {
+      "cap": 31,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 195035136,
+          "smb_B": 103809024,
+          "useful_MiB_s": 47.5
+        },
+        {
+          "rival_B": 162529280,
+          "smb_B": 87031808,
+          "useful_MiB_s": 47.6
+        },
+        {
+          "rival_B": 162463744,
+          "smb_B": 87031808,
+          "useful_MiB_s": 47.5875
+        }
+      ]
+    },
+    {
+      "cap": 32,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 201326592,
+          "smb_B": 103809024,
+          "useful_MiB_s": 48.5
+        },
+        {
+          "rival_B": 167772160,
+          "smb_B": 87031808,
+          "useful_MiB_s": 48.6
+        },
+        {
+          "rival_B": 167706624,
+          "smb_B": 87031808,
+          "useful_MiB_s": 48.5875
+        }
+      ]
+    },
+    {
+      "cap": 33,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 207618048,
+          "smb_B": 103809024,
+          "useful_MiB_s": 49.5
+        },
+        {
+          "rival_B": 173015040,
+          "smb_B": 87031808,
+          "useful_MiB_s": 49.6
+        },
+        {
+          "rival_B": 172949504,
+          "smb_B": 87031808,
+          "useful_MiB_s": 49.5875
+        }
+      ]
+    },
+    {
+      "cap": 34,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 213909504,
+          "smb_B": 103809024,
+          "useful_MiB_s": 50.5
+        },
+        {
+          "rival_B": 178323456,
+          "smb_B": 87031808,
+          "useful_MiB_s": 50.6125
+        },
+        {
+          "rival_B": 178126848,
+          "smb_B": 87031808,
+          "useful_MiB_s": 50.575
+        }
+      ]
+    },
+    {
+      "cap": 35,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 220200960,
+          "smb_B": 103809024,
+          "useful_MiB_s": 51.5
+        },
+        {
+          "rival_B": 183566336,
+          "smb_B": 87031808,
+          "useful_MiB_s": 51.6125
+        },
+        {
+          "rival_B": 183369728,
+          "smb_B": 87031808,
+          "useful_MiB_s": 51.575
+        }
+      ]
+    },
+    {
+      "cap": 36,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 226492416,
+          "smb_B": 103809024,
+          "useful_MiB_s": 52.5
+        },
+        {
+          "rival_B": 188874752,
+          "smb_B": 87031808,
+          "useful_MiB_s": 52.625
+        },
+        {
+          "rival_B": 188612608,
+          "smb_B": 87031808,
+          "useful_MiB_s": 52.575
+        }
+      ]
+    },
+    {
+      "cap": 37,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 232783872,
+          "smb_B": 103809024,
+          "useful_MiB_s": 53.5
+        },
+        {
+          "rival_B": 194117632,
+          "smb_B": 87031808,
+          "useful_MiB_s": 53.625
+        },
+        {
+          "rival_B": 193789952,
+          "smb_B": 87031808,
+          "useful_MiB_s": 53.5625
+        }
+      ]
+    },
+    {
+      "cap": 38,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 239075328,
+          "smb_B": 103809024,
+          "useful_MiB_s": 54.5
+        },
+        {
+          "rival_B": 199426048,
+          "smb_B": 87031808,
+          "useful_MiB_s": 54.6375
+        },
+        {
+          "rival_B": 199032832,
+          "smb_B": 87031808,
+          "useful_MiB_s": 54.5625
+        }
+      ]
+    },
+    {
+      "cap": 39,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 245366784,
+          "smb_B": 103809024,
+          "useful_MiB_s": 55.5
+        },
+        {
+          "rival_B": 204668928,
+          "smb_B": 87031808,
+          "useful_MiB_s": 55.6375
+        },
+        {
+          "rival_B": 204275712,
+          "smb_B": 87031808,
+          "useful_MiB_s": 55.5625
+        }
+      ]
+    },
+    {
+      "cap": 40,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 251658240,
+          "smb_B": 103809024,
+          "useful_MiB_s": 56.5
+        },
+        {
+          "rival_B": 209977344,
+          "smb_B": 87031808,
+          "useful_MiB_s": 56.65
+        },
+        {
+          "rival_B": 209453056,
+          "smb_B": 87031808,
+          "useful_MiB_s": 56.55
+        }
+      ]
+    },
+    {
+      "cap": 41,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 257949696,
+          "smb_B": 103809024,
+          "useful_MiB_s": 57.5
+        },
+        {
+          "rival_B": 215220224,
+          "smb_B": 87031808,
+          "useful_MiB_s": 57.65
+        },
+        {
+          "rival_B": 214695936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 57.55
+        }
+      ]
+    },
+    {
+      "cap": 42,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 264241152,
+          "smb_B": 103809024,
+          "useful_MiB_s": 58.5
+        },
+        {
+          "rival_B": 220528640,
+          "smb_B": 87031808,
+          "useful_MiB_s": 58.6625
+        },
+        {
+          "rival_B": 219938816,
+          "smb_B": 87031808,
+          "useful_MiB_s": 58.55
+        }
+      ]
+    },
+    {
+      "cap": 43,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 270532608,
+          "smb_B": 103809024,
+          "useful_MiB_s": 59.5
+        },
+        {
+          "rival_B": 225771520,
+          "smb_B": 87031808,
+          "useful_MiB_s": 59.6625
+        },
+        {
+          "rival_B": 225181696,
+          "smb_B": 87031808,
+          "useful_MiB_s": 59.55
+        }
+      ]
+    },
+    {
+      "cap": 44,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 276824064,
+          "smb_B": 103809024,
+          "useful_MiB_s": 60.5
+        },
+        {
+          "rival_B": 231079936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 60.675
+        },
+        {
+          "rival_B": 230359040,
+          "smb_B": 87031808,
+          "useful_MiB_s": 60.5375
+        }
+      ]
+    },
+    {
+      "cap": 45,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 283115520,
+          "smb_B": 103809024,
+          "useful_MiB_s": 61.5
+        },
+        {
+          "rival_B": 236322816,
+          "smb_B": 87031808,
+          "useful_MiB_s": 61.675
+        },
+        {
+          "rival_B": 235601920,
+          "smb_B": 87031808,
+          "useful_MiB_s": 61.5375
+        }
+      ]
+    },
+    {
+      "cap": 46,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 289406976,
+          "smb_B": 103809024,
+          "useful_MiB_s": 62.5
+        },
+        {
+          "rival_B": 241631232,
+          "smb_B": 87031808,
+          "useful_MiB_s": 62.6875
+        },
+        {
+          "rival_B": 240844800,
+          "smb_B": 87031808,
+          "useful_MiB_s": 62.5375
+        }
+      ]
+    },
+    {
+      "cap": 47,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 295698432,
+          "smb_B": 103809024,
+          "useful_MiB_s": 63.5
+        },
+        {
+          "rival_B": 246874112,
+          "smb_B": 87031808,
+          "useful_MiB_s": 63.6875
+        },
+        {
+          "rival_B": 246022144,
+          "smb_B": 87031808,
+          "useful_MiB_s": 63.525
+        }
+      ]
+    },
+    {
+      "cap": 48,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 301989888,
+          "smb_B": 103809024,
+          "useful_MiB_s": 64.5
+        },
+        {
+          "rival_B": 252182528,
+          "smb_B": 87031808,
+          "useful_MiB_s": 64.7
+        },
+        {
+          "rival_B": 251265024,
+          "smb_B": 87031808,
+          "useful_MiB_s": 64.525
+        }
+      ]
+    },
+    {
+      "cap": 49,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 308281344,
+          "smb_B": 103809024,
+          "useful_MiB_s": 65.5
+        },
+        {
+          "rival_B": 257490944,
+          "smb_B": 87031808,
+          "useful_MiB_s": 65.7125
+        },
+        {
+          "rival_B": 256507904,
+          "smb_B": 87031808,
+          "useful_MiB_s": 65.525
+        }
+      ]
+    },
+    {
+      "cap": 50,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 314572800,
+          "smb_B": 103809024,
+          "useful_MiB_s": 66.5
+        },
+        {
+          "rival_B": 262799360,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.725
+        },
+        {
+          "rival_B": 261750784,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.525
+        }
+      ]
+    },
+    {
+      "cap": 51,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 317128704,
+          "smb_B": 103809024,
+          "useful_MiB_s": 66.90625
+        },
+        {
+          "rival_B": 264962048,
+          "smb_B": 87031808,
+          "useful_MiB_s": 67.1375
+        },
+        {
+          "rival_B": 263847936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.925
+        }
+      ]
+    },
+    {
+      "cap": 52,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 317128704,
+          "smb_B": 103809024,
+          "useful_MiB_s": 66.90625
+        },
+        {
+          "rival_B": 264962048,
+          "smb_B": 87031808,
+          "useful_MiB_s": 67.1375
+        },
+        {
+          "rival_B": 263847936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.925
+        }
+      ]
+    },
+    {
+      "cap": 53,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 317128704,
+          "smb_B": 103809024,
+          "useful_MiB_s": 66.90625
+        },
+        {
+          "rival_B": 264962048,
+          "smb_B": 87031808,
+          "useful_MiB_s": 67.1375
+        },
+        {
+          "rival_B": 263847936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.925
+        }
+      ]
+    },
+    {
+      "cap": 54,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 317128704,
+          "smb_B": 103809024,
+          "useful_MiB_s": 66.90625
+        },
+        {
+          "rival_B": 264962048,
+          "smb_B": 87031808,
+          "useful_MiB_s": 67.1375
+        },
+        {
+          "rival_B": 263847936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.925
+        }
+      ]
+    },
+    {
+      "cap": 56,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 317128704,
+          "smb_B": 103809024,
+          "useful_MiB_s": 66.90625
+        },
+        {
+          "rival_B": 264962048,
+          "smb_B": 87031808,
+          "useful_MiB_s": 67.1375
+        },
+        {
+          "rival_B": 263847936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.925
+        }
+      ]
+    },
+    {
+      "cap": 60,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 317128704,
+          "smb_B": 103809024,
+          "useful_MiB_s": 66.90625
+        },
+        {
+          "rival_B": 264962048,
+          "smb_B": 87031808,
+          "useful_MiB_s": 67.1375
+        },
+        {
+          "rival_B": 263847936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.925
+        }
+      ]
+    },
+    {
+      "cap": 64,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 317128704,
+          "smb_B": 103809024,
+          "useful_MiB_s": 66.90625
+        },
+        {
+          "rival_B": 264962048,
+          "smb_B": 87031808,
+          "useful_MiB_s": 67.1375
+        },
+        {
+          "rival_B": 263847936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.925
+        }
+      ]
+    },
+    {
+      "cap": null,
+      "service": "nfs",
+      "variant": "low",
+      "windows": [
+        {
+          "rival_B": 317128704,
+          "smb_B": 103809024,
+          "useful_MiB_s": 66.90625
+        },
+        {
+          "rival_B": 264962048,
+          "smb_B": 87031808,
+          "useful_MiB_s": 67.1375
+        },
+        {
+          "rival_B": 263847936,
+          "smb_B": 87031808,
+          "useful_MiB_s": 66.925
+        }
+      ]
+    },
+    {
+      "cap": 2,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 12582912,
+          "smb_B": 75497472,
+          "useful_MiB_s": 14.0
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 62914560,
+          "useful_MiB_s": 14.0
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 62914560,
+          "useful_MiB_s": 14.0
+        }
+      ]
+    },
+    {
+      "cap": 8,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 50331648,
+          "smb_B": 74448896,
+          "useful_MiB_s": 19.833333333333332
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 62914560,
+          "useful_MiB_s": 20.0
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 61865984,
+          "useful_MiB_s": 19.8
+        }
+      ]
+    },
+    {
+      "cap": 12,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 75497472,
+          "smb_B": 74448896,
+          "useful_MiB_s": 23.833333333333332
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 62914560,
+          "useful_MiB_s": 24.0
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 61865984,
+          "useful_MiB_s": 23.8
+        }
+      ]
+    },
+    {
+      "cap": 16,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 100663296,
+          "smb_B": 73400320,
+          "useful_MiB_s": 27.666666666666668
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 61865984,
+          "useful_MiB_s": 27.8
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 60817408,
+          "useful_MiB_s": 27.6
+        }
+      ]
+    },
+    {
+      "cap": 18,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 113246208,
+          "smb_B": 72351744,
+          "useful_MiB_s": 29.5
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 60817408,
+          "useful_MiB_s": 29.6
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 60817408,
+          "useful_MiB_s": 29.6
+        }
+      ]
+    },
+    {
+      "cap": 20,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 125829120,
+          "smb_B": 72351744,
+          "useful_MiB_s": 31.5
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 60817408,
+          "useful_MiB_s": 31.6
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 60817408,
+          "useful_MiB_s": 31.6
+        }
+      ]
+    },
+    {
+      "cap": 21,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 132120576,
+          "smb_B": 72351744,
+          "useful_MiB_s": 32.5
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 60817408,
+          "useful_MiB_s": 32.6
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 60817408,
+          "useful_MiB_s": 32.6
+        }
+      ]
+    },
+    {
+      "cap": 22,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 138412032,
+          "smb_B": 72351744,
+          "useful_MiB_s": 33.5
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 60817408,
+          "useful_MiB_s": 33.6
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 59768832,
+          "useful_MiB_s": 33.4
+        }
+      ]
+    },
+    {
+      "cap": 23,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 144703488,
+          "smb_B": 72351744,
+          "useful_MiB_s": 34.5
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 60817408,
+          "useful_MiB_s": 34.6
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 59768832,
+          "useful_MiB_s": 34.4
+        }
+      ]
+    },
+    {
+      "cap": 24,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 150994944,
+          "smb_B": 72351744,
+          "useful_MiB_s": 35.5
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 60817408,
+          "useful_MiB_s": 35.6
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 59768832,
+          "useful_MiB_s": 35.4
+        }
+      ]
+    },
+    {
+      "cap": 25,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 157220864,
+          "smb_B": 72351744,
+          "useful_MiB_s": 36.489583333333336
+        },
+        {
+          "rival_B": 131006464,
+          "smb_B": 60817408,
+          "useful_MiB_s": 36.5875
+        },
+        {
+          "rival_B": 131006464,
+          "smb_B": 59768832,
+          "useful_MiB_s": 36.3875
+        }
+      ]
+    },
+    {
+      "cap": 26,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 163577856,
+          "smb_B": 72351744,
+          "useful_MiB_s": 37.5
+        },
+        {
+          "rival_B": 136380416,
+          "smb_B": 60817408,
+          "useful_MiB_s": 37.6125
+        },
+        {
+          "rival_B": 136314880,
+          "smb_B": 59768832,
+          "useful_MiB_s": 37.4
+        }
+      ]
+    },
+    {
+      "cap": 27,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 169869312,
+          "smb_B": 71303168,
+          "useful_MiB_s": 38.333333333333336
+        },
+        {
+          "rival_B": 141557760,
+          "smb_B": 59768832,
+          "useful_MiB_s": 38.4
+        },
+        {
+          "rival_B": 141557760,
+          "smb_B": 59768832,
+          "useful_MiB_s": 38.4
+        }
+      ]
+    },
+    {
+      "cap": 28,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 176160768,
+          "smb_B": 71303168,
+          "useful_MiB_s": 39.333333333333336
+        },
+        {
+          "rival_B": 146866176,
+          "smb_B": 59768832,
+          "useful_MiB_s": 39.4125
+        },
+        {
+          "rival_B": 146735104,
+          "smb_B": 59768832,
+          "useful_MiB_s": 39.3875
+        }
+      ]
+    },
+    {
+      "cap": 29,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 182452224,
+          "smb_B": 71303168,
+          "useful_MiB_s": 40.333333333333336
+        },
+        {
+          "rival_B": 152109056,
+          "smb_B": 59768832,
+          "useful_MiB_s": 40.4125
+        },
+        {
+          "rival_B": 151977984,
+          "smb_B": 59768832,
+          "useful_MiB_s": 40.3875
+        }
+      ]
+    },
+    {
+      "cap": 30,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 188678144,
+          "smb_B": 71303168,
+          "useful_MiB_s": 41.322916666666664
+        },
+        {
+          "rival_B": 157286400,
+          "smb_B": 59768832,
+          "useful_MiB_s": 41.4
+        },
+        {
+          "rival_B": 157220864,
+          "smb_B": 59768832,
+          "useful_MiB_s": 41.3875
+        }
+      ]
+    },
+    {
+      "cap": 31,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 194904064,
+          "smb_B": 71303168,
+          "useful_MiB_s": 42.3125
+        },
+        {
+          "rival_B": 162463744,
+          "smb_B": 59768832,
+          "useful_MiB_s": 42.3875
+        },
+        {
+          "rival_B": 162463744,
+          "smb_B": 59768832,
+          "useful_MiB_s": 42.3875
+        }
+      ]
+    },
+    {
+      "cap": 32,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 201326592,
+          "smb_B": 71303168,
+          "useful_MiB_s": 43.333333333333336
+        },
+        {
+          "rival_B": 167903232,
+          "smb_B": 59768832,
+          "useful_MiB_s": 43.425
+        },
+        {
+          "rival_B": 167641088,
+          "smb_B": 59768832,
+          "useful_MiB_s": 43.375
+        }
+      ]
+    },
+    {
+      "cap": 33,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 207618048,
+          "smb_B": 71303168,
+          "useful_MiB_s": 44.333333333333336
+        },
+        {
+          "rival_B": 173211648,
+          "smb_B": 59768832,
+          "useful_MiB_s": 44.4375
+        },
+        {
+          "rival_B": 172883968,
+          "smb_B": 59768832,
+          "useful_MiB_s": 44.375
+        }
+      ]
+    },
+    {
+      "cap": 34,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 213909504,
+          "smb_B": 71303168,
+          "useful_MiB_s": 45.333333333333336
+        },
+        {
+          "rival_B": 178454528,
+          "smb_B": 59768832,
+          "useful_MiB_s": 45.4375
+        },
+        {
+          "rival_B": 178126848,
+          "smb_B": 59768832,
+          "useful_MiB_s": 45.375
+        }
+      ]
+    },
+    {
+      "cap": 35,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 220200960,
+          "smb_B": 71303168,
+          "useful_MiB_s": 46.333333333333336
+        },
+        {
+          "rival_B": 183762944,
+          "smb_B": 59768832,
+          "useful_MiB_s": 46.45
+        },
+        {
+          "rival_B": 183304192,
+          "smb_B": 59768832,
+          "useful_MiB_s": 46.3625
+        }
+      ]
+    },
+    {
+      "cap": 36,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 226492416,
+          "smb_B": 71303168,
+          "useful_MiB_s": 47.333333333333336
+        },
+        {
+          "rival_B": 189005824,
+          "smb_B": 59768832,
+          "useful_MiB_s": 47.45
+        },
+        {
+          "rival_B": 188547072,
+          "smb_B": 59768832,
+          "useful_MiB_s": 47.3625
+        }
+      ]
+    },
+    {
+      "cap": 37,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 232521728,
+          "smb_B": 71303168,
+          "useful_MiB_s": 48.291666666666664
+        },
+        {
+          "rival_B": 193986560,
+          "smb_B": 59768832,
+          "useful_MiB_s": 48.4
+        },
+        {
+          "rival_B": 193789952,
+          "smb_B": 59768832,
+          "useful_MiB_s": 48.3625
+        }
+      ]
+    },
+    {
+      "cap": 38,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 239075328,
+          "smb_B": 71303168,
+          "useful_MiB_s": 49.333333333333336
+        },
+        {
+          "rival_B": 199557120,
+          "smb_B": 59768832,
+          "useful_MiB_s": 49.4625
+        },
+        {
+          "rival_B": 199032832,
+          "smb_B": 59768832,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 39,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 244973568,
+          "smb_B": 71303168,
+          "useful_MiB_s": 50.270833333333336
+        },
+        {
+          "rival_B": 204406784,
+          "smb_B": 59768832,
+          "useful_MiB_s": 50.3875
+        },
+        {
+          "rival_B": 204341248,
+          "smb_B": 59768832,
+          "useful_MiB_s": 50.375
+        }
+      ]
+    },
+    {
+      "cap": 40,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 251199488,
+          "smb_B": 71303168,
+          "useful_MiB_s": 51.260416666666664
+        },
+        {
+          "rival_B": 209584128,
+          "smb_B": 59768832,
+          "useful_MiB_s": 51.375
+        },
+        {
+          "rival_B": 209584128,
+          "smb_B": 59768832,
+          "useful_MiB_s": 51.375
+        }
+      ]
+    },
+    {
+      "cap": 41,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 257556480,
+          "smb_B": 71303168,
+          "useful_MiB_s": 52.270833333333336
+        },
+        {
+          "rival_B": 214958080,
+          "smb_B": 59768832,
+          "useful_MiB_s": 52.4
+        },
+        {
+          "rival_B": 214695936,
+          "smb_B": 59768832,
+          "useful_MiB_s": 52.35
+        }
+      ]
+    },
+    {
+      "cap": 42,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 263651328,
+          "smb_B": 71303168,
+          "useful_MiB_s": 53.239583333333336
+        },
+        {
+          "rival_B": 220004352,
+          "smb_B": 59768832,
+          "useful_MiB_s": 53.3625
+        },
+        {
+          "rival_B": 220004352,
+          "smb_B": 59768832,
+          "useful_MiB_s": 53.3625
+        }
+      ]
+    },
+    {
+      "cap": 43,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 269942784,
+          "smb_B": 71303168,
+          "useful_MiB_s": 54.239583333333336
+        },
+        {
+          "rival_B": 225247232,
+          "smb_B": 59768832,
+          "useful_MiB_s": 54.3625
+        },
+        {
+          "rival_B": 225312768,
+          "smb_B": 59768832,
+          "useful_MiB_s": 54.375
+        }
+      ]
+    },
+    {
+      "cap": 44,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 276234240,
+          "smb_B": 71303168,
+          "useful_MiB_s": 55.239583333333336
+        },
+        {
+          "rival_B": 230555648,
+          "smb_B": 59768832,
+          "useful_MiB_s": 55.375
+        },
+        {
+          "rival_B": 230555648,
+          "smb_B": 59768832,
+          "useful_MiB_s": 55.375
+        }
+      ]
+    },
+    {
+      "cap": 45,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 282460160,
+          "smb_B": 71303168,
+          "useful_MiB_s": 56.229166666666664
+        },
+        {
+          "rival_B": 235732992,
+          "smb_B": 59768832,
+          "useful_MiB_s": 56.3625
+        },
+        {
+          "rival_B": 235732992,
+          "smb_B": 59768832,
+          "useful_MiB_s": 56.3625
+        }
+      ]
+    },
+    {
+      "cap": 46,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 288751616,
+          "smb_B": 71303168,
+          "useful_MiB_s": 57.229166666666664
+        },
+        {
+          "rival_B": 241041408,
+          "smb_B": 59768832,
+          "useful_MiB_s": 57.375
+        },
+        {
+          "rival_B": 240975872,
+          "smb_B": 59768832,
+          "useful_MiB_s": 57.3625
+        }
+      ]
+    },
+    {
+      "cap": 47,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 48,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 49,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 50,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 51,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 52,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 53,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 54,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 56,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 60,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 64,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": null,
+      "service": "nfs",
+      "variant": "base",
+      "windows": [
+        {
+          "rival_B": 294715392,
+          "smb_B": 71303168,
+          "useful_MiB_s": 58.177083333333336
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        },
+        {
+          "rival_B": 246087680,
+          "smb_B": 59768832,
+          "useful_MiB_s": 58.3375
+        }
+      ]
+    },
+    {
+      "cap": 2,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 12582912,
+          "smb_B": 59768832,
+          "useful_MiB_s": 11.5
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 50331648,
+          "useful_MiB_s": 11.6
+        },
+        {
+          "rival_B": 10485760,
+          "smb_B": 49283072,
+          "useful_MiB_s": 11.4
+        }
+      ]
+    },
+    {
+      "cap": 8,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 50331648,
+          "smb_B": 57671680,
+          "useful_MiB_s": 17.166666666666668
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 48234496,
+          "useful_MiB_s": 17.2
+        },
+        {
+          "rival_B": 41943040,
+          "smb_B": 48234496,
+          "useful_MiB_s": 17.2
+        }
+      ]
+    },
+    {
+      "cap": 12,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 75497472,
+          "smb_B": 56623104,
+          "useful_MiB_s": 21.0
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 47185920,
+          "useful_MiB_s": 21.0
+        },
+        {
+          "rival_B": 62914560,
+          "smb_B": 47185920,
+          "useful_MiB_s": 21.0
+        }
+      ]
+    },
+    {
+      "cap": 16,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 100663296,
+          "smb_B": 55574528,
+          "useful_MiB_s": 24.833333333333332
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 47185920,
+          "useful_MiB_s": 25.0
+        },
+        {
+          "rival_B": 83886080,
+          "smb_B": 46137344,
+          "useful_MiB_s": 24.8
+        }
+      ]
+    },
+    {
+      "cap": 18,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 113246208,
+          "smb_B": 55574528,
+          "useful_MiB_s": 26.833333333333332
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 47185920,
+          "useful_MiB_s": 27.0
+        },
+        {
+          "rival_B": 94371840,
+          "smb_B": 46137344,
+          "useful_MiB_s": 26.8
+        }
+      ]
+    },
+    {
+      "cap": 20,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 125829120,
+          "smb_B": 54525952,
+          "useful_MiB_s": 28.666666666666668
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 46137344,
+          "useful_MiB_s": 28.8
+        },
+        {
+          "rival_B": 104857600,
+          "smb_B": 46137344,
+          "useful_MiB_s": 28.8
+        }
+      ]
+    },
+    {
+      "cap": 21,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 132120576,
+          "smb_B": 54525952,
+          "useful_MiB_s": 29.666666666666668
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 46137344,
+          "useful_MiB_s": 29.8
+        },
+        {
+          "rival_B": 110100480,
+          "smb_B": 45088768,
+          "useful_MiB_s": 29.6
+        }
+      ]
+    },
+    {
+      "cap": 22,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 138412032,
+          "smb_B": 54525952,
+          "useful_MiB_s": 30.666666666666668
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 46137344,
+          "useful_MiB_s": 30.8
+        },
+        {
+          "rival_B": 115343360,
+          "smb_B": 45088768,
+          "useful_MiB_s": 30.6
+        }
+      ]
+    },
+    {
+      "cap": 23,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 144703488,
+          "smb_B": 54525952,
+          "useful_MiB_s": 31.666666666666668
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 46137344,
+          "useful_MiB_s": 31.8
+        },
+        {
+          "rival_B": 120586240,
+          "smb_B": 45088768,
+          "useful_MiB_s": 31.6
+        }
+      ]
+    },
+    {
+      "cap": 24,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 150994944,
+          "smb_B": 53477376,
+          "useful_MiB_s": 32.5
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 45088768,
+          "useful_MiB_s": 32.6
+        },
+        {
+          "rival_B": 125829120,
+          "smb_B": 45088768,
+          "useful_MiB_s": 32.6
+        }
+      ]
+    },
+    {
+      "cap": 25,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 157286400,
+          "smb_B": 53477376,
+          "useful_MiB_s": 33.5
+        },
+        {
+          "rival_B": 131072000,
+          "smb_B": 45088768,
+          "useful_MiB_s": 33.6
+        },
+        {
+          "rival_B": 131072000,
+          "smb_B": 45088768,
+          "useful_MiB_s": 33.6
+        }
+      ]
+    },
+    {
+      "cap": 26,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 163577856,
+          "smb_B": 53477376,
+          "useful_MiB_s": 34.5
+        },
+        {
+          "rival_B": 136314880,
+          "smb_B": 45088768,
+          "useful_MiB_s": 34.6
+        },
+        {
+          "rival_B": 136249344,
+          "smb_B": 45088768,
+          "useful_MiB_s": 34.5875
+        }
+      ]
+    },
+    {
+      "cap": 27,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 169869312,
+          "smb_B": 53477376,
+          "useful_MiB_s": 35.5
+        },
+        {
+          "rival_B": 141557760,
+          "smb_B": 45088768,
+          "useful_MiB_s": 35.6
+        },
+        {
+          "rival_B": 141492224,
+          "smb_B": 45088768,
+          "useful_MiB_s": 35.5875
+        }
+      ]
+    },
+    {
+      "cap": 28,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 176160768,
+          "smb_B": 53477376,
+          "useful_MiB_s": 36.5
+        },
+        {
+          "rival_B": 146800640,
+          "smb_B": 45088768,
+          "useful_MiB_s": 36.6
+        },
+        {
+          "rival_B": 146800640,
+          "smb_B": 45088768,
+          "useful_MiB_s": 36.6
+        }
+      ]
+    },
+    {
+      "cap": 29,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 182452224,
+          "smb_B": 53477376,
+          "useful_MiB_s": 37.5
+        },
+        {
+          "rival_B": 152043520,
+          "smb_B": 45088768,
+          "useful_MiB_s": 37.6
+        },
+        {
+          "rival_B": 152043520,
+          "smb_B": 45088768,
+          "useful_MiB_s": 37.6
+        }
+      ]
+    },
+    {
+      "cap": 30,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 188743680,
+          "smb_B": 53477376,
+          "useful_MiB_s": 38.5
+        },
+        {
+          "rival_B": 157286400,
+          "smb_B": 45088768,
+          "useful_MiB_s": 38.6
+        },
+        {
+          "rival_B": 157286400,
+          "smb_B": 44040192,
+          "useful_MiB_s": 38.4
+        }
+      ]
+    },
+    {
+      "cap": 31,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 195035136,
+          "smb_B": 53477376,
+          "useful_MiB_s": 39.5
+        },
+        {
+          "rival_B": 162529280,
+          "smb_B": 45088768,
+          "useful_MiB_s": 39.6
+        },
+        {
+          "rival_B": 162529280,
+          "smb_B": 44040192,
+          "useful_MiB_s": 39.4
+        }
+      ]
+    },
+    {
+      "cap": 32,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 200998912,
+          "smb_B": 53477376,
+          "useful_MiB_s": 40.447916666666664
+        },
+        {
+          "rival_B": 167510016,
+          "smb_B": 45088768,
+          "useful_MiB_s": 40.55
+        },
+        {
+          "rival_B": 167772160,
+          "smb_B": 44040192,
+          "useful_MiB_s": 40.4
+        }
+      ]
+    },
+    {
+      "cap": 33,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 207224832,
+          "smb_B": 53477376,
+          "useful_MiB_s": 41.4375
+        },
+        {
+          "rival_B": 172818432,
+          "smb_B": 45088768,
+          "useful_MiB_s": 41.5625
+        },
+        {
+          "rival_B": 173015040,
+          "smb_B": 44040192,
+          "useful_MiB_s": 41.4
+        }
+      ]
+    },
+    {
+      "cap": 34,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 213516288,
+          "smb_B": 53477376,
+          "useful_MiB_s": 42.4375
+        },
+        {
+          "rival_B": 178126848,
+          "smb_B": 45088768,
+          "useful_MiB_s": 42.575
+        },
+        {
+          "rival_B": 178257920,
+          "smb_B": 44040192,
+          "useful_MiB_s": 42.4
+        }
+      ]
+    },
+    {
+      "cap": 35,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 219742208,
+          "smb_B": 53477376,
+          "useful_MiB_s": 43.427083333333336
+        },
+        {
+          "rival_B": 183435264,
+          "smb_B": 45088768,
+          "useful_MiB_s": 43.5875
+        },
+        {
+          "rival_B": 183500800,
+          "smb_B": 44040192,
+          "useful_MiB_s": 43.4
+        }
+      ]
+    },
+    {
+      "cap": 36,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 225968128,
+          "smb_B": 53477376,
+          "useful_MiB_s": 44.416666666666664
+        },
+        {
+          "rival_B": 188612608,
+          "smb_B": 45088768,
+          "useful_MiB_s": 44.575
+        },
+        {
+          "rival_B": 188743680,
+          "smb_B": 44040192,
+          "useful_MiB_s": 44.4
+        }
+      ]
+    },
+    {
+      "cap": 37,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 232194048,
+          "smb_B": 53477376,
+          "useful_MiB_s": 45.40625
+        },
+        {
+          "rival_B": 193855488,
+          "smb_B": 45088768,
+          "useful_MiB_s": 45.575
+        },
+        {
+          "rival_B": 193855488,
+          "smb_B": 44040192,
+          "useful_MiB_s": 45.375
+        }
+      ]
+    },
+    {
+      "cap": 38,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 238419968,
+          "smb_B": 53477376,
+          "useful_MiB_s": 46.395833333333336
+        },
+        {
+          "rival_B": 199098368,
+          "smb_B": 45088768,
+          "useful_MiB_s": 46.575
+        },
+        {
+          "rival_B": 199098368,
+          "smb_B": 44040192,
+          "useful_MiB_s": 46.375
+        }
+      ]
+    },
+    {
+      "cap": 39,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 244711424,
+          "smb_B": 53477376,
+          "useful_MiB_s": 47.395833333333336
+        },
+        {
+          "rival_B": 204472320,
+          "smb_B": 45088768,
+          "useful_MiB_s": 47.6
+        },
+        {
+          "rival_B": 204144640,
+          "smb_B": 44040192,
+          "useful_MiB_s": 47.3375
+        }
+      ]
+    },
+    {
+      "cap": 40,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 251133952,
+          "smb_B": 52428800,
+          "useful_MiB_s": 48.25
+        },
+        {
+          "rival_B": 210108416,
+          "smb_B": 44040192,
+          "useful_MiB_s": 48.475
+        },
+        {
+          "rival_B": 209059840,
+          "smb_B": 44040192,
+          "useful_MiB_s": 48.275
+        }
+      ]
+    },
+    {
+      "cap": 41,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256704512,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.135416666666664
+        },
+        {
+          "rival_B": 214892544,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3875
+        },
+        {
+          "rival_B": 214827008,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.375
+        }
+      ]
+    },
+    {
+      "cap": 42,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 43,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 44,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 45,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 46,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 47,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 48,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 49,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 50,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 51,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 52,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 53,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 54,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 56,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 60,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": 64,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    },
+    {
+      "cap": null,
+      "service": "nfs",
+      "variant": "high",
+      "windows": [
+        {
+          "rival_B": 256573440,
+          "smb_B": 52428800,
+          "useful_MiB_s": 49.114583333333336
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        },
+        {
+          "rival_B": 214761472,
+          "smb_B": 44040192,
+          "useful_MiB_s": 49.3625
+        }
+      ]
+    }
+  ],
+  "schema": "sim07-offer-v1",
+  "sensitivity": [
+    {
+      "all_inversions": [],
+      "below": 32,
+      "best_raw": 33,
+      "break_even_ms_per_s": 14.473684210526315,
+      "free": {
+        "rival_B": 205520896,
+        "smb_B": 93323264,
+        "useful_MiB_s": 47.5
+      },
+      "free_minus_below_MiB_s": 0.6875,
+      "margin_B": 4456448,
+      "over_free": [],
+      "plateau": 33,
+      "service": "rx",
+      "variant": "low"
+    },
+    {
+      "all_inversions": [],
+      "below": 27,
+      "best_raw": 28,
+      "break_even_ms_per_s": 21.311929144754927,
+      "free": {
+        "rival_B": 174915584,
+        "smb_B": 61865984,
+        "useful_MiB_s": 37.635416666666664
+      },
+      "free_minus_below_MiB_s": 0.8020833333333286,
+      "margin_B": 4456448,
+      "over_free": [],
+      "plateau": 28,
+      "service": "rx",
+      "variant": "base"
+    },
+    {
+      "all_inversions": [],
+      "below": 22,
+      "best_raw": 23,
+      "break_even_ms_per_s": 30.155979202772965,
+      "free": {
+        "rival_B": 143982592,
+        "smb_B": 45088768,
+        "useful_MiB_s": 30.052083333333332
+      },
+      "free_minus_below_MiB_s": 0.90625,
+      "margin_B": 4456448,
+      "over_free": [],
+      "plateau": 23,
+      "service": "rx",
+      "variant": "high"
+    },
+    {
+      "all_inversions": [],
+      "below": 50,
+      "best_raw": 51,
+      "break_even_ms_per_s": 6.071929005137786,
+      "free": {
+        "rival_B": 317128704,
+        "smb_B": 103809024,
+        "useful_MiB_s": 66.90625
+      },
+      "free_minus_below_MiB_s": 0.40625,
+      "margin_B": 4456448,
+      "over_free": [],
+      "plateau": 51,
+      "service": "nfs",
+      "variant": "low"
+    },
+    {
+      "all_inversions": [],
+      "below": 46,
+      "best_raw": 47,
+      "break_even_ms_per_s": 16.29364368845129,
+      "free": {
+        "rival_B": 294715392,
+        "smb_B": 71303168,
+        "useful_MiB_s": 58.177083333333336
+      },
+      "free_minus_below_MiB_s": 0.9479166666666714,
+      "margin_B": 4456448,
+      "over_free": [],
+      "plateau": 47,
+      "service": "nfs",
+      "variant": "base"
+    },
+    {
+      "all_inversions": [],
+      "below": 41,
+      "best_raw": 41,
+      "break_even_ms_per_s": null,
+      "free": {
+        "rival_B": 256573440,
+        "smb_B": 52428800,
+        "useful_MiB_s": 49.114583333333336
+      },
+      "free_minus_below_MiB_s": -0.020833333333328596,
+      "margin_B": 4456448,
+      "over_free": [],
+      "plateau": 42,
+      "service": "nfs",
+      "variant": "high"
+    }
+  ],
+  "unit": "MiB/s payload, cap on rival only, null unpaced"
+}

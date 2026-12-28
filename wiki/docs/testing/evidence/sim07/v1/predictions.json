@@ -1,0 +1,315 @@
+{
+  "check": {
+    "criteria": {
+      "continuity": "For each matched pair idle (first two) and check, 1 has zero pauses and max gap less than half of 8, 8 has 4 to 6 pauses. Require 1/8 rate >=0.90. Score each condition separately.",
+      "slowdown": "Predict positive slowdown for both caps. Use mean of 8 idle rates. Check/idle ratio predicted from table, tolerance 0.05 absolute. If bracket rates differ by as much as measured change, direction unresolved even if within tolerance."
+    },
+    "deliveries": {
+      "1": 49,
+      "8": 7
+    },
+    "limitations": "Stress transfer to virtualized environment, not physical calibration. No absolute throughput, CPU or MD speed qualification. Shared RAM fixture and one boot. Keep failed or incomplete cases.",
+    "order": [
+      "8-idle",
+      "1-idle",
+      "1-check",
+      "8-check",
+      "8-idle"
+    ],
+    "prediction": {
+      "1-check": [
+        11.6428,
+        90449,
+        0
+      ],
+      "1-idle": [
+        12.1438,
+        87077,
+        0
+      ],
+      "8-check": [
+        11.728,
+        684898,
+        6
+      ],
+      "8-idle": [
+        12.2862,
+        658580,
+        6
+      ]
+    },
+    "reference": "1da9ebf, Case smb8/smb1, disk ram and ram-raid1-check, base",
+    "session": "sim07-arm926-b03",
+    "test": "ARM926 P4 isolated RAM SMB 49 MiB, QD1, -b 1048576 constant. One boot, no fit. MD RAID1 check capped 32768 KiB/s. Require both MD progress and check spanning GET for concurrent claims.",
+    "units": [
+      "MiB/s",
+      "max gap us",
+      "count >=500 ms including first"
+    ]
+  },
+  "continuity": {
+    "expected": {
+      "A": {
+        "cpu_us": 1280000,
+        "duration_us": 2560000,
+        "gaps_us": [
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000,
+          160000
+        ],
+        "max_us": 160000,
+        "pauses_ge300ms": 0
+      },
+      "B": {
+        "cpu_us": 1280000,
+        "duration_us": 2560000,
+        "gaps_us": [
+          80000,
+          80000,
+          80000,
+          400000,
+          80000,
+          80000,
+          80000,
+          400000,
+          80000,
+          80000,
+          80000,
+          400000,
+          80000,
+          80000,
+          80000,
+          400000
+        ],
+        "max_us": 400000,
+        "pauses_ge300ms": 4
+      }
+    },
+    "group": "new guest boot, one group, no fit",
+    "id": "sim07-arm926-b02",
+    "order": "ABBA",
+    "scoring": "All per window except ratios of arm means. Inclusive including first. Duration within 10% between arms, pause gap above 1.8 vs ideal 2.5. Repeated ARM926 80ms service, 16 x 64KiB QD1 plus 80ms wait per response or 320ms at each fourth. Tests timing shape only; chosen after b01, no fit.",
+    "tests": {
+      "duration_B_over_A_ratio": [
+        0.9,
+        1.1
+      ],
+      "max_gap_B_over_A_min": 1.8,
+      "pauses_A_max": 0,
+      "pauses_B_range": [
+        4,
+        4
+      ],
+      "server_cpu_us_range": [
+        1200000,
+        1500000
+      ]
+    }
+  },
+  "guest": {
+    "domain": "Loopback QD1 16 x 64 KiB. Server CPU 80 ms/request. B adds equal-priority CPU work per 20 ms.",
+    "expected": {
+      "A": {
+        "completed_credits": 0,
+        "cpu_us": 1280000,
+        "duration_us": 1280000,
+        "pauses_ge130ms": 0,
+        "sink_us": [
+          80000,
+          160000,
+          240000,
+          320000,
+          400000,
+          480000,
+          560000,
+          640000,
+          720000,
+          800000,
+          880000,
+          960000,
+          1040000,
+          1120000,
+          1200000,
+          1280000
+        ]
+      },
+      "B": {
+        "completed_credits": 63,
+        "cpu_us": 1280000,
+        "duration_us": 2558000,
+        "pauses_ge130ms": 16,
+        "sink_us": [
+          158000,
+          318000,
+          478000,
+          638000,
+          798000,
+          958000,
+          1118000,
+          1278000,
+          1438000,
+          1598000,
+          1758000,
+          1918000,
+          2078000,
+          2238000,
+          2398000,
+          2558000
+        ]
+      }
+    },
+    "group": "one boot, no fit",
+    "id": "sim07-arm926-b01",
+    "order": "ABBA",
+    "scoring": "All per window except ratio of arm mean durations. Intervals include first. Inclusive bounds. Allow 20% dilation vs ideal sharing and three scheduling ticks around threshold. Semantic check only. No timing transfer to physical hardware.",
+    "tests": {
+      "credits_B_range": [
+        48,
+        80
+      ],
+      "duration_B_over_A_ratio": [
+        1.6,
+        2.4
+      ],
+      "pauses_A_max": 2,
+      "pauses_B_min": 12,
+      "server_cpu_us_range": [
+        1200000,
+        1500000
+      ]
+    }
+  },
+  "ram": {
+    "criteria": {
+      "continuity": "For each matched pair idle (first two) and check, 1 has zero pauses and max gap less than half of 8, 8 has 4 to 6 pauses. Require 1/8 rate >=0.90. Score each condition separately.",
+      "slowdown": "Predict positive slowdown for both caps. Use mean of 8 idle rates. Check/idle ratio predicted from table, tolerance 0.05 absolute. If bracket rates differ by as much as measured change, direction unresolved even if within tolerance."
+    },
+    "deliveries": {
+      "1": 49,
+      "8": 7
+    },
+    "limitations": "Stress transfer to virtualized environment, not physical calibration. No absolute throughput, CPU or MD speed qualification. Shared RAM fixture and one boot. Keep failed or incomplete cases.",
+    "order": [
+      "8-idle",
+      "1-idle",
+      "1-check",
+      "8-check",
+      "8-idle"
+    ],
+    "predecessor": "sim07-arm926-b03 served ext4 on RAID1, cache residency unknown. Its observed effects were seen before this correction. No refit or criterion changes. Distinct boot, related protocol, not a blind replication.",
+    "prediction": {
+      "1-check": [
+        11.6428,
+        90449,
+        0
+      ],
+      "1-idle": [
+        12.1438,
+        87077,
+        0
+      ],
+      "8-check": [
+        11.728,
+        684898,
+        6
+      ],
+      "8-idle": [
+        12.2862,
+        658580,
+        6
+      ]
+    },
+    "reference": "1da9ebf, Case smb8/smb1, disk ram and ram-raid1-check, base",
+    "requirement": "Source in verified tmpfs under probe, simultaneous MD check on separate RAID1. Retain all check-freeze expectations, client, order and criteria.",
+    "session": "sim07-arm926-b04",
+    "test": "ARM926 P4 isolated RAM SMB 49 MiB, QD1, -b 1048576 constant. One boot, no fit. MD RAID1 check capped 32768 KiB/s. Require both MD progress and check spanning GET for concurrent claims.",
+    "units": [
+      "MiB/s",
+      "max gap us",
+      "count >=500 ms including first"
+    ]
+  },
+  "smb": {
+    "historical": "92 same geometry. Previously seen outcomes, dependent intervals. No independent validation.",
+    "historical_plan_sha256": "0d1356cdd51233099a03e8ebaa657c2512d1cef468211ef2bd99c65553a6f2c3",
+    "physical": "New session only. H3 NAPI conditional, 96/P4, GE0 RAM Direct120 49 MiB QD1 8/1/1/8; no fit.",
+    "predictions": {
+      "1": {
+        "MiB_s": 12.1438,
+        "bytes": 51380224,
+        "deliveries": 49,
+        "delta_us": -3246,
+        "duration_us": 4034976,
+        "first_us": 86827,
+        "intervals_us": [
+          1320808,
+          1317562
+        ],
+        "max_gap_us": 87077,
+        "milestones_us": {
+          "16": 1318529,
+          "24": 1978145,
+          "32": 2639337,
+          "40": 3288283,
+          "48": 3956899
+        },
+        "pauses_ge500ms": 0,
+        "tail_unfinished_us": 0
+      },
+      "8": {
+        "MiB_s": 12.2862,
+        "bytes": 51380224,
+        "deliveries": 7,
+        "delta_us": -1022,
+        "duration_us": 3988221,
+        "first_us": 658580,
+        "intervals_us": [
+          1301208,
+          1300186
+        ],
+        "max_gap_us": 658580,
+        "milestones_us": {
+          "16": 1308410,
+          "24": 1959788,
+          "32": 2609618,
+          "40": 3259974,
+          "48": 3909804
+        },
+        "pauses_ge500ms": 6,
+        "tail_unfinished_us": 0
+      }
+    },
+    "rules": {
+      "equal_volume_delta_error_us": 100000,
+      "max_relative_duration_error": 0.15,
+      "max_relative_interval_error": 0.15,
+      "min_rate_ratio_1_over_8": 0.9,
+      "pauses_ge500ms": {
+        "1": [
+          0,
+          0
+        ],
+        "8": [
+          4,
+          6
+        ]
+      }
+    },
+    "schema": "sim07-freeze-v1",
+    "scoring": "All per window and both 16 MiB intervals. Absolute error over observed. Delta = interval [32,48] minus [16,32], 100 ms ~ one delivery at 1 MiB. 15% = decision sensitivity, not confidence. Pair A1/B1, B2/A2. Only paired pause bands plus rate floor qualify a directional prediction. Quantitative also requires all time and delta bounds. One boot is one cluster. No extrapolation to ordinary services, SD1 or firmware.",
+    "units": "us and MiB/s; sink intervals include begin to first and final short request"
+  }
+}

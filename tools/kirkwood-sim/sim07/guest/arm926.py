@@ -15,6 +15,9 @@ PINS = QK / 'inputs.json'
 PLAN = dict(schema='sim07-arm926-v1', order='ABBA', requests=16, depth=1,
             response_bytes=65536, service_cpu_ns=80_000_000, pause_ns=130_000_000,
             work_cpu_ns=20_000_000, concurrent='B', split='validation', fit=False)
+WAITS = dict(PLAN, schema='sim07-arm926-wait-v1', pause_ns=300_000_000,
+             concurrent=None, work_cpu_ns=0,
+             wait_ns={'A': [80_000_000]*16, 'B': [0, 0, 0, 320_000_000]*4})
 CC = ('legacy-compat/local/publication/legal-ts419/per-package/toolchain-external-bootlin/'
       'host/opt/ext-toolchain/bin/arm-linux-gcc')
 FLAGS = '-static -s -Os -Wall -Wextra -Werror -march=armv5te -mfloat-abi=soft'.split()
@@ -54,7 +57,7 @@ def identity(p, out):
     return {k: sha(v) for k, v in {**p, **media}.items()}
 
 
-def prepare(paths, out):
+def prepare(paths, out, waiting):
     # Reuse the entropy injection of the ARM926 fixture, without an SMB root.
     sys.path.insert(0, str(QK))
     from guest import seed_dtb
@@ -64,7 +67,8 @@ def prepare(paths, out):
     for name in ('dev', 'proc'):
         (fs / name).mkdir(parents=True)
     env = dict(os.environ, TMPDIR=str(out))
-    sp.run([paths['cc'], *FLAGS, paths['source'], '-o', fs / 'init'],
+    flags = FLAGS + (['-DWAIT_PROFILE'] if waiting else [])
+    sp.run([paths['cc'], *flags, paths['source'], '-o', fs / 'init'],
            env=env, check=True, timeout=30)
     disk = out / 'root.ext4'
     with disk.open('xb') as f:
@@ -72,15 +76,15 @@ def prepare(paths, out):
     sp.run(['mkfs.ext4', '-q', '-F', '-O', '^has_journal', '-d', fs, disk],
            env=env, check=True, timeout=10)
     sp.run(['e2fsck', '-fn', disk], env=env, check=True, timeout=10)
-    write(out / 'plan.json', dict(plan=PLAN, session=out.name, sha256=identity(paths, out),
-                                  compiler=FLAGS, machine=OPTIONS, append=APPEND))
+    write(out / 'plan.json', dict(plan=WAITS if waiting else PLAN, session=out.name, sha256=identity(paths, out),
+                                  compiler=flags, machine=OPTIONS, append=APPEND))
     print(sha(out / 'plan.json'))
 
 
 def run(paths, out, pin, freeze):
     require(sha(out / 'plan.json') == pin, 'plan mismatch')
     plan = json.loads((out / 'plan.json').read_text())
-    require(plan['session'] == out.name and plan['plan'] == PLAN, 'plan drift')
+    require(plan['session'] == out.name and plan['plan'] in (PLAN, WAITS), 'plan drift')
     require(identity(paths, out) == plan['sha256'], 'source or medium drift')
     require(re.fullmatch('[a-f0-9]{64}', freeze or ''), 'freeze receipt required')
     write(out / 'start.json', dict(plan_sha256=pin, freeze_sha256=freeze,
@@ -104,6 +108,7 @@ def main():
     parser.add_argument('action', choices=('prepare', 'run'))
     parser.add_argument('--lab', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--wait-profile', action='store_true', help='prepare the waiting experiment')
     parser.add_argument('--plan-sha256')
     parser.add_argument('--freeze-sha256')
     args = parser.parse_args()
@@ -112,8 +117,9 @@ def main():
     require(',' not in str(out), 'invalid output name')
     paths = inputs(args.lab.resolve())
     if args.action == 'prepare':
-        prepare(paths, out)
+        prepare(paths, out, args.wait_profile)
     else:
+        require(not args.wait_profile, 'the pinned plan already selects the profile')
         run(paths, out, args.plan_sha256, args.freeze_sha256)
 
 

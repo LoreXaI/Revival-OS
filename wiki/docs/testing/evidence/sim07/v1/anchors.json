@@ -1,0 +1,72 @@
+{
+  "fit_allowed": false,
+  "memory": {
+    "fit_allowed": false,
+    "s1_aa_over_limits": [
+      "elapsed_ns",
+      "max_pause_ns",
+      "max_frame_ns",
+      "first_response_ns",
+      "dashboard_p95_ns",
+      "busy_ns"
+    ],
+    "s1_host_saved_B": 50521072,
+    "x0d_qd1_vs_native_reader_delta_pct": -21.076631701631705,
+    "x0d_qd2_vs_qd1_reader_delta_pct": {
+      "16384": 0.2617801047120419,
+      "262144": 4.826546003016591
+    },
+    "x1d_bypass": [
+      0,
+      1024
+    ],
+    "x1d_irq26": [
+      1024,
+      1024,
+      0,
+      0
+    ]
+  },
+  "network": {
+    "eth06-f6-92-d-a2": {
+      "MiB_s": 9.54571286050262,
+      "cap_B": 8388608,
+      "gaps_ge_500ms": 6,
+      "worker_us_MiB": 37346.9387755102
+    },
+    "eth06-f6-92-d-a8": {
+      "MiB_s": 12.618865911915883,
+      "cap_B": 8388608,
+      "gaps_ge_500ms": 6,
+      "worker_us_MiB": 37959.18367346939
+    },
+    "eth06-f6-92-d-b1-r3": {
+      "MiB_s": 12.216988030722122,
+      "cap_B": 1048576,
+      "gaps_ge_500ms": 0,
+      "worker_us_MiB": 38367.34693877551
+    },
+    "eth06-f6-92-d-b2": {
+      "MiB_s": 11.643669241685902,
+      "cap_B": 1048576,
+      "gaps_ge_500ms": 0,
+      "worker_us_MiB": 39183.67346938776
+    },
+    "rx": {
+      "MiB_s": 69.55685284897618,
+      "overlap": 0.9967770458636049,
+      "switches": 403
+    },
+    "tx": {
+      "MiB_s": 152.8984560903698,
+      "overlap": 0.7892087041968568,
+      "switches": 254
+    }
+  },
+  "network_inputs": {
+    "f5-84-v1/network": "9ac22b45a94381a9e07104f1455149f8038fc442775d456fa6aa3cd698511513",
+    "freeze-89-v1/calibration": "8b1895d5659f2761e2e8a82517d7d593694b9c980b88b7b4be821528e32b5e98",
+    "live-92-v1/physical": "f7f065c93b8b6a8dbe2ff56ee8db6322b18c49e921edda8b70bd37c1200dde99",
+    "turn84-v1/plateau-84a": "8c4850469e741d21153e5bb8f485e41840cfc709a7f7664f181730ec1e6bf065"
+  }
+}

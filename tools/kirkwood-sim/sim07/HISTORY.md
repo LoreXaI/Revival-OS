@@ -1,6 +1,6 @@
 # SIM-07 · Regressioni da conservare
 
-**Una buona media può nascondere un ordine sbagliato.** I controlli storici seguenti conservano separatamente l'errore di livello, le inversioni e le parità. Sono verifiche sulle conclusioni pubblicate. Manca una validazione indipendente del nuovo modello SIM-07.
+**Una buona media può nascondere un ordine sbagliato.** I controlli storici seguenti conservano separatamente l'errore di livello, le inversioni e le parità. Sono verifiche sulle conclusioni pubblicate. Resta aperta la validazione fisica indipendente dei costi integrati.
 
 Dalla directory `tools/kirkwood-sim` eseguire
 

@@ -27,6 +27,9 @@ struct sample {
 };
 struct trace {
     struct sample request[N], sink[N], begin[N], produced[N], sent[N];
+#ifdef WAIT_PROFILE
+    struct sample wake[N];
+#endif
     struct sample worker[CAP+1];
     unsigned count, retx;
     volatile sig_atomic_t stop;
@@ -81,8 +84,21 @@ static void transfer(int fd, void *buf, size_t size, int sending)
     }
 }
 
-static void server(int fd, struct trace *t)
+#ifdef WAIT_PROFILE
+static void delay(ns until)
 {
+    struct timespec deadline = {until / 1000000000, until % 1000000000};
+    int rc;
+    do {
+        rc = clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &deadline, NULL);
+    } while (rc == EINTR);
+    check(rc == 0);
+}
+#endif
+
+static void server(int fd, struct trace *t, char arm)
+{
+    (void)arm;
     unsigned char data[BYTES];
     for (unsigned i = 0; i < N; ++i) {
         unsigned char id;
@@ -91,6 +107,11 @@ static void server(int fd, struct trace *t)
         t->begin[i] = stamp();
         work(t->begin[i].cpu + 80000000LL);
         t->produced[i] = stamp();
+#ifdef WAIT_PROFILE
+        ns wait = arm == 'A' ? 80000000LL : ((i+1) % 4 ? 0 : 320000000LL);
+        if (wait) delay(t->produced[i].mono + wait);
+        t->wake[i] = stamp();
+#endif
         memset(data, id, BYTES);
         transfer(fd, data, BYTES, 1);
         t->sent[i] = stamp();
@@ -154,11 +175,16 @@ static void window(unsigned index, char arm)
 
     pid_t service = fork();
     check(service >= 0);
-    if (!service) { close(client); server(peer, t); }
+    if (!service) { close(client); server(peer, t, arm); }
     close(peer);
     int gate[2];
     pid_t worker = -1;
-    if (arm == 'B') {
+#ifdef WAIT_PROFILE
+    const int concurrent = 0;
+#else
+    const int concurrent = arm == 'B';
+#endif
+    if (concurrent) {
         check(pipe(gate) == 0);
         worker = fork();
         check(worker >= 0);
@@ -186,6 +212,9 @@ static void window(unsigned index, char arm)
         report("request", i, t->request[i]);
         report("begin", i, t->begin[i]);
         report("produced", i, t->produced[i]);
+#ifdef WAIT_PROFILE
+        report("wake", i, t->wake[i]);
+#endif
         report("sent", i, t->sent[i]);
         report("sink", i, t->sink[i]);
     }

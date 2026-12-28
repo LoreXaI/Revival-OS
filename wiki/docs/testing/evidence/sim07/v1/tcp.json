@@ -1,0 +1,188 @@
+{
+  "b2": {
+    "max_gap_ns": 307428864,
+    "read": 42,
+    "repeat_mean_B": 1448.0,
+    "sender": {
+      "bytes_acked": 51389717,
+      "bytes_received": 8782,
+      "bytes_retrans": 761648,
+      "data_segs_out": 36071,
+      "dsack_dups": 0,
+      "rcv_ooopack": 0,
+      "total_retrans": 526,
+      "total_rto": 1,
+      "total_rto_recoveries": 1
+    }
+  },
+  "fit": false,
+  "historical": true,
+  "igb": {
+    "drop": 0,
+    "gap_ns": 2681479,
+    "holes": 3,
+    "peak": {
+      "first_to_last_ns": 9057378,
+      "gap_ns": 113429216,
+      "last_to_sink_ns": 2364726,
+      "longest_silence_ns": 190572,
+      "overlaps": 0,
+      "range_B": [
+        30416859,
+        31465571
+      ],
+      "read": 30,
+      "sacks": 0,
+      "until_data_ns": 101849841
+    },
+    "reads_with_holes": [
+      47
+    ]
+  },
+  "matched84": {
+    "rx_8": {
+      "body_MiB_s": 16.011313544114916,
+      "drain_MiB_s": 16.006298078136293,
+      "dsack_dups": 7,
+      "overlap_fraction": 0.9996684663643691,
+      "total_retrans": 7,
+      "total_rto": 0
+    },
+    "rx_free": {
+      "body_MiB_s": 62.455443621711346,
+      "drain_MiB_s": 62.45512730234697,
+      "dsack_dups": 163,
+      "overlap_fraction": 0.9878773935136943,
+      "total_retrans": 163,
+      "total_rto": 0
+    },
+    "tx_8": {
+      "body_MiB_s": 16.015011891603006,
+      "drain_MiB_s": 15.992420022705526,
+      "dsack_dups": 0,
+      "overlap_fraction": 0.999914792281353,
+      "total_retrans": 0,
+      "total_rto": 0
+    },
+    "tx_free": {
+      "body_MiB_s": 173.47011017845628,
+      "drain_MiB_s": 169.01558161909335,
+      "dsack_dups": 0,
+      "overlap_fraction": 0.7802785702407463,
+      "total_retrans": 0,
+      "total_rto": 0
+    }
+  },
+  "qk92_on": [
+    {
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 376,
+        "data_segs_out": 43,
+        "dsack_dups": 1,
+        "total_retrans": 1,
+        "total_rto": 0
+      },
+      "fires": 1,
+      "hold_ns": 0,
+      "immediate": false,
+      "index": 5,
+      "packets": 42,
+      "srtt_us": 988.625,
+      "ticks": 4
+    },
+    {
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 0,
+        "data_segs_out": 42,
+        "dsack_dups": 0,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "fires": 0,
+      "hold_ns": 0,
+      "immediate": true,
+      "index": 6,
+      "packets": 42,
+      "srtt_us": 1005.375,
+      "ticks": 5
+    },
+    {
+      "delta": {
+        "bytes_acked": 376,
+        "bytes_retrans": 0,
+        "data_segs_out": 1,
+        "dsack_dups": 0,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "fires": 0,
+      "hold_ns": 0,
+      "immediate": true,
+      "index": 7,
+      "packets": 1,
+      "srtt_us": 1084.875,
+      "ticks": 202
+    },
+    {
+      "delta": {
+        "bytes_acked": 59744,
+        "bytes_retrans": 376,
+        "data_segs_out": 43,
+        "dsack_dups": 1,
+        "total_retrans": 1,
+        "total_rto": 0
+      },
+      "fires": 1,
+      "hold_ns": 18000000,
+      "immediate": false,
+      "index": 8,
+      "packets": 42,
+      "srtt_us": 957.625,
+      "ticks": 4
+    }
+  ],
+  "schema": "sim07-tcp-v1",
+  "signatures85": {
+    "rx": {
+      "bytes_retrans": 24816,
+      "data_segs_out": 188482,
+      "dsack_dups": 66,
+      "host_TCPFastRetrans": 0,
+      "host_TCPLossProbes": 66,
+      "receiver_ooo": 0,
+      "total_retrans": 66,
+      "total_rto": 0,
+      "windows": 8
+    },
+    "tx": {
+      "bytes_retrans": 382760,
+      "data_segs_out": 141582,
+      "dsack_dups": 0,
+      "host_TCPFastRetrans": 264,
+      "host_TCPLossProbes": 7,
+      "receiver_ooo": 207,
+      "total_retrans": 271,
+      "total_rto": 0,
+      "windows": 6
+    }
+  },
+  "sources": {
+    "f6-86-v1/ack-counters": "d4e98ac136c900f74f0f31175e5f537906148fe3b7007990a5ea754e27a53dd9",
+    "f6-86-v1/block189": "376ded2651a3ab43397f43d04498450e65afacd5c3a987cb9e380ae41f1ab606",
+    "live-92-v1/audit": "9e875d22fdb1c0c18787bbd8f773f04a6d620c9eb3ba0e426e60decac15db370",
+    "physical-94-v1/igb": "1d6078c34372a316a8518cdf15fe6ec0ed127a357fdd3626c2422f06855e22d4",
+    "turn84-v1/ladder-84": "45704c76773927c118bddf9e17c1f91b4031a8c198f2411ee5435bb61c3d639f"
+  },
+  "tail_B": {
+    "128": 752,
+    "32": 912,
+    "64": 376
+  },
+  "window7": {
+    "after_duplicate_ns": 45105,
+    "cover_ns": 3992275,
+    "repeat_ns": 3947170
+  }
+}

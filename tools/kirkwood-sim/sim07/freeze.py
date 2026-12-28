@@ -11,7 +11,7 @@ def forecast():
         at = {str(m): ts[m//cap-1] for m in (16,24,32,40,48)}
         left, right = at['32']-at['16'], at['48']-at['32']
         predicted[str(cap)] = dict(duration_us=model['duration_us'], milestones_us=at,
-                                   delta_us=right-left, intervals_us=[left,right], **model['primary'])
+                                   delta_us=right-left, intervals_us=[left,right], **{k:v for k,v in model['primary'].items() if k != 'bytes_at_2s'})
     return dict(schema='sim07-freeze-v1', predictions=predicted,
                 units='us and MiB/s; sink intervals include begin to first and final short request',
                 physical='New session only. H3 NAPI conditional, 96/P4, GE0 RAM Direct120 49 MiB QD1 8/1/1/8; no fit.',

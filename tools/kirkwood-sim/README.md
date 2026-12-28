@@ -1,5 +1,7 @@
 # Kirkwood su un core · fase 4
 
+**[SIM-07](sim07/README.md)** · Continuità SMB, concorrenza fra servizi, rete e avanzamento di Linux MD su un core. [Prove e limiti](../../wiki/docs/testing/sim07.md).
+
 **Dal guest al simulatore.** [QK-01](qk01/README.md) riusa le richieste per membro prodotte da Linux MD. Il [profilo di rete](qk01/NETWORK.md) aggiunge SMB e NFS via NIC virtuale, rTorrent e replay C2. [Prove con i relativi limiti](../../wiki/docs/testing/qk01.md).
 
 **Aggiornamento alla fase 5.** Il [rapporto SIM-05](PHASE5.md) riesamina il risultato storico con tempo interno al poll. [Istruzioni e dataset 1.1](SIM05.md) · [Contratto con la sessione B](contracts/k5-v1/README.md) · [Verifica delle misure fisiche](EXTERNAL.md).
