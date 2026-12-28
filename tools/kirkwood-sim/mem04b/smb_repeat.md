@@ -1,0 +1,3 @@
+# Il risultato del primo lotto sopravvive alla rotazione inversa?
+
+Il controllo A esterno di progresso dell'hash nel primo lotto passa da 808 a 871 blocchi, oltre la tolleranza del 5%. Prima del secondo lotto fissiamo il solo cambiamento nell'ordine interno delle coppie, A BA AB BA AB A. Restano invariati piano, binario, CPU 2 e 3, ingressi, dose, intervalli temporali, soglie, controlli sulle due A esterne e condizioni di arresto. Previsione invariata. Conservare separatamente il primo lotto e il secondo, senza sostituire i risultati o selezionare le rotazioni migliori. Nessun avvio in contemporanea con la serie confirm o altri guest ARM.

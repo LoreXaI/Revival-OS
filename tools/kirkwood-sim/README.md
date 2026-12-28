@@ -1,5 +1,7 @@
 # Kirkwood su un core · fase 4
 
+**[MEM-04B](mem04b/README.md)** · Concorrenza, HTTP e ammissione TCP durante una scrittura. [Esiti](../../wiki/docs/testing/mem04b.md).
+
 **[MEM-04](mem04/README.md)** · RAM, lavoro evitabile e condizioni di ammissione TCP. [Esiti](../../wiki/docs/testing/mem04.md).
 
 **[SIM-07C](sim07c/README.md)** · Geometria TCP, code Ethernet e lettore su due guest isolati. [Esiti](../../wiki/docs/testing/sim07c.md).

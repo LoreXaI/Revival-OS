@@ -1,0 +1,5 @@
+# Il ritardo della richiesta precedente influenza il risultato?
+
+INTERACTIVE mostra una coda già sul client. Con scadenze ogni 10 ms il p95 del solo tratto da invio a risposta è spesso superiore a 10 ms. Al più una richiesta pendente, così una risposta in ritardo sottrae tempo anche a quelle successive. Il controllo del tempo primario fallisce col lettore pronto e quello di latenza fallisce col lettore intermittente. Conservare tutti i risultati.
+
+Una sola controprova. Nuova coppia di guest, un riscaldamento per profilo, stesse quattro coppie in ordine interno inverso. Dilatare il periodo da 10 a 20 ms mantenendo la finestra di 240 ms, con 12 GET. Dose confrontabile fra A e B entro profilo. p95 a rango superiore coincide col massimo su 12 osservazioni. Attesa di riduzione delle scadenze già superate prima dell'invio e della propagazione, possibile permanenza di una differenza sul solo tratto richiesta-risposta. Stessi criteri di INTERACTIVE, scadenza relativa 20 ms. Non promuovere a fronte di controlli instabili.
