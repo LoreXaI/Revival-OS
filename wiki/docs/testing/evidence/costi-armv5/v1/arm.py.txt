@@ -1,0 +1,80 @@
+"""Static ARM inventory. Run on a trusted, read-only extract, never execute the files."""
+import argparse
+import collections
+import hashlib
+import os
+from pathlib import Path
+import re
+import subprocess as sp
+
+TARGET = re.compile(
+    r'(?:__aeabi_\w+|(?:__)?(?:u?div|u?mod|mul|ashl|ashr|lshr)\w*di[34]|'
+    r'memcmp|bcmp|__bitmap_equal|bitmap_equal|memchr(?:_inv)?|memscan|'
+    r'strn?(?:len|cmp|casecmp)|strr?chr|strncpy_from_user|strnlen_user|'
+    r'(?:__)?mem(?:cpy|move|set)|memzero_explicit|'
+    r'_*copy_(?:to|from)_user|arm_copy_(?:to|from)_user|csum_\w+|'
+    r'bio_(?:alloc\w*|reset)|__alloc_pages\w*|malloc|calloc|realloc|free|geteuid)')
+INS = re.compile(r'^\s*([\da-f]+):\s+[\da-f]{4}(?: ?[\da-f]{4})?\s+(\w+)\s*(.*)')
+BRANCH = re.compile(r'b(?:eq|ne|hi|ls|cc|cs|lo|hs|gt|ge|le|lt|pl|mi|vc|vs)?$')
+SYM = re.compile(r'<([^+>@]+)(?:@plt)?>')
+RELOC = re.compile(r'R_ARM_(?:CALL|JUMP24)\s+(\S+)')
+FIELDS = ['file','sha256','arch','needed','ldrb','strb','ldm','stm','byte_edges','sites']
+
+def scan(path, name, prefix):
+    env = dict(os.environ, LC_ALL='C')
+    info = sp.check_output([prefix+'readelf','-AWd',path],text=True,env=env)
+    arch = re.search(r'Tag_CPU_arch: (\S+)',info)
+    deps = sorted(re.findall(r'\(NEEDED\).*?\[(.*?)\]',info))
+    sites = collections.Counter()
+    counts = collections.Counter()
+    last_byte = None
+    with sp.Popen([prefix+'objdump','-drw',path],stdout=sp.PIPE,env=env,
+                  text=True,errors='replace') as proc:
+        for line in proc.stdout:
+            if line.startswith('Disassembly of section'):
+                last_byte = None
+            match = INS.match(line)
+            if not match:
+                continue
+            pc, op, args = match.groups()
+            pc = int(pc,16)
+            for tag in ('ldrb','strb','ldm','stm'):
+                if op.startswith(tag):
+                    counts[tag] += 1
+                    if tag.endswith('b'):
+                        last_byte = pc
+                    break
+            if BRANCH.fullmatch(op) and last_byte is not None:
+                addr = args.split(' ',1)[0].strip()
+                if re.fullmatch('[a-f0-9]+',addr):
+                    dest = int(addr,16)
+                    if pc-128 <= dest <= last_byte < pc and 'R_ARM_' not in args:
+                        counts['byte_edges'] += 1
+            if op in ('b','bl','blx'):
+                hit = RELOC.search(args) or SYM.search(args)
+                if hit and TARGET.fullmatch(hit[1]):
+                    sites[hit[1]] += 1
+    if proc.returncode:
+        raise RuntimeError(name)
+    return [name,hashlib.sha256(path.read_bytes()).hexdigest(),
+            arch[1] if arch else '-',','.join(deps) or '-',
+            *(counts[f] for f in FIELDS[4:9]),
+            ','.join('%s=%d'%v for v in sorted(sites.items())) or '-']
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('prefix',help='ARM binutils prefix, including final dash')
+    cli.add_argument('root',type=Path)
+    cli.add_argument('kernel',type=Path)
+    args = cli.parse_args()
+    print(*FIELDS,sep='\t')
+    print(*scan(args.kernel,'vmlinux',args.prefix),sep='\t')
+    for p in sorted(args.root.rglob('*')):
+        if p.is_symlink() or not p.is_file():
+            continue
+        with p.open('rb') as f:
+            if f.read(4) != b'\x7fELF':
+                continue
+        print(*scan(p,'/'+p.relative_to(args.root).as_posix(),args.prefix),sep='\t')
+if __name__ == '__main__':
+    main()

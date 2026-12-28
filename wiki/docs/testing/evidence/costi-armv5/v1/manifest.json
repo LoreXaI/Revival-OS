@@ -1,0 +1,173 @@
+{
+  "topic": "costi-armv5",
+  "version": "v1",
+  "campaign": "Consolidamento ARMv5 e opportunità 1.91",
+  "method": "1.1 @ 6e617046795c67d2855106d51abc57a8c45a60d4",
+  "procedure": "Ispezione statica e fixture S1 senza rete",
+  "conditions": "p1 b4a5403a, oggetto vmlinux H3. GCC 13.3.0 Bootlin ARMv5 EABI, binutils 2.41. QEMU user ARM926, Nettle 3.10.",
+  "units": "TSV per percorso, SHA-256, attributo architettura, dipendenze NEEDED, numero di mnemonici, archi brevi e siti statici. CSV S1 in byte e conteggi.",
+  "outcome": "597 ELF incl. vmlinux e 143 moduli di quattro release. Solo 49 della release 96. Riferimento S1 riprodotto esattamente. 2304 layout e fixture 30 lunghezze, CSV e riepiloghi identici.",
+  "limits": "Nessun inventario runtime. Esclusi link, script, archivi statici non ELF e applicazioni esterne alla p1. Payload storici distinti. Nessun tempo CESA misurato. Gli script richiedono gli artefatti originali e non sono strumenti di installazione.",
+  "sources": [
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "tools/smb-s1/test.c",
+      "sha256": "f623a6e64cba7845fc1ee0b91fd2b975a401b5e87c0132c490531b1f340381cf"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "tools/smb-s1/vector.h",
+      "sha256": "1cb522b77d8e867d03c722630be501681686777f4ba0bd8cb4c5cad2c3f8c6c7"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "tools/smb-s1/replay.sh",
+      "sha256": "ec4bdce1492258eb97c69441c149cda39e7562611b8ff3af2424ecc973ccbb98"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "tools/smb-s1/headers.sha256",
+      "sha256": "0d876ff1176fd7a8b1b59bae433a1b429a705b83aba18a18b8d3410dc15dc13c"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/configs/revival_services_ts419_armv5_defconfig",
+      "sha256": "a84522f11152de516260edd6686095350fd718014e4fe5113c67f0875c0af323"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/workload/observe.c",
+      "sha256": "5184a6748bf9fc96b18b1457895a4509c6fb9f83f706bb0bd7c7abdeb1f594e9"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/rtorrent/web/revival-torrents.cpp",
+      "sha256": "de23d50af3d7b2df5ff8be518e522a37d87945408e343aeab6611f6ea756a9af"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/amule/defaults.tsv",
+      "sha256": "d6fef4e1750d67e2e245c4b3869fed9b10e083ba8b0d3f26ce1624187dd987c2"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "kernel/candidate-191/build.sh",
+      "sha256": "eb8e19d6ea5b954fbc3770688619ae40a2b1a71084ac1ae8f42ff534d14fe856"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/config/data-policy.sh",
+      "sha256": "11eb67e107231f34e28b1db74c368fc5cf4899e5ac36aa0e442b73e28302697c"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/samba-s1/format.h",
+      "sha256": "cc29e4da3c8b9281e09acf41b15720e70bfedede147559fe606b1d1f773f3d1e"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/samba-s1/tx.c",
+      "sha256": "e86e49428ae46003c5054bfeca146993f108cfdcf442985b7149d443cacc924f"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/samba-s1/tx.h",
+      "sha256": "12bf82aae2165b1446a276f6dc22bdfb4d05d6eca9ae6dc846244417a4c36fd4"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/samba-s1/abi.h",
+      "sha256": "f1d427e0631d05ad2ff4119c1eaa968636c6424aa4915a20b3b9dc691af34c79"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/samba-s1/bridge.c",
+      "sha256": "33697e79540c58c05ff745cdb33dcd9b45b7aad2dbc6e69b557ef12f99bf7c8e"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/samba-s1/exports.map",
+      "sha256": "c99cf2a2ba1680d1a76c3d19ec602acffc93826909b8faef4509007c8255be76"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/samba-s1/install.py",
+      "sha256": "60a66204b764dd5e83a8b5afac054c46fa3502ce4f3b19535ed6c5129a924062"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-feroceon.md",
+      "sha256": "f2eb8076eab87e17904a0981f4d79e23fa4007827d44b2b8e384beccdffd90f0"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-ram1.md",
+      "sha256": "3950ddc529691a100c2c7830ade5adf34b990376a705aee1550345a6726a4793"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-servizi.md",
+      "sha256": "9e8ad7139bbf838b61fef7c446d3e8d03dd035351d798ad26662a8a16adddba2"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-geometria.md",
+      "sha256": "15c29b338b5e5f8216852baf3bebea769dd4193a8de6764413a7a2fc81a12bb2"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/eth06-f6.md",
+      "sha256": "61af9e26dd4615a6bdc04f33502a3c1d14bee9f27a495dfeef9aeb752b29a144"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/phy01.md",
+      "sha256": "421fef294d4b2da701061fd4d7890f5c77af74de30f92dcfe528790d891a005b"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "wiki/docs/testing/samba-s1.md",
+      "sha256": "eb79058341473b79a8af06b2c09d8226ceecb66bff9339bb63b2f8e0d528b8f4"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "wiki/docs/testing/performance.md",
+      "sha256": "68ab2b8c2eb6b3ee63f8075a3f34f11a329c455618e1e352d865562602c48820"
+    }
+  ],
+  "inputs": {
+    "p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+    "vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+    "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "raid1_o": "96743d7a0478ad0764f6fba4db6dcfe2b9d03c99a47bf414f25c03d8602ec419",
+    "ref.so": "7e680214b3b5cce273c1314e0d0f0ef6524791a2b12a40b7f29d85b5be0244b3",
+    "local.so": "03995260fc0fbe1f1ffc8035fd8397b122076142ef8dae6e198d2db9e44f4ec6",
+    "local.log": "dafa5abd24c3cc8c3d97075cf847504d175bfdc01c3bf63ad9d13e751b470df8",
+    "local.csv": "5fea3cc735f34def51e899d275713413534a1ce9379b43e6b0b9b6c7f55c0894",
+    "linux_6.12.119_sha256": {
+      "fs/namei.c": "9c3a08b71bdd42e13c44eae817a431627fe1439a893f0730c9912f6c82c378ff",
+      "fs/readdir.c": "6985af5159f094beab3d8c9c8ca870fd67907596a415230eb9b09b062bb17b56",
+      "fs/dcache.c": "6f5a36eea1a44c9906633216b37698eecfa0d99658cff0f1cd59a2080a63e59e",
+      "lib/strncpy_from_user.c": "7e239f577a474399074fd3fbadbabcbc6ad3bd7bbce78f522ce59400baaeacd7",
+      "arch/arm/lib/memchr.S": "a9805814164f4831d771dc8b452faae962435e121546adaca0886fe4951f310c",
+      "arch/arm/lib/uaccess_with_memcpy.c": "63aee745921758579e837ebaedc4a8172dbfd6baa99fd11f4f69c80613191766",
+      "lib/raid6/algos.c": "ee9a9b1d4d8797452c59cd7ba569a81ed6a8b0e0b94140f3876a2006f44c7a03",
+      "crypto/async_tx/async_pq.c": "65e4dcd7707e55fb31b350328f2981825c7bc60079b53cb42be34b3974c07a76",
+      "arch/arm/Kconfig": "cad217faac426226e43b800b09d4d05253ffb284e666fe55b84692b5eb3d49c7",
+      "drivers/md/raid5.c": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "drivers/net/ethernet/marvell/mv643xx_eth.c": "4342e279b6d1f2013d977bc9ff2423d9b1600cd8eba54c89fd0b28040e28737b"
+    }
+  },
+  "reproduce": [
+    "Controllare SHA256SUMS.txt. Usare solo artefatti di fiducia e macchine di laboratorio. Preparare ROOT come directory vuota privata. Su copia p1 offline, debugfs -R \"rdump /lib /usr /bin /sbin /opt $ROOT\" candidate.ext4 senza -w. Un utente non privilegiato può non ripristinare UID o GID. Verificare i digest dei contenuti.",
+    "python3 arm.py.txt \"$PREFIX\" \"$ROOT\" \"$VMLINUX\" > nuovo.tsv con PREFIX uguale al percorso binutils ARM fino al trattino finale. cmp nuovo.tsv elf.tsv. Per i moduli filtrare /lib/modules/6.12.119-lcd-lab-revival-direct-services/. Sommare per nome esatto nella colonna sites. Ispezionare i casi con objdump -drw. I nomi __memcpy e memcpy possono indicare lo stesso codice.",
+    "Per S1 seguire tools/smb-s1/replay.sh del commit indicato. Esportare percorsi assoluti CC, QEMU, ROOT estratta, HEADERS target, SRC=.../buildroot/full-system/samba-s1 e TEST=.../tools/smb-s1. In una nuova directory vuota eseguire bash /percorso/layout.sh.txt. Verificare i digest e il riepilogo. La fixture usa test.c con OFFLINE_CHECKS, separata dai due ELF di servizio.",
+    "Confrontare ref.asm e local.asm intorno a 0x2ac4. Verificare provenienza allineamento e unico chiamante prima di trasferire la proposta. Per i carichi indicati 49 * (65536 + 6) blocchi, 49 * 9 lotti. Nessuna chiave di dispositivo o codice del firmware nelle acquisizioni."
+  ],
+  "attachments": {
+    "arm.py.txt": "41033897d4fa1a5e6b17ce59dd1d23d72963d61c6ee6aba6bd05526b4c92b099",
+    "elf.tsv": "32924e9245a89a9598ca7ee6ad688deeccc2934d498b5f714bd7d3d591e7b6e4",
+    "layout.csv": "5fea3cc735f34def51e899d275713413534a1ce9379b43e6b0b9b6c7f55c0894",
+    "layout.sh.txt": "a93b1cf300ddc6ca33f71c9db4877638541376345aadf08b12b836bd137fc61a"
+  }
+}

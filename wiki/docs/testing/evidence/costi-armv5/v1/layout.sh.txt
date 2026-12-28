@@ -1,0 +1,70 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Laboratory only. Empty directory. SRC, ROOT, CC, HEADERS, TEST and QEMU are absolute.
+set -eu
+cp "$SRC"/{tx.h,tx.c,bridge.c,format.h,abi.h,exports.map} .
+build() {
+ "$CC" -std=gnu11 -O2 -Wall -Wextra -Werror -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fPIC -pthread -shared -Wl,-z,now,-z,relro,-z,defs -Wl,--version-script=exports.map -I"$HEADERS" bridge.c tx.c -L"$ROOT/usr/lib/revival/samba-cesa" -L"$ROOT/usr/lib" -Wl,-rpath-link,"$ROOT/usr/lib:$ROOT/lib" -l:libgnutls.so.30 -l:libnettle.so.8 -ldl -s -o tx.so
+ mv tx.so "$1.so"
+ sha256sum "$1.so"
+ "${CC%gcc}objdump" -d "$1.so" > "$1.asm"
+ grep -c 'bl.*<memcpy@plt>' "$1.asm"
+}
+build ref
+cmp ref.so "$ROOT/usr/lib/revival/samba-s1/tx.so"
+python3 - <<'PY'
+from pathlib import Path
+p=Path('format.h')
+t=p.read_text()
+a=t.index('    for (size_t offset = 0;',t.index('static void counters('))
+b=t.index('        put_u32(',a)
+p.write_text(t[:a]+'''    if (!padded)
+        return;
+    stream = __builtin_assume_aligned(stream, 4);
+    stream[0] = 3;
+    memcpy(stream + 1, nonce, NONCE);
+    put_u32(stream + 1 + NONCE, first);
+    for (size_t offset = BLOCK; offset < padded; offset += BLOCK) {
+        memcpy(stream + offset, stream, 1 + NONCE);
+'''+t[b:])
+PY
+build local
+cat > layout.c <<'C'
+#include "tx.h"
+#include <string.h>
+#include <stdio.h>
+#include "format.h"
+static _Alignas(32) unsigned char dst[122880+64];
+static unsigned char in[48];
+int main(void) {
+    unsigned sizes[] = {0,16,32,48,96,112,4096,122864,122880};
+    unsigned tests = 0;
+    for (unsigned s=0; s<9; ++s) for(unsigned a=0;a<8;++a)
+    for (unsigned b=4;b<=32;b+=4) for(unsigned k=0;k<4;++k) {
+        unsigned n=sizes[s],first=(unsigned[]){0,1,7680,524288}[k];
+        memset(dst,0x55,sizeof dst);
+        for(unsigned j=0;j<sizeof in;j++) in[j]=(unsigned char)(j*31+tests);
+        counters(dst+b,in+a,first,n);
+        for(unsigned j=0;j<sizeof dst;j++) {
+            unsigned off=j-b,q=off%16;
+            unsigned char expect=off>=n?0x55:q==0?3:q<12?in[a+q-1]:(first+off/16)>>(8*(15-q));
+            if (dst[j]!=expect) return 1;
+        }
+        ++tests;
+    }
+    printf("layout %u OK\n",tests);
+}
+C
+"$CC" -std=gnu11 -O2 -static layout.c -o layout
+"$QEMU" -cpu arm926 ./layout
+for profile in ref local; do
+ src=$SRC
+ if [ "$profile" = local ]; then src=$PWD; fi
+ "$CC" -std=gnu11 -O2 -Wall -Wextra -Werror -fstack-protector-strong -D_FORTIFY_SOURCE=2 -I"$HEADERS" -I"$src" -pthread -Wl,-z,now,-z,relro "$TEST/test.c" -L"$ROOT/usr/lib" -Wl,-rpath-link,"$ROOT/usr/lib:$ROOT/lib" -l:libnettle.so.8 -o "$profile-arm"
+ timeout 60 "$QEMU" -cpu arm926 -L "$ROOT" "./$profile-arm" nettle > "$profile.csv" 2> "$profile.log"
+ cat "$profile.log"
+done
+cmp ref.csv local.csv
+cmp ref.log local.log
+wc -l local.csv
+sha256sum local.csv local.log

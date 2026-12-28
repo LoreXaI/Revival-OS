@@ -1,0 +1,183 @@
+{
+  "raid1_objects": {
+    "baseline": {
+      "sha256": "96743d7a0478ad0764f6fba4db6dcfe2b9d03c99a47bf414f25c03d8602ec419",
+      "calls": [
+        [
+          "57e8",
+          "memcmp"
+        ]
+      ]
+    },
+    "wrapper": {
+      "sha256": "d62d8f44563cf00fc6c9d1864f8a4762915826ca6fac0218d1bb70316334e194",
+      "calls": [
+        [
+          "5818",
+          "memcmp"
+        ]
+      ]
+    },
+    "direct": {
+      "sha256": "c04582d9a6f7449a8df780c993e04997ebb57f9539b34bddbe38664f05d56267",
+      "calls": [
+        [
+          "57f8",
+          "__bitmap_equal"
+        ],
+        [
+          "5810",
+          "memcmp"
+        ]
+      ]
+    }
+  },
+  "command_sha256": "4f579364ddadea1c86382c853673cbb655c8211b07ffdcdc4cba1c4c70384834",
+  "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "kernel_sources": {
+    "drivers/md/raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+    "drivers/md/raid1-10.c": "8dc5d835ab007bc2d36ca02206a3e371b4b8693af88ec2f5c39656591dfe7b0c",
+    "drivers/md/raid10.c": "b14f1b9bec6e9f36cf2f1f86b5028508679af24ad8071291e4acf847edd5efae",
+    "mm/mempool.c": "345b2aafead88fe2bcd6c3f8a32991f04b1d80c5403cb7674716d0a0912b7ad7",
+    "lib/string.c": "2da1a281a32bead0edec793dfb08d9e0dccc2b9a81727b278476c388416a473a",
+    "include/linux/bitmap.h": "9806cbbc52972d0e5ba9ecb779eae280958acd32448d29587ddbabae150f8daf",
+    "lib/bitmap.c": "c616e82207126892621e6285f1d29690b1da0c8f167cab3b9ec898b559942806"
+  },
+  "module_sites_hex": {
+    "raid1.ko": [
+      "27e8 mempool_init_noprof",
+      "2af0 mempool_alloc_noprof",
+      "3d04 bio_kmalloc",
+      "3ddc __alloc_pages_noprof",
+      "57e8 memcmp"
+    ],
+    "raid10.ko": [
+      "880c memcmp"
+    ]
+  },
+  "p1_sites_hex": {
+    "libtorrent.so.21.0.0": [
+      "6fad4 ldrb",
+      "6fad8 add 4096",
+      "6fae4 bhi 6fad8",
+      "6fae8 ldrb"
+    ],
+    "revival-access": [
+      "12408 bl geteuid"
+    ],
+    "revival-telemetry": [
+      "2274 bl cache_read",
+      "2284 bl strlen"
+    ]
+  },
+  "sata_passive": [
+    "sata_mv irq_coalescing_io_count 0 read",
+    "sata_mv irq_coalescing_usecs 0 read",
+    "sata_mv msi 0 read"
+  ],
+  "ram_methods": [
+    "reference",
+    "C_word",
+    "C_four",
+    "__bitmap_equal",
+    "LDMIA"
+  ],
+  "ram_layouts": {
+    "0": {
+      "pages": 1,
+      "distance": 16,
+      "cpu_ms_per_MiB": [
+        10.575506875,
+        1.499449375,
+        1.1695175,
+        2.1618025,
+        0.62954875
+      ]
+    },
+    "1": {
+      "pages": 1,
+      "distance": 17,
+      "cpu_ms_per_MiB": [
+        10.56502625,
+        1.4976725,
+        1.165781875,
+        2.16026375,
+        0.629368125
+      ]
+    },
+    "2": {
+      "pages": 16,
+      "distance": 16,
+      "cpu_ms_per_MiB": [
+        11.547678125,
+        2.50052375,
+        2.135316875,
+        3.139195,
+        1.634714375
+      ]
+    },
+    "3": {
+      "pages": 16,
+      "distance": 17,
+      "cpu_ms_per_MiB": [
+        11.589395625,
+        2.512178125,
+        2.130354375,
+        3.130508125,
+        1.635265
+      ]
+    },
+    "4": {
+      "pages": 16,
+      "distance": 256,
+      "cpu_ms_per_MiB": [
+        11.536751875,
+        2.501029375,
+        2.146418125,
+        3.149395625,
+        1.635466875
+      ]
+    },
+    "5": {
+      "pages": 16,
+      "distance": 257,
+      "cpu_ms_per_MiB": [
+        11.563021875,
+        2.500430625,
+        2.182340625,
+        3.164805625,
+        1.63867375
+      ]
+    },
+    "6": {
+      "pages": 256,
+      "distance": 256,
+      "cpu_ms_per_MiB": [
+        14.9001675,
+        5.797880625,
+        5.40397,
+        6.44075625,
+        4.84322875
+      ]
+    },
+    "7": {
+      "pages": 256,
+      "distance": 257,
+      "cpu_ms_per_MiB": [
+        14.352473125,
+        5.3219025,
+        4.92928375,
+        5.937788125,
+        4.31839375
+      ]
+    }
+  },
+  "ram_physical_sha256": "d342021d561144a5772f07442636c0613f177b4747dbe5f78d3bd4865fdc0910",
+  "admit_sha256": "ebeb429a4094f201c58d439035d0a5005f572f2212c642b039bf3011a6dea620",
+  "s1_conditional": {
+    "unit": "bytes/49MiB GET",
+    "extra_gather": 5158272,
+    "extra_wipe": 5162304,
+    "iov120_gather_saved": 6017984
+  }
+}

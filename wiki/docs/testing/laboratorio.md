@@ -2,6 +2,8 @@
 
 **TS-419P+ · 27 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
 
+**Quale intervento provare per primo?** Il [registro delle opportunità](opportunita.md) collega le due sessioni PHY-01, le simulazioni e le dipendenze fra servizi alle modifiche minime, ai criteri di esclusione e alle prove mancanti.
+
 Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno scopi diversi. Le righe collegano il dossier alla revisione esaminata. Le campagne in corso riportano solo risultati già documentati.
 
 **Sigle del registro.** RX e TX indicano ricezione e trasmissione. NAPI è il meccanismo Linux che elabora gli eventi di rete con un budget per ciclo. MD gestisce il RAID software di Linux. C2 è il profilo Ethernet con crediti separati per ricezione, recupero TX e rifornimento dei buffer RX. H3 aggiunge le guardie usate nella r5. S0 è il percorso Samba precedente. S1 usa il percorso incrementale di cifratura delle risposte idonee. QK-01 collega le catture del guest ARM926 al simulatore Kirkwood. K5 e K6 identificano le campagne e i relativi contratti di scambio dati.
@@ -24,6 +26,7 @@ Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno
 - `main` conserva la documentazione ufficiale e la distribuzione stabile. `maintenance/1.90` segue le correzioni della 1.90.
 - `candidate/1.91` è la sola linea integrata. [Manifesto dei rami e dei residui](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv). Il riferimento storico a `feature/manager-workload` riguarda i sorgenti desktop già integrati. Per le versioni distribuite consultare la [guida Manager](../flows/manager.md).
 - [experimental/kirkwood-sim](https://github.com/LoreXaI/Revival-OS/tree/83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4/tools/kirkwood-sim) conserva simulatore, dataset, strumenti, esiti negativi e [ponte ARM926 QK-01](https://github.com/LoreXaI/Revival-OS/tree/83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4/tools/kirkwood-sim/qk01). L’origine del ponte, `174b2cf`, è già nella sua storia.
+- [PHY-01 e simulazioni recenti](https://github.com/LoreXaI/Revival-OS/blob/48a762b/wiki/docs/testing/phy01.md) proseguono nel laboratorio Kirkwood. [PHY-01-DIAG](https://github.com/LoreXaI/Revival-OS/blob/01728f3/wiki/docs/testing/phy01-diag.md) conserva la strumentazione separata. Il [quaderno SCHED-01](https://github.com/LoreXaI/Revival-OS/blob/2c5585b/wiki/docs/testing/sched01.md) raccoglie ipotesi e dipendenze. Anche il [prototipo dashboard](https://github.com/LoreXaI/Revival-OS/tree/8b29e06) ha una linea sperimentale distinta.
 
 Per le 19 linee archiviate usare il prefisso `archive/191-96/` seguito dal nome precedente completo. I tag fissano la storia e consentono di ricreare una linea di lavoro. Nessuno di questi tag identifica un firmware installabile. I vecchi riferimenti delle campagne rimangono nelle edizioni storiche con le rispettive impronte.
 

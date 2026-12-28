@@ -77,6 +77,12 @@ Prima di ampliare il banco riesaminare una volta il percorso completo. Quale lav
 
 Se emerge una semplificazione concreta, conservare come confronto la versione funzionante, isolare la modifica e verificare lo stesso caso normale e il caso avverso che tutela l'invariante. Quando il vantaggio massimo è trascurabile o l'effetto non si distingue dal rumore, descrivere il limite e chiudere la valutazione con le prove disponibili.
 
+### Dall’evidenza all’intervento minimo
+
+Per un costo ricorrente significativo, spiegare perché il chiamante sostiene quel lavoro. Che cosa si può eliminare, riusare o aggregare? Una primitiva esistente può bastare quando il chiamante richiede meno garanzie della funzione generica. Per esempio, confrontando due pagine intere allineate può servire la sola uguaglianza. Cercare precedenti anche in altri sottosistemi e verificare le istruzioni prodotte se contano architettura, configurazione o compilatore.
+
+Nel dossier in uso indicare il punto della modifica minima, il massimo recuperabile sul servizio e la prova meno costosa che potrebbe smentire il vantaggio. Se si rinvia, conservare il motivo e la condizione di ripresa nel [registro pertinente](opportunita.md). Nessuna nuova scheda o procedura per L0 e L1.
+
 ## Come condurre e chiudere il confronto
 
 Se lavorano più gruppi, condividere il caso e i vincoli. Se ci sono valutazioni indipendenti, confrontarle prima della sintesi. Nei confronti ciechi tenere separate previsioni e osservazioni fino alla consegna prevista. Segnalare subito un rischio operativo. Usare un unico piano e identificare il responsabile di ciascuna consegna.

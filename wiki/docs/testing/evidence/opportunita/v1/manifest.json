@@ -1,0 +1,406 @@
+{
+  "topic": "opportunita",
+  "version": "v1",
+  "campaign": "Consolidamento ARMv5 e opportunità 1.91",
+  "method": "1.1 @ 6e617046795c67d2855106d51abc57a8c45a60d4",
+  "procedure": "Sintesi e prove di compilazione isolate",
+  "conditions": "96 ordinaria TS-419P+, ARMv5TE, p1 c2d0cab. PHY-01 2 turni distinti. RAM1 processi utente, dati sintetici.",
+  "units": "Offset esadecimali, ns, ms/MiB logico, byte, pagine 4096 B, distanze virtuali in pagine.",
+  "outcome": "89 riferimenti, 80 campioni primari RAM1, confronto diretto a parole distinto dal wrapper.",
+  "limits": "I binari e i grezzi privati di ammissione non sono redistribuiti. Nessun tempo kernel estrapolato. Rifare gli oggetti richiede albero Kbuild e toolchain corrispondenti.",
+  "sources": [
+    {
+      "commit": "6e617046795c67d2855106d51abc57a8c45a60d4",
+      "path": "wiki/docs/testing/metodo-laboratorio.md",
+      "sha256": "5a8d7647ed33bff0087ba1bfa589852d9dbbb6d4e2857169fc2c59854e73724f"
+    },
+    {
+      "commit": "6e617046795c67d2855106d51abc57a8c45a60d4",
+      "path": "wiki/docs/testing/laboratorio.md",
+      "sha256": "1b62149f8b138b73e6bf83b8dcb247da587399953996c75a59840731fb8419c6"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "wiki/docs/testing/p4.md",
+      "sha256": "b369b8b857293dcf9f544fe60caa15bffa04581d9f49c71af787e2e8c9b1fa4f"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "wiki/docs/testing/samba-s1.md",
+      "sha256": "eb79058341473b79a8af06b2c09d8226ceecb66bff9339bb63b2f8e0d528b8f4"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "wiki/docs/testing/rtorrent.md",
+      "sha256": "3f61a60c34abe68a725b2177a14bf8e4472885a2369f6394f0e25cbd05f39010"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "wiki/docs/testing/performance.md",
+      "sha256": "68ab2b8c2eb6b3ee63f8075a3f34f11a329c455618e1e352d865562602c48820"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/phy01.md",
+      "sha256": "421fef294d4b2da701061fd4d7890f5c77af74de30f92dcfe528790d891a005b"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/phy01-sonde.md",
+      "sha256": "1b953591008b2265123f3c02e4fdcb780e5e43ab922aedb34578624c04ef468d"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/sata-mv.md",
+      "sha256": "e047729a2f1e02d7359757301f233f1db9bd8425c6a299a06284f1006743e8e0"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/sim07.md",
+      "sha256": "ae18bc62cb2dbb91b7973b3c80d092424e80fee26061c8464db283ebdc2d51f7"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/sim07c.md",
+      "sha256": "321c891bc5377b62c71875d71e2533459969733a688f3b06e97a0c541c116038"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/sim08.md",
+      "sha256": "f1a3c1dcbf3fc49eed6f0ca5653410cba182ab70165eb045642e4c5d240ede11"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/qk01.md",
+      "sha256": "7587486c3f243c90150501ccaccb50749a9d9ff4590f564830c483ff7d715b19"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem03-close.md",
+      "sha256": "ce2e831fef97df7020d763982bb24f3fbb970e404a90aa76b4854553868d5181"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04.md",
+      "sha256": "ed638dfc8c73b9cd0faf95a8a44c21b7a8ebb9e20d7ee058bfc8456f0ff2d164"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04b.md",
+      "sha256": "d431268373e651330552291b16a5570c46e7eb7204d306cea047695b795e1a07"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c.md",
+      "sha256": "0031aa5caf5d08a08bb936024ddadd15f56ee2de421ebd042d85c238200a71fa"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-confronto.md",
+      "sha256": "7d8e769fcf848dfba185d2a558ba76fddbafcce183e4acd823535c73ac2a4f77"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-ram1.md",
+      "sha256": "3950ddc529691a100c2c7830ade5adf34b990376a705aee1550345a6726a4793"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-pagine.md",
+      "sha256": "13651e16ba1d56c19748d711e0a89249ef904cdbb4da006ce4292153930df8a6"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-servizi.md",
+      "sha256": "9e8ad7139bbf838b61fef7c446d3e8d03dd035351d798ad26662a8a16adddba2"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-geometria.md",
+      "sha256": "15c29b338b5e5f8216852baf3bebea769dd4193a8de6764413a7a2fc81a12bb2"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/mem04c-phy.md",
+      "sha256": "abd3cb75de60aa0adf093e567e53bab4db4c73cf635bdfbe7f6ea81f93e9be6e"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/eth06.md",
+      "sha256": "ddbff5ec41543a410c903259657169ed4e8365db800015d39490a3fe2c91c138"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/eth06-coverage.md",
+      "sha256": "2010c4a2d4ab6d02abba8615f7fda4e15b900388db1f05d5f3340040ea2a3541"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/eth06-f6.md",
+      "sha256": "61af9e26dd4615a6bdc04f33502a3c1d14bee9f27a495dfeef9aeb752b29a144"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/ritrasmissioni.md",
+      "sha256": "59df7224402f71696a5f8c6c8d293a3461c43e5fdb84dc745cf861a5a078c63f"
+    },
+    {
+      "commit": "01728f3fee48c6d4e506a11a4c54e12a95b4410a",
+      "path": "wiki/docs/testing/phy01-diag.md",
+      "sha256": "230bf43947bc404e649f735fc1d04a75dc25e1437b83065ed278527726c8a310"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01.md",
+      "sha256": "b29bf30d81d4ae63bba1536257e6d3fcdf66a899a05261cd3ba6549b8884aadd"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-domanda.md",
+      "sha256": "84b154bff637ffd583018797e9e8a1990095f8084f7db920860b36ada081b1c1"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-produttori.md",
+      "sha256": "a665f10a6bcc17fa89c5807366770105bd7d7723feb0f347e84aeeeb03ebe3b1"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-raid.md",
+      "sha256": "71f4f143daf3b609543d6c25b363b06250169bc43d21ce2033c7491702b1c6b2"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-filesystem.md",
+      "sha256": "108984e519f48a3438b6464ec354fece7c217bca83e978163d3b33b21a943731"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-completamenti.md",
+      "sha256": "b64619b66ef55b6a11da8a7594197edd18f9f2ae34c1c74921aba8451239bd69"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-precedenti.md",
+      "sha256": "8bcc3c21f4a5bae9f3a6329bc568b087cf0f045d5ebfff211a4b6af03be39bf3"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-cache.md",
+      "sha256": "28d6e3e5a13d1db6742a3e49799cfe75bd608d2535ca15eb021cd03fced0b05c"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-confronti.md",
+      "sha256": "9087ae531166abd339a6e025de0df8fc9c8ed2209904b696a30a1968f3120579"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-geometria.md",
+      "sha256": "fea566bf3f97a44492abb9a393877f86076da253d092d301d376bb8d449669f7"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-propagazione.md",
+      "sha256": "6d6a8589049eafa7663042c58259c4b42f97f2bac1b2c5cf9000ab1daa574734"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-ritmo.md",
+      "sha256": "c05480701da8be5593a537d4125c74f206c05262d9320537d224d72d67466550"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-servizi.md",
+      "sha256": "3eacc040c0a7af23c09f7acb24d0960fb635f741f6b8bba711fc982395851cda"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "kernel/candidate-191/0002-napi-rearm.patch",
+      "sha256": "beb18691c1f3b434c3530e971a3ae8d11ef4c186cc22b3defeef97f0fe996b04"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "kernel/patches/6.12/series",
+      "sha256": "3e3dcfb6b6b03493262bad90c8be5c99521d0f090da9b0f212345c8b5ac01197"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "kernel/candidate-191/build.sh",
+      "sha256": "eb8e19d6ea5b954fbc3770688619ae40a2b1a71084ac1ae8f42ff534d14fe856"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/access/file-operations.c",
+      "sha256": "a71042994dfe54a78add54e04b0afc47cf658087c00a53ec8efe18f13ee4ba6f"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "ui/phase4/telemetry.c",
+      "sha256": "4c3b8f02ccd413aac93db0dfdacb847a159a180f9088f0d25e47e2a54c8b5493"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/samba-s1/tx.c",
+      "sha256": "e86e49428ae46003c5054bfeca146993f108cfdcf442985b7149d443cacc924f"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/revival-nfs-read-only",
+      "sha256": "0e8988b5dba315aa4ff07189bc49d3ee2b340132f7f3237bf07683da0eeefd44"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/media/engine-patches/0025-http-byte-ranges.patch",
+      "sha256": "09bb2ab8c7bfa0afe2fbda149188eb00150efb7e68120ac28f9498e92acd909a"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/amule/aich-leaf.h",
+      "sha256": "ac77c6a6b1fb224c6502b9a85d8e6a91ad3c00eea7137270120918329af10815"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/rtorrent/cesa/revival-cesa-piece.h",
+      "sha256": "e9cacc75bca9eb3615e485d92f4c3ef0d76a9a746963bc76183874e13e2548e9"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "docs/evidence/storage-native/application-ioprio.md",
+      "sha256": "63d6f6fc38a30a0a85cceed7c1b5b4955c52a32bbd9a77613b799b6185b0bd39"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "tools/kirkwood-sim/qk01/eth06/F6-PERCORSI.md",
+      "sha256": "252ae91f183fe0f887e0fcff66c0c785404b517c21d125a4c1a983a89beaca9a"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "tools/kirkwood-sim/transfer96/README.md",
+      "sha256": "91c2236ef3308cff7a942d5fb77a56e5ede79020aa903abe848c7cfc958125f7"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "tools/kirkwood-sim/mem04c/feroceon/FREEZE.md",
+      "sha256": "4d0916858bf651f3d67442dbba15648d6fc324a7755470233af4bbb64c98582c"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "tools/kirkwood-sim/mem04c/feroceon/ram.c",
+      "sha256": "a4a1692db89e7c8f757388d74625caaead376089ccefb85bd9891c863ef00834"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/phy01/resume-v1/solo.json",
+      "sha256": "b8f265fee7103bf78e585ea73bbbc729373098d94e9ab846031d8cd17aaeec11"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/phy01/resume-v1/report.json",
+      "sha256": "f9dc0243ae73373d56ba45f0f71a5b5f8dd4b003ba970e23df388473029717db"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/phy01/resume-v1/score.json",
+      "sha256": "898bb67b576436176b74127af1c9f2df96395f2924219dbb23eeb626d4c2e58b"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/phy01/resume-v1/queues.json",
+      "sha256": "8a21a63cf7f52ba12df0fd0ac830afe7e85dd96b0c058f5dbd0d110598d761a9"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/phy01/resume-v1/policy.json",
+      "sha256": "f00ef8f7640688680657b89e991e291952f1d17d6b2f4492e7e7c06653e1783b"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/phy01/v1/inventory.json",
+      "sha256": "9698f519a1091a91e7ddafd3c0e1aa4acaa6937c10ca4a27e6d24188494b2864"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/phy01/v3/register.json",
+      "sha256": "b99a37081e16989173be080f2905606afd39b333d07c51bb5f112c3e6d9ee3c5"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/phy01/transfer-v1/report.json",
+      "sha256": "2e90b3b28397b43a6e10fa97537bc536cb34fabdc739eea46c9c65cc272b0ad9"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/phy01/sata-v1/comparison.json",
+      "sha256": "1825bdb6c3744472a5387422d251a1a006db8d916c38d05c8e6d7ed6fbf271ab"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/mem04c/ram1/report.json",
+      "sha256": "e7d9b18c2428395ad3b16a694ffdbe3a9fb05d515face5d18bfd61ea642ae063"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/mem04c/v1/arm.json",
+      "sha256": "8087817610cf9cd28891bed3ffe4e75226a35c532d55639cfd5371f68e38b561"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/mem04c/v1/repeat.json",
+      "sha256": "001a6e7dd85a3045bd51ec2495de87b35ceb80afe037378741f6df23cba76142"
+    },
+    {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "path": "wiki/docs/testing/evidence/mem04c/v1/services.json",
+      "sha256": "488707eb4ef5d2ee2a0d5064f3de59f99dba71b279d608ea61c4ae5baf72af1d"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "wiki/docs/testing/evidence/p4/consolidamento-96-v1/obiettivi.csv",
+      "sha256": "794a02a2c71b59549351bb43443738f0a17b4146597d062f12926a78d121ad4b"
+    },
+    {
+      "commit": "01728f3fee48c6d4e506a11a4c54e12a95b4410a",
+      "path": "wiki/docs/testing/evidence/phy01-diag/raid1-v1/result.json",
+      "sha256": "e9297e2037f722774b2b631a7945a5593670153097422e35d6eebcbbe7a7eb89"
+    },
+    {
+      "commit": "48a762bad7547be4ed66151727b001b01055c417",
+      "path": "wiki/docs/testing/evidence/phy01/resume-v1/register.json",
+      "sha256": "ca287b31787b1f1f5bf21a90c8bea6ce81a3e8c5d91b1726359b67f7959ed3ea"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-dipendenze.md",
+      "sha256": "a0b557d7eb4f3271d344818fd492c119bbdaefe1fa89faaef3b0beb3656e4287"
+    },
+    {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "path": "wiki/docs/testing/sched01-mem04c.md",
+      "sha256": "db9d2313643ca7b00257dd4698a51d649362e8f843ea1abd8ae28e339d4b503f"
+    },
+    {
+      "commit": "c41bfdce95084c7eaa4a69dc806c2dbabbdc7cf6",
+      "path": "wiki/docs/testing/evidence/mem04c/ram1/ram.txt",
+      "sha256": "85f7c8090caca646fe702b6f9477c1a164c08f5ebb0d0434cf16c513af3770cd"
+    }
+  ],
+  "inputs": {
+    "p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+    "vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+    "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "raid1_o": "96743d7a0478ad0764f6fba4db6dcfe2b9d03c99a47bf414f25c03d8602ec419"
+  },
+  "reproduce": [
+    "Per ogni fonte git show COMMIT:PERCORSO | sha256sum. Per i risultati storici seguire le impronte del dossier collegato. Leggere register.json resume-v1 original_questions + extensions (id,question,outcome). Estrarre righe DEP e DOM dalle tabelle nel quaderno. La sezione di destinazione è una decisione editoriale.",
+    "RAM1 da ram.txt, mantenere tutte le righe con terza colonna 16, senza intestazione e terminatore. Ordinare i metodi come in riscontri.json. Per layout e metodo, mediana di colonna 7 divisa per 4e6. Per i rapporti dividere prima nello stesso layout e passaggio. Per i controlli secondari usare tutte le 160 righe della fonte. Non ripetere sul banco.",
+    "Compilatore Bootlin GCC 13.3.0. Verificare le impronte del sorgente e della configurazione, usare solo un output Kbuild fidato della 96. Nella replica privata BASE punta a obj, LK al sorgente Linux con patch della build, con radice sorgenti originale attesa in ../src rispetto a obj. Il digest della riga Kbuild completa dipende dai percorsi. In una cartella temporanea vuota eseguire python3 confronto.py.txt con BASE e LK esportate. La mappatura dei prefissi normalizza il nome delle copie in __FILE__. Verificati due percorsi distinti. Confrontare prima baseline.o con drivers/md/raid1.o, poi le rilocazioni delle copie. Nessun modulo da caricare.",
+    "Riduzione S1 da 49 meno 7 risposte, 122816 byte raccolti e 122912 byte azzerati per messaggio idoneo. Per la prova fisica SATA sono pubblicate solo le tre righe del bordo autorizzato, senza dettagli del banco."
+  ],
+  "attachments": {
+    "confronto.py.txt": "16058e6a5ec56955bef5bfe94e3b26f0d85d9cb322197cfd7cb91dbdfb702a6f",
+    "incrocio.tsv": "0f9ae92ff4ba9e3fba84375e455c5a32c6925de43ffbb4d29ec9cafd232cc1df",
+    "ram1.txt": "dbeb8a25f2e14c64d69b8e0abce1e356008cf04483d067b69826d72d9bd4e886",
+    "riscontri.json": "30eb27b8ba34cdee1d14931c8593e8b7f97b319183c382acb20c57da6afffb59"
+  }
+}

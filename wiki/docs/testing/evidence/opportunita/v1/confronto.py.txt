@@ -1,0 +1,30 @@
+import os,subprocess as sp,shlex,re,hashlib
+from pathlib import Path
+src=Path(os.environ['LK'])
+root=Path(os.environ['BASE'])
+work=Path.cwd()
+command=shlex.split((root/'drivers/md/.raid1.o.cmd').read_text().splitlines()[0].split(' := ')[1])
+prefix=command[0].removesuffix("gcc")
+assert command[-4]=='-c'
+flags=[f.replace(str(root.parent/'src'),str(src)) for f in command[:command.index('-c')] if not f.startswith('-Wp,')]
+flags.append('-fmacro-prefix-map='+str(work)+'/=')
+for key in ['baseline','wrapper','direct']:
+ t=(src/'drivers/md/raid1.c').read_text()
+ if key!='baseline':
+  k='__bitmap_equal' if key=='direct' else 'bitmap_equal'
+  body='''if (memcmp(page_address(ppages[j]),
+					   page_address(spages[j]),
+					   page_len[j]))'''
+  assert t.count(body)==1
+  t=t.replace(body,'''if (page_len[j] == PAGE_SIZE && test_bit(MD_RECOVERY_CHECK, &mddev->recovery)
+				       ? !'''+k+'''(page_address(ppages[j]), page_address(spages[j]), PAGE_SIZE * 8)
+				       : memcmp(page_address(ppages[j]), page_address(spages[j]), page_len[j]))''')
+ c=work/(key+'.c')
+ if key=='baseline':c=src/'drivers/md/raid1.c'
+ else:c.write_text(t)
+ obj=work/(key+'.o')
+ sp.run(flags+['-c','-o',obj,c],check=True,cwd=root)
+ asm=sp.check_output([prefix+'objdump','-dr',obj],text=True)
+ (work/(key+'.S')).write_text(asm)
+ print(key,hashlib.sha256(obj.read_bytes()).hexdigest(),re.findall(r'^\s*([a-f0-9]+): R_ARM_CALL\s+(memcmp|bcmp|__bitmap_equal)$',asm,re.M))
+print('orig',hashlib.sha256((root/'drivers/md/raid1.o').read_bytes()).hexdigest())

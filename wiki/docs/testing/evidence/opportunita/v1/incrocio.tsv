@@ -1,0 +1,90 @@
+registro	id	domanda_o_prova	esito_o_indizio_di_origine	sezione_opportunita
+PHY-01	MD01	Il check fisico si ferma a 10 MiB/s?	smentita sul ferro in isolamento	#regolatore
+PHY-01	MD02	Quali tetti MD vincolano davvero il check durante il servizio?	parziale	#regolatore
+PHY-01	MD03	Il costo di MD varia con la domanda NFS? Il tetto si ritira in modo affidabile?	rinviata	#regolatore
+PHY-01	MD04	La correzione contabile e la profondità 4 sono presenti nel percorso attuale?	identità verificata	#decisioni
+PHY-01	MD05	Quale profondità era stata qualificata? Occorrono varianti?	decisione precedente mantenuta	#misure
+PHY-01	MD06	La telemetria di produzione distingue manutenzione, lock e carico di fondo?	parziale	#dipendenze
+PHY-01	MD07	Serve riaprire la priorità IDLE per lo scanner?	decisione precedente mantenuta	#decisioni
+PHY-01	MD08	QD2 della sonda XOR o la patch 0011 sono pertinenti a questo RAID1?	decisione precedente mantenuta	#decisioni
+PHY-01	MD09	La stima di banda residua da costo CPU per MiB isolato si trasferisce al Kirkwood?	parziale	#regolatore
+PHY-01	MD10	I picchi di pausa ogni otto READ seguono byte, richieste, tempo o progresso MD?	rinviata	#regolatore
+PHY-01	MD11	La riduzione di operazioni del lettore compensa i costi per MD e altri utenti?	parziale nel guest	#pronte
+PHY-01	NET01	Quale confronto originale si può eseguire senza interrompere la gestione?	parziale	#misure
+PHY-01	NET02	Le repliche NAS TX ricompaiono con un flusso a offerta nota?	assenza delimitata	#misure
+PHY-01	NET03	Il residuo di pacchetti sul ricevitore anticipa i recuperi?	compatibile	#misure
+PHY-01	NET04	L’interferenza segue l’uscita comune, il ricevitore o il percorso esterno?	rinviata	#misure
+PHY-01	NET05	I recuperi sono compatibili con scarti MAC o PAUSE?	non discriminata	#misure
+PHY-01	NET06	Il passo e la corrispondenza ACK si trasferiscono alla nuova build?	confermata entro profilo	#misure
+PHY-01	NET07	Il raccoglitore lato Ryzen associa la connessione giusta?	confermata entro profilo	#misure
+PHY-01	NET08	Famiglia A. Il recupero alla coda segue dati esauriti e ACK tardivo?	non discriminata	#misure
+PHY-01	NET09	Famiglia B. Lo spazio di ricezione termina prima dei dati?	non discriminata	#misure
+PHY-01	NET10	Famiglia C. Quale tratto precede il primo buco interno?	non discriminata	#misure
+PHY-01	NET11	B2. Le 526 repliche si concentrano sulla READ 42?	compatibile	#misure
+PHY-01	NET12	Famiglia D. Il recupero riguarda solo il FIN?	rinviata	#misure
+PHY-01	NET13	Quali deficit derivano dai confini dei frame?	parziale	#misure
+PHY-01	NET14	Occorre disattivare TSO/GRO per il confronto?	confermata entro profilo	#decisioni
+PHY-01	NET15	Può il tempo della lettura MAIN spiegare l’ordine dei costi TX?	non osservabile	#misure
+PHY-01	NET16	Quanto costa il trasferimento effettivo rispetto a CPU e memoria?	parziale	#misure
+PHY-01	NET17	Il completamento condizionale preserva il progresso?	parziale	#decisioni
+PHY-01	NET18	Qual è il costo dei servizi a domanda e protezioni documentate?	parziale	#misure
+PHY-01	NET19	DLNA, rTorrent e aMule restano utilizzabili durante manutenzione?	rinviata	#formulabili
+PHY-01	NET20	La copia lunga mantiene coerenza e progressione?	rinviata	#pronte
+PHY-01	NET21	Il risparmio locale Direct e riuso libera risorse per altri servizi?	rinviata	#raccolta
+PHY-01	NET22	Che capacità aggiunge GE1 a pari lavoro e con più servizi?	rinviata	#misure
+PHY-01	NET23	Quale recupero dopo il cambio IP resta da verificare?	rinviata	#decisioni
+PHY-01	NET24	Quanto si trasferiscono i modelli delle due porte e delle IRQ?	parziale	#misure
+PHY-01	NET25	Quali risultati restano ammissibili per le decisioni?	decisione precedente mantenuta	#decisioni
+PHY-01	NET26	Ridurre l’offerta migliora il throughput utile aggregato?	non discriminata	#misure
+PHY-01	MEM01	La causa MAC coincide con il servizio CPU?	non osservabile	#misure
+PHY-01	MEM02	La taglia READ determina da sola pause e banda?	parziale	#pronte
+PHY-01	MEM03	I conteggi alla NIC virtuale e il recheck stimano il costo reale?	parziale	#misure
+PHY-01	MEM04	Riproporre il refill RX R1 o cambiare il riciclo?	decisione precedente mantenuta	#decisioni
+PHY-01	MEM05	Quanta CPU libera CESA dal thread?	parziale	#raccolta
+PHY-01	MEM06	Quanto costano le copie e le fasi di allineamento?	parziale	#raccolta
+PHY-01	MEM07	QD2 XOR equivale a una profondità MD più efficiente?	decisione precedente mantenuta	#decisioni
+PHY-01	MEM08	0011 e batching di completamenti spiegano le pause?	decisione precedente mantenuta	#decisioni
+PHY-01	MEM09	MemAvailable basta per giudicare la pressione?	parziale	#pronte
+PHY-01	MEM10	SEQUENTIAL migliora lettura reale senza danni al concorrente?	funzionale nel guest	#pronte
+PHY-01	MEM11	Conviene espellere pagine o ridurre i flush?	decisione precedente mantenuta	#decisioni
+PHY-01	MEM12	Il layout SKB e l’addebito del guest coincidono con la 96?	differenza statica confermata	#misure
+PHY-01	MEM13	Quale parziale avviene a MSS e budget effettivo noti?	rinviata	#misure
+PHY-01	MEM14	Ampliare TX recupera capacità aggregata?	decisione precedente mantenuta	#decisioni
+PHY-01	MEM15	Il modello occupa CESA solo per il lavoro che lo richiede?	decisione precedente mantenuta	#decisioni
+PHY-01	MEM16	ChaCha20, AICH, aMule e rTorrent danno capacità reale?	rinviata	#formulabili
+PHY-01	MEM17	La famiglia D è presente sul trasferimento HTTP fisico?	rinviata	#misure
+PHY-01	APP01	La READ da 1 MiB migliora continuità e latenza a pari banda sul servizio cifrato?	parziale	#pronte
+PHY-01	APP02	Windows riproduce la pausa della copia da 4 GB?	rinviata	#pronte
+PHY-01	APP03	Che cosa anticipa un aumento delle attese degli altri servizi?	non discriminata	#dipendenze
+PHY-01	SYS01	SATA-01B e recupero wake sono qualificati sulle periferiche?	rinviata	#decisioni
+PHY-01	SYS02	La protezione ext4 è consumata e mantenuta in servizio?	parziale	#decisioni
+PHY-01	SYS03	Si trasferiscono le serie di ripetibilità col servizio dashboard?	rinviata	#formulabili
+PHY-01	08-1	Le attese seguono il tetto o il checkpoint?	compatibile ma non discriminata	#regolatore
+PHY-01	08-2	La ripresa interferisce con i GET da RAM?	rinviata	#regolatore
+PHY-01	08-3	Il secondo task pronto è il worker RAID1?	parziale nel guest	#dipendenze
+PHY-01	08-4	Le barriere distinguono il traffico di manutenzione?	non osservabile in v1	#dipendenze
+PHY-01	08-5	È motivata una campagna patch?	differita	#regolatore
+PHY-01	08-6	Quali priorità sono osservabili e quali sono trasmesse ai BIO?	parziale	#dipendenze
+SCHED-01	DEP-01	Stessa operazione sincrona o delegata, TID e priorità ai due estremi, lavoro fino al rilascio	Delega, meccanismo presente	#dipendenze
+SCHED-01	DEP-02	BE4/BE4 contro BE4/BE7 con identico nice CPU, assegnazione I/O esplicita, ordine e geometria non fondibile. IDLE come controllo di classe	BE, selezione per classe verificata	#decisioni
+SCHED-01	DEP-03	Ripetere solo cambiando l'adiacenza su un membro e isolando il plug. Contare i candidati altrimenti validi e distinguere scarti per priorità	Merge, filtro verificato. Secondaria nelle scansioni, aperta a priorità miste	#decisioni
+SCHED-01	DEP-04	BIO dopo reset, invio, richiesta al membro, confronto con clone ordinario esplicito, azione e generazione note	Check, previsione statica NONE	#dipendenze
+SCHED-01	DEP-05	Scritture sullo stesso indice di check o su indice diverso, separare congelamento e attesa disco. Controllo con lettura	Barriera, rischio condizionale	#dipendenze
+SCHED-01	DEP-06	Riferimento nativo, regolazione prima della barriera e ipotetico declassamento dopo, prima nel modello. Stessi settori conclusi e stessa domanda	Ammissione, precedenti parziali	#dipendenze
+SCHED-01	DEP-07	Due produttori su worker comune e isolato, alternanza, cambio di ruolo, timeout, annullamento e nuova richiesta	Worker misto, rischio	#dipendenze
+SCHED-01	DEP-08	Stessa dose su due file con transazione comune o distinta. Separare commit, dirty throttling, reclaim, flush e conversioni	Journal, meccanismo presente	#dipendenze
+SCHED-01	DEP-09	Fondo isolato e misto, identico provider, poi controllo software. Misurare lavoro riferibile e residuo sconosciuto	Completamenti, contesto distinto	#dipendenze
+SCHED-01	DEP-10	Servizio in attesa con e senza dipendenza dimostrata. Ammettere meno lavoro futuro lasciando drenare l'impegnato	Protezione selettiva, aperta	#dipendenze
+SCHED-01	DEP-11	Sistema attuale, migliore regola locale fissa e coordinamento a pari vincoli, anche con client sfalsati e profilo indipendente	Sufficienza locale, aperta	#dipendenze
+SCHED-01	DEP-12	Nessuna osservazione extra, sola misura, decisione senza attuazione, attuazione locale e coordinata. Riposo incluso	Costo netto, aperta	#dipendenze
+SCHED-01	DOM-01	L'anticipo selettivo produce meno BIO e richieste per MiB a letture da 128 KiB	Già meno completamenti sul guest. Se i BIO a monte sono invariati, cercare lo stadio successivo. A caldo l'I/O dati può essere già zero	#pronte
+SCHED-01	DOM-02	L'effetto marginale di S si riduce aumentando la chiamata applicativa	Il controllo ordinario può crescere con `io_pages`. Incrociare taglia della chiamata e finestra effettiva. Se calano solo le syscall, attribuire il risparmio a quel livello	#pronte
+SCHED-01	DOM-03	Tra 512 KiB e 1 MiB la dispersione delle pagine limita il risparmio in comandi	128 segmenti possono bastare con pagine coalescenti. Distinguere split per segmento da extent, taglia massima, offset MD e suddivisione interna di un solo comando	#pronte
+SCHED-01	DOM-04	Vicino a una soglia di dati distinti su memoria disponibile cresce il costo di riuso	Stessa taglia, esito diverso dopo uno o due accessi. Incrociare RAM, file e distanza di riuso. Confutare una soglia unica se la transizione non si trasferisce a scala diversa	#pronte
+SCHED-01	DOM-05	Il p95 dipende dalle fasi incluse e dalla storia del servizio	Il 4/4 a 192 MiB scende a 1/4 nella finestra successiva senza bordi. Tenere come controllo la fase prima dell'avviso e confrontare anche durata e ranghi senza osservatori	#pronte
+SCHED-01	DOM-06	Più byte per richiesta allungano i lotti in coda e possono ritardare un secondo lettore	Un lotto di 16 richieste da 128 o 256 KiB equivarrebbe a 2 o 4 MiB. Il limite di lotto non garantisce un turno pieno. Verificare byte effettivi fra cambi di servizio, arretrato e p95 con lettori concorrenti, stessa dose	#pronte
+SCHED-01	DOM-07	Le consegne brevi beneficiano di finestre storage indipendenti limitate nel tempo e in byte	Interruzione dopo 128 KiB, seek o client lento possono rendere inutile l'anticipo. Contare byte consumati e scartati, copie e memoria trattenuta anche dopo annullamento	#pronte
+SCHED-01	DOM-08	Intervalli condivisi consentono riuso fra servizi	Su intervalli disgiunti cresce il consumo. Se l'anticipo di un produttore espelle pagine dell'altro, misurare il costo complessivo di ricaricamento prima di aumentare la riserva	#pronte
+SCHED-01	DOM-09	DEP-03 modifica il bilancio soprattutto fra produttori di priorità diverse sulla stessa coda	Contatori DEP insufficienti. Richieste separate già dal plug, da `REQ_NOMERGE` o dal membro scelto indeboliscono l'ipotesi	#decisioni
+SCHED-01	DOM-10	La scelta locale basta, compreso il caso della regolazione interna di aMule	Se produttori localmente efficienti saturano insieme la stessa risorsa, confrontare un limite complessivo lento, poi un controllo centrale. Scartare coordinamento aggiuntivo se costa più di quanto libera	#dipendenze
+SCHED-01	DOM-11	Una distribuzione MD più regolare protegge il beneficio di un anticipo maggiore	SIM-08 conserva costi e regressioni. Separare il caso senza check e quello con uguale lavoro MD completato, senza rallentare chi libera una barriera	#regolatore
