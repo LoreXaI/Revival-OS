@@ -10,14 +10,22 @@ from .tx import require
 from .period import analyze
 
 
-def contrast(rows):
-    require([r["slot"] for r in rows]==ORDER and
+REVERSE = ["b1", "a8", "a2", "b2"]
+RESUME = "5335aa8197c0d8933af6219d8594b1883168211cd5d8abbcc09392abb403d3ca"
+INVERSE_GATE = "b4659968f2552ee87148b07d7047f0d1fd6bd20de936f9bb19e732ebb0fafcb8"
+
+
+def contrast(rows, *, inverse=False):
+    wanted = REVERSE if inverse else ORDER
+    require([r["slot"] for r in rows]==wanted and
             len({r["trace_sha256"] for r in rows})==4,"incomplete sequence")
-    for r,size in zip(rows,[8,1,1,8],strict=True):
+    for r,size in zip(rows,([1,8,8,1] if inverse else [8,1,1,8]),strict=True):
         require(r["cap_B"]==r["window_B"]==size*MIB and r["peak_reads"]==1 and
                 len(r["delivery_ns"])==(49 if size==1 else 7),"effective depth")
     pairs=[]
-    for a,b in ((rows[0],rows[1]),(rows[3],rows[2])):
+    indices = ((1,0),(2,3)) if inverse else ((0,1),(3,2))
+    for i,j in indices:
+        a,b = rows[i],rows[j]
         ratio=b["MiB_s"]/a["MiB_s"]
         pairs.append(dict(slots=[a["slot"],b["slot"]],ratio=ratio,rate_pass=ratio>=.95,
             earlier=b["first_ns"]<a["first_ns"],max_lower=b["max_gap_ns"]<a["max_gap_ns"],
@@ -63,7 +71,10 @@ def derived(rows):
     return tests
 
 
-def replay(root,pin):
+def replay(root,pin, *, inverse=False):
+    prior = RESUME if inverse else PRIOR
+    order = REVERSE if inverse else ORDER
+    sizes = [1,8,8,1] if inverse else [8,1,1,8]
     index=read(root/"manifest.json",pin)
     require(all(not path.is_symlink() for path in root.rglob("*")), "archive symlink")
     require(set(index)=={str(path.relative_to(root)) for path in root.rglob("*")
@@ -73,12 +84,15 @@ def replay(root,pin):
         require(not path.is_symlink() and path.resolve().is_relative_to(root) and
                 sha256(path.read_bytes()).hexdigest()==h,"seal")
     gate=read(root/"gate.json",index["gate.json"])
-    require(gate["session_id"]==root.name and gate["a_freeze_sha256"]==PRIOR and
+    require(gate["session_id"]==root.name and gate["a_freeze_sha256"]==prior and
             all(gate[k] is True for k in ("authorization","authorizes_load","bench_stop_confirmed")),"gate")
     plan=gate["plan"]
+    if inverse:
+        require(index["gate.json"] == INVERSE_GATE and plan["required_freeze_sha256"] == prior
+                and plan["inverse_order"] == order, "inverse gate")
     require(plan["network"]=="GE0-R8000-Ryzen" and not plan["dashboard"] and
             not plan["server_traces"] and plan["one_attempt"] and plan["stop_on_veto"] and
-            [r["mode"] for r in plan["rows"]]==ORDER,"isolated ABBA")
+            [r["mode"] for r in plan["rows"]]==order,"isolated order")
     identity=json.loads((PUBLIC/"identity.json").read_bytes())
     require(plan["security"]=="SMB3.11 CCM mandatory" and plan["fixture_sha256"]==ZERO and
             not plan["fit_allowed"] and not plan["storage_io_allowed"] and
@@ -93,13 +107,13 @@ def replay(root,pin):
     for i,w in enumerate(result["windows"]):
         spec=plan["rows"][i]
         name=w["id"]
-        require(name==spec["id"] and Path(name).name==name and w["mode"]==spec["mode"]==ORDER[i],"attempt")
-        require(name==root.name+"-"+w["mode"] and spec["cap"]==[8,1,1,8][i]*MIB and
+        require(name==spec["id"] and Path(name).name==name and w["mode"]==spec["mode"]==order[i],"attempt")
+        require(name==root.name+"-"+w["mode"] and spec["cap"]==sizes[i]*MIB and
                 spec["argv_tail"]==["-b",str(spec["cap"])],"slot")
         folder=root/name
         inner=read(folder/"gate.json",index[name+"/gate.json"])
         require(inner["plan"]==dict(plan,**spec,prior_window_sha256=previous,block_gate_sha256=index["gate.json"])
-                and inner["session_id"]==name and inner["a_freeze_sha256"]==PRIOR,"chain")
+                and inner["session_id"]==name and inner["a_freeze_sha256"]==prior,"chain")
         require(spec["qd"]==spec["gets"]==1 and spec["bytes"]==49*MIB and
                 spec["arm"]=="D" and spec["variant"]=="Direct120","variant")
         previous=index[name+"/manifest.json"]
@@ -117,13 +131,13 @@ def replay(root,pin):
             stop=dict(slot=w["mode"],seal=previous,phase=report["phase"])
             break
         r=admitted(folder,previous,spec["cap"],spec["cap"])
-        rows.append(dict(r,slot=ORDER[i],manifest_sha256=previous))
+        rows.append(dict(r,slot=order[i],manifest_sha256=previous))
     complete=len(rows)==4
     require(complete==(result["status"]=="complete"),"completion")
-    return dict(schema="phy01-smb-1",source_sha256=pin,artifacts=len(index),fit_allowed=False,
-                prior=PRIOR,rows=rows,stop=stop,details=derived(rows),paired=contrast(rows) if complete else None)
+    return dict(schema="phy01-smb-inverse-1" if inverse else "phy01-smb-1",source_sha256=pin,artifacts=len(index),fit_allowed=False,
+                prior=prior,rows=rows,stop=stop,details=derived(rows),paired=contrast(rows,inverse=inverse) if complete else None)
 
 
 if __name__=="__main__":
     import sys
-    print(json.dumps(replay(Path(sys.argv[1]).resolve(),sys.argv[2]),sort_keys=True,indent=2))
+    print(json.dumps(replay(Path(sys.argv[1]).resolve(),sys.argv[2],inverse=sys.argv[3:]==["--inverse"]),sort_keys=True,indent=2))
