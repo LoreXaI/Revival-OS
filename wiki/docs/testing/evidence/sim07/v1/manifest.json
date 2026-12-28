@@ -1,0 +1,204 @@
+{
+  "attachments": {
+    "anchors.json": "f1a92d4796e847c9086cf9c81894b8350c0615a57019a96ca12b78baa93985c2",
+    "history.json": "f3423f9d9ddf9cf0f3bb49fd400c8f60ffb4cb05c3b74ab3c9031055ff531834",
+    "matrix.json": "0c5f942f9658e5fe36240115bb2d7f65fc1c355febaa6a0d6de04f0bc9b064be",
+    "offered.json": "6fa25f4db26dcfff879ad37207f4dcd751fce8bac7473ebb8acf91ba75fbbfe1",
+    "predictions.json": "3e6deda3e181142c95801e6f3e5f508fef39faf4a724eb993dde8d2d598f0885",
+    "retro92-plan.json": "0d1356cdd51233099a03e8ebaa657c2512d1cef468211ef2bd99c65553a6f2c3",
+    "retro92-results.json": "03fda5b5c57ef7551575f4f249930499f0d9cac9a499fc64c562b3ca5d84ce18",
+    "score.json": "80ca7d7f6dc77675f3a3436b99d8611946317ad6dde8ca953e57b5aae7427e38",
+    "sim07-arm926-b01.json": "040ea843e7c37fa756bdc0123de779a34673862ebcb9896ed8b957da6dc57611",
+    "sim07-arm926-b02.json": "9b8fa45d176158bd03eb5c0bdd0c3c750e30692cf482bb460eb17af02c50c3e3",
+    "sim07-arm926-b03.json": "94141ab3b758d889a303f7dd43b8b765a8212b3a6e71fa3fcfdac32144e7fae2",
+    "sim07-arm926-b04.json": "fb0dce4c351c6f8d519481ad478a9bbd8a3ebe5194f76efa93fa56d90aaaeaa4",
+    "tcp.json": "f3c9db16ee8177681ae1906a85f83965d2169fb6f30fce3a728a48b24c0eaebc"
+  },
+  "branch": "experimental/kirkwood-sim",
+  "campaign": "SIM-07",
+  "code_commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+  "conditions": {
+    "b01_b02": "ARM926 VersatilePB Linux 6.12.119 loopback TCP synthetic, independent boots ABBA, no P4.",
+    "b03": "ARM926 P4 ext4 RAID1, possible cached reads. Outside frozen RAM scope. Preserved as descriptive.",
+    "b04": "ARM926 P4 source on tmpfs, RAID1 check separate, criteria inherited unchanged. Related to b03, not blind to b03.",
+    "dependence": "Each boot is one cluster. No inference from number of calls alone. No reserve consumed.",
+    "physical": "Existing ETH-06 windows only. Turn 92 GE0 H3/P4 Direct120 encrypted RAM 49 MiB QD1. SIM-07 preflight on kernel 96, no payload.",
+    "simulation": "single core, GE0 primary, GE1 or GE0 rival, integer us. Hypothetical costs."
+  },
+  "firmware_change": false,
+  "fit_allowed": false,
+  "limits": [
+    "No calibrated integrated hardware throughput, offload, policy or causal TCP claim.",
+    "Booting again requires private P4, pinned guest tools, clients and images. Public replay needs none of these.",
+    "No raw storage, pcaps, credentials, firmware, private tree identifiers or operator logs published."
+  ],
+  "older_sources": "history.json and anchors.json contain individual historical pins. The 92 acquisition hashes are in retro92-plan.json.",
+  "private_receipts": {
+    "b/SHA256SUMS": "b795d21d9d0f43f694f16dad29efa8e99bdd827e333095c8247d2f5ae11f0ec3",
+    "b/sim07-arm926-b03/SHA256SUMS": "da5aba3abc82b2adad15c0b6deb086cb9b55260571dea8c9393e4b42a00cc423",
+    "b/sim07-arm926-b04/SHA256SUMS": "acd1c255e790c66d21fa0285ee892ea010c4f514b6f0710f120b0677038cdc4b",
+    "physical/p1-audit.json": "d8487acd8b6c6e32fdf2daeefe36755ee09ce1a4305db17c9881ab8858b2d9f8",
+    "physical/preflight-01.json": "bcf112cc9e8a0f2286f2145b63d7eca526d1e8dbfb263890bd56015477a313aa",
+    "physical/reader-dry.json": "6bf2e05921953f35a148091a370678be46f64e4881c268d14eb73d48654917c4",
+    "physical/replay-596a925.qOfDUx/native-to-sd1.log": "c5ea1dc5110719ba380fbefa48995ef7fdf23e21a9c11fab1b97a9a4355d34c6",
+    "physical/retro92-release.json": "e6c5502bfdbc6a8c9e2b30d5b4703f6ceeaeb367621857d51491809edca7dc9f",
+    "physical/retro92.py": "fef467e9ca3c79f5f5534d8779df49585397e6157c28b3a9920e389405d7bedc"
+  },
+  "reproduce": [
+    "cd tools/kirkwood-sim",
+    "python3 -B -m unittest discover",
+    "python3 -B runner.py validate examples/sample",
+    "python3 -B -m sim07 --verify --jobs 4",
+    "python3 -B -m sim07.matrix --jobs 4"
+  ],
+  "sources": [
+    {
+      "commit": "138d06bcfc373b01aae682a43c7c12dc9e6315b1",
+      "path": "tools/kirkwood-sim/sim07/guest-freeze.json",
+      "sha256": "d538f676199856bde9a6b6f00ef165332613ae9d7dbe9c6d221093f7f4f08471"
+    },
+    {
+      "commit": "7d450c98b5d697276be5c881e90562c7e24ac9d4",
+      "path": "tools/kirkwood-sim/sim07/continuity-freeze.json",
+      "sha256": "29b7e9b5593dd631b7bbd7ba32787d9640b8673109290d92360f6f60e63e7481"
+    },
+    {
+      "commit": "1da9ebf8f60a93d774e187ed2b2b7ef5eb852c61",
+      "path": "tools/kirkwood-sim/sim07/smb-freeze.json",
+      "sha256": "3e93a1c912d4bb8385aaed0a3b2d098bb8e78ad8426662f2f75d341b020bb932"
+    },
+    {
+      "commit": "6b653ffb554908c9ec3d10c3deaf7234c9d640bf",
+      "path": "tools/kirkwood-sim/sim07/check-freeze.json",
+      "sha256": "09a398a392a2214be7c13557b4080b2c420f2e44ada34fa854f1970869897f07"
+    },
+    {
+      "commit": "ee1efe1e010a018bfb3e7c7b59fbd8950eb61805",
+      "path": "tools/kirkwood-sim/sim07/ram-freeze.json",
+      "sha256": "ce86c61f7935f701dc7275a533ebad6ab24d6c43aa47a52fc8fbe00f9ddc2569"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/engine.py",
+      "sha256": "53c74f7e1a430702139fa1c7c66238b897cba87af23ba17f7daf3973a57532ad"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/model.py",
+      "sha256": "f508670ff623eae75f3b8d109332b80232f656eaf576519dc52474b363731337"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/network.py",
+      "sha256": "5e8ac201da9608a10c60efc72202f8008a977e521515927320aa6b3480b8669c"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/storage.py",
+      "sha256": "88d5cad7b6a72fed246fd0f1d7d6acb2b9e9a3632aea652d36bd78d7547e8159"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/history.py",
+      "sha256": "078f52280840e53b4a10850ce8d155f91545c48c2a6083a9bc06d15dfe555f10"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/matrix.py",
+      "sha256": "d6754267b3d1372c3e1f4248728e1deeac0a40ef965e1a8ab02dcdfbe5061612"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/check.py",
+      "sha256": "152a11f6b5f4d672aba439c99f7e57e8d4bd4b68370f0bc6445a99d4c7a1d6b1"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/score.py",
+      "sha256": "ef1fdfe933afb8e11f9d32e9d55f6b762f836517517f4c2bfaf7e81f2760e29f"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/guest/reduce_guest.py",
+      "sha256": "f26e03e2882b9aa5d68940c1a70e327bd16eecd3641db921043bf3888af326c2"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/guest/b03/reduce.py",
+      "sha256": "ef2738d2d241ca4a63b90468b693eb77483a1f31f2955574f6fcb1c4b654b2a1"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/guest/b04/reduce.py",
+      "sha256": "f52f01e04206752d242419dae0cb391f4e04d34003211a867d60741a17fb3392"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/offered.py",
+      "sha256": "48d80dfbc711766de295d3007d5cdbec9e3cd9d3c8dc15499200199c0bc3947d"
+    },
+    {
+      "commit": "6e8d9cf81912d2cf665de15c498568e2c18ecc53",
+      "path": "tools/kirkwood-sim/sim07/tcp.py",
+      "sha256": "7daa2eee4d3a1106a42d2fa15f35905508ade9d2c770719c6ea959a4b2fef224"
+    },
+    {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "path": "wiki/docs/testing/evidence/eth06/f5-84-v1/network.json",
+      "sha256": "9ac22b45a94381a9e07104f1455149f8038fc442775d456fa6aa3cd698511513"
+    },
+    {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "path": "wiki/docs/testing/evidence/eth06/freeze-89-v1/calibration.json",
+      "sha256": "8b1895d5659f2761e2e8a82517d7d593694b9c980b88b7b4be821528e32b5e98"
+    },
+    {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "path": "wiki/docs/testing/evidence/eth06/live-92-v1/physical.json",
+      "sha256": "f7f065c93b8b6a8dbe2ff56ee8db6322b18c49e921edda8b70bd37c1200dde99"
+    },
+    {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "path": "wiki/docs/testing/evidence/eth06/turn84-v1/plateau-84a.json",
+      "sha256": "8c4850469e741d21153e5bb8f485e41840cfc709a7f7664f181730ec1e6bf065"
+    },
+    {
+      "commit": "6e617046795c67d2855106d51abc57a8c45a60d4",
+      "path": "wiki/docs/testing/metodo-laboratorio.md",
+      "sha256": "5a8d7647ed33bff0087ba1bfa589852d9dbbb6d4e2857169fc2c59854e73724f"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "wiki/docs/testing/p4.md",
+      "sha256": "b369b8b857293dcf9f544fe60caa15bffa04581d9f49c71af787e2e8c9b1fa4f"
+    },
+    {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "path": "wiki/docs/testing/evidence/eth06/f6-86-v1/ack-counters.json",
+      "sha256": "d4e98ac136c900f74f0f31175e5f537906148fe3b7007990a5ea754e27a53dd9"
+    },
+    {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "path": "wiki/docs/testing/evidence/eth06/f6-86-v1/block189.json",
+      "sha256": "376ded2651a3ab43397f43d04498450e65afacd5c3a987cb9e380ae41f1ab606"
+    },
+    {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "path": "wiki/docs/testing/evidence/eth06/live-92-v1/audit.json",
+      "sha256": "9e875d22fdb1c0c18787bbd8f773f04a6d620c9eb3ba0e426e60decac15db370"
+    },
+    {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "path": "wiki/docs/testing/evidence/eth06/physical-94-v1/igb.json",
+      "sha256": "1d6078c34372a316a8518cdf15fe6ec0ed127a357fdd3626c2422f06855e22d4"
+    },
+    {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "path": "wiki/docs/testing/evidence/eth06/turn84-v1/ladder-84.json",
+      "sha256": "45704c76773927c118bddf9e17c1f91b4031a8c198f2411ee5435bb61c3d639f"
+    }
+  ],
+  "topic": "sim07",
+  "units": "MiB=1048576 B. Model microseconds, guest b01/b02 monotonic ns, b03/b04 and 92 client monotonic ns relative to GET. MD sectors 512 B. Relative errors use observed denominator. Ratios are fractions.",
+  "version": "v1"
+}
