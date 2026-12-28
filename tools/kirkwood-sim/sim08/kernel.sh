@@ -18,7 +18,7 @@ echo 'obj-y += phy01.o' >> drivers/md/Makefile
 . "$root/out/r4-root-md/env"
 export TMPDIR="$tmp"
 cp drivers/md/md.c "$tmp/md.s5"
-for profile in native short fine smooth; do
+for profile in native short fine smooth tight; do
     python3 "$dir/variant.py" "$profile" "$tmp/md.s5" > drivers/md/md.c
     make O="$tmp/build" LOCALVERSION=-arm926-md-lab -j6 zImage
     cp "$tmp/build/arch/arm/boot/zImage" "$dest/$profile.img"

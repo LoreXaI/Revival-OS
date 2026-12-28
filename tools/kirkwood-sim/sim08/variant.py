@@ -4,13 +4,13 @@ from pathlib import Path
 
 
 def apply(source, profile):
-    assert profile in ('native', 'short', 'fine', 'smooth')
+    assert profile in ('native', 'short', 'fine', 'smooth', 'tight')
     wait = '\t\t\t\tPHY_WAIT(7, 1);\n\t\t\t\tmsleep(500);'
     speed = '\t\tcurrspeed = ((unsigned long)(recovery_done - mddev->resync_mark_cnt))/2'
     assert source.count(wait) == source.count(speed) == 1
-    if profile in ('short', 'smooth'):
-        source = source.replace(wait, wait.replace('500', 'action == ACTION_CHECK ? 100 : 500'))
-    if profile in ('fine', 'smooth'):
+    if profile in ('short', 'smooth', 'tight'):
+        source = source.replace(wait, wait.replace('500', 'action == ACTION_CHECK ? %d : 500' % (20 if profile == 'tight' else 100)))
+    if profile in ('fine', 'smooth', 'tight'):
         source = source.replace(speed, """		if (action == ACTION_CHECK)
 			currspeed = div_u64((u64)((unsigned long)
 				(recovery_done - mddev->resync_mark_cnt) / 2) * HZ,

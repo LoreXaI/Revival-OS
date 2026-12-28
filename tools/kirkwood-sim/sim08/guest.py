@@ -11,6 +11,9 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / 'sim07b/guest/runner.py'
 # READ KiB, maintenance MiB/s, lead ms, S5
 CASES = {
+    'early': [(1024, 32, 5250, 1)],
+    'late': [(1024, 32, 5750, 1)],
+    'curve': [(8192,0,5000,0), (2048,0,5000,0), (1920,0,5000,0), (1024,0,5000,0)],
     'base': [(1024, 0, 5000, 0), (1024, 32, 1000, 0), (1024, 32, 5000, 0)],
     'first': [(1024, 32, 5000, 1)],
     'second': [(1024, 32, 5500, 1)],
@@ -62,6 +65,17 @@ exec(compile(text""")
         assert not r.returncode""")
     edit("    initial_ram=ram", """    (D/'tasks').write_text(vm.sh('cat /proc/[0-9]*/comm', check=False))
     initial_ram=ram""")
+    edit("    ram('released')", """    ram('released')
+    if GUARD:
+        for i in range(2):
+            assert snap()['status']==idle
+            vm.sh("echo 32768 >"+md+"/sync_speed_max && echo check >"+md+"/sync_action && sleep 1")
+            running=snap()
+            assert running['status'][0]=='check' and running['status'][2:]==['0','0']
+            vm.sh("echo idle >"+md+"/sync_action && echo system >"+md+"/sync_speed_max")
+            stopped=snap()
+            assert stopped['status']==idle and stopped['speed_max']==pre['speed_max']
+            log('cancel',idx=i,running=running,stopped=stopped)""")
     return src
 
 
@@ -87,7 +101,7 @@ def main():
     (out/'plan.json').write_text(json.dumps(plan, sort_keys=True))
     os.environ.update(A=str(b['A'].resolve()), H=str(out), T=str(b['TREE'].resolve()), LABEL='b03')
     space = dict(__file__=str(b['F6']/'g1.py'), ORDER=[(c, bool(l)) for c,l,_,_ in cases],
-                 LIMITS=[l*1024 for _,l,_,_ in cases], CASES=cases, ALT=alt,
+                 LIMITS=[l*1024 for _,l,_,_ in cases], CASES=cases, ALT=alt, GUARD=args.case in ("early","late"),
                  START=cmd(16, 0, 60000, 30000), STOP=cmd(0, 0, 0, 0), F6=b['F6'].resolve(),
                  allocated=b['allocated'], sparse_copy=b['sparse_copy'])
     exec(compile(src, 'p4-guest-sim08', 'exec'), space)
