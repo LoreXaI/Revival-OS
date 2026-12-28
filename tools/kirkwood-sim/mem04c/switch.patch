@@ -1,0 +1,62 @@
+--- compare.c
++++ switch.c
+@@ -24,13 +24,10 @@
+     return (uint64_t)ts.tv_sec*1000000000+ts.tv_nsec;
+ }
+ static __attribute__((noinline)) int words(const void *pa,const void *pb,size_t len) {
+-    const unsigned char *a=pa,*b=pb;
+-    for(size_t i=0;i<len;i+=4) {
+-        uint32_t x,y;
+-        memcpy(&x,a+i,4);
+-        memcpy(&y,b+i,4);
+-        if(x!=y) return 1;
+-    }
++    typedef uint32_t u32_alias __attribute__((may_alias));
++    const u32_alias *a=pa,*b=pb;
++    REQUIRE(!(((uintptr_t)a | (uintptr_t)b | len)&3));
++    for(size_t i=0;i<len/4;i++) if(a[i]!=b[i])return 1;
+     return 0;
+ }
+ static __attribute__((noinline)) int bytes_equal(const void *pa,const void *pb,size_t len) {
+@@ -49,25 +46,17 @@
+     cases[n++]=(struct trial){kind,gap,offset,kib,stride,span};
+ }
+ static void design(void) {
+-    for(int kind=0;kind<=1;kind++) for(int gap=M;gap<=M+P;gap+=P){
+-        const int steps[]={4,16,64,128,256,512,1024};
+-        for(int i=0;i<7;i++) add(kind,gap,0,steps[i],1,M);
+-        add(kind,gap,0,4,17,M);
+-        add(kind,gap,0,4,255,M);
++    for(int kind=0;kind<=2;kind++) for(int gap=M;gap<=M+P;gap+=P){
++        add(kind,gap,0,128,1,M);
+         add(kind,gap,0,4,1,P);
++        add(kind,gap,0,4,17,M);
++        add(kind,gap,0,1024,1,M);
++        add(kind,gap,0,128,1,32*P);
++        add(kind,gap,64,128,1,M);
+     }
+-    const int gaps[]={-P,1,4,64,2048,P+1,2*P,16*P,128*P,M,M+P};
+-    for(int i=0;i<11;i++) add(0,M+gaps[i],0,128,1,M/2);
+-    for(int i=32;i<=512;i*=2) for(int j=0;j<=1;j++)
++    for(int i=32;i<=512;i*=2) for(int j=0;j<=1;j++){
+         add(0,(i+j)*P,0,128,1,32*P);
+-    for(int gap=M;gap<=M+P;gap+=P) {
+-        add(2,gap,0,4,1,P);
+-        add(2,gap,0,4,1,M);
+-        add(2,gap,0,128,1,M);
+-        add(0,gap,0,128,1,M/2);
+-        add(0,gap,1,128,1,M);
+-        add(0,gap,64,128,1,M);
+-        add(0,gap,P-1,128,1,M);
++        add(1,(i+j)*P,0,128,1,32*P);
+     }
+ }
+ static void run(int round,int index) {
+@@ -87,6 +76,7 @@
+         uint64_t c=stamp(CLOCK_PROCESS_CPUTIME_ID),t=stamp(CLOCK_MONOTONIC);
+         for(int i=0;i<M/len;i++) {
+             int k=((i*r.stride)%chunks)*len;
++            if(!(i%(len>=131072?1:131072/len))) REQUIRE(!usleep(1));
+             REQUIRE(equal(a+k,b+k,len)==0);
+         }
+         wall[j]=stamp(CLOCK_MONOTONIC)-t;
