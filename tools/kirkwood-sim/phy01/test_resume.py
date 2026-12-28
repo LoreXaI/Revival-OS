@@ -100,3 +100,5 @@ class Bench(unittest.TestCase):
         data["rc"]=0
         with self.assertRaises(ValueError):
             sequence([json.dumps(data).encode()])
+        data.update(rc=255,transport_cause="no_route")
+        self.assertEqual(sequence([json.dumps(data).encode()])["edges"][0]["transport_cause"],"no_route")

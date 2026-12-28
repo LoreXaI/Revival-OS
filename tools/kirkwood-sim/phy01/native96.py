@@ -23,7 +23,8 @@ def snapshot(rec):
     if not h:
         require(rec["rc"] != 0 and not rec.get("threads"), "empty success")
         return dict(query=rec["query_sha256"], rc=rec["rc"], observed=[],
-                    no_frame=True, elapsed_s=round((rec["end_ns"]-rec["begin_ns"])/1e9,3))
+                    no_frame=True, transport_cause="no_route" if rec.get("transport_cause")=="no_route" else None,
+                    elapsed_s=round((rec["end_ns"]-rec["begin_ns"])/1e9,3))
     now = float(h["uptime_begin"].split()[0])
     threads = Counter((t["name"],t["nice"],t["policy"],t["rt_priority"])
                       for t in rec.get("threads",[]))
@@ -34,7 +35,8 @@ def snapshot(rec):
                             for (r,n,p,t),c in sorted(threads.items())])
     if "thermal_before" in h:
         stamp,x,t,y,u = map(int,h["thermal_before"].split())
-        result["stable_thermal"] = h["thermal_before"] == h.get("thermal_after")
+        result["stable_thermal"] = (h["thermal_before"] == h["thermal_after"]
+                                    if "thermal_after" in h else None)
     elif "publication" in h:
         stamp = int(h["publication"])
         (x,t),(y,u) = (map(int,h[f"attribute_{i}"].split()) for i in range(2))
