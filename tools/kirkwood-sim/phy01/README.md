@@ -130,3 +130,12 @@ python3 -B -m phy01.native96 veto "$MD/phy01-r2-md96-solo-01" \
 ~~~
 
 Per una ricevuta positiva con inventario esteso, usare `python3 -B -m phy01.queues96 "$RECEIPT"`. Il programma conserva i selettori completi, i campi assenti e i conteggi per ordine di buddyinfo. Con la pagina da 4 KiB della 96, un blocco di ordine k rappresenta 4 × 2^k KiB. La disponibilità istantanea non consente di identificare le pagine assegnate ai BIO. L'appendice segue il controllo termico e la misura di quiete.
+
+Il secondo tentativo si ferma dopo la verifica di ammissione dei membri e prima del comando. La ricevuta del rilascio contiene anche il secondo campione di buddyinfo.
+
+~~~sh
+python3 -B -m phy01.queues96 "$MD/survey-09.json" | cmp - "$E/queues.json"
+python3 -B -m phy01.native96 veto "$MD/phy01-r2-md96-solo-02" \
+    b07270505b1fdc29baad86b6386c36be057faf7a758ad9f40835920b31b0e496 \
+    1e58355549e849680ae1f2b4aae7e8208480a6a2c9c67c9f3c6f818c904d7b72 | cmp - "$E/budget-veto.json"
+~~~

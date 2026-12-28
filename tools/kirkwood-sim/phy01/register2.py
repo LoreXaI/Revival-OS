@@ -6,11 +6,12 @@ from .transfer import read
 
 CHANGES = {
     "MD04":("identità verificata","Impronte delle note md-mod e raid1 conformi ai due ELF della p1 corrente. Il percorso di contesa richiede S5.", "report"),
-    "MD06":("parziale","Primo bordo senza manutenzione. Osservatore p1 con custode esterno verificato nel guest. Calendario e ATA esterni a questa prova.", "custody"),
+    "MD06":("parziale","Custode verificato nel guest. Due veti prima della richiesta sul ferro, con rilascio confermato a parte. Si distinguono stato del check e fermo del banco.", "budget-veto"),
     "NET11":("compatibile","155 e 260 repliche in GET distinti, deficit aggregati dello stesso numero di segmenti. Nessuna cronologia trasferibile al caso storico da 526.", "report"),
     "NET13":("parziale","Somma dei segmenti per trame esatta nei due GET senza repliche, sottostima di tre in entrambi i GET con recuperi. Manca il punto di taglio.", "score"),
     "NET20":("rinviata","PENDING distinto da DIAG_FUTURE. I quattro GET brevi non attraversano rinnovi SMART a dischi attivi.", "sd1"),
     "MEM02":("parziale","A 1 MiB la massima passa da 102 a 299 ms con la medesima dose e profondità. La geometria non basta a prevedere la durata.", "report"),
+    "MEM09":("parziale","Buddyinfo della 96 ai due bordi di un avvio escluso, con 13 blocchi di ordine 10 in entrambi. Mancano contesa e pagine effettivamente assegnate.", "queues"),
     "MEM10":("funzionale nel guest","Inode anonimo e aperture separate, A/A e ABBA, controlli caldo e freddo. Il recupero di blocchi e inode non dimostra un beneficio fisico.", "reader"),
     "APP01":("parziale","BAAB 4/4. Continuità confermata su RAM QD1 in entrambi i confronti. Soglia banda 95% raggiunta una volta su due. Ordine precedente preservato.", "score")
 }

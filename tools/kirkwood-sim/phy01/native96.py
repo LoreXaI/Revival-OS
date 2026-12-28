@@ -126,7 +126,9 @@ def start_veto(folder,pin,gate):
             lines[-1].endswith(b" unverified"),"pre-ack")
     require([r.split(b" ",1)[1] for r in files["events.pc"].splitlines()]==lines,"event mirror")
     hooks=files["hooks.log"].splitlines()
-    require(b"start lock" in hooks and hooks.count(b"post idle")==2 and
+    budget = pin == "b07270505b1fdc29baad86b6386c36be057faf7a758ad9f40835920b31b0e496"
+    stage = "start start-budget" if budget else "start lock"
+    require(hooks.count(stage.encode())==1 and hooks.count(b"post idle")==2 and
             not any(b"native_rc" in h for h in hooks),"lock")
     require(files["observation"]==b"" and
             not files.keys() & {"check.jsonl","intent","cancel-attempt"},"scope")
@@ -143,15 +145,25 @@ def start_veto(folder,pin,gate):
                   degraded="0",mismatch_cnt="0",forced_shutdown="0",errors_count="0")
     require(all(state[k]==v for k,v in restored.items()),"idle after veto")
     close_pin="3cd0261d6dd59447b7fb099138e5e170e49f6ab9094b7f1cdfb3bf1e7554838c"
-    close=read(folder.parent/"solo-01-scope-close.json",close_pin)
+    if budget:
+        require(plan["primary_only"] is True and plan["lock_roles"]==["scheduler","raid-startup"] and
+                plan["predecessor_scope_release_sha256"]==close_pin, "primary")
+        close_pin="b79f192aa42c961371fc4c59e82253f6ae2b8a403d844d9be2d1063f4b67f001"
+    close=read(folder.parent/("solo-02-scope-close.json" if budget else "solo-01-scope-close.json"),close_pin)
     lines=close["lines"]
     require(close["rc"]==0 and lines[-1]=="scope released" and
             "lock volumes absent" in lines and
             all(k+" "+v in lines for k,v in restored.items()) and
             "sysfs "+admission["initial_sysfs"] in lines, "independent release")
-    return dict(schema="phy01-native-prestart-1", release_sha256=close_pin,
+    extra={}
+    if budget:
+        from .queues96 import buddy
+        event_rows=files["events"].splitlines()
+        extra["go_to_error_ms"]=int(event_rows[2].split()[1])-int(event_rows[1].split()[1])
+        extra["buddy_at_cleanup"]=buddy([line[6:] for line in lines if line.startswith("buddy ")] or None)
+    return dict(**extra, schema="phy01-native-prestart-1", release_sha256=close_pin,
                 later_cleanup_verified=True, secondary_lock_present_at_cleanup=False, manifest_sha256=pin, gate_sha256=gate,
-                verified_files=len(files),result="unverified",stage="start lock",check_started=False,
+                verified_files=len(files),result="unverified",stage=stage,check_started=False,
                 post_idle=2, passive_return=restored, sysfs_same=True, background=epoch(frames),
                 scope="No check speed. Original controller result retained. Separate receipt for later temporary file cleanup. Lock state at cleanup is not a chronology.")
 
