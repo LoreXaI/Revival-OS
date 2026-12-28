@@ -67,3 +67,33 @@ Il launcher 4ebf7dec applica rescue-r4.patch db59ed21 al test 3477c020. Occorron
 Sul deposito originale X usare `python3 -B kernel/phy01/audit.py "$X"` e confrontare il JSON con audit.json. Richiede anche la controverifica di B, i log, il collector, le immagini e gli artefatti effettivi. Una nuova esecuzione avrà cronologie e firme di laboratorio proprie.
 
 Per il riscontro separato di contabilità dello scheduler e costo di procfs vedere [S5 e S7 nel guest ARM926](sched/README.md).
+
+## Come verificare il confronto RAID1 senza avviare il firmware?
+
+Il controllo offline `raid1_compare.py` accetta solo le immagini e i kernel
+identificati per il turno 96 e DIAG v1. Non è un microbenchmark. Estrae il
+modulo con debugfs in sola lettura, verifica la rilocazione e riproduce i 64
+byte identici del simbolo sui dati sintetici con QEMU user. Il binario di
+prova è autonomo, assemblato per ARMv5TE, senza libc. Un secondo passaggio
+del riduttore usa la registrazione S5/S7 del guest v1 per controllare i limiti
+di attribuzione. I numeri del controllo fisico entrano solo come dose ipotetica.
+
+Dalla radice del ramo, usare binutils Bootlin 2.41, e2fsprogs 1.47.2, qemu-arm
+10.2.1 e i file immutati del laboratorio. BASE e DIAG sono le due directory
+con `.config` e `vmlinux`. P1 è la p1 operativa c2d0cab. KIT contiene
+`diag.ext4`. GUEST è il file `diag/md.bin` del laboratorio PHY-01-DIAG.
+SOLO è l’estratto `wiki/docs/testing/evidence/phy01/resume-v1/solo.json`
+di experimental/kirkwood-sim a 48a762b. Il prefisso CROSS_COMPILE include
+il trattino finale. Il riepilogo nell’allegato è consultabile senza gli ELF.
+
+~~~sh
+D=kernel/phy01
+E=wiki/docs/testing/evidence/phy01-diag/raid1-v1
+python3 -B "$D/raid1_compare.py" "$BASE" "$P1" "$DIAG" "$KIT/diag.ext4" \
+    "$GUEST" "$SOLO" "$CROSS_COMPILE" "$QEMU" | cmp - "$E/result.json"
+(cd "$D" && python3 -B -m unittest test_raid1_compare)
+~~~
+
+Il tracciamento di ogni singola istruzione serve al solo controllo del
+percorso. Non convertire il tempo dell’emulazione in cicli del Feroceon.
+La pianificazione di una misura eventuale è nella [scheda S5](s5.md).
