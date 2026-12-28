@@ -1,0 +1,70 @@
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -2252,6 +2252,8 @@
+ 	return 1;
+ }
+ 
++#include "rc01.h"
++
+ static void process_checks(struct r1bio *r1_bio)
+ {
+ 	/* We have read all readable devices.  If we haven't
+@@ -2305,6 +2307,9 @@
+ 		struct page **spages = get_resync_pages(sbio)->pages;
+ 		struct bio_vec *bi;
+ 		int page_len[RESYNC_PAGES] = { 0 };
++		u32 epoch;
++		unsigned long switches = 0;
++		u64 first = 0, last = 0;
+ 		struct bvec_iter_all iter_all;
+ 
+ 		if (sbio->bi_end_io != end_sync_read)
+@@ -2315,6 +2320,17 @@
+ 		bio_for_each_segment_all(bi, sbio, iter_all)
+ 			page_len[j++] = bi->bv_len;
+ 
++		epoch = READ_ONCE(rc01_active);
++		if (unlikely(epoch)) {
++			if (mddev->md_minor != 0 || mddev->unit != MKDEV(MD_MAJOR, 0))
++				epoch = 0;
++			else {
++				switches = current->nvcsw + current->nivcsw;
++				first = ktime_get_ns();
++				if (epoch & 1)
++					last = ktime_get_ns();
++			}
++		}
+ 		if (!status) {
+ 			for (j = vcnt; j-- ; ) {
+ 				if (memcmp(page_address(ppages[j]),
+@@ -2324,6 +2340,11 @@
+ 			}
+ 		} else
+ 			j = 0;
++		if (unlikely(epoch)) {
++			if (!(epoch & 1))
++				last = ktime_get_ns();
++			rc01_push(epoch, first, last, switches, r1_bio, !!status, j);
++		}
+ 		if (j >= 0)
+ 			atomic64_add(r1_bio->sectors, &mddev->resync_mismatches);
+ 		if (j < 0 || (test_bit(MD_RECOVERY_CHECK, &mddev->recovery)
+@@ -3523,11 +3544,17 @@
+ 
+ static int __init raid_init(void)
+ {
+-	return register_md_personality(&raid1_personality);
++	int ret = register_md_personality(&raid1_personality);
++
++	/* Failure of the observer must not prevent array assembly. */
++	if (!ret)
++		rc01_proc = proc_create("raid1_cmp", 0600, NULL, &rc01_ops);
++	return ret;
+ }
+ 
+ static void raid_exit(void)
+ {
++	proc_remove(rc01_proc);
+ 	unregister_md_personality(&raid1_personality);
+ }
+ 

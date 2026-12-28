@@ -1,0 +1,39 @@
+# RAID1-OPT-01 · Confronto delle copie
+
+Esperimento isolato da [c2d0cab](https://github.com/LoreXaI/Revival-OS/tree/c2d0cab). [Criteri precedenti ai dati](PLAN.md) · [Dossier e risultati](../../wiki/docs/testing/raid1-opt-01.md). Non cambia la serie del kernel né i sistemi di compilazione ordinari. Lavorare su file di laboratorio senza montare il volume reale.
+
+## Come ottenere i quattro moduli?
+
+Linux 6.12.119, configurazione risolta H3/96, toolchain Bootlin ARM GCC 13.3.0 con binutils 2.41 e prerequisiti della [ricetta 96](../../kernel/candidate-191/README.md). Occorrono la storia Git usata dalla ricetta e le impronte di ingresso previste. Usare percorsi assoluti. Il prefisso CROSS_COMPILE termina in arm-linux-. L'archivio privato e gli oggetti Kbuild devono essere fidati perché i file .cmd contengono i comandi eseguiti.
+
+```bash
+set -eu
+umask 077
+D=$PWD/tools/raid1-opt-01
+bash "$D/kbuild.sh" "$LINUX_TAR_XZ" "$CONFIG_96" "$NEW"
+python3 -B "$D/build.py" "$OBJ_96" "$SRC_96" "$SECOND"
+cmp "$NEW/replay/modules.json" "$SECOND/modules.json"
+python3 -B "$D/diag/build_diag.py" "$NEW/h3/obj" "$NEW/h3/src" "$DIAG_BUILD"
+python3 -B "$D/sensitivity.py" > "$WORK/sensitivity.json"
+```
+
+NEW, SECOND e DIAG_BUILD indicano destinazioni nuove. WORK è una directory privata separata. In mancanza di un secondo albero verificato ripetere la prima riga di costruzione in una destinazione diversa e usare il relativo replay. In laboratorio la compilazione pulita è stata confrontata anche con gli oggetti archiviati della 96. La sorgente equivalente per il solo replay rapido è ammessa solo se produce oggetto, modulo completo e installabile REF identici. Il controllo finale comprende il secondo manifesto e le immagini.
+
+Il [costruttore](build.py) applica una sola patch al sorgente originale per volta e recupera le opzioni effettive. I comandi Kbuild iniziali per tutti i moduli mantengono anche le personalità storiche. Una prova con il solo obiettivo drivers/md/raid1.ko non risolve gli export di md-mod, che è a sua volta modulare. [kbuild.sh](kbuild.sh) usa il gruppo completo, verifica i file prima e dopo strip e ricostruisce infine REF. Le dipendenze devono superare modpost. Non forzare simboli mancanti. Lo zImage ricostruito verifica l'identità della build e resta sul PC.
+
+- [C4](C4.patch) confronta quattro parole. Con GCC del kernel e -fno-strict-aliasing, i puntatori a parola vengono inizializzati soltanto dopo la prova di allineamento. Il passo divide esattamente PAGE_SIZE.
+- [LDMIA](LDMIA.patch) richiede CONFIG_ARM, CONFIG_CPU_32v5 e stato ARM. Due indirizzi e il contatore sono operandi letti e scritti con vincolo anticipato. Il compilatore tutela i registri preservati. La lista include ip, memoria e flag. L'uscita su differenza precede il decremento anche nell'ultimo gruppo. Nessuna prelettura. Fuori profilo resta il confronto originale.
+- [BITMAP](BITMAP.patch) chiama direttamente __bitmap_equal con 32.768 bit e inverte la risposta. Il wrapper può tornare a memcmp. Nessuna immagine fisica dedicata a questo controllo.
+- [RC01](diag/README.md) osserva solo il riferimento. Le varianti competitive restano senza sonde.
+
+## Come controllare le immagini?
+
+Seguire le [prove di equivalenza](semantic/README.md), il [percorso USB](root/README.md) e il [protocollo del guest](guest/FORECAST.md). Per la procedura USB usare BUILD=$SECOND e DIAG=$DIAG_BUILD/raid1.ko. Per le prove sulla p1 servono le immagini private, il deposito delle prove storiche e la ricetta PHY-01-DIAG. Dopo la derivazione, usando le destinazioni della procedura USB, eseguire dalla radice del ramo
+
+```bash
+python3 -B "$D/verify.py" "$OBJ_96" "$SECOND" "$NEW/replay" "$WORK/kit" "$WORK/diag" "$REF" > "$WORK/abi.json"
+(cd "$D/root" && python3 -B -m unittest -v test_identity)
+(cd "$D/diag" && python3 -B -m unittest -v test_diag)
+```
+
+L'[identificazione offline](root/identity.py) confronta i campi di una ricevuta privata con i pin delle immagini. Per ogni passaggio a freddo occorrono le due impronte SHA-256 di boot distinte (previous_boot, current_boot), release, initstate, registered, root_ro e SHA-256 integrali di kernel_notes, modules_dep, md_mod_note, p1, raid1_file, raid1_note. Le due note di modulo sono i 36 byte GNU letti attraverso sysfs. I valori devono provenire dalle acquisizioni di B. Una ricevuta sintetica verifica solo il controllo. Stato firmato degli aggiornamenti, verifica di avvio, FDT, supporto, dati, servizi e custodia restano separati. Nessun programma qui autorizza il banco.
