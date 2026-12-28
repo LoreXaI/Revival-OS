@@ -6,7 +6,7 @@ import json
 from hashlib import sha256
 from pathlib import Path
 from .monitor96 import require
-from .plateau import screen
+from .plateau import epoch, screen
 from .transfer import read
 
 MILESTONES = "ARMED GO ACK READY STOP CANCEL RELEASE FINAL".split()
@@ -94,7 +94,7 @@ def milestones(raw, pc):
     return dict(zip(MILESTONES,[x-ts[0] for x in ts])),wall
 
 
-def replay(folder, pin, gate):
+def bundle(folder, pin, gate):
     hashes=read(folder/"manifest.json",pin)
     require(set(hashes)=={p.name for p in folder.iterdir()}-{"manifest.json"},"scope")
     files={}
@@ -111,6 +111,53 @@ def replay(folder, pin, gate):
             all(auth[k] is True for k in ("authorizes_load","authorization","bench_stop_confirmed")) and
             plan["limits_change"] is False and plan["concurrent_client"] is False and
             plan["max_s"]==210 and plan["input_sha256"]["custody"]==OWNER,"scope")
+    return files,plan
+
+
+def start_veto(folder,pin,gate):
+    files,plan=bundle(folder,pin,gate)
+    result=json.loads(files["result.json"])
+    controller=json.loads(files["controller.json"])
+    require(result["state"]=="interrupted" and not result["remote_cleanup_verified"] and
+            controller["final"]=="unverified" and controller["measurement"] is None and
+            not controller["verified"],"preserve exclusion")
+    lines=files["events"].splitlines()
+    require([r.split()[0] for r in lines]==[b"ARMED", b"GO", b"START_ERROR", b"FINAL"] and
+            lines[-1].endswith(b" unverified"),"pre-ack")
+    require([r.split(b" ",1)[1] for r in files["events.pc"].splitlines()]==lines,"event mirror")
+    hooks=files["hooks.log"].splitlines()
+    require(b"start lock" in hooks and hooks.count(b"post idle")==2 and
+            not any(b"native_rc" in h for h in hooks),"lock")
+    require(files["observation"]==b"" and
+            not files.keys() & {"check.jsonl","intent","cancel-attempt"},"scope")
+    frames=[json.loads(line) for line in files["idle-before.jsonl"].splitlines()]
+    require(len(frames)==2 and all(r["boot_sha256"]==plan["identity"] and
+            r["sync_action"]=="idle" for r in frames),"initial state")
+    recovery=files["recovery.txt"]
+    require(digest(recovery)==result["passive_recovery_sha256"],"recovery receipt")
+    state=dict(row.split(" ",1) for row in recovery.decode("ascii").splitlines())
+    admission=json.loads(files["admission.json"])
+    require(state["sysfs"]==admission["initial_sysfs"],"sysfs")
+    restored=dict(sync_action="idle",sync_completed="none",sync_min="0",sync_max="max",
+                  resync_start="none",sync_speed_min="1000 (system)",sync_speed_max="200000 (system)",
+                  degraded="0",mismatch_cnt="0",forced_shutdown="0",errors_count="0")
+    require(all(state[k]==v for k,v in restored.items()),"idle after veto")
+    close_pin="3cd0261d6dd59447b7fb099138e5e170e49f6ab9094b7f1cdfb3bf1e7554838c"
+    close=read(folder.parent/"solo-01-scope-close.json",close_pin)
+    lines=close["lines"]
+    require(close["rc"]==0 and lines[-1]=="scope released" and
+            "lock volumes absent" in lines and
+            all(k+" "+v in lines for k,v in restored.items()) and
+            "sysfs "+admission["initial_sysfs"] in lines, "independent release")
+    return dict(schema="phy01-native-prestart-1", release_sha256=close_pin,
+                later_cleanup_verified=True, secondary_lock_present_at_cleanup=False, manifest_sha256=pin, gate_sha256=gate,
+                verified_files=len(files),result="unverified",stage="start lock",check_started=False,
+                post_idle=2, passive_return=restored, sysfs_same=True, background=epoch(frames),
+                scope="No check speed. Original controller result retained. Separate receipt for later temporary file cleanup. Lock state at cleanup is not a chronology.")
+
+
+def replay(folder,pin,gate):
+    files,plan=bundle(folder,pin,gate)
     status=json.loads(files["result.json"])
     require(status["state"]=="released" and status["remote_cleanup_verified"] is True,"release")
     events,wall=milestones(files["events"],files["events.pc"])
@@ -141,10 +188,13 @@ if __name__=="__main__":
     cmd=parser.add_subparsers(dest="action",required=True)
     cmd.add_parser("edges").add_argument("files",type=Path,nargs="+")
     check=cmd.add_parser("check")
+    veto=cmd.add_parser("veto")
     check.add_argument("archive",type=Path)
     check.add_argument("manifest")
     check.add_argument("gate")
+    for key in ("archive","manifest","gate"):
+        veto.add_argument(key,type=Path if key=="archive" else str)
     a=parser.parse_args()
     data=(sequence(p.read_bytes() for p in a.files) if a.action=="edges"
-          else replay(a.archive,a.manifest,a.gate))
+          else (replay if a.action=="check" else start_veto)(a.archive,a.manifest,a.gate))
     print(json.dumps(data,sort_keys=True,indent=2,allow_nan=False))

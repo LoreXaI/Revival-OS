@@ -120,3 +120,13 @@ python3 -B -m phy01.native96 edges "$MD"/survey-*.json | cmp - "$E/edges.json"
 ~~~
 
 Per un blocco completo, `python3 -B -m phy01.native96 check "$ARCHIVE" "$MANIFEST_SHA" "$GATE_SHA"` richiede sia l'impronta del manifesto sia quella dell'autorizzazione esterna. Il criterio di ammissione metrica è fissato da plateau.screen. Richiede 2/9/2 campioni di fondo, check e ritorno, almeno 40 secondi al netto della risoluzione e dell’ampiezza dei campioni, intervalli entro 9 secondi, progresso in ogni tratto e bilancio dei membri entro il 2%. Il riduttore espone anche i contatori di scrittura e limita l'inferenza di isolamento alle porte 445 e 2049 campionate. Custodia e identità precedono il giudizio sulle metriche. Un avvio incerto o una cancellazione priva di conferma non producono una velocità. Le letture della temperatura rimangono distinte dagli aggiornamenti degli attributi.
+
+Il primo avvio è stato escluso prima dell'operazione MD. La ricevuta del successivo rilascio resta distinta dall'esito del supervisore.
+
+~~~sh
+python3 -B -m phy01.native96 veto "$MD/phy01-r2-md96-solo-01" \
+    98e22daf47796211308ade75bafceb777009fb0a8dbb224a81e86fc9ebda9cae \
+    4cf4ada172bfdb2cdabf916e53fc4fbeafedac3b593843af82f5e95adf2cd589 | cmp - "$E/start-veto.json"
+~~~
+
+Per una ricevuta positiva con inventario esteso, usare `python3 -B -m phy01.queues96 "$RECEIPT"`. Il programma conserva i selettori completi, i campi assenti e i conteggi per ordine di buddyinfo. Con la pagina da 4 KiB della 96, un blocco di ordine k rappresenta 4 × 2^k KiB. La disponibilità istantanea non consente di identificare le pagine assegnate ai BIO. L'appendice segue il controllo termico e la misura di quiete.
