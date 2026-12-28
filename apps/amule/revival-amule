@@ -175,6 +175,38 @@ raid_ready() {
     return 1
 }
 
+amule_storage_ready() {
+    [ -r /usr/lib/revival/storage-protection.sh ] || return 1
+    . /usr/lib/revival/storage-protection.sh
+    storage_guard && [ "$protect_fresh:$protect_p2p" = 1:0 ]
+}
+
+# Keep the original admission across the whole launch. A newer publication
+# can replace it only if the five protection classes stayed clear and their
+# last blocking generations still match. Leave other consumers' exact checks
+# in storage_guard_same unchanged.
+amule_launch_guard() {
+    local original=$1 format revision inode stamp decision last
+    local next_format next_revision next_inode next_stamp next_decision
+    amule_storage_ready || return 1
+    [ "$original" != "$protect_token" ] || return 0
+    IFS=' ' read -r format revision inode stamp decision <<EOF
+$original
+EOF
+    IFS=' ' read -r next_format next_revision next_inode next_stamp next_decision <<EOF
+$protect_token
+EOF
+    [ "$format" = v1 ] && [ "$original" = "v1 $revision $inode $stamp $decision" ] &&
+        storage_decimal "$revision" && [ "$revision" != 0 ] &&
+        storage_decimal "$inode" && [ "$inode" != 0 ] &&
+        storage_decimal "$stamp" && [ "$stamp" -le "$next_stamp" ] &&
+        [ "$revision" -lt "$next_revision" ] && [ "$decision" = "$next_decision" ] || return 1
+    case "$decision" in '0 0 0 0 0 '*) ;; *) return 1 ;; esac
+    for last in ${decision#0 0 0 0 0 }; do
+        [ "$last" -lt "$revision" ] || return 1
+    done
+}
+
 status() {
     local mode=${1:-status} generation=null known_api=false layout=unknown
     local version installed=false enabled=false autostart=false reason=not_installed
@@ -230,6 +262,7 @@ EOF
             if [ "$observed_phase" = stopping ]; then reason=stopping; fi
         elif [ "$changing" = true ]; then reason=starting_or_stopping
         elif [ "$enabled" = false ]; then reason=disabled
+        elif ! amule_storage_ready; then reason=storage_protection_active
         elif ! raid_ready cached-status; then reason=$raid_error
         fi
         if policy_regular "$runtime/last-error" && read -r failure <"$runtime/last-error" &&
@@ -288,8 +321,7 @@ stop() {
 start() {
     local versions version worker_pid worker_stamp failure limit=45
     local launch_token
-    . /usr/lib/revival/storage-protection.sh
-    if ! storage_guard || [ "$protect_fresh:$protect_p2p" != 1:0 ]; then
+    if ! amule_storage_ready; then
         if [ "${1:-}" = boot ]; then return 0; fi
         fail 3 storage_protection_active
     fi
@@ -314,7 +346,7 @@ start() {
         fail 4 package_materialization_failed
     versions=$(cat "$amule_payload/.version")
     [ "$version" = "$versions" ] || fail 3 package_changed
-    storage_guard_same "$launch_token" || fail 3 storage_protection_active
+    amule_launch_guard "$launch_token" || fail 3 storage_protection_active
     nohup "$0" worker "$version" "$launch_token" </dev/null >"$runtime/start.log" 2>&1 7>&- 8>&- &
     worker_pid=$!
     worker_stamp=$(proc_start "$worker_pid") || fail 4 service_start_failed
@@ -589,13 +621,12 @@ cleanup_worker() {
 
 worker() {
     local launch_token=$2
-    . /usr/lib/revival/storage-protection.sh
-    storage_guard_same "$launch_token" && [ "$protect_p2p" = 0 ] || fail 3 storage_protection_active
     local expected=$1 scratch limit secret next_api_retry=0 now ignored last_error raid_snapshot
     runtime_ok || fail 4 runtime_unavailable
     exec 9> "$service_lock"
     flock -n 9 || fail 3 service_busy
     report_errors=yes
+    amule_launch_guard "$launch_token" || fail 3 storage_protection_active
     [ "$(active_version)" = "$expected" ] && [ "$(cat "$amule_payload/.version")" = "$expected" ] ||
         fail 3 package_changed
     [ -x "$amule_payload/bin/amuled" ] && [ -x "$amule_payload/bin/amuleapi" ] ||
@@ -625,7 +656,7 @@ worker() {
     secret=$(random_hex 32)
     printf '%s\n' "$secret" | grep -Eq '^[0-9a-f]{64}$' || fail 4 random_unavailable
     printf '%s\n' "$secret" | "$enter" amuleapi --config-dir=/api-state --set-admin-pass-stdin 9>&-
-    storage_guard_same "$launch_token" || fail 3 storage_protection_active
+    amule_launch_guard "$launch_token" || fail 3 storage_protection_active
     "$enter" amuled -c /state --log-file=/logs/amuled.log >/dev/null 2>&1 9>&- &
     core=$! ; core_start=$(proc_start "$core")
     limit=10

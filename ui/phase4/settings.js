@@ -5331,9 +5331,11 @@ async function configurationRequest(domain, action, body) {
   const numeric = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
   const rate = value => !numeric(value) ? "n.d." : value < 1048576
     ? number.format(value / 1024) + " KiB/s" : number.format(value / 1048576) + " MiB/s";
+  const enableService = "In Impostazioni aMule seleziona Abilita servizio, poi Salva e Applica.";
   const causes = {
-    disabled: "Abilita il servizio dalle impostazioni di aMule.",
-    service_disabled: "Abilita il servizio dalle impostazioni di aMule.",
+    disabled: enableService,
+    service_disabled: enableService,
+    storage_protection_active: "La protezione del volume dati impedisce l’avvio di aMule.",
     raid_unavailable: "Volume RAID scrivibile non disponibile.",
     raid_path_invalid: "Le cartelle aMule sul RAID non sono disponibili.",
     thermal_unavailable: "Controllo termico in attesa di un campione valido.",
@@ -5395,8 +5397,11 @@ async function configurationRequest(domain, action, body) {
       ? "Il motore sta terminando le operazioni in corso." : "";
     if (!stale && !transition) {
       reason = causes[state.reason] || "";
-      if (!reason && !running && state.last_error) {
-        reason = "Ultimo errore di aMule: " + (causes[state.last_error] || state.last_error);
+      if (!running && state.last_error) {
+        const previous = causes[state.last_error] || state.last_error;
+        if (previous !== reason) {
+          reason += (reason ? " " : "") + "Ultimo errore di aMule. " + previous;
+        }
       }
     }
     reasonLabel.textContent = reason;
@@ -5420,7 +5425,8 @@ async function configurationRequest(domain, action, body) {
     liveMessage.hidden = !liveMessage.textContent;
     for (const button of buttons) {
       button.disabled = busy || stale || transition || (button.dataset.amuleAction === "start"
-        ? running || state.enabled === false || ["raid_unavailable", "thermal_unavailable"].includes(state.reason)
+        ? running || state.enabled === false ||
+          ["raid_unavailable", "thermal_unavailable", "storage_protection_active"].includes(state.reason)
         : !running);
     }
   }
