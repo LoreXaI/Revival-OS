@@ -83,3 +83,16 @@ python3 -B -m phy01.clock --block "$BLOCK" --block-sha256 "$PIN" \
 ```
 
 igb.py rilegge l'intera sequenza di autorizzazione, geometria e integrità e confronta i due controlli. clock.py richiede anche la copertura del socket e i sei file di configurazione restano nel blocco privato. Il confronto del tempo ON con il punto medio dei controlli è descrittivo. Preservare separatamente primo sink, massimo fra sink successivi e massimo compreso il primo.
+
+## Come verificare la ripresa sulla 96?
+
+Un secondo blocco usa l'ordine 1/8/8/1, con nuovo congelamento delle previsioni. L'originale 8/1/1/8 resta incompleto. Ogni contrasto usa la READ da 8 MiB del proprio lato. I contatori comprendono l'intero trasferimento fra le due letture TCP_INFO. Una stima per dimensione del frame applicativo arrotonda separatamente per MSS. Lo scarto rispetto ai segmenti ricevuti può dipendere dalla segmentazione. Il costo di riferimento usa la riga senza costo supplementare per READ del precedente replay transfer-v1, senza regolazione sui campioni nuovi.
+
+~~~sh
+E=../../wiki/docs/testing/evidence/phy01/resume-v1
+python3 -B -m phy01.resume | cmp - "$E/freeze.json"
+python3 -B -m phy01.reevaluate | cmp - "$E/score.json"
+python3 -B -m unittest discover -s phy01 -t .
+~~~
+
+Con il deposito privato di questa seconda fase, `python3 -B -m phy01.inverse "$LAB/phy-01-r2" | cmp - "$E/report.json"` verifica anche bordi, catena dei manifesti, profilo e corrispondenza tra le risposte osservate e l'intervallo dei contatori. I percorsi di laboratorio rimangono esterni. Nessun comando di acquisizione.

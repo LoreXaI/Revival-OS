@@ -78,7 +78,7 @@ class Inverse(unittest.TestCase):
         data = json.loads(path.read_bytes())
         rows = data["inverse"]["rows"]
         self.assertEqual(contrast(rows, inverse=True), data["inverse"]["paired"])
-        self.assertEqual(derived(rows), data["inverse"]["details"])
+        self.assertEqual(json.loads(json.dumps(derived(rows))), data["inverse"]["details"])
         for t,r in zip(data["transport"], rows, strict=True):
             self.assertEqual(t["slot"], r["slot"])
             self.assertEqual(t["segments_by_frames"], sum(n*((b+t["mss"]-1)//t["mss"])
@@ -86,3 +86,12 @@ class Inverse(unittest.TestCase):
             self.assertEqual(t["wire_bytes"], sum(b*n for b,n in t["frame_sizes"]))
             self.assertEqual(t["gap_segments"], r["tcp"]["nas"]["total_retrans"])
             self.assertEqual(t["long_between"], r["count_ge_500ms"]-(r["first_ns"]>=500000000))
+
+    def test_scoring(self):
+        from .reevaluate import score, ROOT
+        if not (ROOT/"report.json").is_file():
+            self.skipTest("separate documentation checkout")
+        s = score()
+        self.assertFalse(s["all_pass"])
+        self.assertEqual(s["matched_contrasts"]["rate_pass"], [True,False])
+        self.assertEqual([x["predicted_segments_minus_received"] for x in s["errors"]], [0,0,-3,-3])
