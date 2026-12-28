@@ -1,0 +1,5 @@
+# Verifica dopo l'anomalia del confronto
+
+Il primo lotto mostra un'accelerazione anche senza accessi al disco. Controllo diagnostico a caldo su 144 MiB, distanze 1 MiB e 1 MiB + 4 KiB fra contenuto e riferimento, verifica integrale cronometrata a parte, quattro gruppi ABBA. Il campo del tempo dei suggerimenti viene qui usato per il confronto dei byte, senza suggerimenti. Esclusa una preparazione errata del pattern prima della prima lettura, fermata dalla verifica obbligatoria.
+
+Prima del secondo lotto completo scegliamo la distanza maggiorata di una pagina. Ripetere i tre boot con percorso invariato e senza letture aggiuntive del clock nel ciclo. Attesi vantaggio mediano di E su A a caldo inferiore al 20% e nessuna inversione sistematica D in ritorno superiore al 50%. Per F/G attesi meno completamenti anche a file distinti, vantaggio sulla CPU di processo a freddo e attenuazione con il secondo lettore. Rimane il veto sulle altre latenze del piano iniziale. Nessun trasferimento dei tempi sul ferro.

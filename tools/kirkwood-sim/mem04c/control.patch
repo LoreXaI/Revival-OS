@@ -1,0 +1,69 @@
+--- guest.c
++++ isolated.c
+@@ -28,7 +28,8 @@
+     ns start,finish,proc,advice_ns,dt[MAX];
+     long calls,hints,voluntary,involuntary;
+ };
+-static unsigned char buf[M], pattern[M];
++static unsigned char buffers[2*M+65536] __attribute__((aligned(4096)));
++static unsigned char *buf=buffers, *pattern=buffers+M;
+ static struct snap before,after;
+ static char vm[2][16384];
+ static void edge(struct snap *s,int i) {
+@@ -75,7 +76,9 @@
+                 CHECK(readv(fd,vec4,4)==len);
+             } else CHECK(read(fd,buf+j,len)==len);
+             r->calls++;
++            ns tm=stamp(CLOCK_MONOTONIC);
+             CHECK(!memcmp(buf+j,pattern+j,len));
++            r->advice_ns+=stamp(CLOCK_MONOTONIC)-tm;
+         }
+         ns now=stamp(CLOCK_MONOTONIC);
+         r->dt[i]=now-last;
+@@ -97,8 +100,7 @@
+ static void trial(char mode,int round,int index,int n,int prior,int concurrent) {
+     const struct operation *op=&ops[index];
+     struct result front={0},background={0},tmp;
+-    evict(0);
+-    evict(1);
++
+     for(int i=0;i<prior;i++) {
+         memset(&tmp,0,sizeof(tmp));
+         reader(mode=='W',ops,mode=='W'?n:24,0,&tmp);
+@@ -164,26 +166,20 @@
+     }
+     for(unsigned i=0;i<B/4;i++) expected[i]=(i*2654435761u)^0xa5a5a5a5u;
+     for(int i=0;i<8;i++)memcpy(pattern+i*B,expected,B);
+-    memset(buf,123,sizeof(buf));
++    memset(buf,123,M);
+     for(int f=0;f<3;f++)init_file(f);
+     int fd=open("/data",O_RDONLY|O_DIRECTORY);
+     CHECK(fd>=0&&!syncfs(fd)&&!close(fd));
+-    int total=sizeof(ops)/sizeof(*ops);
+-    int subset[]={0,1,3,4,5,6};
+-    for(int round=0;round<2;round++){
+-        for(int k=0;k<total;k++)trial('A',round,round?total-1-k:k,16,0,0);
+-        for(int k=0;k<6;k++){
+-            int index=subset[round?5-k:k];
+-            trial('D',round,index,16,0,1);
+-            trial('U',round,index,16,0,2);
+-            trial('W',round,index,16,1,0);
+-            trial('X',round,index,1,0,0);
+-        }
++struct result warm={0};
++    reader(1,ops,16,0,&warm);
++    const int keys[]={0,3,4,4,3,0};
++    const int gaps[]={0,4096,4096,0};
++    for(int i=0;i<4;i++) {
++        pattern=buffers+M+gaps[i];
++        for(int p=0;p<8;p++)memcpy(pattern+p*B,expected,B);
++        printf("MC GAP %d\n",gaps[i]);
++        for(int j=0;j<6;j++)trial('W',i,keys[j],16,0,0);
+     }
+-    int doses[]={48,96,128};
+-    for(int j=0;j<3;j++)
+-        for(int prior=1;prior<=2;prior++)
+-            for(int i=0;i<2;i++)trial('C',0,prior==1?i:1-i,doses[j],prior,0);
+     evict(0);evict(1);
+     CHECK(!umount("/data"));
+     puts("MC CLOSED");fflush(stdout);
