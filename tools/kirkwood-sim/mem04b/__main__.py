@@ -49,6 +49,8 @@ def report():
 
 
 def compare_archive(root):
+    for path, h in read("manifest")["sources"].items():
+        check(digest(root / path) == h, path)
     for name, run, path in (
         ("paired", paired, root),
         ("ack", ack, root / "ack/guest"),
