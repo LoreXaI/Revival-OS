@@ -1,6 +1,8 @@
 # Quali misure richiedono un firmware diagnostico?
 
 **Gruppo separato di PHY-01 · 1.91 sperimentale, kernel 96, Linux 6.12.119.** Il banco resta sulla 96. La sessione strumentata potrà seguire la [campagna ordinaria](phy01.md) e la valutazione dei suoi contributi. Il gruppo elenca misure condizionali. Nessuna immagine è selezionata e nessun passaggio NOR è autorizzato da questa pagina.
+[SIM-08](sim08.md) separa il superamento del limite di velocità dal drenaggio al checkpoint e indica le misure S5 per distinguerli.
+
 
 ## Qual è il limite della 96?
 
