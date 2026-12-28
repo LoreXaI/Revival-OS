@@ -1,0 +1,48 @@
+# PHY-01 · Quali risultati si trasferiscono al Kirkwood?
+
+Questo pacchetto contiene la riduzione offline. L'acquisizione richiede un custode separato. Leggere il [dossier](../../../wiki/docs/testing/phy01.md) e le [misure differite](../../../wiki/docs/testing/phy01-sonde.md). Per le istruzioni seguenti partire da tools/kirkwood-sim del ramo experimental/kirkwood-sim. Usare Python 3.11 o successivo.
+
+## Come si verificano gli estratti pubblici?
+
+```bash
+set -eo pipefail
+E=../../wiki/docs/testing/evidence/phy01/v1
+(cd "$E" && sha256sum -c SHA256SUMS.txt)
+python3 -B -m unittest discover -s phy01 -t .
+python3 -B -m phy01.freeze | cmp - "$E/prior.json"
+python3 -B -m phy01.transfer | cmp - "$E/transfer.json"
+python3 -B -m phy01.md --verify "$E/md.json"
+python3 -B -m phy01.period | cmp - "$E/period.json"
+python3 -B -m phy01.contrast
+```
+
+Le impronte dei sorgenti nel piano precedono il primo carico. Il confronto con le dimensioni statiche è un derivato successivo, ancora prima del traffico. Nessuna modifica ai coefficienti SIM-07. In period.py il controllo numerico usa Random.sample del Python del laboratorio. Il conteggio esatto indipendente non richiede un generatore casuale.
+
+## Come si risale ai dati privati?
+
+Le variabili R3, F1 e OFF identificano rispettivamente il deposito della comparativa MD r3, i quattro blocchi ETH-06 network-repeats e la radice delle acquisizioni PHY-01 di B. Nessuno script seguente esegue il codice degli archivi.
+
+```bash
+python3 -B -m phy01.md --extract "$R3" | cmp - "$E/md.json"
+python3 -B -m phy01.windows "$OFF/phy01-tx-off-01" 982a91d81d5e507719f64928c82d603be2cd90cdcb614d6907388997361cdc04 | cmp - "$E/off01.json"
+python3 -B -m phy01.windows "$OFF/phy01-tx-off-02" a90d20a33fdfc4241f423da7ca093cd4451904a4e6b36cac3c6fe1f697322f21 | cmp - "$E/off02.json"
+python3 -B -m phy01.contrast "$F1" | cmp - "$E/contrast.json"
+```
+
+Le finestre di acquisizione TCP_INFO e delle guardie hanno estremi diversi. Le statistiche globali includono il costo dei controlli. Le differenze di segmentazione non identificano pacchetti persi. Il residuo R è rx_packets del destinatario meno segs_in del suo unico socket di prova. Il rapporto dati/ritorno include eventuali segmenti di controllo. Una cattura aggiuntiva richiederebbe la validazione della direzione del SYN per il listener locale e la copertura temporale del flusso.
+
+Per le verifiche di compilazione occorrono il kit 96 con i due alberi oggetto, il sorgente H3 con le dipendenze verificate, la toolchain originale e una directory privata nuova fuori dagli ingressi. I probe non vengono collegati al kernel. Il file di configurazione del guest deve appartenere alla build MEM-04.
+
+```bash
+python3 -B -m phy01.layout96 "$KIT96" "$H3" mem04/layout.c "$NEW"
+cmp "$NEW/result.json" "$E/layout96.json"
+python3 -B -m phy01.memory "$NEW/result.json" "$KIT96/a/obj/.config" "$GUEST_CONFIG" | cmp - "$E/memory.json"
+```
+
+## Quale preparazione storage si può riprodurre?
+
+monitor96.py riduce un intervallo omogeneo JSONL md-sample già acquisito. Oltre ai dati storici esige boot_sha256, guard_verified, forced_shutdown, sync_min e sync_max. L'opzione historical è riservata ai vecchi archivi. Non decide ammissione o arresto. Il rapporto CPU lorda per MiB include tutti gli utenti del core. Per confrontarlo con la previsione di SIM-07B occorrono anche fondo e misure dei membri prima della finestra SMB.
+
+reader/ contiene un lettore su descrittore 3, un generatore e un test **solo locale su PC**. Copiare reader in una directory privata nuova, su filesystem locale con almeno 150 MiB liberi. ARM_CC e QEMU sono i percorsi assoluti del compilatore ARM Bootlin verificato e di qemu-arm. Il test richiede fd 3 libero. Eseguire in quella copia `bash build.sh v2` e `python3 -B selftest.py v2`, poi cambiare v2 in v3. Dalla radice del simulatore, `python3 -B -m phy01.reader_report "$COPY/v2" "$COPY/v3"` produce il riepilogo. Le impronte delle singole sessioni cambiano con l'orologio.
+
+Il lettore non crea né sceglie file. Per il ferro occorrerebbero fixture privata sintetica da 128 MiB sotto custodia, verifica di dispositivo e inode, file pulito senza alias, modo 0400 o 0600, proprietario del processo, apertura indipendente O_RDONLY|O_NOFOLLOW|O_NOATIME, uscita su pipe, assenza di altri utilizzatori e di handle residui. Ciascun braccio verifica il contenuto e la chiusura. Cold e warm richiedono residenza iniziale rispettivamente nulla o completa. La prova host usa solo il proprio file temporaneo. Il programma PID 1 del guest MEM-04 non è un esecutore per il NAS.
