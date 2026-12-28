@@ -96,3 +96,15 @@ python3 -B -m unittest discover -s phy01 -t .
 ~~~
 
 Con il deposito privato di questa seconda fase, `python3 -B -m phy01.inverse "$LAB/phy-01-r2" | cmp - "$E/report.json"` verifica anche bordi, catena dei manifesti, profilo e corrispondenza tra le risposte osservate e l'intervallo dei contatori. I percorsi di laboratorio rimangono esterni. Nessun comando di acquisizione.
+
+## Cosa copre il guest con la seconda custodia?
+
+In `custody/custody-v2.c` il supervisore richiede un adattatore dedicato in tmpfs. Non distribuirlo come servizio. Il controllo di ammissione e gli accessi fisici sono esterni. `reader/keeper.c` è il prototipo separato per un solo inode senza nome su ext4 di laboratorio. Il derivato del lettore originale accetta soltanto nlink zero e riapertura RO del descrittore privato via procfs. Il primo lettore rimane invariato. Eseguire i replay dei depositi privati senza accedere a un array.
+
+~~~sh
+A="$LAB/phy-01-r2/a"
+python3 -B phy01/custody/review.py "$A/custody" | cmp - "$E/custody.json"
+python3 -B phy01/reader/audit.py "$A/mem96/v3" | cmp - "$E/reader.json"
+~~~
+
+Per la riproduzione integrale usare le fixture isolate dei due depositi, la versione p1 indicata nel manifesto e una destinazione nuova per boot. Le console contengono i risultati dei singoli guasti. Il riduttore per la custodia conserva il digest del riduttore privato originario. Nel caso lettore l'input sintetico è il file 1, epoca 0 di MEM-04. L'ordine N/N poi N/S/S/N va verificato separatamente per residenza iniziale. Il controllo a freddo usa DONTNEED sul solo file di prova già sincronizzato e privo di altri utilizzatori. I due programmi C richiedono un ambiente di laboratorio esterno per autorizzazione, sicurezza, trasporto e rientro. L'esito del guest riguarda il protocollo, senza stime di velocità del NAS.
