@@ -6,7 +6,7 @@ import json
 from hashlib import sha256
 from pathlib import Path
 from .monitor96 import require
-from .plateau import epoch, screen, timeline
+from .plateau import epoch, screen, timeline, transition
 from .transfer import read
 
 MILESTONES = "ARMED GO ACK READY STOP CANCEL RELEASE FINAL".split()
@@ -206,9 +206,26 @@ def replay(folder,pin,gate):
     for key in ("span_s","progress_KiB","mdstat_MiB_s","balance_error_pct"):
         require(ctrl["measurement"][key]==report["solo"][key], "wire and archive differ")
     report["intervals"]=timeline(stacks[1])
+    report["between_samples"] = dict(
+        startup=transition(stacks[0][-1],stacks[1][0]),
+        withdrawal=transition(stacks[1][-1],stacks[2][0]))
+    report["total_kib"]=stacks[1][0]["total_kib"]
+    report["no_member_writes_full_span"]=all(
+        d["write_sectors"]==d["write_ios"]==0 for d in
+        transition(stacks[0][0],stacks[2][-1])["members"])
+    report["measurement_scope"]="Within windows excludes startup and withdrawal gaps. No per-task or LBA attribution."
+    if plan.get("prequiet"):
+        from .queues96 import inventory
+        edge=(folder.parent/"survey-10.json").read_bytes()
+        require(digest(edge)==plan["after_sha256"],"admission receipt")
+        report["inventory"]=inventory(edge)
+        require(plan["primary_only"] and plan["bridge_max_s"]==2 and
+                plan["lock_roles"]==["scheduler","raid-startup"],"primary")
+        require(len(files["prepare.log"].splitlines())==1 and
+                files["prepare.log"].startswith(b"prepare thermal "), "preparation")
     report.update(manifest_sha256=pin,verified_files=len(files),gate_sha256=gate,
                   elapsed_from_armed_ms=events,runner_eligible=status["timing_eligible"],
-                  no_writes=all(not disk["write_sectors"] and not disk["write_ios"]
+                  no_writes_within_windows=all(not disk["write_sectors"] and not disk["write_ios"]
                       for k in ("before","solo","after") for disk in
                       [report[k]["array"],*report[k]["members"]]))
     return report

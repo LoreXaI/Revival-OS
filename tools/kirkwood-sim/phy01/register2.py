@@ -5,13 +5,16 @@ from .resume import HISTORY, original
 from .transfer import read
 
 CHANGES = {
+    "MD01":("smentita sul ferro in isolamento","96 senza client intenzionali. Progresso 35,976 MiB/s su 47,87 s dopo assestamento. Massimo sostenibile e costo netto restano aperti.", "solo"),
+    "MD02":("parziale","Il massimo di sistema è 195,31 MiB/s e il massimo campionato riportato dal kernel è 38,03 MiB/s in isolamento. Nessuna osservazione interna delle singole decisioni.", "solo"),
     "MD04":("identità verificata","Impronte delle note md-mod e raid1 conformi ai due ELF della p1 corrente. Il percorso di contesa richiede S5.", "report"),
-    "MD06":("parziale","Custode verificato nel guest. Due veti prima della richiesta sul ferro, con rilascio confermato a parte. Si distinguono stato del check e fermo del banco.", "budget-veto"),
+    "MD06":("parziale","Avvio isolato e annullamento confermati sul ferro dopo due veti prima del comando. Nove campioni, CPU globale 100%. Mancano i tempi dei singoli task.", "solo"),
     "NET11":("compatibile","155 e 260 repliche in GET distinti, deficit aggregati dello stesso numero di segmenti. Nessuna cronologia trasferibile al caso storico da 526.", "report"),
     "NET13":("parziale","Somma dei segmenti per trame esatta nei due GET senza repliche, sottostima di tre in entrambi i GET con recuperi. Manca il punto di taglio.", "score"),
     "NET20":("rinviata","PENDING distinto da DIAG_FUTURE. I quattro GET brevi non attraversano rinnovi SMART a dischi attivi.", "sd1"),
     "MEM02":("parziale","A 1 MiB la massima passa da 102 a 299 ms con la medesima dose e profondità. La geometria non basta a prevedere la durata.", "report"),
     "MEM09":("parziale","Buddyinfo della 96 ai due bordi di un avvio escluso, con 13 blocchi di ordine 10 in entrambi. Mancano contesa e pagine effettivamente assegnate.", "queues"),
+    "MD09":("parziale","27,79 ms globali per MiB di check inclusi controlli e fondo. Non basta per verificare la banda SMB residua. Occorrono fasi simultanee a pari profilo.", "solo"),
     "MEM10":("funzionale nel guest","Inode anonimo e aperture separate, A/A e ABBA, controlli caldo e freddo. Il recupero di blocchi e inode non dimostra un beneficio fisico.", "reader"),
     "APP01":("parziale","BAAB 4/4. Continuità confermata su RAM QD1 in entrambi i confronti. Soglia banda 95% raggiunta una volta su due. Ordine precedente preservato.", "score")
 }
@@ -27,7 +30,7 @@ ADDED = [
 
 
 DECISIONS = {
-    "08-1": ("guest", "S5 v1 distingue causa 1 e 3 anche a regime con identità esterna. Serve un limite vincolante sul ferro.", "phy01-sonde"),
+    "08-1": ("compatibile ma non discriminata", "Il profilo nativo resta lontano dal tetto sui campioni lenti. Per distinguere causa 1 e 3 serve S5, a parità di cap effettivo e geometria.", "resume-v1/solo"),
     "08-2": ("rinviata", "Il nuovo BAAB su 96 è senza manutenzione. Non permette l’attribuzione delle pause a MD.", "resume-v1/report"),
     "08-3": ("parziale nel guest", "S7 ricostruisce attese da transizioni complete. Non si può censire ogni task eseguibile nell’istante del controllo.", "phy01-sonde"),
     "08-4": ("non osservabile in v1", "Il tempo della singola richiesta include altre fasi. Nessuna attribuzione alle barriere da soli intervalli.", "phy01-sonde"),

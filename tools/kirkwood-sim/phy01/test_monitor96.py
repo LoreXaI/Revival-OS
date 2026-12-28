@@ -159,3 +159,14 @@ class Increments(unittest.TestCase):
         data = fixture()
         data[1]["done_kib"] = 0
         self.assertEqual([x["logical_MiB_s"] for x in timeline(data)], [0,2])
+
+    def test_inter_window_writes(self):
+        from .plateau import transition
+        a, b, _ = fixture()
+        b["members"][0]["stat"][4:7] = [2,0,4]
+        delta = transition(a,b)
+        self.assertEqual(delta["members"][0]["write_sectors"],4)
+        self.assertEqual(delta["array"]["write_sectors"],0)
+        self.assertIsNone(delta["members"][0]["flush_ios"])
+        with self.assertRaises(ValueError):
+            transition(b,a)

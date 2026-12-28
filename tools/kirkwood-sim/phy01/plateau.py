@@ -119,3 +119,17 @@ def timeline(samples):
     if total["action"] == "check":
         require(sum(x["progress_KiB"] for x in segments) == total["progress_KiB"], "progress")
     return segments
+
+
+def transition(left, right):
+    """Counters over the unsampled gap, including intervening work of unknown origin."""
+    reduce_window_identity(left, right)
+    def counters(a, b):
+        out = {k: sub(a[i], b[i]) for i, k in
+               [(0, "read_ios"), (2, "read_sectors"), (4, "write_ios"), (6, "write_sectors")]}
+        out["flush_ios"] = sub(a[15], b[15]) if min(len(a),len(b)) >= 17 else None
+        return out
+    return dict(span_s=round(right["uptime"]-left["uptime"], 3),
+                array=counters(left["array_stat"], right["array_stat"]),
+                members=[counters(a["stat"], b["stat"])
+                         for a,b in zip(left["members"],right["members"],strict=True)])

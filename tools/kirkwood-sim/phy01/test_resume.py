@@ -130,3 +130,20 @@ class Withdrawal(unittest.TestCase):
                         ("hooks.log",hooks.replace(b"owned thermal",b"settling thermal"))]:
             with self.assertRaises(ValueError):
                 native_receipts(dict(data,**{key:bad}))
+
+    def test_isolated_archive(self):
+        if not (ROOT/"solo.json").is_file():
+            self.skipTest("separate documentation checkout")
+        item=json.loads((ROOT/"solo.json").read_bytes())
+        self.assertTrue(item["primary_metrics_complete"] and item["runner_eligible"])
+        self.assertEqual(item["verified_files"],21)
+        points=item["intervals"]
+        self.assertEqual(len(points),8)
+        self.assertEqual(sum(p["progress_KiB"] for p in points),item["solo"]["progress_KiB"])
+        self.assertAlmostEqual(item["solo"]["mdstat_MiB_s"],1763520/1024/47.87)
+        self.assertTrue(item["no_writes_within_windows"])
+        self.assertFalse(item["no_member_writes_full_span"])
+        end=item["between_samples"]["withdrawal"]
+        self.assertEqual(end["array"]["write_sectors"],0)
+        self.assertEqual([x["write_sectors"] for x in end["members"]],[4,4])
+        self.assertEqual(json.loads((ROOT/"queues.json").read_bytes())["queue"],item["inventory"]["queue"])
