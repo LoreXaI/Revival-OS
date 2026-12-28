@@ -1,0 +1,383 @@
+{
+  "arm12": {
+    "arm": {
+      "events": 14740,
+      "freed": 3072,
+      "slots": 10752
+    },
+    "denied": {
+      "driver_sha256": "7059e526278408bdb8cc69c66bb5b277c827f5f96104816366c87e15e22f8320",
+      "requests": 10,
+      "writes": 6
+    },
+    "events": 28,
+    "host": {
+      "events": 14740,
+      "freed": 3072,
+      "slots": 10752
+    },
+    "retry": {
+      "driver_sha256": "7059e526278408bdb8cc69c66bb5b277c827f5f96104816366c87e15e22f8320",
+      "maps": 649,
+      "rejected_lengths": 6,
+      "ring_wraps": 4,
+      "timer_fires": 15,
+      "unmaps": 649,
+      "valid_lengths": 3
+    },
+    "rx_tx": {
+      "bad_dma_publication": 0,
+      "checksum": 2134543168,
+      "driver_sha256": "7059e526278408bdb8cc69c66bb5b277c827f5f96104816366c87e15e22f8320",
+      "empty_recovered_slots": 128,
+      "forced_link_down": 1,
+      "invalid_put_calls": 0,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "napi_refills": 0,
+      "partial_recovered_slots": 128,
+      "predicates": 0,
+      "residual_maps": 0,
+      "retry_after_zero": 1,
+      "rx_with_tx": 2048,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 0,
+      "tx_reclaimed": 2048
+    }
+  },
+  "arm5": {
+    "binary_sha256": "647cce18dc51930f82d30db1c69d9e3fe0ed5a4d9099df5b585ac8c68029d538",
+    "depth": 176,
+    "edma_status": 262144,
+    "source_sha256": "7824667c78a7c97f63852216d47585d21cdf11dd33d22254f9742d3ce4bc39b5",
+    "speed": 468512
+  },
+  "guest_columns": {
+    "control": {
+      "MiB_s": 124.94399999999999,
+      "cpu_us": 35965.0,
+      "ctxt": 43.0,
+      "intr": 8.0,
+      "softirq": 80.0,
+      "wall_ns": 32020500.0
+    },
+    "off": {
+      "MiB_s": 144.1935,
+      "cpu_us": 31825.0,
+      "ctxt": 46.5,
+      "intr": 8.0,
+      "softirq": 92.0,
+      "wall_ns": 27740500.0
+    },
+    "on": {
+      "MiB_s": 131.778,
+      "cpu_us": 34259,
+      "ctxt": 47,
+      "intr": 9,
+      "softirq": 83,
+      "wall_ns": 30354000
+    }
+  },
+  "kit_sha256": "2fe13b19800af8ee00a8c58ee32520ec727dac1659eaeb833a8e210968250e1a",
+  "md_off": {
+    "raid0-2": {
+      "checks": 0,
+      "e2fsck": true,
+      "log_sha256": "d26ed19ef1628dbbb574eacf99494fce9acc5da338b958092b49789232e3d981",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 0,
+      "sha_checks": 5,
+      "summary_sha256": "71bd37f48ceffa3fb8496f76b1dc695e3cc1419e0634ccca168fbf86756a7b51"
+    },
+    "raid0-3": {
+      "checks": 0,
+      "e2fsck": true,
+      "log_sha256": "4de4a67cfc3d40b3d5b3940579e6b921eaf53238ae28c3b271b43fea4affc288",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 0,
+      "sha_checks": 5,
+      "summary_sha256": "edfa53aee52e2b534986472cb97a97f23900333c9cb4073b9237b41503c69043"
+    },
+    "raid0-4": {
+      "checks": 0,
+      "e2fsck": true,
+      "log_sha256": "153ecb9159cfaf8d16fba1b1c8e4ad9307e45b01b44cf8e36f4d7c72d587dea9",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 0,
+      "sha_checks": 5,
+      "summary_sha256": "0c33340e549f568ae5b4728e70e5dec81aa8aace68ddb365dea3d7b80ff3f2fa"
+    },
+    "raid1-2": {
+      "checks": 1,
+      "e2fsck": true,
+      "log_sha256": "fe3223194b6ecde54c943c27e338e19e0bc12d535b92c9a0f8038d81bf73ee3d",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 0,
+      "sha_checks": 5,
+      "summary_sha256": "7425c86a8630e6873d073b7b4257b0297bc0a21d0769d2a9c7a1632017a012fe"
+    },
+    "raid1-3": {
+      "checks": 1,
+      "e2fsck": true,
+      "log_sha256": "62f1f78b5c492659550005192f77477a600fbee101e95457020badc46b9f7103",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 0,
+      "sha_checks": 5,
+      "summary_sha256": "b361a2487264ecd24d43b772a8eeb00ae18461cfe1bb177a628420d3c14e8075"
+    },
+    "raid1-4": {
+      "checks": 1,
+      "e2fsck": true,
+      "log_sha256": "d61fe2775e4acfae2f20f13481d852619fc451cd5a86dfcd24e57124e29b237e",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 0,
+      "sha_checks": 5,
+      "summary_sha256": "fbb400dbdf47a44408daade611bef312ec71f736821b2baf9e50f5e8b25ede9e"
+    },
+    "raid1-pair": {
+      "checks": 1,
+      "e2fsck": true,
+      "log_sha256": "3db81bae7f01fc7fe328761f768fedde73867972432f7fe7ee31ecd4fe11bc87",
+      "metadata": "1.0",
+      "reassembled_ro": true,
+      "recovery_new_members": 0,
+      "sha_checks": 5,
+      "summary_sha256": "422e56e53d7d9b74fde9ecdb7b0336d6104c55522fc9f5cb037dac8086458566"
+    },
+    "raid10-4": {
+      "checks": 1,
+      "e2fsck": true,
+      "log_sha256": "1dfcd069ad9ae31189638ca86d19176604d68658905e83d177ee71adcb6ec5d6",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 0,
+      "sha_checks": 5,
+      "summary_sha256": "325f1df3e01db40c37c73b9fbf7b6b12326da47fcaab849edfbda75943802e4c"
+    },
+    "raid5-3": {
+      "checks": 2,
+      "e2fsck": true,
+      "log_sha256": "96c4d049522d7098befdc4128bb109a00c62bc6484db0c0828922ebbc311b0f4",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 1,
+      "sha_checks": 6,
+      "summary_sha256": "2439b18a3a899aeffdd6e9eb45c0f1d343adcbab61514f28dfa513db078658cb"
+    },
+    "raid5-4": {
+      "checks": 2,
+      "e2fsck": true,
+      "log_sha256": "ede0a9df8f2362b58b25f2b5c80ce8c277debbcbd0c779f779eee20ab113c09e",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 1,
+      "sha_checks": 6,
+      "summary_sha256": "4d4595e9f76dba644be16f66543fe5118cfe583c9b990c4b6c06851445d0aedf"
+    },
+    "raid6-4": {
+      "checks": 2,
+      "e2fsck": true,
+      "log_sha256": "1eb5c675f8a5079d4185f7c444c88d9c2201658b4673d2738e0b1c79e81f6a87",
+      "metadata": "1.2",
+      "reassembled_ro": true,
+      "recovery_new_members": 2,
+      "sha_checks": 6,
+      "summary_sha256": "de84aeb4ca93abcc53bf9760b57d74f008c2dd04252b8efd8d58ad496f5c0652"
+    },
+    "single-ext4": {
+      "checks": 0,
+      "e2fsck": true,
+      "log_sha256": "1409f37579392ed0fca12cd50e959f145830527ba8dd75eee23bb7961c6f5a67",
+      "metadata": null,
+      "reassembled_ro": false,
+      "recovery_new_members": 0,
+      "sha_checks": 5,
+      "summary_sha256": "b63b4803dd73e7adf80c61f537d90c1e9e597b5d441ee347c29b816e71f7c4e8"
+    }
+  },
+  "reap_console_sha256": "e0be0c0a01a8a89ffc64c7255180f7e8607a24e7796329dbef22d5fc10f03fe8",
+  "rescue_inputs": {
+    "console.log": "e556152168c6dd4ec9a0687c75bbad0c3b849ded7c72dcc6d002dca224b27cf6",
+    "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+    "rescue-r4.py": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+    "test-usb-release-rescue-qemu.py": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+    "usb-release-rescue.arm": "ebf4db61980b68f8601762d7306e0ff69ef99c2ad8f1a40aa5f860037a06c758",
+    "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+    "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+  },
+  "rescue_verdicts": [
+    "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+    "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+  ],
+  "review_sha256": "ca19254698827887d7a5b538e4f9971ef77552d0f955462ab92cab4bbca858a7",
+  "schema": 1,
+  "solo": {
+    "abi": 1,
+    "capacity": 65535,
+    "counts": {
+      "md_begin": 1,
+      "md_contention": 290,
+      "md_depth": 317,
+      "md_done_sync": 672,
+      "md_mark": 1,
+      "md_request": 672,
+      "md_return": 672,
+      "md_speed": 345,
+      "md_wait_enter": 20,
+      "md_wait_exit": 19
+    },
+    "deadline_ns": 56105518000,
+    "end_ns": 49194556000,
+    "generation": 2,
+    "lost": 0,
+    "mask": 16,
+    "md": {
+      "arrays": [
+        {
+          "depth": 4,
+          "hz": 100,
+          "max_sectors": 128896,
+          "start_sector": 0,
+          "window_sectors": 256
+        }
+      ],
+      "checked": 345,
+      "marks": 1,
+      "open_at_end": 1,
+      "over_limit": 10,
+      "unanchored": 0,
+      "waits": [
+        {
+          "elapsed_ns": 5153000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 6992000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 505786000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 1
+        },
+        {
+          "elapsed_ns": 509872000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 1
+        },
+        {
+          "elapsed_ns": 11562000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 12682000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 509663000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 1
+        },
+        {
+          "elapsed_ns": 510020000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 1
+        },
+        {
+          "elapsed_ns": 12522000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 6366000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 502964000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 1
+        },
+        {
+          "elapsed_ns": 510004000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 1
+        },
+        {
+          "elapsed_ns": 9397000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 13711000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 504209000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 1
+        },
+        {
+          "elapsed_ns": 509979000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 1
+        },
+        {
+          "elapsed_ns": 8326000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 14822000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 3
+        },
+        {
+          "elapsed_ns": 502559000,
+          "first_blocked_ns": null,
+          "first_ready_ns": null,
+          "reason": 1
+        }
+      ]
+    },
+    "port": 0,
+    "reason": 1,
+    "records": 3009,
+    "sha256": "91af587375992b3938cd8f5e014fa171636253e25ba7b36aac0163b4b9904b65",
+    "start_ns": 44105518000
+  }
+}

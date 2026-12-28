@@ -1,0 +1,243 @@
+{
+  "attachments": {
+    "audit.json": "0b75220569b81cec4b88a5bff31768cf0c03c5aab0c353bca433cebd8371d174",
+    "diag.json": "2fe13b19800af8ee00a8c58ee32520ec727dac1659eaeb833a8e210968250e1a",
+    "guest.json": "6cd2436b0cc006a7eb0f47a0054786b6e0e8e21587ef991b2d534cc9f4863d09",
+    "review.json": "ca19254698827887d7a5b538e4f9971ef77552d0f955462ab92cab4bbca858a7"
+  },
+  "conditions": "Controllo 5 dosi, DIAG 5 terne OFF/12/OFF, controllo 5 dosi. Ogni dose TCP loopback 4 MiB. Check esplicito RAID1 1.0 solo guest, cap 8192 KiB/s. 12 radici in snapshot.",
+  "limits": "Scartati avvio tecnico, prima fixture di soccorso incompatibile e tentativo extra interrotto per tempo. Nessuna osservazione fisica. Nuova CPIO e moduli target non eseguiti su VersatilePB. Le firme del soccorso sono temporanee.",
+  "outcome": "Kit e rientro verificati su file, 12/12 configurazioni, 16 tracce valide. Nessuna firma per dispositivo.",
+  "private": "PHY-01-DIAG. Console e binari nelle voci boots e traces di guest.json. Log delle 12 configurazioni, solo, soccorso in audit.json. Accesso ai grezzi necessario per ripetere la riduzione.",
+  "raw_sha256": {
+    "arm12.log": "d0fc1d2c82fdeb9627c81e9de3cb06be9f70a3e35a2f4c574dae53d6d330fb9d",
+    "arm5.log": "9f7a9769d2d1da2bbe8deb1f644c03b6c2211df5f1e30bbd27be99a3d8377cee",
+    "collect.arm": "9a6cc0abd87023ea72ff97edfb3aef2dd890b5a3e16ecc83dbed9cfee4b79e07",
+    "control.log": "d63adef4c970cb2c744521873ddfc3c716345f8e930e881d750f134bc2b0c167",
+    "control2.log": "d63adef4c970cb2c744521873ddfc3c716345f8e930e881d750f134bc2b0c167",
+    "diag.log": "309007b942025c9c8a36d9e8c015677b609eeba49e2372a6d463a451c395bfec",
+    "extra.log": "8dd44bdd3960e802a69d945c876e0d7e64f8026ab80078aec9d9caa081b6b0d7",
+    "extra/console": "3c44a64ba5d0c9e104a7a43096fa85c7a9650387a0d457a6eb8289c8411fe04a",
+    "extra2.log": "bc11e4f2864f6e1b06bf7d39f51e6fed86425f1ca11bcd733255cb39a6259e5a",
+    "matrix/modroot/lib/modules/modules.sha256": "7625d84c104062f3c899a79cc40fdd064a8cff3aa8c21c660d5d84cdd708b533",
+    "matrix/modules.ext4": "74abd04d143e4215401cfeea32c23870a4b75ca4de2cd56412b27a36ff812bce",
+    "mdtest.log": "2b4739d0d71de9773a2c81b4f856cbdced99cdff415382585a63b0440252bff5",
+    "pack3.log": "3117f034c2c731c5e78d4460fab592ea6aafd24fba6655d9f41b419b745c3d38",
+    "parser.log": "cce5ebb07da6c57bb5df215e2408395f3caf698f67e3745283d82a2ecc9e9b61",
+    "plan.md": "e2b2cafe5e628db3d7a1d05cd70462047c790a48ea072a4650441c80fd72d002",
+    "qemu/.config": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+    "rescue/inputs.sha256": "ef2873a97bd658bfb2d93e3245183dd8b6226da704832de495669155df0b9972",
+    "restore-failed-console.log": "5e6cc056bc78c293fccf3cc70756869f1988e7d919cf4cd5cb426f01a205d9c4",
+    "restore.log": "63166179112c09616f66dec10bf212b872e90edb9cbaa2c6a02028b91ba9f125",
+    "target/.config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "target/notes": "5d949f78a0d7a8af58481028486060442f37d021f69c2f1f4229223ef3711d33",
+    "try1.log": "c212bd0d29881be8d932b2a258aad0d22ceed0df12f79805498a58d1158e7ea9"
+  },
+  "reproduce": "git show COMMIT:PERCORSO | sha256sum per ogni fonte. Ricetta in kernel/phy01/README.md. Eseguire report.py e audit.py con la radice privata del lotto. Confrontare con guest.json e audit.json. review.json è il controllo separato di B.",
+  "scope": "TS-419P+ 6282. Build offline Linux 6.12.119 96. Guest ARM926 VersatilePB e test C sintetici. Nessuna installazione.",
+  "sources": {
+    "85": {
+      "commit": "56830bcbdffdae05449bb9a1991f04cdf09ca6e7",
+      "path": "wiki/docs/testing/eth06.md",
+      "sha256": "ddbff5ec41543a410c903259657169ed4e8365db800015d39490a3fe2c91c138"
+    },
+    "91": {
+      "commit": "56830bcbdffdae05449bb9a1991f04cdf09ca6e7",
+      "path": "wiki/docs/testing/eth06-f6.md",
+      "sha256": "61af9e26dd4615a6bdc04f33502a3c1d14bee9f27a495dfeef9aeb752b29a144"
+    },
+    "HANDOFF-B.md": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/HANDOFF-B.md",
+      "sha256": "3cd28cefad78b41cbda422c4681fe56d124f4d15b11c13d10b98a126ee2c1087"
+    },
+    "K6": {
+      "commit": "56830bcbdffdae05449bb9a1991f04cdf09ca6e7",
+      "path": "tools/kirkwood-sim/k6/HANDOFF-A6.md",
+      "sha256": "64b96ddd73b86834ac964b3a502ad5050d6887714252936d676e824431840c7c"
+    },
+    "README.md": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/README.md",
+      "sha256": "1da92736834aef1a105ebfb0356b6c5fbc938bb81148b65a2eb0a1e0d59cc358"
+    },
+    "adapter": {
+      "commit": "f5b64c1813308371b688904305e12d38ba5a46e5",
+      "path": "tools/async-tx-dma/md/rescue-r4.patch",
+      "sha256": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7"
+    },
+    "apply.sh": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/apply.sh",
+      "sha256": "78d744ff408f0f558dd6a40522d1af682087dc139866c00fa296fe19b81bc81a"
+    },
+    "audit.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/audit.py",
+      "sha256": "1d8eb96bb7934b52dec60bd1efaebc7c9a1182074a69d3bdff95630b6171564e"
+    },
+    "base": {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "kernel/candidate-191/build.sh",
+      "sha256": "eb8e19d6ea5b954fbc3770688619ae40a2b1a71084ac1ae8f42ff534d14fe856"
+    },
+    "build.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/build.py",
+      "sha256": "6fcf9566e0f41130147e3cc7d2ebb4929fa75f56c105faa6ff91efac535b1e27"
+    },
+    "collect.c": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/collect.c",
+      "sha256": "004db7fa8c9139277d7a143149bea9593f9921db705f5b59f60198bdef002e08"
+    },
+    "fixture.c": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/fixture.c",
+      "sha256": "2ca494b4be2538e3b8df320be8f1fa05a17b311a4e248d737329162918ed9ef1"
+    },
+    "guest.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/guest.py",
+      "sha256": "0b13d481981cd1584d7493ee037b4ef9d096930dd5bd7f06e58915b8f72ce95c"
+    },
+    "guest.sh": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/guest.sh",
+      "sha256": "f1879d5a1666cc354dd8ec3c5893cd20b86d8b9ac2707d710e3cd196c44d8e2d"
+    },
+    "main": {
+      "commit": "6e617046795c67d2855106d51abc57a8c45a60d4",
+      "path": "wiki/docs/testing/metodo-laboratorio.md",
+      "sha256": "5a8d7647ed33bff0087ba1bfa589852d9dbbb6d4e2857169fc2c59854e73724f"
+    },
+    "mandato": {
+      "commit": "56830bcbdffdae05449bb9a1991f04cdf09ca6e7",
+      "path": "wiki/docs/testing/phy01-sonde.md",
+      "sha256": "61f010715fb65d2b6acb522e0ede0a303f5adf0439d78a9ca5822c8114226058"
+    },
+    "matrix.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/matrix.py",
+      "sha256": "b8c9dbffb9d252350615b2a67e960eb5d388a5fdca11fe7628c2f6a9265d4fe2"
+    },
+    "package.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/package.py",
+      "sha256": "5024ea147f3526d31d707121526dfc0cb9ec6403d2aa15814e19f0c4c64a53f4"
+    },
+    "phy01.c": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/phy01.c",
+      "sha256": "cccdba789a279f9164d90eeb951a7f72261dab6ea39c45bf616641380800e5f9"
+    },
+    "phy01.h": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/phy01.h",
+      "sha256": "f106a602a99f0f22436c256588b7241b4ffe63e4aca3b40ef3ec6f1e1fb7a53a"
+    },
+    "prima_fixture": {
+      "commit": "bbf1bbedcc050c23c4717f3eee59bb8765c381a5",
+      "path": "kernel/phy01/guest.py",
+      "sha256": "e6686cdef12c31cbf2f423aa6a39a383ffe6f2ca8b74661b27104aebbe9f8b08"
+    },
+    "primo_script": {
+      "commit": "bbf1bbedcc050c23c4717f3eee59bb8765c381a5",
+      "path": "kernel/phy01/guest.sh",
+      "sha256": "ef18594db07a257038f3605408791a3e3c08c559b8b2d3cfbdd1e33a4c6214e6"
+    },
+    "reap.c": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/reap.c",
+      "sha256": "1c476cdd0552598a163b09353eb149d1e82525070d175c0a476cac0db596c3b9"
+    },
+    "reduce.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/reduce.py",
+      "sha256": "64b0804d58d415b29f77401183de138a5ffcea6075527351b5d16768cbab9f16"
+    },
+    "report.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/report.py",
+      "sha256": "df0ba516a1a33001720e67a3778aa29087b7f520a511e60185072655c38cee9f"
+    },
+    "s12.json": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s12.json",
+      "sha256": "afcada4dee51db3a7cb66abc68a4e0c6b6f025e233e4ba100b7e1d7bc8c68bba"
+    },
+    "s12.md": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s12.md",
+      "sha256": "b5a10fde4ef76078da8879746dfe61beeee8616c6fb7d5f119ade9be9d9b440d"
+    },
+    "s12.patch": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s12.patch",
+      "sha256": "28770d6123cc1780fdd5e1a3226b916c936cd77c60581eb468f377d926ce9083"
+    },
+    "s34.json": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s34.json",
+      "sha256": "dd6d94d66b12addc7aaa4c309ba7ec14a973acf3236abec88c3ea4325a4a427f"
+    },
+    "s34.md": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s34.md",
+      "sha256": "a34ebfa31450552968e44a164db5ef339912465927221f35e74ff319cd021e00"
+    },
+    "s34.patch": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s34.patch",
+      "sha256": "c9a54842880c17d8f15bf2216d366d9e70b6ac407c50f0b7db2266175f670dfa"
+    },
+    "s5.json": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s5.json",
+      "sha256": "fb913dc1c18dcdc7a56ea47d31aedf9b57b63d0d29671190659d44843674a8a5"
+    },
+    "s5.md": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s5.md",
+      "sha256": "cc3c3fab3fe530bbdae458a21546fac5878a48648748a43eb60eab8bcc18b193"
+    },
+    "s5.patch": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s5.patch",
+      "sha256": "fc73d6bdc97f848dcd2ce73b04499a272d4a4275f4a3079fca50cd05c81f31b7"
+    },
+    "s67.json": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s67.json",
+      "sha256": "0ab374225ece76f0c71e150d17565c4152229b56d77c6b41ee72413370ebaa2e"
+    },
+    "s67.patch": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/s67.patch",
+      "sha256": "816e0ca614d16a8c4f7a8c2b9cc17d8c88745aea53c9b900d484ac7cc84406dd"
+    },
+    "storage": {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/storage-layout/test-native-raid-modes-qemu.py",
+      "sha256": "d07bb550cb196e9d44491844f0e3c2a7e94cc168411526c6821634979a24620d"
+    },
+    "test-md.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/test-md.py",
+      "sha256": "44c0ab5ae2462349e3cdaa73830960e1f530f4e7c1fa8c7a974d8bdfe853622a"
+    },
+    "test-s12.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/test-s12.py",
+      "sha256": "563d5cbc04b76db6f70367368ef73ae5db537b18b6775ec636480ffc6cb1f78e"
+    },
+    "test_reduce.py": {
+      "commit": "f313f74985b01aeb34107557696210eb08e19eab",
+      "path": "kernel/phy01/test_reduce.py",
+      "sha256": "869321b1ee0c16f8633d5e051cd3cdc885de6fcfe86a031b0fc00cce9c6ee056"
+    }
+  },
+  "topic": "phy01-diag",
+  "units": "ns monotoni, CPU processo in µs, KiB, MiB/s, contatori per intervallo, settori da 512 B",
+  "version": "v1"
+}

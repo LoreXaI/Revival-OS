@@ -1,0 +1,69 @@
+{
+  "diag_json_sha256": "2fe13b19800af8ee00a8c58ee32520ec727dac1659eaeb833a8e210968250e1a",
+  "forward": "e2868ea4fe4481d5023f97fbc681b2ca8d90426de9650d24596c4bcd3f1872c8",
+  "modules": {
+    "lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/drivers/ata/sata_mv.ko": {
+      "new_imports": [
+        "phy01_mask",
+        "phy01_put"
+      ],
+      "new_sha256": "970c0c1f3d1a7ad0e97b9790d7a93b9b1372a264d3e170b5729c039a6fc9bc15",
+      "p1_changed_blocks": 10,
+      "p1_original_sha256": "5602fdb349bd6f4842f71c6f33419deddd190b955d671a4ceda3ed81e7c73b68",
+      "rootfs_original_sha256": "5602fdb349bd6f4842f71c6f33419deddd190b955d671a4ceda3ed81e7c73b68"
+    },
+    "lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/drivers/crypto/marvell/cesa/marvell-cesa.ko": {
+      "new_imports": [
+        "phy01_mask",
+        "phy01_put",
+        "phy01_tag"
+      ],
+      "new_sha256": "98adb9feef05eaa332f818fe5d15df0cfcabdc9643c3d98e53ee106a9e9c7e96",
+      "p1_changed_blocks": 11,
+      "p1_original_sha256": "5c4a931254fae006e299d8be4d3b80ecda5a0ff69365400138148fa56cc40ca5",
+      "rootfs_original_sha256": "01da445cada7adc181c48cdfb3e3b4083affcbe9f05d0de64abeaace95c3346c"
+    },
+    "lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/drivers/md/md-mod.ko": {
+      "new_imports": [
+        "phy01_mask",
+        "phy01_put"
+      ],
+      "new_sha256": "0605f9ac71631c2376597631318813c49dc1b9d322a9289019eb71449f6e45fc",
+      "p1_changed_blocks": 39,
+      "p1_original_sha256": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "rootfs_original_sha256": "212c0b97a5dd1718cb6ec135deccc915ffec3f81f4b0984e01f4b6c5f502131c"
+    }
+  },
+  "p1": {
+    "changed_blocks": 62,
+    "diagnostic_sha256": "9e3f6bfd7f5dfa35168f81ee76fd5cb8217c99cc7bb89273610dbb14cecdd35c",
+    "inode_numbers": [
+      1302,
+      1306,
+      1312
+    ],
+    "original_sha256": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+    "read_only_fsck_pass": true,
+    "superblock_offsets": [
+      "0x178",
+      "0x179",
+      "0x3fc",
+      "0x3fd",
+      "0x3fe",
+      "0x3ff"
+    ]
+  },
+  "return": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "rootfs": {
+    "compressed_padding_B": 3487078,
+    "entries": 137,
+    "same_order_and_metadata_except_module_sizes": true
+  },
+  "scope": "Packaged bytes only. No rebuild, boot, deployment or device signature made or verified in this review.",
+  "uimage": {
+    "embedded_dtb_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+    "header_crc_and_payload_crc": true,
+    "prefix_free_B": 164892
+  },
+  "verdict": "PASS offline"
+}
