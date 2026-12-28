@@ -1,21 +1,24 @@
 {
+  "attachments": {
+    "budget.json": "e5b8813484523b568d9cf9866579a09857ba6fc94ee8fb78e301a4cf086e92ac",
+    "ram.txt": "85f7c8090caca646fe702b6f9477c1a164c08f5ebb0d0434cf16c513af3770cd",
+    "report.json": "e7d9b18c2428395ad3b16a694ffdbe3a9fb05d515face5d18bfd61ea642ae063"
+  },
   "budget": "Conditional projection only. Does not use RAM1 times.",
   "campaign": "MEM-04C RAM1",
   "candidate": "96",
   "clock": "CLOCK_MONOTONIC and CLOCK_PROCESS_CPUTIME_ID",
   "custody_sha256": "d342021d561144a5772f07442636c0613f177b4747dbe5f78d3bd4865fdc0910",
   "dose_logical_MiB": 4,
-  "files": {
-    "budget.json": "e5b8813484523b568d9cf9866579a09857ba6fc94ee8fb78e301a4cf086e92ac",
-    "ram.txt": "85f7c8090caca646fe702b6f9477c1a164c08f5ebb0d0434cf16c513af3770cd",
-    "report.json": "e7d9b18c2428395ad3b16a694ffdbe3a9fb05d515face5d18bfd61ea642ae063"
-  },
   "kit": "6b631f34267f4502ba6dbb06ab21ebef00255838",
   "original_stdout": "17f2760e80c84c630a2d4513465b713499b362e6c96cee1d816d438b490c0a33",
   "pre_post": "B verified idle, standby and services, no disk delta, temporary scope removed",
   "rc": 0,
   "reducer": "fd1a6421d40f029f721596f0f2916da88f84aabe",
-  "replay": "python3 -B -m mem04c.feroceon.report ram.txt",
+  "reproduce": [
+    "python3 -B -m mem04c.feroceon.report ram.txt",
+    "python3 -B -m mem04c.feroceon.budget"
+  ],
   "row": "pass layout pages_per_side gap_pages method elapsed_ns process_ns minor major voluntary involuntary",
   "scope": "Feroceon userspace synthetic pair comparison only. One launch under B. No MD check.",
   "source": {
@@ -27,5 +30,12 @@
     "report.py": "7670f0e15c73607da39de5a2e31a2c71410f70fd2fd2e812977a0d41771b9206",
     "test_report.py": "ba5eab6b8ddd562ff48080c83c4cf1338b5e71901e7a0321b7d80c6d8f0926a4"
   },
-  "static_armv5te_sha256": "2e4931d2719775048840a27b59a36b8b41b170fc4cdb6edb0a72da471e6d885e"
+  "sources": {
+    "kit": "6b631f34267f4502ba6dbb06ab21ebef00255838",
+    "private": "d342021d561144a5772f07442636c0613f177b4747dbe5f78d3bd4865fdc0910",
+    "reducer": "fd1a6421d40f029f721596f0f2916da88f84aabe"
+  },
+  "static_armv5te_sha256": "2e4931d2719775048840a27b59a36b8b41b170fc4cdb6edb0a72da471e6d885e",
+  "topic": "mem04c",
+  "version": "ram1"
 }
