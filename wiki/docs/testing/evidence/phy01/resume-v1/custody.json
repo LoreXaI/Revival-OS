@@ -1,0 +1,768 @@
+{
+  "excluded_control": {
+    "case": "ack",
+    "console_sha256": "7a12f669e1c314f49254dab5b1c99742ea7ff6b28e12ca22d4f169cc6bf749a9",
+    "inputs_sha256": {
+      "bench.py": "d35c759be139dcd648b319796dfe5c2b40bcd4892f905b486f466f767db6d83d",
+      "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+      "custody": "f9e565b155b4416251bbd20ca3fb195bd3429224adef23f6c87bd4c657505caf",
+      "custody.c": "0194af6c83fa1c3f637083236934db3a00acae53d960dca519a469c59443a363",
+      "guest-cases.sh": "f782eb8088d935e6934af74beff0bcba43c9be6ab7b4a384abfc1d3acee129ad",
+      "hook-guest.sh": "fe36e5d94cf0e8d5f861e813aff2202fa38b91dafd97ea8c59504c3865f78d6a",
+      "md-control": "bcd20cc1fd6489c72158b3d138286dc07011a80429c81b3e869629cb4c4a26f1",
+      "storage-maintenance-md": "13a4fcc138998798f449eacc2e2539b9a337619fd5384485e633da6c23304d60",
+      "storage-raid-common.sh": "bb7a9812e3003ae1629deac64abb731278b4f8ce9e64920c60ccbfa24c373f10"
+    },
+    "native_timeouts": 4,
+    "observed_check": "active, disposable guest torn down",
+    "reason": "NO_READER"
+  },
+  "limits": [
+    "synthetic policy hook",
+    "no physical calendar, boot, temperature or ATA validation",
+    "live owner required",
+    "no hard deadline on kernel stalls",
+    "replacement check retired by fixture after foreign_untouched",
+    "launcher KILL recorded separately from controller release",
+    "negative controls per console: post sample, checkpoint, FIFO and kernel version"
+  ],
+  "native_speed_policy": "unchanged",
+  "period_ms": {
+    "heartbeat_expiry": 10000,
+    "minimum_settle": 35000,
+    "request_deadline": 60000
+  },
+  "platform": "QEMU ARM926 6.12.119 VersatilePB",
+  "reducer_sha256": "196086e6b89753bca3f682c14f7aaf029e3db40928d69947d3101b76bfb323cc",
+  "runs": {
+    "dry06": {
+      "cases": [
+        {
+          "case": "ack",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 776,
+            "ARMED": 0,
+            "CANCEL": 830,
+            "EOF": 827,
+            "FINAL": 4067,
+            "GO": 109,
+            "RELEASE": 4066
+          },
+          "hook_calls": [
+            "start",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "EOF"
+        },
+        {
+          "case": "late",
+          "checked_KiB": [],
+          "final": "unverified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ARMED": 0,
+            "CANCEL": 620,
+            "FINAL": 3789,
+            "GO": 122,
+            "START_ERROR": 617
+          },
+          "hook_calls": [
+            "start",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 4,
+          "timeout4_capture_ms": null,
+          "trigger": "START_ERROR"
+        },
+        {
+          "case": "slow",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 9666,
+            "ARMED": 0,
+            "CANCEL": 9687,
+            "FINAL": 12866,
+            "GO": 129,
+            "RELEASE": 12866,
+            "SLOW_HOOK": 9684
+          },
+          "hook_calls": [
+            "start",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "SLOW_HOOK"
+        },
+        {
+          "case": "during",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 726,
+            "ARMED": 0,
+            "CANCEL": 1149,
+            "FINAL": 5396,
+            "GO": 133,
+            "RELEASE": 5396,
+            "STOP": 1146
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "STOP"
+        },
+        {
+          "case": "replace",
+          "checked_KiB": [],
+          "final": "foreign_untouched",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 716,
+            "ARMED": 0,
+            "FINAL": 6606,
+            "GO": 120,
+            "OBSERVER_EXIT": 4107
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 3,
+          "timeout4_capture_ms": null,
+          "trigger": "OBSERVER_EXIT"
+        },
+        {
+          "case": "no_start",
+          "checked_KiB": [],
+          "final": "no_start",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ARMED": 0,
+            "EOF": 126,
+            "FINAL": 126
+          },
+          "hook_calls": [],
+          "launcher_rc": 2,
+          "timeout4_capture_ms": null,
+          "trigger": "EOF"
+        },
+        {
+          "case": "early",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 1726,
+            "ARMED": 0,
+            "CANCEL": 1752,
+            "EOF": 1749,
+            "FINAL": 4927,
+            "GO": 120,
+            "RELEASE": 4926
+          },
+          "hook_calls": [
+            "start",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "EOF"
+        },
+        {
+          "case": "sig",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 719,
+            "ARMED": 0,
+            "CANCEL": 1132,
+            "FINAL": 4359,
+            "GO": 121,
+            "HUP": 1129,
+            "RELEASE": 4359
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "HUP"
+        },
+        {
+          "case": "fail",
+          "checked_KiB": [],
+          "final": "unverified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ARMED": 0,
+            "FINAL": 3006,
+            "GO": 130,
+            "START_ERROR": 503
+          },
+          "hook_calls": [
+            "start",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 4,
+          "timeout4_capture_ms": null,
+          "trigger": "START_ERROR"
+        },
+        {
+          "case": "guard",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 719,
+            "ARMED": 0,
+            "CANCEL": 994,
+            "FINAL": 4160,
+            "GO": 122,
+            "GUARD": 989,
+            "RELEASE": 4159
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "GUARD"
+        },
+        {
+          "case": "postfail",
+          "checked_KiB": [],
+          "final": "unverified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 726,
+            "ARMED": 0,
+            "CANCEL": 1150,
+            "FINAL": 4496,
+            "GO": 121,
+            "STOP": 1146
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 4,
+          "timeout4_capture_ms": null,
+          "trigger": "STOP"
+        },
+        {
+          "case": "bad",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 717,
+            "ARMED": 0,
+            "CANCEL": 747,
+            "FINAL": 4017,
+            "GO": 113,
+            "PROTOCOL": 744,
+            "RELEASE": 4017
+          },
+          "hook_calls": [
+            "start",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "PROTOCOL"
+        },
+        {
+          "case": "stop",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 736,
+            "ARMED": 0,
+            "CANCEL": 1122,
+            "FINAL": 4356,
+            "GO": 133,
+            "RELEASE": 4356,
+            "STOP": 1116
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "STOP"
+        },
+        {
+          "case": "expired",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 725,
+            "ARMED": 0,
+            "CANCEL": 10219,
+            "EXPIRED": 10215,
+            "FINAL": 13455,
+            "GO": 119,
+            "RELEASE": 13455
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "settling",
+            "settling",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "EXPIRED"
+        }
+      ],
+      "console_sha256": "1e77b94afdc00c1b7404b3c5c156aa59833a7c981e177fbe646c07a0401d9c1d",
+      "inputs_sha256": {
+        "bench.py": "c3ed9ff964a7121fbb111ebba7a8fdfbf620f96443c864ced28bad3520e4f569",
+        "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+        "custody": "3dab4b9773264992180f28800737e0e0d5fc4c1730127c03e267101ae97b438c",
+        "custody-v2.c": "40f81f8fc8f4bef946ae9ff1edc5410fb7024cc71f39f0cf51bb49cb8c94ea23",
+        "guest-cases.sh": "f782eb8088d935e6934af74beff0bcba43c9be6ab7b4a384abfc1d3acee129ad",
+        "hook-guest.sh": "fe36e5d94cf0e8d5f861e813aff2202fa38b91dafd97ea8c59504c3865f78d6a",
+        "md-control": "bcd20cc1fd6489c72158b3d138286dc07011a80429c81b3e869629cb4c4a26f1",
+        "storage-maintenance-md": "13a4fcc138998798f449eacc2e2539b9a337619fd5384485e633da6c23304d60",
+        "storage-raid-common.sh": "bb7a9812e3003ae1629deac64abb731278b4f8ce9e64920c60ccbfa24c373f10"
+      }
+    },
+    "dry07": {
+      "cases": [
+        {
+          "case": "deadline",
+          "checked_KiB": [
+            227904,
+            247488,
+            268608,
+            289664,
+            309568,
+            329984,
+            351872
+          ],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 712,
+            "ARMED": 0,
+            "CANCEL": 60206,
+            "DEADLINE": 60202,
+            "FINAL": 63433,
+            "GO": 106,
+            "READY": 37716,
+            "RELEASE": 63433
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "owned",
+            "owned",
+            "owned",
+            "owned",
+            "owned",
+            "owned",
+            "owned",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "DEADLINE"
+        },
+        {
+          "case": "ready",
+          "checked_KiB": [
+            227328
+          ],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 667,
+            "ARMED": 0,
+            "CANCEL": 37721,
+            "EOF": 37717,
+            "FINAL": 40886,
+            "GO": 120,
+            "READY": 37499,
+            "RELEASE": 40886
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "owned",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "EOF"
+        }
+      ],
+      "console_sha256": "2b69073f3ab4e7abd3f511e3dc192b75fe8202f6098b647c1cc53ae51c769c45",
+      "inputs_sha256": {
+        "bench.py": "c3ed9ff964a7121fbb111ebba7a8fdfbf620f96443c864ced28bad3520e4f569",
+        "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+        "custody": "3dab4b9773264992180f28800737e0e0d5fc4c1730127c03e267101ae97b438c",
+        "custody-v2.c": "40f81f8fc8f4bef946ae9ff1edc5410fb7024cc71f39f0cf51bb49cb8c94ea23",
+        "guest-cases.sh": "f782eb8088d935e6934af74beff0bcba43c9be6ab7b4a384abfc1d3acee129ad",
+        "hook-guest.sh": "fe36e5d94cf0e8d5f861e813aff2202fa38b91dafd97ea8c59504c3865f78d6a",
+        "md-control": "bcd20cc1fd6489c72158b3d138286dc07011a80429c81b3e869629cb4c4a26f1",
+        "storage-maintenance-md": "13a4fcc138998798f449eacc2e2539b9a337619fd5384485e633da6c23304d60",
+        "storage-raid-common.sh": "bb7a9812e3003ae1629deac64abb731278b4f8ce9e64920c60ccbfa24c373f10"
+      }
+    },
+    "dry08": {
+      "cases": [
+        {
+          "case": "outer_loss",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 711,
+            "ARMED": 0,
+            "CANCEL": 776,
+            "FINAL": 4192,
+            "GO": 105,
+            "HUP": 772,
+            "RELEASE": 4192
+          },
+          "hook_calls": [
+            "start",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 137,
+          "timeout4_capture_ms": null,
+          "trigger": "HUP"
+        },
+        {
+          "case": "transient",
+          "checked_KiB": [
+            230144
+          ],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 707,
+            "ARMED": 0,
+            "CANCEL": 38501,
+            "FINAL": 41678,
+            "GO": 109,
+            "RELEASE": 41678,
+            "UNCONFIRMED": 37979
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "owned",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "UNCONFIRMED"
+        },
+        {
+          "case": "ready_hup",
+          "checked_KiB": [
+            228288
+          ],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 735,
+            "ARMED": 0,
+            "CANCEL": 37894,
+            "FINAL": 41116,
+            "GO": 131,
+            "HUP": 37891,
+            "READY": 37799,
+            "RELEASE": 41116
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "settling",
+            "owned",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": null,
+          "trigger": "HUP"
+        }
+      ],
+      "console_sha256": "c1fd6232422a9b0e932e9b8f5ed6e5d2b69090fbc61f42e0c91fa7f2371dfe08",
+      "inputs_sha256": {
+        "bench.py": "c3ed9ff964a7121fbb111ebba7a8fdfbf620f96443c864ced28bad3520e4f569",
+        "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+        "custody": "3dab4b9773264992180f28800737e0e0d5fc4c1730127c03e267101ae97b438c",
+        "custody-v2.c": "40f81f8fc8f4bef946ae9ff1edc5410fb7024cc71f39f0cf51bb49cb8c94ea23",
+        "guest-cases.sh": "f782eb8088d935e6934af74beff0bcba43c9be6ab7b4a384abfc1d3acee129ad",
+        "hook-guest.sh": "fe36e5d94cf0e8d5f861e813aff2202fa38b91dafd97ea8c59504c3865f78d6a",
+        "md-control": "bcd20cc1fd6489c72158b3d138286dc07011a80429c81b3e869629cb4c4a26f1",
+        "storage-maintenance-md": "13a4fcc138998798f449eacc2e2539b9a337619fd5384485e633da6c23304d60",
+        "storage-raid-common.sh": "bb7a9812e3003ae1629deac64abb731278b4f8ce9e64920c60ccbfa24c373f10"
+      }
+    },
+    "dry09": {
+      "cases": [
+        {
+          "case": "capture",
+          "checked_KiB": [],
+          "final": "cancelled_verified",
+          "fixture_exit_conditions": [
+            "idle",
+            "none",
+            "sync_min=0",
+            "degraded=0",
+            "mismatch_cnt=0"
+          ],
+          "from_armed_ms": {
+            "ACK": 774,
+            "ARMED": 0,
+            "CANCEL": 1157,
+            "EOF": 1154,
+            "FINAL": 4454,
+            "GO": 108,
+            "RELEASE": 4454
+          },
+          "hook_calls": [
+            "start",
+            "settling",
+            "cancel",
+            "post",
+            "post"
+          ],
+          "launcher_rc": 0,
+          "timeout4_capture_ms": 110,
+          "trigger": "EOF"
+        }
+      ],
+      "console_sha256": "884aae24f7e6b4f0e2486ee4cbfeb0c88b78c70fb8f094ba853e7b4ea014d181",
+      "inputs_sha256": {
+        "bench.py": "c3ed9ff964a7121fbb111ebba7a8fdfbf620f96443c864ced28bad3520e4f569",
+        "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+        "custody": "3dab4b9773264992180f28800737e0e0d5fc4c1730127c03e267101ae97b438c",
+        "custody-v2.c": "40f81f8fc8f4bef946ae9ff1edc5410fb7024cc71f39f0cf51bb49cb8c94ea23",
+        "guest-cases.sh": "d9aad65d11f2b85c1bcb593fca603d8fc2dc0ca4cd25fd57682e16fd0de32cec",
+        "hook-guest.sh": "5cf250aa413a8a133842e1ac1b177224829ea533ed54d250362e82d3032c46d7",
+        "md-control": "bcd20cc1fd6489c72158b3d138286dc07011a80429c81b3e869629cb4c4a26f1",
+        "storage-maintenance-md": "13a4fcc138998798f449eacc2e2539b9a337619fd5384485e633da6c23304d60",
+        "storage-raid-common.sh": "bb7a9812e3003ae1629deac64abb731278b4f8ce9e64920c60ccbfa24c373f10"
+      }
+    }
+  },
+  "schema": "phy01-md-custody-guest-2",
+  "storage": "guest only",
+  "topology": "RAID1 synthetic, 2 x 8 GiB, metadata 1.0, backend 6 MiB/s/member"
+}

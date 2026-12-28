@@ -1,0 +1,56 @@
+{
+  "base": "fa5584868267a878c435308a48194b7b20d2193d",
+  "diag": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+  "diag_plan": {
+    "association": "Align wake, return, first new work, completion and SMB by clock intervals. If present shift GET by 0.5 s then change READ. Only repeated association supports further work.",
+    "falsifier": "If no cause 1 during covered pauses, do not advance a speed-limit sleep patch for them. Slow polling cannot provide this exclusion.",
+    "gate": "No policy promotion. Require repeated physical association and equivalent maintenance progress before separate reversible patch qualification.",
+    "min_cycles": 4,
+    "order": [
+      "OFF",
+      "ON",
+      "OFF"
+    ],
+    "pressure": "Other runnable alone saturates with raid1d. At least three runnable is retrospective only. Do not equate state at MD checks to independent tick samples.",
+    "scope": "Explicit healthy check only, no governor change. No credit for truncated, lost, expired or unanchored records.",
+    "slow": "If native far from cap, test 8 then 16 only with autonomous custody. More limit stops expected at 8 when solo exceeds 8. Separate cause 1 from 3.",
+    "target_s": [
+      8,
+      12
+    ]
+  },
+  "fit_allowed": false,
+  "inputs": {
+    "phy01/transfer-v1/report.json": "2e90b3b28397b43a6e10fa97537bc536cb34fabdc739eea46c9c65cc272b0ad9",
+    "phy01/v1/inventory.json": "9698f519a1091a91e7ddafd3c0e1aa4acaa6937c10ca4a27e6d24188494b2864",
+    "phy01/v1/md.json": "32a9d9b20d2bcbdfc0c13a2669cbbafae255792b24ed99540b7d979b714ed468",
+    "phy01/v1/prior.json": "0f88745b8cc1d4252f5d394413ede8a7217018dd06d171c267a8043eaa0f84cd",
+    "phy01/v3/register.json": "b99a37081e16989173be080f2905606afd39b333d07c51bb5f112c3e6d9ee3c5",
+    "phy01/v3/scorecard.json": "23228ce69989273ccc23f95ea7ca638829f1a09c5e3de841bf6b8fa17a837ccd",
+    "sim08/v1/score.json": "41a245b0c74cac06a7d5d8ecdfd823ecbd1fd7fb056c2203eba817ec46247488",
+    "sim08/v2/pressure.json": "4db40fe72ed6a489f53fe91038f2c018d1c56d4e475c7da3a3b2a72107dc161c",
+    "sim08/v2/scores.json": "7dd4304b7b7eba26b401df071136d8baa8d28a21afe3ae5c3ac2cab5761ce6e9"
+  },
+  "ordinary": {
+    "cadence": "v1 run maxima and multiplicity, at least 4 peaks, 150 and 200 ms. Test time/bytes/index only when changed dose, size or phase breaks aliasing.",
+    "check": "Healthy, same owner and cap, no background change, intact named dose. Bracketed clocks. No mixed effect for isolated GET diluted into a long phase.",
+    "hypothesis": "Native solo > 10 MiB/s. During sustained GET lower MD rate than both flanks, recovery after drain. No prediction of 10 MiB/s under SMB alone.",
+    "measurements": "mdstat KiB/time, both members separately (512 B sectors), system busy excludes idle and iowait, foreground overlap and drain separately",
+    "mem": "Keep v1 A/A then ABBA. No global cache changes. Record initial residency, amplification and interference independently.",
+    "order": [
+      "background",
+      "check",
+      "check+RAM SMB",
+      "check",
+      "idle"
+    ],
+    "requested_settling_s": 35,
+    "sim07b": "Only for matched v1 sequence and both idle references, use sim07b.forecast with pre-GET samples only. No replacement by concurrent rates.",
+    "smb": "Separate new 1/8/8/1, sealed QD1 RAM 49 MiB, no pooling with previous A2. Both paired contrasts per v1. Default and writes separate.",
+    "target_each_check_phase_s": 40
+  },
+  "reference": "96, native endpoints, GE0 switched. Preserve v1 priors and original exclusions.",
+  "schema": "phy01-resume-1",
+  "unit": "boot and session, no independent replications within",
+  "veto": "Existing PHY-01 guards and recovery. No reuse of an exposed veto. Missing identity, overlap or release invalidates the affected inference."
+}

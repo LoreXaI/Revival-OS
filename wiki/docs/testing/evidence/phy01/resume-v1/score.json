@@ -1,0 +1,77 @@
+{
+  "all_pass": false,
+  "errors": [
+    {
+      "pred_minus_observed_ms": {
+        "duration": 66.664867,
+        "first": 5.931948,
+        "max_gap": -14.481367,
+        "worker": 22.0
+      },
+      "predicted_segments_minus_received": 0,
+      "slot": "b1",
+      "tx_minus_rx_minus_retrans": 0
+    },
+    {
+      "pred_minus_observed_ms": {
+        "duration": 131.494416,
+        "first": 43.268492,
+        "max_gap": -0.701616,
+        "worker": 102.0
+      },
+      "predicted_segments_minus_received": 0,
+      "slot": "a8",
+      "tx_minus_rx_minus_retrans": 0
+    },
+    {
+      "pred_minus_observed_ms": {
+        "duration": 99.596281,
+        "first": 17.922396,
+        "max_gap": -20.12972,
+        "worker": 62.0
+      },
+      "predicted_segments_minus_received": -3,
+      "slot": "a2",
+      "tx_minus_rx_minus_retrans": 0
+    },
+    {
+      "pred_minus_observed_ms": {
+        "duration": -537.311454,
+        "first": 5.127098,
+        "max_gap": -212.006357,
+        "worker": 12.0
+      },
+      "predicted_segments_minus_received": -3,
+      "slot": "b2",
+      "tx_minus_rx_minus_retrans": 0
+    }
+  ],
+  "fit": false,
+  "matched_contrasts": {
+    "earlier": [
+      true,
+      true
+    ],
+    "max_lower": [
+      true,
+      true
+    ],
+    "no_long_gap": [
+      true,
+      true
+    ],
+    "rate_pass": [
+      true,
+      false
+    ]
+  },
+  "physical_sessions": 1,
+  "reference_minus_observed_pp": [
+    1.653147176440839,
+    13.793570127502065
+  ],
+  "reference_ratio": 0.9884125704836906,
+  "report_sha256": "f9dc0243ae73373d56ba45f0f71a5b5f8dd4b003ba970e23df388473029717db",
+  "schema": "phy01-rescore-1",
+  "scope": "One RAM QD1 boot. Model replay without retuning. TCP frame segmentation conditioned on measured frames."
+}

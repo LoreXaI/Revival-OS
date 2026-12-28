@@ -1,8 +1,8 @@
 # PHY-01 · Quali previsioni reggono sul Kirkwood?
 
-**28 dicembre 2026 · 1.91 sperimentale, kernel 96 · Turno RAM chiuso.** La cadenza prevista degli ACK ricompare sul Ryzen in un GET cifrato. A pari flusso TX da RAM, l'i3 restituisce meno segmenti TCP del Ryzen e sul NAS si osservano meno interrupt. Cambiando ordine, il segno della differenza di CPU globale si inverte. Nella prima coppia SMB la READ da 1 MiB riduce la pausa massima dell'83% e la banda del 5,09%. Il confronto inverso è incompleto. Nessuna decisione sul driver o sul limite ordinario di Samba. Per le misure interne vedere il [gruppo diagnostico differito](phy01-sonde.md).
+**28 dicembre 2026 · 1.91 sperimentale, kernel 96 · Qualifica in corso.** La cadenza prevista degli ACK ricompare sul Ryzen in un GET cifrato. A pari flusso TX da RAM, l'i3 restituisce meno segmenti TCP del Ryzen e sul NAS si osservano meno interrupt. Cambiando ordine, il segno della differenza di CPU globale si inverte. Nella prima coppia SMB la READ da 1 MiB riduce la pausa massima dell'83% e la banda del 5,09%. Il secondo blocco [in ordine inverso](#quanto-si-ripete-il-vantaggio-della-read-da-1-mib) conferma la continuità in entrambe le coppie. In una la banda cala del 15%. Nessuna decisione sul driver o sul limite ordinario di Samba. Per le misure interne vedere il [gruppo diagnostico differito](phy01-sonde.md).
 
-**Conteggio nei due versi.** Nelle dieci finestre ammesse il NAS registra zero ritrasmissioni. Il PC ne registra cinque per 567 B con cinque DSACK in tre GET. Il [confronto col simulatore](#quali-componenti-del-simulatore-vanno-rivisti) distingue il caso ordinario dagli accumuli sul ricevitore.
+**Primo turno, conteggio nei due versi.** Nelle dieci finestre ammesse il NAS registra zero ritrasmissioni. Il PC ne registra cinque per 567 B con cinque DSACK in tre GET. Il [confronto col simulatore](#quali-componenti-del-simulatore-vanno-rivisti) distingue il caso ordinario dagli accumuli sul ricevitore.
 
 ## Che cosa è stato recuperato?
 
@@ -106,7 +106,7 @@ Il primo confronto sulla 96 richiede RAID sano, dischi già in rotazione, stato 
 
 [Riscontro ARM926](evidence/phy01/v2/guest.json) con [test della candidata](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/storage-maintenance/test-md-load-qemu.py). Su Linux 6.12.119 VersatilePB, due dischi SCSI virtuali da 256 MiB limitati a 32 MiB/s ciascuno, RAID1 metadata 1.0, ext4. Diciotto copie verificate fra il primo e l'ultimo campione interno. Check concluso, zero discrepanze. Quattro annullamenti del proprio lavoro con checkpoint liberati e ripristino delle quattro combinazioni di mount. Lavoro sostitutivo e richiesta scaduta lasciati terminare senza attribuzione. L'ammissione sintetica overdue non riproduce il calendario o SMART. Il test estrae funzioni correnti del gestore, usa FIFO e osservatore reale, senza riprodurre tutto il journal dello scheduler.
 
-I 32 casi separati su BusyBox ARM con controllo simulato hanno coperto anche perdita della conferma e stato incerto. Manca una custodia a scadenza autonoma della prova fuori calendario con rientro dimostrato anche a canale perso. Per la 96 si può osservare un check ordinario già autorizzato oppure completare tale custodia. Nessun check attivo ai bordi del banco. Non si anticipa il calendario e non si usa l'arresto generale per interrompere un singolo lavoro.
+I 32 casi separati su BusyBox ARM con controllo simulato hanno coperto anche perdita della conferma e stato incerto. Nel primo turno mancava una custodia a scadenza autonoma della prova fuori calendario con rientro dimostrato anche a canale perso. Per la 96 si può osservare un check ordinario già autorizzato oppure completare tale custodia. Nessun check attivo ai bordi del banco. Non si anticipa il calendario e non si usa l'arresto generale per interrompere un singolo lavoro.
 
 ## Le pause tornano ogni otto richieste?
 
@@ -154,7 +154,7 @@ I dieci record coprono **422 MiB su un solo avvio**. Le finestre rimangono valid
 
 ### Quali dati ritrasmette il PC?
 
-Nei sei GET i contatori TCP sono letti sul socket fisico del proxy. Il confronto con i file originali conferma l'assenza di ritrasmissioni del NAS. Nel verso PC → NAS tre socket mostrano un incremento, tutti con zero RTO.
+Nei sei GET del primo turno i contatori TCP sono letti sul socket fisico del proxy. Il confronto con i file originali conferma l'assenza di ritrasmissioni del NAS. Nel verso PC → NAS tre socket mostrano un incremento, tutti con zero RTO.
 
 | GET | Segmenti ripetuti | Byte | DSACK | Lunghezze compatibili sotto l'ipotesi dei tre segmenti |
 | --- | ---: | ---: | ---: | --- |
@@ -217,3 +217,58 @@ Il 90,7% del tempo aggiuntivo precede l'intestazione. Il worker cresce di 120 ms
 Per la mappa statica [MEM-04B](mem04b.md) il valore di build 736 B per testa è disponibile separatamente dai 768 B del guest. A MSS 1.448, finestra iniziale 65.160 B, senza credito rilasciato, il primo budget pari che supera lo scalino di 46.336 B passa da 48.642 a 48.546 B. Dopo 16 allocazioni e due suddivisioni, per superare 524.176 B scende da 538.002 a 537.426 B. Serve la verifica del percorso effettivo in S3 prima di trasferire i tempi o la mappa dinamica.
 
 Per SCHED-01 conviene distinguere tasso di ritorno, attività di porta e continuità a byte comuni. Il carico imposto non misura la capacità residua. Non ci sono dati nuovi per tarare RAID, lettura anticipata, convergenza, saturazione o origine della perdita B2. Le nuove funzioni sono facoltative. Il codice precedente riproduce i profili originali. Per accettare una taratura servono dati di sviluppo separati, confronto preregistrato su almeno due sessioni madri indipendenti e una riserva intatta secondo il [protocollo di calibrazione](https://github.com/LoreXaI/Revival-OS/tree/d5d1c655239286b2e9568902bde70b8aec74b07e/tools/kirkwood-sim/qk01/calibration).
+
+## Quanto si ripete il vantaggio della READ da 1 MiB?
+
+**Secondo turno, 96 ordinaria.** La prima consegna arriva prima e la pausa massima scende in entrambi i confronti. La banda supera il 95% del rispettivo riferimento in una sola coppia. La previsione congiunta fallisce. Si mantiene la finalista applicativa da 1 MiB per le verifiche di concorrenza. La configurazione ordinaria resta invariata.
+
+[Previsioni congelate](evidence/phy01/resume-v1/freeze.json) · [Consegne, contatori e confronti](evidence/phy01/resume-v1/report.json) · [Errori del modello](evidence/phy01/resume-v1/score.json)
+
+Una sessione fisica sullo stesso avvio, ordine 1/8/8/1, quattro GET da RAM di 49 MiB ciascuno. Percorso GE0 su R8000 verso Ryzen, S1 Direct120, SMB 3.11 CCM, una READ in volo. Tutti i digest e i rientri verificati, 190 artefatti. La prima risposta rientra nel conteggio delle pause dalla richiesta iniziale. La colonna successiva considera solo gli intervalli fra due consegne. Le finestre precedenti restano separate, inclusa A2 esclusa.
+
+| READ MiB | MiB/s | Prima ms | Massimo ms | ≥500 ms | Fra consegne ≥500 ms | Repliche NAS | CPU worker ms |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 12,35 | 80,90 | 101,56 | 0/49 | 0/48 | 0 | 1.840 |
+| 8 | 12,71 | 615,31 | 659,28 | 6/7 | 5/6 | 0 | 1.760 |
+| 8 | 12,60 | 640,66 | 678,71 | 6/7 | 5/6 | 155 | 1.800 |
+| 1 | 10,72 | 81,70 | 299,08 | 0/49 | 0/48 | 260 | 1.850 |
+
+Rispetto a 8 MiB, il massimo scende dell'84,60% e del 55,93%. La banda scende del 2,81% e del 14,95%. Per consegnare gli stessi 8 MiB la mediana dei blocchi completi aumenta di 24,61 e 119,03 ms. Il worker impiega 80 e 50 ms in più per GET. Il tempo CPU globale, misurato su intervalli più larghi, varia di −160 e +920 ms. Manca un risparmio di sistema ripetibile.
+
+Il riferimento fisso del [modello precedente](evidence/phy01/transfer-v1/report.json) stima un rapporto di banda di 0,9884. Sovrastima le due osservazioni di 1,65 e 13,79 punti. Per l'ultimo GET sottostima la durata di 537,31 ms e il massimo di 212,01 ms, pur sovrastimando la CPU del worker di appena 12 ms. Per la READ 47 si misurano 66,91 ms dall'invio all'intestazione e 229,73 ms dall'intestazione alla fine del drenaggio al proxy. I [contatori TCP](ritrasmissioni.md) non datano questi recuperi. Con 1 MiB solo l'ultimo GET ha massimi oltre 150 ms, alle READ 21 e 47. Nessuna serie raggiunge i quattro picchi richiesti. Il check era inattivo. Nessuna verifica della periodicità RAID o taratura su questi dati.
+
+### Che cosa comporta il veto PENDING?
+
+Il [riesame SD1](evidence/phy01/resume-v1/sd1.json) conferma che il secondo controllo del marcatore ha trovato una pubblicazione in corso nel primo A2. Il suffisso 2 indica la fase del controllo. La nuova serie supera tutti e 16 i campioni salute. Anche con pubblicazioni distinte nello stesso GET, la cache diagnostica dei due dischi ha il medesimo timestamp in tutti i 31 campioni validi dei due lotti. Nessuno esercita un rinnovo SMART in rotazione. Nel precedente caso Linux da 4.097 MiB, DIAG_FUTURE riguarda una diagnostica successiva all'input comune. La copia lunga richiede coerenza durante più rinnovi e un digest finale. Il caso Windows da 4 GB resta indipendente.
+
+## Come si custodisce un check dedicato?
+
+[Prove di custodia](evidence/phy01/resume-v1/custody.json) · [Lettore MEM-04](evidence/phy01/resume-v1/reader.json)
+
+Il primo supervisore viene escluso. In un guest usa e getta la perdita della conferma ha lasciato il check attivo. I processi discendenti di timeout interferivano con l'identificazione dell'osservatore. La seconda versione distingue il titolare per processo, eseguibile e descrittori e attende la conferma del worker prima della misura. L'annullamento passa dalla FIFO del proprio lavoro. Si preservano le operazioni sostitutive. La scadenza autonoma copre anche la perdita del collegamento. Un blocco indefinito del kernel rimane fuori garanzia.
+
+La prova ARM926 usa RAID1 metadata 1.0, l'osservatore della p1, dischi virtuali, ammissione simulata. I controlli comprendono perdita del canale, conferma incerta, scadenza, sostituzione e doppia verifica finale. La verifica del calendario e dello stato ATA e termico è specifica del banco. I limiti di velocità restano quelli di sistema.
+
+Per MEM-04 il guest ha completato dodici letture da 128 MiB su inode anonimo ext4 con digest e rilascio, nelle sequenze A/A e ABBA a cache calda e fredda. Sei controlli negativi coprono parametri, integrità e ordine. Per trasferire il confronto al NAS servono una directory di laboratorio ammessa, controllo del descrittore e misure dei due membri. Nessuna previsione di p95 ricavata dai tempi della fixture.
+
+### Perché servono due nuove osservazioni di quiete?
+
+I due controlli devono riuscire sullo stesso avvio e con la stessa geometria, a distanza di almeno 300 s. Ciascuno misura la quiete per due secondi. L'attività ordinaria fra i controlli è distinta dalla misura. Il rilascio del mount NFS del PC conserva l'automount. A dischi freddi in rotazione, la politica ATA nativa può differire SMART quando non osserva I/O. Una pubblicazione termica recente può riportare dati precedenti. Il secondo controllo della prima coppia ha trovato attributi di 464 s su entrambi i membri. La soglia di 300 s è rimasta in vigore.
+
+Alla lettura ordinaria successiva si sono rinnovati entrambi gli attributi, 29 e 25 °C. Un veto al ricontrollo dopo quiete può derivare da più condizioni. I dati non permettono di attribuirlo a un rinnovo concorrente. Seguono due accessi senza risposta, il secondo con errore di raggiungibilità. L'operatore ha riferito un distacco accidentale del cavo. Dopo il ripristino, accesso autenticato sul medesimo avvio, GE0 a 1 Gbit/s full duplex e GE1 senza portante. Mancano durata esatta dell'interruzione, prova di cambio indirizzo e riscontro applicativo delle sessioni aperte. Le esclusioni precedono qualsiasi avvio di manutenzione.
+
+## Quali priorità raggiungono il disco?
+
+[Politiche e classi di lavoro](evidence/phy01/resume-v1/policy.json) · [Controverifica sul codice ARM della 96](evidence/phy01/resume-v1/priorities-r3.json)
+
+Al primo rilievo i dodici thread identificati, incluso il worker RAID1 a riposo e tre thread rTorrent, sono SCHED_OTHER con nice 0. I due dischi usano mq-deadline. La classe dichiarata in un manifest non attesta la priorità I/O corrente. Il profilo non espone ionice. Il percorso compilato CESA richiede interrupt threaded ONESHOT con inizializzazione FIFO 50. La priorità del thread IRQ è una misura distinta dalla politica del processo che invia la richiesta.
+
+Un [rilievo passivo esteso](evidence/phy01/resume-v1/edges.json) legge i campi 19, 40 e 41 di stat per thread prima della prova di quiete. L'IRQ CESA risulta effettivamente SCHED_FIFO 50. I due journal, ksoftirqd, il worker RAID1, smbd e i due nfsd sono SCHED_OTHER nice 0. Un task associato a writeback è SCHED_OTHER nice −20, compatibile con il percorso di soccorso del pool. Estendere questo valore a ogni scrittura differita sarebbe improprio. Manca l'attribuzione dei singoli lavori e della priorità I/O effettiva dei journal. Il rilievo precede un veto al controllo di coerenza e non costituisce una misura di prestazione.
+
+Il clone RAID1 ordinario copia la priorità del BIO. Il check sano azzera il campo con bio_reset e invia tramite submit_bio_noacct, saltando l'assegnazione ordinaria di submit_bio. NONE e BE condividono la classe interna di mq-deadline. Due livelli BE diversi non hanno code separate, ma una differenza nel valore completo della priorità può impedire una fusione altrimenti ammissibile. Manca una misura della frequenza e del peso di queste mancate fusioni. Nessun cambio di politica o avvio di carichi per completare l'inventario.
+
+## Come verificare la seconda fase?
+
+[Registro aggiornato, 60 voci e sei estensioni](evidence/phy01/resume-v1/register.json) · [Controlli preliminari](evidence/phy01/resume-v1/edges.json) · [Manifesto, sorgenti e impronte degli archivi](evidence/phy01/resume-v1/manifest.json) · [SHA-256](evidence/phy01/resume-v1/SHA256SUMS.txt)
+
+Da `tools/kirkwood-sim` eseguire `python3 -B -m phy01.reevaluate` per confrontare le previsioni con il secondo turno SMB e `python3 -B -m phy01.register2` per il registro. Le righe aggiornate conservano anche l'esito precedente. Per l'integrità dei singoli file acquisiti e le prove di guasto complete servono i depositi privati e le istruzioni di `phy01/README.md`. Ogni autorizzazione è monouso. Le procedure di rilettura lavorano esclusivamente sugli archivi.

@@ -1,0 +1,181 @@
+{
+  "schema": "phy01-r2-sd1-v1",
+  "kernel": "96",
+  "scope": "Analisi retrospettiva. Finestra A2 originaria esclusa, nessuna misura fisica aggiuntiva.",
+  "rows": [
+    "window",
+    "status",
+    "publication_s_by_health_sample_null_if_rejected",
+    "irq_samples"
+  ],
+  "comparison": {
+    "phy01-smb96-abba-01-r3": {
+      "manifest_sha256": "731335276c852196a80e5945d036e4ecbd22561d968dc8a29062e74b67b268fa",
+      "verified": 180,
+      "windows": [
+        [
+          "a8",
+          "pass",
+          [
+            18232,
+            18232,
+            18232,
+            18232
+          ],
+          13
+        ],
+        [
+          "b1",
+          "pass",
+          [
+            18265,
+            18265,
+            18298,
+            18298
+          ],
+          13
+        ],
+        [
+          "b2",
+          "pass",
+          [
+            18331,
+            18331,
+            18331,
+            18331
+          ],
+          13
+        ],
+        [
+          "a2",
+          "interrupted",
+          [
+            18364,
+            18364,
+            18364,
+            null
+          ],
+          13
+        ]
+      ]
+    },
+    "phy01-r2-smb96-baab-01": {
+      "manifest_sha256": "5220fb80dd6fd99f63913a8df51ad3379cbf4855e22516e0caeec87dbef20404",
+      "verified": 190,
+      "windows": [
+        [
+          "b1",
+          "pass",
+          [
+            36393,
+            36393,
+            36426,
+            36426
+          ],
+          13
+        ],
+        [
+          "a8",
+          "pass",
+          [
+            36459,
+            36459,
+            36459,
+            36459
+          ],
+          13
+        ],
+        [
+          "a2",
+          "pass",
+          [
+            36492,
+            36492,
+            36492,
+            36492
+          ],
+          13
+        ],
+        [
+          "b2",
+          "pass",
+          [
+            36525,
+            36525,
+            36559,
+            36559
+          ],
+          13
+        ]
+      ]
+    }
+  },
+  "common": {
+    "same_boot": true,
+    "p1_sha256": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+    "guards": {
+      "health": {
+        "lease_ms": 30000,
+        "upload_sha256": "e771c8494cb6b399173b8ae8db5aac22a6ef8d6cbfb55d13c0ea3fbb2ac01a90"
+      },
+      "irq": {
+        "lease_ms": 30000,
+        "upload_sha256": "8ade9cd8163350b10bc577b338681b779c7f3298818d59a8723680637fb41c9e"
+      }
+    },
+    "standby_cache_stamp_s": [
+      353,
+      353
+    ],
+    "smart_current": false,
+    "reader_profile": "standby, MD idle, 30000 ms"
+  },
+  "pending": {
+    "window": "ABBA a2",
+    "sample": 4,
+    "first": {
+      "check": 2,
+      "code": "PENDING"
+    },
+    "markers": {
+      "after_veto": {
+        "overflow": "absent",
+        "pending": "present"
+      },
+      "entry": {
+        "overflow": "absent",
+        "pending": "absent"
+      },
+      "exit": {
+        "overflow": "not_checked",
+        "pending": "present"
+      }
+    },
+    "same_evaluated_generation": true,
+    "review_sha256": "d1194451848894fc2ff0c0f4a9a48973773c5ab93dee5550e7461b2969e3336e",
+    "finding": "Secondo controllo pending, indipendente dal ruolo disco. Rilevata una coda ancora da valutare. La generazione di status.json resta identica ai due bordi. Causa, contenuto e durata della transizione non sono determinabili. Overflow non verificato in uscita per corto circuito."
+  },
+  "baab": "Tutti i 16 campioni salute ammessi. B1 e B2 osservano due pubblicazioni diverse entro ciascuna finestra. I due timestamp della cache diagnostica rimangono invariati in tutti i 31 campioni validi dei due lotti. Nessuna prova del rinnovo SMART su dischi attivi.",
+  "diag_future": "P4, Linux 4097 MiB, 84e -10. Dopo 1048 MiB il campione 25 ha trovato una diagnostica più recente del comune input sul ruolo 0 (indice 1). Marcatori assenti, generazione ai bordi identica. Il timestamp della diagnostica al veto manca. L’ordine di pubblicazione è una causa sufficiente nel replay. Il prefisso integro non completa la copia. Windows 4 GB resta distinto.",
+  "decision": "La guardia RAM r3 richiede standby e MD idle. Per la copia lunga recuperare la custodia attiva 84e e raccordarla alla 96 con identità aggiornata, scadenze autonome, freschezza SMART continua e input/diagnostiche dei due ruoli correlati alla stessa generazione verificabile. Verificare anche più rinnovi, guasto SMART fra pubblicazioni, marcatori e perdita del canale. Scartare la vista vecchia coerente che nasconde DIAG_FW. Conservare interruzione immediata, senza attesa al veto né allentamento di controlli o cadenze. Richiedere digest finale, chiusura, due post indipendenti e rilascio verificato. Il check MD richiede un profilo proprio.",
+  "candidate_commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+  "candidate_lines": {
+    "buildroot/full-system/storage-health-native/health.c": "419-428,670-684,700-721",
+    "buildroot/full-system/revival-storage-health": "370-372,869-875",
+    "buildroot/full-system/storage-protection/generation.h": "53-67,137-141",
+    "buildroot/full-system/storage-protection/storage-protection.c": "1090-1128,1622-1663"
+  },
+  "sim_commit": "56830bcbdffdae05449bb9a1991f04cdf09ca6e7",
+  "historical_sha256": {
+    "wiki/docs/testing/evidence/eth06/mixed84-v1/sd1.json": "36895721ade65e495ca7ce6beb370f5e7aca769360528735de43cd896db22a8b",
+    "wiki/docs/testing/evidence/eth06/mixed84-v1/order.json": "192c94489bc54de9e8ec7488ce9638bb9ad7ca31ce5f3e8202a53128c0ffbdbd",
+    "wiki/docs/testing/evidence/eth06/f5-84-v1/preparation.json": "23bcb87e2f48a621b7a50bb7bd9854c398f3e036464be1af13cec98a44f212ab"
+  },
+  "private_reader_sha256": {
+    "health.c": "c36149251374311db985ec4645c8c2c5d897439af44ebfd2e6a54c7597675f3b",
+    "health_reader.c": "3abdd819f2cff677cc4b6ef339adcf400e9cf9d9752a7438f992c31c1b8a4466",
+    "proof.inc": "7198147ac146c573aa92481a795f9042b3acc3a9fda395367c5b6acf62f79d11",
+    "veto.inc": "1c03554a47c2ba279aa6c5e92b13bd1eaba017459808eb178e9b7034dc7d0eaf"
+  },
+  "replay": "Verificare i due manifesti privati e i digest delle finestre in result.json. Confrontare guard-firmware.json salvo i comandi di avvio specifici della finestra, poi per ciascuna finestra estrarre da transport.json events.health.samples, smart dei due ruoli e storage_veto insieme al frame rifiutato, contare events.irq.samples e verificare cleanup_verified nel risultato locale."
+}

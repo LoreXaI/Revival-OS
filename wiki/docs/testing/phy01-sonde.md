@@ -1,6 +1,6 @@
 # Quali misure richiedono un firmware diagnostico?
 
-**Gruppo separato di PHY-01 · 1.91 sperimentale, kernel 96, Linux 6.12.119.** Il banco resta sulla 96. La sessione strumentata potrà seguire la [campagna ordinaria](phy01.md) e la valutazione dei suoi contributi. Il gruppo elenca misure condizionali. Nessuna immagine è selezionata e nessun passaggio NOR è autorizzato da questa pagina.
+**Gruppo separato di PHY-01 · 1.91 sperimentale, kernel 96, Linux 6.12.119.** Il banco resta sulla 96. La sessione strumentata potrà seguire la [campagna ordinaria](phy01.md) e la valutazione dei suoi contributi. Il gruppo elenca misure condizionali. Per la ripresa è selezionato il [kit DIAG v1 verificato offline](https://github.com/LoreXaI/Revival-OS/blob/08b8e18cf59f2822c738546e4022a084b701e5d1/wiki/docs/testing/phy01-diag.md). Installazione e rientro richiedono un via NOR specifico.
 [SIM-08](sim08.md) separa il superamento del limite di velocità dal drenaggio al checkpoint e indica le misure S5 per distinguerli.
 
 
@@ -22,6 +22,17 @@ I codici rimandano alle domande dell'[inventario](evidence/phy01/v1/inventory.js
 | S4 · NET08–13/26, MEM17, APP03. Decisioni del TCP sul NAS e loro costo sotto contesa | Collegare per socket timer armato, scadenza, riprogrammazione, invio, ritrasmissione effettiva, sequenza e ACK. F2.5 scarta SYN/FIN/RST. Le marcature 6 e 7 delimitano parte della ritrasmissione senza la causa del timer, TSval o opzioni SACK. Riusare il metodo del mittente Ryzen solo come controllo esterno. | Se si riproduce un episodio osservabile senza causa discriminata. Per B2 occorre una nuova cronologia. Il vecchio totale di 526 non può essere scomposto a posteriori. |
 | S5 · MD01–05/09–11, MEM09/10. Attese interne di check, lettura anticipata e SATA | EDMA del turno 85 è un punto di partenza lato controller. La separazione fra attesa MD, emissione e completamento dei bio, servizio sui membri e attesa del core richiede correlazione aggiuntiva. | Se i contatori di avanzamento, CPU, code e membri non distinguono il collo di bottiglia. Una variante della profondità compilata sarebbe un confronto distinto, soggetto a revisione. |
 | S6 · MEM05/06/15, NET18/21, APP01. Attribuzione interna del costo per MiB | Solo per separare accodamento CESA, completamento e risveglio, copia, DMA e lavoro TCP quando restano sovrapposti. La presenza di un modulo o il tempo di una chiamata AF_ALG non misurano il servizio esclusivo del motore. | Se il confronto fra costo locale e capacità aggregata cambia la decisione. Conservare il controllo NFS senza addebito CESA improprio. |
+| S7 · MD06, SIM-08 v2. Interferenza fra produttore, worker e applicazioni | Collegare cambi di contesto, risvegli e ritorno sul core a PID e inizio in tick. L'attesa ricostruita su tratti completi è confrontabile con la variante separata SCHED_INFO nel guest. Le IRQ possono occupare parte del tempo sul core. | Abbinare a S5 solo dopo verifica del costo e dell'assenza di perdite. Il numero esatto di task eseguibili a ogni controllo resta aperto. |
+
+## Cosa discrimina il kit v1 a check avviato?
+
+La [scheda di acquisizione](https://github.com/LoreXaI/Revival-OS/blob/08b8e18cf59f2822c738546e4022a084b701e5d1/kernel/phy01/HANDOFF-B.md) conserva la build, senza varianti del regolatore. Fissare ai bordi identità e dimensione dell'array, produttore, avvio, clock, limiti ed estremi della cattura. Il riduttore separato per il regime richiede un riferimento esterno verificato quando manca S5.1. Nel guest conserva tutte le 344 decisioni già osservate. Distingue otto attese per il limite, quattro seguite da ulteriore sospensione prima del nuovo lavoro, e dieci attese per checkpoint. Le viste derivano dalla stessa cattura.
+
+S5.6 segue la cessione volontaria del core. Le coppie S5.7/8 separano il limite (1) dal checkpoint (3). Misurare nuovo lavoro emesso e completamenti, intervallo di sospensione, risveglio, ritorno sul core e consegna applicativa. La prova S7 sul guest ricostruisce 175 ingressi su 175 e 246,092 ms di attesa contro 247,105 ms. Rimane distinto il campione SIM-08 v2 prima della cessione. Il secondo eseguibile può essere il worker RAID1. La soglia di tre è retrospettiva.
+
+I riferimenti nel kernel a `mddev->thread` e `sync_thread` consentono di distinguere ruoli nel sorgente. Il tracciato v1 non esporta lo stato di entrambi a ogni decisione. Mancano pure gli indicatori per attribuire il singolo lavoro misto tramite `R1BIO_IsSync` e `ACTION_CHECK`, e la cronologia delle barriere. La durata di una richiesta include altro lavoro. Gli eventi aggiuntivi del guest v2 hanno un proprio schema. La loro assenza sul ferro lascia aperte queste domande.
+
+Prima prova breve S5, poi 8–12 s quando sostenibili con almeno quattro cicli pertinenti. A 32 MiB/s per 12 s, 65.535 record permettono circa 170 eventi per MiB per tutti i gruppi insieme. Scartare perdite, saturazione, identità incerte e prove prive di rientro. Usare OFF/ON/OFF e variare fase e dimensione. Se una pausa coperta manca del motivo 1, non giustifica interventi sul ramo del limite.
 
 ## Cosa resta eseguibile sulla candidata?
 

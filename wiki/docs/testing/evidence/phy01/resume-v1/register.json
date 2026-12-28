@@ -1,0 +1,709 @@
+{
+  "schema": "phy01-resume-register-1",
+  "base": "b99a37081e16989173be080f2905606afd39b333d07c51bb5f112c3e6d9ee3c5",
+  "inventory": "9698f519a1091a91e7ddafd3c0e1aa4acaa6937c10ca4a27e6d24188494b2864",
+  "original_questions": [
+    {
+      "id": "MD01",
+      "outcome": "smentita storicamente",
+      "reason": "Oltre 29 MiB/s prima dei client in r3. Massimo sostenuto della 96 aperto.",
+      "record": "v1/md",
+      "discriminant": "Confrontare check isolato, carico e drenaggio su 96. Stabilizzare il progresso, misurare settori nel tempo, CPU, iowait e code.",
+      "source": "docs/evidence/v1.91-rc1/md-check-limits.md, r3, PHY-01 md.json",
+      "question": "Il check fisico si ferma a 10 MiB/s?",
+      "priority": "P0"
+    },
+    {
+      "id": "MD02",
+      "outcome": "rinviata",
+      "reason": "Manca un check fisico con ammissione e rientro autonomo. I tetti r3 non qualificano la 96.",
+      "record": "v1/md",
+      "discriminant": "Confrontare nativo, 8, 32 e 16 a pari domanda. Inserire 24 per delimitare una transizione o confrontare la serie storica.",
+      "source": "docs/evidence/v1.91-rc1/md-check-limits.md, r3, 80dcd61 e 99b4aa2",
+      "question": "Quali tetti MD vincolano davvero il check durante il servizio?",
+      "priority": "P0"
+    },
+    {
+      "id": "MD03",
+      "outcome": "rinviata",
+      "reason": "Manca un check fisico con ammissione e rientro autonomo. I tetti r3 non qualificano la 96.",
+      "record": "v1/md",
+      "discriminant": "Incrociare NFS limitato e libero. Verificare il timer di rilascio anche a client perso, sotto guardie attuali, prima delle comparative.",
+      "source": "docs/evidence/v1.91-rc1/service-fairness.md, r3, prova A–F e rilascio",
+      "question": "Il costo di MD varia con la domanda NFS? Il tetto si ritira in modo affidabile?",
+      "priority": "P0"
+    },
+    {
+      "id": "MD04",
+      "outcome": "identità verificata",
+      "reason": "Impronte delle note md-mod e raid1 conformi ai due ELF della p1 corrente. Il percorso di contesa richiede S5.",
+      "record": "resume-v1/report",
+      "discriminant": "Attestare impronta e configurazione del modulo caricato e percorso check del kernel attuale rispetto alla build. Rilevare contatori di coda utilizzabili.",
+      "source": "docs/evidence/v1.91-rc1/storage-r4.md e storage-md-accounting.md, kernel/patches/6.12/series",
+      "question": "La correzione contabile e la profondità 4 sono presenti nel percorso attuale?",
+      "priority": "P0",
+      "previous": {
+        "outcome": "parziale",
+        "reason": "Sorgenti e moduli nella p1 verificati. L'identità dei moduli caricati resta da attestare.",
+        "record": "v1/identity"
+      }
+    },
+    {
+      "id": "MD05",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Solo se emerge un costo residuo attribuibile al rilevatore, separare un confronto kernel con identità e rientro propri.",
+      "source": "docs/evidence/v1.91-rc1/storage-md-depth4.md, storage-md-upstream.md e storage-concurrency-qualification.md",
+      "question": "Quale profondità era stata qualificata? Occorrono varianti?",
+      "priority": "P2"
+    },
+    {
+      "id": "MD06",
+      "outcome": "parziale",
+      "reason": "Primo bordo senza manutenzione. Osservatore p1 con custode esterno verificato nel guest. Calendario e ATA esterni a questa prova.",
+      "record": "resume-v1/custody",
+      "discriminant": "Attestare scheduler, lavoro di fondo, età delle cache, azione MD, lock e copertura delle finestre. Usare contatori brevi su membri e CPU come confronto.",
+      "source": "docs/evidence/storage-native/workload.md e maintenance-audit.md",
+      "question": "La telemetria di produzione distingue manutenzione, lock e carico di fondo?",
+      "priority": "P0",
+      "previous": {
+        "outcome": "parziale",
+        "reason": "Stato idle ammesso ai bordi e controllo guest. Nessuna misura in manutenzione fisica.",
+        "record": "v2/guest"
+      }
+    },
+    {
+      "id": "MD07",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Riaprire soltanto se la scansione corrente è identificata come causa ripetibile del peggioramento.",
+      "source": "docs/evidence/storage-native/readymedia-ioprio-physical.md e application-ioprio.md",
+      "question": "Serve riaprire la priorità IDLE per lo scanner?",
+      "priority": "P2"
+    },
+    {
+      "id": "MD08",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Verificare il percorso effettivamente disponibile nella build. Nessuna inferenza da callback DMA sul numero di comandi SATA.",
+      "source": "experimental/kirkwood-sim 553006a, wiki/docs/testing/mem03-close.md e tools/kirkwood-sim/qk01/mem03/kernel/CHECK.md",
+      "question": "QD2 della sonda XOR o la patch 0011 sono pertinenti a questo RAID1?",
+      "priority": "P2"
+    },
+    {
+      "id": "MD09",
+      "outcome": "rinviata",
+      "reason": "Manca un check fisico con ammissione e rientro autonomo. I tetti r3 non qualificano la 96.",
+      "record": "v1/md",
+      "discriminant": "Congelare la formula, effettuare riposo–8–32–16–riposo con cinque secondi prima di ciascun GET. Confrontare rapporti al primo riposo senza aggiustare sui GET.",
+      "source": "experimental/kirkwood-sim 553006a, wiki/docs/testing/sim07.md, SIM-07B B05, c90d61e",
+      "question": "La stima di banda residua da costo CPU per MiB isolato si trasferisce al Kirkwood?",
+      "priority": "P0"
+    },
+    {
+      "id": "MD10",
+      "outcome": "compatibile",
+      "reason": "B05 significativo nel guest. Nei due GET fisici validi da 1 MiB senza check nessun picco da 150 ms.",
+      "record": "v2/smb",
+      "discriminant": "Riutilizzare le READ dei GET ammessi. Confrontare 1 MiB con 512 KiB o 2 MiB se discriminante, durata e fase variate, MD idle come controllo.",
+      "source": "experimental/kirkwood-sim 553006a, wiki/docs/testing/sim07.md, B04/B05 e retrospettiva",
+      "question": "I picchi di pausa ogni otto READ seguono byte, richieste, tempo o progresso MD?",
+      "priority": "P1"
+    },
+    {
+      "id": "MD11",
+      "outcome": "rinviata",
+      "reason": "Lettore collaudato. Manca la custodia del file sintetico freddo e il confronto con pressione e concorrente.",
+      "record": "v1/reader",
+      "discriminant": "Solo dopo A/A e ABBA del lettore ordinario e SEQUENTIAL, riusare i tratti di manutenzione concordati e misurare progresso, amplificazione e latenza concorrente.",
+      "source": "experimental/kirkwood-sim 553006a, wiki/docs/testing/mem04.md, lettura anticipata",
+      "question": "La riduzione di operazioni del lettore compensa i costi per MD e altri utenti?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET01",
+      "outcome": "parziale",
+      "reason": "Cablato su R8000 in entrambi gli ordini. Diretto incompatibile con la gestione corrente.",
+      "record": "v1/contrast",
+      "discriminant": "GE0→Ryzen via R8000, poi GE0→i3 cablato via R8000 a pari build e domanda. Annotare cavi e porte.",
+      "source": "SIM-07C · 8dccbd9 sim07c.md § confronto per B, mandato esteso c3e1f0a3",
+      "question": "Quale confronto originale si può eseguire senza interrompere la gestione?",
+      "priority": "P0"
+    },
+    {
+      "id": "NET02",
+      "outcome": "assenza delimitata",
+      "reason": "Nessuna replica nei 4 TX nativi a 4 MiB/s. Nessuna conclusione a domanda libera.",
+      "record": "v1/contrast",
+      "discriminant": "C singolo, 512 scritture da 64 KiB ogni 15,625 ms. Confrontare S, DSACK, byte ripetuti, CPU/MiB e avanzamento.",
+      "source": "ETH-06 F1.1–3 · network-repeats, ramo C",
+      "question": "Le repliche NAS TX ricompaiono con un flusso a offerta nota?",
+      "priority": "P0"
+    },
+    {
+      "id": "NET03",
+      "outcome": "compatibile",
+      "reason": "Entrambi i Ryzen a residuo basso senza recuperi. Manca il regime alto.",
+      "record": "v1/contrast",
+      "discriminant": "R per gruppo, S per socket, intervalli di sovrapposizione e primo buco. Confronti entro stesso numero di socket, direzione e dose.",
+      "source": "SIM-07C v1 report.json · ritrasmissioni v1",
+      "question": "Il residuo di pacchetti sul ricevitore anticipa i recuperi?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET04",
+      "outcome": "rinviata",
+      "reason": "Due sorgenti indipendenti e controllo del carico al ricevitore non coperti dal kit a flusso unico.",
+      "record": "v1/inventory",
+      "discriminant": "A pari dose contrapporre convergenza simultanea, sfalsata e altra uscita. Separare carico ricevitore senza convergenza, confronto incrociato sui peer.",
+      "source": "SIM-07C · sim07c.md §§ coda e PAUSE",
+      "question": "L’interferenza segue l’uscita comune, il ricevitore o il percorso esterno?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET05",
+      "outcome": "non discriminata",
+      "reason": "Due scarti MIB globali nel primo TX. Mancano contatori affidabili delle porte dello switch.",
+      "record": "v1/off01",
+      "discriminant": "Ricostruire TX post-segmentazione e FCS, PAUSE per vicino nei due versi, CRC, drop, errori ai bordi e dati switch disponibili.",
+      "source": "SIM-07C v1 mac.json · 85",
+      "question": "I recuperi sono compatibili con scarti MAC o PAUSE?",
+      "priority": "P0"
+    },
+    {
+      "id": "NET06",
+      "outcome": "confermata entro profilo",
+      "reason": "Modo 16, passo 192,471 µs e quota 1469/1501 in un GET con GRO attivo.",
+      "record": "v3/clock",
+      "discriminant": "Fissare soglia 12,057 µs e sensibilità 8/16/32. Valutare gruppi interni per READ, separare discontinuità. Stratificare RAM per raffica.",
+      "source": "SIM-07C · GRO.md, CLOCK.md · 94 igb",
+      "question": "Il passo e la corrispondenza ACK si trasferiscono alla nuova build?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET07",
+      "outcome": "confermata entro profilo",
+      "reason": "Socket SMB fisico associato, zero perdite di sonda. Offload invariati. RAM col SYN opposto resta separata.",
+      "record": "v3/igb",
+      "discriminant": "Provare legame inverso su SYN entrante, quartetto e portante esatti, rigetto di tuple estranee, OFF/ON/OFF e distacco.",
+      "source": "ETH-06 F6 · physical-94-v1 e peer92/observer.c",
+      "question": "Il raccoglitore lato Ryzen associa la connessione giusta?",
+      "priority": "P0"
+    },
+    {
+      "id": "NET08",
+      "outcome": "non discriminata",
+      "reason": "Nessun episodio nella cronologia del GET strumentato. Conservare le distinzioni e le ipotesi storiche.",
+      "record": "v3/igb",
+      "discriminant": "Se la direzione RX è disponibile, confrontare scritture 32/64/128 KiB, resti 912/376/752 B a MSS 1.448. Seguire armamento, scatto, nuovi dati e copia.",
+      "source": "ETH-06 F1.2 · 85 blocco 189, QK-TCP 92, SIM-07C RECEIVER.md",
+      "question": "Famiglia A. Il recupero alla coda segue dati esauriti e ACK tardivo?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET09",
+      "outcome": "non discriminata",
+      "reason": "Nessun episodio nella cronologia del GET strumentato. Conservare le distinzioni e le ipotesi storiche.",
+      "record": "v3/igb",
+      "discriminant": "Confrontare dati accodati, snd_wnd, dati in volo, cwnd, ACK e riapertura del credito prima della copia.",
+      "source": "SIM-07C v1 credit, credit5, half, transition",
+      "question": "Famiglia B. Lo spazio di ricezione termina prima dei dati?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET10",
+      "outcome": "non discriminata",
+      "reason": "Nessun episodio nella cronologia del GET strumentato. Conservare le distinzioni e le ipotesi storiche.",
+      "record": "v3/igb",
+      "discriminant": "Per intervallo di byte confrontare primo arrivo, TSval, SACK, DSACK, riempimento, ACK cumulativo e attesa residua fino alla consegna.",
+      "source": "Ritrasmissioni · 85 e 94 READ 47",
+      "question": "Famiglia C. Quale tratto precede il primo buco interno?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET11",
+      "outcome": "compatibile",
+      "reason": "155 e 260 repliche in GET distinti, deficit aggregati dello stesso numero di segmenti. Nessuna cronologia trasferibile al caso storico da 526.",
+      "record": "resume-v1/report",
+      "discriminant": "GET comparabile 49 MiB cifrato, proxy Direct120 QD1, READ 1 MiB, sequenze pre-GRO, ACK e cronologia del primo intervallo mancante fino a chiusura.",
+      "source": "ETH-06 92 B2 · SIM-07C v1 census, report e sim07c-meccanismi.md",
+      "question": "B2. Le 526 repliche si concentrano sulla READ 42?",
+      "priority": "P1",
+      "previous": {
+        "outcome": "non discriminata",
+        "reason": "Nessun episodio nella cronologia del GET strumentato. Conservare le distinzioni e le ipotesi storiche.",
+        "record": "v3/igb"
+      }
+    },
+    {
+      "id": "NET12",
+      "outcome": "rinviata",
+      "reason": "GET HTTP con drenaggio completo fino al FIN non coperto dalla terna SMB.",
+      "record": "v1/inventory",
+      "discriminant": "Conservare ultimo byte, fine applicativa, EOF, FIN, ACK e repliche di controllo. Confronto di chiusura solo se disponibile su helper isolato.",
+      "source": "MEM-04B · mem04b.md § chiusura HTTP",
+      "question": "Famiglia D. Il recupero riguarda solo il FIN?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET13",
+      "outcome": "parziale",
+      "reason": "Somma dei segmenti per trame esatta nei due GET senza repliche, sottostima di tre in entrambi i GET con recuperi. Manca il punto di taglio.",
+      "record": "resume-v1/score",
+      "discriminant": "D in byte = MSS × repliche meno byte ripetuti. Allineare sequenze ai frame, alle scritture e alle estremità delle risposte.",
+      "source": "SIM-06 · ritrasmissioni.md, sim07c-meccanismi.md",
+      "question": "Quali deficit derivano dai confini dei frame?",
+      "priority": "P1",
+      "previous": {
+        "outcome": "non discriminata",
+        "reason": "Nessun episodio nella cronologia del GET strumentato. Conservare le distinzioni e le ipotesi storiche.",
+        "record": "v3/igb"
+      }
+    },
+    {
+      "id": "NET14",
+      "outcome": "confermata entro profilo",
+      "reason": "Socket SMB fisico associato, zero perdite di sonda. Offload invariati. RAM col SYN opposto resta separata.",
+      "record": "v3/igb",
+      "discriminant": "Attestare profilo nativo prima e dopo, costo della cattura separato.",
+      "source": "ETH-06 F2.SEG · eth06-coverage.md",
+      "question": "Occorre disattivare TSO/GRO per il confronto?",
+      "priority": "P0"
+    },
+    {
+      "id": "NET15",
+      "outcome": "non osservabile",
+      "reason": "Richiede cronologia interna e identità dei descrittori. Sessione separata S1/S2.",
+      "record": "v1/identity",
+      "discriminant": "Traccia sullo stesso clock di produzione e completamento TX, ultima MAIN, esito di completamento NAPI, scrittura di riarmo per poll. Quantificare perdite e costo OFF/ON.",
+      "source": "K6 HANDOFF-A6.md §42 · ETH-06 F2.1–3",
+      "question": "Può il tempo della lettura MAIN spiegare l’ordine dei costi TX?",
+      "priority": "P2"
+    },
+    {
+      "id": "NET16",
+      "outcome": "parziale",
+      "reason": "Costo TCP a ritmo imposto e Samba isolato. Tempo globale su intervallo più ampio. Manca il servizio concorrente.",
+      "record": "v2/smb",
+      "discriminant": "Separare byte, TSO, descrittori, copie, linearizzazioni e pressione. Servono osservatori interni per tempi ed errori.",
+      "source": "ETH-06 F2.4 · 85 DMA e 94 cache",
+      "question": "Quanto costa il trasferimento effettivo rispetto a CPU e memoria?",
+      "priority": "P2"
+    },
+    {
+      "id": "NET17",
+      "outcome": "parziale",
+      "reason": "Traffico integro in GE0. Nessuna osservazione interna degli esiti di completamento nella 96.",
+      "record": "v1/contrast",
+      "discriminant": "Verificare progresso, errori, IRQ e continuità a parità di porte. Occorre strumentazione per osservare la causa di ogni riarmo.",
+      "source": "ETH-06 F2.5–6, rearm-94-v1 · P4 consolidamento-96-v1",
+      "question": "Il completamento condizionale preserva il progresso?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET18",
+      "outcome": "parziale",
+      "reason": "Costo TCP a ritmo imposto e Samba isolato. Tempo globale su intervallo più ampio. Manca il servizio concorrente.",
+      "record": "v2/smb",
+      "discriminant": "Per ogni servizio ammesso misurare GET e PUT se disponibili, CPU/MiB e per connessione, p95 e massimo, integrità e progresso concorrente.",
+      "source": "ETH-06 F3.1–6 e F1.4 · paths-88-v1",
+      "question": "Qual è il costo dei servizi a domanda e protezioni documentate?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET19",
+      "outcome": "rinviata",
+      "reason": "Mancano domanda concorrente controllata, avanzamento indipendente e confronto di capacità utile.",
+      "record": "v1/inventory",
+      "discriminant": "Raccogliere continuità, costo hashing/AICH e latenza concorrente a contenuto sintetico costante.",
+      "source": "ETH-06 F3.7–8b · guest e performance.md",
+      "question": "DLNA, rTorrent e aMule restano utilizzabili durante manutenzione?",
+      "priority": "P2"
+    },
+    {
+      "id": "NET20",
+      "outcome": "rinviata",
+      "reason": "PENDING distinto da DIAG_FUTURE. I quattro GET brevi non attraversano rinnovi SMART a dischi attivi.",
+      "record": "resume-v1/sd1",
+      "discriminant": "Verificare coerenza delle generazioni e rinnovo termico per l’intero intervallo, avanzamento applicativo, digest e rilascio.",
+      "source": "ETH-06 F0, F3.9–10 · 84e SD1",
+      "question": "La copia lunga mantiene coerenza e progressione?",
+      "priority": "P1",
+      "previous": {
+        "outcome": "rinviata",
+        "reason": "PENDING al campione 4. Restano distinti SD1, Linux lungo e client Windows.",
+        "record": "v2/closure"
+      }
+    },
+    {
+      "id": "NET21",
+      "outcome": "rinviata",
+      "reason": "Mancano domanda concorrente controllata, avanzamento indipendente e confronto di capacità utile.",
+      "record": "v1/inventory",
+      "discriminant": "Misurare continuità, worker, CPU globale e concorrenti su SMB 1/8 MiB con limiti, crediti e QD osservati.",
+      "source": "ETH-06 F3.11–14 · F6 P4",
+      "question": "Il risparmio locale Direct e riuso libera risorse per altri servizi?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET22",
+      "outcome": "rinviata",
+      "reason": "GE1 scollegata, GE0 necessaria alla gestione. Nessuna manovra fisica.",
+      "record": "v1/inventory",
+      "discriminant": "Ordine e inversione dei ruoli, TX/TX, RX/RX e TX/RX, progresso sovrapposto, equità e drenaggio.",
+      "source": "ETH-06 F4.1–3 · 83, 84, 84a, 84c, 94",
+      "question": "Che capacità aggiunge GE1 a pari lavoro e con più servizi?",
+      "priority": "P2"
+    },
+    {
+      "id": "NET23",
+      "outcome": "rinviata",
+      "reason": "GE1 scollegata, GE0 necessaria alla gestione. Nessuna manovra fisica.",
+      "record": "v1/inventory",
+      "discriminant": "Nuovi accessi esterni e sessioni esistenti dopo cambio reale di indirizzo con criteri di accesso intatti.",
+      "source": "ETH-06 rete · candidata P4 consolidamento-96-v1",
+      "question": "Quale recupero dopo il cambio IP resta da verificare?",
+      "priority": "P2"
+    },
+    {
+      "id": "NET24",
+      "outcome": "parziale",
+      "reason": "Il confronto IRQ del modello passa sul Ryzen, fallisce sull’i3. Nessun confronto a due porte.",
+      "record": "v3/scorecard",
+      "discriminant": "Nuove osservazioni riservate, confronto per dose, errore firmato, assoluto e relativo, ordine e copertura.",
+      "source": "ETH-06 F5.1–3 · 85 e val-94-v1",
+      "question": "Quanto si trasferiscono i modelli delle due porte e delle IRQ?",
+      "priority": "P1"
+    },
+    {
+      "id": "NET25",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Conservare cause di esclusione, catene e rientri. Verificare anche sul nuovo profilo protezioni, servizi, array e gestione.",
+      "source": "ETH-06 F6.1–3 · 85, char-94-v1, close-95-v1",
+      "question": "Quali risultati restano ammissibili per le decisioni?",
+      "priority": "P0"
+    },
+    {
+      "id": "NET26",
+      "outcome": "non discriminata",
+      "reason": "Mancano rampa di andata e ritorno, pressione e progresso di due servizi con domanda controllata.",
+      "record": "v3/scorecard",
+      "discriminant": "Rampe ascendenti e discendenti a dose fissa. Misurare per servizio arretrati, CPU, lavoro integrale eterogeneo, reattività, recuperi ed equità.",
+      "source": "SIM-07B · 83/84 e physical/B-status.md",
+      "question": "Ridurre l’offerta migliora il throughput utile aggregato?",
+      "priority": "P1"
+    },
+    {
+      "id": "MEM01",
+      "outcome": "non osservabile",
+      "reason": "Richiede cronologia interna e identità dei descrittori. Sessione separata S1/S2.",
+      "record": "v1/identity",
+      "discriminant": "Confrontare per intervallo CPU, IRQ, poll osservabili, I/O e progresso. Nessun poll dedotto dagli IRQ.",
+      "source": "SIM-05 · tools/kirkwood-sim/SIM05.md, r4",
+      "question": "La causa MAC coincide con il servizio CPU?",
+      "priority": "P2"
+    },
+    {
+      "id": "MEM02",
+      "outcome": "parziale",
+      "reason": "A 1 MiB la massima passa da 102 a 299 ms con la medesima dose e profondità. La geometria non basta a prevedere la durata.",
+      "record": "resume-v1/report",
+      "discriminant": "Confrontare 1/8 MiB a domanda NFS identica con progressi e crediti osservati. Riutilizzare finestre SMB.",
+      "source": "SIM-06 · k6/HANDOFF-A6.md, k6/sim06/SIM06.md",
+      "question": "La taglia READ determina da sola pause e banda?",
+      "priority": "P1",
+      "previous": {
+        "outcome": "parziale",
+        "reason": "Costo TCP a ritmo imposto e Samba isolato. Tempo globale su intervallo più ampio. Manca il servizio concorrente.",
+        "record": "v2/smb"
+      }
+    },
+    {
+      "id": "MEM03",
+      "outcome": "parziale",
+      "reason": "Il confronto IRQ del modello passa sul Ryzen, fallisce sull’i3. Nessun confronto a due porte.",
+      "record": "v3/scorecard",
+      "discriminant": "Separare trame, segmenti, descrittori e worker. A domanda concorrente misurare sovrapposizione e dosi di entrambi.",
+      "source": "QK-01 · testing/qk01.md, net-v1, core-v1, dma-v1 e RC8",
+      "question": "I conteggi alla NIC virtuale e il recheck stimano il costo reale?",
+      "priority": "P2"
+    },
+    {
+      "id": "MEM04",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Attestare il percorso attivo e leggere CPU globale oltre a quella di processo.",
+      "source": "MEM-01 · 337fb49 testing/rc-int-01.md e ETH-06 F6 94–95",
+      "question": "Riproporre il refill RX R1 o cambiare il riciclo?",
+      "priority": "P3"
+    },
+    {
+      "id": "MEM05",
+      "outcome": "parziale",
+      "reason": "Il costo globale non separa copie, cifratura e motore. Conservare i costi locali e il gruppo S6.",
+      "record": "v2/smb",
+      "discriminant": "Legare provider dati, fallback, byte e CPU processo/globale. Osservare throughput e attese del concorrente nel medesimo intervallo.",
+      "source": "BUS-01 · testing/qk01.md, bus-v1",
+      "question": "Quanta CPU libera CESA dal thread?",
+      "priority": "P1"
+    },
+    {
+      "id": "MEM06",
+      "outcome": "parziale",
+      "reason": "Il costo globale non separa copie, cifratura e motore. Conservare i costi locali e il gruppo S6.",
+      "record": "v2/smb",
+      "discriminant": "Per MiB distinguere copie stimate da codice, lavoro realmente osservato e costo di riuso del socket.",
+      "source": "MEM-02 · testing/qk01.md, mem-v1 e S1 Direct",
+      "question": "Quanto costano le copie e le fasi di allineamento?",
+      "priority": "P2"
+    },
+    {
+      "id": "MEM07",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Verificare configurazione attiva e distinguere canale DMA, richieste software, coda disco e avanzamento MD.",
+      "source": "XOR-DMA-01 e MEM-03 · qk01/xor-v1, mem03-qual-v1, mem03-close",
+      "question": "QD2 XOR equivale a una profondità MD più efficiente?",
+      "priority": "P3"
+    },
+    {
+      "id": "MEM08",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Non attribuire risultati della sonda o di IRQ26 al check corrente. Registrare tempi e costo MD reale.",
+      "source": "MEM-03 · qk01/mem03-notify-v1, mem03-xor-turn-v1, testing/mem03-close.md",
+      "question": "0011 e batching di completamenti spiegano le pause?",
+      "priority": "P3"
+    },
+    {
+      "id": "MEM09",
+      "outcome": "non discriminata",
+      "reason": "Mancano rampa di andata e ritorno, pressione e progresso di due servizi con domanda controllata.",
+      "record": "v3/scorecard",
+      "discriminant": "Allineare vmstat, pagine lette, fault, reclaim e VmHWM ai delta di servizio e di CPU.",
+      "source": "MEM-04 · testing/mem04.md, evidence/mem04/v1/memory.json",
+      "question": "MemAvailable basta per giudicare la pressione?",
+      "priority": "P1"
+    },
+    {
+      "id": "MEM10",
+      "outcome": "funzionale nel guest",
+      "reason": "Inode anonimo e aperture separate, A/A e ABBA, controlli caldo e freddo. Il recupero di blocchi e inode non dimostra un beneficio fisico.",
+      "record": "resume-v1/reader",
+      "discriminant": "A/A poi ABBA normale/SEQUENTIAL su descrittori indipendenti. Replicare a livelli selezionati con secondo lettore, sentinella e check. Settori per membro, CPU, p95, massimo, coda e rientro.",
+      "source": "MEM-04 · mem04/STORAGE.md, storage.c, storage.py, storage.json 3046a701",
+      "question": "SEQUENTIAL migliora lettura reale senza danni al concorrente?",
+      "priority": "P1",
+      "previous": {
+        "outcome": "rinviata",
+        "reason": "Lettore collaudato. Manca la custodia del file sintetico freddo e il confronto con pressione e concorrente.",
+        "record": "v1/reader"
+      }
+    },
+    {
+      "id": "MEM11",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Controllare residenza e recupero a fine lettura senza manipolazione della cache globale.",
+      "source": "MEM-04 · mem04/STORAGE.md e storage.json",
+      "question": "Conviene espellere pagine o ridurre i flush?",
+      "priority": "P3"
+    },
+    {
+      "id": "MEM12",
+      "outcome": "differenza statica confermata",
+      "reason": "736 contro 768 byte per il ramo considerato. Riscontro sul socket pendente.",
+      "record": "v1/memory",
+      "discriminant": "Confrontare la geometria dei primi parziali su socket proprio. Separare le costanti di compilazione dal percorso effettivo di allocazione.",
+      "source": "MEM-04 · mem04/LAYOUT.md, layout.py, layout.c, mem04-tcp.md",
+      "question": "Il layout SKB e l’addebito del guest coincidono con la 96?",
+      "priority": "P1"
+    },
+    {
+      "id": "MEM13",
+      "outcome": "rinviata",
+      "reason": "Manca invio parziale controllato con budget e ACK documentati. Solo gli stati interni richiedono S3.",
+      "record": "v1/transfer",
+      "discriminant": "Con tre teste e geometria invariata, soglie ipotizzate 96 pari a 48.544/48.546, 47.088/47.090 e 46.608/46.610 B. Verificare su socket proprio con SO_MEMINFO, SO_SNDBUF e TCP_INFO distinguendo eventuali ACK già intervenuti.",
+      "source": "MEM-04 e 04B · testing/mem04-tcp.md, mem04b.md, mem04b/v1/ack.json",
+      "question": "Quale parziale avviene a MSS e budget effettivo noti?",
+      "priority": "P1"
+    },
+    {
+      "id": "MEM14",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Contabilizzare a pari dose drenaggio, completamento e concorrente. Controprova circoscritta solo se costo delle riprese dominante.",
+      "source": "MEM-04B · testing/mem04b.md, paired.json, smb.json, smb2.json",
+      "question": "Ampliare TX recupera capacità aggregata?",
+      "priority": "P3"
+    },
+    {
+      "id": "MEM15",
+      "outcome": "decisione precedente mantenuta",
+      "reason": "Nessuna nuova evidenza che richieda una riapertura. Conservare limiti e decisione specifica di origine.",
+      "record": "v1/inventory",
+      "discriminant": "Controllare l’addebito sui replay e tenere separati motore, CPU e rete.",
+      "source": "MEM-04, revisione del modello · mem04/service.py e testing/mem04.md",
+      "question": "Il modello occupa CESA solo per il lavoro che lo richiede?",
+      "priority": "P2"
+    },
+    {
+      "id": "MEM16",
+      "outcome": "rinviata",
+      "reason": "Mancano domanda concorrente controllata, avanzamento indipendente e confronto di capacità utile.",
+      "record": "v1/inventory",
+      "discriminant": "Riutilizzare servizi a carico sintetico, legare provider per funzione, byte lavorati e progressi distinti.",
+      "source": "MEM-04 · mem04/PROTOCOLS.md e testing/mem04.md",
+      "question": "ChaCha20, AICH, aMule e rTorrent danno capacità reale?",
+      "priority": "P2"
+    },
+    {
+      "id": "MEM17",
+      "outcome": "rinviata",
+      "reason": "GET HTTP con drenaggio completo fino al FIN non coperto dalla terna SMB.",
+      "record": "v1/inventory",
+      "discriminant": "Separare ultimo byte, fine applicativa, FIN, ACK del FIN, eventuale replica e drenaggio. Cercare identificativi TCP incrociati e assenza di payload.",
+      "source": "275b1c6, 553006a · testing/ritrasmissioni.md, tcp-replay/v1",
+      "question": "La famiglia D è presente sul trasferimento HTTP fisico?",
+      "priority": "P1"
+    },
+    {
+      "id": "APP01",
+      "outcome": "parziale",
+      "reason": "BAAB 4/4. Continuità confermata su RAM QD1 in entrambi i confronti. Soglia banda 95% raggiunta una volta su due. Ordine precedente preservato.",
+      "record": "resume-v1/score",
+      "discriminant": "49 MiB 8/1/1/8 QD1 poi default separato. Crediti, dimensione effettiva, prima consegna, pause, dose, CPU, concorrenti e integrità. PUT sintetico separato.",
+      "source": "SIM-07 B04 / ETH-06 92,94 / candidate/1.91 testing/p4",
+      "question": "La READ da 1 MiB migliora continuità e latenza a pari banda sul servizio cifrato?",
+      "priority": "P0",
+      "previous": {
+        "outcome": "parziale",
+        "reason": "Continuità migliore nella prima coppia. Rapporto 0,94910 sotto soglia e confronto inverso mancante.",
+        "record": "v2/closure"
+      }
+    },
+    {
+      "id": "APP02",
+      "outcome": "rinviata",
+      "reason": "PENDING al campione 4. Restano distinti SD1, Linux lungo e client Windows.",
+      "record": "v2/closure",
+      "discriminant": "File sintetico lungo su client Windows con verifica completa, stato generazioni, tempi e chiusura.",
+      "source": "ETH-06 84e, F4.3 / P4",
+      "question": "Windows riproduce la pausa della copia da 4 GB?",
+      "priority": "P1"
+    },
+    {
+      "id": "APP03",
+      "outcome": "non discriminata",
+      "reason": "Mancano rampa di andata e ritorno, pressione e progresso di due servizi con domanda controllata.",
+      "record": "v3/scorecard",
+      "discriminant": "Blocchi sovrapposti, confronto ritardato e ordine inverso. Lavoro utile comune, arretrati, ritrasmissioni e recupero dopo il picco.",
+      "source": "ETH-06 95 / SIM-07B",
+      "question": "Che cosa anticipa un aumento delle attese degli altri servizi?",
+      "priority": "P1"
+    },
+    {
+      "id": "SYS01",
+      "outcome": "rinviata",
+      "reason": "Nessun cambio di baia, stato energetico o periferica fisica.",
+      "record": "v1/inventory",
+      "discriminant": "Associare porta, LED, disco, transizione e ultima conferma valida senza dedurre risvegli da unknown.",
+      "source": "candidate/1.91 testing/p4 · 96",
+      "question": "SATA-01B e recupero wake sono qualificati sulle periferiche?",
+      "priority": "P2"
+    },
+    {
+      "id": "SYS02",
+      "outcome": "parziale",
+      "reason": "Attributo a zero verificato nella procedura SMB. Nessuna iniezione di guasto sul ferro.",
+      "record": "v2/closure",
+      "discriminant": "Confrontare salute e attributi disponibili ai bordi e rientro. Conservare veto su incongruenza.",
+      "source": "candidate/1.91 testing/p4 · 96",
+      "question": "La protezione ext4 è consumata e mantenuta in servizio?",
+      "priority": "P0"
+    },
+    {
+      "id": "SYS03",
+      "outcome": "rinviata",
+      "reason": "Dashboard esclusa dal confronto isolato. Le serie precedenti restano separate.",
+      "record": "v1/inventory",
+      "discriminant": "A/A a parità di build, osservatori e profilo, intervalli CPU e IRQ comparabili.",
+      "source": "ETH-06 · obiettivi F0.2 / balance84-v1",
+      "question": "Si trasferiscono le serie di ripetibilità col servizio dashboard?",
+      "priority": "P1"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "08-1",
+      "parent": "MD01",
+      "source": "SIM-08 v1",
+      "question": "Le attese seguono il tetto o il checkpoint?",
+      "discriminant": "S5.6 e coppie S5.7/8 per causa, almeno quattro cicli quando disponibili.",
+      "outcome": "guest",
+      "reason": "S5 v1 distingue causa 1 e 3 anche a regime con identità esterna. Serve un limite vincolante sul ferro.",
+      "record": "phy01-sonde"
+    },
+    {
+      "id": "08-2",
+      "parent": "MD10",
+      "source": "SIM-08 v1",
+      "question": "La ripresa interferisce con i GET da RAM?",
+      "discriminant": "Stessi estremi, OFF/ON/OFF, variare prima fase e poi taglia, conservare le pause senza motivo 1.",
+      "outcome": "rinviata",
+      "reason": "Il nuovo BAAB su 96 è senza manutenzione. Non permette l’attribuzione delle pause a MD.",
+      "record": "resume-v1/report"
+    },
+    {
+      "id": "08-3",
+      "parent": "MD06",
+      "source": "SIM-08 v2",
+      "question": "Il secondo task pronto è il worker RAID1?",
+      "discriminant": "S7 su intervalli osservabili, PID e inizio. Presenza esatta a ogni decisione e soglia tre non osservabili in v1.",
+      "outcome": "parziale nel guest",
+      "reason": "S7 ricostruisce attese da transizioni complete. Non si può censire ogni task eseguibile nell’istante del controllo.",
+      "record": "phy01-sonde"
+    },
+    {
+      "id": "08-4",
+      "parent": "MD05",
+      "source": "SIM-08 v2",
+      "question": "Le barriere distinguono il traffico di manutenzione?",
+      "discriminant": "Per lavoro misto mancano R1BIO_IsSync con ACTION_CHECK e cronologia delle barriere nella build v1.",
+      "outcome": "non osservabile in v1",
+      "reason": "Il tempo della singola richiesta include altre fasi. Nessuna attribuzione alle barriere da soli intervalli.",
+      "record": "phy01-sonde"
+    },
+    {
+      "id": "08-5",
+      "parent": "MD09",
+      "source": "SIM-08 v2",
+      "question": "È motivata una campagna patch?",
+      "discriminant": "Associazione fisica ripetibile, pari progresso, costo dei risvegli totali, integrità e candidato reversibile.",
+      "outcome": "differita",
+      "reason": "Nessuna correlazione fisica verificata fra attese per il limite e pause a pari servizio. Misurare anche il costo di tutti i risvegli.",
+      "record": "resume-v1/freeze"
+    },
+    {
+      "id": "08-6",
+      "parent": "MD06",
+      "source": "SCHED-R3",
+      "question": "Quali priorità sono osservabili e quali sono trasmesse ai BIO?",
+      "discriminant": "Separare task, classe I/O richiesta, fusione e coda effettiva. Nessuna variazione di produzione.",
+      "outcome": "parziale",
+      "reason": "ARM conferma il percorso di inizializzazione dell’IRQ CESA e i BIO del check senza ereditarietà automatica. Effetto sulle fusioni ignoto.",
+      "record": "resume-v1/priorities-r3"
+    }
+  ]
+}

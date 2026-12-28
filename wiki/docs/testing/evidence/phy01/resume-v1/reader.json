@@ -1,0 +1,211 @@
+{
+  "audit": "dfe4992465cd129c98ccb3cab563e35ccbb4e4db39c6d7e5a44365b47804f670",
+  "functional_only": true,
+  "inputs": {
+    "append": "console=ttyAMA0,115200 root=/dev/sda rootwait ro rootflags=noload init=/init panic=-1 quiet",
+    "inputs": {
+      "boot": "f53ad2be3d804839ef037f4885c20780c4faf895856b26cb7e4811218ebb8c46",
+      "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+      "control": "293af6e53880bcf3bdf5a8c80e03d7d57f51d5aa1e402892e717939ec83c0908",
+      "corrupt": "fa90bb59adf3f3d70d771f3ba6611660a1f5a0058185d25e4285c4d915f76b2b",
+      "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+      "harness": "3293979dde76c9bb5ee7040ec50001c17aa2c1c55ff87475d5c6f6ac8a90533a",
+      "init": "c65171ff807271383eb9e03007ce3e9adf480316aa7ab63cd9fb4761d12d5389",
+      "kconfig": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+      "keeper": "c3939945e7ca16744447faf2efbcd34194328f262170a7bdbd38095963e90891",
+      "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+      "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+      "qk_helper": "1a018432613a939c25d6d538122ebd5f6e4db5d937d2172c422f54e5e4130846",
+      "qk_manifest": "1b4f55409014adafe4b27f68c3a64da8ad846d8dbc8ce88cc1f73d9d5aa7e3e6",
+      "reader": "b77e66ab883ab29cdcb9a3e8f98f6899a71e019e8beaf6658340dd5f3975cff0",
+      "rootfs": "71861b88b4d3422a833858835bff1cc6f23a5d98ef77a3f71e887b91d7acb0fc",
+      "runner": "21bb1ab645b1e86d3f0a532760d8a45c6ca591fb435d059b2ad523a50b1a5ad1",
+      "seed": "2035f79f29587347a9f71885a40696b8502b1aaf5d30dec3abb666b60e6397d8",
+      "source": "abbfa4d21657d8ab4166519c453e9f7fa19126b02e6c31ad25ded03e1b04046d",
+      "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+    },
+    "opts": [
+      "-M",
+      "versatilepb",
+      "-cpu",
+      "arm926",
+      "-smp",
+      "1",
+      "-m",
+      "256",
+      "-nographic",
+      "-no-reboot",
+      "-audio",
+      "none",
+      "-monitor",
+      "none",
+      "-nic",
+      "none"
+    ],
+    "payload": "ed20bb07afae0eb24c543d6231a475f502ac679b98472b6f884cc11cf120d44d",
+    "scratch": "fc08159ac89110a9402b2b744b760f09f360086bbd3f7ede9a12dfb65b0bf367"
+  },
+  "log": "cc3815878dd7e3e3894c8263cf050e309338ea7ea283a1fa29dfea62e0e1a62f",
+  "negative_reducer_cases": 5,
+  "series": {
+    "cold": [
+      {
+        "arm": "N",
+        "i": 0,
+        "post_pages": 32768,
+        "pre_pages": 0,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "N",
+        "i": 1,
+        "post_pages": 32768,
+        "pre_pages": 0,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "N",
+        "i": 2,
+        "post_pages": 32768,
+        "pre_pages": 0,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "S",
+        "i": 3,
+        "post_pages": 32768,
+        "pre_pages": 0,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "S",
+        "i": 4,
+        "post_pages": 32768,
+        "pre_pages": 0,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "N",
+        "i": 5,
+        "post_pages": 32768,
+        "pre_pages": 0,
+        "steps": 128,
+        "verified_B": 134217728
+      }
+    ],
+    "warm": [
+      {
+        "arm": "N",
+        "i": 0,
+        "post_pages": 32768,
+        "pre_pages": 32768,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "N",
+        "i": 1,
+        "post_pages": 32768,
+        "pre_pages": 32768,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "N",
+        "i": 2,
+        "post_pages": 32768,
+        "pre_pages": 32768,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "S",
+        "i": 3,
+        "post_pages": 32768,
+        "pre_pages": 32768,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "S",
+        "i": 4,
+        "post_pages": 32768,
+        "pre_pages": 32768,
+        "steps": 128,
+        "verified_B": 134217728
+      },
+      {
+        "arm": "N",
+        "i": 5,
+        "post_pages": 32768,
+        "pre_pages": 32768,
+        "steps": 128,
+        "verified_B": 134217728
+      }
+    ]
+  },
+  "space": {
+    "bad-dir": [
+      57235,
+      57235,
+      65523,
+      65523
+    ],
+    "bad-elf": [
+      57235,
+      57235,
+      65523,
+      65523
+    ],
+    "bad-flags": [
+      57235,
+      57235,
+      65523,
+      65523
+    ],
+    "cold": [
+      57235,
+      57235,
+      65523,
+      65523
+    ],
+    "corrupt": [
+      57235,
+      57235,
+      65523,
+      65523
+    ],
+    "eof": [
+      57235,
+      57235,
+      65523,
+      65523
+    ],
+    "warm": [
+      57235,
+      57235,
+      65523,
+      65523
+    ],
+    "wrong-order": [
+      57235,
+      57235,
+      65523,
+      65523
+    ]
+  },
+  "veto": {
+    "bad-dir": "VETO 51 0 0",
+    "bad-elf": "VETO 51 0 0",
+    "bad-flags": "VETO 171 0 0",
+    "corrupt": "VETO 161 0 0",
+    "eof": "VETO 65 0 0",
+    "wrong-order": "VETO 65 0 0"
+  }
+}

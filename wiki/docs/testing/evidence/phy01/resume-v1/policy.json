@@ -1,0 +1,378 @@
+{
+  "schema": "phy01-work-policy-v1",
+  "scope": "PHY-01 r2, sezione 11. Attese da sorgenti e precedenti storici. Ogni dato fisico richiede un riscontro separato di B.",
+  "base": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+  "method_main": "6e617046795c67d2855106d51abc57a8c45a60d4",
+  "kernel": {
+    "version": "Linux 6.12.119",
+    "tar_xz_sha256": "143b287965acb9e270095b95894e59e2eba306d7e1f6b260d4ba74fca70c0333",
+    "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "config": "H3/96, HZ 100, mq-deadline e Kyber compilati, BFQ e cgroup assenti. Scheduler attivo da verificare su ciascun membro.",
+    "upstream": [
+      "kernel/kthread.c:488-492",
+      "drivers/md/md.c:8200-8207,9725-9728",
+      "drivers/md/raid1.c:3196-3199",
+      "block/ioprio.c:156-184",
+      "include/linux/ioprio.h:30-46,57-73",
+      "block/mq-deadline.c:108-127,668-676"
+    ]
+  },
+  "contracts": [
+    "P0–P5 descrivono responsabilità funzionali. ordinary eredita. revival-work-exec background richiede max(nice corrente, +5) sul figlio isolato e prosegue se fallisce. La sua installazione non prova utilizzo.",
+    "Media e aMule ammettono manifest firmato schema 1 ordinario oppure 2 con work.default e work.workloads. Solo Media accetta scanner. Schema del registro e manifest del pacchetto sono distinti.",
+    "La richiesta firmata è declared_work ove disponibile. Il marcatore RAM /run/revival-apps/{media,amule}/payload/.background diventa /app/.background nella jail. Deve essere regolare monolink, UID 0, modo 0444 e 8 byte esatti service o scanner seguiti da LF. In assenza o errore si eredita. Assenza non distingue schema 1 da schema 2 ordinario.",
+    "Il motore può modificare i valori ereditati dal launcher. Verificare ogni TID alla stessa identità di avvio e starttime. Annotare policy, nice e ioprio grezza, distinguendo errore o assenza da zero. Nessuna deduzione sull’origine per sola fotografia.",
+    "ioprio_get(IOPRIO_WHO_PROCESS,TID) restituisce il valore grezzo. Per NONE/0 e SCHED_NORMAL il livello BE derivato è floor((nice+20)/5). Nice 0, +5 e +15 corrispondono a BE4, BE5 e BE7. La priorità della singola BIO e l’effetto dell’elevator richiedono evidenza propria.",
+    "In mq-deadline i livelli BE restano nella stessa classe. Nel guest storico con lettore continuo la durata di fondo sale da 3,97–3,98 s BE a 10,65–10,95 s IDLE. Sul vecchio banco fisico ReadyMedia IDLE è rimasto sperimentale. Nessuna modifica delle priorità."
+  ],
+  "rows": [
+    {
+      "operation": "Protezione e arresto sicuro",
+      "classe": "P0",
+      "emittente": "guardian, protezione storage, termico",
+      "profilo": "sistema",
+      "nice_atteso": "ereditato",
+      "io_atteso": "nessuna impostazione esplicita nel percorso Revival esaminato",
+      "discriminante": "La precedenza è un vincolo di sicurezza. Non implica classe real-time.",
+      "fonti": [
+        "classes",
+        "roles"
+      ]
+    },
+    {
+      "operation": "Recupero e assemblaggio",
+      "classe": "P1",
+      "emittente": "gestore layout, mdadm e MD",
+      "profilo": "sistema",
+      "nice_atteso": "servizio ereditato, worker nativo",
+      "io_atteso": "nativo del thread kernel",
+      "discriminante": "Fuori dal carico di prova. Il solo nome del thread MD non identifica il lavoro.",
+      "fonti": [
+        "classes",
+        "roles"
+      ]
+    },
+    {
+      "operation": "SMB cifrato",
+      "classe": "P2",
+      "emittente": "smbd e figli di sessione, thread per connessione",
+      "profilo": "sistema",
+      "nice_atteso": "ereditato",
+      "io_atteso": "nessuna impostazione esplicita nel percorso Revival esaminato",
+      "discriminante": "Distinguere sessione, processo padre e worker. Annotare S1 o ripiego S0 e servizio ordinario o listener di prova. Una copia lunga condivide il servizio.",
+      "fonti": [
+        "roles",
+        "smb"
+      ]
+    },
+    {
+      "operation": "NFSv3",
+      "classe": "P2",
+      "emittente": "nfsd nel kernel, rpcbind e rpc.mountd di supporto",
+      "profilo": "sistema",
+      "nice_atteso": "kernel nativo, processi utente con nice ereditato",
+      "io_atteso": "nativo del thread kernel",
+      "discriminante": "rpc.nfsd chiede due thread. Verificare quelli attivi e separarli dai demoni di controllo.",
+      "fonti": [
+        "roles",
+        "nfs"
+      ]
+    },
+    {
+      "operation": "HTTPS e dashboard",
+      "classe": "P2",
+      "emittente": "lighttpd, CGI e broker",
+      "profilo": "sistema",
+      "nice_atteso": "ereditato",
+      "io_atteso": "nessuna impostazione esplicita nel percorso Revival esaminato",
+      "discriminante": "Separare demone persistente, richieste effimere e attività periodiche di osservazione.",
+      "fonti": [
+        "roles"
+      ]
+    },
+    {
+      "operation": "Streaming ReadyMedia",
+      "classe": "P2",
+      "emittente": "minidlnad e figli HTTP",
+      "profilo": "Media",
+      "nice_atteso": "ordinario ereditato, service almeno +5",
+      "io_atteso": "nessuna impostazione esplicita nel percorso Revival esaminato",
+      "discriminante": "Il marcatore service si applica al servizio intero. La serie Revival rimuove il vecchio ramo HTTP di nice +19.",
+      "fonti": [
+        "roles",
+        "manifest",
+        "media",
+        "apply",
+        "range"
+      ]
+    },
+    {
+      "operation": "Indice ReadyMedia",
+      "classe": "P5",
+      "emittente": "figlio scanner e SQLite",
+      "profilo": "Media",
+      "nice_atteso": "almeno +15 nello scanner se applicato",
+      "io_atteso": "ordinario, nessun IDLE predefinito",
+      "discriminante": "Con motore 0027 e marker scanner, richiesta anticipata prima di SQLite. Senza marker scanner vale il percorso nativo in start_scanner. Un daemon non prova la presenza dello scanner.",
+      "fonti": [
+        "roles",
+        "media",
+        "scan",
+        "media_test",
+        "idle"
+      ]
+    },
+    {
+      "operation": "aMule e API",
+      "classe": "P2",
+      "emittente": "amuled, amuleapi e worker di trasferimento",
+      "profilo": "aMule",
+      "nice_atteso": "ordinario ereditato, service almeno +5",
+      "io_atteso": "nessuna impostazione esplicita nel percorso Revival esaminato",
+      "discriminante": "Il launcher applica service anche alle API. BusyBox configure conserva il valore ereditato.",
+      "fonti": [
+        "roles",
+        "amule",
+        "amule_path",
+        "apply"
+      ]
+    },
+    {
+      "operation": "aMule AICH",
+      "classe": "P2 e P5 potenziale",
+      "emittente": "CTaskThread, parti e completamenti",
+      "profilo": "aMule",
+      "nice_atteso": "nessun nice specifico per AICH",
+      "io_atteso": "nessuna impostazione esplicita nel percorso Revival esaminato",
+      "discriminante": "Nella ricostruzione storica EH_AICH sui condivisi usa ETP_Low sul dispatcher comune. Le precedenze interne non dimostrano ioprio Linux. Verificare versione del motore e attività effettiva.",
+      "fonti": [
+        "roles",
+        "io",
+        "amule"
+      ]
+    },
+    {
+      "operation": "rTorrent e hash in trasferimento",
+      "classe": "P2",
+      "emittente": "rtorrent, peer, thread disco e watcher magnet separato",
+      "profilo": "sistema",
+      "nice_atteso": "ereditato",
+      "io_atteso": "nessuna impostazione esplicita nel percorso Revival esaminato",
+      "discriminante": "Servizio di sistema. Separare watcher, mapping dei file e writeback.",
+      "fonti": [
+        "roles",
+        "rt",
+        "rt_role"
+      ]
+    },
+    {
+      "operation": "rTorrent recheck e verifica del riuso",
+      "classe": "P5 potenziale",
+      "emittente": "coda hash del thread disco condivisa con lavoro P2",
+      "profilo": "sistema",
+      "nice_atteso": "ordinario, nessun cambio dedicato",
+      "io_atteso": "nessuna impostazione esplicita nel percorso Revival esaminato",
+      "discriminante": "La mappa storica di libtorrent 0.13.8 identifica la coda comune. Il nome del thread non separa verifica e hash dei pezzi correnti.",
+      "fonti": [
+        "roles",
+        "rt",
+        "io"
+      ]
+    },
+    {
+      "operation": "Telemetria",
+      "classe": "P3 e P0 per protezione",
+      "emittente": "health, eventi, observer, workload-observe",
+      "profilo": "sistema",
+      "nice_atteso": "ereditato",
+      "io_atteso": "nessuna impostazione esplicita nel percorso Revival esaminato",
+      "discriminante": "Il campione di workload separa iowait ed esclude steal dalla CPU attiva. Non autorizza il check. Brevi processi cron possono mancare in una fotografia.",
+      "fonti": [
+        "roles",
+        "cron",
+        "obs",
+        "maint"
+      ]
+    },
+    {
+      "operation": "Check e test SMART",
+      "classe": "P4",
+      "emittente": "scheduler, osservatore di esito MD, firmware ATA",
+      "profilo": "sistema",
+      "nice_atteso": "ereditato",
+      "io_atteso": "azioni ATA nel disco e controllo MD separato",
+      "discriminante": "Ammissione preferenziale di check e SMART lungo su 2 s con test CPU e rete. Conta tutto salvo idle, incluso iowait. Soglia CPU di default 60%, rinvio a uguaglianza. Controllare impostazioni effettive e arretrati.",
+      "fonti": [
+        "roles",
+        "defaults",
+        "maint",
+        "watcher"
+      ]
+    },
+    {
+      "operation": "Produzione check RAID1",
+      "classe": "P4",
+      "emittente": "mdX_resync, md_do_sync",
+      "profilo": "sistema",
+      "nice_atteso": "kthread con policy iniziale SCHED_NORMAL",
+      "io_atteso": "nativo del thread kernel",
+      "discriminante": "Verificare sync_action=check e proprietà. Il nome resync è condiviso con altre azioni. speed_min e speed_max sono controlli separati da nice e classe I/O.",
+      "fonti": [
+        "maint",
+        "watcher",
+        "roles"
+      ]
+    },
+    {
+      "operation": "Worker RAID1",
+      "classe": "P4 o altro lavoro MD",
+      "emittente": "mdX_raid1, raid1d",
+      "profilo": "sistema",
+      "nice_atteso": "kthread con policy iniziale SCHED_NORMAL",
+      "io_atteso": "nativo del thread kernel",
+      "discriminante": "Attività anche in assenza di concorrenti applicativi. Necessaria attribuzione della singola operazione per separare manutenzione e I/O ordinario.",
+      "fonti": [
+        "roles",
+        "classes"
+      ]
+    }
+  ],
+  "source_columns": [
+    "git_path",
+    "linee",
+    "sha256"
+  ],
+  "sources": {
+    "classes": [
+      "docs/resource-priority-plan.md",
+      "12-25,58-62",
+      "3590b031b5f29b9c44f777c72329d57e1a3fc5ceec2369cf71c432b435916590"
+    ],
+    "roles": [
+      "docs/evidence/storage-native/workload.md",
+      "68-90,94-100",
+      "198aefc91c300a62af45c02c18c496257b9ba3fda0f7b69dd18b99ec936880b4"
+    ],
+    "io": [
+      "docs/evidence/storage-native/application-ioprio.md",
+      "7-18,49-55,62-92,94-111,113-136",
+      "63d6f6fc38a30a0a85cceed7c1b5b4955c52a32bbd9a77613b799b6185b0bd39"
+    ],
+    "idle": [
+      "docs/evidence/storage-native/readymedia-ioprio-physical.md",
+      "3-16,52-55",
+      "9b893c75962d09e45895061e9c4345553c07fbd977f81a200a0a8e07a3299239"
+    ],
+    "work": [
+      "buildroot/full-system/workload/work-class.h",
+      "7-16",
+      "28eaf7010ac559688ed2014e2dca758c81081b6537ef741d5312dce94bd444ea"
+    ],
+    "exec": [
+      "buildroot/full-system/workload/work-exec.c",
+      "1-18",
+      "8799cbab5ad665fdc13c94753b7ca78363fce24d319cd5d18afc9e097d4007fa"
+    ],
+    "obs": [
+      "buildroot/full-system/workload/observe.c",
+      "202-229",
+      "5184a6748bf9fc96b18b1457895a4509c6fb9f83f706bb0bd7c7abdeb1f594e9"
+    ],
+    "cron": [
+      "buildroot/full-system/workload/launch-audit.py",
+      "45-54,144-147",
+      "67dbdd3abae52624b64c9b7cf5d7647dd630e5d47f781a174af13ed8901a8dd7"
+    ],
+    "admit": [
+      "buildroot/full-system/apps/revival-apps.c",
+      "594-633,657-671,828-837,931",
+      "c1a776d865b66a1eb6584387545cc1c854989eb714a45ce5dc34633b8c1c7af8"
+    ],
+    "create": [
+      "buildroot/full-system/apps/amule-payload.h",
+      "232-267",
+      "3a94ddac5fcd1c0da0e2b38a413d78f09655fcba56c599d6eb94435fa245d95e"
+    ],
+    "apply": [
+      "buildroot/full-system/apps/app-work.h",
+      "15-66",
+      "b5831b18e07bcc5fcdb59d971c8a49ce10e9cd76055e4df5bbe59dc25f160d87"
+    ],
+    "manifest": [
+      "buildroot/full-system/apps/README.md",
+      "15-30",
+      "f589a1cf5588bc79e23eb0d082ce08108b6baea9ea909e0c175f8d84bc51e411"
+    ],
+    "builder": [
+      "buildroot/full-system/apps/make-bundle.py",
+      "121-138,179-182",
+      "08abd7b9cf2854d845c8b944807a91610137ed886dd4220555788b194a8c6e4b"
+    ],
+    "media": [
+      "apps/media/enter.c",
+      "42-43,303-314",
+      "675bdfdffda06422e6580ec47f6c2dbc59341e7ffa606098b6e4b4af2d9a3978"
+    ],
+    "scan": [
+      "apps/media/engine-patches/0027-scanner-work-class.patch",
+      "1-20,34-55",
+      "e4142b1590b71c5bc91f7b3909140fb60fb59f302ae5039b8710b5df719e2ed2"
+    ],
+    "range": [
+      "apps/media/engine-patches/0022-direct-originals.patch",
+      "374-384",
+      "d7971a36b654bead0680504244aeb88334ddd0aef4903fda6dfb7ebf84c304a8"
+    ],
+    "media_test": [
+      "apps/media/test-media-qemu.py",
+      "200-209",
+      "e2e0e523859ed5e23f4a5b619aaa455b2900530141b83238d1312e9fbf2cc91a"
+    ],
+    "amule": [
+      "apps/amule/enter.c",
+      "20-51",
+      "a43fb5578866d8fd0b27276d663d79e494299db0f602ba8f1ad522029d8e080a"
+    ],
+    "amule_path": [
+      "apps/amule/policy.sh",
+      "1-8",
+      "bce11db48e23e4351b39dd942f804e9255f7c757ad046c2b8047c2593e248cf8"
+    ],
+    "rt": [
+      "buildroot/full-system/revival-rtorrent",
+      "605-675",
+      "5e34650a641dcd55c12c55effddf9d9d5b8b3f2864a8c592eaf56f88e68e80fa"
+    ],
+    "rt_role": [
+      "apps/rtorrent/README.md",
+      "1-21",
+      "8f2e920ab71138b8cc4f1f3376523acc7811a0416807b2f9d3190552b4f36b62"
+    ],
+    "smb": [
+      "buildroot/full-system/revival-smb-read-only",
+      "319-357",
+      "89b0fd128b0a2cbf700affd051338cfddb42c1b8876996e7ace31bdd66494fe3"
+    ],
+    "nfs": [
+      "buildroot/full-system/revival-nfs-read-only",
+      "81-86,262-286",
+      "0e8988b5dba315aa4ff07189bc49d3ee2b340132f7f3237bf07683da0eeefd44"
+    ],
+    "defaults": [
+      "buildroot/full-system/storage-policy/defaults.tsv",
+      "6-16",
+      "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4"
+    ],
+    "maint": [
+      "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+      "106-146,492-536,947-1000",
+      "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44"
+    ],
+    "watcher": [
+      "buildroot/full-system/storage-maintenance/observe-md.c",
+      "158-222",
+      "38b407a2a1f3f780e1e20be1fef4ff60ca53bed2aabebfc1bf76bb6c18441324"
+    ]
+  },
+  "reproduce": "Leggere ogni sorgente con git show BASE:PERCORSO e verificare lo SHA-256 prima di usare le linee indicate. Per Linux verificare il tar.xz e i simboli della configurazione risolta. Confrontare con i riscontri B soltanto a parità di build, versione del pacchetto, ruolo e finestra."
+}

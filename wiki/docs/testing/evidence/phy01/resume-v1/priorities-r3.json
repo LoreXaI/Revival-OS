@@ -1,0 +1,225 @@
+{
+  "schema": "phy01-r2-priorities-r3/1",
+  "oggetto": "TS-419P+ · candidata sperimentale 1.91 turno 96, p1 c2d0cab · livelli di priorità CPU e I/O",
+  "metodo": "Esame offline del codice effettivo, dei binari ARM e di un campione preesistente. Nessun aggiornamento o accesso al banco. Il dettaglio delle priorità effettive rimane limitato al campione individuato.",
+  "identita": {
+    "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+    "linux": "6.12.119-lcd-lab-revival-direct-services",
+    "archivio_linux_sha256": "143b287965acb9e270095b95894e59e2eba306d7e1f6b260d4ba74fca70c0333",
+    "ricostruzione": "kernel/candidate-191/build.sh:17-43, percorso trial. Serie 0001–0009, C1 C2 H1 H2 H3 da 9f4f3725be36c198c47c5e835ca22c55e9f7131d, poi ext4 sysfs e riarmo NAPI. Verifica delle unità citate sul sorgente Linux con applicazione degli hunk 0008 e 0009 a md.c e md.h. Le altre patch non modificano le unità citate.",
+    "ricetta_sha256": {
+      "kernel/candidate-191/build.sh": "eb8e19d6ea5b954fbc3770688619ae40a2b1a71084ac1ae8f42ff534d14fe856",
+      "kernel/patches/6.12/series": "3e3dcfb6b6b03493262bad90c8be5c99521d0f090da9b0f212345c8b5ac01197",
+      "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
+      "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28"
+    },
+    "config": {
+      "CONFIG_PREEMPT_NONE": "y",
+      "CONFIG_HZ": "100",
+      "CONFIG_IRQ_FORCED_THREADING": "y",
+      "CONFIG_IRQ_TIME_ACCOUNTING": "n",
+      "CONFIG_CGROUPS": "n",
+      "CONFIG_BLK_WBT": "n",
+      "CONFIG_MQ_IOSCHED_DEADLINE": "y",
+      "CONFIG_MQ_IOSCHED_KYBER": "y",
+      "CONFIG_IOSCHED_BFQ": "n",
+      "CONFIG_BLK_DEV_MD": "m",
+      "CONFIG_MD_RAID1": "m",
+      "CONFIG_JBD2": "m",
+      "CONFIG_EXT4_FS": "m",
+      "CONFIG_CRYPTO_DEV_MARVELL_CESA": "m"
+    },
+    "build_sha256": {
+      ".config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+      "vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+      "System.map": "eec9d87e93af4268b3de9d99c5dd0d35a087eb15f113ac26f634cf2f3fafb2ae"
+    },
+    "p1_sha256": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+    "moduli_sha256": {
+      "drivers/crypto/marvell/cesa/marvell-cesa.ko": "5c4a931254fae006e299d8be4d3b80ecda5a0ff69365400138148fa56cc40ca5",
+      "drivers/md/raid1.ko": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073",
+      "drivers/md/md-mod.ko": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "fs/ext4/ext4.ko": "bb83c1c65ca43caaa930206fa53558539f88d9eb3cc4db311fcdf47e1a9c1672",
+      "fs/jbd2/jbd2.ko": "d6249170cee5811c4c26016e8953b6deabe6a35e2e082acc19d30997ce9aa237"
+    },
+    "confronto": "I cinque moduli installati dalla build coincidono con i byte estratti dalla p1 archiviata. Le note del kernel e le sezioni .note.gnu.build-id di md-mod e raid1 coincidono con i digest del preflight."
+  },
+  "osservato": {
+    "fonte": "preflight-04.json, estratto da archivio privato di B",
+    "sha256": "2ef3fb3d792bce6adcc2dac681ea08afd9b8ef075a78739431d75ba6ed5d762b",
+    "acquisitore_sha256": "b518924b2ce62bccb8ba403d12a0f967c11e363aeb27537b6a90baad9af949e6",
+    "valori": {
+      "notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+      "md_note": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+      "raid1_note": "adc0974d95db17f59903122c0f5aed2d2328762b9f1d8af08cfe4dbe2bd6fb82",
+      "member0_scheduler": "mq-deadline",
+      "member1_scheduler": "mq-deadline",
+      "sync_action": "idle",
+      "ionice": "unavailable"
+    },
+    "worker": {
+      "name": "md0_raid1",
+      "policy": 0,
+      "nice": 0
+    },
+    "limite": "Array inattivo. Policy 0 indica SCHED_OTHER. ionice indisponibile nel rilievo. Nessun rilievo diretto di priorità I/O, fusioni o attività del check. Mancano i valori CPU del produttore MD, IRQ CESA, journal, writeback e ksoftirqd in questo estratto."
+  },
+  "percorsi": [
+    {
+      "id": "cesa",
+      "oggetto": "IRQ CESA e priorità CPU",
+      "sorgente": "mv_cesa_probe richiede esplicitamente IRQF_ONESHOT con gestore primario NULL e thread mv_cesa_int. Su IRQ ordinario non annidato, il primario predefinito sveglia il thread. irq_thread chiama sched_set_fifo(current) prima di gestire le richieste. La priorità richiesta è MAX_RT_PRIO/2 = 50. Il suggerimento di affinità è indipendente. Il percorso esplicito funziona anche senza il parametro threadirqs.",
+      "riscontro_binario": "marvell-cesa.ko contiene R_ARM_CALL devm_request_threaded_irq. Nel vmlinux ARM irq_thread chiama sched_set_fifo, che passa policy 1 e priorità 50 a sched_setscheduler_nocheck.",
+      "limiti": "Richiesta di configurazione iniziale. Il codice segnala un eventuale fallimento. Mancano letture di policy e rt_priority del TID CESA. Non estendere FIFO a hard IRQ, DMA, softirq o produttori delle richieste.",
+      "riferimenti": [
+        "drivers/crypto/marvell/cesa/cesa.c:119-154,544-554",
+        "kernel/irq/devres.c:52-70",
+        "kernel/irq/manage.c:29-36,1037-1040,1215-1221,1306-1321,1375-1386,1465-1476,1566-1571,2199-2210",
+        "kernel/sched/syscalls.c:862-877",
+        "include/linux/sched/prio.h:16"
+      ]
+    },
+    {
+      "id": "ioprio",
+      "oggetto": "Priorità del task e del bio",
+      "sorgente": "ioprio_get(IOPRIO_WHO_PROCESS,TID) restituisce il valore grezzo. Zero significa NONE. Se il bio ha classe NONE, submit_bio applica bio_set_ioprio prima di submit_bio_noacct. Prevale una classe esplicita del task corrente. Altrimenti SCHED_IDLE dà IDLE, RT o DL dà RT, gli altri BE. Livello implicito intero (nice+20)/5. Con policy normale e nice 0 si ottiene BE4, valore 16388.",
+      "riscontro_binario": "In submit_bio il codice ARM scrive un halfword all'offset 14 del bio prima della consegna. CONFIG_CGROUPS risulta disattivato.",
+      "limiti": "Serve identificare il task che invoca submit_bio. Il valore grezzo da solo non descrive la priorità effettiva di ogni richiesta. Un errore di lettura non equivale a zero.",
+      "riferimenti": [
+        "block/ioprio.c:156-175,184-201",
+        "include/linux/ioprio.h:28-45,57-82",
+        "include/uapi/linux/ioprio.h:11-18,29-32,73-77,113-123",
+        "block/blk-core.c:771-910"
+      ]
+    },
+    {
+      "id": "raid1-normal",
+      "oggetto": "RAID1 ordinario",
+      "sorgente": "I cloni MD e quelli RAID1 ordinari mantengono bi_ioprio del bio di origine. Nel percorso di lettura il clone passa a submit_bio_noacct. Anche la scrittura ordinaria clona il bio in ingresso.",
+      "riscontro_binario": "In bio_alloc_clone il campo a +14 viene letto e copiato con ldrh e strh. raid1_read_request richiama bio_alloc_clone e submit_bio_noacct.",
+      "limiti": "Vale per i percorsi ordinari identificati. Gestione degli errori, write-behind e ritentativi possono avere altri produttori.",
+      "riferimenti": [
+        "drivers/md/md.c:8974-8997",
+        "drivers/md/raid1.c:1414-1427,1636-1654",
+        "block/bio.c:825-836,859-880"
+      ]
+    },
+    {
+      "id": "raid1-check",
+      "oggetto": "Check RAID1 sano esplicito",
+      "sorgente": "ACTION_CHECK usa REQUESTED e CHECK. Il percorso di sync azzera i bio riutilizzati con bio_reset, marca R1BIO_IsSync, prepara letture su tutti i membri leggibili, contabilizza i settori con md_sync_acct_bio e usa submit_bio_noacct direttamente. bi_ioprio resta NONE (0) all'ingresso del livello a blocchi. Manca il passaggio per bio_set_ioprio. Cambiare ionice al produttore o al worker non assegna direttamente la classe alle letture di questo percorso.",
+      "riscontro_binario": "bio_reset azzera 58 byte, incluso bi_ioprio a +14. raid1_sync_request richiama bio_reset e ha due siti di chiamata submit_bio_noacct. Il ramo REQUESTED è quello del confronto dei membri.",
+      "limiti": "Conclusione di codice per le letture del check sano. R1BIO_IsSync identifica lavoro di sincronizzazione. Per riconoscere il check occorre anche l'azione MD. Restano separati metadata, errori, riparazioni e recovery.",
+      "riferimenti": [
+        "drivers/md/md.c:4942-4951,5140-5146",
+        "drivers/md/raid1.c:2756-2770,2862-2876,2917-2938,3053-3066",
+        "drivers/md/md.h:698-701",
+        "include/linux/bio.h:491-498",
+        "block/bio.c:300-309",
+        "include/linux/blk_types.h:221,261-280",
+        "block/blk-core.c:771-910"
+      ]
+    },
+    {
+      "id": "mq-deadline",
+      "oggetto": "Classi di dispatch e fusioni sui membri",
+      "sorgente": "NONE e BE entrano nella stessa classe BE. Dopo la lista di dispatch e il trattamento delle richieste invecchiate, ordine RT, BE, IDLE. prio_aging_expire predefinito 10×HZ è configurabile. Il livello BE non crea code di priorità distinte. Per unire richiesta e bio oppure due richieste, con i bio presenti viene confrontato l'intero bi_ioprio, inclusi livello e hint. NONE e BE4, oppure BE3 e BE4, possono condividere la classe di dispatch ma falliscono il controllo di uguaglianza per la fusione.",
+      "riscontro_binario": "Tabella ioprio_class_to_prio nel vmlinux ARM per NONE, RT, BE, IDLE rispettivamente 1, 0, 1, 2.",
+      "limiti": "Stessa priorità è condizione necessaria e insufficiente per la fusione. Nessuna misura di opportunità perdute, effetto su banda o valore effettivo del parametro di aging. Le richieste ai diversi membri non si fondono fra loro.",
+      "riferimenti": [
+        "include/linux/blk-mq.h:220-225",
+        "block/blk-mq.c:2959-2967,3109",
+        "block/mq-deadline.c:33-53,107-127,425-446,457-486,610-637,666-679",
+        "block/blk-merge.c:868-886,1015-1021"
+      ]
+    },
+    {
+      "id": "md",
+      "oggetto": "Produttore, worker e limite MD",
+      "sorgente": "I kthread partono con policy SCHED_NORMAL. mddev->sync_thread produce il lavoro di sincronizzazione. mddev->thread esegue raid1d anche per lavoro ordinario, completamenti e ritentativi. Il commento storico su RR non corrisponde a un'impostazione nello sviluppo corrente. Nel check ARM RAID1 la patch 0009 usa recovery_active di 4×128 settori come soglia prima del controllo di contesa I/O. La sospensione di 500 ms sopra speed_max è distinta.",
+      "riscontro_binario": "md-mod.ko e raid1.ko non importano setter dello scheduler. Nel preflight si osserva il worker in policy 0.",
+      "limiti": "Il nome md0_resync non basta per individuare l'azione. Separare il limite di velocità, la soglia per valutare la contesa e la profondità hardware. Un campione del worker non misura il produttore.",
+      "riferimenti": [
+        "kernel/kthread.c:365-371,488-492",
+        "drivers/md/md.c:8122-8168,8190-8208,8770-8808,9436-9455,9800-9804",
+        "drivers/md/raid1.c:2675-2738,3198,3302"
+      ]
+    },
+    {
+      "id": "journal",
+      "oggetto": "Journal ext4 e JBD2",
+      "sorgente": "ext4 richiede esplicitamente BE3 per il task del journal per impostazione iniziale. journal_ioprio permette livelli BE da 0 a 7. Al remount si considera il valore già presente se disponibile.",
+      "riscontro_binario": "Il codice ARM ext4 in ext4_fill_super e ext4_reconfigure richiama set_task_ioprio.",
+      "limiti": "È priorità I/O. Manca la verifica del valore effettivo del thread e dei bio interessati. BE3 non ottiene una classe di dispatch distinta da BE4 su mq-deadline.",
+      "riferimenti": [
+        "fs/jbd2/journal.c:261",
+        "fs/ext4/super.c:1845,2344-2353,4967,5240-5241,6509-6512,6578"
+      ]
+    },
+    {
+      "id": "writeback",
+      "oggetto": "Scritture differite",
+      "sorgente": "bdi_wq usa WQ_MEM_RECLAIM, WQ_UNBOUND e WQ_SYSFS senza WQ_HIGHPRI. I worker condivisi ricevono il nice del pool, inizialmente 0 per il pool ordinario. Il rescuer per la pressione di memoria usa MIN_NICE, pari a −20. ext4 può sottoporre i bio nel contesto di writeback.",
+      "riscontro_binario": null,
+      "limiti": "Il task che ha sporcato le pagine e il task che invia il bio possono essere diversi. Il rescuer è un percorso particolare. Mancano campioni del pool e attribuzione per lavoro.",
+      "riferimenti": [
+        "mm/backing-dev.c:494-496,539",
+        "fs/fs-writeback.c:2384-2416",
+        "kernel/workqueue.c:126-127,2843,3503,5522,7791,7860-7868",
+        "include/linux/sched/prio.h:6",
+        "fs/ext4/page-io.c:389"
+      ]
+    },
+    {
+      "id": "softirq",
+      "oggetto": "Softirq e ksoftirqd",
+      "sorgente": "Sul kernel non RT le softirq possono essere eseguite nel contesto corrente o differite a ksoftirqd/0, kthread smpboot ordinario. La logica di riavvio controlla need_resched, MAX_SOFTIRQ_RESTART pari a 10 e msecs_to_jiffies(2), che con HZ=100 vale un tick.",
+      "riscontro_binario": null,
+      "limiti": "Un tick nominale è 10 ms. La fase del tick e il completamento del lotto impediscono di inferire un limite esatto di 2 ms. CONFIG_IRQ_TIME_ACCOUNTING è disattivato. I contatori IRQ e softirq e il tempo del solo ksoftirqd non danno una misura completa della CPU per richiesta.",
+      "riferimenti": [
+        "kernel/softirq.c:444-464,500-501,535-544,595-604,944-957,992-1007",
+        "kernel/smpboot.c:184",
+        "kernel/kthread.c:365-371,488-492"
+      ]
+    }
+  ],
+  "indicazioni": [
+    "Rilevare separatamente per TID nice, rt_priority e policy nei campi 19, 40 e 41 di /proc/TID/stat. Distinguere il valore grezzo di ioprio_get dal valore assegnato al bio.",
+    "Associare ogni lettura al produttore, alla fase MD e al membro. Prima di attribuire costi alle fusioni servono richieste contigue eleggibili, priorità esatte ed esito del tentativo.",
+    "Nessuna variazione di priorità proposta. SCHED-01 rimane differita."
+  ],
+  "riproduzione": "Controllare le impronte delle unità dopo le patch, objdump -dr su vmlinux e moduli ARM, nm -u per gli import e objdump -h per isolare i byte delle note. Il confronto con la p1 e il preflight richiede gli archivi privati.",
+  "sorgenti_sha256": {
+    "block/bio.c": "7e8790371f286589f992af217ce4f91e0c3b667b1bb0e5e83f91792816673e58",
+    "block/blk-core.c": "4d648edbb0913f9812855b91e22da4618373a35ab93ab875dcdb600de94ca831",
+    "block/blk-merge.c": "e028f4f1ac4a3593c62143c634515d9cf34bdf45cb13ebce6c34e9795bf6e1d0",
+    "block/blk-mq.c": "a2c2b71074149ba58d06ef3cca974350b2270b426ecc847885ee2bc4cbce6b0e",
+    "block/ioprio.c": "e0d1c86213a444ff74f6056839aefb83a3f46ecc63fe04551ac5e71b74bb944f",
+    "block/mq-deadline.c": "694bc5f6df78ce1a4d4e9bd03a0b534cfe14e67a6ee77a775432e86c8e238d6d",
+    "drivers/crypto/marvell/cesa/cesa.c": "733f2b1a1f7eb98873061cfb9eb000dc59d7e5e5871ee02c18f095555ede09ab",
+    "drivers/md/md.c": "a35c725362a78ab10d8df88ec8b8823107c49895931f9a8905f97bde1112ced1",
+    "drivers/md/md.h": "565409d156dd35bc098cc9090e8728c0e56633c9507b5e5f20d2c059a75c4dab",
+    "drivers/md/raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+    "fs/ext4/page-io.c": "30915380d9de79303aec0e73fe7c90d34a0ecf5cbe61a695fbfad16745a3e1d2",
+    "fs/ext4/super.c": "c82a25b8302ced7b945aba852e389e6cb825fedcf7308206cb1cadb487f6b093",
+    "fs/fs-writeback.c": "a44f0a0dc1c41c8dd67e1425a6665da4e1cea2be88319f5362aa4a45ca94101d",
+    "fs/jbd2/commit.c": "f78d55354a7634982cd8a8dfba21b973164d4385f7832a4c47566b55a5d3135b",
+    "fs/jbd2/journal.c": "ae57664980050d9b0986c0efeb8d592a304212d6bf515502258f78e042350b41",
+    "include/linux/bio.h": "5296eb60fc35103b73448dca4b64e43598e21f5508a8f2b3dc81068f502b93cc",
+    "include/linux/blk-mq.h": "f84ddcdd541826448b4dcbdbf2759c1472f5e6d40e7afea9e160f9fa3f3a1a26",
+    "include/linux/blk_types.h": "72e509c7fd40c41d7e50a75f38b2fd73b22ce791e29c1a6e652393af178b2231",
+    "include/linux/ioprio.h": "6c2e7b2a57af782db5d7a0a089df894e4fd4ba62e3d515a17977c187add94a15",
+    "include/linux/sched/prio.h": "6799482082e27f9bdb43ccd037c5a6a49c406af836dc05a1f5e8c160e2880870",
+    "include/uapi/linux/ioprio.h": "b9fbd261e2893ae568f08414300cfd8f9b1cfcd7fd83c706c81b2b0eaeda61c6",
+    "kernel/fork.c": "94292995cacc4591275e4bc10b8776d8330fb7686168b9bacc402e542f14538f",
+    "kernel/irq/devres.c": "fb75fdd63d44cd3a71edfcc437b8857424d3df40a4c593ed6d782c68cc31fae1",
+    "kernel/irq/handle.c": "0702b6b1e1777ab17990d982d899bbca5dafbbc636d6d525c420b4cfcb2d5140",
+    "kernel/irq/manage.c": "3f2e605e9a88cb75ea90cc2488b5cf9b0b477f278c8fba16f4a8b78051bca446",
+    "kernel/kthread.c": "1b2d9794c6a3f5c4eb1b1f9e1e3b01bd0bf98de4d5ee67fe24efd4aa749e662f",
+    "kernel/sched/syscalls.c": "4bc5190ce30b99643591e05b9f043f7d4e17e27765cbd33e2a52e5573e1a16fd",
+    "kernel/smpboot.c": "b03221bec92a2620b00bcf9234ed08c7a3aaca11242e4324f125177e0c10f2f4",
+    "kernel/softirq.c": "ba8d63269eff1da0be6e29f26dc05d7536a47666fa379673e99dddd4c7f83f64",
+    "kernel/workqueue.c": "ef9fca07578b618f975cbfdac1f1b584980a394e8622a88fd869e4ddb6105a54",
+    "mm/backing-dev.c": "3839e02eeda5632fbea6fca0e1c5374a5d5e575d1ff40ccadde1e01400129d88"
+  }
+}
