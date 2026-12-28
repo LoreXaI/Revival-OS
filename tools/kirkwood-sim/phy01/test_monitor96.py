@@ -135,3 +135,27 @@ class Plateau(unittest.TestCase):
         after[0]["cpu"][0]=0
         with self.assertRaises(ValueError):
             screen(before,solo,after)
+
+
+class Increments(unittest.TestCase):
+    def test_logical_vs_physical(self):
+        from .plateau import timeline
+        data = fixture()
+        for i, row in enumerate(data):
+            row["eth0_net_dev"] = [100*i] + [0]*7 + [300*i] + [0]*7
+        first, last = timeline(data)
+        self.assertEqual(first["network_bytes"], [100, 300])
+        self.assertEqual(first["start_s"], 0)
+        self.assertEqual(last["end_s"], 20)
+        self.assertEqual(last["logical_MiB_s"], 1)
+        self.assertEqual(last["kernel_endpoint_KiB_s"], 2048)
+        self.assertEqual(first["members"][0]["read_sectors"], 20500)
+        data[1]["eth0_net_dev"][0] = 900
+        with self.assertRaises(ValueError):
+            timeline(data)
+
+    def test_zero_progress_in_one_interval(self):
+        from .plateau import timeline
+        data = fixture()
+        data[1]["done_kib"] = 0
+        self.assertEqual([x["logical_MiB_s"] for x in timeline(data)], [0,2])

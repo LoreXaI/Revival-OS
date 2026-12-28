@@ -6,7 +6,7 @@ import json
 from hashlib import sha256
 from pathlib import Path
 from .monitor96 import require
-from .plateau import epoch, screen
+from .plateau import epoch, screen, timeline
 from .transfer import read
 
 MILESTONES = "ARMED GO ACK READY STOP CANCEL RELEASE FINAL".split()
@@ -187,6 +187,7 @@ def replay(folder,pin,gate):
         require(all(r["boot_sha256"]==plan["identity"] for r in rows),"boot")
         stacks.append(rows)
     report=screen(*stacks)
+    report["intervals"]=timeline(stacks[1])
     report.update(manifest_sha256=pin,verified_files=len(files),gate_sha256=gate,
                   elapsed_from_armed_ms=events,runner_eligible=status["timing_eligible"],
                   no_writes=all(not disk["write_sectors"] and not disk["write_ios"]

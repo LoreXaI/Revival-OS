@@ -96,3 +96,26 @@ def reduce_window_identity(a,b):
     if a.get("eth0_net_dev") and b.get("eth0_net_dev"):
         for x,y in zip(a["eth0_net_dev"],b["eth0_net_dev"], strict=True):
             sub(x,y)
+
+
+def timeline(samples):
+    """Diagnostic increments inside one already admitted epoch. No cropping or fit."""
+    total = reduce_window(samples)
+    base = samples[0]["uptime"]
+    segments = []
+    for a, b in zip(samples, samples[1:]):
+        pair = reduce_window([a, b])
+        row = dict(start_s=round(a["uptime"]-base, 3), end_s=round(b["uptime"]-base, 3),
+                   progress_KiB=pair.get("progress_KiB"), logical_MiB_s=pair["mdstat_MiB_s"],
+                   kernel_endpoint_KiB_s=b["sync_speed"], busy_pct=pair["busy_pct"],
+                   iowait_pct=pair["iowait_pct"], cpu_ticks=pair["cpu_ticks"],
+                   array_sectors=pair["array"]["read_sectors"],
+                   members=[{key: disk[key] for key in ("read_ios","read_sectors","mean_queue","read_ms_per_io")}
+                            for disk in pair["members"]])
+        row["available_KiB"] = b.get("mem_available_kib")
+        if "eth0_net_dev" in a and "eth0_net_dev" in b:
+            row["network_bytes"] = [sub(a["eth0_net_dev"][i], b["eth0_net_dev"][i]) for i in (0, 8)]
+        segments.append(row)
+    if total["action"] == "check":
+        require(sum(x["progress_KiB"] for x in segments) == total["progress_KiB"], "progress")
+    return segments
