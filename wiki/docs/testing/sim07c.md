@@ -1,5 +1,7 @@
 # SIM-07C · Dove si interrompe la consegna TCP?
 
+Il [confronto PHY-01 sulla 96](phy01.md#quali-componenti-del-simulatore-vanno-rivisti) verifica entrambi i versi e misura gli accumuli sul ricevitore.
+
 **In TX abbiamo riprodotto sia la perdita in una coda condivisa sia una ritrasmissione con l'originale ancora in viaggio. Il primo riempimento del buco distingue le due emissioni solo quando possiamo seguirle dal mittente.** Sul NAS la READ 47 favorisce l'ipotesi di una nuova emissione. Rimane aperto dove sia finito l'originale. Le 526 repliche di B2 appartengono a un altro GET. In RX la coda da 376 B compare anche sul cavo diretto e senza Marvell.
 
 Ricerca del 28 dicembre 2026 su `experimental/kirkwood-sim`, Metodo 1.1 di main 6e61704. Prosegue [l'indagine c18f8df](ritrasmissioni.md), [ETH-06](eth06.md), [F6](eth06-f6.md) e [SIM-07B](sim07.md). C coordina il laboratorio virtuale con verifiche indipendenti di TCP, Samba e contesa. B conserva l'esclusiva sul banco. Nessun accesso al NAS o al router, nessuna modifica alla candidata 96, nessuna nuova qualificazione sul silicio. Le direzioni RX e TX sono viste dal NAS. Nei guest si scambiano i ruoli delle due estremità identiche.

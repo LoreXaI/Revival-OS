@@ -1,6 +1,6 @@
 # Collaudi
 
-**[PHY-01 · Riscontro fisico](phy01.md)** · [Misure per una sessione diagnostica separata](phy01-sonde.md).
+**[PHY-01 · Riscontro fisico](phy01.md)** · [Misure per una sessione diagnostica separata](phy01-sonde.md) · [Trasferimento dei modelli sulla 96](phy01.md#quali-componenti-del-simulatore-vanno-rivisti).
 
 **[Replay TCP · Dove cade la pausa?](tcp-replay.md)** · Classificazione delle ritrasmissioni e previsione della prima scrittura.
 

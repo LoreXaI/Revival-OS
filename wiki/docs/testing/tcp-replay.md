@@ -1,5 +1,7 @@
 # Replay TCP · Dove cade la pausa?
 
+La [verifica sulla 96](phy01.md#quali-componenti-del-simulatore-vanno-rivisti) include una mappa separata per il diverso addebito delle teste TCP.
+
 **La chiusura HTTP a zero byte è riproducibile nel guest. Le tre pause SMB di durata simile avvengono durante il GET.** Dopo quelle pause il client riceve ancora 7, 23 o 28 MiB. La chiusura finale non può spiegarle direttamente. L'origine fisica di B2 rimane aperta.
 
 28 dicembre 2026 · Analisi retrospettiva sul ramo experimental/kirkwood-sim, base c692295, [codice 275b1c6](https://github.com/LoreXaI/Revival-OS/tree/275b1c6bef03c964db1e02f6793b601cbf90885e/tools/kirkwood-sim/tcp_replay). Metodo 1.1 di main 6e61704. Solo archivi, con letture indipendenti di TCP, Samba e contesa. Nessuna nuova prova fisica o virtuale. L'autotuning Linux resta il riferimento. Nessuna modifica alla candidata 96 o alle impostazioni dei servizi.

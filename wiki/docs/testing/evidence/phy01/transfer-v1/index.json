@@ -1,0 +1,120 @@
+{
+  "boot_clusters": 1,
+  "fit_allowed": false,
+  "new_models_role": "history",
+  "original_role": "validation",
+  "schema": "transfer96-index-1",
+  "totals": {
+    "MiB": 422,
+    "nas_retrans": 0,
+    "pc_repeat_B": 567,
+    "pc_retrans": 5
+  },
+  "veto": {
+    "phase": "window",
+    "seal": "f220193250b0c30f167bd50b6eb0daf2dc1a268603ae716ef5ecf6340fc6ea09",
+    "slot": "a2"
+  },
+  "windows": [
+    {
+      "MiB": 32,
+      "id": "phy01-tx-off-01-ryzen",
+      "index": 0,
+      "nas_retrans": 0,
+      "pc_repeat_B": 0,
+      "pc_retrans": 0,
+      "sha256": "15fb1253e6dd7297b17434653bd9d563210347097000e743ddbef93630c968e1",
+      "source": "off01"
+    },
+    {
+      "MiB": 32,
+      "id": "phy01-tx-off-01-i3",
+      "index": 1,
+      "nas_retrans": 0,
+      "pc_repeat_B": 0,
+      "pc_retrans": 0,
+      "sha256": "6f59d489132f636bb99291c0d55ee4ae03fe6b93ae363464878558c8df085387",
+      "source": "off01"
+    },
+    {
+      "MiB": 32,
+      "id": "phy01-tx-off-02-i3",
+      "index": 0,
+      "nas_retrans": 0,
+      "pc_repeat_B": 0,
+      "pc_retrans": 0,
+      "sha256": "b27bf13c3fda23f445795f14451b301563c4544170d909242f2368b00bac83f7",
+      "source": "off02"
+    },
+    {
+      "MiB": 32,
+      "id": "phy01-tx-off-02-ryzen",
+      "index": 1,
+      "nas_retrans": 0,
+      "pc_repeat_B": 0,
+      "pc_retrans": 0,
+      "sha256": "395053700acaa223c45cce887dae8d096b21fc15e1b42555052f751c1e3f534a",
+      "source": "off02"
+    },
+    {
+      "MiB": 49,
+      "id": "a8",
+      "index": 0,
+      "nas_retrans": 0,
+      "pc_repeat_B": 0,
+      "pc_retrans": 0,
+      "sha256": "33d0ab18a87794826d85ba7a27a3d05b517107a7263665c481082c739bb55b58",
+      "source": "smb"
+    },
+    {
+      "MiB": 49,
+      "id": "b1",
+      "index": 1,
+      "nas_retrans": 0,
+      "pc_repeat_B": 113,
+      "pc_retrans": 1,
+      "sha256": "757bbe5d167a085fe0382b01c597b1a7776caa175fa627c5636921796e45e76b",
+      "source": "smb"
+    },
+    {
+      "MiB": 49,
+      "id": "b2",
+      "index": 2,
+      "nas_retrans": 0,
+      "pc_repeat_B": 0,
+      "pc_retrans": 0,
+      "sha256": "23d4b6b1c92ed80262b65ecc4eb40f4a554a40a4e7faff48d19c5474e256746b",
+      "source": "smb"
+    },
+    {
+      "MiB": 49,
+      "id": "off-before",
+      "index": 0,
+      "nas_retrans": 0,
+      "pc_repeat_B": 201,
+      "pc_retrans": 2,
+      "sha256": "2fd8ae5cb88cbfddb51dbaf7712ecaea1cdd6dce53a6c5ed564441e93e66edbc",
+      "source": "igb"
+    },
+    {
+      "MiB": 49,
+      "id": "on",
+      "index": 1,
+      "nas_retrans": 0,
+      "pc_repeat_B": 0,
+      "pc_retrans": 0,
+      "sha256": "deb3003f02557bfd843ab9ad780a32eb52b5de4a42dca189513a84b6cc999992",
+      "source": "igb"
+    },
+    {
+      "MiB": 49,
+      "id": "off-after",
+      "index": 2,
+      "nas_retrans": 0,
+      "pc_repeat_B": 253,
+      "pc_retrans": 2,
+      "sha256": "12c37859a835ef8eaec5a4e78b7b4358032fbc3b9e8ca6d2dc7a9a5f3c5fc99c",
+      "source": "igb"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 **28 dicembre 2026 · 1.91 sperimentale, kernel 96 · Turno RAM chiuso.** La cadenza prevista degli ACK ricompare sul Ryzen in un GET cifrato. A pari flusso TX da RAM, l'i3 restituisce meno segmenti TCP del Ryzen e sul NAS si osservano meno interrupt. Cambiando ordine, il segno della differenza di CPU globale si inverte. Nella prima coppia SMB la READ da 1 MiB riduce la pausa massima dell'83% e la banda del 5,09%. Il confronto inverso è incompleto. Nessuna decisione sul driver o sul limite ordinario di Samba. Per le misure interne vedere il [gruppo diagnostico differito](phy01-sonde.md).
 
+**Conteggio nei due versi.** Nelle dieci finestre ammesse il NAS registra zero ritrasmissioni. Il PC ne registra cinque per 567 B con cinque DSACK in tre GET. Il [confronto col simulatore](#quali-componenti-del-simulatore-vanno-rivisti) distingue il caso ordinario dagli accumuli sul ricevitore.
+
 ## Che cosa è stato recuperato?
 
 L'[inventario condiviso](evidence/phy01/v1/inventory.json) contiene 60 domande, con origine, stato iniziale, prova discriminante, prerequisiti, priorità e destinazione. Integra i [38 obiettivi ETH-06](evidence/eth06/close-95-v1/obiettivi.csv). Le voci provenienti da campagne diverse possono riferirsi alla stessa misura. P0 identifica i confronti prioritari e le precondizioni, P1 gli approfondimenti condizionati all'esito, P2 i vincoli storici e le estensioni differibili.
@@ -141,3 +143,77 @@ Rimangono separati il limite ordinario SMB, il caso Windows da 4 GB, Linux da 4.
 **Rientro congiunto.** Dieci finestre ammesse, quattro TCP, tre comparative SMB e tre di osservazione. Due tentativi fermati prima del GET e un GET esposto escluso. Sono 422 MiB utili ammessi. Il turno non ha richiesto interventi sui servizi o su NOR. Nell'ultima terna 153 artefatti verificati, sonda rimossa, processi raccolti, listener ritirati, impostazioni invariate, RAID1 inattivo e dischi in standby. Payload sintetico dell'esclusione ritirato dopo verifica. B ha revocato le tre credenziali temporanee di laboratorio e preservato le chiavi precedenti. Nessuna misura successiva è implicita nel riscontro finale.
 
 **Priorità ancora sulla 96.** Per il check serve una finestra di manutenzione autorizzata o il custode autonomo. Per il lettore MEM-04 serve un file sintetico controllato con residenza iniziale verificabile. Per la convergenza occorrono due sorgenti indipendenti, avvio simultaneo e sfalsato, un'uscita diversa e un riferimento di carico locale del ricevitore. Nei precedenti confronti con più flussi sul medesimo destinatario anche il mittente era comune. Il caso SMB ordinario, la tenuta lunga e la verifica delle scritture dipendono dalla copertura della guardia e dai client. Queste dipendenze restano distinte dal [gruppo delle sonde](phy01-sonde.md).
+
+## Quali componenti del simulatore vanno rivisti?
+
+**Conservare il profilo attivo.** Il confronto successivo al turno 56830bc identifica tre limiti del simulatore. Il destinatario cambia i ritorni TCP, il servizio software può accumulare molto più di 16 frame e il costo medio per MiB nasconde differenze per richiesta. Abbiamo esteso il laboratorio per variare questi fattori separatamente. La 96 provata è quella di c2d0cab. Nessun nuovo accesso fisico.
+
+[Indice delle dieci finestre](evidence/phy01/transfer-v1/index.json) · [Dati aggiuntivi](evidence/phy01/transfer-v1/extract.json) · [Confronti e simulazioni](evidence/phy01/transfer-v1/report.json) · [Manifesto](evidence/phy01/transfer-v1/manifest.json) · [Impronte](evidence/phy01/transfer-v1/SHA256SUMS.txt) · [Codice e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/d5d1c655239286b2e9568902bde70b8aec74b07e/tools/kirkwood-sim/transfer96)
+
+I dieci record coprono **422 MiB su un solo avvio**. Le finestre rimangono validazione per le previsioni originali e diventano storico per le ipotesi formulate dopo il turno. Sono escluse dalla taratura. I due tentativi senza GET e il veto A2 non alimentano le stime. Gli allegati v1–v3 rimangono immutati. Per riprodurre da tools/kirkwood-sim eseguire `python3 -B -m transfer96` e `python3 -B -m unittest transfer96.test_transfer`. La verifica aggiuntiva con `--archive` richiede il deposito privato originale di B.
+
+### Quali dati ritrasmette il PC?
+
+Nei sei GET i contatori TCP sono letti sul socket fisico del proxy. Il confronto con i file originali conferma l'assenza di ritrasmissioni del NAS. Nel verso PC → NAS tre socket mostrano un incremento, tutti con zero RTO.
+
+| GET | Segmenti ripetuti | Byte | DSACK | Lunghezze compatibili sotto l'ipotesi dei tre segmenti |
+| --- | ---: | ---: | ---: | --- |
+| B1 | 1 | 113 | 1 | 113 |
+| OFF prima | 2 | 201 | 2 | 88 + 113 |
+| OFF dopo | 2 | 253 | 2 | 113 + 140 |
+
+Nel GET strumentato del 94 e in quello del 96, la traccia del PC conferma esattamente **156 segmenti originali**. Ciascuno dei 52 messaggi si presenta come 4 B, 52 B e corpo. Il proxy vede corpi da 140 e 105 B prima del GET, 49 da 113 B durante il GET e uno da 88 B dopo. Totale 8.782 B. Nel 94 si vede anche una replica da 113 B, nel 96 ON nessuna. A 8 MiB si contano sette richieste e 1.684 B complessivi.
+
+Le tre righe positive della 96 sono senza cattura. Le scomposizioni sono uniche come insiemi di lunghezze **solo** assumendo repliche intere con la stessa segmentazione. Se l'ipotesi regge, almeno una replica riguarda un messaggio originato dopo il GET. I contatori da soli non datano le repliche, non dimostrano una TLP e non le collegano alla pausa più lunga. Il filtro aritmetico richiede sia la somma dei byte sia il numero di segmenti originali. Delle 21 finestre storiche con proxy del [replay TCP](tcp-replay.md), 17 rispettano entrambi i vincoli. Le 12 positive fra queste danno una soluzione unica. Quattro finestre falliscono il controllo, incluso il caso da sette repliche e 1.180 B. Sono controlli di forma con sovrapposizioni e diagnostiche, senza valore di frequenza.
+
+### Che cosa manca al modello del ricevitore?
+
+Il [modello G13](sim07c-meccanismi.md) riproduce la cadenza ordinaria. Durante i gruppi da 16 con ACK esatto, la mediana fra ultimo evento pre-GRO e uscita software dell'ACK sul PC vale 18,025 µs nel 94 e 17,760 µs nel 96. G13 emette subito dopo il servizio e simula separatamente il ritorno. Il modello regolare dà 28 gruppi interni da 16 e 18 da 15 per risposta sintetica. Mancano i gruppi da 14, osservati 222 volte nel GET 94 e 218 nel 96. Nel 96 si contano 204 passaggi 16 → 14 e 199 passaggi 14 → 16, entro la stessa READ.
+
+Per cercare accumuli includiamo anche gli estremi delle READ, mantenendo separato il calcolo congelato del periodo. Tra il primo e l'ultimo timestamp di *n* frame pieni il tempo minimo sul collegamento Gigabit è (*n* − 1) × 12,304 µs. Per lunghezze variabili si sommano le occupazioni dopo il primo frame. Si cerca l'intervallo in cui la differenza rispetto al tempo pre-GRO è massima. Assumiamo un frame per evento, ordine preservato, MSS 1.448 e 90 B aggiuntivi per frame. La READ 47 del 94 ha buchi e viene esclusa da questa sola analisi di sequenza contigua.
+
+| 96 | Eventi della READ | Tempo pre-GRO | Differenza minima di attesa | Frame già ricevuti al primo evento, almeno | Picco prima dell'avanzamento ACK |
+| --- | --- | ---: | ---: | ---: | ---: |
+| READ 3 | 25–86 | 91,381 µs | 659,163 µs | 55 | 62 MSS |
+| READ 23 | 1–70 | 142,181 µs | 706,795 µs | 59 | 70 MSS |
+
+**Nella READ 23 il primo ACK osservato a +167,101 µs copre 65 MSS.** La differenza fra byte contigui già consegnati al pre-GRO e ultimo ACK uscito dal PC raggiunge 101.360 B. La mediana dei massimi per READ è di 16 MSS in entrambi i GET. Solo le due READ indicate superano 32 MSS nella 96. Nel 94 le 48 sequenze continue arrivano a 27 MSS. Il massimo di accumulo della 96 cade in una READ con pausa di 78,55 ms, mentre il massimo applicativo di 90,70 ms cade alla 43. Non si può leggere da queste differenze la cwnd, il numero di descrittori occupati o la latenza del solo driver.
+
+La nuova simulazione separa credito, capacità del ring, primo istante di servizio e ritardo di emissione ACK. Senza perturbazioni concorda con G13 in 16 combinazioni di credito e periodo. Nei 36 casi di sensibilità, con 96 MSS di credito e primo servizio ammesso a 960 µs, il ring da 64 perde la trama 65. Con 128 descrittori il primo gruppo arriva a 83 senza perdita. A 768 µs arriviamo a 66 con entrambi i ring. L'aggiunta di 20 µs prima dell'ACK non cambia il primo gruppo. Questi scenari mostrano come superare il limite del vecchio profilo. Nessuno identifica la configurazione reale del Ryzen o riproduce tutta la sequenza della READ 23.
+
+### Si possono prevedere le IRQ senza conoscere i ritorni della prova?
+
+Il confronto usa quattro finestre TCP da 32 MiB a 4 MiB/s. La percentuale è la media degli errori assoluti divisi per le IRQ osservate. La fascia di ±15% segue la convenzione originale, con denominatore previsto. Il modello alternativo somma ai ritorni TCP storici del destinatario il residuo mediano storico di 1.597,5 IRQ di F1. Gli ingressi precedono la 96, la scelta del confronto è retrospettiva.
+
+| Stima | Ryzen | i3 | Errore medio | Nella fascia |
+| --- | ---: | ---: | ---: | ---: |
+| SIM-07 congelato | 3.584 | 3.584 | 30,90% | 2/4 |
+| Ripetere le sole IRQ di F1 | 3.026 | 2.334 | 8,91% | 3/4 |
+| Ritorni F1, stessa GE0 | 3.224,5 | 2.163,5 | 5,77% | 4/4 |
+| Ritorni 83k, i3 allora diretto su GE1 | 3.376,5 | 2.162,5 | 4,09% | 4/4 |
+| Controllo con profili F1 scambiati | 2.163,5 | 3.224,5 | 38,95% | 0/4 |
+
+**Il totale maschera due errori di segno opposto.** F1 sottostima i ritorni in tutte le finestre, con errore medio del 23,69%. Il residuo sovrastima la parte restante da 80,5 a 178,5 IRQ. La differenza fra pacchetti RX del NAS nell'intervallo della guardia e segmenti ricevuti dal socket vale 92, 100, 179 e 107. Fra guardia e contatore NIC del trasferimento ci sono rispettivamente 57, 65, 67 e 62 pacchetti. Fra NIC e socket restano 35, 35, 112 e 45. Non è il residuo R sul Ryzen. Per qualificare il modello occorre valutare separatamente i due termini su nuovi avvii. Il risultato non dimostra una IRQ per ACK.
+
+### Quanto costa servire più richieste?
+
+La previsione congelata di [SIM-07](sim07.md) sovrastima la durata di A8, B1 e B2 rispettivamente del 5,48%, 1,29% e 1,85%. I sei intervalli di avanzamento 16–32 e 32–48 MiB rientrano nel 15%. Anche l'errore sul cambiamento fra i due intervalli resta entro 100 ms. Il massimo di B1 è sottostimato del 18,56%. Alla prima coppia il rapporto di banda 0,94910 supera il vecchio limite di 0,90 e manca quello PHY-01 di 0,95. Il verdetto bilanciato resta assente.
+
+**La differenza fra taglie è meno accurata della durata assoluta.** Passando da A8 a B1, SIM-07 prevede +46,755 ms e il client misura +202,785 ms. B1 anticipa 38 traguardi su 49, ma arriva più tardi a tutti i sei multipli di 8 MiB. Il ritardo cumulato cresce da 29,760 a 203,056 ms al traguardo dei 48 MiB.
+
+| Tratto sul clock del PC | Variazione B1 − A8 sul GET |
+| --- | ---: |
+| Prima delle presentazioni | +2,014 ms |
+| Presentazione → intestazione al proxy | +183,854 ms |
+| Drenaggio al proxy | +7,593 ms |
+| Fine drenaggio → callback | +7,211 ms |
+| Callback → consegna | +2,002 ms |
+| Ultima consegna → fine GET | +0,112 ms |
+
+Il 90,7% del tempo aggiuntivo precede l'intestazione. Il worker cresce di 120 ms, con +130 ms di sistema e −10 ms utente. Il modello a 38 ms/MiB prevede 1.862 ms per entrambi. Aggiungendo nel motore SIM-07 4 ms di CPU per richiesta, il rapporto di banda scende a 0,9421. Con 4 ms di sola attesa scende a 0,9431. Nel primo caso il worker aggiunge 168 ms fra i due bracci, nel secondo zero. Entrambe le ipotesi peggiorano la previsione delle durate assolute. Prima di stimare un costo fisso servono misure indipendenti di CPU e tempi di attesa per più taglie. La sola banda non distingue i meccanismi.
+
+### Quale calibrazione resta trasferibile?
+
+Per la mappa statica [MEM-04B](mem04b.md) il valore di build 736 B per testa è disponibile separatamente dai 768 B del guest. A MSS 1.448, finestra iniziale 65.160 B, senza credito rilasciato, il primo budget pari che supera lo scalino di 46.336 B passa da 48.642 a 48.546 B. Dopo 16 allocazioni e due suddivisioni, per superare 524.176 B scende da 538.002 a 537.426 B. Serve la verifica del percorso effettivo in S3 prima di trasferire i tempi o la mappa dinamica.
+
+Per SCHED-01 conviene distinguere tasso di ritorno, attività di porta e continuità a byte comuni. Il carico imposto non misura la capacità residua. Non ci sono dati nuovi per tarare RAID, lettura anticipata, convergenza, saturazione o origine della perdita B2. Le nuove funzioni sono facoltative. Il codice precedente riproduce i profili originali. Per accettare una taratura servono dati di sviluppo separati, confronto preregistrato su almeno due sessioni madri indipendenti e una riserva intatta secondo il [protocollo di calibrazione](https://github.com/LoreXaI/Revival-OS/tree/d5d1c655239286b2e9568902bde70b8aec74b07e/tools/kirkwood-sim/qk01/calibration).
