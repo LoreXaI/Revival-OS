@@ -90,3 +90,13 @@ class Bench(unittest.TestCase):
         self.assertEqual(len(data["extensions"]),6)
         self.assertEqual(len(set(x["id"] for x in data["extensions"])),6)
         self.assertTrue(all(x["outcome"] and x["record"] for x in data["extensions"]))
+
+    def test_transport(self):
+        from .native96 import sequence
+        data=dict(query_sha256="b"*64,rc=255,fields={},threads=[],begin_ns=1,end_ns=8000000001)
+        result=sequence([json.dumps(data).encode()])["edges"][0]
+        self.assertTrue(result["no_frame"])
+        self.assertNotIn("action",result)
+        data["rc"]=0
+        with self.assertRaises(ValueError):
+            sequence([json.dumps(data).encode()])

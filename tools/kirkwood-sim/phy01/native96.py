@@ -20,6 +20,10 @@ def digest(data):
 
 def snapshot(rec):
     h = rec["fields"]
+    if not h:
+        require(rec["rc"] != 0 and not rec.get("threads"), "empty success")
+        return dict(query=rec["query_sha256"], rc=rec["rc"], observed=[],
+                    no_frame=True, elapsed_s=round((rec["end_ns"]-rec["begin_ns"])/1e9,3))
     now = float(h["uptime_begin"].split()[0])
     threads = Counter((t["name"],t["nice"],t["policy"],t["rt_priority"])
                       for t in rec.get("threads",[]))
@@ -49,6 +53,10 @@ def sequence(records):
         h = rec["fields"]
         s = snapshot(rec)
         s["sha256"]=digest(raw)
+        if not h:
+            previous=None
+            out.append(s)
+            continue
         if previous is not None:
             require(previous["boot"]==h["boot"] and h["geometry"]==previous["geometry"],"different device")
             if "uptime_end" in previous:
