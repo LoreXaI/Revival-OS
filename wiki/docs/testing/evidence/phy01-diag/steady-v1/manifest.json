@@ -1,0 +1,34 @@
+{
+  "attachments": {
+    "steady.json": "0c70c6819d5869dc36a2f409a8b4265bb48b8767c68f9ef732b63f597fef60e0"
+  },
+  "base": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+  "raw_root": "phy-01-diag-sched",
+  "raw_sha256": {
+    "diag/check.bin": "fab35ab26c3b80d92aeef409f6694fdc720d9df2915816c8c498cf37238fdb80"
+  },
+  "schema": "steady-v1",
+  "sources": {
+    "HANDOFF-B.md": {
+      "commit": "a47e8cf8b23e9fe1b5787843d16cdc8213fff8ee",
+      "path": "kernel/phy01/HANDOFF-B.md",
+      "sha256": "450de269e580f8ab6215d3ed94b3932b37dae23a008e9d845c2ee1231d5a2719"
+    },
+    "reduce.py": {
+      "commit": "a47e8cf8b23e9fe1b5787843d16cdc8213fff8ee",
+      "path": "kernel/phy01/reduce.py",
+      "sha256": "64b0804d58d415b29f77401183de138a5ffcea6075527351b5d16768cbab9f16"
+    },
+    "steady.py": {
+      "commit": "a47e8cf8b23e9fe1b5787843d16cdc8213fff8ee",
+      "path": "kernel/phy01/steady.py",
+      "sha256": "13656f0b3f1037033b9e4a26dc65eb7393f3c0ed7cd0651b2e289a656c90cf5d"
+    },
+    "test_steady.py": {
+      "commit": "a47e8cf8b23e9fe1b5787843d16cdc8213fff8ee",
+      "path": "kernel/phy01/test_steady.py",
+      "sha256": "69254f1c8783f3a98201546db80e9602bd1de69d56b9f8dfe8e1cec6c7769647"
+    }
+  },
+  "target": "DIAG v1 invariant"
+}

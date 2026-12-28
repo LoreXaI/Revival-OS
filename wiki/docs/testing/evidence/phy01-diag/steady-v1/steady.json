@@ -1,0 +1,166 @@
+{
+  "guest_image_sha256": "1a73dbb3394d96055ca1e672210accfeea64388e66f538c229c3311bb5a38e05",
+  "limits": [
+    "One guest capture. Subseries reuse its verified md_begin and are not independent.",
+    "External edge identity exercised on synthetic fixtures only. No physical validation.",
+    "First work means positive non-skipped return. Completion may refer to earlier work.",
+    "A next wait closes the search. Edge-censored waits give no elapsed or S7 cost.",
+    "S7 spans include IRQ time. No inference of barrier cost or runnable queue length."
+  ],
+  "raw_sha256": "fab35ab26c3b80d92aeef409f6694fdc720d9df2915816c8c498cf37238fdb80",
+  "schema": "phy01-steady-replay-1",
+  "views": {
+    "between_waits": {
+      "censored": [
+        [
+          "left",
+          1
+        ],
+        [
+          "right",
+          1
+        ]
+      ],
+      "checked": 265,
+      "legacy_unanchored": 265,
+      "open_limiter": false,
+      "open_request": false,
+      "over_limit": 8,
+      "result_sha256": "4e3745b18c073c0bd20b9dbb9b0676b7055bba348a1ef4a80acee5831eea72dc",
+      "start": 960,
+      "stop_exclusive": 4800,
+      "waits": {
+        "1": {
+          "closed": 7,
+          "completion_after_work": 3,
+          "first_completion": 3,
+          "first_work": 4,
+          "limiter_edges": 0,
+          "repeated_limit_before_work": 3,
+          "s7_pairs": 7
+        },
+        "3": {
+          "closed": 8,
+          "completion_after_work": 8,
+          "first_completion": 8,
+          "first_work": 8,
+          "limiter_edges": 0,
+          "repeated_limit_before_work": 0,
+          "s7_pairs": 95
+        }
+      }
+    },
+    "checkpoint_edges": {
+      "censored": [
+        [
+          "left",
+          3
+        ],
+        [
+          "right",
+          3
+        ]
+      ],
+      "checked": 32,
+      "legacy_unanchored": 32,
+      "open_limiter": false,
+      "open_request": false,
+      "over_limit": 0,
+      "result_sha256": "7bb428c24053391ab02174aeb0fd321a5138c8f375803f20d40ac0857b416331",
+      "start": 340,
+      "stop_exclusive": 738,
+      "waits": {
+        "1": {
+          "closed": 0,
+          "completion_after_work": 0,
+          "first_completion": 0,
+          "first_work": 0,
+          "limiter_edges": 0,
+          "repeated_limit_before_work": 0,
+          "s7_pairs": 0
+        },
+        "3": {
+          "closed": 0,
+          "completion_after_work": 0,
+          "first_completion": 0,
+          "first_work": 0,
+          "limiter_edges": 0,
+          "repeated_limit_before_work": 0,
+          "s7_pairs": 0
+        }
+      }
+    },
+    "complete": {
+      "censored": [
+        [
+          "right",
+          1
+        ]
+      ],
+      "checked": 344,
+      "legacy_unanchored": 0,
+      "open_limiter": false,
+      "open_request": false,
+      "over_limit": 9,
+      "result_sha256": "3ae3a00425b3c5e56039a931a729b46bd392b1c2d22c1efc859d9213693f9690",
+      "start": 0,
+      "stop_exclusive": 4883,
+      "waits": {
+        "1": {
+          "closed": 8,
+          "completion_after_work": 3,
+          "first_completion": 3,
+          "first_work": 4,
+          "limiter_edges": 0,
+          "repeated_limit_before_work": 4,
+          "s7_pairs": 8
+        },
+        "3": {
+          "closed": 10,
+          "completion_after_work": 10,
+          "first_completion": 10,
+          "first_work": 10,
+          "limiter_edges": 0,
+          "repeated_limit_before_work": 0,
+          "s7_pairs": 100
+        }
+      }
+    },
+    "without_begin": {
+      "censored": [
+        [
+          "right",
+          1
+        ]
+      ],
+      "checked": 344,
+      "legacy_unanchored": 344,
+      "open_limiter": false,
+      "open_request": false,
+      "over_limit": 9,
+      "result_sha256": "3ae3a00425b3c5e56039a931a729b46bd392b1c2d22c1efc859d9213693f9690",
+      "start": 58,
+      "stop_exclusive": 4883,
+      "waits": {
+        "1": {
+          "closed": 8,
+          "completion_after_work": 3,
+          "first_completion": 3,
+          "first_work": 4,
+          "limiter_edges": 0,
+          "repeated_limit_before_work": 4,
+          "s7_pairs": 8
+        },
+        "3": {
+          "closed": 10,
+          "completion_after_work": 10,
+          "first_completion": 10,
+          "first_work": 10,
+          "limiter_edges": 0,
+          "repeated_limit_before_work": 0,
+          "s7_pairs": 100
+        }
+      }
+    }
+  }
+}

@@ -118,3 +118,27 @@ Usare letture ai bordi della finestra, riutilizzando quelle delle guardie ove di
 Seguire la scheda kernel/phy01/HANDOFF-B.md e la ricetta kernel/phy01/README.md nel commit f313f74. Verificare in laboratorio l'esecutore completo e i suoi guasti, poi costruire e verificare le firme effettive per entrambi i versi. Solo B può operare sul banco dopo autorizzazione. L'abbinamento è NOR e2868ea4 con p1 9e3f6bfd e ritorno ec53dde3 con b4a5403a. Cambiare solo la NOR lascerebbe i moduli operativi ordinari dopo switch_root. Senza MODVERSIONS né scaricamento dei moduli, uname da solo è insufficiente.
 
 Avvio della CPIO diagnostica sul Kirkwood, moduli effettivamente caricati, costo fisico e compatibilità sotto traffico restano aperti. Il controllo su ARM926 emulato copre il software comune e il writer USB, con un kernel VersatilePB distinto. Per RAID attendere le conclusioni di C. Nessuna variante del regolatore è inclusa. A conserva il trasferimento della sintesi al [registro di main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md) fino a integrazione autorizzata.
+
+## Come si distinguono le attese del regolatore a regime?
+
+**Ripresa PHY-01, 28 dicembre 2026.** Si conserva la build v1. Le decisioni sul limite, la distribuzione dei completamenti e la ripresa del produttore dopo una sospensione si possono verificare senza ricompilare il kernel. L'identificazione esterna serve quando il check è iniziato prima della cattura. La [scheda per B](https://github.com/LoreXaI/Revival-OS/blob/experimental/phy01-diag/kernel/phy01/HANDOFF-B.md) delimita assestamento, impronte, custodia, OFF/ON/OFF e arresto.
+
+| Domanda | Misura utilizzabile | Limite |
+| --- | --- | --- |
+| Si supera il tetto? | S5.6, ricalcolo ARM32 con HZ e limiti effettivi. S5.7/8 motivo 1 per la pausa nominale di 500 ms | Il motivo 3 è un checkpoint. L'attesa può essere subito soddisfatta |
+| Quando riparte il lavoro? | Ritorno, prima richiesta, primo lavoro positivo e cronologia dei completamenti. SATA ed EDMA per porta e tag | Un completamento successivo può riguardare lavoro precedente |
+| Chi ha il core? | S7, passaggi e risvegli del produttore, worker e smbd identificati da PID e istante d'avvio | Si ricostruiscono tratti chiusi. Gli IRQ restano nel tempo sul core. I campioni ai controlli MD dipendono dal carico |
+| Quale attività svolge il worker? | Con sorgente RAM e zero attività ordinaria sul volume si restringe l'interpretazione | Mancano classe del singolo lavoro, storia delle barriere e numero esatto di task pronti a ogni controllo |
+
+In Linux 6.12.119 `mddev->thread` e `sync_thread` portano tramite RCU a `md_thread.tsk`. Il primo serve la personalità RAID1 e il secondo produce lavoro di sincronizzazione. In `include/linux/sched.h`, `task_is_runnable()` richiede anche l'assenza di dequeue differito. In `drivers/md/raid1.c`, `R1BIO_IsSync` distingue il lavoro di sincronizzazione. Occorre anche il vincolo ad `ACTION_CHECK` per isolarne la verifica. Questi dati non si ricavano dai soli cambi di contesto. La verifica puntuale della soglia retrospettiva di tre task, della concorrenza per ruolo e delle barriere resta aperta. Evitare scansioni periodiche. La controprova SCHED_INFO resta separata.
+
+**Controllo sul guest ARM926.** Una sola acquisizione privata, quattro viste dipendenti. Escludendo l'inizio del check e usando l'identità già nota, si ottengono le stesse 344 decisioni e lo stesso digest della riduzione completa. Nove superamenti, otto attese per limite interamente visibili e quattro nuove sospensioni per limite prima di nuovo lavoro. Dieci attese di checkpoint chiuse. Due ritagli ulteriori verificano i bordi censurati. Identità esterna provata su fixture sintetiche. Resta da attestare sul silicio.
+
+Da `kernel/phy01`, con il deposito privato di sched-v1, eseguire le prove seguenti. Il riepilogo pubblico consente il confronto delle viste. La ricostruzione delle singole transizioni richiede il binario.
+
+~~~sh
+SCHED_RAW="$LAB/phy-01-diag-sched" python3 -B -m unittest test_reduce test_steady
+python3 -B steady.py --replay "$LAB/phy-01-diag-sched/diag/check.bin" | cmp - ../../wiki/docs/testing/evidence/phy01-diag/steady-v1/steady.json
+~~~
+
+[Viste e bordi](evidence/phy01-diag/steady-v1/steady.json) · [Manifesto](evidence/phy01-diag/steady-v1/manifest.json) · [Impronte](evidence/phy01-diag/steady-v1/SHA256SUMS.txt)
