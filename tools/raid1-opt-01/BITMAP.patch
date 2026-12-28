@@ -1,0 +1,34 @@
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -2252,6 +2252,18 @@
+ 	return 1;
+ }
+ 
++/* Check-only equality test. Repair and partial pages keep the native path. */
++static noinline bool raid1_different(struct mddev *mddev, const void *a,
++				    const void *b, unsigned int len)
++{
++	if (len != PAGE_SIZE || !IS_ALIGNED((unsigned long)a | (unsigned long)b,
++					    sizeof(unsigned long)) ||
++	    !test_bit(MD_RECOVERY_CHECK, &mddev->recovery))
++		return memcmp(a, b, len) != 0;
++
++	return !__bitmap_equal(a, b, PAGE_SIZE * 8);
++}
++
+ static void process_checks(struct r1bio *r1_bio)
+ {
+ 	/* We have read all readable devices.  If we haven't
+@@ -2317,9 +2329,9 @@
+ 
+ 		if (!status) {
+ 			for (j = vcnt; j-- ; ) {
+-				if (memcmp(page_address(ppages[j]),
+-					   page_address(spages[j]),
+-					   page_len[j]))
++				if (raid1_different(mddev, page_address(ppages[j]),
++						    page_address(spages[j]),
++						    page_len[j]))
+ 					break;
+ 			}
+ 		} else
