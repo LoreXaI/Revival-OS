@@ -1,0 +1,329 @@
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -272,6 +272,7 @@
+ #include <net/icmp.h>
+ #include <net/inet_common.h>
+ #include <net/tcp.h>
++#include "phy01tcp.h"
+ #include <net/mptcp.h>
+ #include <net/proto_memory.h>
+ #include <net/xfrm.h>
+@@ -1140,6 +1141,9 @@
+ 
+ restart:
+ 	mss_now = tcp_send_mss(sk, &size_goal, flags);
++	PHYT(3, 1, sk, size, msg_data_left(msg), size_goal, mss_now,
++	     tp->max_window, READ_ONCE(sk->sk_sndbuf), sk->sk_wmem_queued,
++	     tp->snd_wnd, tp->write_seq - tp->snd_nxt);
+ 
+ 	err = -EPIPE;
+ 	if (sk->sk_err || (sk->sk_shutdown & SEND_SHUTDOWN))
+@@ -1156,12 +1160,37 @@
+ 			bool first_skb;
+ 
+ new_segment:
+-			if (!sk_stream_memory_free(sk))
++			if (!sk_stream_memory_free(sk)) {
++				PHYT(3, 2, sk, process_backlog, copied,
++				     READ_ONCE(sk->sk_sndbuf),
++				     sk->sk_wmem_queued,
++				     tp->write_seq - tp->snd_nxt,
++				     tcp_notsent_lowat(tp),
++				     READ_ONCE(sk->sk_backlog.len),
++				     !!READ_ONCE(sk->sk_backlog.tail),
++				     tp->snd_una);
+ 				goto wait_for_space;
++			}
+ 
+ 			if (unlikely(process_backlog >= 16)) {
++				bool flushed;
++
++				PHYT(3, 3, sk, copied,
++				     READ_ONCE(sk->sk_sndbuf),
++				     sk->sk_wmem_queued,
++				     tp->write_seq - tp->snd_nxt,
++				     READ_ONCE(sk->sk_backlog.len),
++				     !!READ_ONCE(sk->sk_backlog.tail),
++				     tp->snd_una, tp->max_window, size_goal);
+ 				process_backlog = 0;
+-				if (sk_flush_backlog(sk))
++				flushed = sk_flush_backlog(sk);
++				PHYT(3, 4, sk, flushed,
++				     READ_ONCE(sk->sk_sndbuf),
++				     sk->sk_wmem_queued, tp->snd_una,
++				     tp->max_window, tp->snd_wnd,
++				     READ_ONCE(sk->sk_backlog.len),
++				     !!READ_ONCE(sk->sk_backlog.tail));
++				if (flushed)
+ 					goto restart;
+ 			}
+ 			first_skb = tcp_rtx_and_write_queues_empty(sk);
+@@ -1176,6 +1205,10 @@
+ 			skb->decrypted = !!(flags & MSG_SENDPAGE_DECRYPTED);
+ #endif
+ 			tcp_skb_entail(sk, skb);
++			PHYT(3, 5, sk, process_backlog, tp->write_seq,
++			     skb->truesize, skb_end_offset(skb),
++			     skb_headroom(skb), sk->sk_wmem_queued,
++			     READ_ONCE(sk->sk_sndbuf), size_goal, first_skb);
+ 			copy = size_goal;
+ 
+ 			/* All packets are restored as if they have
+@@ -1289,6 +1322,10 @@
+ 		TCP_SKB_CB(skb)->end_seq += copy;
+ 		tcp_skb_pcount_set(skb, 0);
+ 
++		PHYT(3, 6, sk, TCP_SKB_CB(skb)->seq, tp->write_seq, copy,
++		     skb->len, skb->truesize, skb_shinfo(skb)->nr_frags,
++		     sk->sk_wmem_queued, size_goal,
++		     tp->write_seq - tp->snd_nxt);
+ 		copied += copy;
+ 		if (!msg_data_left(msg)) {
+ 			if (unlikely(flags & MSG_EOR))
+@@ -1313,7 +1350,12 @@
+ 			tcp_push(sk, flags & ~MSG_MORE, mss_now,
+ 				 TCP_NAGLE_PUSH, size_goal);
+ 
++		PHYT(3, 7, sk, copied, process_backlog,
++		     READ_ONCE(sk->sk_sndbuf), sk->sk_wmem_queued,
++		     tp->write_seq - tp->snd_nxt);
+ 		err = sk_stream_wait_memory(sk, &timeo);
++		PHYT(3, 8, sk, err, READ_ONCE(sk->sk_sndbuf),
++		     sk->sk_wmem_queued, tp->snd_una);
+ 		if (err != 0)
+ 			goto do_error;
+ 
+@@ -2887,6 +2929,8 @@
+ void tcp_set_state(struct sock *sk, int state)
+ {
+ 	int oldstate = sk->sk_state;
++	PHYT(4, 1, sk, oldstate, state, tcp_sk(sk)->snd_una,
++	     tcp_sk(sk)->snd_nxt, tcp_sk(sk)->write_seq, tcp_sk(sk)->rcv_nxt);
+ 
+ 	/* We defined a new enum for TCP states that are exported in BPF
+ 	 * so as not force the internal TCP states to be frozen. The
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -72,6 +72,7 @@
+ #include <linux/prefetch.h>
+ #include <net/dst.h>
+ #include <net/tcp.h>
++#include "phy01tcp.h"
+ #include <net/proto_memory.h>
+ #include <net/inet_common.h>
+ #include <linux/ipsec.h>
+@@ -1895,6 +1896,9 @@
+ 
+ 		sp[used_sacks].start_seq = get_unaligned_be32(&sp_wire[i].start_seq);
+ 		sp[used_sacks].end_seq = get_unaligned_be32(&sp_wire[i].end_seq);
++		PHYT(4, 2, sk, TCP_SKB_CB(ack_skb)->ack_seq, i, num_sacks,
++		     sp[used_sacks].start_seq, sp[used_sacks].end_seq,
++		     dup_sack);
+ 
+ 		if (!tcp_is_sackblock_valid(tp, dup_sack,
+ 					    sp[used_sacks].start_seq,
+@@ -3304,6 +3308,8 @@
+ 		tcp_reset_xmit_timer(sk, ICSK_TIME_RETRANS, rto,
+ 				     TCP_RTO_MAX);
+ 	}
++	PHYT(4, 3, sk, icsk->icsk_pending, jiffies, icsk->icsk_timeout,
++	     icsk->icsk_rto, tp->packets_out, tp->snd_una, tp->snd_nxt);
+ }
+ 
+ /* Try to schedule a loss probe; if that doesn't work, then schedule an RTO. */
+@@ -3978,6 +3984,9 @@
+ 	int rexmit = REXMIT_NONE; /* Flag to (re)transmit to recover losses */
+ 	u32 prior_fack;
+ 
++	PHYT(4, 4, sk, ack, ack_seq, TCP_SKB_CB(skb)->tcp_flags,
++	     ntohs(tcp_hdr(skb)->window), prior_snd_una, tp->snd_nxt,
++	     prior_packets, icsk->icsk_ca_state, READ_ONCE(sk->sk_backlog.len));
+ 	sack_state.first_sackt = 0;
+ 	sack_state.rate = &rs;
+ 	sack_state.sack_delivered = 0;
+@@ -4112,6 +4121,9 @@
+ 	rs.is_ack_delayed = !!(flag & FLAG_ACK_MAYBE_DELAYED);
+ 	tcp_rate_gen(sk, delivered, lost, is_sack_reneg, sack_state.rate);
+ 	tcp_cong_control(sk, ack, delivered, flag, sack_state.rate);
++	PHYT(4, 5, sk, ack, rexmit, flag, lost, tp->packets_out,
++	     icsk->icsk_ca_state, tp->snd_wnd, tcp_snd_cwnd(tp),
++	     tp->snd_ssthresh);
+ 	tcp_xmit_recovery(sk, rexmit);
+ 	return 1;
+ 
+@@ -5771,6 +5783,8 @@
+ 		tp->snd_cwnd_stamp = tcp_jiffies32;
+ 	}
+ 
++	PHYT(3, 9, sk, READ_ONCE(sk->sk_sndbuf), sk->sk_wmem_queued,
++	     tp->write_seq - tp->snd_nxt, tp->snd_una);
+ 	INDIRECT_CALL_1(READ_ONCE(sk->sk_write_space),
+ 			sk_stream_write_space,
+ 			sk);
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -38,6 +38,7 @@
+ #define pr_fmt(fmt) "TCP: " fmt
+ 
+ #include <net/tcp.h>
++#include "phy01tcp.h"
+ #include <net/mptcp.h>
+ #include <net/proto_memory.h>
+ 
+@@ -79,6 +80,9 @@
+ 		tp->highest_sack = skb;
+ 
+ 	tp->packets_out += tcp_skb_pcount(skb);
++	PHYT(4, 6, sk, TCP_SKB_CB(skb)->seq, tp->snd_nxt, skb->len,
++	     tcp_skb_pcount(skb), tp->snd_una, tp->write_seq - tp->snd_nxt,
++	     tp->snd_wnd, tp->packets_out, tcp_snd_cwnd(tp));
+ 	if (!prior_packets || icsk->icsk_pending == ICSK_TIME_LOSS_PROBE)
+ 		tcp_rearm_rto(sk);
+ 
+@@ -1464,6 +1468,9 @@
+ 
+ 	/* Leave earliest departure time in skb->tstamp (skb->skb_mstamp_ns) */
+ 
++	PHYT(4, 7, sk, tcb->seq, tcb->end_seq, tcb->tcp_flags,
++	     skb->len - tcp_header_size, tcp_skb_pcount(skb), rcv_nxt,
++	     !!(opts.options & OPTION_TS), opts.tsval, ntohs(th->window));
+ 	/* Cleanup our debris for IP stacks */
+ 	memset(skb->cb, 0, max(sizeof(struct inet_skb_parm),
+ 			       sizeof(struct inet6_skb_parm)));
+@@ -1478,6 +1485,7 @@
+ 		tcp_enter_cwr(sk);
+ 		err = net_xmit_eval(err);
+ 	}
++	PHYT(4, 8, sk, err);
+ 	if (!err && oskb) {
+ 		tcp_update_skb_after_send(sk, oskb, prior_wstamp);
+ 		tcp_rate_skb_sent(sk, oskb);
+@@ -2926,6 +2934,9 @@
+ 		timeout = min_t(u32, timeout, usecs_to_jiffies(rto_delta_us));
+ 
+ 	tcp_reset_xmit_timer(sk, ICSK_TIME_LOSS_PROBE, timeout, TCP_RTO_MAX);
++	PHYT(4, 9, sk, jiffies, icsk->icsk_timeout, timeout, tp->srtt_us >> 3,
++	     tp->packets_out, tp->snd_una, tp->snd_nxt, icsk->icsk_ca_state,
++	     tp->mss_cache);
+ 	return true;
+ }
+ 
+@@ -2958,6 +2969,9 @@
+ 	int pcount;
+ 	int mss = tcp_current_mss(sk);
+ 
++	PHYT(4, 10, sk, tp->snd_una, tp->snd_nxt, tp->write_seq - tp->snd_nxt,
++	     tp->snd_wnd, tcp_snd_cwnd(tp), tp->packets_out, mss,
++	     tp->tlp_high_seq, tp->srtt_us >> 3);
+ 	/* At most one outstanding TLP */
+ 	if (tp->tlp_high_seq)
+ 		goto rearm_timer;
+@@ -3006,6 +3020,8 @@
+ probe_sent:
+ 	/* Record snd_nxt for loss detection. */
+ 	tp->tlp_high_seq = tp->snd_nxt;
++	PHYT(4, 11, sk, tp->tlp_retrans, tp->snd_nxt, tp->snd_una,
++	     tp->packets_out);
+ 
+ 	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPLOSSPROBES);
+ 	/* Reset s.t. tcp_rearm_rto will restart timer from now */
+@@ -3448,6 +3464,10 @@
+ 				  TCP_SKB_CB(skb)->seq, segs, err);
+ 
+ 	if (likely(!err)) {
++		PHYT(4, 12, sk, TCP_SKB_CB(skb)->seq, TCP_SKB_CB(skb)->end_seq,
++		     TCP_SKB_CB(skb)->tcp_flags, skb->len, tcp_skb_pcount(skb),
++		     tp->snd_una, tp->snd_nxt, inet_csk(sk)->icsk_ca_state,
++		     inet_csk(sk)->icsk_pending);
+ 		trace_tcp_retransmit_skb(sk, skb);
+ 	} else if (err != -EBUSY) {
+ 		NET_ADD_STATS(sock_net(sk), LINUX_MIB_TCPRETRANSFAIL, segs);
+--- a/net/ipv4/tcp_timer.c
++++ b/net/ipv4/tcp_timer.c
+@@ -22,6 +22,7 @@
+ #include <linux/module.h>
+ #include <linux/gfp.h>
+ #include <net/tcp.h>
++#include "phy01tcp.h"
+ #include <net/rstreason.h>
+ 
+ static u32 tcp_clamp_rto_to_user_timeout(const struct sock *sk)
+@@ -671,6 +672,8 @@
+ 	}
+ 	inet_csk_reset_xmit_timer(sk, ICSK_TIME_RETRANS,
+ 				  tcp_clamp_rto_to_user_timeout(sk), TCP_RTO_MAX);
++	PHYT(4, 16, sk, jiffies, icsk->icsk_timeout, icsk->icsk_rto,
++	     icsk->icsk_backoff, icsk->icsk_retransmits);
+ 	if (retransmits_timed_out(sk, READ_ONCE(net->ipv4.sysctl_tcp_retries1) + 1, 0))
+ 		__sk_dst_reset(sk);
+ 
+@@ -690,11 +693,16 @@
+ 
+ 	if (time_after(icsk->icsk_timeout, jiffies)) {
+ 		sk_reset_timer(sk, &icsk->icsk_retransmit_timer, icsk->icsk_timeout);
++		PHYT(4, 14, sk, icsk->icsk_pending, jiffies,
++		     icsk->icsk_timeout);
+ 		return;
+ 	}
+ 
+ 	tcp_mstamp_refresh(tcp_sk(sk));
+ 	event = icsk->icsk_pending;
++	PHYT(4, 13, sk, event, jiffies, icsk->icsk_timeout, icsk->icsk_rto,
++	     tcp_sk(sk)->packets_out, tcp_sk(sk)->snd_una, tcp_sk(sk)->snd_nxt,
++	     icsk->icsk_ca_state, tcp_sk(sk)->srtt_us >> 3);
+ 
+ 	switch (event) {
+ 	case ICSK_TIME_REO_TIMEOUT:
+@@ -725,6 +733,8 @@
+ 		tcp_write_timer_handler(sk);
+ 	} else {
+ 		/* delegate our work to tcp_release_cb() */
++		PHYT(4, 15, sk, jiffies, READ_ONCE(icsk->icsk_pending),
++		     READ_ONCE(icsk->icsk_timeout));
+ 		if (!test_and_set_bit(TCP_WRITE_TIMER_DEFERRED, &sk->sk_tsq_flags))
+ 			sock_hold(sk);
+ 	}
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -64,6 +64,7 @@
+ #include <net/icmp.h>
+ #include <net/inet_hashtables.h>
+ #include <net/tcp.h>
++#include "phy01tcp.h"
+ #include <net/transp_v6.h>
+ #include <net/ipv6.h>
+ #include <net/inet_common.h>
+@@ -2044,6 +2045,9 @@
+ 		return true;
+ 	}
+ 
++	PHYT(3, 10, sk, TCP_SKB_CB(skb)->seq, TCP_SKB_CB(skb)->end_seq,
++	     TCP_SKB_CB(skb)->ack_seq, TCP_SKB_CB(skb)->tcp_flags,
++	     READ_ONCE(sk->sk_backlog.len));
+ 	/* Attempt coalescing to last skb in backlog, even if we are
+ 	 * above the limits.
+ 	 * This is okay because skb capacity is limited to MAX_SKB_FRAGS.
+--- /dev/null
++++ b/net/ipv4/phy01tcp.h
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef _PHY01_TCP_H
++#define _PHY01_TCP_H
++#include <linux/phy01.h>
++#include <linux/sock_diag.h>
++
++/* All call sites have a full socket. Read ports only on the active path.
++ * Per-socket identity remains valid through port reuse and TCP close.
++ */
++#define PHYT(g, e, skp, ...) do {                                      \
++	if (phy_on(g)) {                                               \
++		u16 _l = READ_ONCE((skp)->sk_num);                     \
++		u16 _r = ntohs(READ_ONCE((skp)->sk_dport));            \
++		if (phy_port(g, _l, _r)) {                             \
++			u64 _c = sock_gen_cookie(skp);                 \
++			PHY(g, e, (u32)_c, (u32)(_c >> 32),            \
++			    ((u32)_l << 16) | _r, __VA_ARGS__);       \
++		}                                                      \
++	}                                                              \
++} while (0)
++#endif

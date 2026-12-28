@@ -1,0 +1,244 @@
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -64,6 +64,7 @@
+ #include <linux/slab.h>
+ #include <linux/percpu-refcount.h>
+ #include <linux/part_stat.h>
++#include <linux/phy01.h>
+ 
+ #include "md.h"
+ #include "md-bitmap.h"
+@@ -8788,9 +8789,14 @@
+ 		return is_mddev_idle(mddev, init);
+ 
+ 	/* Don't advance any baseline below the threshold (03720d82d730). */
+-	if (!init && atomic_read(&mddev->recovery_active) <
+-	    MD_SYNC_IO_DEPTH * sectors)
+-		return true;
++	if (!init) {
++		int active = atomic_read(&mddev->recovery_active);
++
++		PHY(5, 9, mddev->md_minor, jiffies, active,
++		    MD_SYNC_IO_DEPTH * sectors);
++		if (active < MD_SYNC_IO_DEPTH * sectors)
++			return true;
++	}
+ 
+ 	/* e5797ae7033f: check completions and outstanding foreground I/O. */
+ 	events = part_stat_read_accum(disk->part0, sectors);
+@@ -8816,6 +8822,9 @@
+ 	}
+ 	rcu_read_unlock();
+ 
++	if (!init)
++		PHY(5, 10, mddev->md_minor, jiffies, *normal_io_events, idle);
++
+ 	return idle;
+ }
+ 
+@@ -8823,6 +8832,9 @@
+ {
+ 	/* another "blocks" (512byte) blocks have been synced */
+ 	atomic_sub(blocks, &mddev->recovery_active);
++	if (phy_on(5) && READ_ONCE(mddev->last_sync_action) == ACTION_CHECK)
++		PHY(5, 4, mddev->md_minor, jiffies,
++		    atomic_read(&mddev->recovery_active), blocks, ok);
+ 	wake_up(&mddev->recovery_wait);
+ 	if (!ok) {
+ 		set_bit(MD_RECOVERY_INTR, &mddev->recovery);
+@@ -9171,6 +9183,14 @@
+ #define SYNC_MARKS	10
+ #define	SYNC_MARK_STEP	(3*HZ)
+ #define UPDATE_FREQUENCY (5*60*HZ)
++/* Diagnostic record of native decisions, never a second test of the device. */
++#define PHY_MD(event, ...) do {						\
++	if (phy_on(5) && action == ACTION_CHECK)				\
++		PHY(5, event, mddev->md_minor, __VA_ARGS__);		\
++} while (0)
++#define PHY_WAIT(event, why)						\
++	PHY_MD(event, jiffies, why, atomic_read(&mddev->recovery_active))
++
+ void md_do_sync(struct md_thread *thread)
+ {
+ 	struct mddev *mddev = thread->mddev;
+@@ -9333,9 +9353,14 @@
+ 	md_new_event();
+ 	update_time = jiffies;
+ 
++	PHY_MD(1, jiffies, HZ, mddev->level, window, MD_SYNC_IO_DEPTH,
++	       mddev->resync_mark, lower_32_bits(j), upper_32_bits(j),
++	       lower_32_bits(max_sectors), upper_32_bits(max_sectors));
+ 	blk_start_plug(&plug);
+ 	while (j < max_sectors) {
+ 		sector_t sectors;
++		unsigned long speed_tick;
++		int limit_min, limit_max;
+ 
+ 		skipped = 0;
+ 
+@@ -9349,8 +9374,10 @@
+ 		     mddev->curr_resync_completed > mddev->resync_max
+ 			    )) {
+ 			/* time to update curr_resync_completed */
++			PHY_WAIT(7, 3);
+ 			wait_event(mddev->recovery_wait,
+ 				   atomic_read(&mddev->recovery_active) == 0);
++			PHY_WAIT(8, 3);
+ 			mddev->curr_resync_completed = j;
+ 			if (test_bit(MD_RECOVERY_SYNC, &mddev->recovery) &&
+ 			    j > mddev->resync_offset)
+@@ -9367,15 +9394,19 @@
+ 			 * to avoid triggering warnings.
+ 			 */
+ 			flush_signals(current); /* just in case */
++			PHY_WAIT(7, 5);
+ 			wait_event_interruptible(mddev->recovery_wait,
+ 						 mddev->resync_max > j
+ 						 || test_bit(MD_RECOVERY_INTR,
+ 							     &mddev->recovery));
++			PHY_WAIT(8, 5);
+ 		}
+ 
+ 		if (test_bit(MD_RECOVERY_INTR, &mddev->recovery))
+ 			break;
+ 
++		PHY_MD(2, jiffies, atomic_read(&mddev->recovery_active),
++		       lower_32_bits(io_sectors), upper_32_bits(io_sectors));
+ 		sectors = mddev->pers->sync_request(mddev, j, max_sectors,
+ 						    &skipped);
+ 		if (sectors == 0) {
+@@ -9387,6 +9418,9 @@
+ 			io_sectors += sectors;
+ 			atomic_add(sectors, &mddev->recovery_active);
+ 		}
++		PHY_MD(3, jiffies, atomic_read(&mddev->recovery_active),
++		       lower_32_bits(io_sectors), upper_32_bits(io_sectors),
++		       lower_32_bits(sectors), upper_32_bits(sectors), skipped);
+ 
+ 		if (test_bit(MD_RECOVERY_INTR, &mddev->recovery))
+ 			break;
+@@ -9420,6 +9454,10 @@
+ 			mark[next] = jiffies;
+ 			mark_cnt[next] = io_sectors - atomic_read(&mddev->recovery_active);
+ 			last_mark = next;
++			PHY_MD(5, next, mark[next], lower_32_bits(mark_cnt[next]),
++			       upper_32_bits(mark_cnt[next]), mddev->resync_mark,
++			       lower_32_bits(mddev->resync_mark_cnt),
++			       upper_32_bits(mddev->resync_mark_cnt));
+ 		}
+ 
+ 		if (test_bit(MD_RECOVERY_INTR, &mddev->recovery))
+@@ -9436,12 +9474,24 @@
+ 		cond_resched();
+ 
+ 		recovery_done = io_sectors - atomic_read(&mddev->recovery_active);
++		speed_tick = jiffies;
+ 		currspeed = ((unsigned long)(recovery_done - mddev->resync_mark_cnt))/2
+-			/((jiffies-mddev->resync_mark)/HZ +1) +1;
++			/((speed_tick-mddev->resync_mark)/HZ +1) +1;
+ 
+-		if (currspeed > speed_min(mddev)) {
+-			if (currspeed > speed_max(mddev)) {
++		/* Preserve the native short circuit and the exact comparison inputs. */
++		limit_min = speed_min(mddev);
++		limit_max = currspeed > limit_min ? speed_max(mddev) : 0;
++		PHY_MD(6, speed_tick, currspeed, limit_min, limit_max,
++		       mddev->resync_mark, lower_32_bits(mddev->resync_mark_cnt),
++		       upper_32_bits(mddev->resync_mark_cnt),
++		       lower_32_bits(io_sectors), upper_32_bits(io_sectors),
++		       lower_32_bits(recovery_done), upper_32_bits(recovery_done));
++
++		if (currspeed > limit_min) {
++			if (currspeed > limit_max) {
++				PHY_WAIT(7, 1);
+ 				msleep(500);
++				PHY_WAIT(8, 1);
+ 				goto repeat;
+ 			}
+ 			if (!md_sync_may_continue(mddev, action,
+@@ -9450,8 +9500,10 @@
+ 				 * Give other IO more of a chance.
+ 				 * The faster the devices, the less we wait.
+ 				 */
++				PHY_WAIT(7, 2);
+ 				wait_event(mddev->recovery_wait,
+ 					   !atomic_read(&mddev->recovery_active));
++				PHY_WAIT(8, 2);
+ 			}
+ 		}
+ 	}
+@@ -9462,7 +9514,11 @@
+ 	 * this also signals 'finished resyncing' to md_stop
+ 	 */
+ 	blk_finish_plug(&plug);
++	PHY_WAIT(7, 4);
+ 	wait_event(mddev->recovery_wait, !atomic_read(&mddev->recovery_active));
++	PHY_WAIT(8, 4);
++	PHY_MD(11, jiffies, test_bit(MD_RECOVERY_INTR, &mddev->recovery),
++	       lower_32_bits(io_sectors), upper_32_bits(io_sectors));
+ 
+ 	if (!test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+ 	    !test_bit(MD_RECOVERY_INTR, &mddev->recovery) &&
+@@ -9541,6 +9597,8 @@
+ 	return;
+ }
+ EXPORT_SYMBOL_GPL(md_do_sync);
++#undef PHY_WAIT
++#undef PHY_MD
+ 
+ static bool rdev_removeable(struct md_rdev *rdev)
+ {
+--- a/drivers/ata/sata_mv.c
++++ b/drivers/ata/sata_mv.c
+@@ -38,6 +38,7 @@
+ 
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/phy01.h>
+ #include <linux/pci.h>
+ #include <linux/init.h>
+ #include <linux/blkdev.h>
+@@ -1208,12 +1209,14 @@
+ 	if (!(pp->pp_flags & MV_PP_FLAG_EDMA_EN))
+ 		return 0;
+ 	pp->pp_flags &= ~MV_PP_FLAG_EDMA_EN;
++	PHY(5, 24, ap->port_no);
+ 	mv_wait_for_edma_empty_idle(ap);
+ 	if (mv_stop_edma_engine(port_mmio)) {
+ 		ata_port_err(ap, "Unable to stop eDMA\n");
+ 		err = -EIO;
+ 	}
+ 	mv_edma_cfg(ap, 0, 0);
++	PHY(5, 25, ap->port_no, err);
+ 	return err;
+ }
+ 
+@@ -2322,6 +2325,9 @@
+ 		/* Write the request in pointer to kick the EDMA to life */
+ 		writelfl((pp->crqb_dma & EDMA_REQ_Q_BASE_LO_MASK) | in_index,
+ 					port_mmio + EDMA_REQ_Q_IN_PTR);
++		PHY(5, 20, ap->port_no, qc->hw_tag, qc->tf.protocol,
++		    qc->tf.command, qc->nbytes, qc->orig_n_elem, qc->n_elem,
++		    qc->dma_dir, pp->req_idx, qc->dev->link->pmp);
+ 		return 0;
+ 
+ 	case ATA_PROT_PIO:
+@@ -2740,6 +2746,8 @@
+ 	u8 ata_status;
+ 	u16 edma_status = le16_to_cpu(response->flags);
+ 
++	PHY(5, 21, ap->port_no, tag, edma_status, !!ncq_enabled);
++
+ 	/*
+ 	 * edma_status from a response queue entry:
+ 	 *   LSB is from EDMA_ERR_IRQ_CAUSE (non-NCQ only).
+@@ -2795,7 +2803,9 @@
+ 	}
+ 
+ 	if (work_done) {
++		PHY(5, 22, ap->port_no, done_mask, pp->resp_idx);
+ 		ata_qc_complete_multiple(ap, ata_qc_get_active(ap) ^ done_mask);
++		PHY(5, 23, ap->port_no, done_mask, pp->resp_idx);
+ 
+ 		/* Update the software queue position index in hardware */
+ 		writelfl((pp->crpb_dma & EDMA_RSP_Q_BASE_LO_MASK) |

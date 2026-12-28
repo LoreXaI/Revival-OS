@@ -1,0 +1,231 @@
+--- a/drivers/crypto/marvell/cesa/cesa.c
++++ b/drivers/crypto/marvell/cesa/cesa.c
+@@ -11,6 +11,7 @@
+  * Sebastian Andrzej Siewior < sebastian at breakpoint dot cc >
+  */
+ 
++#include <linux/phy01.h>
+ #include <linux/delay.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/genalloc.h>
+@@ -104,6 +105,7 @@
+ mv_cesa_complete_req(struct mv_cesa_ctx *ctx, struct crypto_async_request *req,
+ 		     int res)
+ {
++	PHY(6, 2, phy01_tag(req), res);
+ 	ctx->ops->cleanup(req);
+ 	local_bh_disable();
+ 	crypto_request_complete(req, res);
+@@ -135,6 +137,7 @@
+ 		writel(~status, engine->regs + CESA_SA_INT_STATUS);
+ 
+ 		/* Process fetched requests */
++		PHY(6, 3, engine->id, status & mask);
+ 		res = mv_cesa_int_process(engine, status & mask);
+ 		ret = IRQ_HANDLED;
+ 
+@@ -174,6 +177,7 @@
+ 
+ 	spin_lock_bh(&engine->lock);
+ 	ret = crypto_enqueue_request(&engine->queue, req);
++	PHY(6, 1, phy01_tag(req), engine->id, mv_cesa_req_get_type(creq), engine->queue.qlen, ret);
+ 	if ((mv_cesa_req_get_type(creq) == CESA_DMA_REQ) &&
+ 	    (ret == -EINPROGRESS || ret == -EBUSY))
+ 		mv_cesa_tdma_chain(engine, creq);
+--- a/drivers/crypto/marvell/cesa/cipher.c
++++ b/drivers/crypto/marvell/cesa/cipher.c
+@@ -9,6 +9,7 @@
+  * Sebastian Andrzej Siewior < sebastian at breakpoint dot cc >
+  */
+ 
++#include <linux/phy01.h>
+ #include <crypto/aes.h>
+ #include <crypto/internal/des.h>
+ #include <linux/device.h>
+@@ -471,6 +472,7 @@
+ 	engine = mv_cesa_select_engine(req->cryptlen);
+ 	mv_cesa_skcipher_prepare(&req->base, engine);
+ 
++	PHY(6, 4, phy01_tag(&req->base), req->cryptlen, creq->src_nents, creq->dst_nents, req->src == req->dst, engine->id);
+ 	ret = mv_cesa_queue_req(&req->base, &creq->base);
+ 
+ 	if (mv_cesa_req_needs_cleanup(&req->base, ret))
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -34,6 +34,7 @@
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/phy01.h>
+ #include <linux/module.h>
+ #include <linux/types.h>
+ #include <linux/kernel.h>
+@@ -364,6 +365,7 @@
+ 	}
+ 
+ 	skb = nc->skb_cache[--nc->skb_count];
++	PHY(6, 6, phy01_tag(skb), nc->skb_count);
+ 	local_unlock_nested_bh(&napi_alloc_cache.bh_lock);
+ 	kasan_mempool_unpoison_object(skb, kmem_cache_size(net_hotdata.skbuff_cache));
+ 
+@@ -694,6 +696,7 @@
+ 	 */
+ 	memset(skb, 0, offsetof(struct sk_buff, tail));
+ 	__build_skb_around(skb, data, size);
++	PHY(6, 5, phy01_tag(skb), size, skb->truesize, flags);
+ 	skb->pfmemalloc = pfmemalloc;
+ 
+ 	if (flags & SKB_ALLOC_FCLONE) {
+@@ -1138,6 +1141,7 @@
+ {
+ 	struct sk_buff_fclones *fclones;
+ 
++	PHY(6, 7, phy01_tag(skb), skb->fclone);
+ 	switch (skb->fclone) {
+ 	case SKB_FCLONE_UNAVAILABLE:
+ 		kmem_cache_free(net_hotdata.skbuff_cache, skb);
+@@ -3588,6 +3592,7 @@
+ 		.combine = csum_block_add_ext,
+ 	};
+ 
++	PHY(6, 8, phy01_tag(skb), len);
+ 	return __skb_checksum(skb, offset, len, csum, &ops);
+ }
+ EXPORT_SYMBOL(skb_checksum);
+--- a/net/core/datagram.c
++++ b/net/core/datagram.c
+@@ -34,6 +34,7 @@
+  *
+  */
+ 
++#include <linux/phy01.h>
+ #include <linux/module.h>
+ #include <linux/types.h>
+ #include <linux/kernel.h>
+@@ -534,6 +535,7 @@
+ int skb_copy_datagram_iter(const struct sk_buff *skb, int offset,
+ 			   struct iov_iter *to, int len)
+ {
++	PHY(6, 9, phy01_tag(skb), len, user_backed_iter(to));
+ 	trace_skb_copy_datagram_iovec(skb, len);
+ 	return __skb_datagram_iter(skb, offset, to, len, false,
+ 			simple_copy_to_iter, NULL);
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -243,6 +243,7 @@
+ 
+ #define pr_fmt(fmt) "TCP: " fmt
+ 
++#include <linux/phy01.h>
+ #include <crypto/hash.h>
+ #include <crypto/utils.h>
+ #include <linux/kernel.h>
+@@ -1219,6 +1220,7 @@
+ 			if (!copy)
+ 				goto wait_for_space;
+ 
++			PHY(6, 10, phy01_tag(skb), copy, user_backed_iter(&msg->msg_iter), skb->ip_summed);
+ 			err = skb_copy_to_page_nocache(sk, &msg->msg_iter, skb,
+ 						       pfrag->page,
+ 						       pfrag->offset,
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -7,6 +7,7 @@
+  *  Copyright (C) 1991-2002  Linus Torvalds
+  *  Copyright (C) 1998-2024  Ingo Molnar, Red Hat
+  */
++#include <linux/phy01.h>
+ #include <linux/highmem.h>
+ #include <linux/hrtimer_api.h>
+ #include <linux/ktime_api.h>
+@@ -3672,6 +3673,7 @@
+ static inline void ttwu_do_wakeup(struct task_struct *p)
+ {
+ 	WRITE_ONCE(p->__state, TASK_RUNNING);
++	PHY(7, 2, p->pid);
+ 	trace_sched_wakeup(p);
+ }
+ 
+@@ -4856,6 +4858,7 @@
+ 	post_init_entity_util_avg(p);
+ 
+ 	activate_task(rq, p, ENQUEUE_NOCLOCK | ENQUEUE_INITIAL);
++	PHY(7, 3, p->pid);
+ 	trace_sched_wakeup_new(p);
+ 	wakeup_preempt(rq, p, wake_flags);
+ #ifdef CONFIG_SMP
+@@ -6746,6 +6749,7 @@
+ 		psi_sched_switch(prev, next, !task_on_rq_queued(prev) ||
+ 					     prev->se.sched_delayed);
+ 
++		PHY(7, 1, prev->pid, next->pid, prev_state, preempt);
+ 		trace_sched_switch(preempt, prev, next, prev_state);
+ 
+ 		/* Also unlocks the rq: */
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -25,6 +25,7 @@
+  * Please read Documentation/core-api/workqueue.rst for details.
+  */
+ 
++#include <linux/phy01.h>
+ #include <linux/export.h>
+ #include <linux/kernel.h>
+ #include <linux/sched.h>
+@@ -3262,12 +3263,14 @@
+ 	 * workqueues), so hiding them isn't a problem.
+ 	 */
+ 	lockdep_invariant_state(true);
++	PHY(7, 4, phy01_tag(worker->current_func));
+ 	trace_workqueue_execute_start(work);
+ 	worker->current_func(work);
+ 	/*
+ 	 * While we must be careful to not use "work" after this, the trace
+ 	 * point will only record its address.
+ 	 */
++	PHY(7, 5, phy01_tag(worker->current_func));
+ 	trace_workqueue_execute_end(work, worker->current_func);
+ 	pwq->stats[PWQ_STAT_COMPLETED]++;
+ 	lock_map_release(&lockdep_map);
+--- a/kernel/time/timer.c
++++ b/kernel/time/timer.c
+@@ -18,6 +18,7 @@
+  *              Designed by David S. Miller, Alexey Kuznetsov and Ingo Molnar
+  */
+ 
++#include <linux/phy01.h>
+ #include <linux/kernel_stat.h>
+ #include <linux/export.h>
+ #include <linux/interrupt.h>
+@@ -1792,8 +1793,10 @@
+ 	 */
+ 	lock_map_acquire(&lockdep_map);
+ 
++	PHY(7, 6, phy01_tag(fn), baseclk);
+ 	trace_timer_expire_entry(timer, baseclk);
+ 	fn(timer);
++	PHY(7, 7, phy01_tag(fn));
+ 	trace_timer_expire_exit(timer);
+ 
+ 	lock_map_release(&lockdep_map);
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
+@@ -9,6 +9,7 @@
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/phy01.h>
+ #include <linux/export.h>
+ #include <linux/kernel_stat.h>
+ #include <linux/interrupt.h>
+@@ -575,8 +576,10 @@
+ 
+ 		kstat_incr_softirqs_this_cpu(vec_nr);
+ 
++		PHY(7, 8, vec_nr);
+ 		trace_softirq_entry(vec_nr);
+ 		h->action();
++		PHY(7, 9, vec_nr);
+ 		trace_softirq_exit(vec_nr);
+ 		if (unlikely(prev_count != preempt_count())) {
+ 			pr_err("huh, entered softirq %u %s %p with preempt_count %08x, exited with %08x?\n",

@@ -1,0 +1,332 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -27,6 +27,7 @@
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
+ #include <linux/init.h>
++#include <linux/phy01.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/in.h>
+ #include <linux/ip.h>
+@@ -497,8 +498,11 @@
+ 
+ 	if (netif_tx_queue_stopped(nq)) {
+ 		__netif_tx_lock(nq, smp_processor_id());
+-		if (txq->tx_desc_count <= txq->tx_wake_threshold)
++		if (txq->tx_desc_count <= txq->tx_wake_threshold) {
+ 			netif_tx_wake_queue(nq);
++			PHY(2, 9, mp->dev->ifindex, txq->index,
++			    txq->tx_desc_count, txq->tx_wake_threshold);
++		}
+ 		__netif_tx_unlock(nq);
+ 	}
+ }
+@@ -538,6 +542,9 @@
+ 		mp->work_rx_refill |= 1 << rxq->index;
+ 
+ 		byte_cnt = rx_desc->byte_cnt;
++		PHY(2, 10, mp->dev->ifindex, rxq->index,
++		    rx_desc - rxq->rx_desc_area, rxq->rx_desc_count,
++		    rx_desc->buf_size, byte_cnt, cmd_sts);
+ 
+ 		/*
+ 		 * Update statistics.
+@@ -615,6 +622,7 @@
+ 		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+ 
+ 		if (skb == NULL) {
++			PHY(2, 12, mp->dev->ifindex, rxq->index, 0);
+ 			mp->work_rx_refill |= 1 << rxq->index;
+ 			mp->oom = 1;
+ 			goto oom;
+@@ -627,6 +635,7 @@
+ 		dma = dma_map_single(mp->dev->dev.parent, skb->data, size,
+ 				     DMA_FROM_DEVICE);
+ 		if (dma_mapping_error(mp->dev->dev.parent, dma)) {
++			PHY(2, 12, mp->dev->ifindex, rxq->index, 1);
+ 			dev_kfree_skb_any(skb);
+ 			mp->work_rx_refill |= 1 << rxq->index;
+ 			mp->oom = 1;
+@@ -655,6 +664,8 @@
+ 		 * IP header ends up 16-byte aligned.
+ 		 */
+ 		skb_reserve(skb, 2);
++		PHY(2, 11, mp->dev->ifindex, rxq->index, rx,
++		    rxq->rx_desc_count, size, dma & 63, rxq->rx_ring_size);
+ 	}
+ 
+ 	if (refilled < budget)
+@@ -760,6 +771,8 @@
+ 		       data, length);
+ 		desc->buf_ptr = txq->tso_hdrs_dma
+ 			+ tx_index * TSO_HEADER_SIZE;
++		PHY(2, 2, dev->ifindex, txq->index, txq->tx_packets + 1,
++		    tx_index, 3, length, desc->buf_ptr & 63);
+ 	} else {
+ 		/* Alignment is okay, map buffer and hand off to hardware */
+ 		txq->tx_desc_mapping[tx_index] = DESC_DMA_MAP_SINGLE;
+@@ -768,8 +781,12 @@
+ 		if (unlikely(dma_mapping_error(dev->dev.parent,
+ 					       desc->buf_ptr))) {
+ 			WARN(1, "dma_map_single failed!\n");
++			PHY(2, 3, dev->ifindex, txq->index, txq->tx_packets + 1,
++			    tx_index, length);
+ 			return -ENOMEM;
+ 		}
++		PHY(2, 2, dev->ifindex, txq->index, txq->tx_packets + 1,
++		    tx_index, 0, length, desc->buf_ptr & 63);
+ 	}
+ 
+ 	cmd_sts = BUFFER_OWNED_BY_DMA;
+@@ -812,6 +829,8 @@
+ 	desc->byte_cnt = hdr_len;
+ 	desc->buf_ptr = txq->tso_hdrs_dma +
+ 			txq->tx_curr_desc * TSO_HEADER_SIZE;
++	PHY(2, 2, mp->dev->ifindex, txq->index, txq->tx_packets + 1,
++	    tx_index, 2, hdr_len, desc->buf_ptr & 63);
+ 	cmd_sts = cmd_csum | BUFFER_OWNED_BY_DMA  | TX_FIRST_DESC |
+ 				   GEN_CRC;
+ 
+@@ -893,6 +912,12 @@
+ 	wmb();
+ 	txq_enable(txq);
+ 	txq->tx_desc_count += desc_count;
++	PHY(1, 2, dev->ifindex, txq->index, txq->tx_packets + 1,
++	    first_tx_desc - txq->tx_desc_area, desc_count, txq->tx_ring_size,
++	    txq->tx_desc_count, skb->len, skb_shinfo(skb)->gso_segs);
++	PHY(2, 4, dev->ifindex, txq->index, txq->tx_packets + 1,
++	    first_tx_desc - txq->tx_desc_area, desc_count, txq->tx_ring_size,
++	    txq->tx_desc_count, skb->len, skb_shinfo(skb)->nr_frags);
+ 	return 0;
+ err_release:
+ 	/* TODO: Release all used data descriptors; header descriptors must not
+@@ -936,6 +961,8 @@
+ 		desc->buf_ptr = skb_frag_dma_map(mp->dev->dev.parent,
+ 						 this_frag, 0, desc->byte_cnt,
+ 						 DMA_TO_DEVICE);
++		PHY(2, 2, mp->dev->ifindex, txq->index, txq->tx_packets + 1,
++		    tx_index, 1, desc->byte_cnt, desc->buf_ptr & 63);
+ 	}
+ }
+ 
+@@ -982,6 +1009,8 @@
+ 	desc->byte_cnt = length;
+ 	desc->buf_ptr = dma_map_single(mp->dev->dev.parent, skb->data,
+ 				       length, DMA_TO_DEVICE);
++	PHY(2, 2, dev->ifindex, txq->index, txq->tx_packets + 1,
++	    tx_index, 0, length, desc->buf_ptr & 63);
+ 
+ 	__skb_queue_tail(&txq->tx_skb, skb);
+ 
+@@ -999,6 +1028,12 @@
+ 	txq_enable(txq);
+ 
+ 	txq->tx_desc_count += nr_frags + 1;
++	PHY(1, 2, dev->ifindex, txq->index, txq->tx_packets + 1,
++	    tx_index, nr_frags + 1, txq->tx_ring_size,
++	    txq->tx_desc_count, skb->len, skb_shinfo(skb)->gso_segs);
++	PHY(2, 4, dev->ifindex, txq->index, txq->tx_packets + 1,
++	    tx_index, nr_frags + 1, txq->tx_ring_size,
++	    txq->tx_desc_count, skb->len, skb_shinfo(skb)->nr_frags);
+ 
+ 	return 0;
+ }
+@@ -1014,10 +1049,23 @@
+ 	txq = mp->txq + queue;
+ 	nq = netdev_get_tx_queue(dev, queue);
+ 
+-	if (has_tiny_unaligned_frags(skb) && __skb_linearize(skb)) {
+-		netdev_printk(KERN_DEBUG, dev,
+-			      "failed to linearize skb with tiny unaligned fragment\n");
+-		return NETDEV_TX_BUSY;
++	/* Per-queue ordinal under the existing TX lock. No descriptor writes. */
++	PHY(1, 1, dev->ifindex, queue, txq->tx_packets + 1, skb->len);
++	PHY(2, 1, dev->ifindex, queue, txq->tx_packets + 1, skb->len,
++	    skb_headlen(skb), skb_shinfo(skb)->nr_frags, skb_is_gso(skb),
++	    skb_shinfo(skb)->gso_size, skb_shinfo(skb)->gso_segs,
++	    skb_shinfo(skb)->gso_type, skb->ip_summed, txq->tx_desc_count);
++
++	if (has_tiny_unaligned_frags(skb)) {
++		ret = __skb_linearize(skb);
++		PHY(2, 5, dev->ifindex, queue, txq->tx_packets + 1, ret);
++		if (ret) {
++			PHY(1, 3, dev->ifindex, queue, txq->tx_packets + 1,
++			    ret, 1);
++			netdev_printk(KERN_DEBUG, dev,
++				      "failed to linearize skb with tiny unaligned fragment\n");
++			return NETDEV_TX_BUSY;
++		}
+ 	}
+ 
+ 	length = skb->len;
+@@ -1030,9 +1078,14 @@
+ 		txq->tx_bytes += length;
+ 		txq->tx_packets++;
+ 
+-		if (txq->tx_desc_count >= txq->tx_stop_threshold)
++		if (txq->tx_desc_count >= txq->tx_stop_threshold) {
+ 			netif_tx_stop_queue(nq);
++			PHY(2, 8, dev->ifindex, queue, txq->tx_desc_count,
++			    txq->tx_stop_threshold);
++		}
+ 	} else {
++		PHY(1, 3, dev->ifindex, queue, txq->tx_packets + 1, ret, 0);
++		PHY(2, 6, dev->ifindex, queue, txq->tx_packets + 1, ret);
+ 		txq->tx_dropped++;
+ 		dev_kfree_skb_any(skb);
+ 	}
+@@ -1058,8 +1111,10 @@
+ 	expected_ptr = (u32)txq->tx_desc_dma +
+ 				txq->tx_curr_desc * sizeof(struct tx_desc);
+ 
+-	if (hw_desc_ptr != expected_ptr)
++	if (hw_desc_ptr != expected_ptr) {
+ 		txq_enable(txq);
++		PHY(1, 4, mp->dev->ifindex, txq->index, txq->tx_desc_count);
++	}
+ 
+ out:
+ 	__netif_tx_unlock(nq);
+@@ -1074,6 +1129,13 @@
+ 	int reclaimed;
+ 
+ 	__netif_tx_lock_bh(nq);
++
++	/* FIFO may contain several skbs, each spanning multiple slots.
++	 * The driver dequeues one skb per interrupt-marked descriptor.
++	 */
++	PHY(1, 5, mp->dev->ifindex, txq->index,
++	    txq->tx_packets - skb_queue_len(&txq->tx_skb) + 1,
++	    txq->tx_used_desc, txq->tx_desc_count, budget, force);
+ 
+ 	reclaimed = 0;
+ 	while (reclaimed < budget && txq->tx_desc_count > 0) {
+@@ -1087,6 +1149,9 @@
+ 		desc_dma_map = txq->tx_desc_mapping[tx_index];
+ 
+ 		cmd_sts = desc->cmd_sts;
++		PHY(2, 7, mp->dev->ifindex, txq->index,
++		    txq->tx_packets - skb_queue_len(&txq->tx_skb) + 1,
++		    tx_index, cmd_sts, txq->tx_desc_count, force);
+ 
+ 		if (cmd_sts & BUFFER_OWNED_BY_DMA) {
+ 			if (!force)
+@@ -1115,6 +1180,10 @@
+ 						 DMA_TO_DEVICE);
+ 		}
+ 
++		PHY(2, 13, mp->dev->ifindex, txq->index,
++		    txq->tx_packets - skb_queue_len(&txq->tx_skb) + 1,
++		    tx_index, IS_TSO_HEADER(txq, desc->buf_ptr) ? 2 : desc_dma_map,
++		    desc->byte_cnt, txq->tx_desc_count);
+ 		if (cmd_sts & TX_ENABLE_INTERRUPT) {
+ 			struct sk_buff *skb = __skb_dequeue(&txq->tx_skb);
+ 
+@@ -1129,6 +1198,9 @@
+ 
+ 	}
+ 
++	PHY(1, 6, mp->dev->ifindex, txq->index,
++	    txq->tx_packets - skb_queue_len(&txq->tx_skb) + 1,
++	    txq->tx_used_desc, txq->tx_desc_count, reclaimed);
+ 	__netif_tx_unlock_bh(nq);
+ 
+ 	if (reclaimed < budget)
+@@ -2180,7 +2252,9 @@
+ 	u32 int_cause;
+ 	u32 int_cause_ext;
+ 
+-	int_cause = rdlp(mp, INT_CAUSE) & mp->int_mask;
++	int_cause = rdlp(mp, INT_CAUSE);
++	PHY(1, 7, mp->dev->ifindex, in_hardirq(), int_cause, mp->int_mask);
++	int_cause &= mp->int_mask;
+ 	if (int_cause == 0)
+ 		return 0;
+ 
+@@ -2188,6 +2262,7 @@
+ 	if (int_cause & INT_EXT) {
+ 		int_cause &= ~INT_EXT;
+ 		int_cause_ext = rdlp(mp, INT_CAUSE_EXT);
++		PHY(1, 8, mp->dev->ifindex, in_hardirq(), int_cause_ext);
+ 	}
+ 
+ 	if (int_cause) {
+@@ -2213,11 +2288,13 @@
+ 	struct net_device *dev = (struct net_device *)dev_id;
+ 	struct mv643xx_eth_private *mp = netdev_priv(dev);
+ 
++	PHY(1, 9, dev->ifindex, irq);
+ 	if (unlikely(!mv643xx_eth_collect_events(mp)))
+ 		return IRQ_NONE;
+ 
+ 	wrlp(mp, INT_MASK, 0);
+ 	napi_schedule(&mp->napi);
++	PHY(1, 10, dev->ifindex, irq);
+ 
+ 	return IRQ_HANDLED;
+ }
+@@ -2277,14 +2354,20 @@
+ {
+ 	enum { TX_CREDIT = 64, TX_QUANTUM = 16, REFILL_CREDIT = 64 };
+ 	struct mv643xx_eth_private *mp;
++	int phy_if;
+ 	int refill_left = REFILL_CREDIT;
+ 	int tx_left = TX_CREDIT;
+ 	int work_done;
+ 
+ 	mp = container_of(napi, struct mv643xx_eth_private, napi);
++	phy_if = mp->dev->ifindex;
++	PHY(1, 11, phy_if, budget, mp->oom, mp->work_tx, mp->work_tx_end,
++	    mp->work_rx, mp->work_rx_refill, mp->work_link);
+ 	/* NETPOLL must not cancel the sole outstanding RX allocation retry. */
+-	if (unlikely(!budget && mp->oom))
++	if (unlikely(!budget && mp->oom)) {
++		PHY(1, 12, phy_if, 0, 0, 0, 0, 1);
+ 		return 0;
++	}
+ 
+ 	if (unlikely(mp->oom)) {
+ 		mp->oom = 0;
+@@ -2313,8 +2396,11 @@
+ 		if (!queue_mask) {
+ 			/* Leave credit-blocked work for the next poll. */
+ 			if ((!tx_left && mp->work_tx) ||
+-			    (!refill_left && !mp->oom && mp->work_rx_refill))
++			    (!refill_left && !mp->oom && mp->work_rx_refill)) {
++				PHY(1, 12, phy_if, budget, work_done,
++				    TX_CREDIT - tx_left, REFILL_CREDIT - refill_left, 2);
+ 				return budget;
++			}
+ 			if (mv643xx_eth_collect_events(mp))
+ 				continue;
+ 			break;
+@@ -2358,17 +2444,26 @@
+ 
+ 		if (mp->oom)
+ 			mod_timer(&mp->rx_oom, jiffies + (HZ / 10));
++		PHY(1, 15, phy_if, work_done, mp->oom);
+ 		/* Do not dereference port state after releasing NAPI ownership. */
+-		if (napi_complete_done(napi, work_done))
++		if (napi_complete_done(napi, work_done)) {
+ 			writel(mask, base + INT_MASK);
+-	}
+-
++			PHY(1, 13, phy_if, 1, mask);
++		} else {
++			PHY(1, 13, phy_if, 0, 0);
++		}
++	}
++
++	PHY(1, 12, phy_if, work_done, work_done, TX_CREDIT - tx_left,
++	    REFILL_CREDIT - refill_left, 0);
+ 	return work_done;
+ }
+ 
+ static inline void oom_timer_wrapper(struct timer_list *t)
+ {
+ 	struct mv643xx_eth_private *mp = from_timer(mp, t, rx_oom);
++
++	PHY(1, 14, mp->dev->ifindex);
+ 
+ 	napi_schedule(&mp->napi);
+ }
