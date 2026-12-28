@@ -61,8 +61,8 @@
     {
       "id": "MD06",
       "outcome": "parziale",
-      "reason": "Primo bordo senza manutenzione. Osservatore p1 con custode esterno verificato nel guest. Calendario e ATA esterni a questa prova.",
-      "record": "resume-v1/custody",
+      "reason": "Custode verificato nel guest. Due veti prima della richiesta sul ferro, con rilascio confermato a parte. Si distinguono stato del check e fermo del banco.",
+      "record": "resume-v1/budget-veto",
       "discriminant": "Attestare scheduler, lavoro di fondo, età delle cache, azione MD, lock e copertura delle finestre. Usare contatori brevi su membri e CPU come confronto.",
       "source": "docs/evidence/storage-native/workload.md e maintenance-audit.md",
       "question": "La telemetria di produzione distingue manutenzione, lock e carico di fondo?",
@@ -485,13 +485,18 @@
     },
     {
       "id": "MEM09",
-      "outcome": "non discriminata",
-      "reason": "Mancano rampa di andata e ritorno, pressione e progresso di due servizi con domanda controllata.",
-      "record": "v3/scorecard",
+      "outcome": "parziale",
+      "reason": "Buddyinfo della 96 ai due bordi di un avvio escluso, con 13 blocchi di ordine 10 in entrambi. Mancano contesa e pagine effettivamente assegnate.",
+      "record": "resume-v1/queues",
       "discriminant": "Allineare vmstat, pagine lette, fault, reclaim e VmHWM ai delta di servizio e di CPU.",
       "source": "MEM-04 · testing/mem04.md, evidence/mem04/v1/memory.json",
       "question": "MemAvailable basta per giudicare la pressione?",
-      "priority": "P1"
+      "priority": "P1",
+      "previous": {
+        "outcome": "non discriminata",
+        "reason": "Mancano rampa di andata e ritorno, pressione e progresso di due servizi con domanda controllata.",
+        "record": "v3/scorecard"
+      }
     },
     {
       "id": "MEM10",

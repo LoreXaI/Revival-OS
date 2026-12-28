@@ -257,6 +257,39 @@ I due controlli devono riuscire sullo stesso avvio e con la stessa geometria, a 
 
 Alla lettura ordinaria successiva si sono rinnovati entrambi gli attributi, 29 e 25 °C. Un veto al ricontrollo dopo quiete può derivare da più condizioni. I dati non permettono di attribuirlo a un rinnovo concorrente. Seguono due accessi senza risposta, il secondo con errore di raggiungibilità. L'operatore ha riferito un distacco accidentale del cavo. Dopo il ripristino, accesso autenticato sul medesimo avvio, GE0 a 1 Gbit/s full duplex e GE1 senza portante. Mancano durata esatta dell'interruzione, prova di cambio indirizzo e riscontro applicativo delle sessioni aperte. Le esclusioni precedono qualsiasi avvio di manutenzione.
 
+### Perché il primo tentativo non misura il RAID?
+
+Due controlli positivi distanti 363,10 s hanno consentito al supervisore di tentare l'avvio. Il [veto sul lock](evidence/phy01/resume-v1/start-veto.json) precede la richiesta al sottosistema MD. Il supervisore ha conservato l'esito incerto. I successivi riscontri indipendenti attestano RAID inattivo, assenza di errori, limiti di sistema, mount originario e rimozione dell'area temporanea.
+
+Il programma di prova esigeva anche il lock dei volumi secondari. Al rilascio mancava quel file. Nel gestore nativo della 96 la funzione `lock_volumes` esce subito sul primario. Il percorso corretto richiede un solo array, registro secondario assente, calendario compatibile e blocchi esclusivi del pianificatore e dell'avvio RAID. La verifica del registro viene ripetuta prima di agire. Nessun lock viene creato per aggirare un veto.
+
+La coppia di controlli seguente dista 576,34 s. Entrambi i membri hanno aggiornato gli attributi, rispettivamente a 30 e 26 °C. Sul percorso primario passano i lock e tre controlli termici coerenti. Il [secondo veto](evidence/phy01/resume-v1/budget-veto.json) precede ancora il comando di check. Dal via all'errore trascorrono 7,083 s, inclusi ingresso nel programma e chiusura del tentativo. Il vincolo interno di 6 s prima della mutazione comprendeva la misura nativa di quiete da 2 s. Non è misurata la durata dei singoli accessi ATA. Il successivo rilascio conferma nuovamente limiti, assenza di errori e stato inattivo.
+
+### Quali limiti espongono le code e quanta memoria contigua rimane libera?
+
+Il [campione di ammissione](evidence/phy01/resume-v1/queues.json) proviene dalla 96 ordinaria dopo la verifica di quiete. Le due colonne dei membri coincidono per tutti i campi. Un trattino indica un valore non ottenuto. L'ordine dei membri segue gli slot RAID1.
+
+| Attributo | MD | Ciascun membro |
+|---|---:|---:|
+| `max_sectors_kb` | 1.280 KiB | 1.280 KiB |
+| `max_hw_sectors_kb` | 32.767 KiB | 32.767 KiB |
+| `max_segments` | 128 | 128 |
+| `max_segment_size` | 65.536 B | 65.536 B |
+| `read_ahead_kb` | 128 KiB | 128 KiB |
+| `optimal_io_size` | 0 B | 0 B |
+| `minimum_io_size` | 4.096 B | 4.096 B |
+| `logical_block_size` | 512 B | 512 B |
+| `physical_block_size` | 4.096 B | 4.096 B |
+| `dma_alignment` | maschera 511 | maschera 511 |
+| `nomerges` | 0 | 0 |
+| `nr_requests` | — | 62 |
+| `scheduler` | — | mq-deadline |
+| `queue_depth` | — | 31 |
+
+I limiti dello strato a blocchi, la profondità del dispositivo e la quantità di lavoro contemporaneamente in volo nel check sono grandezze distinte. Per esempio, 31 comandi ammessi sul disco non dimostrano che il check utilizzi 31 slot.
+
+In Linux 6.12.119 `mm/vmstat.c`, funzione `frag_show_print`, legge i conteggi di ciascun ordine senza sincronizzarli. Nella zona Normal, con pagine da 4 KiB, le liste di `/proc/buddyinfo` rappresentano 119.740 KiB all'ammissione e 119.152 KiB [al rilascio](evidence/phy01/resume-v1/budget-veto.json). In entrambi i campioni compaiono 13 blocchi di ordine 10 da 4 MiB ciascuno. Restano ignote l'identità delle pagine, la contiguità dei BIO e la pressione durante la manutenzione. La differenza fra i campioni comprende la preparazione e il rilascio e non misura il consumo di un check.
+
 ## Quali priorità raggiungono il disco?
 
 [Politiche e classi di lavoro](evidence/phy01/resume-v1/policy.json) · [Controverifica sul codice ARM della 96](evidence/phy01/resume-v1/priorities-r3.json)

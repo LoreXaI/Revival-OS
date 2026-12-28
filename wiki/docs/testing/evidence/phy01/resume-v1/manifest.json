@@ -1,15 +1,18 @@
 {
   "attachments": {
+    "budget-veto.json": "5530f75ee5dab03564214582895b259b89282cd923ea2669d9b787286aa62f1d",
     "custody.json": "abe9553abc5d9e8f14624c9f963329ed48441a1f3853710edd83966b8680e106",
-    "edges.json": "bad9ade30626c669fffc837a1c9b647c08621d9dfb9e2f32e0a9801543699ae5",
+    "edges.json": "67235fe56db34e204e70aaad1936a2d20a58f0b1248109838a37c38399eb739b",
     "freeze.json": "5335aa8197c0d8933af6219d8594b1883168211cd5d8abbcc09392abb403d3ca",
     "policy.json": "f00ef8f7640688680657b89e991e291952f1d17d6b2f4492e7e7c06653e1783b",
     "priorities-r3.json": "6de8102f9727968e7ba51eeca30e8d7a8289b41d53b504fa0d7d2d0d191b37cb",
+    "queues.json": "8a21a63cf7f52ba12df0fd0ac830afe7e85dd96b0c058f5dbd0d110598d761a9",
     "reader.json": "8042996b7ce7ee1110921456a1818933ea11099e6577b832d682957310dfac18",
-    "register.json": "62334e6b684ece7b9bb542c25a62dc205fba9596e155440f90217d7968dfdc96",
+    "register.json": "89929bcb418a80fa47084681e999c006c67fc6ed02dc68372109a6b1364e91b5",
     "report.json": "f9dc0243ae73373d56ba45f0f71a5b5f8dd4b003ba970e23df388473029717db",
     "score.json": "898bb67b576436176b74127af1c9f2df96395f2924219dbb23eeb626d4c2e58b",
-    "sd1.json": "135582c428368ff89289593d4620c1c9d7ea126629e17a8bc3eda817a92243ec"
+    "sd1.json": "135582c428368ff89289593d4620c1c9d7ea126629e17a8bc3eda817a92243ec",
+    "start-veto.json": "a974fd8a081b19b1310cc6017adebef3ce265df23cd5ac34ab0eac27340b5814"
   },
   "baseline": "c2d0cab569d378afee69eaf8322e2450eb82db93",
   "method": "6e617046795c67d2855106d51abc57a8c45a60d4",
@@ -24,7 +27,13 @@
     "a/mem96/v3/console.log": "cc3815878dd7e3e3894c8263cf050e309338ea7ea283a1fa29dfea62e0e1a62f",
     "a/mem96/v3/fsck.log": "dfe4992465cd129c98ccb3cab563e35ccbb4e4db39c6d7e5a44365b47804f670",
     "a/mem96/v3/inputs.json": "376b2eda4dbc043ee08b50377942119280e601bad7bf0be7d0af60c39d47a0bd",
-    "physical/md96/SHA256SUMS": "335ad980bbf280f1b7ad72d377c60fce216895c95b3a2f26de0548fcac373d10",
+    "physical/md96/SHA256SUMS": "a1fe778283982a96526bebdf8b501c0a7c7c5c6d665a5b26de91bebc76561d00",
+    "physical/md96/phy01-r2-md96-solo-01/gate.json": "4cf4ada172bfdb2cdabf916e53fc4fbeafedac3b593843af82f5e95adf2cd589",
+    "physical/md96/phy01-r2-md96-solo-01/manifest.json": "98e22daf47796211308ade75bafceb777009fb0a8dbb224a81e86fc9ebda9cae",
+    "physical/md96/phy01-r2-md96-solo-02/gate.json": "1e58355549e849680ae1f2b4aae7e8208480a6a2c9c67c9f3c6f818c904d7b72",
+    "physical/md96/phy01-r2-md96-solo-02/manifest.json": "b07270505b1fdc29baad86b6386c36be057faf7a758ad9f40835920b31b0e496",
+    "physical/md96/solo-01-scope-close.json": "3cd0261d6dd59447b7fb099138e5e170e49f6ab9094b7f1cdfb3bf1e7554838c",
+    "physical/md96/solo-02-scope-close.json": "b79f192aa42c961371fc4c59e82253f6ae2b8a403d844d9be2d1063f4b67f001",
     "physical/md96/survey-01.json": "3ce3e89d81f14f5afb5cbc2a416891ed7b6755c2b7e0709aee9e62cc3d7857fd",
     "physical/md96/survey-02.json": "423eebfd63a9a39a594ca5e15e90df46049f694be287842d17f31d1930e4f33f",
     "physical/md96/survey-03.json": "b40e5f4be9283b15eaceca117f0152c30bea908e61cda79de9eeca6e6c731d14",
@@ -32,8 +41,12 @@
     "physical/md96/survey-05.json": "57aad8d5a2a4f332b27bb5f405146410a59f657ff7324650f594b3082a99d28f",
     "physical/md96/survey-06.json": "add207b53ba8e485ca68e5593d0d71392abd7b875a56ac53eeb48362ac37d95a",
     "physical/md96/survey-07.json": "15837a8ea4073536b1d3e3f131cd9e4084876bf8a66992ff5936c4c326aa93c9",
+    "physical/md96/survey-08.json": "68c346f56169473e532e286947d3bf423129b4db39543cae1ebd213126d43f52",
+    "physical/md96/survey-09.json": "1731c41d5e9f73054cdb484db11beb1f1ade8bca9c6748bcb16f6dbc39bb57f5",
     "physical/md96/unmount-01.json": "aba091cc77124d7b918a486cfc1915e80169ea87892d52557762457e8f8ea9ac",
     "physical/md96/unmount-02.json": "536f9027b0ebb8c3be2157e484bec09c9f9d200e7f90ff1d6d7f4c69ad47ce84",
+    "physical/md96/unmount-03.json": "34095c093e912210a0eca2e5aaab7b168c4e18f9526234dcdd529dcf7ae4ad05",
+    "physical/md96/unmount-04.json": "72a450a5b8330ca2c53ba36709fc6373bb60ff70ae3cec87833a0a2d92b29dfb",
     "physical/phy01-r2-smb96-baab-01/manifest.json": "5220fb80dd6fd99f63913a8df51ad3379cbf4855e22516e0caeec87dbef20404",
     "physical/preflight-02.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "physical/preflight-03.json": "4b33d13f3e36570b1891e5382a566466dcd335faaaf54a33f774779a31e5cd18",
@@ -77,14 +90,19 @@
       "sha256": "98b9eae7bbfde7534f0716a69306cfadad0845906a337293cd4c71cc42eaad5a"
     },
     "native96.py": {
-      "commit": "b8936e6603d065ec28676305498ab46f0801820a",
+      "commit": "8770c186d88b88c12ca9c78cd27e671eba7e579b",
       "path": "tools/kirkwood-sim/phy01/native96.py",
-      "sha256": "034257baad4f49befa96a4daa562de50f48d854d093b33d79c14bc6e0c5737d9"
+      "sha256": "c34fae576e67feca9224f0d571b2f6aca3b6f7c39a04efc4c980d253b9ef7e2c"
     },
     "plateau.py": {
       "commit": "ff90807e40031ea17d96482b8b029e5668f6a792",
       "path": "tools/kirkwood-sim/phy01/plateau.py",
       "sha256": "5bba301fa73a98f7ab093be4ccc9011582167e959cd8574e863914f4518eef17"
+    },
+    "queues96.py": {
+      "commit": "e4277b617717ad3abae4e8a66ebe34991caf4d20",
+      "path": "tools/kirkwood-sim/phy01/queues96.py",
+      "sha256": "5c911df7a5dc66f4a8fcf79e27f1580a60ba7f3135601f0c71d2423791c2a7a8"
     },
     "reader/audit.py": {
       "commit": "ec1cab9614d64b018674eb822661cd2a3d2550cb",
@@ -107,9 +125,9 @@
       "sha256": "e5734e958b9ec8804c9bf36f08ffad1bf942141b22eb281a9a350f8c1c1204ee"
     },
     "register2.py": {
-      "commit": "7067df8fe218cc3488be37a75de0dfc7d8900201",
+      "commit": "8770c186d88b88c12ca9c78cd27e671eba7e579b",
       "path": "tools/kirkwood-sim/phy01/register2.py",
-      "sha256": "0b0646a99387107e68e479b33fb2952d8072d7b1259b9e03e177269af553e4b5"
+      "sha256": "1f4fa67c4bf8cac08c55d44e254bb1eaa4eedff912d5c7e95e5fb773a8d4f8c5"
     },
     "resume.py": {
       "commit": "7d1fc8f26dc74ca15f2a54f1685ed4afe86b4796",
@@ -125,6 +143,11 @@
       "commit": "ff90807e40031ea17d96482b8b029e5668f6a792",
       "path": "tools/kirkwood-sim/phy01/test_monitor96.py",
       "sha256": "98b1b640328b673cc3af53c77f27fe0bae0bd4fed38666d843f01308ab84433b"
+    },
+    "test_queues96.py": {
+      "commit": "e4277b617717ad3abae4e8a66ebe34991caf4d20",
+      "path": "tools/kirkwood-sim/phy01/test_queues96.py",
+      "sha256": "4bda43cf1ce7caded8d65dc28f3dea0aed5d1f4faded6c51c000a3fa92279195"
     },
     "test_resume.py": {
       "commit": "b8936e6603d065ec28676305498ab46f0801820a",

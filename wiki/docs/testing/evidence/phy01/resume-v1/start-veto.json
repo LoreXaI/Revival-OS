@@ -1,0 +1,127 @@
+{
+  "background": {
+    "accounted_s": 5.8,
+    "action": "idle",
+    "array": {
+      "busy_pct": 0.0,
+      "end_in_flight": 0,
+      "mean_queue": 0.0,
+      "read_ios": 0,
+      "read_ms_per_io": null,
+      "read_sectors": 0,
+      "write_ios": 0,
+      "write_sectors": 0
+    },
+    "busy_pct": 36.37931034482759,
+    "busy_wall_s": 2.11,
+    "capture_width_max_s": 0.040000000000873115,
+    "cpu_ticks": [
+      55,
+      0,
+      155,
+      369,
+      0,
+      0,
+      1,
+      0
+    ],
+    "diagnostic_only": true,
+    "duration_bounds_s": [
+      5.759999999996799,
+      5.83999999999447
+    ],
+    "historical": false,
+    "iowait_pct": 0.0,
+    "irq_groups": {
+      "cesa": 0,
+      "eth": 77,
+      "storage": 0
+    },
+    "irq_s": 126.59758203813654,
+    "kernel_median_MiB_s": null,
+    "limits_KiB_s": [
+      "1000 (system)",
+      "200000 (system)"
+    ],
+    "longest_gap_s": 5.789999999993597,
+    "mdstat_MiB_s": null,
+    "mean_member_MiB": 0.0,
+    "members": [
+      {
+        "busy_pct": 0.0,
+        "end_in_flight": 0,
+        "mean_queue": 0.0,
+        "read_ios": 0,
+        "read_ms_per_io": null,
+        "read_sectors": 0,
+        "write_ios": 0,
+        "write_sectors": 0
+      },
+      {
+        "busy_pct": 0.0,
+        "end_in_flight": 0,
+        "mean_queue": 0.0,
+        "read_ios": 0,
+        "read_ms_per_io": null,
+        "read_sectors": 0,
+        "write_ios": 0,
+        "write_sectors": 0
+      }
+    ],
+    "net_dev_delta": [
+      6152,
+      43,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13785,
+      42,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "observations": 2,
+    "schema": "phy01-md-window-v1",
+    "softirq_groups": {
+      "cesa": null,
+      "eth": 77,
+      "storage": 0
+    },
+    "softirq_pct": 0.1724137931034483,
+    "softirq_s": 213.12607944755865,
+    "span_s": 5.789999999993597,
+    "tick_span_residual_s": 0.010000000006402665
+  },
+  "check_started": false,
+  "gate_sha256": "4cf4ada172bfdb2cdabf916e53fc4fbeafedac3b593843af82f5e95adf2cd589",
+  "later_cleanup_verified": true,
+  "manifest_sha256": "98e22daf47796211308ade75bafceb777009fb0a8dbb224a81e86fc9ebda9cae",
+  "passive_return": {
+    "degraded": "0",
+    "errors_count": "0",
+    "forced_shutdown": "0",
+    "mismatch_cnt": "0",
+    "resync_start": "none",
+    "sync_action": "idle",
+    "sync_completed": "none",
+    "sync_max": "max",
+    "sync_min": "0",
+    "sync_speed_max": "200000 (system)",
+    "sync_speed_min": "1000 (system)"
+  },
+  "post_idle": 2,
+  "release_sha256": "3cd0261d6dd59447b7fb099138e5e170e49f6ab9094b7f1cdfb3bf1e7554838c",
+  "result": "unverified",
+  "schema": "phy01-native-prestart-1",
+  "scope": "No check speed. Original controller result retained. Separate receipt for later temporary file cleanup. Lock state at cleanup is not a chronology.",
+  "secondary_lock_present_at_cleanup": false,
+  "stage": "start lock",
+  "sysfs_same": true,
+  "verified_files": 15
+}
