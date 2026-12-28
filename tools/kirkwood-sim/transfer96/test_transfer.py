@@ -43,6 +43,7 @@ class Transfer(unittest.TestCase):
 
     def test_irq(self):
         irq = self.d["irq"]
+        self.assertEqual(irq["summary"]["historical_irq"]["within15"], 3)
         self.assertEqual(
             [irq["summary"][k]["within15"] for k in ("sim07", "f1", "swapped")],
             [2, 4, 0],

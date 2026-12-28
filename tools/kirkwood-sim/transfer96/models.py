@@ -80,6 +80,7 @@ def irq(a):
         canonical(contrast.compare(hist["reference"], rows)) == hist, "historical model"
     )
     offset = median(hist["historical_irq_minus_reverse"])
+    tolerance = source("prior")["tx"]["irq_relative_tolerance"]
     pred = {k: forecast_irq(k, a["reference"], hist) for k in ("ryzen", "i3")}
     out = []
     for group in rows:
@@ -116,7 +117,9 @@ def irq(a):
         "summary": {
             k: {
                 "MAPE_pct": mean(abs(r["errors_pct"][k]) for r in out),
-                "within15": sum(abs(r["errors_pct"][k]) <= 15 for r in out),
+                "within15": sum(
+                    abs(r["irq"] / pred[r["peer"]][k] - 1) <= tolerance for r in out
+                ),
             }
             for k in pred["ryzen"]
         },
