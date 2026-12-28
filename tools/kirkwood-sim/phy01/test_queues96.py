@@ -45,3 +45,27 @@ class PassiveInventory(unittest.TestCase):
         del data["queue"]["member1"]
         with self.assertRaises(ValueError):
             inventory(encode())
+
+
+class Archive(unittest.TestCase):
+    def test_return_without_check(self):
+        import json
+        from .reevaluate import ROOT
+        if not (ROOT/"queues.json").exists():
+            self.skipTest("separate documentation checkout")
+        intake = json.loads((ROOT/"queues.json").read_bytes())
+        release = json.loads((ROOT/"budget-veto.json").read_bytes())
+        self.assertEqual(intake["queue"]["member0"], intake["queue"]["member1"])
+        self.assertEqual({k for k,v in intake["queue"]["md"].items() if v is None},
+                         {"nr_requests", "scheduler", "queue_depth"})
+        for key in ("start-veto", "budget-veto"):
+            veto = json.loads((ROOT/f"{key}.json").read_bytes())
+            self.assertFalse(veto["check_started"])
+            self.assertTrue(veto["later_cleanup_verified"])
+            self.assertEqual(veto["result"], "unverified")
+            self.assertEqual(veto["passive_return"]["sync_action"], "idle")
+        for sample in (intake["buddy"], release["buddy_at_cleanup"]):
+            self.assertEqual(len(sample), 1)
+            raw = sample[0]
+            line = "Node 0, zone Normal " + " ".join(map(str, raw["free_blocks"]))
+            self.assertEqual(sample, buddy([line]))
