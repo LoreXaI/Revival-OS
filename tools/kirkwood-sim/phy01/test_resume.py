@@ -102,3 +102,16 @@ class Bench(unittest.TestCase):
             sequence([json.dumps(data).encode()])
         data.update(rc=255,transport_cause="no_route")
         self.assertEqual(sequence([json.dumps(data).encode()])["edges"][0]["transport_cause"],"no_route")
+
+    def test_return_after_outage(self):
+        from .native96 import sequence
+        p=dict(query_sha256="b"*64,rc=0,threads=[],
+               fields=dict(uptime_begin="130.4 4",sync_action="idle",connections="0 0",power_0="spinning",
+                           power_1="spinning",boot="private",geometry="private",ge0="1 1000 full",ge1_carrier="0"))
+        missing=dict(query_sha256="c"*64,rc=255,fields={},threads=[],begin_ns=10,end_ns=20)
+        result=sequence(json.dumps(v).encode() for v in (p,missing,p))
+        row=result["edges"][-1]
+        self.assertTrue(row["same_boot_and_geometry_as_last_frame"])
+        self.assertEqual(row["link"]["Mbps"],1000)
+        self.assertNotIn("private",json.dumps(result))
+        self.assertNotIn("since_previous_end_s",row)

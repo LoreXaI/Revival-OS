@@ -33,6 +33,11 @@ def snapshot(rec):
                   states=[h[f"power_{i}"] for i in range(2)],
                   observed=[dict(role=r,nice=n,policy=p,rt_priority=t,threads=c)
                             for (r,n,p,t),c in sorted(threads.items())])
+    if "ge0" in h:
+        carrier,mbps,duplex = h["ge0"].split()
+        require(duplex in ("full","half"),"GE0")
+        result["link"]=dict(ge0_carrier=int(carrier),Mbps=int(mbps),duplex=duplex,
+                            ge1_carrier=int(h["ge1_carrier"]))
     if "thermal_before" in h:
         stamp,x,t,y,u = map(int,h["thermal_before"].split())
         result["stable_thermal"] = (h["thermal_before"] == h["thermal_after"]
@@ -49,7 +54,7 @@ def snapshot(rec):
 
 def sequence(records):
     out=[]
-    previous=None
+    previous=last_received=None
     for raw in records:
         rec = json.loads(raw)
         h = rec["fields"]
@@ -59,6 +64,9 @@ def sequence(records):
             previous=None
             out.append(s)
             continue
+        if last_received is not None:
+            s["same_boot_and_geometry_as_last_frame"]=all(h[k]==last_received[k] for k in ("boot","geometry"))
+        last_received=h
         if previous is not None:
             require(previous["boot"]==h["boot"] and h["geometry"]==previous["geometry"],"different device")
             if "uptime_end" in previous:
