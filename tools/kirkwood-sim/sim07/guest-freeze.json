@@ -1,0 +1,73 @@
+{
+  "domain": "Loopback QD1 16 x 64 KiB. Server CPU 80 ms/request. B adds equal-priority CPU work per 20 ms.",
+  "expected": {
+    "A": {
+      "completed_credits": 0,
+      "cpu_us": 1280000,
+      "duration_us": 1280000,
+      "pauses_ge130ms": 0,
+      "sink_us": [
+        80000,
+        160000,
+        240000,
+        320000,
+        400000,
+        480000,
+        560000,
+        640000,
+        720000,
+        800000,
+        880000,
+        960000,
+        1040000,
+        1120000,
+        1200000,
+        1280000
+      ]
+    },
+    "B": {
+      "completed_credits": 63,
+      "cpu_us": 1280000,
+      "duration_us": 2558000,
+      "pauses_ge130ms": 16,
+      "sink_us": [
+        158000,
+        318000,
+        478000,
+        638000,
+        798000,
+        958000,
+        1118000,
+        1278000,
+        1438000,
+        1598000,
+        1758000,
+        1918000,
+        2078000,
+        2238000,
+        2398000,
+        2558000
+      ]
+    }
+  },
+  "group": "one boot, no fit",
+  "id": "sim07-arm926-b01",
+  "order": "ABBA",
+  "scoring": "All per window except ratio of arm mean durations. Intervals include first. Inclusive bounds. Allow 20% dilation vs ideal sharing and three scheduling ticks around threshold. Semantic check only. No timing transfer to physical hardware.",
+  "tests": {
+    "credits_B_range": [
+      48,
+      80
+    ],
+    "duration_B_over_A_ratio": [
+      1.6,
+      2.4
+    ],
+    "pauses_A_max": 2,
+    "pauses_B_min": 12,
+    "server_cpu_us_range": [
+      1200000,
+      1500000
+    ]
+  }
+}
