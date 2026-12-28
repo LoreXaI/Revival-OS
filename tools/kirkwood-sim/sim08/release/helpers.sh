@@ -6,7 +6,7 @@ root=$(realpath "$1")
 tmp=$(realpath "$2")
 . "$root/out/r4-root-md/env"
 export TMPDIR="$tmp"
-for profile in smooth deadline gate sectors; do
+for profile in original smooth deadline gate sectors carry; do
     PYTHONPATH="$dir/../.." python3 -B -m sim08.release.instrument "$tmp" "$profile"
     make -s -C "$tmp/linux" O="$tmp/build" LOCALVERSION=-arm926-md-lab -j2 drivers/md/md.o >&2
     printf '%s\n' "$profile"

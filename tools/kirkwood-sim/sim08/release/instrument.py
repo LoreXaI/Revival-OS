@@ -15,9 +15,11 @@ def once(text, key, new):
 
 
 def sources(md, raid, mode):
-    if mode == "smooth":
+    if mode == "original":
+        pass
+    elif mode == "smooth":
         md = apply(md, "smooth")
-    elif mode in ("gate", "deadline", "sectors"):
+    elif mode in ("gate", "deadline", "sectors", "carry"):
         anchor = "\tsector_t last_check;"
         md = once(
             md,
@@ -30,10 +32,34 @@ def sources(md, raid, mode):
         )
         if mode == "deadline":
             md = once(md, "gate_credit = 0;", "windows = 0;\n\ts32 debt = 0;")
-        begin = md.index("\t\tif (currspeed > limit_min) {", md.index("PHY_MD(6,"))
-        end = md.index("\t\t\tif (!md_sync_may_continue", begin)
-        template = "gate" if mode == "sectors" else mode
+        template = "gate" if mode in ("sectors", "carry") else mode
         body = (HERE / (template + ".inc")).read_text()
+        if mode == "carry":
+            md = once(
+                md,
+                "#include <linux/phy01.h>",
+                "#include <linux/phy01.h>\n" + (HERE / "carry.h").read_text(),
+            )
+            md = once(
+                md,
+                "u32 gate_rate = 0, gate_tick = 0, gate_credit = 0;",
+                "struct md08_carry carry = { 0 };",
+            )
+            body = (
+                body[: body.index("			const u32 unit")]
+                + """			sector_t delta = io_sectors - gate_sent;
+			int ticks;
+
+			if (rate < limit_min || delta > 383)
+				goto fallback;
+			ticks = md08_update(&carry, speed_tick, rate, (u32)delta);
+			if (ticks < 0)
+				goto fallback;
+			gate_sent = io_sectors;
+			PHY_MD(12, speed_tick, rate, carry.whole * 50 + carry.rem, ticks,
+"""
+                + body[body.index("			       lower_32_bits") :]
+            )
         if mode == "sectors":
             # 100 units per 512 B sector. Keep the fractional credit in the
             # same word as whole sectors, including at the saturation limit.
@@ -61,6 +87,8 @@ def sources(md, raid, mode):
                 ),
             ):
                 body = once(body, old, new)
+        begin = md.index("\t\tif (currspeed > limit_min) {", md.index("PHY_MD(6,"))
+        end = md.index("\t\t\tif (!md_sync_may_continue", begin)
         md = md[:begin] + body + md[end:]
     else:
         raise ValueError(mode)

@@ -13,7 +13,7 @@ def main():
     parser.add_argument("tree", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument(
-        "--profile", choices=("deadline", "gate", "sectors"), default="gate"
+        "--profile", choices=("deadline", "gate", "sectors", "carry"), default="gate"
     )
     args = parser.parse_args()
     kernel = smoke.load_kernel(args.tree, smoke.LAB / "images")

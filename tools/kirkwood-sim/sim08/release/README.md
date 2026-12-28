@@ -43,10 +43,10 @@ diff -u sim08/release/helpers.txt "$WORK/sites.txt"
 Il secondo script ricompila solo md.o per ciascun profilo e termina sul
 profilo sectors. Eseguirlo a prove ferme. Il confronto riguarda i punti
 di chiamata statici di md_do_sync, non cicli o chiamate eseguite.
-MATRIX_ROOT è opzionale. Le tre matrici con questa opzione usano il
+MATRIX_ROOT è opzionale. Le quattro matrici con questa opzione usano il
 runner storico senza NIC e moduli abbinati. Nel deposito della sessione
 la cartella matrix di gate è direttamente sotto addendum, le altre
-sotto addendum/deadline e addendum/sectors. I log delle matrici sono
+sotto addendum/deadline, addendum/sectors e addendum/carry. I log delle matrici sono
 vincolati nei riepiloghi. Le prove funzionali non simulano guasti reali.
 
 Dalla radice LAB con l'ambiente client già verificato per B05, PY è
@@ -65,7 +65,7 @@ PYTHONPATH="$SIM" "$PY" -B -m sim08.release.runner "$OUT" "$PHASE" "$IMAGES/$PRO
   successivo al GET. Conservato privatamente sotto exclusions, poi coppia
   late eseguita da sola. Il carico dell'host può cambiare.
 - Due mixed deadline successive, early poi late, condividono i controlli.
-  Infine sotto sector-pairs quattro mixed in sequenza sectors, gate, gate,
+  Sotto sector-pairs quattro mixed in sequenza sectors, gate, gate,
   sectors. Attività concorrente sull'host non isolata, inclusa compilazione
   di oggetti per ispezione. Tempi di nuove acquisizioni variabili.
 - Ogni avvio verifica il GET da 49 MiB, ritorno a idle e limite di sistema,
@@ -111,3 +111,47 @@ PYTHONPATH="$SIM" "$PY" -B -m sim08.release.runner "$OUT" "$PHASE" "$IMAGES/$PRO
   solo per questi volumi. La barriera alzata al campione iniziale non
   prova il sonno. Il costo della sonda è incluso. Nessun aggiornamento
   implicito dell'ABI del firmware.
+
+## Come funziona il riporto?
+
+Il [piano frazionario](FRACTION.md) aggiunge sotto third due sequenze
+mixed simultanee. Early original, smooth, carry. Late carry, smooth,
+original. Original attiva le stesse sonde di barriera senza alterare
+il regolatore. Carry applica [carry.h](carry.h) in md_do_sync. Come
+per gate, l'intervento segue l'ammissione della prima finestra e
+precede la successiva sync_request. Il lavoro terminale, al massimo
+una finestra con il suo eventuale superamento, è compreso nel drenaggio
+senza un'ultima sospensione. Resta attiva la contesa MD ordinaria.
+
+Se il limite L è in KiB/s, il quoziente intero di L/50 dà i settori
+per tick e il resto è in cinquantesimi di settore. Al singolo tick
+bastano somme, confronto e riporto. A 32 MiB/s si alternano 655 e
+656 settori, 16.384 in 25 tick senza saturazione. Si aggiorna al
+controllo successivo senza thread periodico dedicato. All'attivazione
+obiettivo max(512, floor(8L/50)) settori. Tetto max(512, floor(12L/50)).
+Un cambio di limite scarta il credito precedente e riparte da 383
+settori prima dell'addebito. Nessuna divisione variabile nel calcolo
+dell'attesa. Si cerca il primo tick che ripristina il lotto obiettivo,
+entro dieci tick per rivalutare anche un eventuale cambio di limite.
+Con limiti bassi la rivalutazione può precedere il credito necessario.
+
+Il contatore addebita la differenza di io_sectors, esclusi i salti.
+Finestra da 256 settori e singole operazioni fino a 128 danno un
+massimo di 255 + 128 = 383 al controllo. Una richiesta più grande
+invalida la garanzia. Oltre 383 di addebito il prototipo ripiega sul
+controllo nativo. A partire da 32 tick il credito raggiunge comunque
+il tetto nel dominio 1.000–1.000.000 KiB/s. La differenza senza segno
+gestisce un passaggio dello zero, assumendo intervalli minori di un
+giro completo. Il prodotto massimo ordinario è 31 × 20.000 settori,
+prima della saturazione. Non si generalizza a HZ arbitrario.
+
+5.12 in carry conserva il credito in cinquantesimi di settore. Il
+test host con cc compila lo stesso header, usa intervalli, richieste
+e velocità variabili e confronta l'oracolo a scala intera per
+50.000 transizioni. Le prove del guest restano a limite fisso e
+geometria ordinaria. In carry.json l'ordine è capacità, limite,
+ritardo in µs, fermo, poi le colonne di sectors.grid da MiB_s.
+Le richieste già impegnate possono ancora completarsi durante il
+sonno. Il modello di stop rappresenta l'annullamento esplicito, non
+tutti i percorsi d'errore MD. I [controlli DRBD](DRBD.md) sono
+separati dalle immagini.

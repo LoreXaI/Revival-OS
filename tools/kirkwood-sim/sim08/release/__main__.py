@@ -7,7 +7,7 @@ from pathlib import Path
 from ..__main__ import PUBLIC as V1
 from ..__main__ import dump, matrix
 from ..measure import check, digest
-from . import barrier, deadline, observed, pacing, resumes, sectors
+from . import barrier, carry, deadline, drbd, observed, pacing, resumes, sectors
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = V1.parent / "v2"
@@ -50,9 +50,10 @@ def main():
     geometry = matrix(extra) if extra else read("matrix")
     other = matrix(extra / "deadline") if extra else read("matrix-deadline")
     third = matrix(extra / "sectors") if extra else read("matrix-sectors")
+    fourth = matrix(extra / "carry") if extra else read("matrix-carry")
     controls = matrix(None)
-    check(len(raw) == 14 and set(raw) == {"-".join(z) for z in observed.ZONES})
-    for a, b in zip(geometry + other + third, controls * 3, strict=True):
+    check(len(raw) == 20 and set(raw) == {"-".join(z) for z in observed.ZONES})
+    for a, b in zip(geometry + other + third + fourth, controls * 4, strict=True):
         check(
             all(
                 a[k] == b[k]
@@ -74,6 +75,9 @@ def main():
         ("matrix", geometry),
         ("matrix-deadline", other),
         ("matrix-sectors", third),
+        ("matrix-carry", fourth),
+        ("carry", carry.report()),
+        ("drbd", drbd.report()),
         ("sectors", sectors.report()),
         ("barrier", barrier.report()),
         ("pacing", pacing.report()),

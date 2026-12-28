@@ -13,6 +13,7 @@ from .. import measure
 from ..governor import harmonics, speed
 from ..measure import check
 from .barrier import bucket as index_of
+from .carry import Carry
 from .deadline import Deadline
 from .pacing import MASK, TICK, Gate
 from .sectors import Sectors
@@ -21,6 +22,7 @@ HERE = Path(__file__).parent
 ZONES = tuple(product(("ram", "mixed"), ("early", "late"), ("smooth", "gate"))) + (
     ("mixed", "early", "deadline"),
     ("mixed", "late", "deadline"),
+    *product(("third/mixed",), ("early", "late"), ("original", "smooth", "carry")),
     *product(("sector-pairs/mixed",), ("early", "late"), ("gate", "sectors")),
 )
 
@@ -32,7 +34,9 @@ def stats(v):
     return [len(v), sum(v), median(v), v[(95 * len(v) - 1) // 100], v[-1]]
 
 
-def decode(raw, fine, cap, incremental=False, sectors=False):
+def decode(
+    raw, fine, cap, incremental=False, sectors=False, original=False, carry=False
+):
     check(len(raw) >= 64 and cap == 32)
     magic, abi, mask, port, size, n, lost, reason, start, expiry, end, _ = unpack(
         "<8I4Q", raw[:64]
@@ -40,6 +44,8 @@ def decode(raw, fine, cap, incremental=False, sectors=False):
     check((magic, abi, mask, port, lost, reason) == (0x31305950, 1, 16, 0, 0, 1))
     check(64 * (n + 1) == len(raw) and 0 < n <= size and start < end <= expiry)
     gate = Gate()
+    direct = fine or original
+    fraction = Carry()
     accumulator = Sectors()
     deadline = Deadline(8, 10, 32)
     arrivals = []
@@ -56,7 +62,7 @@ def decode(raw, fine, cap, incremental=False, sectors=False):
     blocked = []
     holds = []
     examples = []
-    q = 10 if fine else 0
+    q = 10 if fine else (50 if original else 0)
     issued = 0
     need_wait = False
     sleeping = None
@@ -70,7 +76,7 @@ def decode(raw, fine, cap, incremental=False, sectors=False):
         if prediction is not None:
             check(e == 12)
         if need_wait:
-            check(e == 7 and a[2] == (1 if fine else 6))
+            check(e == 7 and a[2] == (1 if direct else 6))
         if e == 1:
             check(a[2:6] == [100, 1, 256, 4] and a[7:11] == [0, 0, 1048448, 0])
             start_md = ns
@@ -100,10 +106,13 @@ def decode(raw, fine, cap, incremental=False, sectors=False):
                 current == speed(completed, ref, (tick - mark) & MASK, 100, fine=fine)
             )
             check(minimum == 1000 and maximum == (32768 if current > minimum else 0))
-            if fine:
+            if direct:
                 need_wait = current > 32768
             else:
-                if incremental:
+                if carry:
+                    q = fraction.update(tick * TICK, issued // 2, 32768)
+                    state = fraction.credit
+                elif incremental:
                     q = deadline.update(tick * TICK, issued // 2, 32768)
                     state = deadline.due & MASK
                 else:
@@ -115,7 +124,7 @@ def decode(raw, fine, cap, incremental=False, sectors=False):
                         check(state == 100 * accumulator.whole + accumulator.remainder)
                 prediction = [tick, 32768, state, q, issued]
         elif e == 12:
-            check(not fine and prediction == a[1:6])
+            check(not direct and prediction == a[1:6])
             prediction = None
             need_wait = q > 0
             if q:
@@ -181,14 +190,14 @@ def decode(raw, fine, cap, incremental=False, sectors=False):
             writes.append([idx, raised, lo + (hi << 32)])
     check(not (sleeping or opened or prediction or need_wait))
     check(events[1] == events[11] == 1)
-    check(events[12] == (0 if fine else events[6]))
+    check(events[12] == (0 if direct else events[6]))
     check(all(events[i] == 8191 for i in (2, 3, 4, 13, 14)))
     check(start_md < finish and blocked and all(len(v) == 3 for v in intervals))
     blocked[-1].append(issued)
     check(all(y >= x for x, y in blocked))
-    wait = waits[1 if fine else 6]
+    wait = waits[1 if direct else 6]
     check(len(blocked) == len(wait) == len(pending))
-    check(fine or credits == len(wait))
+    check(direct or credits == len(wait))
     check(all(len(x) == 6 for x in pending))
     data = {
         "checkpoint_ns": [[a - start_md, b - start_md] for a, b in waits[3]],
@@ -228,7 +237,11 @@ def extract(path):
         folder = path / name
 
         decoder = partial(
-            decode, incremental=(kernel == "deadline"), sectors=kernel == "sectors"
+            decode,
+            original=kernel == "original",
+            carry=kernel == "carry",
+            incremental=(kernel == "deadline"),
+            sectors=kernel == "sectors",
         )
         common = FunctionType(
             measure.series.__code__, dict(vars(measure), decode=decoder, HERE=HERE)
@@ -313,10 +326,18 @@ def report(inputs):
         }
     comparisons = {}
     for mode, phase, policy in ZONES:
-        if policy == "smooth" or (mode.startswith("sector-pairs") and policy == "gate"):
+        if (
+            policy == "original"
+            or (policy == "smooth" and not mode.startswith("third"))
+            or (mode.startswith("sector-pairs") and policy == "gate")
+        ):
             continue
         name = mode + "-" + phase
-        reference = "gate" if policy == "sectors" else "smooth"
+        reference = (
+            "gate"
+            if policy == "sectors"
+            else ("original" if policy == "smooth" else "smooth")
+        )
         ref, test = (rows[name + "-" + k] for k in (reference, policy))
         comparisons[name + "-" + policy] = {
             "reference": reference,
