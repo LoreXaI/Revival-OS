@@ -17,6 +17,7 @@ GET = "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62"
 STOCK = "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819"
 JOBS = dict(
     native3="native",
+    smooth3="smooth",  # Post-comparison cancellation and restart only.
     native4="native",
     tight3="tight",
     tight4="tight",

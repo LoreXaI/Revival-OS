@@ -19,7 +19,7 @@ python3 -B -m sim08 --archive "$LAB_RESULTS/sim-08"
 ```
 
 I primi due comandi usano solo il repository. Il terzo richiede il deposito
-privato C. Ricalcola i 17 flussi S5 e le 29 tracce SMB, verifica log e
+privato C. Ricalcola i 18 flussi S5 e le 30 tracce SMB, verifica log e
 sommario delle 12 geometrie. Per rigenerare gli estratti aggiungere
 `--generate "$NEW"` con una directory inesistente. Usare [summarize.py
 del laboratorio MD](../../../docs/evidence/v1.91-rc1/storage-concurrency-qualification.md)
@@ -74,6 +74,7 @@ run_guest native3 early native
 run_guest tight3 early tight
 run_guest tight4 late tight
 run_guest native4 late native
+run_guest smooth3 early smooth
 python3 -B "$SIM/sim08/variant.py" smooth "$WORK/md.s5" > "$WORK/linux/drivers/md/md.c"
 make -C "$WORK/linux" O="$WORK/build" LOCALVERSION=-arm926-md-lab -j6 zImage modules
 cmp "$WORK/build/arch/arm/boot/zImage" "$DEST/smooth.img"
@@ -87,7 +88,7 @@ La sequenza riproduce gli ordini entro ciascuna serie. Nell'acquisizione
 iniziale più VM hanno lavorato in parallelo e l'host non era riservato.
 I due tentativi base e n1 prima dei GET si sono fermati all'inventario
 dei processi transitori. In seguito si conserva l'output dell'inventario
-anche se un processo scompare. Le asserzioni sul servizio restano attive.
+anche se un processo scompare. Le asserzioni sul servizio restano attive. Il boot smooth3 è successivo alla matrice, dedicato ad annullamento e ripartenza. Si conserva anche il GET senza includerlo nelle coppie prefissate.
 Radice P4 sintetica privata derivata per boot, stessa immagine sorgente,
 strumenti, servizi e controllo dell'impronta prima e dopo ciascun guest.
 Le riscritture della fixture di stato producono digest di root diversi.

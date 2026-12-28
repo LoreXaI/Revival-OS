@@ -36,7 +36,7 @@ class Evidence(unittest.TestCase):
     def test_archive(self):
         data = json.loads((PUBLIC / "guest.json").read_text())
         self.assertEqual(report(data), json.loads((PUBLIC / "score.json").read_text()))
-        self.assertEqual(sum(r["cancellations"] for r in data.values()), 8)
+        self.assertEqual(sum(r["cancellations"] for r in data.values()), 10)
         row = data["native1"]["rows"][0]
         row["md"]["decisions"][0][2] += 1
         with self.assertRaises(ValueError):
