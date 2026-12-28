@@ -1,0 +1,70 @@
+{
+  "historical": "92 same geometry. Previously seen outcomes, dependent intervals. No independent validation.",
+  "historical_plan_sha256": "0d1356cdd51233099a03e8ebaa657c2512d1cef468211ef2bd99c65553a6f2c3",
+  "physical": "New session only. H3 NAPI conditional, 96/P4, GE0 RAM Direct120 49 MiB QD1 8/1/1/8; no fit.",
+  "predictions": {
+    "1": {
+      "MiB_s": 12.1438,
+      "bytes": 51380224,
+      "deliveries": 49,
+      "delta_us": -3246,
+      "duration_us": 4034976,
+      "first_us": 86827,
+      "intervals_us": [
+        1320808,
+        1317562
+      ],
+      "max_gap_us": 87077,
+      "milestones_us": {
+        "16": 1318529,
+        "24": 1978145,
+        "32": 2639337,
+        "40": 3288283,
+        "48": 3956899
+      },
+      "pauses_ge500ms": 0,
+      "tail_unfinished_us": 0
+    },
+    "8": {
+      "MiB_s": 12.2862,
+      "bytes": 51380224,
+      "deliveries": 7,
+      "delta_us": -1022,
+      "duration_us": 3988221,
+      "first_us": 658580,
+      "intervals_us": [
+        1301208,
+        1300186
+      ],
+      "max_gap_us": 658580,
+      "milestones_us": {
+        "16": 1308410,
+        "24": 1959788,
+        "32": 2609618,
+        "40": 3259974,
+        "48": 3909804
+      },
+      "pauses_ge500ms": 6,
+      "tail_unfinished_us": 0
+    }
+  },
+  "rules": {
+    "equal_volume_delta_error_us": 100000,
+    "max_relative_duration_error": 0.15,
+    "max_relative_interval_error": 0.15,
+    "min_rate_ratio_1_over_8": 0.9,
+    "pauses_ge500ms": {
+      "1": [
+        0,
+        0
+      ],
+      "8": [
+        4,
+        6
+      ]
+    }
+  },
+  "schema": "sim07-freeze-v1",
+  "scoring": "All per window and both 16 MiB intervals. Absolute error over observed. Delta = interval [32,48] minus [16,32], 100 ms ~ one delivery at 1 MiB. 15% = decision sensitivity, not confidence. Pair A1/B1, B2/A2. Only paired pause bands plus rate floor qualify a directional prediction. Quantitative also requires all time and delta bounds. One boot is one cluster. No extrapolation to ordinary services, SD1 or firmware.",
+  "units": "us and MiB/s; sink intervals include begin to first and final short request"
+}
