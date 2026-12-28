@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Test projections without consuming any new measurements."""
+import json
+import unittest
+from .smb import PUBLIC, contrast, derived, split
+
+
+class TestABBA(unittest.TestCase):
+    def setUp(self):
+        old = PUBLIC.parents[1]/"eth06/live-92-v1/physical.json"
+        self.rows = json.loads(old.read_bytes())["admitted"]
+
+    def test_matched(self):
+        left,right = contrast(self.rows)
+        self.assertEqual(left["slots"], ["a8","b1"])
+        self.assertEqual(right["slots"], ["a2","b2"])
+        self.assertTrue(left["no_long_gap"] and right["no_long_gap"])
+        details = derived(self.rows)
+        self.assertEqual(details[2]["longest"]["read"], 42)
+        self.assertEqual(details[2]["family"], 36)
+        self.assertNotIn("recurrence", details[0])
+
+    def test_no_replacement(self):
+        with self.assertRaises(ValueError):
+            contrast(self.rows[:3])
+        self.rows[1]["trace_sha256"] = self.rows[2]["trace_sha256"]
+        with self.assertRaises(ValueError):
+            contrast(self.rows)
+
+    def test_bad_geometry(self):
+        self.rows[1]["peak_reads"] = 2
+        with self.assertRaises(ValueError):
+            contrast(self.rows)
+
+    def test_uncovered_nanosecond(self):
+        self.rows[0]["proxy"]["header_to_drain_ns"][0] += 1
+        with self.assertRaises(ValueError):
+            split(self.rows[0])
