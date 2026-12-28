@@ -1,0 +1,160 @@
+{
+  "attachments": {
+    "clock.json": "ab35db211c96bc0ae7c236924eb7986fb6e282b8eb033c8a4634e71f445ef150",
+    "igb.json": "3c53bd66f79a486ad2e8a6e5802aee85dd2def3592536968123bbcd8aa46ed0e",
+    "register.json": "b99a37081e16989173be080f2905606afd39b333d07c51bb5f112c3e6d9ee3c5",
+    "scorecard.json": "23228ce69989273ccc23f95ea7ca638829f1a09c5e3de841bf6b8fa17a837ccd"
+  },
+  "branch": "experimental/kirkwood-sim",
+  "campaign": "PHY-01",
+  "code": "35538c08943411bade53bc284276014a43b3b690",
+  "conditions": "Single boot 96. Direct120 49 MiB QD1 1 MiB GET, isolated through R8000 to Ryzen. OFF/ON/OFF. One metadata-only pre-GRO observer, no loss, no change to offloads.",
+  "limits": "One observed GET, no inference about the switch or MAC, no B2 episode. Controls descriptive. Earlier MD and simulated hypotheses separate. Private headers, full monitoring and operator receipts excluded from distribution.",
+  "private": {
+    "B-status.md": "f0215ce8cc0e0c88c7c99886a8a6cd07effac2434ea9ef5dfaa4355a897614b6",
+    "igb96-SHA256SUMS": "d8e214d7627c4d379719e3b07a0875c8588352341ddf18b5e61f7f6f5efc4eff",
+    "igb96-review.json": "6197f17df85fc3adc3d23a521ef8d37f5f1af4adfeede09c7da29ffd0f77c70a",
+    "phy01-igb96-01/manifest.json": "6e16f752076ebce3858405c7eed38695f15ec9cf4e962cc3fe64433c2099f100",
+    "smb96-r3-a2-pc-release.json": "e06667d9502796d3334f1338e40bdc6c6a4d569641ce2ada4da955e505a57d01",
+    "temporary-keyring-close.json": "e4d0a1bc5e32f3756091e8ae40cb348abfd7b0ea706496198d143d9d3f34f61d"
+  },
+  "reproduce": [
+    "cd tools/kirkwood-sim",
+    "python3 -B -m unittest discover -s phy01 -t .",
+    "python3 -B -m phy01.scorecard",
+    "See phy01/README.md for the two sealed PHY-01 replays. Join register to v1/inventory by id."
+  ],
+  "sources": {
+    "campaign_base": "553006a21ad7d46116de42f1863ecd013c34e1dd",
+    "candidate": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+    "code": [
+      {
+        "path": "tools/kirkwood-sim/phy01/README.md",
+        "sha256": "4258b0e8591c7e4e416e7ee6fd9ba079ec56e0dbcc51773c7494e74abd50c6cb"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/clock.py",
+        "sha256": "8e268e8406c71d8ea583b9ba4ed420b8015fc05a9f33daedfe858950d8d60fa1"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/closure.py",
+        "sha256": "bf2823be2cad42febc257a820a6a0c201a484ff0a50d43ea5e793feb398fa777"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/contrast.py",
+        "sha256": "b3dc2d33050fe2c287b43e0cd684f900a8fb190d05eddee419ff2b69bdd64a37"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/freeze.py",
+        "sha256": "97b35f185beaacacd67161fbb55a4390d2cabf0f4c440a602ac1ed08f9a54f40"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/guest.py",
+        "sha256": "c8ad7a722ebb3c584c92228f3033d95dda4c2ceda41f04f05bc9b88e341d2372"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/igb.py",
+        "sha256": "f3af0f35210d7491f6439f8a0aee1306da083c7d5db34d1d68144d028fac2ce3"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/layout96.py",
+        "sha256": "858d01312022fb002e618b9a55d367b8b1ef06a1524476e84cb9dab8d6e6fa3a"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/md.py",
+        "sha256": "4cd2e5165f20f484d304ae18e16103511658d40e77f64ea2173febea935e27a8"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/memory.py",
+        "sha256": "df06a1f9a88a98eebc287f57ae915c6989900162a3ab9c1274f8d8fe62540349"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/monitor96.py",
+        "sha256": "98b9eae7bbfde7534f0716a69306cfadad0845906a337293cd4c71cc42eaad5a"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/period.py",
+        "sha256": "4470feb6d6dd603d6c9fc80efd4759e84d6edbd87e3588ce1ac7f289d0a887b9"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/build.sh",
+        "sha256": "204d6b7b6ea2111bf098c8c4a8d7d5b598e40763f47433413cda079d8f3f597f"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/faults.c",
+        "sha256": "da01f36feca809867e671de2311c6477fa81dc910a823277c29fccd7fcf13c52"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/fixture.py",
+        "sha256": "f61b6335f8cddfe01fbc67caacd9d208635b208ac82aaeed24c797a99959d210"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/reader96.c",
+        "sha256": "abbfa4d21657d8ab4166519c453e9f7fa19126b02e6c31ad25ded03e1b04046d"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader/selftest.py",
+        "sha256": "cc0e4634547649ac2746a4d62797c4e673146fb8254508eb9d9f9afc1a6ff0db"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/reader_report.py",
+        "sha256": "503a8cd6f739886dfead302bc41a1d95fb7c9e987b890c1294029bbf37600ef7"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/scorecard.py",
+        "sha256": "cc19127e39169440acf73b13f65b1921f7337844902358befe4ddd1f97446158"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/smb.py",
+        "sha256": "1c9175595163787d007e275b324cdc0e78d6c2895a171b8859b67585d2a702d2"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/test_clock.py",
+        "sha256": "e96b416b4f8f599c7c87dd3e9403b0dbff7a1290100f48fe2276304dd00d5f68"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/test_igb.py",
+        "sha256": "af642deb33fac51e3f9cb76728e731a986854b5d2d0b4b92f76b06791a9f85cb"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/test_monitor96.py",
+        "sha256": "6bb1fe8693e5ca437ecfb4f74df9311b4ba7313a26b3a0393c4f5c4ac0c95ef2"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/test_phy01.py",
+        "sha256": "839d402a36e8dc3529efaa3339580c0ab635bf45bfc9bf1415b4406ad58744dd"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/test_smb.py",
+        "sha256": "e8180afb46d66840bfc3cd234c47cb2425b4b13b406447e9780ca951b3a872e6"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/transfer.py",
+        "sha256": "fdc85f189671a6024e9fde143c99fc8133d9fa700af0fd47902945c8cf0af886"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/tx.py",
+        "sha256": "c695526bdc2d2c08c1df6001877f7bb059b34ed8ff2d93fd11d034705144b0bb"
+      },
+      {
+        "path": "tools/kirkwood-sim/phy01/windows.py",
+        "sha256": "38365d362b9055d8d9726f0d738af7d3f0fc73b089338493dba1ad46f1f3f5c5"
+      }
+    ],
+    "earlier_manifests": {
+      "v1": "9c13d4981e9f8fe252136136f5d6e29a276691074c67d5e6f9e2f09ac65c84d2",
+      "v2": "0699fc7648b3dcdc4b9660935213f52464b27aefe043e7d7d3cf7a0c87d99f99"
+    },
+    "layout": "5668d6a",
+    "main": "6e617046795c67d2855106d51abc57a8c45a60d4",
+    "mem04b": "275b1c6bef03c964db1e02f6793b601cbf90885e",
+    "prior": "1404c4d44ab2e9cdc18de3478f61fa5a4dd24668"
+  },
+  "topic": "phy01",
+  "units": "B, MiB/s, ms, ns relative, percent, counts. TCP sequence offsets relative.",
+  "version": "v3"
+}

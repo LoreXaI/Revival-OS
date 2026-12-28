@@ -1,10 +1,12 @@
 # PHY-01 · Quali previsioni reggono sul Kirkwood?
 
-**28 dicembre 2026 · TCP e SMB, 1.91 sperimentale, kernel 96.** A pari flusso TX da RAM, l'i3 restituisce meno segmenti TCP del Ryzen e sul NAS si osservano meno interrupt. Cambiando ordine, il segno della differenza di CPU globale si inverte. Nella prima coppia SMB la READ da 1 MiB riduce la pausa massima dell'83% e la banda del 5,09%. Il confronto inverso è incompleto. Nessuna decisione sul driver o sul limite ordinario di Samba. Per le misure interne vedere il [gruppo diagnostico differito](phy01-sonde.md).
+**28 dicembre 2026 · 1.91 sperimentale, kernel 96 · Turno RAM chiuso.** La cadenza prevista degli ACK ricompare sul Ryzen in un GET cifrato. A pari flusso TX da RAM, l'i3 restituisce meno segmenti TCP del Ryzen e sul NAS si osservano meno interrupt. Cambiando ordine, il segno della differenza di CPU globale si inverte. Nella prima coppia SMB la READ da 1 MiB riduce la pausa massima dell'83% e la banda del 5,09%. Il confronto inverso è incompleto. Nessuna decisione sul driver o sul limite ordinario di Samba. Per le misure interne vedere il [gruppo diagnostico differito](phy01-sonde.md).
 
 ## Che cosa è stato recuperato?
 
 L'[inventario condiviso](evidence/phy01/v1/inventory.json) contiene 60 domande, con origine, stato iniziale, prova discriminante, prerequisiti, priorità e destinazione. Integra i [38 obiettivi ETH-06](evidence/eth06/close-95-v1/obiettivi.csv). Le voci provenienti da campagne diverse possono riferirsi alla stessa misura. P0 identifica i confronti prioritari e le precondizioni, P1 gli approfondimenti condizionati all'esito, P2 i vincoli storici e le estensioni differibili.
+
+Il [registro di fine turno](evidence/phy01/v3/register.json) conserva i 60 identificativi dell’inventario, il risultato delimitato e la misura discriminante. Le prove qui rinviate restano aperte. Le chiavi record identificano gli estratti per versione e nome.
 
 Recuperati il mandato esteso SIM-07C, corrispondente all'impronta privata del piano, le note su controllo, confronto, timer e convergenza e la [scheda per B](sim07c.md#qual-e-il-minimo-confronto-futuro-per-b). Nessuna ulteriore scheda operativa autonoma identificata nei registri disponibili. La [richiesta K6](https://github.com/LoreXaI/Revival-OS/blob/8dccbd9/tools/kirkwood-sim/k6/HANDOFF-A6.md) conserva un discriminante interno al driver. Le validazioni indipendenti già consumate in ETH-06 restano chiuse.
 
@@ -58,6 +60,30 @@ Le pause maggiori cadono sulle READ 6, 42 e 41. Fra inoltro della richiesta dal 
 
 Due tentativi antecedenti, entrambi senza GET, restano nel registro. Il [primo veto](evidence/phy01/v2/admission.json) è compatibile con due impronte precedenti della p1, riprodotte fuori dall'elenco di 17 file. I due bordi ora controllano tutti i 21 file. Nel [secondo](evidence/phy01/v2/reader-veto.json) il lettore di laboratorio incorporava il digest precedente del produttore di salute. Con i file reali della p1 la prova ARM926 ha riprodotto il rifiuto. Il nuovo ELF coincide col vecchio salvo quella stringa. Il controllo di transazione resta attivo. Nessun aggiornamento del firmware.
 
+## Si ripresenta il ritmo di 192 microsecondi?
+
+**Sì, sul singolo GET strumentato.** [Cronologia per READ](evidence/phy01/v3/igb.json) · [Gruppi, ACK e sensibilità](evidence/phy01/v3/clock.json) · [Previsioni](evidence/phy01/v1/prior.json)
+
+Nuovo lotto separato dai confronti di taglia. Tre GET Direct120 da 49 MiB con READ da 1 MiB e QD1 sul medesimo avvio. Solo nel secondo GET il Ryzen osserva il flusso fisico con eBPF prima di GRO e alla trasmissione delle risposte TCP. Sei rilievi della configurazione degli offload identici, GRO attivo. Cattura di 42,895 s, 35.637 eventi RX e 2.619 TX, zero perdite e zero record invalidi. I 35.561 eventi con dati coprono 51.392.693 byte TCP. Nessun buco, sovrapposizione, SACK, DSACK o finestra zero. Il periodo misura gli arrivi al punto di osservazione sul PC. Mancano timestamp sul filo.
+
+| Misura | Storico 94 | Nuovo 96 | Regola congelata |
+| --- | ---: | ---: | --- |
+| Gruppi interni | 2.358 | 2.352 | Esclusi primo e ultimo di ogni READ |
+| Taglia più frequente | 16 | 16 | 16 segmenti |
+| Passo mediano, tutte le taglie | 191,967 µs | 191,971 µs | Descrittivo |
+| Passo mediano, gruppi da 16 a MSS pieno | 192,592 µs | 192,471 µs | 190–194 µs |
+| ACK cumulativo esattamente allineato | 1.436/1.467 | 1.469/1.501 | Almeno 90% con almeno 30 gruppi |
+
+La separazione fra gruppi è fissata a un intervallo **maggiore** di 12.057 ns. Per il periodo si misurano 1.500 intervalli tra gli inizi dei gruppi pieni da 16 e l'inizio successivo. Per l'ACK si conservano tutti i 1.501 gruppi da 16. Deve cadere un solo ACK nel tratto, dopo l'ultimo segmento, confermando esattamente quell'intervallo contiguo. Quota 97,87%. I 1.501 gruppi appartengono allo stesso socket. Le READ 1 e 12 concentrano 14 dei 32 mancati allineamenti. A soglie di 8, 16 e 32 µs rimangono la moda 16 e il passo 192,471 µs. La quota varia da 97,87 a 98,25%. Un secondo calcolo indipendente ha confermato i valori sui grezzi. Nessuna attribuzione della cadenza al router, alla NIC o al NAS.
+
+| Finestra | MiB/s | Prima consegna ms | Max fra consegne ms | CPU worker ms |
+| --- | ---: | ---: | ---: | ---: |
+| OFF prima | 12,00 | 81,10 | 111,00 | 1.910 |
+| ON | 12,47 | 81,53 | 90,70 | 1.930 |
+| OFF dopo | 11,89 | 126,75 | 114,81 | 1.880 |
+
+La durata ON è inferiore di 172 ms alla media dei due controlli, mentre la CPU del worker è superiore di 35 ms. Tre osservazioni bastano per controllare il funzionamento, senza stimare un effetto causale della sonda. Includendo la prima attesa il massimo dell'ultimo OFF sale a 126,75 ms. Durante ON la pausa maggiore alla READ 43 dura 90,70 ms. Dal submit ai primi dati trascorrono 79,34 ms, l'87,48% della pausa. Il tratto fra primo e ultimo dato dura 8,94 ms. È un altro caso di attesa già presente prima dei dati, con zero recuperi osservati. La firma B2 rimane aperta.
+
 ## Il check si ferma a 10 MiB/s?
 
 [Riduzione dei 76 campioni r3](evidence/phy01/v1/md.json) · Un solo check sano precedente alla profondità MD 4, due esposizioni per limite. Ogni fase comprende 40 s di assestamento e 65 s di SMB cifrato, NFS diretto offerto fino a 8 MiB/s, DLNA, aperture di directory e telemetria HTTPS. Il client SMB usa iosize 65536, insufficiente per dedurre le READ effettive. Verificati 776 MiB SMB e 5.186 MiB NFS, 80 aperture e 220 risposte HTTPS.
@@ -99,3 +125,19 @@ Nelle otto coppie guest, isolando la scansione da 128 MiB, le letture passano da
 Rimangono separati il limite ordinario SMB, il caso Windows da 4 GB, Linux da 4.097 MiB e SD1. Nessuna ripetizione delle esclusioni del turno 95. Per SCHED-01 servono variazioni di offerta in entrambi gli ordini e lavoro utile comune con misura del drenaggio. I plateau simulati a 28 e 47 MiB/s non sono soglie operative. I 448 confronti storici non dimostrano un'inversione aggregata. Tasso di ritorno TCP e IRQ sono grandezze da controllare insieme. Il loro anticipo sulla saturazione rimane da dimostrare.
 
 [Manifesto](evidence/phy01/v1/manifest.json) · [Impronte](evidence/phy01/v1/SHA256SUMS.txt) · [Codice e replica](https://github.com/LoreXaI/Revival-OS/tree/40d015145b9cb907d528009f034efbb6637c80ac/tools/kirkwood-sim/phy01)
+
+## Che cosa cambia nel simulatore e nel banco?
+
+[Punteggio dei confronti](evidence/phy01/v3/scorecard.json) · [Manifesto del terzo blocco](evidence/phy01/v3/manifest.json) · [Impronte](evidence/phy01/v3/SHA256SUMS.txt) · [Riduttori e replica](https://github.com/LoreXaI/Revival-OS/tree/35538c08943411bade53bc284276014a43b3b690/tools/kirkwood-sim/phy01)
+
+| Dominio | Riscontro | Decisione |
+| --- | --- | --- |
+| IRQ e CPU mittente | Errore assoluto percentuale medio IRQ rispetto all'osservato 4,87% Ryzen e 56,94% i3. Errore assoluto del processo 0,346 e 0,172 ms/MiB. | Separare il contributo del traffico inverso. Nessun fit su queste finestre. |
+| TCP e periodicità | Tre criteri positivi in un GET. Zero casi massivi. | Firma riprodotta, causa non localizzata. Resta necessaria una nuova cronologia per un episodio B2. |
+| SMB | Prima coppia sotto soglia di banda di 0,09 punti percentuali, continuità migliore, CPU worker maggiore. | Mantenere 1 MiB fra le finaliste. Nessun cambio del limite ordinario. |
+| Storage, RAID e RAM | Layout della build diverso dal guest. Nessun check fisico attivo. | Verificare su socket e file controllati. Velocità e costo MD correnti ancora ignoti. |
+| NFS e saturazione | Mancano servizio concorrente, rampa e drenaggio misurati sul ferro. | Non usare i plateau simulati come soglie SCHED-01. |
+
+**Rientro congiunto.** Dieci finestre ammesse, quattro TCP, tre comparative SMB e tre di osservazione. Due tentativi fermati prima del GET e un GET esposto escluso. Sono 422 MiB utili ammessi. Il turno non ha richiesto interventi sui servizi o su NOR. Nell'ultima terna 153 artefatti verificati, sonda rimossa, processi raccolti, listener ritirati, impostazioni invariate, RAID1 inattivo e dischi in standby. Payload sintetico dell'esclusione ritirato dopo verifica. B ha revocato le tre credenziali temporanee di laboratorio e preservato le chiavi precedenti. Nessuna misura successiva è implicita nel riscontro finale.
+
+**Priorità ancora sulla 96.** Per il check serve una finestra di manutenzione autorizzata o il custode autonomo. Per il lettore MEM-04 serve un file sintetico controllato con residenza iniziale verificabile. Per la convergenza occorrono due sorgenti indipendenti, avvio simultaneo e sfalsato, un'uscita diversa e un riferimento di carico locale del ricevitore. Nei precedenti confronti con più flussi sul medesimo destinatario anche il mittente era comune. Il caso SMB ordinario, la tenuta lunga e la verifica delle scritture dipendono dalla copertura della guardia e dai client. Queste dipendenze restano distinte dal [gruppo delle sonde](phy01-sonde.md).

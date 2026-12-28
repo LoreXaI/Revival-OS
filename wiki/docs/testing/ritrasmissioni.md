@@ -1,6 +1,6 @@
 # Dove nascono le ritrasmissioni?
 
-[PHY-01](phy01.md#quanto-cambia-la-ricezione) aggiunge quattro finestre GE0 sulla 96 a ritmo imposto. Nei due ordini di prova il numero di segmenti di ritorno varia con il ricevitore, senza repliche TCP. Anche nei [tre GET validi](phy01.md#quanto-costa-la-continuita-smb) le ritrasmissioni sono zero, con massimi da 97 a 630 ms. B2 rimane aperto.
+[PHY-01](phy01.md#quanto-cambia-la-ricezione) aggiunge quattro finestre GE0 sulla 96 a ritmo imposto. Nei due ordini di prova il numero di segmenti di ritorno varia con il ricevitore, senza repliche TCP. Anche nei [tre GET validi](phy01.md#quanto-costa-la-continuita-smb) le ritrasmissioni sono zero, con massimi da 97 a 630 ms. In un [ulteriore GET con eBPF](phy01.md#si-ripresenta-il-ritmo-di-192-microsecondi) il 97,87% dei gruppi da 16 segmenti ha un ACK esattamente allineato. Alla READ 43 trascorrono 79,34 dei 90,70 ms prima dei primi dati. B2 rimane aperto.
 
 Il [replay TCP](tcp-replay.md) distingue cinque casi, compreso il recupero a zero byte in chiusura, e localizza le attese SMB.
 

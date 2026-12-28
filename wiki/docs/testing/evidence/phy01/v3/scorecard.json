@@ -1,0 +1,55 @@
+{
+  "balanced_result": null,
+  "calibration_changed": false,
+  "clock_one_GET": {
+    "exact_ack": true,
+    "mode": true,
+    "period": true
+  },
+  "coverage_exact16": [
+    1469,
+    1501
+  ],
+  "fit_allowed": false,
+  "held_out_boot_used": false,
+  "isolated_tx": {
+    "i3": {
+      "irq_MAPE_pct": 56.94226636741321,
+      "irq_pass": 0,
+      "segment_pass": 2,
+      "windows": 2,
+      "worker_MAE_ms_per_MiB": 0.1717291406249999
+    },
+    "ryzen": {
+      "irq_MAPE_pct": 4.867327362993357,
+      "irq_pass": 2,
+      "segment_pass": 1,
+      "windows": 2,
+      "worker_MAE_ms_per_MiB": 0.34559898437500003
+    }
+  },
+  "missing": {
+    "B2": "no new mass episode",
+    "allocation": "layout only",
+    "direct": "management path unavailable",
+    "nfs": "no comparable overlap",
+    "raid": "no active physical check",
+    "saturation": "no physical sweep",
+    "storage": "reader and guest only"
+  },
+  "prior": "0f88745b8cc1d4252f5d394413ede8a7217018dd06d171c267a8043eaa0f84cd",
+  "schema": "phy01-scorecard-v1",
+  "smb_first_contrast_only": {
+    "duration_delta_ns": 202784751,
+    "earlier": true,
+    "max_relative": -0.8301903788238365,
+    "no_long_gap": true,
+    "rate_pass": false,
+    "ratio": 0.9490965359659819,
+    "slots": [
+      "a8",
+      "b1"
+    ]
+  },
+  "wait_share_of_max": 0.8747677977852758
+}
