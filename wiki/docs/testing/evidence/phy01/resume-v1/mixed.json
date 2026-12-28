@@ -1,0 +1,46 @@
+{
+  "md_manifest": "64b4d4ee0208acbb3140aecacf90b36c80b67763c2b0fc75573862974b0dd871",
+  "md_seconds": {
+    "decision_deadline": 210,
+    "drain": 6.149,
+    "one_phase": 51.24,
+    "three_equal_to_stop": 199.168,
+    "three_equal_with_drain": 205.317,
+    "to_ready": 45.448
+  },
+  "schema": "phy01-mixed-feasibility-1",
+  "scope": "Arithmetic only. Three equal protected windows assume identical costs and no transitions. Repeated GETs add only isolated app times. No common observation.",
+  "single_session_projection": [
+    {
+      "app_s": 3.968311133,
+      "first_to_complete_s": 12.13273602,
+      "input_sha256": "2d93c8f784caf77557b8801f429879a8682bc17d33c028c2e1d97652ec966236",
+      "seconds_to_post_send": {
+        "1": 12.032318075,
+        "2": 16.000629208,
+        "3": 19.968940341,
+        "5": 27.905562607
+      },
+      "slot": "b1"
+    },
+    {
+      "app_s": 4.572287454,
+      "first_to_complete_s": 12.132306258,
+      "input_sha256": "59ae8a86a3be91a48812787246c5ba8e935e3ebdc587baa30238fbb4a1b217d0",
+      "seconds_to_post_send": {
+        "1": 12.031925482,
+        "2": 16.604212936,
+        "3": 21.17650039,
+        "5": 30.321075298
+      },
+      "slot": "b2"
+    }
+  ],
+  "smb_limits": {
+    "application_end_s": 17.5,
+    "listener_lease_s": 90,
+    "reader_deadline_s": 25,
+    "reader_lease_s": 30
+  },
+  "smb_manifest": "5220fb80dd6fd99f63913a8df51ad3379cbf4855e22516e0caeec87dbef20404"
+}

@@ -32,11 +32,13 @@ S5.6 segue la cessione volontaria del core. Le coppie S5.7/8 separano il limite 
 
 I riferimenti nel kernel a `mddev->thread` e `sync_thread` consentono di distinguere ruoli nel sorgente. Il tracciato v1 non esporta lo stato di entrambi a ogni decisione. Mancano pure gli indicatori per attribuire il singolo lavoro misto tramite `R1BIO_IsSync` e `ACTION_CHECK`, e la cronologia delle barriere. La durata di una richiesta include altro lavoro. Gli eventi aggiuntivi del guest v2 hanno un proprio schema. La loro assenza sul ferro lascia aperte queste domande.
 
+Alla [velocità isolata misurata sulla 96](phy01.md#quanto-avanza-la-96-senza-client), 12 s consentirebbero circa 152 record per MiB prima di qualsiasi margine. Occorre contare anche EDMA e gli altri gruppi abilitati. La dimensione dell’array fisico sposta la soglia spaziale del checkpoint oltre 119.000 MiB. Il campione ordinario non risolve le cause 1 e 3.
+
 Prima prova breve S5, poi 8–12 s quando sostenibili con almeno quattro cicli pertinenti. A 32 MiB/s per 12 s, 65.535 record permettono circa 170 eventi per MiB per tutti i gruppi insieme. Scartare perdite, saturazione, identità incerte e prove prive di rientro. Usare OFF/ON/OFF e variare fase e dimensione. Se una pausa coperta manca del motivo 1, non giustifica interventi sul ramo del limite.
 
 ## Cosa resta eseguibile sulla candidata?
 
-- Velocità reale di MD, I/O dei membri, CPU, pressione osservabile e progresso dei servizi. Servono custodia del check sano, preparazione dei dati sintetici e rientro. Un problema di custodia non richiede una nuova sonda.
+- Velocità reale di MD, I/O dei membri, CPU, pressione osservabile e progresso dei servizi. Custodia e rientro verificati sul check isolato. Per il [confronto simultaneo](phy01.md#come-riprendere-il-confronto-fra-check-e-smb) resta da qualificare la gestione congiunta con SMB.
 - Continuità SMB, READ effettive, profondità e crediti, verifica delle copie, confronto dei lettori su descrittori indipendenti, soglie di domanda e tempi di drenaggio. SD1 resta una condizione distinta della copia lunga.
 - Contatori NIC, IRQ e TCP, ritmo di invio, ACK e chiusure osservabili sul peer. Su socket sintetici propri si possono provare TCP_INFO, SO_SNDBUF e SO_MEMINFO, anche per wmem_queued e backlog. Le fotografie sono successive alla chiamata e non atomiche. Separare le prove diagnostiche dal riferimento.
 - Il collegamento diretto, GE1, il client Windows e i contatori delle porte R8000 dipendono da cablaggio, presidio o strumenti esterni. Nessun firmware del NAS rende disponibili le informazioni mancanti nello switch.

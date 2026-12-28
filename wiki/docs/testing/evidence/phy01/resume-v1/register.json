@@ -5,33 +5,48 @@
   "original_questions": [
     {
       "id": "MD01",
-      "outcome": "smentita storicamente",
-      "reason": "Oltre 29 MiB/s prima dei client in r3. Massimo sostenuto della 96 aperto.",
-      "record": "v1/md",
+      "outcome": "smentita sul ferro in isolamento",
+      "reason": "96 senza client intenzionali. Progresso 35,976 MiB/s su 47,87 s dopo assestamento. Massimo sostenibile e costo netto restano aperti.",
+      "record": "resume-v1/solo",
       "discriminant": "Confrontare check isolato, carico e drenaggio su 96. Stabilizzare il progresso, misurare settori nel tempo, CPU, iowait e code.",
       "source": "docs/evidence/v1.91-rc1/md-check-limits.md, r3, PHY-01 md.json",
       "question": "Il check fisico si ferma a 10 MiB/s?",
-      "priority": "P0"
+      "priority": "P0",
+      "previous": {
+        "outcome": "smentita storicamente",
+        "reason": "Oltre 29 MiB/s prima dei client in r3. Massimo sostenuto della 96 aperto.",
+        "record": "v1/md"
+      }
     },
     {
       "id": "MD02",
-      "outcome": "rinviata",
-      "reason": "Manca un check fisico con ammissione e rientro autonomo. I tetti r3 non qualificano la 96.",
-      "record": "v1/md",
+      "outcome": "parziale",
+      "reason": "Il massimo di sistema è 195,31 MiB/s e il massimo campionato riportato dal kernel è 38,03 MiB/s in isolamento. Nessuna osservazione interna delle singole decisioni.",
+      "record": "resume-v1/solo",
       "discriminant": "Confrontare nativo, 8, 32 e 16 a pari domanda. Inserire 24 per delimitare una transizione o confrontare la serie storica.",
       "source": "docs/evidence/v1.91-rc1/md-check-limits.md, r3, 80dcd61 e 99b4aa2",
       "question": "Quali tetti MD vincolano davvero il check durante il servizio?",
-      "priority": "P0"
+      "priority": "P0",
+      "previous": {
+        "outcome": "rinviata",
+        "reason": "Manca un check fisico con ammissione e rientro autonomo. I tetti r3 non qualificano la 96.",
+        "record": "v1/md"
+      }
     },
     {
       "id": "MD03",
       "outcome": "rinviata",
-      "reason": "Manca un check fisico con ammissione e rientro autonomo. I tetti r3 non qualificano la 96.",
-      "record": "v1/md",
+      "reason": "Custodia e annullamento provati sul check isolato a limiti invariati. Nessun confronto con NFS o ritiro di un tetto temporaneo sulla 96.",
+      "record": "resume-v1/solo",
       "discriminant": "Incrociare NFS limitato e libero. Verificare il timer di rilascio anche a client perso, sotto guardie attuali, prima delle comparative.",
       "source": "docs/evidence/v1.91-rc1/service-fairness.md, r3, prova A–F e rilascio",
       "question": "Il costo di MD varia con la domanda NFS? Il tetto si ritira in modo affidabile?",
-      "priority": "P0"
+      "priority": "P0",
+      "previous": {
+        "outcome": "rinviata",
+        "reason": "Manca un check fisico con ammissione e rientro autonomo. I tetti r3 non qualificano la 96.",
+        "record": "v1/md"
+      }
     },
     {
       "id": "MD04",
@@ -61,8 +76,8 @@
     {
       "id": "MD06",
       "outcome": "parziale",
-      "reason": "Custode verificato nel guest. Due veti prima della richiesta sul ferro, con rilascio confermato a parte. Si distinguono stato del check e fermo del banco.",
-      "record": "resume-v1/budget-veto",
+      "reason": "Avvio isolato e annullamento confermati sul ferro dopo due veti prima del comando. Nove campioni, CPU globale 100%. Mancano i tempi dei singoli task.",
+      "record": "resume-v1/solo",
       "discriminant": "Attestare scheduler, lavoro di fondo, età delle cache, azione MD, lock e copertura delle finestre. Usare contatori brevi su membri e CPU come confronto.",
       "source": "docs/evidence/storage-native/workload.md e maintenance-audit.md",
       "question": "La telemetria di produzione distingue manutenzione, lock e carico di fondo?",
@@ -95,33 +110,48 @@
     },
     {
       "id": "MD09",
-      "outcome": "rinviata",
-      "reason": "Manca un check fisico con ammissione e rientro autonomo. I tetti r3 non qualificano la 96.",
-      "record": "v1/md",
+      "outcome": "parziale",
+      "reason": "27,79 ms globali per MiB di check inclusi controlli e fondo. Non basta per verificare la banda SMB residua. Occorrono fasi simultanee a pari profilo.",
+      "record": "resume-v1/solo",
       "discriminant": "Congelare la formula, effettuare riposo–8–32–16–riposo con cinque secondi prima di ciascun GET. Confrontare rapporti al primo riposo senza aggiustare sui GET.",
       "source": "experimental/kirkwood-sim 553006a, wiki/docs/testing/sim07.md, SIM-07B B05, c90d61e",
       "question": "La stima di banda residua da costo CPU per MiB isolato si trasferisce al Kirkwood?",
-      "priority": "P0"
+      "priority": "P0",
+      "previous": {
+        "outcome": "rinviata",
+        "reason": "Manca un check fisico con ammissione e rientro autonomo. I tetti r3 non qualificano la 96.",
+        "record": "v1/md"
+      }
     },
     {
       "id": "MD10",
-      "outcome": "compatibile",
-      "reason": "B05 significativo nel guest. Nei due GET fisici validi da 1 MiB senza check nessun picco da 150 ms.",
-      "record": "v2/smb",
+      "outcome": "rinviata",
+      "reason": "La seconda serie include una pausa da 299 ms a 1 MiB anche senza check. Nessuna serie fisica durante il check per verificare la periodicità di B05.",
+      "record": "resume-v1/report",
       "discriminant": "Riutilizzare le READ dei GET ammessi. Confrontare 1 MiB con 512 KiB o 2 MiB se discriminante, durata e fase variate, MD idle come controllo.",
       "source": "experimental/kirkwood-sim 553006a, wiki/docs/testing/sim07.md, B04/B05 e retrospettiva",
       "question": "I picchi di pausa ogni otto READ seguono byte, richieste, tempo o progresso MD?",
-      "priority": "P1"
+      "priority": "P1",
+      "previous": {
+        "outcome": "compatibile",
+        "reason": "B05 significativo nel guest. Nei due GET fisici validi da 1 MiB senza check nessun picco da 150 ms.",
+        "record": "v2/smb"
+      }
     },
     {
       "id": "MD11",
-      "outcome": "rinviata",
-      "reason": "Lettore collaudato. Manca la custodia del file sintetico freddo e il confronto con pressione e concorrente.",
-      "record": "v1/reader",
+      "outcome": "parziale nel guest",
+      "reason": "Custodia del file anonimo provata in ARM926. Restano da verificare la lettura anticipata e il costo sui concorrenti con dischi reali.",
+      "record": "resume-v1/reader",
       "discriminant": "Solo dopo A/A e ABBA del lettore ordinario e SEQUENTIAL, riusare i tratti di manutenzione concordati e misurare progresso, amplificazione e latenza concorrente.",
       "source": "experimental/kirkwood-sim 553006a, wiki/docs/testing/mem04.md, lettura anticipata",
       "question": "La riduzione di operazioni del lettore compensa i costi per MD e altri utenti?",
-      "priority": "P1"
+      "priority": "P1",
+      "previous": {
+        "outcome": "rinviata",
+        "reason": "Lettore collaudato. Manca la custodia del file sintetico freddo e il confronto con pressione e concorrente.",
+        "record": "v1/reader"
+      }
     },
     {
       "id": "NET01",
@@ -656,9 +686,9 @@
       "source": "SIM-08 v1",
       "question": "Le attese seguono il tetto o il checkpoint?",
       "discriminant": "S5.6 e coppie S5.7/8 per causa, almeno quattro cicli quando disponibili.",
-      "outcome": "guest",
-      "reason": "S5 v1 distingue causa 1 e 3 anche a regime con identità esterna. Serve un limite vincolante sul ferro.",
-      "record": "phy01-sonde"
+      "outcome": "compatibile ma non discriminata",
+      "reason": "Il profilo nativo resta lontano dal tetto sui campioni lenti. Per distinguere causa 1 e 3 serve S5, a parità di cap effettivo e geometria.",
+      "record": "resume-v1/solo"
     },
     {
       "id": "08-2",
@@ -667,8 +697,8 @@
       "question": "La ripresa interferisce con i GET da RAM?",
       "discriminant": "Stessi estremi, OFF/ON/OFF, variare prima fase e poi taglia, conservare le pause senza motivo 1.",
       "outcome": "rinviata",
-      "reason": "Il nuovo BAAB su 96 è senza manutenzione. Non permette l’attribuzione delle pause a MD.",
-      "record": "resume-v1/report"
+      "reason": "Manutenzione e GET acquisiti separatamente. Prima del confronto servono guardie comuni e collaudo dei tempi di rilascio.",
+      "record": "resume-v1/mixed"
     },
     {
       "id": "08-3",

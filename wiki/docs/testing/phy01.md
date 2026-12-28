@@ -1,14 +1,18 @@
 # PHY-01 · Quali previsioni reggono sul Kirkwood?
 
-**28 dicembre 2026 · 1.91 sperimentale, kernel 96 · Qualifica in corso.** La cadenza prevista degli ACK ricompare sul Ryzen in un GET cifrato. A pari flusso TX da RAM, l'i3 restituisce meno segmenti TCP del Ryzen e sul NAS si osservano meno interrupt. Cambiando ordine, il segno della differenza di CPU globale si inverte. Nella prima coppia SMB la READ da 1 MiB riduce la pausa massima dell'83% e la banda del 5,09%. Il secondo blocco [in ordine inverso](#quanto-si-ripete-il-vantaggio-della-read-da-1-mib) conferma la continuità in entrambe le coppie. In una la banda cala del 15%. Nessuna decisione sul driver o sul limite ordinario di Samba. Per le misure interne vedere il [gruppo diagnostico differito](phy01-sonde.md).
+**28 dicembre 2026 · 1.91 sperimentale, kernel 96 · Secondo turno fisico chiuso.** Il [check RAID1 isolato](#quanto-avanza-la-96-senza-client) raggiunge **35,98 MiB/s** per 47,87 s con il core interamente occupato. La cadenza prevista degli ACK ricompare sul Ryzen in un GET cifrato. A pari flusso TX da RAM, l'i3 restituisce meno segmenti TCP del Ryzen e sul NAS si osservano meno interrupt. Cambiando ordine, il segno della differenza di CPU globale si inverte. Nella prima coppia SMB la READ da 1 MiB riduce la pausa massima dell'83% e la banda del 5,09%. Il secondo blocco [in ordine inverso](#quanto-si-ripete-il-vantaggio-della-read-da-1-mib) conferma la continuità in entrambe le coppie. In una la banda cala del 15%. Nessuna decisione sul driver o sul limite ordinario di Samba. Per le misure interne vedere il [gruppo diagnostico differito](phy01-sonde.md).
 
 **Primo turno, conteggio nei due versi.** Nelle dieci finestre ammesse il NAS registra zero ritrasmissioni. Il PC ne registra cinque per 567 B con cinque DSACK in tre GET. Il [confronto col simulatore](#quali-componenti-del-simulatore-vanno-rivisti) distingue il caso ordinario dagli accumuli sul ricevitore.
+
+**Decisione di chiusura.** La 96 supera i 10 MiB/s senza client. La pausa massima di SMB si riduce con READ da 1 MiB nei confronti a profondità uno. Le prove sono separate. [Il confronto simultaneo](#come-riprendere-il-confronto-fra-check-e-smb) resta la prima verifica da riprendere. Mancano ancora i presupposti per una patch del regolatore MD e per modificare le priorità di produzione. SCHED-01 rimane differita.
+
+Il [registro di chiusura](evidence/phy01/resume-v1/register.json) conserva 60 domande e sei estensioni. Restano separati la verifica MEM-04 sui dischi reali, i servizi ordinari e la copia lunga, i confronti di rete vincolati al cablaggio e la sessione con sonde interne. La build diagnostica resta invariata. L’installazione richiede un via specifico e il presidio dell’operatore.
 
 ## Che cosa è stato recuperato?
 
 L'[inventario condiviso](evidence/phy01/v1/inventory.json) contiene 60 domande, con origine, stato iniziale, prova discriminante, prerequisiti, priorità e destinazione. Integra i [38 obiettivi ETH-06](evidence/eth06/close-95-v1/obiettivi.csv). Le voci provenienti da campagne diverse possono riferirsi alla stessa misura. P0 identifica i confronti prioritari e le precondizioni, P1 gli approfondimenti condizionati all'esito, P2 i vincoli storici e le estensioni differibili.
 
-Il [registro di fine turno](evidence/phy01/v3/register.json) conserva i 60 identificativi dell’inventario, il risultato delimitato e la misura discriminante. Le prove qui rinviate restano aperte. Le chiavi record identificano gli estratti per versione e nome.
+Il [registro del primo turno](evidence/phy01/v3/register.json) conserva i 60 identificativi dell’inventario, il risultato delimitato e la misura discriminante. Le prove qui rinviate restano aperte. Le chiavi record identificano gli estratti per versione e nome.
 
 Recuperati il mandato esteso SIM-07C, corrispondente all'impronta privata del piano, le note su controllo, confronto, timer e convergenza e la [scheda per B](sim07c.md#qual-e-il-minimo-confronto-futuro-per-b). Nessuna ulteriore scheda operativa autonoma identificata nei registri disponibili. La [richiesta K6](https://github.com/LoreXaI/Revival-OS/blob/8dccbd9/tools/kirkwood-sim/k6/HANDOFF-A6.md) conserva un discriminante interno al driver. Le validazioni indipendenti già consumate in ETH-06 restano chiuse.
 
@@ -98,15 +102,50 @@ La durata ON è inferiore di 172 ms alla media dei due controlli, mentre la CPU 
 | 24 | 22,41 | 10,73 | 11,10 | 81,10% | 99,86% |
 | 32 | 29,61 | 9,80 | 12,05 | 99,80% | 99,95% |
 
-Mediane per colonna. Nativo ereditato 200.000 KiB/s, minimo 1.000 KiB/s. Sequenza nativo, 32, 16, 24, 8, 16, 24, 32, 8, nativo. Avanzamento in MiB/s dai KiB di mdstat sul tempo fra letture. 26 campioni preliminari, 44 durante il carico, sei esterni. Intervalli effettivi di 15,04–30,44 s prima e 45,86–61,38 s durante. I periodi brevi includono transitori e attività di fondo. Il bilancio dei settori dei due membri al netto del volume chiude entro lo 0,666%. Un tetto universale di 10 MiB/s è smentito. La massima sostenuta e il costo netto sulla 96 restano da qualificare.
+Mediane per colonna. Nativo ereditato 200.000 KiB/s, minimo 1.000 KiB/s. Sequenza nativo, 32, 16, 24, 8, 16, 24, 32, 8, nativo. Avanzamento in MiB/s dai KiB di mdstat sul tempo fra letture. 26 campioni preliminari, 44 durante il carico, sei esterni. Intervalli effettivi di 15,04–30,44 s prima e 45,86–61,38 s durante. I periodi brevi includono transitori e attività di fondo. Il bilancio dei settori dei due membri al netto del volume chiude entro lo 0,666%. Un tetto universale di 10 MiB/s è smentito. La velocità sulla 96 dipende anche dalla domanda dei client e dal lavoro di fondo.
 
-Il primo confronto sulla 96 richiede RAID sano, dischi già in rotazione, stato fresco, controllo della proprietà del check fino alla quiete e ripristino anche alla perdita del canale. L'osservazione di un check ordinario conserva la titolarità dello scheduler. Il vecchio esecutore r3 non copre le protezioni correnti. Separare limite di velocità, profondità MD, profondità dei dischi e politica di contesa. Il confronto con [SIM-07B](sim07.md) richiede fondo, check isolato e progresso dei membri prima della finestra SMB.
+Il confronto sulla 96 richiede RAID sano, dischi già in rotazione, stato fresco, controllo della proprietà del check fino alla quiete e ripristino anche alla perdita del canale. L'osservazione di un check ordinario conserva la titolarità dello scheduler. Il vecchio esecutore r3 non copre le protezioni correnti. Separare limite di velocità, profondità MD, profondità dei dischi e politica di contesa. Il confronto con [SIM-07B](sim07.md) richiede fondo, check isolato e progresso dei membri prima della finestra SMB.
+
+### Quanto avanza la 96 senza client?
+
+**35,976 MiB/s su un singolo intervallo di 47,87 s.** Le due riduzioni indipendenti concordano. Il risultato supera i 10 MiB/s della [previsione minima](evidence/phy01/resume-v1/freeze.json). Non determina il massimo sostenibile né permette di attribuire la differenza rispetto a r3 a una modifica specifica.
+
+[Misure e rientro della 96](evidence/phy01/resume-v1/solo.json) · [Due tentativi esclusi](#perche-il-primo-tentativo-non-misura-il-raid) · [Preparazione della misura](#come-si-conserva-la-quiete-fino-al-comando)
+
+Il terzo tentativo ha ricevuto la conferma in 4,507 s. Dopo altri 40,941 s il supervisore ha confermato il proprio osservatore e l'avanzamento. Due campioni prima, nove durante e due dopo. Nessun client intenzionale. Alle letture, zero connessioni stabilite sulle porte 445 e 2049. I contatori di GE0 includono la gestione del banco, con 68.063 B ricevuti e 146.176 B trasmessi durante la misura.
+
+| Fase | Durata | CPU globale occupata | Iowait | Progresso logico |
+|---|---:|---:|---:|---:|
+| Prima del check | 5,36 s | 9,33% | 0% | — |
+| Check a regime | 47,87 s | 100% | 0% | 1.722,19 MiB |
+| Dopo il rilascio | 5,57 s | 19,96% | 0% | — |
+
+L'incremento è 1.763.520 KiB in mdstat. Considerando soltanto l'ampiezza dei due campioni e la risoluzione del clock, il rapporto è compreso fra 35,93 e 36,02 MiB/s. Gli otto intervalli da circa 6 s vanno da 29,22 a 38,56 MiB/s. Le due metà danno 36,99 e 34,96 MiB/s. La stima del kernel ha mediana 36,25 e massimo campionato 38,03 MiB/s, lontano dai 195,31 MiB/s del limite di sistema. Nessuno di questi valori misura una raffica subsecondo.
+
+| Membro | Letture | Settori da 512 B | MiB/s | ms per lettura | Profondità media da tempo pesato |
+|---|---:|---:|---:|---:|---:|
+| 0 | 14.501 | 3.528.576 | 35,99 | 2,01 | 0,61 |
+| 1 | 14.505 | 3.527.424 | 35,98 | 2,12 | 0,64 |
+
+I membri verificano lo stesso intervallo. Il bilancio rispetto a due copie del progresso logico differisce dello 0,0272%. Si contano 28.998 IRQ associati allo storage. I campioni CPU contengono 4.449 tick di sistema, 331 utente e 6 softirq. Il costo **globale** è 27,79 ms per MiB, inclusa la raccolta. Sottrarre separatamente i due fondi darebbe 25,20 e 22,25 ms per MiB. La loro diversa intensità rende incerta quella correzione. La contesa per il core è plausibile. Lo zero di iowait non misura l'attesa dei singoli task né esclude attese sui dischi.
+
+**Rientro.** Il titolare ha chiesto l'annullamento tramite la propria FIFO. Dopo 6,149 s la chiusura risultava verificata, con due riscontri di inattività. Si tratta di una porzione del check sano. Nessuna certificazione dell'intera superficie. Nessuna variazione dei limiti. Nessuna scrittura nei tre intervalli campionati. Fra l'ultimo campione del check e il primo successivo, separati da 10,82 s, ciascun disco registra altre 810 letture, due scritture per quattro settori in tutto e quattro flush. Il volume md0 rimane a zero delta di lettura e scrittura. In Linux 6.12.119 il percorso finale di `md_do_sync` imposta flag di aggiornamento e `md_reap_sync_thread` chiama `md_update_sb(mddev, 1)`. I contatori sono compatibili con attività dei metadati MD. Senza indirizzi dei settori e cronologia del comando non se ne identifica l'origine. Area temporanea ritirata, credenziali del turno revocate.
+
+**Conseguenza per SIM-08.** Il denominatore di `sync_completed` vale 3.903.891.112 settori. Il numeratore resta zero mentre mdstat e i dischi avanzano. La soglia spaziale di un sedicesimo equivale a circa 119.137 MiB, contro circa 32 MiB nel guest da 1.048.448 settori. Nel ramo di riferimento la scadenza alternativa è di cinque minuti, oltre il tempo del check osservato. Non trasferire al NAS la cadenza dei checkpoint del guest. Servono ancora gli [eventi S5](phy01-sonde.md), soprattutto a limite vincolante, e SMB simultaneo per distinguere una pausa da regolazione da una pausa applicativa. La campagna patch MD resta differita.
+
+### Come riprendere il confronto fra check e SMB?
+
+**Prova rinviata, nessuna esposizione mista.** Il controllo SMB richiede standby, RAID inattivo e contatori dei membri fermi. La misura del check isolato esclude connessioni SMB e NFS. Serve qualificare in ARM926 un profilo comune che riconosca lo specifico check in regime, entrambi i membri in rotazione e il solo socket del servizio RAM isolato sulla porta 1445. Mantenere le protezioni termiche, il veto per pubblicazioni incoerenti, la verifica di integrità e il controllo del rientro anche in caso di disconnessione o sostituzione del lavoro.
+
+Come primo riscontro sulla 96, delimitare un GET cifrato di 49 MiB con READ da 1 MiB a profondità uno fra due tratti senza client. Servono campioni MD e CPU ai bordi dell’effettiva consegna. L’intervallo fra campioni del check isolato può superare la durata di un intero GET. Per un check dedicato ripetere l’ammissione e provare la proprietà del lavoro. Un eventuale check ordinario resta sotto il controllo esclusivo dello scheduler.
+
+La [proiezione sui tempi dei due esperimenti](evidence/phy01/resume-v1/mixed.json) usa i GET da 3,968 e 4,572 s e circa 12,03 s fino alla richiesta di controllo finale. Aggiungendo solo il tempo dei trasferimenti, due GET porterebbero a 16,0–16,6 s e tre a 20,0–21,2 s. Il termine applicativo è 17,5 s. I 25 s per i lettori e i 90 s del listener sono limiti separati. Ripetendo tre volte la fase protetta da 51,24 s, si arriverebbe alla richiesta di arresto a 199,17 s su 210 e al rilascio a 205,32 s, prima dei costi di transizione. Un confronto sostenuto di almeno 40 s per fase richiede quindi un collaudo distinto della sessione cumulativa. La proiezione non dimostra l’ammissibilità né la durata sotto contesa.
 
 ### Quali garanzie di annullamento sono già provate?
 
 [Riscontro ARM926](evidence/phy01/v2/guest.json) con [test della candidata](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/storage-maintenance/test-md-load-qemu.py). Su Linux 6.12.119 VersatilePB, due dischi SCSI virtuali da 256 MiB limitati a 32 MiB/s ciascuno, RAID1 metadata 1.0, ext4. Diciotto copie verificate fra il primo e l'ultimo campione interno. Check concluso, zero discrepanze. Quattro annullamenti del proprio lavoro con checkpoint liberati e ripristino delle quattro combinazioni di mount. Lavoro sostitutivo e richiesta scaduta lasciati terminare senza attribuzione. L'ammissione sintetica overdue non riproduce il calendario o SMART. Il test estrae funzioni correnti del gestore, usa FIFO e osservatore reale, senza riprodurre tutto il journal dello scheduler.
 
-I 32 casi separati su BusyBox ARM con controllo simulato hanno coperto anche perdita della conferma e stato incerto. Nel primo turno mancava una custodia a scadenza autonoma della prova fuori calendario con rientro dimostrato anche a canale perso. Per la 96 si può osservare un check ordinario già autorizzato oppure completare tale custodia. Nessun check attivo ai bordi del banco. Non si anticipa il calendario e non si usa l'arresto generale per interrompere un singolo lavoro.
+I 32 casi separati su BusyBox ARM con controllo simulato hanno coperto anche perdita della conferma e stato incerto. Nel primo turno mancava una custodia a scadenza autonoma della prova fuori calendario con rientro dimostrato anche a canale perso. Nel secondo turno la custodia è stata qualificata sulla 96 per un check dedicato isolato, con rientro verificato. Non si anticipa il calendario e non si usa l'arresto generale per interrompere un singolo lavoro.
 
 ## Le pause tornano ogni otto richieste?
 
@@ -216,7 +255,7 @@ Il 90,7% del tempo aggiuntivo precede l'intestazione. Il worker cresce di 120 ms
 
 Per la mappa statica [MEM-04B](mem04b.md) il valore di build 736 B per testa è disponibile separatamente dai 768 B del guest. A MSS 1.448, finestra iniziale 65.160 B, senza credito rilasciato, il primo budget pari che supera lo scalino di 46.336 B passa da 48.642 a 48.546 B. Dopo 16 allocazioni e due suddivisioni, per superare 524.176 B scende da 538.002 a 537.426 B. Serve la verifica del percorso effettivo in S3 prima di trasferire i tempi o la mappa dinamica.
 
-Per SCHED-01 conviene distinguere tasso di ritorno, attività di porta e continuità a byte comuni. Il carico imposto non misura la capacità residua. Non ci sono dati nuovi per tarare RAID, lettura anticipata, convergenza, saturazione o origine della perdita B2. Le nuove funzioni sono facoltative. Il codice precedente riproduce i profili originali. Per accettare una taratura servono dati di sviluppo separati, confronto preregistrato su almeno due sessioni madri indipendenti e una riserva intatta secondo il [protocollo di calibrazione](https://github.com/LoreXaI/Revival-OS/tree/d5d1c655239286b2e9568902bde70b8aec74b07e/tools/kirkwood-sim/qk01/calibration).
+Per SCHED-01 conviene distinguere tasso di ritorno, attività di porta e continuità a byte comuni. Il carico imposto non misura la capacità residua. La misura isolata della 96 è un riferimento per il regime senza client. La taratura delle interferenze RAID, della lettura anticipata, della convergenza e della saturazione richiede confronti separati. Resta aperto il caso B2. Le nuove funzioni sono facoltative. Il codice precedente riproduce i profili originali. Per accettare una taratura servono dati di sviluppo separati, confronto preregistrato su almeno due sessioni madri indipendenti e una riserva intatta secondo il [protocollo di calibrazione](https://github.com/LoreXaI/Revival-OS/tree/d5d1c655239286b2e9568902bde70b8aec74b07e/tools/kirkwood-sim/qk01/calibration).
 
 ## Quanto si ripete il vantaggio della READ da 1 MiB?
 
@@ -296,7 +335,7 @@ Il [campione di ammissione](evidence/phy01/resume-v1/queues.json) proviene dalla
 
 I limiti dello strato a blocchi, la profondità del dispositivo e la quantità di lavoro contemporaneamente in volo nel check sono grandezze distinte. Per esempio, 31 comandi ammessi sul disco non dimostrano che il check utilizzi 31 slot.
 
-In Linux 6.12.119 `mm/vmstat.c`, funzione `frag_show_print`, legge i conteggi di ciascun ordine senza sincronizzarli. Nella zona Normal, con pagine da 4 KiB, le liste di `/proc/buddyinfo` rappresentano 119.740 KiB all'ammissione e 119.152 KiB [al rilascio](evidence/phy01/resume-v1/budget-veto.json). In entrambi i campioni compaiono 13 blocchi di ordine 10 da 4 MiB ciascuno. Restano ignote l'identità delle pagine, la contiguità dei BIO e la pressione durante la manutenzione. La differenza fra i campioni comprende la preparazione e il rilascio e non misura il consumo di un check.
+In Linux 6.12.119 `mm/vmstat.c`, funzione `frag_show_print`, legge i conteggi di ciascun ordine senza sincronizzarli. Nella zona Normal, con pagine da 4 KiB, le liste di `/proc/buddyinfo` rappresentano 119.740 KiB all'ammissione e 119.152 KiB [al rilascio](evidence/phy01/resume-v1/budget-veto.json). In entrambi i campioni compaiono 13 blocchi di ordine 10 da 4 MiB ciascuno. Restano ignote l'identità delle pagine, la contiguità dei BIO e la pressione durante la manutenzione. La differenza fra i campioni comprende la preparazione e il rilascio e non misura il consumo di un check. Il [controllo precedente alla prova riuscita](evidence/phy01/resume-v1/solo.json) conferma i valori delle tre code, 119.224 KiB nelle liste e 13 blocchi di ordine 10. Per questa prova manca il campione di buddyinfo dopo il check.
 
 ## Quali priorità raggiungono il disco?
 

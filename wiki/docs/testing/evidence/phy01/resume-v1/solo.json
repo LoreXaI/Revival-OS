@@ -1,0 +1,844 @@
+{
+  "above_ten": true,
+  "after": {
+    "accounted_s": 5.56,
+    "action": "idle",
+    "array": {
+      "busy_pct": 0.0,
+      "end_in_flight": 0,
+      "mean_queue": 0.0,
+      "read_ios": 0,
+      "read_ms_per_io": null,
+      "read_sectors": 0,
+      "write_ios": 0,
+      "write_sectors": 0
+    },
+    "busy_pct": 19.964028776978417,
+    "busy_wall_s": 1.11,
+    "capture_width_max_s": 0.03999999999359716,
+    "cpu_ticks": [
+      51,
+      0,
+      60,
+      445,
+      0,
+      0,
+      0,
+      0
+    ],
+    "diagnostic_only": true,
+    "duration_bounds_s": [
+      5.520000000006112,
+      5.599999999996507
+    ],
+    "historical": false,
+    "iowait_pct": 0.0,
+    "irq_groups": {
+      "cesa": 0,
+      "eth": 61,
+      "storage": 0
+    },
+    "irq_s": 123.8779174147282,
+    "kernel_median_MiB_s": null,
+    "limits_KiB_s": [
+      "1000 (system)",
+      "200000 (system)"
+    ],
+    "longest_gap_s": 5.569999999999709,
+    "mdstat_MiB_s": null,
+    "mean_member_MiB": 0.0,
+    "members": [
+      {
+        "busy_pct": 0.0,
+        "end_in_flight": 0,
+        "mean_queue": 0.0,
+        "read_ios": 0,
+        "read_ms_per_io": null,
+        "read_sectors": 0,
+        "write_ios": 0,
+        "write_sectors": 0
+      },
+      {
+        "busy_pct": 0.0,
+        "end_in_flight": 0,
+        "mean_queue": 0.0,
+        "read_ios": 0,
+        "read_ms_per_io": null,
+        "read_sectors": 0,
+        "write_ios": 0,
+        "write_sectors": 0
+      }
+    ],
+    "net_dev_delta": [
+      4616,
+      31,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8393,
+      29,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "observations": 2,
+    "schema": "phy01-md-window-v1",
+    "softirq_groups": {
+      "cesa": null,
+      "eth": 61,
+      "storage": 0
+    },
+    "softirq_pct": 0.0,
+    "softirq_s": 106.46319569120844,
+    "span_s": 5.569999999999709,
+    "tick_span_residual_s": -0.009999999999709352
+  },
+  "background_sensitivity_ms_per_MiB": [
+    25.197323128506074,
+    22.250990104009627
+  ],
+  "before": {
+    "accounted_s": 5.36,
+    "action": "idle",
+    "array": {
+      "busy_pct": 0.0,
+      "end_in_flight": 0,
+      "mean_queue": 0.0,
+      "read_ios": 0,
+      "read_ms_per_io": null,
+      "read_sectors": 0,
+      "write_ios": 0,
+      "write_sectors": 0
+    },
+    "busy_pct": 9.328358208955224,
+    "busy_wall_s": 0.5,
+    "capture_width_max_s": 0.01999999999679858,
+    "cpu_ticks": [
+      12,
+      0,
+      37,
+      486,
+      0,
+      0,
+      1,
+      0
+    ],
+    "diagnostic_only": true,
+    "duration_bounds_s": [
+      5.330000000003784,
+      5.38999999999738
+    ],
+    "historical": false,
+    "iowait_pct": 0.0,
+    "irq_groups": {
+      "cesa": 0,
+      "eth": 43,
+      "storage": 0
+    },
+    "irq_s": 116.9776119402858,
+    "kernel_median_MiB_s": null,
+    "limits_KiB_s": [
+      "1000 (system)",
+      "200000 (system)"
+    ],
+    "longest_gap_s": 5.360000000000582,
+    "mdstat_MiB_s": null,
+    "mean_member_MiB": 0.0,
+    "members": [
+      {
+        "busy_pct": 0.0,
+        "end_in_flight": 0,
+        "mean_queue": 0.0,
+        "read_ios": 0,
+        "read_ms_per_io": null,
+        "read_sectors": 0,
+        "write_ios": 0,
+        "write_sectors": 0
+      },
+      {
+        "busy_pct": 0.0,
+        "end_in_flight": 0,
+        "mean_queue": 0.0,
+        "read_ios": 0,
+        "read_ms_per_io": null,
+        "read_sectors": 0,
+        "write_ios": 0,
+        "write_sectors": 0
+      }
+    ],
+    "net_dev_delta": [
+      3361,
+      23,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7000,
+      24,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "observations": 2,
+    "schema": "phy01-md-window-v1",
+    "softirq_groups": {
+      "cesa": null,
+      "eth": 43,
+      "storage": 0
+    },
+    "softirq_pct": 0.1865671641791045,
+    "softirq_s": 73.13432835820102,
+    "span_s": 5.360000000000582,
+    "tick_span_residual_s": -5.81756864903582e-13
+  },
+  "between_samples": {
+    "startup": {
+      "array": {
+        "flush_ios": 0,
+        "read_ios": 0,
+        "read_sectors": 0,
+        "write_ios": 0,
+        "write_sectors": 0
+      },
+      "members": [
+        {
+          "flush_ios": 0,
+          "read_ios": 12812,
+          "read_sectors": 3139456,
+          "write_ios": 0,
+          "write_sectors": 0
+        },
+        {
+          "flush_ios": 0,
+          "read_ios": 12817,
+          "read_sectors": 3140608,
+          "write_ios": 0,
+          "write_sectors": 0
+        }
+      ],
+      "span_s": 50.93
+    },
+    "withdrawal": {
+      "array": {
+        "flush_ios": 0,
+        "read_ios": 0,
+        "read_sectors": 0,
+        "write_ios": 0,
+        "write_sectors": 0
+      },
+      "members": [
+        {
+          "flush_ios": 4,
+          "read_ios": 810,
+          "read_sectors": 212352,
+          "write_ios": 2,
+          "write_sectors": 4
+        },
+        {
+          "flush_ios": 4,
+          "read_ios": 810,
+          "read_sectors": 212352,
+          "write_ios": 2,
+          "write_sectors": 4
+        }
+      ],
+      "span_s": 10.82
+    }
+  },
+  "client_scope": "Sampled 445/2049 ESTABLISHED only. Network read follows MD snapshot.",
+  "elapsed_from_armed_ms": {
+    "ACK": 4508,
+    "ARMED": 0,
+    "CANCEL": 96689,
+    "FINAL": 102838,
+    "GO": 1,
+    "READY": 45449,
+    "RELEASE": 102838,
+    "STOP": 96689
+  },
+  "gate_sha256": "14e9fafd8f278b765a737d16b766d2c3e52d204fe9a288d9047df16b0bb13e7e",
+  "intervals": [
+    {
+      "array_sectors": 0,
+      "available_KiB": 444932,
+      "busy_pct": 100.0,
+      "cpu_ticks": [
+        33,
+        0,
+        550,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "end_s": 5.87,
+      "iowait_pct": 0.0,
+      "kernel_endpoint_KiB_s": 38941,
+      "logical_MiB_s": 37.169931856928976,
+      "members": [
+        {
+          "mean_queue": 0.6461669505967648,
+          "read_ios": 1803,
+          "read_ms_per_io": 2.1037160288408208,
+          "read_sectors": 448128
+        },
+        {
+          "mean_queue": 0.6729131175473821,
+          "read_ios": 1801,
+          "read_ms_per_io": 2.1932259855635756,
+          "read_sectors": 446976
+        }
+      ],
+      "network_bytes": [
+        26932,
+        62348
+      ],
+      "progress_KiB": 223424,
+      "start_s": 0.0
+    },
+    {
+      "array_sectors": 0,
+      "available_KiB": 444936,
+      "busy_pct": 100.0,
+      "cpu_ticks": [
+        41,
+        0,
+        574,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "end_s": 12.03,
+      "iowait_pct": 0.0,
+      "kernel_endpoint_KiB_s": 36612,
+      "logical_MiB_s": 36.56655844153771,
+      "members": [
+        {
+          "mean_queue": 0.632792207791849,
+          "read_ios": 1971,
+          "read_ms_per_io": 1.9776763064434297,
+          "read_sectors": 461184
+        },
+        {
+          "mean_queue": 0.6727272727268914,
+          "read_ios": 1971,
+          "read_ms_per_io": 2.102486047691527,
+          "read_sectors": 461184
+        }
+      ],
+      "network_bytes": [
+        7590,
+        16307
+      ],
+      "progress_KiB": 230656,
+      "start_s": 5.87
+    },
+    {
+      "array_sectors": 0,
+      "available_KiB": 444936,
+      "busy_pct": 100.0,
+      "cpu_ticks": [
+        32,
+        0,
+        579,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "end_s": 18.12,
+      "iowait_pct": 0.0,
+      "kernel_endpoint_KiB_s": 35819,
+      "logical_MiB_s": 36.79187192120337,
+      "members": [
+        {
+          "mean_queue": 0.6257799671596364,
+          "read_ios": 1946,
+          "read_ms_per_io": 1.9583761562178827,
+          "read_sectors": 458880
+        },
+        {
+          "mean_queue": 0.6576354679806727,
+          "read_ios": 1950,
+          "read_ms_per_io": 2.0533333333333332,
+          "read_sectors": 460544
+        }
+      ],
+      "network_bytes": [
+        5250,
+        8423
+      ],
+      "progress_KiB": 229440,
+      "start_s": 12.03
+    },
+    {
+      "array_sectors": 0,
+      "available_KiB": 444852,
+      "busy_pct": 100.0,
+      "cpu_ticks": [
+        35,
+        0,
+        547,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "end_s": 23.95,
+      "iowait_pct": 0.0,
+      "kernel_endpoint_KiB_s": 37388,
+      "logical_MiB_s": 37.47855917666116,
+      "members": [
+        {
+          "mean_queue": 0.6303602058317151,
+          "read_ios": 1866,
+          "read_ms_per_io": 1.9694533762057878,
+          "read_sectors": 447488
+        },
+        {
+          "mean_queue": 0.6643224699826483,
+          "read_ios": 1862,
+          "read_ms_per_io": 2.0805585392051555,
+          "read_sectors": 445824
+        }
+      ],
+      "network_bytes": [
+        3830,
+        8063
+      ],
+      "progress_KiB": 223744,
+      "start_s": 18.12
+    },
+    {
+      "array_sectors": 0,
+      "available_KiB": 451724,
+      "busy_pct": 100.0,
+      "cpu_ticks": [
+        78,
+        0,
+        508,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "end_s": 29.81,
+      "iowait_pct": 0.0,
+      "kernel_endpoint_KiB_s": 37117,
+      "logical_MiB_s": 29.223549488051706,
+      "members": [
+        {
+          "mean_queue": 0.5085324232081406,
+          "read_ios": 1174,
+          "read_ms_per_io": 2.53747870528109,
+          "read_sectors": 350720
+        },
+        {
+          "mean_queue": 0.5286689419794697,
+          "read_ios": 1180,
+          "read_ms_per_io": 2.6245762711864407,
+          "read_sectors": 350720
+        }
+      ],
+      "network_bytes": [
+        9408,
+        21864
+      ],
+      "progress_KiB": 175360,
+      "start_s": 23.95
+    },
+    {
+      "array_sectors": 0,
+      "available_KiB": 443728,
+      "busy_pct": 100.0,
+      "cpu_ticks": [
+        26,
+        0,
+        556,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "end_s": 35.64,
+      "iowait_pct": 0.0,
+      "kernel_endpoint_KiB_s": 37201,
+      "logical_MiB_s": 38.561320754705434,
+      "members": [
+        {
+          "mean_queue": 0.6385934819895172,
+          "read_ios": 1971,
+          "read_ms_per_io": 1.889396245560629,
+          "read_sectors": 459520
+        },
+        {
+          "mean_queue": 0.6782161234989392,
+          "read_ios": 1972,
+          "read_ms_per_io": 2.0050709939148073,
+          "read_sectors": 460416
+        }
+      ],
+      "network_bytes": [
+        6222,
+        9942
+      ],
+      "progress_KiB": 230208,
+      "start_s": 29.81
+    },
+    {
+      "array_sectors": 0,
+      "available_KiB": 443616,
+      "busy_pct": 100.0,
+      "cpu_ticks": [
+        51,
+        0,
+        577,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "end_s": 41.91,
+      "iowait_pct": 0.0,
+      "kernel_endpoint_KiB_s": 36757,
+      "logical_MiB_s": 34.708931419475455,
+      "members": [
+        {
+          "mean_queue": 0.5851674641151313,
+          "read_ios": 1856,
+          "read_ms_per_io": 1.9768318965517242,
+          "read_sectors": 446592
+        },
+        {
+          "mean_queue": 0.6180223285489599,
+          "read_ios": 1855,
+          "read_ms_per_io": 2.0889487870619945,
+          "read_sectors": 445696
+        }
+      ],
+      "network_bytes": [
+        6124,
+        13308
+      ],
+      "progress_KiB": 222848,
+      "start_s": 35.64
+    },
+    {
+      "array_sectors": 0,
+      "available_KiB": 443752,
+      "busy_pct": 100.0,
+      "cpu_ticks": [
+        35,
+        0,
+        558,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "end_s": 47.87,
+      "iowait_pct": 0.0,
+      "kernel_endpoint_KiB_s": 36974,
+      "logical_MiB_s": 37.33221476510614,
+      "members": [
+        {
+          "mean_queue": 0.6052013422819679,
+          "read_ios": 1914,
+          "read_ms_per_io": 1.8845350052246603,
+          "read_sectors": 456064
+        },
+        {
+          "mean_queue": 0.6375838926175431,
+          "read_ios": 1914,
+          "read_ms_per_io": 1.9853709508881923,
+          "read_sectors": 456064
+        }
+      ],
+      "network_bytes": [
+        2707,
+        5921
+      ],
+      "progress_KiB": 227840,
+      "start_s": 41.91
+    }
+  ],
+  "inventory": {
+    "action": "idle",
+    "buddy": [
+      {
+        "block_KiB": [
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048,
+          4096
+        ],
+        "free_blocks": [
+          0,
+          1,
+          33,
+          7,
+          11,
+          30,
+          29,
+          24,
+          22,
+          9,
+          13
+        ],
+        "largest_listed_free_block_KiB": 4096,
+        "listed_free_KiB": 119224,
+        "node": 0,
+        "zone": "Normal"
+      }
+    ],
+    "page_KiB": 4,
+    "queue": {
+      "md": {
+        "dma_alignment": 511,
+        "logical_block_size": 512,
+        "max_hw_sectors_kb": 32767,
+        "max_sectors_kb": 1280,
+        "max_segment_size": 65536,
+        "max_segments": 128,
+        "minimum_io_size": 4096,
+        "nomerges": 0,
+        "nr_requests": null,
+        "optimal_io_size": 0,
+        "physical_block_size": 4096,
+        "queue_depth": null,
+        "read_ahead_kb": 128,
+        "scheduler": null
+      },
+      "member0": {
+        "dma_alignment": 511,
+        "logical_block_size": 512,
+        "max_hw_sectors_kb": 32767,
+        "max_sectors_kb": 1280,
+        "max_segment_size": 65536,
+        "max_segments": 128,
+        "minimum_io_size": 4096,
+        "nomerges": 0,
+        "nr_requests": 62,
+        "optimal_io_size": 0,
+        "physical_block_size": 4096,
+        "queue_depth": 31,
+        "read_ahead_kb": 128,
+        "scheduler": "none [mq-deadline] kyber "
+      },
+      "member1": {
+        "dma_alignment": 511,
+        "logical_block_size": 512,
+        "max_hw_sectors_kb": 32767,
+        "max_sectors_kb": 1280,
+        "max_segment_size": 65536,
+        "max_segments": 128,
+        "minimum_io_size": 4096,
+        "nomerges": 0,
+        "nr_requests": 62,
+        "optimal_io_size": 0,
+        "physical_block_size": 4096,
+        "queue_depth": 31,
+        "read_ahead_kb": 128,
+        "scheduler": "none [mq-deadline] kyber "
+      }
+    },
+    "schema": "phy01-queues96-v1",
+    "scope": "Admission snapshot only. Missing fields are unknown. Zone free lists are not BIO allocations.",
+    "script_sha256": "d08cd0a90190339fa4ab1ca24f82410e1993d8ae2dfba5d2b703b22618a15c11",
+    "source_sha256": "aad1afa8d6b03eb252e237952bcf3e75eaa74728f6d45f7f765b9cc5d5f2dc34",
+    "survey_duration_ms": 3967.058,
+    "units": {
+      "dma_alignment": "bit mask",
+      "logical_block_size": "B",
+      "max_hw_sectors_kb": "KiB",
+      "max_sectors_kb": "KiB",
+      "max_segment_size": "B",
+      "max_segments": "segments",
+      "minimum_io_size": "B",
+      "nomerges": "policy",
+      "nr_requests": "requests",
+      "optimal_io_size": "B",
+      "physical_block_size": "B",
+      "queue_depth": "commands",
+      "read_ahead_kb": "KiB",
+      "scheduler": "selector"
+    }
+  },
+  "limits": "Whole epoch costs. Timing bounds use sample width only. Idle brackets are not matched service controls. No instantaneous attribution, MD sleeps or peak capacity inferred.",
+  "manifest_sha256": "64b4d4ee0208acbb3140aecacf90b36c80b67763c2b0fc75573862974b0dd871",
+  "measurement_scope": "Within windows excludes startup and withdrawal gaps. No per-task or LBA attribution.",
+  "no_member_writes_full_span": false,
+  "no_writes_within_windows": true,
+  "primary_metrics_complete": true,
+  "receipts": {
+    "idle_confirmations": 2,
+    "native_start_ack": true,
+    "withdrawal": "cancelled_verified"
+  },
+  "runner_eligible": true,
+  "schema": "phy01-native-1",
+  "screen": {
+    "balance": true,
+    "coverage": true,
+    "elapsed": true,
+    "gap": true,
+    "network": true,
+    "progress": true
+  },
+  "solo": {
+    "accounted_s": 47.86,
+    "action": "check",
+    "array": {
+      "busy_pct": 0.0,
+      "end_in_flight": 0,
+      "mean_queue": 0.0,
+      "read_ios": 0,
+      "read_ms_per_io": null,
+      "read_sectors": 0,
+      "write_ios": 0,
+      "write_sectors": 0
+    },
+    "balance_error_pct": 0.027218290691344293,
+    "busy_pct": 100.0,
+    "busy_wall_s": 47.86,
+    "capture_width_max_s": 0.06999999999970896,
+    "checkpoint_sectors": 0,
+    "cpu_ticks": [
+      331,
+      0,
+      4449,
+      0,
+      0,
+      0,
+      6,
+      0
+    ],
+    "diagnostic_only": true,
+    "duration_bounds_s": [
+      47.80999999999971,
+      47.92999999999825
+    ],
+    "endpoint_bounds_MiB_s": [
+      35.931306071355365,
+      36.02149131980779
+    ],
+    "first_half_MiB_s": 36.99373695198779,
+    "global_busy_ms_per_check_MiB": 27.79023770640537,
+    "historical": false,
+    "iowait_pct": 0.0,
+    "irq_groups": {
+      "cesa": 0,
+      "eth": 918,
+      "storage": 28998
+    },
+    "irq_s": 734.4892416963321,
+    "kernel_max_MiB_s": 38.0283203125,
+    "kernel_median_MiB_s": 36.2470703125,
+    "last_half_MiB_s": 34.957671404684824,
+    "limits_KiB_s": [
+      "1000 (system)",
+      "200000 (system)"
+    ],
+    "longest_gap_s": 6.269999999996799,
+    "mdstat_MiB_s": 35.97634217673214,
+    "mean_member_MiB": 1722.65625,
+    "member_stalled": false,
+    "members": [
+      {
+        "busy_pct": 14.39314810946453,
+        "end_in_flight": 0,
+        "mean_queue": 0.6090662210153088,
+        "read_ios": 14501,
+        "read_ms_per_io": 2.010619957244328,
+        "read_sectors": 3528576,
+        "write_ios": 0,
+        "write_sectors": 0
+      },
+      {
+        "busy_pct": 15.145184875706509,
+        "end_in_flight": 0,
+        "mean_queue": 0.641299352412847,
+        "read_ios": 14505,
+        "read_ms_per_io": 2.1163736642537057,
+        "read_sectors": 3527424,
+        "write_ios": 0,
+        "write_sectors": 0
+      }
+    ],
+    "members_MiB_s": [
+      35.99200960936218,
+      35.98025903488965
+    ],
+    "net_dev_delta": [
+      68063,
+      482,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      146176,
+      470,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "observations": 9,
+    "progress_KiB": 1763520,
+    "schema": "phy01-md-window-v1",
+    "segment_MiB_s": [
+      37.169931856928976,
+      36.56655844153771,
+      36.79187192120337,
+      37.47855917666116,
+      29.223549488051706,
+      38.561320754705434,
+      34.708931419475455,
+      37.33221476510614
+    ],
+    "softirq_groups": {
+      "cesa": null,
+      "eth": 878,
+      "storage": 0
+    },
+    "softirq_pct": 0.12536564981195153,
+    "softirq_s": 191.64403593066413,
+    "span_s": 47.86999999999534,
+    "stalled_segments": 0,
+    "target_40s": true,
+    "tick_span_residual_s": -0.009999999995343956
+  },
+  "total_kib": 1951945556,
+  "verified_files": 21
+}
