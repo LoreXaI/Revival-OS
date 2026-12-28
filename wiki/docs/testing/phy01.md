@@ -265,6 +265,14 @@ Il programma di prova esigeva anche il lock dei volumi secondari. Al rilascio ma
 
 La coppia di controlli seguente dista 576,34 s. Entrambi i membri hanno aggiornato gli attributi, rispettivamente a 30 e 26 °C. Sul percorso primario passano i lock e tre controlli termici coerenti. Il [secondo veto](evidence/phy01/resume-v1/budget-veto.json) precede ancora il comando di check. Dal via all'errore trascorrono 7,083 s, inclusi ingresso nel programma e chiusura del tentativo. Il vincolo interno di 6 s prima della mutazione comprendeva la misura nativa di quiete da 2 s. Non è misurata la durata dei singoli accessi ATA. Il successivo rilascio conferma nuovamente limiti, assenza di errori e stato inattivo.
 
+### Come si conserva la quiete fino al comando?
+
+Il terzo programma anticipa il controllo nativo di due secondi nella stessa connessione, prima di avviare il supervisore. La ricevuta privata in RAM lega orario, generazione delle protezioni e statistiche di entrambi i dischi. Viene consumata una sola volta entro due secondi. Dopo i lock si verificano nuovamente scadenza, settori letti e scritti, richieste in corso, connessioni e aperture TCP passive. Restano sotto lock le letture ATA e il controllo finale. Le scadenze di 6 s prima della mutazione e di 8 s per il supervisore restano in vigore.
+
+La revisione ha individuato un limite dei vecchi script. In una lista shell `test A && test B`, il solo `set -e` può consentire di proseguire se A è falso. Per i primi due rientri, il riduttore ricontrolla i valori espliciti del RAID e di ext4 nelle ricevute, indipendentemente dal codice di uscita. Per le condizioni che non hanno lasciato un valore, come l'assenza del marcatore di ripristino sysfs al rilascio, il solo esito della shell ha valore limitato. Il nuovo programma impone l'uscita esplicita sul fallimento della lista.
+
+Le prove offline con BusyBox ARM coprono dieci esiti del passaggio fra le due fasi, compresi ricevuta incompleta, cambio di generazione, traffico transitorio e scadenza dopo il lock. Il controllo del programma completo simula esito positivo, veto esplicito prima dell'avvio e interruzione ambigua. In quest'ultimo caso conserva l'area privata e richiede una verifica di rientro separata. Il tempo dei comandi ATA fisici rimane esterno alla simulazione.
+
 ### Quali limiti espongono le code e quanta memoria contigua rimane libera?
 
 Il [campione di ammissione](evidence/phy01/resume-v1/queues.json) proviene dalla 96 ordinaria dopo la verifica di quiete. Le due colonne dei membri coincidono per tutti i campi. Un trattino indica un valore non ottenuto. L'ordine dei membri segue gli slot RAID1.

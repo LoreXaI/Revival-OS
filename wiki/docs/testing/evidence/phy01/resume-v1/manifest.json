@@ -27,11 +27,14 @@
     "a/mem96/v3/console.log": "cc3815878dd7e3e3894c8263cf050e309338ea7ea283a1fa29dfea62e0e1a62f",
     "a/mem96/v3/fsck.log": "dfe4992465cd129c98ccb3cab563e35ccbb4e4db39c6d7e5a44365b47804f670",
     "a/mem96/v3/inputs.json": "376b2eda4dbc043ee08b50377942119280e601bad7bf0be7d0af60c39d47a0bd",
-    "physical/md96/SHA256SUMS": "a1fe778283982a96526bebdf8b501c0a7c7c5c6d665a5b26de91bebc76561d00",
+    "physical/md96/SHA256SUMS": "468c352509922de8481949ec3ed006517e4813ee299d155573305d54cfec9233",
     "physical/md96/phy01-r2-md96-solo-01/gate.json": "4cf4ada172bfdb2cdabf916e53fc4fbeafedac3b593843af82f5e95adf2cd589",
     "physical/md96/phy01-r2-md96-solo-01/manifest.json": "98e22daf47796211308ade75bafceb777009fb0a8dbb224a81e86fc9ebda9cae",
     "physical/md96/phy01-r2-md96-solo-02/gate.json": "1e58355549e849680ae1f2b4aae7e8208480a6a2c9c67c9f3c6f818c904d7b72",
     "physical/md96/phy01-r2-md96-solo-02/manifest.json": "b07270505b1fdc29baad86b6386c36be057faf7a758ad9f40835920b31b0e496",
+    "physical/md96/prequiet-dry.json": "46a18c4d74079465ab78a0a43eae8e1bc70cf9c923843727ebc173e58b1ecfaa",
+    "physical/md96/prequiet-runner-dry.json": "230825a735a18eaffc8f53eaae3e5560aab2d5ab6101f127e6145ced856b098b",
+    "physical/md96/prequiet96.py": "0667eb0ae6da36116ea58f59bd61bbb565697bbdd702f93b182e32401a3447fc",
     "physical/md96/solo-01-scope-close.json": "3cd0261d6dd59447b7fb099138e5e170e49f6ab9094b7f1cdfb3bf1e7554838c",
     "physical/md96/solo-02-scope-close.json": "b79f192aa42c961371fc4c59e82253f6ae2b8a403d844d9be2d1063f4b67f001",
     "physical/md96/survey-01.json": "3ce3e89d81f14f5afb5cbc2a416891ed7b6755c2b7e0709aee9e62cc3d7857fd",
@@ -90,14 +93,14 @@
       "sha256": "98b9eae7bbfde7534f0716a69306cfadad0845906a337293cd4c71cc42eaad5a"
     },
     "native96.py": {
-      "commit": "8770c186d88b88c12ca9c78cd27e671eba7e579b",
+      "commit": "7368d09d14a47b2f9c25f2be6e59668ae3c705ba",
       "path": "tools/kirkwood-sim/phy01/native96.py",
-      "sha256": "c34fae576e67feca9224f0d571b2f6aca3b6f7c39a04efc4c980d253b9ef7e2c"
+      "sha256": "5740a96d886ccc9b2be234b699db3fc1637b6f75b0a4b104c5d0f7a5f37aac12"
     },
     "plateau.py": {
-      "commit": "ff90807e40031ea17d96482b8b029e5668f6a792",
+      "commit": "d35424414868e73fa40c1389992f701eb21875d7",
       "path": "tools/kirkwood-sim/phy01/plateau.py",
-      "sha256": "5bba301fa73a98f7ab093be4ccc9011582167e959cd8574e863914f4518eef17"
+      "sha256": "c338672764cc66c484fc3a3a416ed23cd9fcf481b558763f8a3b03400edc43fc"
     },
     "queues96.py": {
       "commit": "e4277b617717ad3abae4e8a66ebe34991caf4d20",
@@ -140,19 +143,19 @@
       "sha256": "15e5797f5d07b1f2e4405223a6868db998f601a32172cb4f11c863af50499d7d"
     },
     "test_monitor96.py": {
-      "commit": "ff90807e40031ea17d96482b8b029e5668f6a792",
+      "commit": "d35424414868e73fa40c1389992f701eb21875d7",
       "path": "tools/kirkwood-sim/phy01/test_monitor96.py",
-      "sha256": "98b1b640328b673cc3af53c77f27fe0bae0bd4fed38666d843f01308ab84433b"
+      "sha256": "4d48eccf99ba10e9ad6fd0d936155faec530d739f39ce1c09d5112600d55b872"
     },
     "test_queues96.py": {
-      "commit": "e4277b617717ad3abae4e8a66ebe34991caf4d20",
+      "commit": "aacc11f9e585d7f9e975c6eadcbb4abe2f028d9f",
       "path": "tools/kirkwood-sim/phy01/test_queues96.py",
-      "sha256": "4bda43cf1ce7caded8d65dc28f3dea0aed5d1f4faded6c51c000a3fa92279195"
+      "sha256": "fae27108759d83af32ab71c0e8eb4c80c4d5fedf891622e4d94b3f0e5733f868"
     },
     "test_resume.py": {
-      "commit": "b8936e6603d065ec28676305498ab46f0801820a",
+      "commit": "7368d09d14a47b2f9c25f2be6e59668ae3c705ba",
       "path": "tools/kirkwood-sim/phy01/test_resume.py",
-      "sha256": "02c76e2d92fb11fc8e1ef27f80696db93c5d69549d2015c5671c3d7b43f1d51d"
+      "sha256": "a7d4573eb63e82553ff6d5d5618c5f5d7b01dd0faf82878a8b616a49b78d3b84"
     },
     "transfer.py": {
       "commit": "5668d6ae8b80a0aa55fd517d3fbf973123637ceb",
