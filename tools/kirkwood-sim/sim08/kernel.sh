@@ -9,6 +9,7 @@ dest=$(realpath "$4")
 cd "$tmp/linux"
 test -e "$tmp/build/.config"
 test ! -e include/linux/phy01.h
+for profile in native short fine smooth tight; do test ! -e "$dest/$profile.img"; done
 echo "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819  $tmp/build/arch/arm/boot/zImage" | sha256sum -c -
 (cd "$abi"; sha256sum -c "$dir/abi.sha256")
 patch -p1 --fuzz=0 < "$dir/s5-md.patch"
@@ -24,3 +25,4 @@ for profile in native short fine smooth tight; do
     cp "$tmp/build/arch/arm/boot/zImage" "$dest/$profile.img"
     sha256sum "$dest/$profile.img"
 done
+(cd "$dest"; sha256sum -c "$dir/images.sha256")
