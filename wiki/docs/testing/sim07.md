@@ -1,5 +1,7 @@
 # SIM-07 · Cosa rallenta quando il NAS è occupato?
 
+[Dove nascono le ritrasmissioni?](ritrasmissioni.md) · Riscontri sui due estremi TCP e prove di geometria.
+
 **La misura più utile è il tempo fra due consegne, insieme ai byte che gli altri servizi completano nello stesso intervallo.** Un GET veloce può lasciare fermo il concorrente. Un GET più lento può consegnare dati con maggiore regolarità. Nel laboratorio sperimentale Kirkwood le READ da 1 MiB riducono la pausa massima in tutti i 36 confronti simulati con 8 MiB. Il segno della variazione di banda dipende dal carico.
 
 Il risultato orienta la scelta delle prossime verifiche. La previsione puntuale dei tempi fallisce in due dei quattro GET fisici storici. Restano aperti il limite Samba ordinario, la gestione del carico in produzione e la conferma fisica sotto contesa. Nessuna modifica al firmware o alle priorità.

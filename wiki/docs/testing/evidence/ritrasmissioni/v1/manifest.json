@@ -1,0 +1,39 @@
+{
+  "attachments": {
+    "report.json": "55b1ad6117fbeed32bded54345f0577bb3195e1801c6ce45d6a1da239684e8ff",
+    "witness.json": "6bf1abcf742edf7cfb5aee10d9db899742187bfe4afc3c7a1f9e61e4d1de707b"
+  },
+  "base": "aeb95f71f5456303dc2a8ef49aca0531ea6bbb6d",
+  "campaign": "ETH-06 / SIM-07B retrospective",
+  "code_sha256": {
+    "tools/kirkwood-sim/sim07b/retrans.py": "ff7991851e5edcdc64ebf21d3d6622c786e23a4204d90a4d933b3695b39b0ab7",
+    "tools/kirkwood-sim/sim07b/test_retrans.py": "51a21b79209fc0888a69fa571d7b0c980d401eca81c88597db6930fe90242f81"
+  },
+  "conditions": "TS-419P+ r3 pilot H/U, ETH-06 RAM GE0 to Ryzen, historical SMB and Direct120 P4, ARM926 W02-W04. TCP MSS 1448 measured or assumed for the historical geometry.",
+  "limits": "Post hoc. Different cohorts, endpoint coverage and offload semantics. No simultaneous TX wire trace, no attribution of a switch, loss site or CPU cost. No fit or promotion.",
+  "main": "6e617046795c67d2855106d51abc57a8c45a60d4",
+  "private": "Original SHA256 in witness.json. pc_in keys match history rows, values [PC data segments in, PC bytes received]. RAM pins identify pair.json. Idle pin identifies phases.jsonl. igb capture pin matches physical-94-v1. Guards identified by mac85 pins, B1/B2 frame and endpoint digests under frames. Source series and scripts described in the linked ETH-06 and SIM-07 manifests.",
+  "reproduce": [
+    "From tools/kirkwood-sim. LAB points to out/lab-results. Only the first command requires the original private archives.",
+    "PYTHONPATH=qk01 python3 -B -m sim07b.retrans --extract \"$LAB\" | cmp - ../../wiki/docs/testing/evidence/ritrasmissioni/v1/witness.json",
+    "python3 -B -m sim07b.retrans | cmp - ../../wiki/docs/testing/evidence/ritrasmissioni/v1/report.json",
+    "python3 -B -m unittest sim07b.test_retrans"
+  ],
+  "review": "Independent read-only checks for TCP, Samba and contention. Baseline code on experimental/kirkwood-sim, local reducer pinned by SHA-256.",
+  "sources": {
+    "eth06/char-94-v1/flows.json": "811544992a033988d1f7066ab77ab45b4c0c83b4774f850601cdb7895d235e88",
+    "eth06/f6-86-v1/ack-counters.json": "d4e98ac136c900f74f0f31175e5f537906148fe3b7007990a5ea754e27a53dd9",
+    "eth06/live-92-v1/history.json": "b0112d2966b92a9345865efab7bacc9fc1248b80df55faae64e8517274c686da",
+    "eth06/live-92-v1/physical.json": "f7f065c93b8b6a8dbe2ff56ee8db6322b18c49e921edda8b70bd37c1200dde99",
+    "eth06/physical-94-v1/igb.json": "1d6078c34372a316a8518cdf15fe6ec0ed127a357fdd3626c2422f06855e22d4",
+    "eth06/qk-window-v1/window.json.gz": "5b21bcc3fadd900137b0288b4203af5d3a96091595151794c01666e01d57010a",
+    "eth06/qk-window-v2/window.json.gz": "407d53b5a3e56464bae563b871a3f2b9909f34de11d32305a75ab4cfb78a60cd",
+    "eth06/qk-window-v3/window.json.gz": "8deb575b1c6a314d507121dc18629c98c413afe61a448dec862439e0ac06133b",
+    "eth06/retrospective-v1/native.json": "d73338f45fde517b999ca9bab499095aff492a62afe8da66aab6049329911c1e",
+    "eth06/retrospective-v1/p0.json": "8eef9f910aeab087e6a3984ced8de74a28cb4a4b6796ae65b4e03f93c714fea3",
+    "eth06/retrospective-v1/population.json": "5a19818ee778450070a5a4d571720611d22d329c0b5eb95a9d4df3bd859e6838"
+  },
+  "topic": "ritrasmissioni",
+  "units": "B bytes, MiB 2^20 bytes, rate MiB/s, us microseconds, ns nanoseconds, TSval relative counts only. Pilot NFS times relative to outer launch. SMB times relative to inner observer. SMB cells positive/S minus repeats/unmatched bytes. B2 and totals [retrans,S,unmatched bytes]. short_by_read [offset B,size B]. holes_B [start,end,remaining]. span_cs centiseconds. Sampling range shifts SMB edges independently by up to 100 ms. NIC and host fields are per-snapshot deltas, not independent samples. Extra_B subtracts application data and 66 B per PC TCP segment. Adjusted_link_B uses both interface counters.",
+  "version": "v1"
+}

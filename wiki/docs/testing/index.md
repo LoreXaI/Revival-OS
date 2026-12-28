@@ -1,5 +1,7 @@
 # Collaudi
 
+**[Origine delle ritrasmissioni](ritrasmissioni.md)** · Confronto fra i due estremi TCP, geometria SMB e pause di servizio.
+
 **[SIM-07 · Concorrenza su un core](sim07.md)** · Tempo fra consegne SMB e avanzamento degli altri servizi durante la verifica RAID. [SIM-07B](sim07.md#sim-07b-quali-attese-riusciamo-a-spiegare) approfondisce le pause TCP e i segnali di saturazione.
 
 **ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) Lotti S1 Direct, pause, duplicati TCP e costo delle due porte.
