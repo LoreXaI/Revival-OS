@@ -46,3 +46,20 @@ monitor96.py riduce un intervallo omogeneo JSONL md-sample già acquisito. Oltre
 reader/ contiene un lettore su descrittore 3, un generatore e un test **solo locale su PC**. Copiare reader in una directory privata nuova, su filesystem locale con almeno 150 MiB liberi. ARM_CC e QEMU sono i percorsi assoluti del compilatore ARM Bootlin verificato e di qemu-arm. Il test richiede fd 3 libero. Eseguire in quella copia `bash build.sh v2` e `python3 -B selftest.py v2`, poi cambiare v2 in v3. Dalla radice del simulatore, `python3 -B -m phy01.reader_report "$COPY/v2" "$COPY/v3"` produce il riepilogo. Le impronte delle singole sessioni cambiano con l'orologio.
 
 Il lettore non crea né sceglie file. Per il ferro occorrerebbero fixture privata sintetica da 128 MiB sotto custodia, verifica di dispositivo e inode, file pulito senza alias, modo 0400 o 0600, proprietario del processo, apertura indipendente O_RDONLY|O_NOFOLLOW|O_NOATIME, uscita su pipe, assenza di altri utilizzatori e di handle residui. Ciascun braccio verifica il contenuto e la chiusura. Cold e warm richiedono residenza iniziale rispettivamente nulla o completa. La prova host usa solo il proprio file temporaneo. Il programma PID 1 del guest MEM-04 non è un esecutore per il NAS.
+
+## Come verificare le nuove finestre SMB e la regressione MD?
+
+SMB usa il manifesto del lotto privato e i manifesti di ciascuna finestra. Si ricostruiscono sessione, profondità e consegne da CSV, tempi del proxy e contatori da due estremi. La funzione contrast accetta soltanto quattro tracce distinte, 8/1/1/8 a QD1. Il veto termina il lotto e lascia il confronto nullo. Le due serie da 1 MiB costituiscono una famiglia indipendente di 36 test di ricorrenza. I tempi fra invio e intestazione al proxy includono sia lavoro a monte sia trasporto. Le misure della CPU globale abbracciano una finestra più lunga del GET.
+
+```bash
+python3 -B -m phy01.smb "$OFF/$LOT" "$SHA256_MANIFEST"
+python3 -B -m unittest phy01.test_smb
+python3 -B -m phy01.guest "$MD_GUEST"
+```
+
+Per MD_GUEST usare la cartella privata con inputs, md.console e run.log. inputs contiene le impronte di zImage, versatile-pb.dtb, rootfs.ext4, wrapper qemu-system-arm, compilatore ARM e cinque sorgenti. La proiezione conserva solo nomi di base, posizioni, contatori e marcatori. Il controllo guest è test-md-load-qemu.py di candidate/1.91 c2d0cab, su due dischi temporanei limitati a 32 MiB/s ciascuno, con codice di controllo e osservatore della candidata. Il caso usa overdue sintetico. La velocità del guest, la politica di ammissione e i suoi interventi sugli array effimeri non si trasferiscono al banco. Per una replica funzionale da checkout della candidata con immagini, wrapper e toolchain corrispondenti usare una destinazione nuova.
+
+```bash
+python3 -B buildroot/full-system/storage-maintenance/test-md-load-qemu.py "$IMAGES" \
+    --qemu "$QEMU_SYSTEM_ARM" --cc "$CC" --console "$NEW/md.console" > "$NEW/run.log"
+```
