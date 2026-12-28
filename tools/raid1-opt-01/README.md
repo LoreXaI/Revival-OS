@@ -37,3 +37,9 @@ python3 -B "$D/verify.py" "$OBJ_96" "$SECOND" "$NEW/replay" "$WORK/kit" "$WORK/d
 ```
 
 L'[identificazione offline](root/identity.py) confronta i campi di una ricevuta privata con i pin delle immagini. Per ogni passaggio a freddo occorrono le due impronte SHA-256 di boot distinte (previous_boot, current_boot), release, initstate, registered, root_ro e SHA-256 integrali di kernel_notes, modules_dep, md_mod_note, p1, raid1_file, raid1_note. Le due note di modulo sono i 36 byte GNU letti attraverso sysfs. I valori devono provenire dalle acquisizioni di B. Una ricevuta sintetica verifica solo il controllo. Stato firmato degli aggiornamenti, verifica di avvio, FDT, supporto, dati, servizi e custodia restano separati. Nessun programma qui autorizza il banco.
+
+## Come si misura la finestra comune?
+
+Da questa directory usare `python3 -B -m unittest test_mixed` e, su un lotto concluso e verificato da B, `python3 -B mixed.py "$CHILD" > "$WORK/mixed.json"`. CHILD è la sottodirectory SMB del lotto misto. Ripetere con `python3 -B mixed.py "$WORK/mixed.json" | cmp - "$WORK/mixed.json"`. I test sintetici includono una serie con i massimi di B05. La riduzione non autorizza carichi e non sostituisce la convalida dei manifesti e del rientro. Con prove interrotte conservare separatamente il motivo e la ricevuta di rientro.
+
+La durata di ciascun intervallo deriva dalle due coppie di istanti NAS, allargate di un centesimo per la risoluzione di uptime. Il tempo del GET usa il clock del client. Con progresso monotono, anche attribuendo al solo GET tutto l'avanzamento racchiuso dai bordi interni, si ottiene soltanto un limite superiore alla velocità MD durante i dati. La frequenza di campionamento non identifica eventuali sospensioni. Gli IRQ sono contatori di classe. I delta TCP riguardano il socket fra i due rilievi. Per i picchi si usa il tempo cumulativo di consegna al sink, escludendo dai massimi locali i due estremi privi di entrambi i vicini.
