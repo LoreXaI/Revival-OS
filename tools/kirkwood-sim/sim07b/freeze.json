@@ -1,0 +1,35 @@
+{
+  "cap_KiB_s": [
+    null,
+    8192,
+    32768,
+    16384,
+    null
+  ],
+  "comparison_linear_only": {
+    "16": 0.9793721899240764,
+    "32": 0.9587443798481529,
+    "8": 0.9896860949620382
+  },
+  "criteria": {
+    "max_abs_error_ratio": 0.05,
+    "max_idle_rate_drift": 0.05,
+    "min_busy_pct_idle_GET": 90,
+    "pauses_ge500ms": 0,
+    "strict_order_MiB_s": [
+      8,
+      16,
+      32
+    ]
+  },
+  "decision": "Report errors at all three caps. Require smaller MAE than linear comparator and each ratio within 0.05, no idle drift above 5%, correct order. Continuity separate. No refit.",
+  "estimate": "MD CPU per MiB from pre-GET busy above first idle pre-period, normalized by mean member progress. 100 ticks/s. Ratio to first idle GET. No per-GET counters in predictor.",
+  "fit_allowed": false,
+  "function_sha256": "c877a3e7e07517f8a872d58cbea65dc24eb564dd3e59180b411eab05b041cd54",
+  "old_ratio_32": 0.9587443798481529,
+  "pre_s": 5,
+  "schema": "sim07b-pre-v1",
+  "secondary": "Last idle and mean idle sensitivity only. Clock edges and concurrent MD progress descriptive. Missing MD-only coverage or stalled members invalidate forecast. One cluster, guest costs only.",
+  "session": "sim07b-arm926-b05",
+  "source": "P4 ARM926 tmpfs noswap, encrypted GET 49 MiB, 1 MiB QD1 x49, RAID1 separate"
+}
