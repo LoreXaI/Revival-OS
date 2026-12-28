@@ -1,5 +1,7 @@
 # Kirkwood su un core · fase 4
 
+**[MEM-04](mem04/README.md)** · RAM, lavoro evitabile e condizioni di ammissione TCP. [Esiti](../../wiki/docs/testing/mem04.md).
+
 **[SIM-07C](sim07c/README.md)** · Geometria TCP, code Ethernet e lettore su due guest isolati. [Esiti](../../wiki/docs/testing/sim07c.md).
 
 **[SIM-07](sim07/README.md)** · Continuità SMB, concorrenza fra servizi, rete e avanzamento di Linux MD su un core. [Prove e limiti](../../wiki/docs/testing/sim07.md).

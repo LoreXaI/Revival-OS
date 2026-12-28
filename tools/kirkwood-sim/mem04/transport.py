@@ -49,7 +49,7 @@ def summarize(name, d):
     trace = d["trace"]
     check(
         trace["unique_B"] == 4194304
-        and t["mss_start"] == t["mss_end"] == 1448
+        and t["mss_start"] == t["mss_end"] == cfg.get("mss", 1448)
         and not d["link"]["dropped_frames"],
         "dose",
     )
@@ -98,7 +98,20 @@ def summarize(name, d):
         "p95_ms": sorted(gaps)[60] / 1e6,
         "max_ms": max(gaps) / 1e6,
     }
-    if name == "transport":
+    if name == "reuse":
+        return row
+    if name in ("producer", "boundary"):
+        row.update(
+            max_charge=max(series(t, "charge")),
+            max_nsd=max(series(t, "nsd")),
+            waits=t["waits"],
+            partial=t["partial"],
+            probes=t["global_loss_probes"],
+            attempts=t["syscalls"] + t["waits"],
+            after=t["after"],
+            later=t["later"],
+        )
+    elif name == "transport":
         row.update(
             arm=["pread4", "pread64", "sendfile", "waitall"][mode],
             profile=str(cfg["rate"]),
@@ -182,7 +195,7 @@ def compare(name, rows, base):
             "p95_delta_ms": p95_delta,
             "latency": latency,
         }
-        if name == "transport":
+        if name in ("transport", "producer", "boundary", "reuse", "budget"):
             wins = sum(b["MiB_s"] > a["MiB_s"] and b[cpu] < a[cpu] for a, b in pairs)
             verdict.update(
                 wins=wins,
@@ -208,6 +221,20 @@ def compare(name, rows, base):
                 and (name == "lowat" or change("drain_ms") <= 5),
                 queue_pct=change(metric),
             )
+        if name in ("producer", "boundary", "reuse", "budget"):
+            verdict["tx_task_wins"] = sum(
+                b["tx_task_ms"] < a["tx_task_ms"] for a, b in pairs
+            )
+            if all(a["tx_busy_ms"] for a, b in pairs):
+                verdict["change_pct"]["tx_busy_ms"] = change("tx_busy_ms")
+            if name == "reuse":
+                verdict["change_pct"]["finish_ms"] = change("finish_ms")
+                verdict["progress_delta"] = median(
+                    b["progress"] - a["progress"] for a, b in pairs
+                )
+                verdict["service_pass"] &= (
+                    verdict["progress_delta"] >= -1 and change("finish_ms") <= 0
+                )
         result[arm] = verdict
     return {"controls": controls, "arms": result}
 

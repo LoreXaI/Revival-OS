@@ -1,0 +1,5 @@
+# Due byte di budget spostano il primo arresto?
+
+Verifica nuova dopo BUDGET. Nell'ipotesi di cwnd 10, W=65.160, due tagli da cinque MSS e tre teste da 768 B, lo stesso produttore tenta un altro SKB dopo 10 M + G, con G=M floor(W/(2M)). A parità di MSS confrontare limiti espliciti Q−2, Q e Q+2 B, Q=10 M + G + 2.304. Prevedo primo ritorno rispettivamente a 10 M + G, allo stesso punto di uguaglianza e a 65.536 B. Per 1.448/1.200/1.360 uso Q di 48.640/46.704/47.184 B. Due blocchi in ordine inverso e prima connessione di riscaldamento riportata a parte. Se le teste sono più numerose, il salto può sparire. Evitare di scegliere a posteriori le esposizioni che seguono la previsione. Dose 4 × 64 KiB.
+
+A parte ripetere sullo stesso avvio il confronto dei messaggi da 1.048.712 B fra automatico, 1 e 2 MiB bloccati, iniziale di 2 MiB espandibile. Togliere tutte le sonde per invio e per attesa, conservare contatori e due fotografie di bordo. Verificare che il numero di parziali e attese resti inferiore al riferimento, CPU e prestazioni con criteri di BUDGET. Il controllo di interferenza su servizio concorrente rimane separato.

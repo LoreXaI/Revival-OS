@@ -196,8 +196,11 @@ def run(
             task("prep", i, *k)
         elif kind == "prepared":
             f["busy"] = False
-            engine = max(engine, t) + f["crypto"]
-            add(engine + f["wait"], "encrypted", i)
+            ready = t
+            if f["crypto"]:
+                engine = max(engine, t) + f["crypto"]
+                ready = engine
+            add(ready + f["wait"], "encrypted", i)
             admit(i, t)
         elif kind == "encrypted":
             f["available"] += f["n"]
@@ -388,6 +391,7 @@ def matrix(group):
 
 def report():
     return {
+        "cost_transfer": accounting(),
         "development": matrix(DEV),
         "reserve": matrix(RESERVE),
         "geometry": {
@@ -408,3 +412,34 @@ def report():
             for s in (0, 250000, 1000000, 4000000)
         },
     }
+
+
+def accounting():
+    """Counterfactuals after the primary contrast. No fit to guest throughput."""
+    out = {}
+    for name in ("parallel", "same", "sync", "desktop"):
+        peers = DEV[name]
+        ref = run(peers, 2)
+        cases = {}
+        for price in (250000, 1000000, 4000000):
+            fast = run(peers, 2, saving_ns_MiB=price)
+            # One SMB stream. Defer the removed cost as serial, mandatory cleanup
+            # after *all* resources drain. No new arrivals during that cleanup.
+            due = price * (DOSE // MIB)
+            check(ref["cpu_ns_MiB"] == fast["cpu_ns_MiB"] + price // len(peers), "debt")
+            cases[str(price)] = {
+                "eliminated": fast,
+                "transferred_same_cpu": ref["full_MiB_s"],
+                "deferred": {
+                    "extra_ns": due,
+                    "full_MiB_s": round(
+                        1e9 * len(peers) * DOSE / MIB / (fast["full_ns"] + due), 6
+                    ),
+                    "cpu_ns_MiB": ref["cpu_ns_MiB"],
+                },
+                "engine_charged_to_cpu": run(
+                    peers, 2, saving_ns_MiB=price, autonomous=False
+                ),
+            }
+        out[name] = {"reference": ref, "cases": cases}
+    return out
