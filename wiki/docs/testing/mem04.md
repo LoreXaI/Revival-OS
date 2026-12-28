@@ -2,6 +2,8 @@
 
 **28 dicembre 2026 · Ricerca offline · TS-419P+, ARM926.** Il risultato più promettente per il servizio è la lettura anticipata selettiva nelle scansioni integrali. Il risultato più preciso per TCP è la [mappa di ammissione](mem04-tcp.md). Aumentare il budget può eliminare tutti gli invii parziali misurati di Samba senza un guadagno affidabile di CPU globale o banda. Conservare la gestione Linux ordinaria, senza riserva fissa o modifiche ai client.
 
+[MEM-04B](mem04b.md) verifica quanto lavoro resta agli altri servizi e quando gli ACK cambiano la geometria durante la chiamata.
+
 Il [Metodo 1.1 di main](https://github.com/LoreXaI/Revival-OS/blob/6e617046795c67d2855106d51abc57a8c45a60d4/wiki/docs/testing/metodo-laboratorio.md) guida il confronto sul ramo experimental/kirkwood-sim. Il [dossier delle fonti](mem04-fonti.md) distingue precedenti, alternative native e requisiti effettivi. H3/P4 è la fonte delle misure storiche. La composizione 96 (a10ad8e) e la revisione c2d0cab sono riferimenti di configurazione separati. Le prove ARM926 usano Linux 6.12.119 in guest. Tempi di QEMU, cache virtuali e prezzi del simulatore non stimano le prestazioni sul Kirkwood. Candidata e stabile invariate.
 
 ## Quali costi si eliminano?

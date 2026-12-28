@@ -1,5 +1,7 @@
 # Collaudi
 
+**[MEM-04B · Memoria TCP e servizi concorrenti](mem04b.md)** · Samba, HTTP e rilascio del credito durante la scrittura.
+
 **[MEM-04 · RAM e lavoro utile](mem04.md)** · [Ammissione TCP e Samba](mem04-tcp.md) · [Precedenti e alternative](mem04-fonti.md).
 
 **[SIM-07C · Origine delle ritrasmissioni](sim07c.md)** · Dal mittente al lettore attraverso la coda Ethernet. [Raffiche, timer e riscontri](sim07c-meccanismi.md).
