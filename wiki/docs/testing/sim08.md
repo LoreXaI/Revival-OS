@@ -6,6 +6,8 @@
 
 [Indice dei collaudi](index.md) · [Contesa SIM-07 e B05](sim07.md) · [Qualifica PHY-01](phy01.md) · [Sonde differite](phy01-sonde.md) · [Memoria e servizi](mem04.md) · [Geometrie TCP](mem04b.md)
 
+[Addendum SIM-08 v2 · Credito, barriere e domanda di CPU](#come-distribuire-il-check-a-100-hz) · Le nuove misure completano il confronto iniziale conservato qui sotto.
+
 ## Cosa sposta il risultato?
 
 La misura è l'intervallo fra due consegne al file client, includendo il tempo fino alla prima. Ogni GET legge gli stessi 49 MiB cifrati da tmpfs, con una richiesta in volo. Il check esplicito legge tutti i 1.048.448 settori logici, 511,9375 MiB su ciascun membro. Per il confronto principale si usano READ da 1 MiB e massimo locale di 32 MiB/s. Il timer nativo usa secondi interi e un'attesa nominale di 500 ms. La variante fine divide per i tick trascorsi più uno, a 100 Hz.
@@ -111,3 +113,96 @@ python3 -B -m unittest sim08.test_evidence sim08.test_governor sim08.test_worklo
 I 18 avvii del servizio hanno consegnato 1.470 MiB in 1.318 READ, 22 GET durante il check e 8 senza. Diciotto finestre S5 integre, 665.529 eventi. Il replay pubblico usa tempi relativi, estratti delle decisioni, intervalli di sovrapposizione e conteggi. L'[istruzione di riproduzione integrale](https://github.com/LoreXaI/Revival-OS/blob/6b503b3/tools/kirkwood-sim/sim08/README.md) richiede i dati privati per ricontare tutti gli eventi. Una seconda riduzione indipendente ha confermato il primo confronto con due soli ancoraggi temporali. Due tentativi preliminari si sono fermati all'inventario processi prima del GET.
 
 La matrice funzionale separata sulla variante fine a 100 ms comprende 12 avvii senza NIC, 272 comandi, 36 verifiche del contenuto, 12 controlli filesystem, 11 riassemblaggi in sola lettura e 8 check senza discrepanze. Dieci annullamenti con rientro in idle e ripartenza nei guest, quattro nativi, quattro a 20 ms e due a 100 ms. La controprova a 100 ms è successiva alla matrice. Il relativo GET da 190,94 ms di pausa massima resta fuori dalle coppie prefissate. Restano da verificare guasti e passaggi fra operazioni. Recovery, resync, repair e reshape restano fuori dalle modifiche sperimentali al calcolo e al sonno.
+
+## Come distribuire il check a 100 Hz?
+
+**SIM-08 v2, laboratorio del 28 dicembre 2026.** Il riporto frazionario rende più regolare il check. Nel guest le pause massime SMB scendono in entrambe le terne. Il costo CPU e la durata dello scrittore impediscono di preferire stabilmente una variante. **Conservare il regolatore nativo sulla 96.** Resta prioritaria la verifica del limite effettivamente attivo nella finestra fisica. Nulla di questa estensione è installato.
+
+### Quali risvegli liberano lavoro?
+
+La rianalisi delle 18 catture di v1 conta i ritorni dal sonno per velocità seguiti da almeno un'emissione prima del prossimo arresto o della fine. A 32 MiB/s con READ da 1 MiB i ritorni senza emissione sono 12/68 con il nativo, **122/152 con il solo passaggio a 100 ms**, 0/36 a tick con 500 ms, 0/180 a tick con 100 ms e 283/728 a tick con 20 ms. Nel secondo caso 92 controlli ritrovano gli stessi operandi e 30 trovano più completamenti nello stesso secondo. La mediana delle raffiche positive resta 32 MiB, contro 5,25 MiB a tick con 100 ms. A 20 ms i completamenti pendenti ribaltano 259 dei 283 esiti che avrebbero consentito una ripartenza a numeratore fermo.
+
+Con il tick di ritorno già noto, i settori emessi prima del sonno classificano correttamente tutti i 1.558 esiti v1. È una ricostruzione condizionata. I 431 rientri immediati nel sonno totalizzano 3,855 ms trascorsi fra le due sonde, esclusi il timer e la precedente attesa del core. La CPU risparmiabile rimane ignota.
+
+Nel modello a capacità logica di 96 MiB/s e limite 32, l'attesa proporzionale sul completato porta a 384 ritorni senza emissione su 591. Anticipando la scadenza in base al lavoro già inviato si passa a 0/207 con identica velocità di 32,031 MiB/s. La scadenza sul completato senza limite temporale nel vecchio modello può rinviare oltre 39 s dall'avvio uno stop richiesto a 10,2 s dopo un cambio del limite. I prototipi nuovi rivalutano dopo al massimo dieci tick richiesti e verificano l'interruzione. Il risveglio diretto dello stop esplicito non copre ogni possibile errore di un membro.
+
+### Quali meccanismi sono riutilizzabili?
+
+Le configurazioni di R4 e H3/96 hanno tick periodico da 10 ms, HIGH_RES_TIMERS e TICK_ONESHOT disattivati, senza CGROUPS, BLK_CGROUP e BLK_DEV_THROTTLING. Il guest usa SP804, la piattaforma 96 dispone del timer Orion. Sorgente del clock attiva e TCLK fisici non sono stati rilevati. Una lettura fine del clock non garantisce un risveglio altrettanto fine.
+
+- Il punto del controllo è il produttore MD dopo una finestra e prima della prossima chiamata a sync_request. [RAID1](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L2859-L3078) acquisisce la barriera prima di inviare ai membri. Attribuire i BIO a un gruppo richiederebbe una build diversa e potrebbe trattenere risorse già impegnate. In 108 scenari simulati, nei quattro confronti centrali a 96/32 il massimo di scrittura è 0,041–0,365 ms con ammissione anticipata e 5,272–7,526 ms con attesa a valle. Membri lenti, profondità e lotti cambiano l'esito. Nessuna prova diretta di blkcg.
+- [bcache](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/bcache/util.c#L194-L221) e [bcachefs](https://github.com/gregkh/linux/blob/v6.12.119/fs/bcachefs/util.c#L491-L525) conservano una scadenza incrementale. Il ritardo recuperabile è 2 s, l'anticipo massimo rispettivamente 2,5 s e 1 s. Nel modello a 96/32 dopo un fermo di due secondi, il recupero lungo consente 98.176 KiB fra due sospensioni, con picco di 9.856 KiB completati in 100 ms. Il recupero limitato a 20 ms abbassa il picco a 3.840 KiB ma scende da 31,97 a 28,47 MiB/s.
+- [RTEMS](https://docs.rtems.org/doxygen/main/group__RegulatorAPI.html) separa il numero dei buffer dal tetto per attivazione. La variante deadline limita il recupero a 8 tick, il debito obiettivo a 10 e l'emissione a 32 finestre da 128 KiB per ripresa. Su un dispositivo virtuale da 30 MiB/s sotto il tetto da 32 causa comunque 127 sospensioni contro zero con il semplice credito limitato. Un tetto per ripresa può quindi imporre lavoro superfluo.
+- La [proposta RAID5 del 10 luglio](https://lists.openwall.net/linux-kernel/2026/07/10/1333) riporta circa 30 volte meno chiamate al dispatch durante la ricostruzione. La [discussione successiva](https://lists.openwall.net/linux-kernel/2026/07/30/2380) solleva il problema del punto in cui limitare la sincronizzazione. Una finestra MD di 128 KiB qui contiene due richieste RAID1 piene. La riduzione delle chiamate non fornisce una stima del throughput RAID1.
+
+### Quanto costa la regolarità sul guest?
+
+Tre kernel con le stesse sonde di barriera. Ogni riga copre 511,9375 MiB logici verificati su entrambi i membri. Durante il check prima si completano 128 scritture da 4 KiB con fsync, poi parte il GET cifrato di 49 MiB da tmpfs. Le scritture si concludono prima del GET in tutte le 16 sessioni miste. Non è stato misurato un carico triplo simultaneo. Due sequenze in parallelo sul PC, ordine opposto e anticipo nominale 5,25 e 5,75 s. CPU in tick occupati globali da prima del check al ripristino, inclusi i servizi. Picco sui completamenti in 100 ms mobili. Pausa fra consegne al client, prima inclusa.
+
+| Serie e variante | Check MiB/s | Ritorni vuoti / totali | Massimo emesso per ripresa MiB | Picco MiB | CPU tick | Scrittore s | GET MiB/s | Pausa ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Prima, originale | 32,696 | 2/16 | 64 | 11,375 | 1.272 | 3,70 | 7,866 | 218,26 |
+| Prima, tick 100 ms | 32,020 | 0/84 | 10,625 | 7,5625 | 1.296 | 3,80 | 7,362 | 200,66 |
+| Prima, riporto | 32,094 | 0/118 | 7 | 6,375 | 1.333 | 3,94 | 7,066 | 176,45 |
+| Inversa, riporto | 32,091 | 0/123 | 8 | 5,875 | 1.276 | 3,74 | 7,551 | 156,86 |
+| Inversa, tick 100 ms | 32,003 | 0/82 | 10,125 | 7,375 | 1.300 | 3,72 | 7,174 | 193,84 |
+| Inversa, originale | 33,286 | 1/15 | 64 | 11 | 1.315 | 3,89 | 7,232 | 240,79 |
+
+Il prototipo carry riprende il [riporto ALSA](https://github.com/gregkh/linux/blob/v6.12.119/sound/usb/endpoint.c#L189-L210) e l'[aggiornamento differito di xt_limit](https://github.com/gregkh/linux/blob/v6.12.119/net/netfilter/xt_limit.c#L60-L91). Accumula 655 o 656 settori per tick a 32 MiB/s, 16.384 in 25 tick senza saturazione. Addebita il lavoro logico ammesso, preserva il resto fino al tetto e lascia spazio a un superamento di finestra da richiesta parziale. Nessuna dipendenza aggiuntiva. La funzione C ha superato 50.000 transizioni contro un oracolo separato, inclusi cambi di limite e passaggio per lo zero. La prova applicativa usa il limite fisso. Il massimo SMB scende del 12,07% e del 19,08% rispetto ai 100 ms. I tick variano di +2,85% e −1,85%. In entrambe le coppie lo scrittore termina più tardi.
+
+Le altre prove distinguono tre compromessi.
+
+1. Nel confronto con i 100 ms il credito limitato gate riduce il massimo SMB del 7,64–12,39% in quattro coppie. Nelle due miste il massimo di attraversamento della barriera inizialmente alzata passa da 28,337 a 21,807 ms e da 24,243 a 15,911 ms. I casi passano da 22 a 26 e da 20 a 22. Il ciclo delle scritture, compresi shell e sincronizzazione, passa da 3,70 a 3,82 s e da 3,80 a 3,86 s. L'attraversamento non misura il tempo di fsync. La durata massima della barriera stessa scende da 70,44 a 63,22 ms e da 68,40 a 51,74 ms.
+2. Deadline rispetta 4 MiB al massimo fra sospensioni in due prove miste e registra 127 riprese utili ciascuna. Lo scrittore impiega 3,81 e 4,20 s. I controlli a 100 ms sono condivisi con gate. I picchi di completamento in 100 ms superano 4 MiB perché una finestra temporale può comprendere più riprese.
+3. Il credito di gate riscritto in centesimi di settore produce traiettorie identiche in 48 simulazioni e due cambi di limite. Il disassemblato ARM di md_do_sync perde un punto di chiamata a `__aeabi_uidiv`. In due confronti dedicati la CPU globale aumenta del 2,05% e 0,46%. La banda SMB cambia di −5,79% e +2,60%. Il risparmio aritmetico non si traduce in una vittoria di servizio.
+
+Venti avvii di servizio, 1.126.048 eventi senza perdite, 83.935 ricalcoli della velocità e 50.629 aggiornamenti espliciti del regolatore controllati. Nessun incremento di RetransSegs, TCPLossProbes o TCPTimeouts nelle finestre del GET. In tutte le miste 128 attraversamenti nel bucket zero sono temporalmente compatibili con le 128 scritture. L'identità del file non è nel record. Il primo tentativo RAM tardivo con gate è escluso perché al campione finale il check era già finito. Coppia ripetuta separatamente, possibile selezione contro i GET lenti. I numeri di sospensioni del modello non sono previsioni calibrate sul guest.
+
+### Vale la pena aggiungere il controllo lento di DRBD?
+
+**Per ora resta nel modello.** Dal [regolatore DRBD](https://github.com/gregkh/linux/blob/v6.12.119/drivers/block/drbd/drbd_worker.c#L495-L583) si riprende la correzione di obiettivo meno lavoro in volo meno correzioni pianificate. Lo stato locale usa completamenti logici dopo entrambi i membri. Il controllo nominale ogni 100 ms distribuisce il credito a tick. La protezione del socket remoto e la misura storica di c_min_rate restano fuori. Non rallentare completamenti necessari per sbloccare l'I/O applicativo.
+
+Negli 80 scenari, con 31 posti e due membri da 96 MiB/s, la variante a obiettivo fisso e quattro correzioni passa da 19,342 a 31,658 MiB/s distribuendo il lavoro anziché rilasciarlo tutto ogni 100 ms. Le attivazioni ideali salgono da 67 a 405. A parità di distribuzione la sola regolazione temporale raggiunge 31,995 MiB/s. Durante il fermo di un membro, cinque campioni senza progresso conservano 3.968 settori logici pendenti, zero sul primo membro e 3.968 sul secondo. Il feedback abbassa il picco di rientro da 4.992 a 3.328 KiB per 100 ms e la banda da 28,808 a 27,449 MiB/s. Omettere il pianificato non peggiora sempre l'oscillazione. Non ci sono elementi sufficienti per spendere timer e memoria della FIFO nel guest.
+
+### Può MD distinguere la contesa CPU senza PSI?
+
+**Un singolo bit di runqueue letto da MD discrimina poco.** La prova diagnostica usa il regolatore originale, senza scrittore aggiunto e senza cambiare la politica. [single_task_running](https://github.com/gregkh/linux/blob/v6.12.119/kernel/sched/core.c#L5375-L5402) è esportata anche per il modulo della 96. La funzione nr_running usata per confronto nel guest incorporato non è esportata per quel modulo. Le due build non forniscono PSI, SCHED_INFO o il run_delay richiesto. PREEMPT_NONE e contabilità a tick limitano l'interpretazione di IRQ e softirq.
+
+Confronto fra intervalli di check sicuramente interni ed esterni al GET. Margine di 250 ms intorno ai bordi e rispetto dell'incertezza di sincronizzazione. Due avvii per ordine OFF/ON e ON/OFF. OFF mantiene S5 e i rami di attivazione, ON aggiunge osservazioni prima delle due cessioni esistenti e al tick dello scheduler.
+
+| Punto di misura | Fuori GET, prima | Nel GET, prima | Fuori GET, inversa | Nel GET, inversa |
+|---|---:|---:|---:|---:|
+| Altri pronti prima del controllo velocità | 1.836/1.866 | 1.729/1.729 | 1.928/1.953 | 1.670/1.670 |
+| Altri pronti fra controlli | 1.831/1.857 | 1.724/1.724 | 1.923/1.942 | 1.665/1.665 |
+| Almeno due task pronti al tick | 257/726 | 518/663 | 234/762 | 480/613 |
+| Task smbd al tick | 0/726 | 474/663 | 0/762 | 437/613 |
+
+Nel GET, prima del calcolo, need_resched risultava attivo solo 6 e 11 volte. Il thread ha effettivamente cambiato contesto 4 e 7 volte. Il tick campiona anche gli intervalli in cui MD dorme e per questo distingue meglio le due fasi. Il controllo effettuato da MD seleziona per costruzione un istante in cui il thread stesso ha già ottenuto il core. Un softirq pendente non indica il tempo trascorso a eseguirlo. I campioni al tick descrivono il contesto interrotto.
+
+La perturbazione resta incerta. Attivando le sonde la banda SMB passa da 7,31 a 6,81 MiB/s e da 6,56 a 7,32 MiB/s. La CPU globale passa da 1.057 a 1.102 tick e da 1.093 a 1.035. I due ordini differiscono anche per il carico dell'host. La banda supera la soglia di cautela del 5% in entrambi i versi. L'incertezza fra clock, 69,14 e 65,83 ms, supera i 50 ms iniziali usati per cercare un preavviso delle pause. Nessuna attribuzione certa su quel prefisso. Il primo tentativo dei due ordini e il primo tentativo di classificazione sono esclusi perché il check era già finito alla seconda fotografia. Sono conservati nel manifesto.
+
+Per SCHED-01 mantenere separati ammissione iniziale, domanda concorrente e completamento del lavoro già avviato. La guardia quiet_cpu applica normalmente il limite configurabile del 60% su due secondi, includendo iowait e steal nel tempo non idle. L'osservatore workload li separa dalla CPU occupata. Un campione con 40% di lavoro e 20% di iowait può quindi essere respinto. Senza campioni per ruolo e progresso effettivo, nessuna retroazione CPU su MD. Per verificare un preavviso servono eventi di consegna e di pressione sullo stesso clock e un confronto con il solo carico di manutenzione. Osservare contatori IRQ e softirq ai bordi, evitando nuove letture periodiche su disco.
+
+### Chi era pronto insieme al thread di verifica?
+
+In due avvii diagnostici successivi si è classificata la coda una volta ogni 61 passaggi, distinguendo il nome del task e i worker. Tutte le scansioni riportate concordano con il conteggio prima e dopo. Non è una fotografia atomica. I campioni appartengono agli stessi avvii e possono essere correlati fra loro.
+
+| Altri task pronti | Fuori GET | Durante GET |
+|---|---:|---:|
+| Scansioni utilizzabili | 67 + 64 | 48 + 55 |
+| md0_raid1 presente | 131/131 | 101/103 |
+| smbd presente | 0/131 | 103/103 |
+| Solo md0_raid1 oltre al thread di check | 110/131 | 0/103 |
+
+Il segnale binario rileva quasi sempre il compagno di lavoro di MD. La scansione completa è solo diagnostica. Nei campioni sopra riportati assorbe circa 10,94 ms di tempo trascorso. Nei due avvii ON precedenti, alla rivalutazione della velocità, **almeno tre task pronti** separano il 18,1% e il 7,2% fuori GET dal 98,8% e 97,8% dentro il GET. È una lettura retrospettiva. Anche altri servizi o worker possono produrre la terza presenza. Su kernel modulare non si può chiamare direttamente nr_running. Non si introduce un nuovo controllo né si modifica la soglia del 60%.
+
+Un controllo distinto di A in un guest con SCHED_INFO ha trovato altra domanda in 360/376 osservazioni. La sua sonda 5.12 è diversa da quella del regolatore. Il [confronto dei simboli e delle configurazioni](https://github.com/LoreXaI/Revival-OS/blob/d0db8d4/tools/kirkwood-sim/sim08/release/CPU.md) identifica la provenienza. Per A e B il confronto discriminante rimane l'osservazione della velocità attiva e dei risvegli nella stessa finestra di servizio. Una raccolta dei task ad ogni richiesta è troppo invasiva. Non sono autorizzati accessi o cambi al banco.
+
+### Come verificare SIM-08 v2?
+
+Da tools/kirkwood-sim usare `python3 -B -m sim08.release` e `python3 -B -m unittest discover -s sim08/release -t .`. Il [protocollo del laboratorio](https://github.com/LoreXaI/Revival-OS/blob/d0db8d4/tools/kirkwood-sim/sim08/release/README.md) distingue replay, ricostruzione dai grezzi privati e nuovi avvii. Il [confronto upstream](https://github.com/LoreXaI/Revival-OS/blob/d0db8d4/tools/kirkwood-sim/sim08/release/UPSTREAM.md) copre anche Btrfs, blk-throttle, TBF, writeback, kcopyd e attese condizionate. Le matrici funzionali sono separate dalle misure di servizio. Sei immagini per dodici geometrie ciascuna, inclusa RAID1 metadata 1.0, senza NIC. Nei 26 avvii validi del servizio si verificano anche due annullamenti ciascuno. Restano aperti i guasti su disco e il comportamento sul silicio. Per tornare al riferimento basta scartare i prototipi isolati del guest.
+
+- [Manifesto e ingressi](evidence/sim08/v2/manifest.json) · [Impronte](evidence/sim08/v2/SHA256SUMS.txt) · [Ritorni individuali v1](evidence/sim08/v2/resumes.json) · [Bilancio dei risvegli](evidence/sim08/v2/returns.json)
+- [Sessioni ARM926](evidence/sim08/v2/sessions.json) · [Confronti](evidence/sim08/v2/scores.json) · [Campioni CPU](evidence/sim08/v2/cpu.json) · [Pressione per fase](evidence/sim08/v2/pressure.json)
+- [Modello delle barriere](evidence/sim08/v2/barrier.json) · [Pacing](evidence/sim08/v2/pacing.json) · [Scadenze](evidence/sim08/v2/deadline.json) · [Settori](evidence/sim08/v2/sectors.json) · [Riporto](evidence/sim08/v2/carry.json) · [Due scale DRBD](evidence/sim08/v2/drbd.json)
+- Matrici [gate](evidence/sim08/v2/matrix.json) · [deadline](evidence/sim08/v2/matrix-deadline.json) · [sectors](evidence/sim08/v2/matrix-sectors.json) · [carry](evidence/sim08/v2/matrix-carry.json) · [pressione](evidence/sim08/v2/matrix-pressure.json) · [classi](evidence/sim08/v2/matrix-classes.json)

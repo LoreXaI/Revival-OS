@@ -1,6 +1,6 @@
 # Collaudi
 
-**[SIM-08 · Ritmo del check RAID](sim08.md)** · Riscontro nel guest ARM926, decisioni MD e verifiche da distinguere sulla 96.
+**[SIM-08 · Ritmo del check RAID](sim08.md)** · Riscontro nel guest ARM926, decisioni MD e verifiche da distinguere sulla 96. [Credito, barriere e domanda CPU](sim08.md#come-distribuire-il-check-a-100-hz).
 
 **[PHY-01 · Riscontro fisico](phy01.md)** · [Misure per una sessione diagnostica separata](phy01-sonde.md) · [Trasferimento dei modelli sulla 96](phy01.md#quali-componenti-del-simulatore-vanno-rivisti).
 
