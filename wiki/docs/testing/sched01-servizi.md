@@ -43,6 +43,15 @@ Esempio del solo campo `work` del [manifest firmato](https://github.com/LoreXaI/
 
 ## R1 · Quanto discrimina la domanda concorrente? {#domanda}
 
+**Addendum DEP-01 e DEP-07.** [Nella fotografia della 96](sched01-dipendenze.md#mappa) il processo osservato può avere lo stesso nice di chi gli consegna lavoro. Per distinguere l’urgenza seguire la singola operazione attraverso quattro informazioni diverse.
+
+| Domanda | Evidenza utile |
+|---|---|
+| Chi richiede? | Servizio, task e generazione, priorità CPU e classe I/O grezza alla nascita della richiesta |
+| Chi esegue? | Task corrente quando il lavoro viene emesso, worker o contesto di interrupt, eventuale condivisione |
+| Quale priorità ha l’operazione? | Valore nel BIO o nella richiesta, classe scelta dalla coda e punto oltre il quale l’ordine è già deciso |
+| Chi aspetta il completamento? | Risorsa trattenuta e richieste vive che avanzerebbero al rilascio. Una cancellazione può cambiare il beneficiario |
+
 **Controllo negativo già disponibile.** In SIM-08 v2, due avvii ARM926 con osservazione prima della cessione del core mostrano almeno un altro task pronto nel 98,4% e 98,7% dei controlli di velocità fuori GET e nel 100% durante il GET. Al tick indipendente, con MD anche addormentato, almeno due pronti compaiono nel 35,4% e 30,7% fuori contro 78,1% e 78,3% dentro. Questi rapporti misurano istanti selezionati diversamente. Nessuno quantifica da solo il tempo sottratto a Samba.
 
 In altri due avvii la scansione ogni 61 passaggi restituisce il seguente contrasto. Campioni correlati, lettura non atomica, archivio SIM-08 v2.
@@ -65,6 +74,12 @@ Una misura utile deve anticipare il ritardo su un servizio diverso da quello di 
 
 ## R3 · Quale lavoro lasciar terminare? {#dipendenze}
 
+**Addendum DEP-04–09.** La prima scelta da verificare è evitare di ritardare il detentore che può sbloccare un servizio. Ricostruire la sequenza richiesta, ammissione, risorsa acquisita, attesa del dispositivo, esecutore pronto, rilascio e ripresa del richiedente. Per rami concorrenti contare gli intervalli sul cammino che determina la consegna, senza sommare le porzioni sovrapposte. Un dispositivo occupato e un worker pronto richiedono interventi diversi.
+
+- [Eredità su lock e delega](sched01-propagazione.md) distinguono il proprietario di un mutex dal prossimo lavoro utile in una coda.
+- [Barriera RAID1](sched01-raid.md#barriera) e [fusioni](sched01-raid.md#merge) separano attese di ammissione, dispatch e restituzione. Il vincolo di sincronizzazione sullo stesso indice interessa le scritture ordinarie. Le letture possono comunque attendere il dispositivo.
+- [Journal](sched01-filesystem.md) e [acceleratori](sched01-completamenti.md) mostrano due punti nei quali più richieste possono dipendere dalla stessa operazione.
+
 In [RAID1](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L2859-L3078) la barriera è acquisita prima dell'invio ai membri. Una scrittura ordinaria può dipendere dal rilascio. Il punto candidato per modulare il check è **prima** della prossima `sync_request()`, tenendo conto dei settori già ammessi. [DRBD](https://github.com/gregkh/linux/blob/v6.12.119/drivers/block/drbd/drbd_actlog.c#L1015) offre un precedente per far avanzare il lavoro che sblocca un altro richiedente.
 
 | Risorsa trattenuta | Attività che può liberarla | Segnale che smentirebbe una buona politica |
@@ -82,3 +97,5 @@ Conservare il legame con la richiesta originaria attraverso le code di completam
 [revival-media](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/apps/media/revival-media#L318-L357) tenta il lock della manutenzione, controlla il volume, rinvia se osserva streaming già attivo e passa il lock al sorvegliante della scansione. Lo streaming può iniziare dopo. Prima di simulare un conflitto fra P4 e P5 controllare se le due attività siano davvero ammesse insieme. Registrare anche il tempo trascorso **prima** dell'ammissione, altrimenti il rinvio indefinito sembrerebbe un guadagno.
 
 Per le richieste ammissibili distinguere quota minima, peso del surplus e tetto come in [mClock](https://docs.ceph.com/en/reef/rados/configuration/osd-config-ref/). Conservare unità separate per CPU, memoria, I/O e byte utili. I pesi in una coda non governano il lavoro già passato al dispositivo. [EEVDF](https://docs.kernel.org/scheduler/sched-eevdf.html) fornisce un confronto per equità CPU e scadenza virtuale. Nessuna garanzia end-to-end discende dal solo peso. Se la domanda supera la capacità, riportare il debito in lavoro e l'età del più vecchio lavoro ammissibile, con causa del rinvio. Verificare avanzamento anche sotto domanda continua e rientro dopo il picco.
+
+**Addendum DEP-10–12.** Separare l'autorità di ammettere nuovo lavoro dalla responsabilità di terminare il lavoro impegnato. Una richiesta che libera un lock per altri servizi può restare urgente anche dopo la cancellazione del primo cliente. Verificare chi resta in attesa, il rilascio della risorsa e il ripristino sul successivo riuso del worker. Un ritardo del client remoto non giustifica da solo una promozione locale. Se il beneficio scompare eliminando una copia o limitando il prossimo lotto, conservare la soluzione locale e misurare il [margine residuo del coordinamento](sched01-dipendenze.md#ipotesi).

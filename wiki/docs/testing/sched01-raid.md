@@ -1,0 +1,63 @@
+# Stessa classe di servizio, fusioni diverse?
+
+**SCHED-R3 · Linux 6.12.119, RAID1 della composizione 96.** Sì, due letture BE4 e BE7 possono finire nella stessa classe di dispatch e fallire il confronto di priorità necessario alla fusione. Il kernel separa deliberatamente i lavori. Gli archivi non misurano il costo dei rifiuti. La prima leva da confrontare rimane l'ammissione del nuovo lavoro di check prima della barriera.
+
+[Quaderno](sched01.md) · [Dati e riproduzione](sched01.md#dep) · [Servizi e ipotesi DEP](sched01-dipendenze.md) · [Filesystem](sched01-filesystem.md)
+
+## Dove cambia la priorità? {#bio}
+
+**Ispezione.** Il valore grezzo restituito da `ioprio_get` può essere zero. All'ingresso di [submit_bio](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-core.c#L879-L910), se manca la classe, Linux usa [get_current_ioprio](https://github.com/gregkh/linux/blob/v6.12.119/include/linux/ioprio.h#L28-L82). Prevale la priorità I/O esplicita del contesto, eventualmente condiviso con `CLONE_IO`. Per un task ordinario senza classe esplicita il livello è la divisione intera `(nice + 20) / 5`. `SCHED_IDLE` e RT/deadline seguono altre regole. Sulla 96 manca il controllo blkcg. L'invio diretto tramite `submit_bio_noacct` salta questa attribuzione.
+
+| Nice del task che emette | −20 | −10 | 0 | +5 | +10 | +15 | +19 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Livello implicito BE | 0 | 2 | 4 | 5 | 6 | 7 | 7 |
+
+Un lettore ordinario può quindi produrre BE4 e uno scanner BE7 anche quando entrambi riferiscono `NONE/0`. Occorre sapere chi invia il BIO. Un accesso soddisfatto in cache non presenta una nuova lettura al disco. Per writeback e journal l'emittente può cambiare.
+
+| Tratto su RAID1 | Esito dell'ispezione |
+|---|---|
+| Ingresso ordinario, split e scelta del membro | Il [clone](https://github.com/gregkh/linux/blob/v6.12.119/block/bio.c#L815-L883) copia `bi_ioprio`. Anche [bio_split](https://github.com/gregkh/linux/blob/v6.12.119/block/bio.c#L1749-L1779) usa un clone. [La lettura](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L1393-L1427) sceglie il mirror e inoltra senza ricalcolo. Cambiare disco cambia la coda contesa |
+| Scrittura e delega | I [cloni ordinari](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L1618-L1654) partono dal BIO originale. Il [flush differito](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1-10.c#L109-L132) usa `submit_bio_noacct`. La delega può cambiare l'esecutore lasciando invariato il campo |
+| Eccezioni | [Write-behind](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L1221-L1260) può allocare un master nuovo e copiare i dati senza trasferire l'intero contesto. Nel [retry in lettura](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L2632-L2674) si riparte dal master. Separare le I/O correttive e [submit_bio_wait](https://github.com/gregkh/linux/blob/v6.12.119/block/bio.c#L1469-L1482), che ripassa per `submit_bio`. Nessuna estensione automatica a riparazioni, flush o metadati |
+| Check esplicito sano, letture dati | [bio_reset](https://github.com/gregkh/linux/blob/v6.12.119/block/bio.c#L300-L309) azzera il campo prima di `bi_max_vecs`. [RAID1](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L2756-L2770) riusa questi BIO, prepara le letture per i membri leggibili, [contabilizza e invia](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L3053-L3078) senza assegnare una classe. [md_sync_acct_bio](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/md.h#L692-L702) aggiorna solo i settori |
+| Richiesta del membro | [req_get_ioprio](https://github.com/gregkh/linux/blob/v6.12.119/include/linux/blk-mq.h#L220-L225) legge il primo BIO. **Previsione DEP-04** per il check descritto, valore grezzo zero fino alla richiesta, poi selezione nella classe BE se opera mq-deadline. Cambiare il nice del launcher non assegna BE7 a questi BIO |
+
+**Controverifica ARM.** Nel `vmlinux` archiviato `bio_reset` azzera 58 B. In `bio_alloc_clone` il campo a +14 è copiato con lettura e scrittura a 16 bit. `blk_rq_merge_ok` legge i due valori a +14 e li confronta. Nel modulo RAID1, `raid1_sync_request` richiama `bio_reset` e ha due siti di chiamata a `submit_bio_noacct` per rami alternativi. La [ricetta](https://github.com/LoreXaI/Revival-OS/blob/ad9648d/kernel/candidate-191/build.sh#L16-L43) applica 0008 e 0009 al nucleo MD. I file RAID1 e i controlli di merge esaminati corrispondono al tag. Gli esiti descrivono il codice della build, con verifica dinamica ancora aperta sul check.
+
+## Quali richieste possono fondersi? {#merge}
+
+Il [dossier originario f509f5c](https://github.com/LoreXaI/Revival-OS/blob/f509f5c/docs/evidence/storage-native/application-ioprio.md#L8-L14) aveva già annotato il rischio. La [patch upstream 668ffc0](https://github.com/torvalds/linux/commit/668ffc03418bc779f699797c72ecf968cd6525a9) spiega perché evitare che lavoro meno urgente allunghi una richiesta urgente. La [discussione sul writeback](https://lwn.net/Articles/860220/) chiarisce anche il problema dell'attribuzione quando il mittente originario è ormai ignoto.
+
+- [mq-deadline](https://github.com/gregkh/linux/blob/v6.12.119/block/mq-deadline.c#L108-L128) tratta NONE e BE nella stessa classe. Il livello BE non crea sottocode. [Dispatch](https://github.com/gregkh/linux/blob/v6.12.119/block/mq-deadline.c#L330-L490) considera prima la lista interna, poi l'invecchiamento quando più classi hanno lavoro, quindi RT, BE e IDLE. Può attendere la classe superiore ancora pendente. All'interno contano direzione, località, lotto e scadenza. Default del codice, 16 richieste per lotto, preferenza letture con `writes_starved=2`, scadenze morbide 0,5/5 s e aging tra classi a 10 s. Nessuna garanzia di latenza o revoca di un comando già inviato.
+- Quando sono presenti i BIO, [richiesta–richiesta](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-merge.c#L869-L895) e [richiesta–BIO](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-merge.c#L991-L1027) confrontano il valore completo. BE4/BE7 **e NONE/BE4** falliscono questo filtro. BE4/BE4 lo supera, restano vincoli su adiacenza, direzione, stato, dimensioni, segmenti, hint e integrità. [Il plug](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-merge.c#L1168-L1210) è locale a `current`, mentre [la coda del membro](https://github.com/gregkh/linux/blob/v6.12.119/block/mq-deadline.c#L608-L655) può raccogliere più produttori. Distinguere le due sedi.
+- [RC25](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/docs/evidence/storage-native/README.md#L14) documenta mq-deadline, `nomerges=0` e NCQ 31 sui membri. Il supporto compilato sulla 96 include anche Kyber. Verificare selettore e parametri per membro nella finestra studiata. [Libata e SATA](sched01-completamenti.md) non traducono BE4/BE7 in due livelli NCQ distinti.
+
+### Quanto è visibile negli archivi?
+
+**Nuova riduzione retrospettiva.** I [contatori Linux](https://docs.kernel.org/6.12/admin-guide/iostats.html) distinguono letture completate, fusioni riuscite e settori da 512 B. Su ciascuna delle 25 sessioni ReadyMedia RC25 si chiudono entrambi i bilanci. I settori MD coincidono con la somma dei membri. Il numero di letture MD coincide con le letture completate dai membri più le letture fuse. È un riscontro per queste finestre sane, senza scritture, non un invariante generale del RAID.
+
+| Sessioni intere | Finestre | Letture MD | Fusioni sui membri | Letture completate sui membri |
+|---|---:|---:|---:|---:|
+| A · streaming | 5 | 5.837 | 5 | 5.832 |
+| B · streaming con scanner ordinario | 6 | 14.497 | 6 | 14.491 |
+| C · streaming con scanner IDLE | 6 | 14.514 | 6 | 14.508 |
+| D · scanner ordinario | 4 | 4.157 | 0 | 4.157 |
+| E · scanner IDLE | 4 | 4.156 | 0 | 4.156 |
+
+**Una sola fusione in ognuna delle 17 sessioni con streaming**, anche senza scanner. Non sappiamo quali letture si siano fuse. B/C non isolano BE4 contro BE7. Il valore grezzo del figlio passa da 0 a 24.576 (IDLE). I conteggi da soli non spiegano il cambio di segno del p99 fra serie. Le 17 fusioni registrate equivalgono allo 0,039% delle 43.161 letture MD. Questa frazione non limita il numero di fusioni che sarebbero state possibili con priorità diverse. Restano ignote le occasioni scartate, le letture individuali e le differenze di fase.
+
+Tre controlli con punti di osservazione diversi delimitano DEP-03.
+
+1. **Guest ARM926, 36 finestre** del [banco dei lettori](https://github.com/LoreXaI/Revival-OS/blob/f509f5c/docs/evidence/storage-native/application-ioprio.md). Il fondo invia letture pseudocasuali di 4 KiB. Con lettore continuo nella serie a tempo si osservano 27 fusioni su 4.351 letture logiche con fondo BE4 e 12 su 4.335 con fondo IDLE. Anche col solo fondo i totali cambiano, da 27 a 40. Cambiano interleaving e progresso. Le otto finestre a dose fissa compaiono separatamente.
+2. **Guest con debugger**, [dieci passaggi](https://github.com/LoreXaI/Revival-OS/blob/f509f5c/docs/evidence/storage-native/followup.md#L26-L39). Nove con I/O, uno caldo senza letture. Nei passaggi con I/O le 113 ricerche di merge hanno 113 inserimenti corrispondenti. Tutte le 104 coppie consecutive interne ai passaggi sono adiacenti in avanti e omogenee per priorità. Non si osserva una coppia mista. La vicinanza spaziale non attesta compresenza in coda. Escluse 11 coppie lookup/inserimento fuori dai riepiloghi delle prove.
+3. **QK-01, recheck r4**. Sulle 3.404 richieste NBD, escluse 132 flush, 3.198 coppie sullo stesso membro con operazione e FUA uguali hanno estremi adiacenti, contando anche accessi ripetuti. Zero si sovrappongono a quel punto perché il [backend serializza per membro](https://github.com/LoreXaI/Revival-OS/blob/fa55848/tools/kirkwood-sim/qk01/bridge/schema.json#L77). Questa vista è successiva al merge. Usarla per la geometria, mai come denominatore delle occasioni disponibili nel kernel.
+
+**Misura decisiva ancora assente.** Contare separatamente candidati adiacenti, candidati contemporaneamente pendenti e confronti altrimenti validi respinti per il solo campo di priorità. Un ritorno anticipato in `blk_rq_merge_ok` può precedere perfino il controllo di adiacenza. Servono verifiche passive sui vincoli rimanenti e deduplicazione della stessa coppia fra tentativi. Evitare di richiamare routine di merge mutanti. Se il fenomeno è raro anche nel caso favorevole, chiudere la pista senza cambiare la semantica upstream.
+
+## Chi trattiene una scrittura? {#barriera}
+
+1. **Prima dell'ammissione.** [0009](https://github.com/LoreXaI/Revival-OS/blob/ad9648d/buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch) usa 4 × 128 settori, 256 KiB logici, come soglia nella verifica di contesa RAID1 su ARM per `ACTION_CHECK`. È distinta dalla finestra di controllo di 128 KiB e dal limite interno `RESYNC_DEPTH`. Nessuna delle tre grandezze descrive la profondità reale NCQ.
+2. **Ammissione.** [sector_to_idx](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.h#L212-L216) indicizza per hash unità da 2¹⁷ settori, 64 MiB. Due unità diverse possono collidere. [raise_barrier](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L970-L1029) considera anche chi è già in attesa. Una scrittura ordinaria può aspettare sino a contatore zero per lo stesso indice. [wait_read_barrier](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L1100-L1148) attende l'eventuale congelamento dell'array, senza lo stesso vincolo sul contatore di sync.
+3. **Dispositivi e rilascio.** L'[ultima lettura](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L2038-L2054) rimanda lavoro a `raid1d`. Il ramo `R1BIO_IsSync` raggiunge il confronto dei dati nel check. Nel caso sano [put_sync_write_buf](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L2069-L2084) chiama `put_buf` con abbassamento della barriera prima di `md_done_sync`. Separare completamento hardware, ritardo del worker, ultimo rilascio dello stesso indice, risveglio dello scrittore e ritorno effettivo sul core.
+
+**Controesempio SIM-08 v2.** Con credito limitato `gate` rispetto ai 100 ms il massimo di attraversamento a barriera inizialmente alzata scende da 28,337 a 21,807 ms e da 24,243 a 15,911 ms. Lo scrittore nel complesso impiega 3,82 contro 3,70 s e 3,86 contro 3,80 s. Il [riporto frazionario](sched01-ritmo.md#ritmo) è una variante distinta. Nessuna prova misura il beneficio dell'assegnazione IDLE al check. Confrontare prima l'ammissione a monte, distinguendo gli indici comuni, diversi e in collisione, con lettura ordinaria come controllo e pari progresso finale.

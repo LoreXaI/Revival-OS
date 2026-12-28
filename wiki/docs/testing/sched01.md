@@ -6,6 +6,45 @@ Ramo `experimental/sched-01` derivato da `candidate/1.91` a `c2d0cab`. Ricognizi
 
 [Indice dei collaudi](index.md) · [Laboratorio ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md) · [Prove e riproduzione](#prove)
 
+## Dove si interrompe la propagazione della priorità? {#dep}
+
+**Addendum DEP · R1, R3 e R6, dal quaderno 6479951.** La priorità I/O può rimanere nel BIO anche quando il lavoro cambia esecutore. Può cambiare prima che il BIO nasca, se scrive il flusher o il journal. E può restare presente come numero, incidere sulla fusione delle richieste e perdere significato per il loro ordine di servizio. Nessuna di queste osservazioni quantifica da sola capacità recuperabile.
+
+| Per seguire la dipendenza | Risultato che modifica il confronto |
+|---|---|
+| [Mappa di undici percorsi, DEP-01–12 e diagnostica](sched01-dipendenze.md) | Tenere distinte l'identità di chi attende e quella di chi può completare. Riutilizzare le sonde disponibili prima di proporre altre misure |
+| [RT-mutex, Binder, code di lavoro e precedenti esterni](sched01-propagazione.md) | Una catena PI richiede una dipendenza riconosciuta. Il peso di un task ordinario non attraversa automaticamente una coda |
+| [Priorità, merge e barriera RAID1](sched01-raid.md) | Previsione NONE per i BIO dati del check sano. **17 fusioni in 43.161 letture MD** nelle finestre ReadyMedia RC25. Ignoto il numero delle fusioni impedite |
+| [ext4, JBD2 e writeback](sched01-filesystem.md) | Una transazione o una conversione differita può trattenere più operazioni. Seguire il rilascio fino al consumatore |
+| [CESA, Ethernet, SATA e XOR](sched01-completamenti.md) | La priorità del contesto di completamento è distinta dall'ordine nella coda del dispositivo |
+
+**Dati aggiunti, edizione dep-v1.** [Configurazione e simboli 96](evidence/sched01/dep-v1/config.tsv) · [Ruoli nel preflight](evidence/sched01/dep-v1/ruoli.tsv) · [ReadyMedia sul NAS](evidence/sched01/dep-v1/media.tsv) · [Lettori ARM926](evidence/sched01/dep-v1/lettori.tsv) · [Propagazione con debugger](evidence/sched01/dep-v1/gdb.tsv) · [Adiacenza QK-01](evidence/sched01/dep-v1/adiacenza.tsv) · [Manifesto e trasformazioni](evidence/sched01/dep-v1/manifest.json) · [SHA-256](evidence/sched01/dep-v1/SHA256SUMS.txt).
+
+La verifica seguente riconta le letture dalle due serie separate, controlla il bilancio di ogni finestra e verifica le fonti Git da un clone con le revisioni indicate, compresi i tag di archivio per MEM-01 e integrazione 1.91. Il controllo dei soli estratti è possibile senza rete con `sha256sum -c SHA256SUMS.txt` e la parte Python precedente al ciclo sulle fonti. I log completi e i binari ARM richiedono il deposito privato. Gli allegati iniziali v1 restano immutati.
+
+```sh
+(
+cd wiki/docs/testing/evidence/sched01/dep-v1 || exit 1
+sha256sum -c SHA256SUMS.txt || exit 1
+python3 - <<'PY'
+import csv, hashlib, json, subprocess
+for file in ("media.tsv", "lettori.tsv"):
+    with open(file, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    for row in rows:
+        reads, merges, sectors, a, ma, sa, b, mb, sb = map(int, list(row.values())[-9:])
+        if reads != a+b+ma+mb or sectors != sa+sb or merges:
+            raise SystemExit(row)
+    print(file, len(rows), sum(int(r["md_letture"]) for r in rows),
+          sum(int(r["a_merge"])+int(r["b_merge"]) for r in rows))
+for source in json.load(open("manifest.json", encoding="utf-8"))["sources"]:
+    blob = source["commit"] + ":" + source["path"]
+    if hashlib.sha256(subprocess.check_output(["git", "show", blob])).hexdigest() != source["sha256"]:
+        raise SystemExit(blob)
+PY
+)
+```
+
 ## Quali domande possono cambiare la decisione?
 
 | Filone | Domanda discriminante | Quando fermarsi |
@@ -68,7 +107,7 @@ Partire dai risultati autorizzati di **96 ordinaria**. B conserva l'esclusiva su
 
 Per ogni contributo annotare filone, commit e configurazione, origine fisica/guest/modello, domanda, previsione anteriore o analisi retrospettiva, controllo, estremi e unità, esito anche negativo, incertezza, fonte immutabile e decisione che cambierebbe. Allegare solo estratti anonimizzati. C mantiene il quaderno sul ramo. L'eventuale trasferimento delle conoscenze consolidate al registro di main resta successivo alla revisione autorizzata.
 
-## Prove e riproduzione {#prove}
+## Prove e riproduzione del primo quaderno {#prove}
 
 [Sei coppie ReadyMedia](evidence/sched01/v1/coppie.tsv) · [Estratto dalle tabelle originali](evidence/sched01/v1/estratto.tsv) · [Manifesto, commit e trasformazioni](evidence/sched01/v1/manifest.json) · [SHA-256](evidence/sched01/v1/SHA256SUMS.txt)
 

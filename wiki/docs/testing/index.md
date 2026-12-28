@@ -1,6 +1,6 @@
 # Collaudi
 
-**Ricerca aperta · [SCHED-01](sched01.md)** · Priorità, dipendenze, lavoro evitabile e confronto fra architetture. I collaudi seguenti sono ereditati dalla candidata.
+**Ricerca aperta · [SCHED-01](sched01.md)** · [Dipendenze, priorità e dodici ipotesi](sched01.md#dep) · Lavoro evitabile e confronto fra architetture. I collaudi seguenti sono ereditati dalla candidata.
 
 [Dashboard 1.91 · integrazione e limiti delle prove LED](console-191.md)
 

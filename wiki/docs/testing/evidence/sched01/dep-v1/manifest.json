@@ -1,0 +1,502 @@
+{
+  "topic": "sched01",
+  "version": "dep-v1",
+  "campaign": "SCHED-01 DEP-01–12",
+  "base": "64799515381cef51473469783d61d6ef528b7950",
+  "sources": [
+    {
+      "commit": "29214f170259a58575da8ffac3a038b355db3cd1",
+      "path": "tools/kirkwood-sim/mem01/storage/README.md",
+      "sha256": "50fffc768e8460b4a2ac54041ee98083d9c6a11228c644ad886f4861ec3380f9"
+    },
+    {
+      "commit": "64799515381cef51473469783d61d6ef528b7950",
+      "path": "buildroot/patches/linux/linux.hash",
+      "sha256": "cecfa8e4cc31ef1209b931061cfb9b0705842da6e1d40cc1f93108bb26846fb3"
+    },
+    {
+      "commit": "64799515381cef51473469783d61d6ef528b7950",
+      "path": "wiki/docs/testing/evidence/p4/consolidamento-96-v1/composition.json",
+      "sha256": "8753aeb4cb1dd0a606d899ade4aa7a28f24e6b627808a97a394b85085f6eab60"
+    },
+    {
+      "commit": "64799515381cef51473469783d61d6ef528b7950",
+      "path": "wiki/docs/testing/evidence/sched01/v1/manifest.json",
+      "sha256": "611a8eb8858a541235694c5b9bc2e90d1b18a2320661e94c127d8891768ebca0"
+    },
+    {
+      "commit": "64799515381cef51473469783d61d6ef528b7950",
+      "path": "wiki/docs/testing/sched01-servizi.md",
+      "sha256": "e7135615eebf86bc2914e4e76ba53ab6cab09d032259946f7b91e5ba00d41de4"
+    },
+    {
+      "commit": "64799515381cef51473469783d61d6ef528b7950",
+      "path": "wiki/docs/testing/sched01.md",
+      "sha256": "ef6b7c463598bec13dc64d7fb75cd821908084acda2fc76a0156bc41e3945a10"
+    },
+    {
+      "commit": "6e617046795c67d2855106d51abc57a8c45a60d4",
+      "path": "wiki/docs/testing/metodo-laboratorio.md",
+      "sha256": "5a8d7647ed33bff0087ba1bfa589852d9dbbb6d4e2857169fc2c59854e73724f"
+    },
+    {
+      "commit": "9f4f3725be36c198c47c5e835ca22c55e9f7131d",
+      "path": "tools/rc-int-01/ethernet/patches/C2.patch",
+      "sha256": "356934c48ca573388142d44119d2e883b8cddf2d2b110182cbcb6f8d67769e40"
+    },
+    {
+      "commit": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "path": "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch",
+      "sha256": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0"
+    },
+    {
+      "commit": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "path": "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch",
+      "sha256": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28"
+    },
+    {
+      "commit": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "path": "buildroot/full-system/revival-raid-read-write",
+      "sha256": "09dae46812ea6f25d0f29dd8506108e27ed34a9812bfb6d8f35f33371598f24c"
+    },
+    {
+      "commit": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "path": "buildroot/full-system/storage-layout/storage-volumes",
+      "sha256": "09587c7e1f9b3f4901cea2c32989730eea22f6812a9c6bab733280a48cf57230"
+    },
+    {
+      "commit": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "path": "docs/evidence/protocol-efficiency/samba.md",
+      "sha256": "da77d9e453c29ec882f96772a4c03c7c550ad3ac30d7d6e13d4bb2a80d19df10"
+    },
+    {
+      "commit": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "path": "kernel/candidate-191/0001-ext4-sysfs.patch",
+      "sha256": "8789dda69f7b001d967119e3924b0b604ee77d7ba9ff7978f891f92fb499db05"
+    },
+    {
+      "commit": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "path": "kernel/candidate-191/0002-napi-rearm.patch",
+      "sha256": "beb18691c1f3b434c3530e971a3ae8d11ef4c186cc22b3defeef97f0fe996b04"
+    },
+    {
+      "commit": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "path": "kernel/candidate-191/build.sh",
+      "sha256": "eb8e19d6ea5b954fbc3770688619ae40a2b1a71084ac1ae8f42ff534d14fe856"
+    },
+    {
+      "commit": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "path": "kernel/patches/6.12/series",
+      "sha256": "3e3dcfb6b6b03493262bad90c8be5c99521d0f090da9b0f212345c8b5ac01197"
+    },
+    {
+      "commit": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+      "path": "kernel/phy01/s12.md",
+      "sha256": "b5a10fde4ef76078da8879746dfe61beeee8616c6fb7d5f119ade9be9d9b440d"
+    },
+    {
+      "commit": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+      "path": "kernel/phy01/s34.md",
+      "sha256": "a34ebfa31450552968e44a164db5ef339912465927221f35e74ff319cd021e00"
+    },
+    {
+      "commit": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+      "path": "kernel/phy01/s5.md",
+      "sha256": "cc3c3fab3fe530bbdae458a21546fac5878a48648748a43eb60eab8bcc18b193"
+    },
+    {
+      "commit": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+      "path": "kernel/phy01/s5.patch",
+      "sha256": "fc73d6bdc97f848dcd2ce73b04499a272d4a4275f4a3079fca50cd05c81f31b7"
+    },
+    {
+      "commit": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+      "path": "kernel/phy01/s67.patch",
+      "sha256": "816e0ca614d16a8c4f7a8c2b9cc17d8c88745aea53c9b900d484ac7cc84406dd"
+    },
+    {
+      "commit": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+      "path": "wiki/docs/testing/evidence/phy01-diag/sched-v1/results.json",
+      "sha256": "cd5ac44b892841794b8ca48dfd389feb6828b034ff09a6fa211a1a8960fc81d9"
+    },
+    {
+      "commit": "c20d25e26c0f3e3da42c28fa927fa3c30cb67957",
+      "path": "wiki/docs/testing/phy01-diag.md",
+      "sha256": "331ad398306af76ce9676029bbc5d0a74801cd0118da4a17d646f3738e78bc07"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "apps/media/README.md",
+      "sha256": "6bf6a5a7374288838100a651c75c6ba623bbb071cd784dbd31b8491b90ce07f0"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/access/file-operations.c",
+      "sha256": "a71042994dfe54a78add54e04b0afc47cf658087c00a53ec8efe18f13ee4ba6f"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/access/revival-files.c",
+      "sha256": "c42d1e52b4995fbaca7b0629bc66b2d535e1cd7c565ca5c72f8955ea23308502"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+      "sha256": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "docs/contracts/workload-policy.md",
+      "sha256": "8920bbc9318a5635e23344ddcdae8e6557d281582e0d9fa2dbf5835c162d8537"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "docs/evidence/protocol-efficiency/sftp-https.md",
+      "sha256": "62e29823f908c40dc58b1baf24d0af42a89fea47dcb2e0d5dd4dc0d177668ecd"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "docs/evidence/storage-native/README.md",
+      "sha256": "a80ea0095022d21c76d356733c3bedc11a8e076a23120c5a0e5352b6b801ba9d"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "docs/evidence/storage-native/application-ioprio.md",
+      "sha256": "63d6f6fc38a30a0a85cceed7c1b5b4955c52a32bbd9a77613b799b6185b0bd39"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "docs/evidence/storage-native/readymedia-ioprio-physical.md",
+      "sha256": "9b893c75962d09e45895061e9c4345553c07fbd977f81a200a0a8e07a3299239"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "docs/evidence/storage-native/workload.md",
+      "sha256": "198aefc91c300a62af45c02c18c496257b9ba3fda0f7b69dd18b99ec936880b4"
+    },
+    {
+      "commit": "f509f5c0070acf5dcb8637ee66a71ccd4e6001e1",
+      "path": "docs/evidence/storage-native/application-ioprio.md",
+      "sha256": "8581101a43cecdf799f59112263da81ce7f0f60760b0ccdd1e28e171e17c582c"
+    },
+    {
+      "commit": "f509f5c0070acf5dcb8637ee66a71ccd4e6001e1",
+      "path": "docs/evidence/storage-native/followup.md",
+      "sha256": "18e13ab6f8d1da4c724de9017ea522bbdf2089c0217bbf5287057a7e27af7f44"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "tools/kirkwood-sim/qk01/audit/contention.py",
+      "sha256": "4a9b401f237b25c680888f9969ef163f77751844583fbd18eda4acd43cb6dfbe"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "tools/kirkwood-sim/qk01/bridge/schema.json",
+      "sha256": "b6991151f3f6f629df4d4c2a1d9abcea183f1f5c6b0f8b022e458415799db634"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/evidence/qk01/core-v1/members.json.gz",
+      "sha256": "3eda9786a4b5d54cb33987d22290ba2ceb6a5927e7793d938d3a5c94fabd684f"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/evidence/sim08/v2/scores.json",
+      "sha256": "7dd4304b7b7eba26b401df071136d8baa8d28a21afe3ae5c3ac2cab5761ce6e9"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/mem03-close.md",
+      "sha256": "ce2e831fef97df7020d763982bb24f3fbb970e404a90aa76b4854553868d5181"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/mem04.md",
+      "sha256": "ed638dfc8c73b9cd0faf95a8a44c21b7a8ebb9e20d7ee058bfc8456f0ff2d164"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/mem04b.md",
+      "sha256": "d431268373e651330552291b16a5570c46e7eb7204d306cea047695b795e1a07"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/phy01.md",
+      "sha256": "24c50dc9025ae1f7a2939e01555fbbc9ac45a4d10df47cb2e37f424698b27d2e"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/sim07.md",
+      "sha256": "ae18bc62cb2dbb91b7973b3c80d092424e80fee26061c8464db283ebdc2d51f7"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/sim07c.md",
+      "sha256": "321c891bc5377b62c71875d71e2533459969733a688f3b06e97a0c541c116038"
+    },
+    {
+      "commit": "fa5584868267a878c435308a48194b7b20d2193d",
+      "path": "wiki/docs/testing/sim08.md",
+      "sha256": "f1a3c1dcbf3fc49eed6f0ca5653410cba182ab70165eb045642e4c5d240ede11"
+    }
+  ],
+  "scope": "Analisi statica e riduzione retrospettiva. Candidata 96 distinta dai precedenti RC25 e dai guest. Nessuna nuova esecuzione dei carichi.",
+  "conditions": "ARM926, RAID1. ReadyMedia RC25 su TS-419P+, adapter sul figlio, streaming loopback e scanner. Lettori e tracciamento GDB in QEMU su dischi SCSI sintetici, prove distinte. QK-01 recheck r4 con backend NBD serializzato. Preflight 96 con sync_action idle.",
+  "units": "Contatori interi. Settori di 512 byte, letture e fusioni come delta. Priorità I/O grezza u16, policy CPU Linux, nice e numero di thread. Indici di riga a base uno.",
+  "linux_source": {
+    "version": "6.12.119",
+    "archive": "linux-6.12.119.tar.xz",
+    "sha256": "143b287965acb9e270095b95894e59e2eba306d7e1f6b260d4ba74fca70c0333",
+    "units": {
+      "block/bio.c": {
+        "linux": "7e8790371f286589f992af217ce4f91e0c3b667b1bb0e5e83f91792816673e58",
+        "replica96": "7e8790371f286589f992af217ce4f91e0c3b667b1bb0e5e83f91792816673e58"
+      },
+      "block/blk-core.c": {
+        "linux": "4d648edbb0913f9812855b91e22da4618373a35ab93ab875dcdb600de94ca831",
+        "replica96": "4d648edbb0913f9812855b91e22da4618373a35ab93ab875dcdb600de94ca831"
+      },
+      "block/blk-ioc.c": {
+        "linux": "96626dfe781ce2361dda237defc44302ce423baffa4a1188db06d604f0e7d45f",
+        "replica96": "96626dfe781ce2361dda237defc44302ce423baffa4a1188db06d604f0e7d45f"
+      },
+      "block/blk-merge.c": {
+        "linux": "e028f4f1ac4a3593c62143c634515d9cf34bdf45cb13ebce6c34e9795bf6e1d0",
+        "replica96": "e028f4f1ac4a3593c62143c634515d9cf34bdf45cb13ebce6c34e9795bf6e1d0"
+      },
+      "block/blk-mq.c": {
+        "linux": "a2c2b71074149ba58d06ef3cca974350b2270b426ecc847885ee2bc4cbce6b0e",
+        "replica96": "a2c2b71074149ba58d06ef3cca974350b2270b426ecc847885ee2bc4cbce6b0e"
+      },
+      "block/elevator.c": {
+        "linux": "19573f5d75acdddca6a87fcd36dc5e7dc762790b7788daa4ad32b51e08acb41f",
+        "replica96": "19573f5d75acdddca6a87fcd36dc5e7dc762790b7788daa4ad32b51e08acb41f"
+      },
+      "block/ioprio.c": {
+        "linux": "e0d1c86213a444ff74f6056839aefb83a3f46ecc63fe04551ac5e71b74bb944f",
+        "replica96": "e0d1c86213a444ff74f6056839aefb83a3f46ecc63fe04551ac5e71b74bb944f"
+      },
+      "block/mq-deadline.c": {
+        "linux": "694bc5f6df78ce1a4d4e9bd03a0b534cfe14e67a6ee77a775432e86c8e238d6d",
+        "replica96": "694bc5f6df78ce1a4d4e9bd03a0b534cfe14e67a6ee77a775432e86c8e238d6d"
+      },
+      "crypto/algapi.c": {
+        "linux": "ce9be360faa0a6e0ec6f9cf808deba18caa0922334f2b245b903c599d56c7e29",
+        "replica96": "ce9be360faa0a6e0ec6f9cf808deba18caa0922334f2b245b903c599d56c7e29"
+      },
+      "drivers/android/binder.c": {
+        "linux": "8d2ee833c4db90686c55ea0d2d33035b5a9e7a9d40df12e487a3be56dc2f31ad",
+        "replica96": "8d2ee833c4db90686c55ea0d2d33035b5a9e7a9d40df12e487a3be56dc2f31ad"
+      },
+      "drivers/ata/libata-core.c": {
+        "linux": "b6e4274855d9d435e3d67d27e3fb0822b80a824032b688ae34900afc0948d3f5",
+        "replica96": "b6e4274855d9d435e3d67d27e3fb0822b80a824032b688ae34900afc0948d3f5"
+      },
+      "drivers/ata/libata-scsi.c": {
+        "linux": "7171b8855fc74c89fd09ee302ef18e9d867d45cd39c818228c6de2d7578c2b76",
+        "replica96": "7171b8855fc74c89fd09ee302ef18e9d867d45cd39c818228c6de2d7578c2b76"
+      },
+      "drivers/ata/sata_mv.c": {
+        "linux": "a66456a982c5907c7fb01edac26da8555cdc0bf0c3777ccac7eb7183540f8577",
+        "replica96": "a66456a982c5907c7fb01edac26da8555cdc0bf0c3777ccac7eb7183540f8577"
+      },
+      "drivers/crypto/marvell/cesa/cesa.c": {
+        "linux": "733f2b1a1f7eb98873061cfb9eb000dc59d7e5e5871ee02c18f095555ede09ab",
+        "replica96": "733f2b1a1f7eb98873061cfb9eb000dc59d7e5e5871ee02c18f095555ede09ab"
+      },
+      "drivers/crypto/marvell/cesa/tdma.c": {
+        "linux": "825f1e31466909f8a6624a459101b2188eba84575c13cebc262c04d1c3aab958",
+        "replica96": "825f1e31466909f8a6624a459101b2188eba84575c13cebc262c04d1c3aab958"
+      },
+      "drivers/dma/mv_xor.c": {
+        "linux": "ced6d16959fdd754b79178fabddd397390c501355b580f58ee7b0ec3b7869920",
+        "replica96": "ced6d16959fdd754b79178fabddd397390c501355b580f58ee7b0ec3b7869920"
+      },
+      "drivers/md/md.c": {
+        "linux": "5d456b1dc4827b7e106693be60c23b96daeb771f6d548ca46cd6fa0f35a45044",
+        "replica96": "a35c725362a78ab10d8df88ec8b8823107c49895931f9a8905f97bde1112ced1"
+      },
+      "drivers/md/md.h": {
+        "linux": "a71944b9f079e72db40f1f2df63eae6b409e6945588ec9d8de17e5d9c8f7c196",
+        "replica96": "565409d156dd35bc098cc9090e8728c0e56633c9507b5e5f20d2c059a75c4dab"
+      },
+      "drivers/md/raid1-10.c": {
+        "linux": "8dc5d835ab007bc2d36ca02206a3e371b4b8693af88ec2f5c39656591dfe7b0c",
+        "replica96": "8dc5d835ab007bc2d36ca02206a3e371b4b8693af88ec2f5c39656591dfe7b0c"
+      },
+      "drivers/md/raid1.c": {
+        "linux": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+        "replica96": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00"
+      },
+      "drivers/md/raid1.h": {
+        "linux": "fe4831cd3b81710fae1966dd90319f4e1dd593ba4237aa7ad5c2ee5884ceef20",
+        "replica96": "fe4831cd3b81710fae1966dd90319f4e1dd593ba4237aa7ad5c2ee5884ceef20"
+      },
+      "drivers/net/ethernet/marvell/mv643xx_eth.c": {
+        "linux": "4342e279b6d1f2013d977bc9ff2423d9b1600cd8eba54c89fd0b28040e28737b",
+        "replica96": "8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a"
+      },
+      "fs/ext4/fast_commit.c": {
+        "linux": "221c786fe370a286786cf750c1e9f96e73b343cae5639f4456c5c701d2e18f23",
+        "replica96": "221c786fe370a286786cf750c1e9f96e73b343cae5639f4456c5c701d2e18f23"
+      },
+      "fs/ext4/file.c": {
+        "linux": "58decfcac6c4420398258955a85edf9aaf1cd9ccfd535c5e7d5d871c4305f4d4",
+        "replica96": "58decfcac6c4420398258955a85edf9aaf1cd9ccfd535c5e7d5d871c4305f4d4"
+      },
+      "fs/ext4/fsync.c": {
+        "linux": "6aa9b4596be4801e2fa80d02666ec15da5edc5c23c7c7211d6459092cd2597e3",
+        "replica96": "6aa9b4596be4801e2fa80d02666ec15da5edc5c23c7c7211d6459092cd2597e3"
+      },
+      "fs/ext4/inode.c": {
+        "linux": "998a3dbe506278adbc9670b81780fb06c5f49bfb5d399b97e743043bdba17cfa",
+        "replica96": "998a3dbe506278adbc9670b81780fb06c5f49bfb5d399b97e743043bdba17cfa"
+      },
+      "fs/ext4/page-io.c": {
+        "linux": "30915380d9de79303aec0e73fe7c90d34a0ecf5cbe61a695fbfad16745a3e1d2",
+        "replica96": "30915380d9de79303aec0e73fe7c90d34a0ecf5cbe61a695fbfad16745a3e1d2"
+      },
+      "fs/ext4/readpage.c": {
+        "linux": "5c345e68b4b9fb1b8852960e5bbad1b1cfafcdfb8558ffc3e205d073c9288176",
+        "replica96": "5c345e68b4b9fb1b8852960e5bbad1b1cfafcdfb8558ffc3e205d073c9288176"
+      },
+      "fs/ext4/super.c": {
+        "linux": "c82a25b8302ced7b945aba852e389e6cb825fedcf7308206cb1cadb487f6b093",
+        "replica96": "c82a25b8302ced7b945aba852e389e6cb825fedcf7308206cb1cadb487f6b093"
+      },
+      "fs/fs-writeback.c": {
+        "linux": "a44f0a0dc1c41c8dd67e1425a6665da4e1cea2be88319f5362aa4a45ca94101d",
+        "replica96": "a44f0a0dc1c41c8dd67e1425a6665da4e1cea2be88319f5362aa4a45ca94101d"
+      },
+      "fs/iomap/direct-io.c": {
+        "linux": "1444f44a895f928a45b0924e854b81edc71367ceb80c830b724364c8c2286c80",
+        "replica96": "1444f44a895f928a45b0924e854b81edc71367ceb80c830b724364c8c2286c80"
+      },
+      "fs/jbd2/commit.c": {
+        "linux": "f78d55354a7634982cd8a8dfba21b973164d4385f7832a4c47566b55a5d3135b",
+        "replica96": "f78d55354a7634982cd8a8dfba21b973164d4385f7832a4c47566b55a5d3135b"
+      },
+      "fs/jbd2/journal.c": {
+        "linux": "ae57664980050d9b0986c0efeb8d592a304212d6bf515502258f78e042350b41",
+        "replica96": "ae57664980050d9b0986c0efeb8d592a304212d6bf515502258f78e042350b41"
+      },
+      "fs/nfsd/nfs3proc.c": {
+        "linux": "3c8979fd305b302c347743dc87bb9d5bdb53be466dce0418b2269edd89ad5b72",
+        "replica96": "3c8979fd305b302c347743dc87bb9d5bdb53be466dce0418b2269edd89ad5b72"
+      },
+      "include/linux/blk-mq.h": {
+        "linux": "f84ddcdd541826448b4dcbdbf2759c1472f5e6d40e7afea9e160f9fa3f3a1a26",
+        "replica96": "f84ddcdd541826448b4dcbdbf2759c1472f5e6d40e7afea9e160f9fa3f3a1a26"
+      },
+      "include/linux/blk_types.h": {
+        "linux": "72e509c7fd40c41d7e50a75f38b2fd73b22ce791e29c1a6e652393af178b2231",
+        "replica96": "72e509c7fd40c41d7e50a75f38b2fd73b22ce791e29c1a6e652393af178b2231"
+      },
+      "include/linux/dma-fence.h": {
+        "linux": "a1698cc46eba60cf59023ec3dc504ee62d13657b86fdad8078524d2c0e3fd533",
+        "replica96": "a1698cc46eba60cf59023ec3dc504ee62d13657b86fdad8078524d2c0e3fd533"
+      },
+      "include/linux/fs.h": {
+        "linux": "67f98e7975d80b6eb526b40e71ea26962e7e05278d9f2637dfb641dea7d52db5",
+        "replica96": "67f98e7975d80b6eb526b40e71ea26962e7e05278d9f2637dfb641dea7d52db5"
+      },
+      "include/linux/ioprio.h": {
+        "linux": "6c2e7b2a57af782db5d7a0a089df894e4fd4ba62e3d515a17977c187add94a15",
+        "replica96": "6c2e7b2a57af782db5d7a0a089df894e4fd4ba62e3d515a17977c187add94a15"
+      },
+      "kernel/futex/pi.c": {
+        "linux": "62ae6b5a1f1a849052e555bc8dec5cf15116e620ca23ebb3aa769b4037611dd4",
+        "replica96": "62ae6b5a1f1a849052e555bc8dec5cf15116e620ca23ebb3aa769b4037611dd4"
+      },
+      "kernel/irq/manage.c": {
+        "linux": "3f2e605e9a88cb75ea90cc2488b5cf9b0b477f278c8fba16f4a8b78051bca446",
+        "replica96": "3f2e605e9a88cb75ea90cc2488b5cf9b0b477f278c8fba16f4a8b78051bca446"
+      },
+      "kernel/kthread.c": {
+        "linux": "1b2d9794c6a3f5c4eb1b1f9e1e3b01bd0bf98de4d5ee67fe24efd4aa749e662f",
+        "replica96": "1b2d9794c6a3f5c4eb1b1f9e1e3b01bd0bf98de4d5ee67fe24efd4aa749e662f"
+      },
+      "kernel/locking/rtmutex.c": {
+        "linux": "50035d5e522633053f0dd92be94ba516e3579540447115d5e12e3d4f23c9fc99",
+        "replica96": "50035d5e522633053f0dd92be94ba516e3579540447115d5e12e3d4f23c9fc99"
+      },
+      "kernel/sched/core.c": {
+        "linux": "42f85b5a8c6b4cf05a5da435f48b7293e6d82fc7adeae3926f165cfd26e6a402",
+        "replica96": "42f85b5a8c6b4cf05a5da435f48b7293e6d82fc7adeae3926f165cfd26e6a402"
+      },
+      "kernel/sched/sched.h": {
+        "linux": "1afb7a7301268b04699adf70f61e0a6027ebfdf87f878c5cea4fb97671f0a282",
+        "replica96": "1afb7a7301268b04699adf70f61e0a6027ebfdf87f878c5cea4fb97671f0a282"
+      },
+      "kernel/sched/syscalls.c": {
+        "linux": "4bc5190ce30b99643591e05b9f043f7d4e17e27765cbd33e2a52e5573e1a16fd",
+        "replica96": "4bc5190ce30b99643591e05b9f043f7d4e17e27765cbd33e2a52e5573e1a16fd"
+      },
+      "kernel/softirq.c": {
+        "linux": "ba8d63269eff1da0be6e29f26dc05d7536a47666fa379673e99dddd4c7f83f64",
+        "replica96": "ba8d63269eff1da0be6e29f26dc05d7536a47666fa379673e99dddd4c7f83f64"
+      },
+      "kernel/workqueue.c": {
+        "linux": "ef9fca07578b618f975cbfdac1f1b584980a394e8622a88fd869e4ddb6105a54",
+        "replica96": "ef9fca07578b618f975cbfdac1f1b584980a394e8622a88fd869e4ddb6105a54"
+      },
+      "mm/backing-dev.c": {
+        "linux": "3839e02eeda5632fbea6fca0e1c5374a5d5e575d1ff40ccadde1e01400129d88",
+        "replica96": "3839e02eeda5632fbea6fca0e1c5374a5d5e575d1ff40ccadde1e01400129d88"
+      },
+      "mm/page-writeback.c": {
+        "linux": "029c550bbf132b91ed64717844d041152583f3f37a90295728d37e317839ef67",
+        "replica96": "029c550bbf132b91ed64717844d041152583f3f37a90295728d37e317839ef67"
+      },
+      "mm/vmscan.c": {
+        "linux": "58559cbe735399748b21c67048848451e1cc63d647631b730ed5e62317de0ced",
+        "replica96": "58559cbe735399748b21c67048848451e1cc63d647631b730ed5e62317de0ced"
+      },
+      "net/core/dev.c": {
+        "linux": "c7cf0567be01a52a09f6b2b60f73bf25de240d8ffe2fe725bf74370bcb7555ee",
+        "replica96": "c7cf0567be01a52a09f6b2b60f73bf25de240d8ffe2fe725bf74370bcb7555ee"
+      },
+      "net/sunrpc/sched.c": {
+        "linux": "a85730fae53aca0285bc7d9f617fb804f329cb77a7b6cfd3b9d3d5b81941f4d6",
+        "replica96": "a85730fae53aca0285bc7d9f617fb804f329cb77a7b6cfd3b9d3d5b81941f4d6"
+      }
+    }
+  },
+  "private_sha256": {
+    "ReadyMedia/first.log": "d5b22b6236725bdb52541517ad1f5e987341f9d5e558de212254cb5ece82ee31",
+    "ReadyMedia/second.log": "268f4e2a5d80a0d3dbe18c89d6ce58f2e5c5153ecf9e39f165179c394cacc18d",
+    "ReadyMedia/third.log": "2d3cc5e38de8e717aea6dc682cf76f213601c7885a9aa954df85e0e578712b14",
+    "ARM926/trials.jsonl": "348991fee66262a1fd172de9d6e97a40a256c0b34f67dd0045610a0c4845e875",
+    "ARM926/fixed/trials.jsonl": "79b3a5e101f1b9059f2956887079fd6f3f43bfb9befd8139e717493015286635",
+    "ARM926-GDB/trace.jsonl": "25a071996537e8d60b936c1df1971610298b1fed4289b6001ed065b8f59766b3",
+    "ARM926-GDB/results.json": "4ae00e6b5bf2b27c2ce4964f9810b73412e411d4f7892af7e0f6da1910688608",
+    "ARM926-GDB/run.py": "a095ed7291994dd8600b64a5d67ce2013f1724c2a3144bcfbd1ceb77e1d230c8",
+    "PHY-01-R2/preflight-04.json": "2ef3fb3d792bce6adcc2dac681ea08afd9b8ef075a78739431d75ba6ed5d762b",
+    "H3-96/.config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "H3-96/System.map": "eec9d87e93af4268b3de9d99c5dd0d35a087eb15f113ac26f634cf2f3fafb2ae",
+    "H3-96/vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+    "H3-96/drivers/md/raid1.ko": "502a4f508c22245331c4032e9289b2eab5c9af40b1fcca3f52ee57df7e73eed7",
+    "H3-96/drivers/crypto/marvell/cesa/marvell-cesa.ko": "d6ca0e609f1cff76e51f434542f32d855898a93f02af6ede61d10a79c837e1a2",
+    "ReadyMedia/trials.sh": "65ceaa2214430016258ad21359ebc00f55dda2a3c714c8228116dc7d6425f499",
+    "ReadyMedia/summary.py": "1d2d38e81e10bd48bdaf926615a79a9f83bbfd3e40c6f53f6f0fd8ddadb408c3",
+    "PHY-01-R2/preflight.sh": "b518924b2ce62bccb8ba403d12a0f967c11e363aeb27537b6a90baad9af949e6"
+  },
+  "limits": "Le sorgenti Git e gli estratti consentono i riscontri pubblici. I log privati originali, i binari ARM e la build completa restano nel deposito custodito. Solo contatori e ruoli aggregati. Nessun PID, puntatore, identificativo personale o settore assoluto esportato. I contatori di fusione non contano i rifiuti. Non stimare latenza dal debugger o compresenza in coda dalle viste NBD.",
+  "reproduce": [
+    "Verificare SHA256SUMS.txt e gli oggetti Git secondo sched01.md. Verificare le fonti separate contro private_sha256 per ricostruire gli estratti dai grezzi. Le corrispondenze Git hanno commit completi.",
+    "media.tsv: leggere first.log, second.log, third.log in ordine, da CASE a DONE corrispondente. Contare RANGE, estrarre il secondo valore dopo SCANNER_CLASS o - se assente. Per md0, sdb (a), sdc (b) calcolare BLOCK END meno START sui primi tre campi stat, verificare campo 7 invariato. Usare tutta la finestra, escludere estremi intermedi. A streaming, B/C misti ordinario/IDLE, D/E solo scanner ordinario/IDLE.",
+    "lettori.tsv: mantenere ordine e index dei due trials.jsonl. Estrarre case, fg, bg, delta di md127 e membri sdb/sdc campi 1–3. Verificare 8 settori per lettura logica da 4 KiB e fg + bg uguale letture MD. Separare serie temporale e dose di 1024 letture di fondo.",
+    "gdb.tsv: risultati ARM926 GDB nell’ordine dei 10 passaggi di run.py. Da results.json prendere by_event_dev_priority. Verificare sul prefisso di trace.jsonl dopo armed le 113 coppie merge_lookup e insert uguali per dispositivo, priorità, settore e dimensione. Segmentare sui conteggi per passaggio e verificare 1 MiB per passaggio non caldo. Contare ai soli confini interni la relazione settore iniziale + byte/512 = settore iniziale successivo. Il passo caldo ha priorità richiesta, nessun BIO. Le ulteriori 11 coppie fuori dai risultati sono escluse. Ordine ricostruito, non tempi di debugger.",
+    "adiacenza.tsv: decomprimere members.json.gz a fa55848 e ordinare events per submit, schema [id,membro,op,settore,nsettori,fua,submit,complete]. Per membro e op read/write contare le coppie i<j anche non consecutive con FUA uguale e fine esclusiva dell’una pari all’inizio dell’altra, in entrambi i versi. Per sovrapposizione chiedere submit_j < complete_i. Ignorare flush.",
+    "ruoli.tsv: preflight-04.json della 96, rc zero, boot, note e FDT conformi, sync_action idle. Raggruppare threads per name, policy, nice. Nessuna inferenza sulla priorità I/O né sugli altri thread.",
+    "config.tsv: righe selezionate in .config H3 e System.map. Per ciascun simbolo controllare la riga indicata dalla tabella. Dal tarball estrarre le unità in linux_source. Applicare la ricetta trial 96, inclusi 0008 e 0009 per MD. Per il MAC usare il driver finale della 96. Con arm-linux-objdump -dr su vmlinux ispezionare bio_reset, bio_alloc_clone, blk_rq_merge_ok, su raid1.ko i richiami da raid1_sync_request e raid1_read_request, su marvell-cesa.ko la registrazione della IRQ."
+  ],
+  "attachments": {
+    "adiacenza.tsv": "32e0fcf2a72fe3b362cb9f5b2f74df65d01661d34a8718024f1e312c166b85b1",
+    "config.tsv": "ebbeccc122ea683f9a9439bbd13a4fe35af19374aeb23ea88173a19750a0b476",
+    "gdb.tsv": "5fb20b85ecb81cf118befbb2235a15518b5f74332a35fe81802eec984d40685d",
+    "lettori.tsv": "8e698d3efdabc1defb0a8464e7cb8d6a0a547c3b27899485e9d5c9ce00427bc2",
+    "media.tsv": "c16ee49cefea8e5f2f0c6823dad8166ebfd2bde67c83b3b373adc971074662e1",
+    "ruoli.tsv": "b82f6cc778771ad7115c9e520377bdedc0ffa76db6cb4ec1354fe9d5687f2ac9"
+  }
+}
