@@ -9,6 +9,7 @@ from . import (
     HERE,
     PHY,
     arm,
+    bench,
     check,
     contrast,
     dump,
@@ -37,10 +38,18 @@ def reports(path=DATA):
         sata=sata.report(),
         services=services.report(),
         contrast=changes,
+        comparison=dict(
+            ticks=bench.ticks(read(path / "guest.json"), read(path / "shifted.json")),
+            **{
+                name: bench.summarize(group["raw"])
+                for name, group in read(path / "micro.json").items()
+            },
+        ),
     )
 
 
 def inputs(path):
+    yield "micro", bench.archive(path)
     for i, name in enumerate(("guest", "control", "shifted"), 1):
         yield name, arm.archive(path / f"arm{i}", i)
 

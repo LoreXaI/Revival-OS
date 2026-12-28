@@ -64,3 +64,30 @@ class Campaign(TestCase):
             self.assertEqual(
                 row["completion_ns"] is None, row["first_drop"] is not None
             )
+
+    def test_micro(self):
+        from . import bench
+
+        v = read(DATA / "micro.json")
+        for scenario, n in [("continuous", 75), ("yielding", 52)]:
+            group = v[scenario]
+            self.assertEqual(len(bench.summarize(group["raw"])), n)
+            group["raw"]["host"][0][3] += 1
+            with self.assertRaises(ValueError):
+                bench.summarize(group["raw"])
+
+    def test_tick_compensation(self):
+        from . import bench
+
+        v = bench.ticks(read(DATA / "guest.json"), read(DATA / "shifted.json"))
+        for label, tot, paired in [
+            ("legacy", 69, 40),
+            ("original", 52, 44),
+            ("shifted", 52, 34),
+        ]:
+            self.assertEqual(v[label]["summary"]["all"]["busy"], tot)
+            self.assertEqual(v[label]["summary"]["matched"]["busy"], paired)
+            for pair in v[label]["deltas"]:
+                self.assertGreater(
+                    min(pair[k] for k in ["busy", "process_ns", "wall_ns"]), 0
+                )
