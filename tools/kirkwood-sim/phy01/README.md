@@ -151,3 +151,54 @@ python3 -B -m phy01.native96 check "$MD/phy01-r2-md96-solo-03" \
 Il rapporto separa i delta nelle finestre dai due intervalli senza campioni interni. I settori sono da 512 B. I valori di `sync_speed` in KiB/s sono stime del kernel. La velocità logica è il delta KiB da mdstat diviso per la durata e per 1.024. I due dischi eseguono ciascuno il confronto sullo stesso volume logico. Evitare di sommarli per ricavare banda utile. Le catture ai bordi e le letture di /proc comprendono il lavoro del banco. I tempi delle fasi di ammissione e rientro sono riportati separatamente. La serie contiene un solo check interrotto su richiesta con doppia attestazione finale.
 
 Le durate del blocco SMB isolato e del controllo MD isolato si combinano solo per stimare il tempo richiesto al banco. Con il deposito privato eseguire `python3 -B -m phy01.mixed96 "$LAB/phy-01-r2/physical" "$E" | cmp - "$E/mixed.json"`. Le proiezioni ignorano i costi di transizione e non qualificano una prova simultanea.
+
+### SATA-MV nella 96 e limiti di S5
+
+Da `tools/kirkwood-sim`, solo offline. `DIAG` è il checkout verificato di
+`experimental/phy01-diag` a `08b8e18`. Il percorso privato facoltativo
+`SOLO` è la cartella sigillata di `phy01-r2-md96-solo-03`.
+Il confronto usa il modello temporale della campagna SATA A–E già in
+`docs/evidence/v1.91-rc1/sata-mv/performance/study.py`. Il comando di
+estrazione controlla l’intero turno prima di restituire i soli delta aggregati.
+
+```sh
+E=../../wiki/docs/testing/evidence/phy01/sata-v1
+python3 -B -m phy01.sata96 --extract "$SOLO" | cmp - "$E/deltas.json"
+python3 -B -m phy01.sata96 | cmp - "$E/comparison.json"
+python3 -B -m phy01.test_sata96 "$DIAG/kernel/phy01" | cmp - "$E/witness.json"
+python3 -B -m unittest phy01.test_sata96
+```
+
+Per una futura cattura integra, usare `phy01.crpb.drains(header, rows, ports)`
+sull’uscita di `decode` del riduttore DIAG v1. Accettare solo un contesto
+esterno verificato, letture NCQ, due porte locali univoche, nessun altro host
+attivo, nessuna anomalia libata o perdita. I limiti sul numero di chiamate
+presuppongono il normale percorso IRQ, una visita per porta in ordine crescente.
+Gli intervalli sono tra osservazioni software. Il programma non identifica
+la stessa porzione del mirror né il fronte hardware. Il contenuto di
+`sata96-params.sh` è un frammento di sola lettura per il prossimo inventario
+passivo di B, con `sys` già verificata. Non apre alcuna sessione.
+
+#### Costo della notifica SATA e perturbazione
+
+Da `tools/kirkwood-sim`, con E come sopra, usare i cinque sorgenti Linux
+6.12.119 identificati da `arm.json` in un albero LINUX, GCC ARM 13.3.0
+(variabile CC, toolchain statica del laboratorio), nm e qemu-arm 10.2.1.
+La prova riusa l’estrattore con digest di SATA-MV, senza accessi al banco.
+
+```sh
+python3 -B phy01/sata_cost/measure.py "$LINUX" "$CC" qemu-arm | cmp - "$E/arm.json"
+python3 -B phy01/sata_cost/interpret.py "$E" | cmp - "$E/cost.json"
+python3 -B -m unittest phy01.test_sata_cost
+```
+
+Per ogni profilo si contano i passi fra le etichette `cost_first` inclusa e
+`cost_last` esclusa su due percorsi ARM926 uguali. Il conteggio comprende
+gli slot condizionali e i sostituti RAM delle primitive reali. Versioni o
+allineamenti diversi possono cambiare anche i blocchi di codice visitati.
+`irq_off`, `irq` e `irq_tags` appartengono al prototipo compatto. `events_off`
+ed `events` isolano un esempio di append in RAM con i campi S5.21–23.
+Sono confronti della fixture. Mancano il percorso IRQ generico, il clock
+reale, la sincronizzazione, la coda del completamento, i costi della cache
+e del bus. Nessun formato qui proposto è accettato dal decoder PY01 v1.
+Per i limiti e le prove risolutive vedere la wiki PHY-01, sonde SATA.

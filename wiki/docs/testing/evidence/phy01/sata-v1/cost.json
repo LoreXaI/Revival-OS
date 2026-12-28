@@ -1,0 +1,153 @@
+{
+  "caution": "Independent illustrative timing parameters. No measurement of cycles, PCIe stalls, cache misses, drive, SMB or IRQ cost.",
+  "nominal_cycles_at_1600MHz": 52826,
+  "reference_steps": {
+    "command": 69,
+    "nonempty_handler": 235,
+    "nonempty_port": 173
+  },
+  "schema": "sata96-sensitivity-1",
+  "sensitivity": [
+    {
+      "assumed_cycles_per_step": 1,
+      "average_needed_per_read_if_write_hidden_us": 16.4346,
+      "needed_main_plus_ack_flush_us": 32.8692,
+      "other_saved_us": 0
+    },
+    {
+      "assumed_cycles_per_step": 1,
+      "average_needed_per_read_if_write_hidden_us": 13.9346,
+      "needed_main_plus_ack_flush_us": 27.8692,
+      "other_saved_us": 5
+    },
+    {
+      "assumed_cycles_per_step": 1,
+      "average_needed_per_read_if_write_hidden_us": 11.4346,
+      "needed_main_plus_ack_flush_us": 22.8692,
+      "other_saved_us": 10
+    },
+    {
+      "assumed_cycles_per_step": 4,
+      "average_needed_per_read_if_write_hidden_us": 16.2143,
+      "needed_main_plus_ack_flush_us": 32.4286,
+      "other_saved_us": 0
+    },
+    {
+      "assumed_cycles_per_step": 4,
+      "average_needed_per_read_if_write_hidden_us": 13.7143,
+      "needed_main_plus_ack_flush_us": 27.4286,
+      "other_saved_us": 5
+    },
+    {
+      "assumed_cycles_per_step": 4,
+      "average_needed_per_read_if_write_hidden_us": 11.2143,
+      "needed_main_plus_ack_flush_us": 22.4286,
+      "other_saved_us": 10
+    },
+    {
+      "assumed_cycles_per_step": 10,
+      "average_needed_per_read_if_write_hidden_us": 15.7737,
+      "needed_main_plus_ack_flush_us": 31.5473,
+      "other_saved_us": 0
+    },
+    {
+      "assumed_cycles_per_step": 10,
+      "average_needed_per_read_if_write_hidden_us": 13.2737,
+      "needed_main_plus_ack_flush_us": 26.5473,
+      "other_saved_us": 5
+    },
+    {
+      "assumed_cycles_per_step": 10,
+      "average_needed_per_read_if_write_hidden_us": 10.7737,
+      "needed_main_plus_ack_flush_us": 21.5473,
+      "other_saved_us": 10
+    }
+  ],
+  "service": [
+    {
+      "A": {
+        "longest_block_us": 15,
+        "max_us": 19,
+        "mean_us": 4.1,
+        "p99_us": 6
+      },
+      "B": {
+        "longest_block_us": 25,
+        "max_us": 29,
+        "mean_us": 4.1212,
+        "p99_us": 4
+      },
+      "assumed_rewarm_per_interruption_us": 0,
+      "fixed_us": 5,
+      "gap_us": 25,
+      "job_us": 4,
+      "per_port_and_reply_us": 10,
+      "period_us": 3300,
+      "saved_pp": 0.1515
+    },
+    {
+      "A": {
+        "longest_block_us": 15,
+        "max_us": 530,
+        "mean_us": 504.6773,
+        "p99_us": 530
+      },
+      "B": {
+        "longest_block_us": 25,
+        "max_us": 525,
+        "mean_us": 503.8788,
+        "p99_us": 525
+      },
+      "assumed_rewarm_per_interruption_us": 0,
+      "fixed_us": 5,
+      "gap_us": 25,
+      "job_us": 500,
+      "per_port_and_reply_us": 10,
+      "period_us": 3300,
+      "saved_pp": 0.1515
+    },
+    {
+      "A": {
+        "longest_block_us": 20,
+        "max_us": 24,
+        "mean_us": 4.1636,
+        "p99_us": 11
+      },
+      "B": {
+        "longest_block_us": 30,
+        "max_us": 34,
+        "mean_us": 4.1682,
+        "p99_us": 4
+      },
+      "assumed_rewarm_per_interruption_us": 5,
+      "fixed_us": 5,
+      "gap_us": 25,
+      "job_us": 4,
+      "per_port_and_reply_us": 10,
+      "period_us": 3300,
+      "saved_pp": 0.303
+    },
+    {
+      "A": {
+        "longest_block_us": 20,
+        "max_us": 540,
+        "mean_us": 506.297,
+        "p99_us": 540
+      },
+      "B": {
+        "longest_block_us": 30,
+        "max_us": 530,
+        "mean_us": 504.6773,
+        "p99_us": 530
+      },
+      "assumed_rewarm_per_interruption_us": 5,
+      "fixed_us": 5,
+      "gap_us": 25,
+      "job_us": 500,
+      "per_port_and_reply_us": 10,
+      "period_us": 3300,
+      "saved_pp": 0.303
+    }
+  ],
+  "us_for_1pp_at_half": 33.01607
+}

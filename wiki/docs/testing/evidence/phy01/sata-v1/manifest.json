@@ -1,0 +1,198 @@
+{
+  "attachments": {
+    "arm.json": "f90783280644e96c53c4a904421df8c2fef4663eb2b73a9416b14b4a068f7eae",
+    "comparison.json": "1825bdb6c3744472a5387422d251a1a006db8d916c38d05c8e6d7ed6fbf271ab",
+    "cost.json": "588b12b89c574d9f02cf8deb482900229aae8a2b348ff0e3601cd871a39b1325",
+    "coverage.json": "7b5fa24b5fdade6539c4870f1b8c1441733952344046524b5c89484a95a5aa1a",
+    "deltas.json": "3b88bcd87a1dde25f36d8c9b3eaf1a28f24a7d154cea088347e31957e0839e55",
+    "witness.json": "91acb8893b7d1b3c6f7bbcab13e292dd1f39acab5f4b4ccb1df643d121428016"
+  },
+  "conditions": "TS-419P+, ordinary 96 isolated dedicated RAID1 check solo-03. 47.87 s. Original exposure preserved. No new load.",
+  "limits": "Synthetic timing and IRQ partitions are counterexamples only. Attributes on 96 not yet sampled. No fitting to hardware. ARM mock times neither PCIe transactions nor hardware response production.",
+  "linux": {
+    "path": "drivers/ata/sata_mv.c",
+    "release": "6.12.119",
+    "sha256": "a66456a982c5907c7fb01edac26da8555cdc0bf0c3777ccac7eb7183540f8577"
+  },
+  "method": "6e617046795c67d2855106d51abc57a8c45a60d4",
+  "raw_sha256": {
+    "eth-06/a/napi96/a/obj/.config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "eth-06/b/vendor85/diagnostics85.sh": "00bb73f589eabec00c6a603a57c35326a56ed0981b7aa969c453f2a3e03192fd",
+    "eth-06/b/vendor85/qts-forward/diagnostics85.txt": "ecb09136a1c20c3323de095d44ef4455f456436f3bc376c790ceb9dc9a1fff66",
+    "out/fairness-r3/md-sample.sh": "cac2ae1b5f60c4c5b167c6da0736ad173fb25388a6004542f3025ac780397df6",
+    "phy-01-diag/kit/diag.json": "2fe13b19800af8ee00a8c58ee32520ec727dac1659eaeb833a8e210968250e1a",
+    "phy-01-r2/physical/md96/phy01-r2-md96-solo-03/check.jsonl": "9656db77d91337e39f5c4079f4d065847691871c70ba8fea572f718de72e0dd7",
+    "phy-01-sata/busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+    "phy-01-sata/seal.py": "cfd92062d96b0d0a52bbc7a6b3b91307fa17cd236e3eca1a681b39bbbc09eea4"
+  },
+  "reproduce": [
+    "See tools/kirkwood-sim/phy01/README.md at e673c89, SATA-MV section. ARM mock uses the five source hashes from arm.json with the historical oracle.",
+    "Extract modules from pinned p1 images with debugfs cat. Check readelf -p .modinfo and count R_ARM_CALL phy01_put per symbol with ARM objdump -dr.",
+    "On archived sources run performance/study.py --model and sim/verify.py. See dossier for guest and synthetic boundaries."
+  ],
+  "sources": [
+    {
+      "commit": "6c1c2e0fc43067909ab42b80fb8ad1c34645f76b",
+      "path": "tools/kirkwood-sim/phy01/crpb.py",
+      "sha256": "14065bd7d4c02aa285bfc814453833873e096fd8850e9205964808e25333da2e"
+    },
+    {
+      "commit": "6c1c2e0fc43067909ab42b80fb8ad1c34645f76b",
+      "path": "tools/kirkwood-sim/phy01/sata96.py",
+      "sha256": "d44d60226a5132fcfed2e345ef118acf68994398a79e3a83df3e2462d3ee3b99"
+    },
+    {
+      "commit": "6c1c2e0fc43067909ab42b80fb8ad1c34645f76b",
+      "path": "tools/kirkwood-sim/phy01/test_sata96.py",
+      "sha256": "25672f10690fbd4ac401be8bdeac135728d42057ee1e75386be08644094c7f00"
+    },
+    {
+      "commit": "6c1c2e0fc43067909ab42b80fb8ad1c34645f76b",
+      "path": "tools/kirkwood-sim/phy01/sata96-params.sh",
+      "sha256": "0145daa8ccced7aea71404d6ca4bcef05e989fcf451e583153a07d28e62d69d4"
+    },
+    {
+      "commit": "6c1c2e0fc43067909ab42b80fb8ad1c34645f76b",
+      "path": "tools/kirkwood-sim/phy01/native96.py",
+      "sha256": "5c0fb9f56b90570d599d284678ad2f1eddf449098f922262a993fa67bb0ea1ab"
+    },
+    {
+      "commit": "6c1c2e0fc43067909ab42b80fb8ad1c34645f76b",
+      "path": "tools/kirkwood-sim/phy01/README.md",
+      "sha256": "0159cdd83abfd8c2a28129b6c5bf5d430114eb3dcf1f4e37646d3915ab171f10"
+    },
+    {
+      "commit": "e673c89e35483f020b463caf93003fd1b0f7e9f8",
+      "path": "tools/kirkwood-sim/phy01/sata_cost/measure.py",
+      "sha256": "8620d2c8b58570218ce9c70e53956d2026919e17dc86f9283cf1f98048178ef1"
+    },
+    {
+      "commit": "e673c89e35483f020b463caf93003fd1b0f7e9f8",
+      "path": "tools/kirkwood-sim/phy01/sata_cost/interpret.py",
+      "sha256": "1912da7d27b9e18073960beefe4cef19ea330417e4d08c7bfe19aec9e68bd5ba"
+    },
+    {
+      "commit": "e673c89e35483f020b463caf93003fd1b0f7e9f8",
+      "path": "tools/kirkwood-sim/phy01/sata_cost/fixture.h",
+      "sha256": "551618fce741133053763bacbff9df6fa19f26bceab7c8aa543bbf7ca1f46bd7"
+    },
+    {
+      "commit": "e673c89e35483f020b463caf93003fd1b0f7e9f8",
+      "path": "tools/kirkwood-sim/phy01/sata_cost/window.c",
+      "sha256": "5792a67c67316bf08e06d82d81c268ce75c6795c1a8a3c14da36856835387297"
+    },
+    {
+      "commit": "e673c89e35483f020b463caf93003fd1b0f7e9f8",
+      "path": "tools/kirkwood-sim/phy01/test_sata_cost.py",
+      "sha256": "85a00f905daa9c10296f323515c5f111ac7d01e7ca4353a4f5d7390ec723b764"
+    },
+    {
+      "commit": "e673c89e35483f020b463caf93003fd1b0f7e9f8",
+      "path": "tools/kirkwood-sim/phy01/README.md",
+      "sha256": "0e8be7821ddd754a6a140f8504c94536647c62ac10baa3711fb72d21b45bd02d"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/sim/oracle.c",
+      "sha256": "6b85c963c63e19d8b948a47ef4ffd3a388ce2ff17deb763369c09b0b2235fd02"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/sim/oracle.h",
+      "sha256": "ae3cce9096a4b3f2ce6552b6dbb864227732b69a5da46917ae7fc73365fb105e"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/sim/oracle.py",
+      "sha256": "7c93ffee7bf84d7c24b9c5b192d7aaa4ff2361cb55f5c4b7abc90af41d97299a"
+    },
+    {
+      "commit": "48a762bad7547be4ed66151727b001b01055c417",
+      "path": "wiki/docs/testing/evidence/phy01/resume-v1/solo.json",
+      "sha256": "b8f265fee7103bf78e585ea73bbbc729373098d94e9ab846031d8cd17aaeec11"
+    },
+    {
+      "commit": "48a762bad7547be4ed66151727b001b01055c417",
+      "path": "tools/kirkwood-sim/qk01/eth06/t0/edma/sata-mv-v2.patch",
+      "sha256": "309d131e1412a4d20eb90187b90a7807b08dbaf3f189b0489646ad0991c09a98"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/phy01.c",
+      "sha256": "cccdba789a279f9164d90eeb951a7f72261dab6ea39c45bf616641380800e5f9"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/s5.patch",
+      "sha256": "fc73d6bdc97f848dcd2ce73b04499a272d4a4275f4a3079fca50cd05c81f31b7"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/s5.json",
+      "sha256": "fb913dc1c18dcdc7a56ea47d31aedf9b57b63d0d29671190659d44843674a8a5"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/s67.patch",
+      "sha256": "816e0ca614d16a8c4f7a8c2b9cc17d8c88745aea53c9b900d484ac7cc84406dd"
+    },
+    {
+      "commit": "08b8e18cf59f2822c738546e4022a084b701e5d1",
+      "path": "kernel/phy01/reduce.py",
+      "sha256": "64b0804d58d415b29f77401183de138a5ffcea6075527351b5d16768cbab9f16"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "kernel/experiments/sata-mv/SATA-00-diagnostics.patch",
+      "sha256": "eabb87134c368d674c4105423f72e0c7f23c4acd2716014c269f3279f70fa58d"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "wiki/docs/testing/evidence/sata-mv/r4/inventory.tsv",
+      "sha256": "dcaaa2289e87fcf895a8cbd57d4b153b9f1051183f75739768974f37d57ae139"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/inventory.tsv",
+      "sha256": "7cb062d17c8cbad6335e9c2d3d7896fa253960125c435978dc78872e9f4cd3eb"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/driver-review.md",
+      "sha256": "42cd34ae72d384160baded0e601b6353c76e25c24e8743218c6bc6150854ccf5"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/phase3.md",
+      "sha256": "a44b0cf0ce0493fd211630e402684487e12d3f54dec924886693e13f438b1e95"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/performance/study.py",
+      "sha256": "86b4ad3335625ff615194801a1da5f37e00323de1d7f043a5fbbcd1f02cfcdf1"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/performance/README.md",
+      "sha256": "e53cba393272741f41658986681862bb1ea1ad986c240fd8ebecb27fcf5361bb"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/sim/comparisons.tsv",
+      "sha256": "b710b8e8e82c76a4799d3688d2c2a0d7880c0e44e1c29a259b74ffa8ff7bf89f"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/sim/sensitivity.tsv",
+      "sha256": "124dcae57f5baa2fd8969f5ec265e0267072ca91bb25958667273f3e0e428e6e"
+    },
+    {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "path": "buildroot/full-system/storage-policy/storage-topology.sh",
+      "sha256": "70437b8831879d7c023b4252a6779f4a5fffd4db6a31c77c5784cbe220eb5cea"
+    }
+  ],
+  "topic": "phy01",
+  "units": "reads and grouped storage IRQ increments, microseconds for scenarios, ns for PY01, CPU percentage points, ARM instruction slots, RAM bytes and driver MMIO accesses.",
+  "version": "sata-v1"
+}

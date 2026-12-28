@@ -46,7 +46,7 @@ La qualifica di Revival OS distingue il collaudo sul QNAP TS-419P+, le prove ARM
 
 La [scheda prestazioni](performance.md) raccoglie le misure di rete, storage, applicazioni e diagnosi SMART con le condizioni dei rispettivi banchi.
 
-La [ricerca sul SATA Marvell della r4](sata-mv.md) identifica il controller dei due membri RAID1 e confronta gli interrupt di storage e rete durante il check.
+Il [costo degli interrupt SATA sulla 96](phy01-sonde.md#quanto-si-puo-misurare-sul-7042) distingue il lavoro per ingresso, porta e risposta sul banco ARM simulato. La [ricerca sul SATA Marvell della r4](sata-mv.md) identifica il controller dei due membri RAID1 e confronta gli interrupt di storage e rete durante il check.
 
 | Ambiente | Cosa verifica | Riferimento |
 | --- | --- | --- |

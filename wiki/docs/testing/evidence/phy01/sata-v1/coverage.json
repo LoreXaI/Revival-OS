@@ -1,0 +1,62 @@
+{
+  "config": [
+    "# CONFIG_IRQ_TIME_ACCOUNTING is not set",
+    "# CONFIG_MODULE_UNLOAD is not set",
+    "CONFIG_PCI=y",
+    "# CONFIG_PCI_MSI is not set",
+    "CONFIG_SATA_MV=m"
+  ],
+  "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "diagnostics": [
+    "5.21 counts CRPB observations. 5.22 and 5.23 surround the libata callback per nonempty drain.",
+    "No controller key or interrupt boundaries. 5.4 counts MD completion, not a member pair.",
+    "Only the current software path was inspected. No activation or new physical sample."
+  ],
+  "images": {
+    "forward": "e2868ea4fe4481d5023f97fbc681b2ca8d90426de9650d24596c4bcd3f1872c8",
+    "p1": "9e3f6bfd7f5dfa35168f81ee76fd5cb8217c99cc7bb89273610dbb14cecdd35c",
+    "return_p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+    "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87"
+  },
+  "module_path": "lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/drivers/ata/sata_mv.ko",
+  "modules": {
+    "base": {
+      "calls": {},
+      "parameter_types": {
+        "irq_coalescing_io_count": "int",
+        "irq_coalescing_usecs": "int",
+        "msi": "int"
+      },
+      "sha256": "5602fdb349bd6f4842f71c6f33419deddd190b955d671a4ceda3ed81e7c73b68"
+    },
+    "diag": {
+      "calls": {
+        "mv_process_crpb_entries": 2,
+        "mv_process_crpb_response": 1,
+        "mv_qc_issue": 1,
+        "mv_stop_edma": 2
+      },
+      "parameter_types": {
+        "irq_coalescing_io_count": "int",
+        "irq_coalescing_usecs": "int",
+        "msi": "int"
+      },
+      "sha256": "970c0c1f3d1a7ad0e97b9790d7a93b9b1372a264d3e170b5729c039a6fc9bc15"
+    }
+  },
+  "reference_r4": {
+    "irq_coalescing_io_count": 0,
+    "irq_coalescing_usecs": 0,
+    "msi": 0
+  },
+  "runtime96": {
+    "irq_coalescing_io_count": null,
+    "irq_coalescing_usecs": null,
+    "msi": null
+  },
+  "schema": "phy01-sata-coverage-v1",
+  "turn85": {
+    "active": false,
+    "checked_headers": 6
+  }
+}
