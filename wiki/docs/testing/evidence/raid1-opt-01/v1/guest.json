@@ -1,0 +1,2101 @@
+{
+  "boot": {
+    "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+    "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+    "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+  },
+  "groups": {
+    "functions": [
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "functional",
+        "pins": {
+          "console": "5c45555c787b0fa6629e2974e10d45894e98328e128f85484b89aec6e5b2d61b",
+          "start.json": "0b584139ed7d170ea58dd4b0a3c17f86428d43d4de2d0716efe2322f93d8a2c3"
+        },
+        "runner": "bde971322f73c2825fa38273a5fe8e7cc160b063d4e51bf1bb2113968c91444d",
+        "shell": "2f5089bf37e734817535250650de19e32d8c09fe677cab3b95a95719bf0e1d4d",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "functional",
+        "pins": {
+          "console": "e4b49e023fcccd60da199e9aada98ac7fd6ddfdbbf2a0eb9ace5ddd708b13ece",
+          "start.json": "51cb788e877373832668382f688e6387c6232203eb725c622b8a2d6abb9cf166"
+        },
+        "runner": "bde971322f73c2825fa38273a5fe8e7cc160b063d4e51bf1bb2113968c91444d",
+        "shell": "2f5089bf37e734817535250650de19e32d8c09fe677cab3b95a95719bf0e1d4d",
+        "tag": "BITMAP"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "functional",
+        "pins": {
+          "console": "1b493c5778f0e2a03991004226fbc3fa180c9bb94c248828de7deffdb7a04efb",
+          "start.json": "92299ff596c86be736efee99cd084a3915dfaf1e80b0c54daf733732b350a8c6"
+        },
+        "runner": "bde971322f73c2825fa38273a5fe8e7cc160b063d4e51bf1bb2113968c91444d",
+        "shell": "2f5089bf37e734817535250650de19e32d8c09fe677cab3b95a95719bf0e1d4d",
+        "tag": "C4"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "functional",
+        "pins": {
+          "console": "1129023024811fa14bafa7eab24ad8221d8e51de50b65573b3b5125f1722816a",
+          "start.json": "b726d3f0cef1fa77d44d69bde67e9c95fb8badc201a4cb26bea3f38ce1cdbf10"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "LDMIA"
+      }
+    ],
+    "last": [
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "member": "sdc",
+        "mismatch_sectors": 128,
+        "mode": "fault1",
+        "pins": {
+          "console": "f2c0bac22703c69cbaa7bd8c9dc2e71b2c2144fd9e809ea31725b919e9915538",
+          "start.json": "4443c3976824c3f5e0804d472bc8629d0e8be230e166c1d93db59ea4a4b0b337"
+        },
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "sector": 132864,
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "member": "sdc",
+        "mismatch_sectors": 128,
+        "mode": "fault1",
+        "pins": {
+          "console": "d61b7ddcd5257a487a3ccd7d46648889825d2bfd5041d7156fce0938e568537b",
+          "start.json": "19d3dfaa6ccbc79574ee0ac47c311a29d5b044279a0e8643ff5f2a4a2f00a273"
+        },
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "sector": 132864,
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "BITMAP"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "member": "sdc",
+        "mismatch_sectors": 128,
+        "mode": "fault1",
+        "pins": {
+          "console": "bfff241f2013e81644c2651e794ded9c29f532f9483790d66c7fb10c41ccacd7",
+          "start.json": "d0bcbb9a90398ccc49e2f87e7ddb81cdc0c4183d415bf7245c1f905f9ea6603c"
+        },
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "sector": 132864,
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "C4"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "member": "sdc",
+        "mismatch_sectors": 128,
+        "mode": "fault1",
+        "pins": {
+          "console": "a8862f0bab21b21b177af375ce4a4c8da95ae8b61fb88839ea75f1fb46d470a5",
+          "start.json": "d45ce5d788b17e7c86fe19aebd0a194c7a3448a88f1daeb4bc802ff96fbfd525"
+        },
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "sector": 132864,
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "LDMIA"
+      }
+    ],
+    "left": [
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "member": "sdb",
+        "mismatch_sectors": 768,
+        "mode": "fault0",
+        "pins": {
+          "console": "7269afe52445ab9f7f133e94a58aa0f7f40f3955369a7a85034fd3f629357489",
+          "start.json": "a327da8bd876c76b513a0db41b0c5cde912d9f4ff985bc8d1055bd0b5f4750a6"
+        },
+        "runner": "7ac0e6b0e33db286f0d7c63af22bd6d8b6af5e48f7046d621717c633c14029cb",
+        "sector": 34816,
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "member": "sdb",
+        "mismatch_sectors": 768,
+        "mode": "fault0",
+        "pins": {
+          "console": "bc1307cd2405d7a578de14b7a162ff28ee7946bfe9c9efd11e466043662aeeb1",
+          "start.json": "7a71831ef0705cb4dbab194879d6f99603aef6d26c43e971538a6fac269fd26a"
+        },
+        "runner": "7ac0e6b0e33db286f0d7c63af22bd6d8b6af5e48f7046d621717c633c14029cb",
+        "sector": 34816,
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "BITMAP"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "member": "sdb",
+        "mismatch_sectors": 768,
+        "mode": "fault0",
+        "pins": {
+          "console": "6010d8e4c0803789308d7267fa97218b633621e2184a58291fdff17ca167708d",
+          "start.json": "634585d91487d2ded3ab67caa80c56b093712f45d1405873ef98956711045851"
+        },
+        "runner": "7ac0e6b0e33db286f0d7c63af22bd6d8b6af5e48f7046d621717c633c14029cb",
+        "sector": 34816,
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "C4"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "member": "sdb",
+        "mismatch_sectors": 768,
+        "mode": "fault0",
+        "pins": {
+          "console": "89c321dac77b3fad2b0a84c74476dc58afbc782e7bb5e9dde45178d430ce87cf",
+          "start.json": "a644c1c3dae7f330ec2474f412909da8b2394004da12106fefcb7c24a2ceb255"
+        },
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "sector": 34816,
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "LDMIA"
+      }
+    ],
+    "multi": [
+      {
+        "case": [
+          "raid1",
+          3,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "2d15565959d7704c2cbf1af4346ad05011f4a529322c361adf9286414e936c64",
+          "start.json": "b743d5891974b50bcc22062ace2e1bc3263895882e085ba294c3ee8e1bc3864d"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "C4"
+      },
+      {
+        "case": [
+          "raid1",
+          4,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "cb96517b93a8c01745c319fc57be4c43da200d0893432e43c2f9a0af5ff8d3d6",
+          "start.json": "737462058f2630d819ab27b405a844f34846b4543834ac09189ef07dceb9f0a6"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "C4"
+      },
+      {
+        "case": [
+          "raid1",
+          3,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "a47dd53f0fce02fc6a3d2c26365f60ca79ac5de7763fbb8b436b3dfd53cc291d",
+          "start.json": "d738bb50a61a584421ea0bfa96f39b9c982d2da51f36f1772dfe55d22ebf76b0"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "LDMIA"
+      },
+      {
+        "case": [
+          "raid1",
+          4,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "c65aea8d78ea334c45b14ee02afb5cacc984acc7c3478f2b3e2fd5f9848edbf7",
+          "start.json": "86ec3a299769cb377e317c1949213eeb7f370db13fb7318855dc0163bf3fecc4"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "LDMIA"
+      }
+    ],
+    "observation": [
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "diag",
+        "pins": {
+          "console": "1ed90c89767cd5747194128055daa4705aecbb476f666677572ecb79cc79e56a",
+          "start.json": "78977b797ad5e4be8431463c6a4311fd8cf4ea01dbea43ad94b2bf9c49838d53"
+        },
+        "rc01": [
+          {
+            "elapsed_ms_per_mib": 0.020145454545454546,
+            "mode": "bracket",
+            "sha256": "fc73ff010d8499a9e32123414d7d3364d085ee7feb74d7d6838929aef82b65c1",
+            "totals": {
+              "blocks": 220,
+              "elapsed_ns": 277000,
+              "ge_1ms": 0,
+              "logical_bytes": 14417920,
+              "pages": 3520,
+              "partial": 0,
+              "switched": 0
+            }
+          },
+          {
+            "elapsed_ms_per_mib": 5.816311688311688,
+            "mode": "comparison",
+            "sha256": "759d9028f9c7e9972ec30300578eceaf42ede04392377328f8acbde056756e30",
+            "totals": {
+              "blocks": 231,
+              "elapsed_ns": 83973000,
+              "ge_1ms": 0,
+              "logical_bytes": 15138816,
+              "pages": 3696,
+              "partial": 0,
+              "switched": 0
+            }
+          }
+        ],
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "DIAG"
+      }
+    ],
+    "orders": [
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "metrics": {
+          "free": {
+            "busy_pct": 97.29729729729729,
+            "cpu": [
+              0,
+              0,
+              72,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 11.260997067448681,
+            "edge_ms": 738.7,
+            "logical_MiB_s": 86.9676694500855,
+            "ms": 735.187,
+            "operations": [
+              385,
+              385
+            ],
+            "polls": 36,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 72
+          },
+          "limited": {
+            "busy_pct": 20.552147239263803,
+            "cpu": [
+              0,
+              0,
+              67,
+              259,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 10.478983382209188,
+            "edge_ms": 3259.472,
+            "logical_MiB_s": 19.626691502329418,
+            "ms": 3257.681,
+            "operations": [
+              359,
+              359
+            ],
+            "polls": 162,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 67
+          },
+          "mixed": {
+            "busy_pct": 95.18072289156626,
+            "cpu": [
+              4,
+              0,
+              75,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 12.355816226783968,
+            "edge_ms": 826.272,
+            "logical_MiB_s": 77.54116731064492,
+            "ms": 824.562,
+            "operations": [
+              435,
+              403
+            ],
+            "overlap": 64,
+            "polls": 31,
+            "reader_max_ms": 10.079,
+            "reader_ms": 210.126,
+            "reader_p95_ms": 4.996,
+            "sectors": [
+              143232,
+              135040
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 79
+          },
+          "repair": {
+            "busy_pct": 90.9090909090909,
+            "cpu": [
+              0,
+              0,
+              70,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 10.948191593352883,
+            "edge_ms": 768.601,
+            "logical_MiB_s": 83.38060679564171,
+            "ms": 766.815,
+            "operations": [
+              411,
+              411
+            ],
+            "polls": 37,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 70
+          }
+        },
+        "mode": "perf",
+        "pins": {
+          "console": "49da541d3a92814b7d05e72ba72eae96d1cabb5db66595ccff2a635fb6f4b237",
+          "start.json": "b1c6a22cdb6f4aac7552ea903fb359e39e4804bb9e13a65770bb670014a08881"
+        },
+        "runner": "990e28cf2f6234853642b666de7cf85dba3254a03164df9b01373885311a7d6c",
+        "shell": "b057848288582a33d33c0f73c8dd326760255a8b0fde1a6b718be475c704bd33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "metrics": {
+          "free": {
+            "busy_pct": 94.87179487179488,
+            "cpu": [
+              0,
+              0,
+              37,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 5.786901270772239,
+            "edge_ms": 387.718,
+            "logical_MiB_s": 166.5082424021459,
+            "ms": 383.99,
+            "operations": [
+              266,
+              266
+            ],
+            "polls": 19,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 37
+          },
+          "limited": {
+            "busy_pct": 9.037900874635568,
+            "cpu": [
+              0,
+              0,
+              31,
+              312,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 4.848484848484849,
+            "edge_ms": 3429.975,
+            "logical_MiB_s": 18.649799712453998,
+            "ms": 3428.321,
+            "operations": [
+              247,
+              247
+            ],
+            "polls": 171,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 31
+          },
+          "mixed": {
+            "busy_pct": 94.11764705882354,
+            "cpu": [
+              6,
+              0,
+              42,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 7.507331378299121,
+            "edge_ms": 508.422,
+            "logical_MiB_s": 126.21751163718055,
+            "ms": 506.566,
+            "operations": [
+              350,
+              286
+            ],
+            "overlap": 64,
+            "polls": 15,
+            "reader_max_ms": 13.735,
+            "reader_ms": 208.949,
+            "reader_p95_ms": 7.135,
+            "sectors": [
+              147328,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 48
+          },
+          "repair": {
+            "busy_pct": 93.15068493150685,
+            "cpu": [
+              0,
+              0,
+              68,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 10.635386119257086,
+            "edge_ms": 726.927,
+            "logical_MiB_s": 88.18284380792656,
+            "ms": 725.056,
+            "operations": [
+              398,
+              398
+            ],
+            "polls": 36,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 68
+          }
+        },
+        "mode": "perf",
+        "pins": {
+          "console": "5ba3e3e0e797eabab3657b2665c30ae1710831c75a3a745af93b3476f01c02ee",
+          "start.json": "845c9ecd0b03466c31699c4388f03d58a021641af45074e75b55b93a082a7058"
+        },
+        "runner": "990e28cf2f6234853642b666de7cf85dba3254a03164df9b01373885311a7d6c",
+        "shell": "b057848288582a33d33c0f73c8dd326760255a8b0fde1a6b718be475c704bd33",
+        "tag": "BITMAP"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "metrics": {
+          "free": {
+            "busy_pct": 80.0,
+            "cpu": [
+              0,
+              0,
+              28,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 4.379276637341153,
+            "edge_ms": 349.835,
+            "logical_MiB_s": 184.62771256551306,
+            "ms": 346.305,
+            "operations": [
+              292,
+              292
+            ],
+            "polls": 17,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 28
+          },
+          "limited": {
+            "busy_pct": 8.6053412462908,
+            "cpu": [
+              0,
+              0,
+              29,
+              308,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 4.535679374389052,
+            "edge_ms": 3368.615,
+            "logical_MiB_s": 18.992474301678467,
+            "ms": 3366.465,
+            "operations": [
+              242,
+              242
+            ],
+            "polls": 168,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 29
+          },
+          "mixed": {
+            "busy_pct": 83.72093023255815,
+            "cpu": [
+              4,
+              0,
+              32,
+              6,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 5.6304985337243405,
+            "edge_ms": 427.542,
+            "logical_MiB_s": 150.17298518645524,
+            "ms": 425.759,
+            "operations": [
+              304,
+              240
+            ],
+            "overlap": 64,
+            "polls": 11,
+            "reader_max_ms": 9.949,
+            "reader_ms": 209.711,
+            "reader_p95_ms": 5.674,
+            "sectors": [
+              147328,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 36
+          },
+          "repair": {
+            "busy_pct": 93.67088607594937,
+            "cpu": [
+              0,
+              0,
+              74,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 11.573802541544477,
+            "edge_ms": 787.821,
+            "logical_MiB_s": 81.40393539885541,
+            "ms": 785.435,
+            "operations": [
+              398,
+              398
+            ],
+            "polls": 39,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 74
+          }
+        },
+        "mode": "perf",
+        "pins": {
+          "console": "0a08085e30d9348a28af929e313217aa83aa9cb7888eb962f23ba42fc21b9096",
+          "start.json": "6d7102afc93758462cf0f4b32c06248d9dfcb4b97397f3a4402d608ad39f482d"
+        },
+        "runner": "990e28cf2f6234853642b666de7cf85dba3254a03164df9b01373885311a7d6c",
+        "shell": "b057848288582a33d33c0f73c8dd326760255a8b0fde1a6b718be475c704bd33",
+        "tag": "C4"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "metrics": {
+          "free": {
+            "busy_pct": 86.48648648648648,
+            "cpu": [
+              0,
+              0,
+              32,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 5.004887585532747,
+            "edge_ms": 370.074,
+            "logical_MiB_s": 174.5000054584557,
+            "ms": 366.404,
+            "operations": [
+              324,
+              324
+            ],
+            "polls": 18,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 32
+          },
+          "limited": {
+            "busy_pct": 8.79765395894428,
+            "cpu": [
+              0,
+              0,
+              30,
+              311,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 4.69208211143695,
+            "edge_ms": 3407.713,
+            "logical_MiB_s": 18.772631756349078,
+            "ms": 3405.889,
+            "operations": [
+              265,
+              265
+            ],
+            "polls": 170,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 30
+          },
+          "mixed": {
+            "busy_pct": 84.44444444444444,
+            "cpu": [
+              7,
+              0,
+              31,
+              6,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 5.943304007820137,
+            "edge_ms": 444.523,
+            "logical_MiB_s": 144.4278792396571,
+            "ms": 442.695,
+            "operations": [
+              313,
+              249
+            ],
+            "overlap": 64,
+            "polls": 10,
+            "reader_max_ms": 9.274,
+            "reader_ms": 243.111,
+            "reader_p95_ms": 7.567,
+            "sectors": [
+              147328,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 38
+          },
+          "repair": {
+            "busy_pct": 93.24324324324324,
+            "cpu": [
+              0,
+              0,
+              69,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 10.791788856304985,
+            "edge_ms": 736.735,
+            "logical_MiB_s": 87.04450961012228,
+            "ms": 734.538,
+            "operations": [
+              395,
+              395
+            ],
+            "polls": 36,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 69
+          }
+        },
+        "mode": "perf",
+        "pins": {
+          "console": "48098bee01279d8d3ade42299e8b19e7ac70673d677f70e91416bde00af5f002",
+          "start.json": "8d6537bb37034e3e6c035422ad7e32e60d9a33954fc9338f2a8649ae0452299b"
+        },
+        "runner": "bde971322f73c2825fa38273a5fe8e7cc160b063d4e51bf1bb2113968c91444d",
+        "shell": "2f5089bf37e734817535250650de19e32d8c09fe677cab3b95a95719bf0e1d4d",
+        "tag": "LDMIA"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "metrics": {
+          "free": {
+            "busy_pct": 90.625,
+            "cpu": [
+              1,
+              0,
+              28,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 4.535679374389052,
+            "edge_ms": 314.58,
+            "logical_MiB_s": 206.67735543494774,
+            "ms": 309.359,
+            "operations": [
+              258,
+              258
+            ],
+            "polls": 15,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 29
+          },
+          "limited": {
+            "busy_pct": 8.55457227138643,
+            "cpu": [
+              0,
+              0,
+              29,
+              310,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 4.535679374389052,
+            "edge_ms": 3381.052,
+            "logical_MiB_s": 18.922085547507123,
+            "ms": 3378.988,
+            "operations": [
+              241,
+              241
+            ],
+            "polls": 169,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 29
+          },
+          "mixed": {
+            "busy_pct": 88.88888888888889,
+            "cpu": [
+              6,
+              0,
+              34,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 6.256109481915933,
+            "edge_ms": 447.529,
+            "logical_MiB_s": 143.48663260016292,
+            "ms": 445.599,
+            "operations": [
+              318,
+              254
+            ],
+            "overlap": 64,
+            "polls": 11,
+            "reader_max_ms": 9.508,
+            "reader_ms": 228.156,
+            "reader_p95_ms": 6.536,
+            "sectors": [
+              147328,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 40
+          },
+          "repair": {
+            "busy_pct": 91.17647058823529,
+            "cpu": [
+              0,
+              0,
+              62,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 9.696969696969697,
+            "edge_ms": 677.576,
+            "logical_MiB_s": 94.61079173417974,
+            "ms": 675.795,
+            "operations": [
+              391,
+              391
+            ],
+            "polls": 33,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 62
+          }
+        },
+        "mode": "perf",
+        "pins": {
+          "console": "ea8885d07a58bfc876e72c3d795ffd6c62eba1b99a55cf2f3a4ee7aca4ab3803",
+          "start.json": "8d6537bb37034e3e6c035422ad7e32e60d9a33954fc9338f2a8649ae0452299b"
+        },
+        "runner": "bde971322f73c2825fa38273a5fe8e7cc160b063d4e51bf1bb2113968c91444d",
+        "shell": "2f5089bf37e734817535250650de19e32d8c09fe677cab3b95a95719bf0e1d4d",
+        "tag": "LDMIA"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "metrics": {
+          "free": {
+            "busy_pct": 87.87878787878788,
+            "cpu": [
+              0,
+              0,
+              29,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 4.535679374389052,
+            "edge_ms": 324.928,
+            "logical_MiB_s": 198.94982497082847,
+            "ms": 321.375,
+            "operations": [
+              253,
+              253
+            ],
+            "polls": 16,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 29
+          },
+          "limited": {
+            "busy_pct": 8.011869436201781,
+            "cpu": [
+              0,
+              0,
+              27,
+              310,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 4.222873900293255,
+            "edge_ms": 3368.144,
+            "logical_MiB_s": 18.993518067421604,
+            "ms": 3366.28,
+            "operations": [
+              230,
+              230
+            ],
+            "polls": 168,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 27
+          },
+          "mixed": {
+            "busy_pct": 92.85714285714286,
+            "cpu": [
+              6,
+              0,
+              33,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 6.099706744868035,
+            "edge_ms": 418.376,
+            "logical_MiB_s": 153.53610304658852,
+            "ms": 416.433,
+            "operations": [
+              302,
+              238
+            ],
+            "overlap": 64,
+            "polls": 10,
+            "reader_max_ms": 12.163,
+            "reader_ms": 222.683,
+            "reader_p95_ms": 6.601,
+            "sectors": [
+              147328,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 39
+          },
+          "repair": {
+            "busy_pct": 90.66666666666667,
+            "cpu": [
+              0,
+              0,
+              68,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 10.635386119257086,
+            "edge_ms": 748.161,
+            "logical_MiB_s": 85.677588283929,
+            "ms": 746.257,
+            "operations": [
+              358,
+              358
+            ],
+            "polls": 37,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 68
+          }
+        },
+        "mode": "perf",
+        "pins": {
+          "console": "e518beaea5394e6f5170a0ff50d6c8ff539f88559948ee25b73e388357643fc6",
+          "start.json": "fb0e31fe8d5e05ba730e2caa62995fd187ebcb95be2ded2ce4efd53d77a02e52"
+        },
+        "runner": "bde971322f73c2825fa38273a5fe8e7cc160b063d4e51bf1bb2113968c91444d",
+        "shell": "2f5089bf37e734817535250650de19e32d8c09fe677cab3b95a95719bf0e1d4d",
+        "tag": "C4"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "metrics": {
+          "free": {
+            "busy_pct": 88.37209302325581,
+            "cpu": [
+              0,
+              0,
+              38,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 5.943304007820137,
+            "edge_ms": 427.928,
+            "logical_MiB_s": 150.72134084533604,
+            "ms": 424.21,
+            "operations": [
+              324,
+              324
+            ],
+            "polls": 21,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 38
+          },
+          "limited": {
+            "busy_pct": 11.781609195402298,
+            "cpu": [
+              0,
+              0,
+              41,
+              307,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 6.4125122189638315,
+            "edge_ms": 3479.167,
+            "logical_MiB_s": 18.386624228732337,
+            "ms": 3477.392,
+            "operations": [
+              274,
+              274
+            ],
+            "polls": 174,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 41
+          },
+          "mixed": {
+            "busy_pct": 92.45283018867924,
+            "cpu": [
+              5,
+              0,
+              44,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 7.663734115347019,
+            "edge_ms": 528.226,
+            "logical_MiB_s": 121.71430855802691,
+            "ms": 525.308,
+            "operations": [
+              295,
+              263
+            ],
+            "overlap": 64,
+            "polls": 15,
+            "reader_max_ms": 8.642,
+            "reader_ms": 225.058,
+            "reader_p95_ms": 6.097,
+            "sectors": [
+              143232,
+              135040
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 49
+          },
+          "repair": {
+            "busy_pct": 84.21052631578948,
+            "cpu": [
+              0,
+              0,
+              64,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 10.009775171065494,
+            "edge_ms": 756.848,
+            "logical_MiB_s": 84.75851363228426,
+            "ms": 754.349,
+            "operations": [
+              346,
+              346
+            ],
+            "polls": 37,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 64
+          }
+        },
+        "mode": "perf",
+        "pins": {
+          "console": "c0a26426595cd66eaa2ce0862aa2a590feccfaf49463f71ab0f7bbdf5d580578",
+          "start.json": "a9c28618f575c4ef48c1e310ff94a3e013de9d5f8fce2cfc588db826395c228c"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "BITMAP"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "metrics": {
+          "free": {
+            "busy_pct": 97.36842105263158,
+            "cpu": [
+              0,
+              0,
+              74,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 11.573802541544477,
+            "edge_ms": 756.35,
+            "logical_MiB_s": 84.9233282639447,
+            "ms": 752.885,
+            "operations": [
+              407,
+              407
+            ],
+            "polls": 37,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 74
+          },
+          "limited": {
+            "busy_pct": 20.121951219512194,
+            "cpu": [
+              0,
+              0,
+              66,
+              262,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 10.32258064516129,
+            "edge_ms": 3279.341,
+            "logical_MiB_s": 19.508443666327274,
+            "ms": 3277.427,
+            "operations": [
+              324,
+              324
+            ],
+            "polls": 162,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 66
+          },
+          "mixed": {
+            "busy_pct": 96.3855421686747,
+            "cpu": [
+              4,
+              0,
+              76,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 12.512218963831867,
+            "edge_ms": 829.428,
+            "logical_MiB_s": 77.24308481849461,
+            "ms": 827.744,
+            "operations": [
+              377,
+              345
+            ],
+            "overlap": 64,
+            "polls": 30,
+            "reader_max_ms": 20.6,
+            "reader_ms": 221.014,
+            "reader_p95_ms": 5.646,
+            "sectors": [
+              143232,
+              135040
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 80
+          },
+          "repair": {
+            "busy_pct": 92.3076923076923,
+            "cpu": [
+              0,
+              0,
+              72,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cpu_ms_MiB": 11.260997067448681,
+            "edge_ms": 778.826,
+            "logical_MiB_s": 82.3094668599397,
+            "ms": 776.794,
+            "operations": [
+              364,
+              364
+            ],
+            "polls": 39,
+            "sectors": [
+              130944,
+              130944
+            ],
+            "sectors_written": [
+              17,
+              17
+            ],
+            "ticks": 72
+          }
+        },
+        "mode": "perf",
+        "pins": {
+          "console": "a7d908ee62a5b88716e1b2e212a295d81dbf4eb7f8eba6536c29e9910014ca97",
+          "start.json": "32302690431488ad5b7f133896b82013b950dbd61038d7017d2a6f4f1385d043"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      }
+    ],
+    "svc2": [
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "services",
+        "pins": {
+          "console": "68317583973f89198e7a93c196209be2aa296ca2c8f6f7919093ba8d1eaf2532",
+          "start.json": "61d06e781a47389e50fe0872e22ef0915aad66bab880e4e091af4494ef504ba6"
+        },
+        "runner": "c2e91c17467e14b2884eb3b8b5bc07b42a8466c67ddbb4432584a5004a57bcf0",
+        "service_sectors": [
+          0,
+          32768,
+          0,
+          8192
+        ],
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "services",
+        "pins": {
+          "console": "08402fc865c7544824c9e5306c2d09b3f22eb040f2da2b650c53640aed45bb51",
+          "start.json": "cff95bf5e2dda4becf854c2338266474a0b8694fbce1bde38cd86a6488ce2b0f"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "service_sectors": [
+          8192,
+          32768,
+          8192,
+          8192
+        ],
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "BITMAP"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "services",
+        "pins": {
+          "console": "e37386b6da90da3583870f0707f2b7763123bd5bc116f513c178a53fac7d7869",
+          "start.json": "ef8b2155e8f72fa9273958803617285120cab061482fdee9e8741cda19ff77d1"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "service_sectors": [
+          8192,
+          32768,
+          8192,
+          8192
+        ],
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "C4"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "services",
+        "pins": {
+          "console": "b1064222d62945ebda6a31bca786dfcd6169c376097b9956bbce4d87d9a7fa05",
+          "start.json": "da66ba50456af826e2f162787a6d1f2a4cb0f248eeaa2c02793e96f6709a28cd"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "service_sectors": [
+          8192,
+          32768,
+          0,
+          8192
+        ],
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "LDMIA"
+      }
+    ],
+    "twelve": [
+      {
+        "case": [
+          "single",
+          1,
+          "-"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "a40a6f60cc386970e4cb1696629e1f3926c5813fcf4bbe5d00797e78c37225ba",
+          "start.json": "532ad635dd8afea1c0fca3bafc5b593e084b8bfcf0fe8b7cc10412957bff971a"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "bcba963c99225ac06aa4d4db39f6a4315b9fcf13346cebfc78ff225a10b86ce6",
+          "start.json": "767f8444d1d77079652109a315147aca4db628294ebfc37ba1c1ffa4e7326c0c"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid0",
+          2,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "eec9d5cee593df0fe29aa088d44bd49bffd2dbd65e4d0e86e6b7425bfe432e98",
+          "start.json": "4aba028f890bd75e6ddcde61eff95181f5faab5f35654d98078bb412fb971a4d"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid0",
+          3,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "3f158011f496df3fb4f7329a9466e99244698e4b69d1f1928e607c263e67e20d",
+          "start.json": "acd66de470b65233a0acd8fc8cd84e92d0c7f5cd7cabefc2a56ba81d4f34cf1b"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid0",
+          4,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "4d958796d7dceed7f600a759ef341c8110bad0c478bd471fb45d2de8ec3ca2b8",
+          "start.json": "2933beb02ef07225651e5983da9967f4bc4523b4d3c363cf3ba2836818b9f4a7"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "be17e50bd03bd2d18d2afc7d7921c83b1f371d5729c801b1f3bc677f5c7d2cec",
+          "start.json": "aa3fc9441b509d7cf1943d5d5e99a9f7c1be384d14a9d9452e5f139e6b5313d7"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          3,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "5c300dc3962a318f824878546b522eef1a139c5399c7032c5be77fcc74a1540a",
+          "start.json": "8ccb1eb524f40c1494928a3483c61258dc2857af4057e27654b21d9d2dc8ee2f"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          4,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "a25642f6a93fe12ec905f17cfa68a62bb19ca865bd6f7005de0ab31bfa66f4b7",
+          "start.json": "53a248565ab704961dedcc8c7d608e53199129429ba67f067bc8d307f94f59a9"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid10",
+          4,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "9ac285b878de5d90478952abf954a1bd435eade430af37e0c728cb81611fccf4",
+          "start.json": "1e9532fa2bbdc9e70b4b34d0fe05148234658610357c8a6a5baccb8e3038e3b2"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid5",
+          3,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "feb66cd22f92e715f4f9e606cdf5c762e64e80e9b0dea7f2886a654a5b5455fc",
+          "start.json": "bf4a4b5b8be3a7bfddf8da8dfb15a52ce649633c0b968fc04ce65239a211b354"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid5",
+          4,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "8c19f949eef25710bbc0f6dce61b3dbce20b0c1c3249b006c8e918ba1a7e5998",
+          "start.json": "3599027063f841b95649592a4ec8502e54760c073a57ef9487a1d887dcb1f411"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid6",
+          4,
+          "1.2"
+        ],
+        "mode": "compat",
+        "pins": {
+          "console": "09d9acdb96c77df5eec6543db602435cb538d40f0ee85d868ca6a4f0f94cceac",
+          "start.json": "7d2f52e3d32c0342df1a5c9739389397dfac5766b4477755e58477ac6faf3a77"
+        },
+        "runner": "626f12206b42e5e96bf64135c6057a68c41ff388128939e02d3ff805fcf77925",
+        "shell": "4a89fae7cf7eb72dbf522e6bfcf9327e01125bacca58d322a5631436a61e4f33",
+        "tag": "REF"
+      }
+    ],
+    "writes": [
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "writer",
+        "pins": {
+          "console": "caa65c49ce1b8fa12771cddbaba3744ac2afc3e887a7abc0d1d290227726eaaa",
+          "start.json": "95b09658d3ef6c15fe2512dddcf46cd96f080dd0094f22eda43eafe442292d0d"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "REF"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "writer",
+        "pins": {
+          "console": "8d7672256270a92e15602a1021b1628a0726a046a489b8727d2290e506b15b58",
+          "start.json": "c24afe37061ef164399ba1f27490b2d24179d9d6955acfbab78428b051d891fa"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "BITMAP"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "writer",
+        "pins": {
+          "console": "6d1856ed07555070fe58fa41f09bd3657c096bb107abf27e924ab1744e9d1815",
+          "start.json": "73a7ef0e302449bd174514a101f2d02b38c8166abd07849e3e62eb7f94f85d2b"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "C4"
+      },
+      {
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "mode": "writer",
+        "pins": {
+          "console": "f2dd2844bdb877f3affb6db3e124c3699a0df9add27509e0018398a1110bd6b8",
+          "start.json": "72f75f7a94adaa36bc062b4c2b5f0ccf1776c3f06ff41659328778bf2532866c"
+        },
+        "runner": "7fcefc07ace68dda971d84192f558af0a034c8799c90e04bc53a26e02fd17bbd",
+        "shell": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "tag": "LDMIA"
+      }
+    ]
+  },
+  "modules": {
+    "BITMAP.ko": "c34afd9e19a5fce4e77c5ce21ffe64e2e4e8a475c7e7da45b2fd38f2c13e708b",
+    "BITMAP.note": "1da01a9b2d2e4bf06eb534ceeef43b1d9418597510e46483ff838851aafe9a13",
+    "C4.ko": "214a9fb035612f5ea139c398b52bbbe3e93f7e790179bd70514a17d455a24123",
+    "C4.note": "6d0cf586fbf8109d3917da6acd39f826fe1dae224abe16a226d4119cfe1d5065",
+    "DIAG.ko": "dafeb314b2297928bdf34e92fb5ecbe368fa8a6a5d075d688c918c25b49b28da",
+    "DIAG.note": "427f6c0c3d93718a2bcbfa36d779dad00c5fdf1727c5295542cf3275ac546670",
+    "LDMIA.ko": "900ee5bf4798758fddcbc9940f2f65df163b65b47be155c0f14e359d6ebce7f6",
+    "LDMIA.note": "fceed092793c3b9c9d9db0672ff10b0a3087b8c74261f29b1c2b3063f5a8507b",
+    "REF.ko": "80152a2a11efe3d8533e129d53fa7cc530615572b16331b442b06cfe0fab04f8",
+    "REF.note": "a81501427d8c52197f274d0440cd12cef1232690c2870289f4a8bbfa6840f108"
+  },
+  "pairs": [
+    {
+      "cpu_saved_pct": 48.611111111111114,
+      "order": 1,
+      "phase": "free",
+      "speed_delta_pct": 91.45993385244407,
+      "tag": "BITMAP",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 2.857142857142858,
+      "order": 1,
+      "phase": "repair",
+      "speed_delta_pct": 5.759417203636685,
+      "tag": "BITMAP",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 53.73134328358209,
+      "order": 1,
+      "phase": "limited",
+      "speed_delta_pct": -4.977363554929659,
+      "tag": "BITMAP",
+      "within5": true
+    },
+    {
+      "cpu_saved_pct": 39.24050632911392,
+      "order": 1,
+      "phase": "mixed",
+      "reader_delta_pct": -0.5601401064123435,
+      "speed_delta_pct": 62.77484079073605,
+      "tag": "BITMAP",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 61.111111111111114,
+      "order": 1,
+      "phase": "free",
+      "speed_delta_pct": 112.29465355683574,
+      "tag": "C4",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": -5.714285714285716,
+      "order": 1,
+      "phase": "repair",
+      "speed_delta_pct": -2.3706608439909127,
+      "tag": "C4",
+      "within5": true
+    },
+    {
+      "cpu_saved_pct": 56.71641791044777,
+      "order": 1,
+      "phase": "limited",
+      "speed_delta_pct": -3.2314014849404327,
+      "tag": "C4",
+      "within5": true
+    },
+    {
+      "cpu_saved_pct": 54.43037974683544,
+      "order": 1,
+      "phase": "mixed",
+      "reader_delta_pct": -0.19750054729067434,
+      "speed_delta_pct": 93.66871868827201,
+      "tag": "C4",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 55.55555555555556,
+      "order": 1,
+      "phase": "free",
+      "speed_delta_pct": 100.64928330476741,
+      "tag": "LDMIA",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 1.4285714285714235,
+      "order": 1,
+      "phase": "repair",
+      "speed_delta_pct": 4.39419063411286,
+      "tag": "LDMIA",
+      "within5": true
+    },
+    {
+      "cpu_saved_pct": 55.223880597014926,
+      "order": 1,
+      "phase": "limited",
+      "speed_delta_pct": -4.351521731917862,
+      "tag": "LDMIA",
+      "within5": true
+    },
+    {
+      "cpu_saved_pct": 51.89873417721519,
+      "order": 1,
+      "phase": "mixed",
+      "reader_delta_pct": 15.697724222609288,
+      "speed_delta_pct": 86.25961440721039,
+      "tag": "LDMIA",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 48.64864864864865,
+      "order": 2,
+      "phase": "free",
+      "speed_delta_pct": 77.47931449046463,
+      "tag": "BITMAP",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 11.111111111111116,
+      "order": 2,
+      "phase": "repair",
+      "speed_delta_pct": 2.9754132371090813,
+      "tag": "BITMAP",
+      "within5": true
+    },
+    {
+      "cpu_saved_pct": 37.878787878787875,
+      "order": 2,
+      "phase": "limited",
+      "speed_delta_pct": -5.750430207465818,
+      "tag": "BITMAP",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 38.74999999999999,
+      "order": 2,
+      "phase": "mixed",
+      "reader_delta_pct": 1.8297483417339944,
+      "speed_delta_pct": 57.57308093537505,
+      "tag": "BITMAP",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 60.810810810810814,
+      "order": 2,
+      "phase": "free",
+      "speed_delta_pct": 134.2699338778685,
+      "tag": "C4",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 5.555555555555558,
+      "order": 2,
+      "phase": "repair",
+      "speed_delta_pct": 4.092021917382338,
+      "tag": "C4",
+      "within5": true
+    },
+    {
+      "cpu_saved_pct": 59.09090909090908,
+      "order": 2,
+      "phase": "limited",
+      "speed_delta_pct": -2.6395011704314575,
+      "tag": "C4",
+      "within5": true
+    },
+    {
+      "cpu_saved_pct": 51.24999999999999,
+      "order": 2,
+      "phase": "mixed",
+      "reader_delta_pct": 0.7551557819866606,
+      "speed_delta_pct": 98.77003023295462,
+      "tag": "C4",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 60.810810810810814,
+      "order": 2,
+      "phase": "free",
+      "speed_delta_pct": 143.36935405144183,
+      "tag": "LDMIA",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 13.888888888888884,
+      "order": 2,
+      "phase": "repair",
+      "speed_delta_pct": 14.94521267544151,
+      "tag": "LDMIA",
+      "within5": false
+    },
+    {
+      "cpu_saved_pct": 56.060606060606055,
+      "order": 2,
+      "phase": "limited",
+      "speed_delta_pct": -3.0056632340807354,
+      "tag": "LDMIA",
+      "within5": true
+    },
+    {
+      "cpu_saved_pct": 50.0,
+      "order": 2,
+      "phase": "mixed",
+      "reader_delta_pct": 3.2314694996697035,
+      "speed_delta_pct": 85.75984236948466,
+      "tag": "LDMIA",
+      "within5": false
+    }
+  ],
+  "plan": "898cae5cefd3b6d4afd7ffb9ca0851be3279d919d3473268cb97f4ba69ee8058"
+}

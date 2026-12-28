@@ -1,5 +1,7 @@
 # Revival OS
 
+**Laboratorio RAID1-OPT-01** · [Confronto delle pagine su ARMv5TE](testing/raid1-opt-01.md) · [Wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md). Le guide ereditate descrivono la candidata 1.91.
+
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
 
 **1.91 sperimentale · composizione 96 sul TS-419P+.** [Avvio, servizi e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas) · [Changelog della candidata 1.91](changelog.md) · [Componenti e verifiche P4](testing/p4.md)

@@ -1,0 +1,511 @@
+{
+  "conditions": "ratios of pooled CPU medians at equal logical dose, 4 MiB per sample",
+  "layouts": [
+    {
+      "conditional": [
+        {
+          "compare_share": 0.05,
+          "cost_ms_MiB": 26.68484363442717,
+          "cpu_only_MiB_s": 37.474456050769604,
+          "fraction_saved": 0.0397763446162758,
+          "freed_pp_at_32": 3.5372610303302467,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.05,
+          "cost_ms_MiB": 26.55405302957929,
+          "cpu_only_MiB_s": 37.65903453179342,
+          "fraction_saved": 0.044482695322219386,
+          "freed_pp_at_32": 3.955790965843465,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.05,
+          "cost_ms_MiB": 26.48350284321716,
+          "cpu_only_MiB_s": 37.75935554749004,
+          "fraction_saved": 0.04702136329287398,
+          "freed_pp_at_32": 4.181551562202278,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.1,
+          "cost_ms_MiB": 25.579449562448968,
+          "cpu_only_MiB_s": 39.09388267165904,
+          "fraction_saved": 0.0795526892325516,
+          "freed_pp_at_32": 7.0745220606604935,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.1,
+          "cost_ms_MiB": 25.317868352753205,
+          "cpu_only_MiB_s": 39.49779602559844,
+          "fraction_saved": 0.08896539064443877,
+          "freed_pp_at_32": 7.91158193168693,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.1,
+          "cost_ms_MiB": 25.17676798002895,
+          "cpu_only_MiB_s": 39.7191569939888,
+          "fraction_saved": 0.09404272658574796,
+          "freed_pp_at_32": 8.363103124404557,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.2,
+          "cost_ms_MiB": 23.368661418492565,
+          "cpu_only_MiB_s": 42.79235263379954,
+          "fraction_saved": 0.1591053784651032,
+          "freed_pp_at_32": 14.149044121320987,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.2,
+          "cost_ms_MiB": 22.84549899910104,
+          "cpu_only_MiB_s": 43.77229843127303,
+          "fraction_saved": 0.17793078128887754,
+          "freed_pp_at_32": 15.82316386337386,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.2,
+          "cost_ms_MiB": 22.563298253652523,
+          "cpu_only_MiB_s": 44.319761621646826,
+          "fraction_saved": 0.18808545317149591,
+          "freed_pp_at_32": 16.726206248809113,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.3,
+          "cost_ms_MiB": 21.157873274536158,
+          "cpu_only_MiB_s": 47.26372953578071,
+          "fraction_saved": 0.2386580676976548,
+          "freed_pp_at_32": 21.223566181981475,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.3,
+          "cost_ms_MiB": 20.373129645448874,
+          "cpu_only_MiB_s": 49.08426036661425,
+          "fraction_saved": 0.2668961719333163,
+          "freed_pp_at_32": 23.73474579506079,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.3,
+          "cost_ms_MiB": 19.9498285272761,
+          "cpu_only_MiB_s": 50.125744120194575,
+          "fraction_saved": 0.28212817975724386,
+          "freed_pp_at_32": 25.089309373213663,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.4,
+          "cost_ms_MiB": 18.947085130579755,
+          "cpu_only_MiB_s": 52.77856689343969,
+          "fraction_saved": 0.3182107569302064,
+          "freed_pp_at_32": 28.298088242641974,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.4,
+          "cost_ms_MiB": 17.900760291796708,
+          "cpu_only_MiB_s": 55.863549016868575,
+          "fraction_saved": 0.3558615625777551,
+          "freed_pp_at_32": 31.64632772674772,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.4,
+          "cost_ms_MiB": 17.336358800899674,
+          "cpu_only_MiB_s": 57.682239476267924,
+          "fraction_saved": 0.37617090634299183,
+          "freed_pp_at_32": 33.452412497618226,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.5,
+          "cost_ms_MiB": 16.73629698662335,
+          "cpu_only_MiB_s": 59.750373741530744,
+          "fraction_saved": 0.397763446162758,
+          "freed_pp_at_32": 35.372610303302466,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.5,
+          "cost_ms_MiB": 15.428390938144544,
+          "cpu_only_MiB_s": 64.81557305678841,
+          "fraction_saved": 0.44482695322219384,
+          "freed_pp_at_32": 39.55790965843465,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.5,
+          "cost_ms_MiB": 14.722889074523254,
+          "cpu_only_MiB_s": 67.92145175707515,
+          "fraction_saved": 0.47021363292873974,
+          "freed_pp_at_32": 41.81551562202277,
+          "method": "LDMIA"
+        }
+      ],
+      "local_fraction_saved": {
+        "BITMAP": 0.795526892325516,
+        "C4": 0.8896539064443877,
+        "LDMIA": 0.9404272658574795
+      },
+      "ms_MiB": {
+        "BITMAP": 2.16026375,
+        "C1": 1.4982575,
+        "C4": 1.165809375,
+        "LDMIA": 0.6293875,
+        "REF": 10.56502625
+      },
+      "pages_per_side": 1,
+      "portable_share": 0.9460103282237391,
+      "share_needed_for_five_pp": {
+        "BITMAP": 0.06285142649777434,
+        "C4": 0.056201630361891186,
+        "LDMIA": 0.053167322785361945
+      },
+      "share_needed_for_two_extra_pp": 0.3939073606944165
+    },
+    {
+      "conditional": [
+        {
+          "compare_share": 0.05,
+          "cost_ms_MiB": 26.777527497873173,
+          "cpu_only_MiB_s": 37.34474738488928,
+          "fraction_saved": 0.03644122152646353,
+          "freed_pp_at_32": 3.2406726673030333,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.05,
+          "cost_ms_MiB": 26.65756746721903,
+          "cpu_only_MiB_s": 37.51280011687885,
+          "fraction_saved": 0.040757846375861335,
+          "freed_pp_at_32": 3.6245447653962857,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.05,
+          "cost_ms_MiB": 26.597542739868036,
+          "cpu_only_MiB_s": 37.597458147931206,
+          "fraction_saved": 0.042917767711732446,
+          "freed_pp_at_32": 3.8166238929194685,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.1,
+          "cost_ms_MiB": 25.764817289340975,
+          "cpu_only_MiB_s": 38.81261756176725,
+          "fraction_saved": 0.07288244305292706,
+          "freed_pp_at_32": 6.4813453346060665,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.1,
+          "cost_ms_MiB": 25.524897228032692,
+          "cpu_only_MiB_s": 39.177434920354976,
+          "fraction_saved": 0.08151569275172267,
+          "freed_pp_at_32": 7.249089530792571,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.1,
+          "cost_ms_MiB": 25.404847773330705,
+          "cpu_only_MiB_s": 39.36256611030639,
+          "fraction_saved": 0.08583553542346489,
+          "freed_pp_at_32": 7.633247785838937,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.2,
+          "cost_ms_MiB": 23.73939687227658,
+          "cpu_only_MiB_s": 42.12406934263032,
+          "fraction_saved": 0.1457648861058541,
+          "freed_pp_at_32": 12.962690669212133,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.2,
+          "cost_ms_MiB": 23.259556749660014,
+          "cpu_only_MiB_s": 42.993080683475064,
+          "fraction_saved": 0.16303138550344534,
+          "freed_pp_at_32": 14.498179061585143,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.2,
+          "cost_ms_MiB": 23.019457840256035,
+          "cpu_only_MiB_s": 43.441509654116054,
+          "fraction_saved": 0.17167107084692979,
+          "freed_pp_at_32": 15.266495571677874,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.3,
+          "cost_ms_MiB": 21.713976455212183,
+          "cpu_only_MiB_s": 46.05328747881008,
+          "fraction_saved": 0.21864732915878118,
+          "freed_pp_at_32": 19.444036003818198,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.3,
+          "cost_ms_MiB": 20.994216271287335,
+          "cpu_only_MiB_s": 47.63216626322205,
+          "fraction_saved": 0.244547078255168,
+          "freed_pp_at_32": 21.747268592377708,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.3,
+          "cost_ms_MiB": 20.63406790718137,
+          "cpu_only_MiB_s": 48.46354119305604,
+          "fraction_saved": 0.2575066062703946,
+          "freed_pp_at_32": 22.899743357516805,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.4,
+          "cost_ms_MiB": 19.688556038147787,
+          "cpu_only_MiB_s": 50.790926366689284,
+          "fraction_saved": 0.2915297722117082,
+          "freed_pp_at_32": 25.925381338424266,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.4,
+          "cost_ms_MiB": 18.72887579291466,
+          "cpu_only_MiB_s": 53.39348773823953,
+          "fraction_saved": 0.3260627710068907,
+          "freed_pp_at_32": 28.996358123170285,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.4,
+          "cost_ms_MiB": 18.2486779741067,
+          "cpu_only_MiB_s": 54.79849013823981,
+          "fraction_saved": 0.34334214169385957,
+          "freed_pp_at_32": 30.532991143355748,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.5,
+          "cost_ms_MiB": 17.66313562108339,
+          "cpu_only_MiB_s": 56.61508927137274,
+          "fraction_saved": 0.3644122152646353,
+          "freed_pp_at_32": 32.406726673030334,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.5,
+          "cost_ms_MiB": 16.463535314541982,
+          "cpu_only_MiB_s": 60.740295501216906,
+          "fraction_saved": 0.40757846375861334,
+          "freed_pp_at_32": 36.24544765396285,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.5,
+          "cost_ms_MiB": 15.863288041032034,
+          "cpu_only_MiB_s": 63.03863344178059,
+          "fraction_saved": 0.4291776771173244,
+          "freed_pp_at_32": 38.166238929194684,
+          "method": "LDMIA"
+        }
+      ],
+      "local_fraction_saved": {
+        "BITMAP": 0.7288244305292706,
+        "C4": 0.8151569275172267,
+        "LDMIA": 0.8583553542346488
+      },
+      "ms_MiB": {
+        "BITMAP": 3.1339025,
+        "C1": 2.502335,
+        "C4": 2.13618125,
+        "LDMIA": 1.63694875,
+        "REF": 11.55672875
+      },
+      "pages_per_side": 16,
+      "portable_share": 0.9496730270227767,
+      "share_needed_for_five_pp": {
+        "BITMAP": 0.06860362784997495,
+        "C4": 0.06133788269736977,
+        "LDMIA": 0.05825093273237915
+      },
+      "share_needed_for_two_extra_pp": 0.4629798240298854
+    },
+    {
+      "conditional": [
+        {
+          "compare_share": 0.05,
+          "cost_ms_MiB": 26.98898185088821,
+          "cpu_only_MiB_s": 37.05215726643241,
+          "fraction_saved": 0.0288322778661401,
+          "freed_pp_at_32": 2.5640187376549237,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.05,
+          "cost_ms_MiB": 26.89143092825148,
+          "cpu_only_MiB_s": 37.18656707663051,
+          "fraction_saved": 0.03234253652845594,
+          "freed_pp_at_32": 2.8761816900924453,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.05,
+          "cost_ms_MiB": 26.834664718985472,
+          "cpu_only_MiB_s": 37.26523176168108,
+          "fraction_saved": 0.034385203808445695,
+          "freed_pp_at_32": 3.0578335597436834,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.1,
+          "cost_ms_MiB": 26.187725995371043,
+          "cpu_only_MiB_s": 38.18582797822005,
+          "fraction_saved": 0.0576645557322802,
+          "freed_pp_at_32": 5.128037475309847,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.1,
+          "cost_ms_MiB": 25.992624150097594,
+          "cpu_only_MiB_s": 38.47245257829211,
+          "fraction_saved": 0.06468507305691187,
+          "freed_pp_at_32": 5.752363380184891,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.1,
+          "cost_ms_MiB": 25.87909173156557,
+          "cpu_only_MiB_s": 38.64123248113331,
+          "fraction_saved": 0.06877040761689139,
+          "freed_pp_at_32": 6.115667119487367,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.2,
+          "cost_ms_MiB": 24.58521428433672,
+          "cpu_only_MiB_s": 40.67485393597328,
+          "fraction_saved": 0.1153291114645604,
+          "freed_pp_at_32": 10.256074950619695,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.2,
+          "cost_ms_MiB": 24.195010593789817,
+          "cpu_only_MiB_s": 41.330835385402644,
+          "fraction_saved": 0.12937014611382375,
+          "freed_pp_at_32": 11.504726760369781,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.2,
+          "cost_ms_MiB": 23.967945756725765,
+          "cpu_only_MiB_s": 41.722390819387805,
+          "fraction_saved": 0.13754081523378278,
+          "freed_pp_at_32": 12.231334238974734,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.3,
+          "cost_ms_MiB": 22.98270257330239,
+          "cpu_only_MiB_s": 43.5109838284049,
+          "fraction_saved": 0.1729936671968406,
+          "freed_pp_at_32": 15.384112425929539,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.3,
+          "cost_ms_MiB": 22.397397037482033,
+          "cpu_only_MiB_s": 44.64804541020997,
+          "fraction_saved": 0.1940552191707356,
+          "freed_pp_at_32": 17.25709014055467,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.3,
+          "cost_ms_MiB": 22.056799781885964,
+          "cpu_only_MiB_s": 45.337492740957146,
+          "fraction_saved": 0.20631122285067413,
+          "freed_pp_at_32": 18.347001358462098,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.4,
+          "cost_ms_MiB": 21.380190862268062,
+          "cpu_only_MiB_s": 46.772267209494764,
+          "fraction_saved": 0.2306582229291208,
+          "freed_pp_at_32": 20.51214990123939,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.4,
+          "cost_ms_MiB": 20.599783481174256,
+          "cpu_only_MiB_s": 48.54419955014967,
+          "fraction_saved": 0.2587402922276475,
+          "freed_pp_at_32": 23.009453520739562,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.4,
+          "cost_ms_MiB": 20.14565380704616,
+          "cpu_only_MiB_s": 49.63849818814216,
+          "fraction_saved": 0.27508163046756556,
+          "freed_pp_at_32": 24.462668477949467,
+          "method": "LDMIA"
+        },
+        {
+          "compare_share": 0.5,
+          "cost_ms_MiB": 19.777679151233734,
+          "cpu_only_MiB_s": 50.56204989237172,
+          "fraction_saved": 0.288322778661401,
+          "freed_pp_at_32": 25.640187376549232,
+          "method": "BITMAP"
+        },
+        {
+          "compare_share": 0.5,
+          "cost_ms_MiB": 18.80216992486648,
+          "cpu_only_MiB_s": 53.18535062686927,
+          "fraction_saved": 0.32342536528455934,
+          "freed_pp_at_32": 28.76181690092445,
+          "method": "C4"
+        },
+        {
+          "compare_share": 0.5,
+          "cost_ms_MiB": 18.234507832206358,
+          "cpu_only_MiB_s": 54.84107436306938,
+          "fraction_saved": 0.3438520380844569,
+          "freed_pp_at_32": 30.57833559743683,
+          "method": "LDMIA"
+        }
+      ],
+      "local_fraction_saved": {
+        "BITMAP": 0.576645557322802,
+        "C4": 0.6468507305691187,
+        "LDMIA": 0.6877040761689138
+      },
+      "ms_MiB": {
+        "BITMAP": 6.18936125,
+        "C1": 5.547320625,
+        "C4": 5.162975,
+        "LDMIA": 4.565706875,
+        "REF": 14.619809375
+      },
+      "pages_per_side": 256,
+      "portable_share": 0.9405945856430248,
+      "share_needed_for_five_pp": {
+        "BITMAP": 0.08670837634150083,
+        "C4": 0.07729758603813974,
+        "LDMIA": 0.07270569091075012
+      },
+      "share_needed_for_two_extra_pp": 0.4895559887780718
+    }
+  ],
+  "physical_variants_observed": false,
+  "scenarios_checked": 30
+}

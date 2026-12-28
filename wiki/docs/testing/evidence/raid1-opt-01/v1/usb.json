@@ -1,0 +1,215 @@
+{
+  "composition": {
+    "boot": {
+      "images_marker": false,
+      "p1_release": "6.12.119-lcd-lab-revival-direct-services",
+      "raid1_in_cpio": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073",
+      "rootfs1": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+      "startup": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3",
+      "usb_bridge": "dcaa61427ff25f3e9fc91b9eabef71189ac5c23bec91eb5c17fc90e56d5bf158",
+      "usb_modules": 12
+    },
+    "campaign": "RAID1-OPT-01",
+    "installed": false,
+    "phy01_overlay": "5024ea147f3526d31d707121526dfc0cb9ec6403d2aa15814e19f0c4c64a53f4",
+    "rollback": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+    "signed_for_device": false,
+    "variants": {
+      "C4": {
+        "build_id": "f3feca14617e657e8df09002604dfd5bb67b6b25",
+        "bytes": 40348,
+        "changed_4KiB_blocks": [
+          0,
+          131,
+          26292,
+          26293,
+          26294,
+          26295,
+          26296,
+          26297,
+          26298,
+          26299,
+          26300,
+          26301
+        ],
+        "module": "ec36bd659e35f6daae067df0260eb43bbebb4c3763a7d62a557fa961d97ed062",
+        "modules_dep": "c7fbee1d60ef5740d316d4f10321fc4ef15a6dd1acfd7594d864799b74ff53b1",
+        "note_sha256": "44063455cf0826169b2ba78b04a93de934db341f0cbb5c07aed2d02ce0a2dd7c",
+        "p1": "65e2d0f07fb3b0f8560f21b1b0842da5d895d708583167ad10b80ff650b4f9a5"
+      },
+      "DIAG-REF": {
+        "build_id": "2da3b06519b4a348702fa388cb722a71a43d6741",
+        "bytes": 43684,
+        "changed_4KiB_blocks": [
+          0,
+          1,
+          17,
+          131,
+          26292,
+          26293,
+          26294,
+          26295,
+          26296,
+          26297,
+          26298,
+          26299,
+          26300,
+          26301,
+          29672
+        ],
+        "installed": false,
+        "module": "3e6d3c09aedc7dc62b41f19b967aad30849d4ef03b51ff196f9d075bf2fdc661",
+        "modules_dep": "c7fbee1d60ef5740d316d4f10321fc4ef15a6dd1acfd7594d864799b74ff53b1",
+        "note_sha256": "f8b7c60f191613da81d3990f4cb5e10302f0e95de5fc7780124c2fa2fa2c6067",
+        "p1": "9c8dbab1eaeff4c8e791c9ad0deb7a5176e02acf52b2c4aa485dedfdee6c9d9b",
+        "rollback": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+        "signed_for_device": false,
+        "variant": "DIAG-REF"
+      },
+      "LDMIA": {
+        "build_id": "1d29113f617dd124f3cc460400392b2e18e49685",
+        "bytes": 40284,
+        "changed_4KiB_blocks": [
+          0,
+          131,
+          26292,
+          26293,
+          26294,
+          26295,
+          26296,
+          26297,
+          26298,
+          26299,
+          26300,
+          26301
+        ],
+        "module": "f0c88ebc429789028ccc377d7a8c728cb8c64af87a254ed7ece925d5bdd9016e",
+        "modules_dep": "c7fbee1d60ef5740d316d4f10321fc4ef15a6dd1acfd7594d864799b74ff53b1",
+        "note_sha256": "a004b288526740b05d8a5356d7f2561b0d8f85a412f7156ccb34ddc7636bd3bc",
+        "p1": "fa8d7e5148ceb31fcec34e20c157c1d6e6c2cad0d6dd247e17d225fbacf319b8"
+      },
+      "REF": {
+        "build_id": "77977dbb9fced21478b3c681d7111f506c677705",
+        "bytes": 40124,
+        "changed_4KiB_blocks": [],
+        "module": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073",
+        "modules_dep": "c7fbee1d60ef5740d316d4f10321fc4ef15a6dd1acfd7594d864799b74ff53b1",
+        "note_sha256": "adc0974d95db17f59903122c0f5aed2d2328762b9f1d8af08cfe4dbe2bd6fb82",
+        "p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2"
+      }
+    }
+  },
+  "guest_release": "6.12.119",
+  "rescue96": {
+    "C4": {
+      "console": "93bd294a56e7b544ce2cafc45382bb3eb475e20a5616a2aa896b17fc5a0885fe",
+      "guest_test": "84f07dd44c5bdf2fe3f639e2112bcfb93f4e6c0821845adcf28671c86fb32dc5",
+      "initial_final_p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+      "kernel": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d",
+      "original_test": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+      "rejected_ed25519": 1,
+      "rejected_mounted_p2": 2,
+      "rootfs1": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+      "runtime": {
+        "ld-linux.so.3": "73e0747363fae39ca25af56065fcc4243c73804aaad26119623f947ccae92325",
+        "libatomic.so.1": "2b11065da242558769313365f37bfb9308c5975d60f8666ae13861283911fd24",
+        "libc.so.6": "476baf54a5b9f431893d1be9e8ab928044e0f677ef5eb33e799cb8dc6d4fc2a2",
+        "libcrypto.so.3": "fcff74be0290b11182adfd3937a15dd5ea5934181e0d3dcee3a0d90b129ba5ae",
+        "libgcc_s.so.1": "c620c0692b8f663e529c2f2616c16a139b902cc3df8e04c00ad280e4496cc463",
+        "libz.so.1": "04bae9284ac13cfebf288923f1f75ac9414bbde736ba6256e5462c3889574f07",
+        "usb-release-rescue.arm": "1d6514b53b8e23748d2cee9d1d7012b3ff384ce6717c321dfb8015f2a2a9e975"
+      },
+      "signed_for_device": false,
+      "variant": "C4",
+      "variant_p1": "65e2d0f07fb3b0f8560f21b1b0842da5d895d708583167ad10b80ff650b4f9a5",
+      "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "verified_writes": 2
+    },
+    "DIAG-REF": {
+      "console": "3089da21080acb66621af423fb65e3e83cbe10bbeac9c45fead7d801afb1845a",
+      "guest_test": "84f07dd44c5bdf2fe3f639e2112bcfb93f4e6c0821845adcf28671c86fb32dc5",
+      "initial_final_p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+      "kernel": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d",
+      "original_test": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+      "rejected_ed25519": 1,
+      "rejected_mounted_p2": 2,
+      "rootfs1": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+      "runtime": {
+        "ld-linux.so.3": "73e0747363fae39ca25af56065fcc4243c73804aaad26119623f947ccae92325",
+        "libatomic.so.1": "2b11065da242558769313365f37bfb9308c5975d60f8666ae13861283911fd24",
+        "libc.so.6": "476baf54a5b9f431893d1be9e8ab928044e0f677ef5eb33e799cb8dc6d4fc2a2",
+        "libcrypto.so.3": "fcff74be0290b11182adfd3937a15dd5ea5934181e0d3dcee3a0d90b129ba5ae",
+        "libgcc_s.so.1": "c620c0692b8f663e529c2f2616c16a139b902cc3df8e04c00ad280e4496cc463",
+        "libz.so.1": "04bae9284ac13cfebf288923f1f75ac9414bbde736ba6256e5462c3889574f07",
+        "usb-release-rescue.arm": "1d6514b53b8e23748d2cee9d1d7012b3ff384ce6717c321dfb8015f2a2a9e975"
+      },
+      "signed_for_device": false,
+      "variant": "DIAG-REF",
+      "variant_p1": "9c8dbab1eaeff4c8e791c9ad0deb7a5176e02acf52b2c4aa485dedfdee6c9d9b",
+      "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "verified_writes": 2
+    },
+    "LDMIA": {
+      "console": "788c74f9618ceeea21cdd2334b1be50ce51dcb587bb7c18bde4722b6976a3446",
+      "guest_test": "84f07dd44c5bdf2fe3f639e2112bcfb93f4e6c0821845adcf28671c86fb32dc5",
+      "initial_final_p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+      "kernel": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d",
+      "original_test": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+      "rejected_ed25519": 1,
+      "rejected_mounted_p2": 2,
+      "rootfs1": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+      "runtime": {
+        "ld-linux.so.3": "73e0747363fae39ca25af56065fcc4243c73804aaad26119623f947ccae92325",
+        "libatomic.so.1": "2b11065da242558769313365f37bfb9308c5975d60f8666ae13861283911fd24",
+        "libc.so.6": "476baf54a5b9f431893d1be9e8ab928044e0f677ef5eb33e799cb8dc6d4fc2a2",
+        "libcrypto.so.3": "fcff74be0290b11182adfd3937a15dd5ea5934181e0d3dcee3a0d90b129ba5ae",
+        "libgcc_s.so.1": "c620c0692b8f663e529c2f2616c16a139b902cc3df8e04c00ad280e4496cc463",
+        "libz.so.1": "04bae9284ac13cfebf288923f1f75ac9414bbde736ba6256e5462c3889574f07",
+        "usb-release-rescue.arm": "1d6514b53b8e23748d2cee9d1d7012b3ff384ce6717c321dfb8015f2a2a9e975"
+      },
+      "signed_for_device": false,
+      "variant": "LDMIA",
+      "variant_p1": "fa8d7e5148ceb31fcec34e20c157c1d6e6c2cad0d6dd247e17d225fbacf319b8",
+      "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "verified_writes": 2
+    }
+  },
+  "swu_fixture": {
+    "C4": {
+      "inputs": {
+        "console.log": "6e146fc129685c7192b1192fcf8b2756db13af9886b47f996fd04015fe2430e9",
+        "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+        "rescue-r4.py": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+        "test-usb-release-rescue-qemu.py": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+        "usb-release-rescue.arm": "ebf4db61980b68f8601762d7306e0ff69ef99c2ad8f1a40aa5f860037a06c758",
+        "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+        "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+      },
+      "rejected_mounted_p2": 2,
+      "rejected_rsa": 1,
+      "verdict": [
+        "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+        "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+      ],
+      "verified_writes": 2
+    },
+    "LDMIA": {
+      "inputs": {
+        "console.log": "3253436246b9d992c39ac0b6f422ee18d3ed942eecad49a2603cf72476b02679",
+        "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+        "rescue-r4.py": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+        "test-usb-release-rescue-qemu.py": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+        "usb-release-rescue.arm": "ebf4db61980b68f8601762d7306e0ff69ef99c2ad8f1a40aa5f860037a06c758",
+        "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+        "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+      },
+      "rejected_mounted_p2": 2,
+      "rejected_rsa": 1,
+      "verdict": [
+        "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+        "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+      ],
+      "verified_writes": 2
+    }
+  }
+}

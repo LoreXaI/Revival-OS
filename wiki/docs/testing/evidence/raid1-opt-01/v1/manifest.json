@@ -1,0 +1,283 @@
+{
+  "attachments": {
+    "abi.json": "25a897b069813037344988a90786bd7d949a5c4080d747726d6f880fbaa74cb4",
+    "diag.json": "9db361ea7e9486faeddaed52f537f5bedda5d0544b0f031e9acc91e5548f1e22",
+    "guest.json": "55d5713319d9b8fcb9aadf084dd57ce2eb7469a34a55c567853ffe075330c84f",
+    "modules.json": "1f8f86dada96cde534747cd63b6922b3f2159336837a5a8b8c58d6540d209ed8",
+    "orders.json": "fd5d5cd84b38657ae14d652f6464882ff064258fd30bb08a9328365a61c39b3d",
+    "rc01-1.hex.txt": "c7e3c9b344fda05b1c4a41f7eec9e1661b6c7d95059a109a085c1fc50cc62134",
+    "rc01-1.json": "c1e14b98c2e379f078c5b66f66c571dd1b86b5677f30fdec05114eb002471e69",
+    "rc01-2.hex.txt": "286f98b186287df7add8847f568bf5153e5d32f410572a6b7c630debb697c3a1",
+    "rc01-2.json": "a645a99c78a22bde4f607974013d17307e2c6783d1c32caaae5017a6091f5389",
+    "semantic.json": "7a4c60ad21b6f3ad2025570721c46b7cb3122f53f0dec94b085d254d06d29530",
+    "sensitivity.json": "890527240a4d08fae6d22d9855b30eb242625c60d9e3eab4e63ddeac97aacf9c",
+    "sim.json": "12dcba36017381d809629358c894cf492a102c35d17798a1ddaee2f7d4cc9a3f",
+    "usb.json": "dba7710bbdd28404a2ec576d0c381104fa2a4e9bccd93fe36ecfad2db8ada67d"
+  },
+  "conditions": "Linux 6.12.119 H3/96, ABI and p1 offline. VersatilePB ARM926, 100 Hz, 2 members, metadata 1.0, 130944 logical sectors per timed run. Historical RAM1 on Feroceon.",
+  "limits": "No NAS comparison of modules. Historical RAM1 is a userspace microbenchmark. Console and boot pins in guest.json. Full reruns require private images, toolchain and trusted Kbuild objects.",
+  "reproduce": [
+    "From the branch root set E=wiki/docs/testing/evidence/raid1-opt-01/v1 and D=tools/raid1-opt-01",
+    "(cd \"$E\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B \"$D/orders.py\" \"$E/orders.json\" | cmp - \"$E/orders.json\"",
+    "for n in 1 2; do xxd -r -p \"$E/rc01-$n.hex.txt\" | python3 -B \"$D/diag/decode.py\" /dev/stdin | cmp - \"$E/rc01-$n.json\" || exit 1; done",
+    "python3 -B \"$D/sensitivity.py\" | cmp - \"$E/sensitivity.json\"",
+    "python3 -B \"$D/guest/simulation.py\" \"$SIM\" | cmp - \"$E/sim.json\" (SIM is tools/kirkwood-sim at 295f13f)",
+    "See README.md and guest, semantic, diag and root instructions for full build and signed recovery rehearsal on synthetic media."
+  ],
+  "sources": {
+    "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+    "files": [
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/BITMAP.patch",
+        "sha256": "c44e896cc4aaa0e0357c6f6fbec6bebebcc10a7e9971be9b95a1958e1d1f2879"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/C4.patch",
+        "sha256": "e3ad15f877465134ed764708e7eccc6f64200fa463c69e71abf1811c218ab5f8"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/LDMIA.patch",
+        "sha256": "8013b70a65a06f8870f90886b1ef957a19a0cde21c16399ed2826c48d96c6470"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/README.md",
+        "sha256": "7e4324811c1da048622498410203647bfebdd5c5100b0687d3ca942e8faf237e"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/build.py",
+        "sha256": "203cebe1dbcf1271eae087fbe7ff28c5703ac39047f97242110432c4f64781f2"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/diag/DIAG-REF.patch",
+        "sha256": "23517657662b52f28878ddd459a8886bfe9556d694f2e766ad68c44dfada2a54"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/diag/README.md",
+        "sha256": "ebb28358743d3256d2558accccafedfbe65aaaf6684baf17671f5df52e51cd9c"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/diag/build_diag.py",
+        "sha256": "bd457b83303d910a4e71cac8b1b0dd7bc08dbb9e9749cb8764309ddbe3449168"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/diag/decode.py",
+        "sha256": "f047fe7db0f51579909abce63a74526b10f364e55f0bb49c1bc5006866aaabc6"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/diag/fixture.c",
+        "sha256": "7c450a470fd5c1a110cd13b58b993382c9799f7b3387f5459fb4f8d74e450c2f"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/diag/rc01.h",
+        "sha256": "47a957a012bbafdefc351a1aeee12a9e90f68bd4d9f9b292845a12cef10711b7"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/diag/test_diag.py",
+        "sha256": "2dc027b2b92217855982e1de1038407316a8ea8d6ec49e132cc6d648d611c000"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/FORECAST.md",
+        "sha256": "898cae5cefd3b6d4afd7ffb9ca0851be3279d919d3473268cb97f4ba69ee8058"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/README.md",
+        "sha256": "c85553d643e319dc787502e8d25e08fb79046b661a9cbcc810b9393fa1508bf5"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/build.sh",
+        "sha256": "72ae3e8e679c2de4a6350a3e97fa86efc8b633f2824aade39a3e6131bae4c460"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/diag-build.sh",
+        "sha256": "10297e7bd45cb20e7c73de508104f02c234834fb4e0f95c30c20889c4ddd4241"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/diag.sh",
+        "sha256": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/fault.sh",
+        "sha256": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/functional.sh",
+        "sha256": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/guest.sh",
+        "sha256": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/measure.c",
+        "sha256": "71610d4d9ecb4ffffeaa77a840808cfb083a30aa744b93871c8dceb27b30e5a4"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/modprobe.sh",
+        "sha256": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/modules.sh",
+        "sha256": "4e7484e504e954b0310430ad4b523ae1e921eab13a9d012caaa8dbe84116990f"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/modules.sha256",
+        "sha256": "7636c24d83af606ae40803623be905d796edc8c9aa1244328cce0a46b5432b7b"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/recover.sh",
+        "sha256": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/reduce.py",
+        "sha256": "8fef28172d9b401e599f234a5ee107fe40babb99a04437be3e59ce02db269f1c"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/run.py",
+        "sha256": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/services.sh",
+        "sha256": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/simulation.py",
+        "sha256": "09993f29cf41fb47fa444f0561d4d26bb76fa4a593a049da2f2a2711018fcfdd"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/test_guest.py",
+        "sha256": "e250655d95c9c9e55121f9df620476758e7d66f861b3b5776fadc7e961f483c9"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/guest/writer.sh",
+        "sha256": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/kbuild.sh",
+        "sha256": "eac029e6b66a31e29f2b80383601b6289ea50a3e2ad54ae2370fbcc0dde821e3"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/orders.py",
+        "sha256": "e31f9ea90e44c47d7855e175a7cb3bdb87b3f7b30a9996f9f7f25cef16ae30bd"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/root/README.md",
+        "sha256": "c3eb60255b9e718f2ec0355e7fe7ebdccc87a8296788eef845d3a46dfbf3f401"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/root/diag_image.py",
+        "sha256": "3c539c4b9a4b8048d999464ad6ac15552d125cfdf54e703d4d3c5992c3852deb"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/root/identity.py",
+        "sha256": "b66b0081b89f7404e2f2733c07def61e966bff90750c1ef7c9e42bdb9c9d30c9"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/root/p1.py",
+        "sha256": "06527d34aeb998e8b91ce178c48ea9ee1ccd9991013b835e72c1f74d0b85df55"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/root/rescue96.py",
+        "sha256": "1c18b69fa995df4ec99071ea898759e169fd7d56c1ace06858945ff18a4388cc"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/root/review.py",
+        "sha256": "ee0ec028b1c0d6549c0f4b82ef05d7dc2e001a49b9a991ec2f38bb479e558bd5"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/root/test_identity.py",
+        "sha256": "f57769409f6cfe3014175b8f66ecf741e36be0b15d8759f0d23ef956c2d875a8"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/semantic/README.md",
+        "sha256": "57f48fb22145de016b5ded325f91c08868c2f3813821d3c3e6b4d319f65cae50"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/semantic/module.py",
+        "sha256": "a6554d5df1286f01baedd264e6035872d12a04e356d008f5c0f20534c37af6b8"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/semantic/replay.py",
+        "sha256": "28929d2c2ecc9455e9c37ce129ccb8f275a3ad297792a7517c3d3bba12ce3201"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/semantic/verify.c",
+        "sha256": "d47c3f2e0766e887edb573a14554ccbdcaf5005a61a8251a7362e9b7d6c334f3"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/sensitivity.py",
+        "sha256": "8a910da04ee2498f23943ed9e6ef59553350a7bb26e633ff92eda454fb5073a4"
+      },
+      {
+        "commit": "3d35668637c1c590755ae7e9b0c115dca6c26a1b",
+        "path": "tools/raid1-opt-01/verify.py",
+        "sha256": "28072e7ac4f80cbcc367e1fc730782f390c2df908b0a776b9c200285007049dc"
+      },
+      {
+        "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+        "path": "wiki/docs/testing/evidence/mem04c/ram1/ram.txt",
+        "sha256": "85f7c8090caca646fe702b6f9477c1a164c08f5ebb0d0434cf16c513af3770cd"
+      },
+      {
+        "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+        "path": "wiki/docs/testing/evidence/mem04c/ram1/budget.json",
+        "sha256": "e5b8813484523b568d9cf9866579a09857ba6fc94ee8fb78e301a4cf086e92ac"
+      }
+    ],
+    "freeze": "05935c99502989a730e81d5e39be23c535e9434e",
+    "original": "c2d0cab569d378afee69eaf8322e2450eb82db93"
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, 1048576 B per MiB, ns for reader_ns, ticks at 100 Hz, ms/MiB and MiB/s for costs and rates.",
+  "version": "v1"
+}

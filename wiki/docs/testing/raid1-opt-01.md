@@ -1,0 +1,113 @@
+# Quale confronto delle pagine conviene a RAID1?
+
+**RAID1-OPT-01 · TS-419P+ · Linux 6.12.119 · candidata sperimentale 96.** Entrambe le varianti sono costruibili come singolo modulo. C4 resta la prima finalista portabile. Per scegliere serve la misura globale sul Kirkwood dopo il confronto originale con SMB simultaneo. Nessuna modifica alla candidata, al regolatore MD o alla stabile.
+
+[Prove di partenza sulla 96](p4.md) · [Metodo 1.1 e priorità](https://github.com/LoreXaI/Revival-OS/blob/9b23c44/wiki/docs/testing/opportunita.md) · [Protocollo congelato](https://github.com/LoreXaI/Revival-OS/blob/05935c9/tools/raid1-opt-01/PLAN.md) · [Sorgenti e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/30f71ab/tools/raid1-opt-01)
+
+## Che cosa cambia nel percorso attivo?
+
+In Linux 6.12.119 il ciclo di [process_checks](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L2300-L2335) confronta la copia leggibile di riferimento con ciascuna altra copia leggibile. Una sola differenza basta per contabilizzare i settori dell’intera richiesta. Il risultato lessicografico è superfluo. A due membri sani sono normalmente 256 confronti per MiB logico, su 2 MiB di dati letti. Sono operazioni logiche, diverse dal traffico fisico delle cache.
+
+Le patch sostituiscono un solo predicato. Si entra nel ciclo veloce esclusivamente nel check esplicito, dopo una lettura riuscita, con pagina intera e indirizzi allineati a parola. La lunghezza parziale, il disallineamento e il repair conservano il confronto a byte. Anche il ramo di errore di lettura resta quello originale. Restano invariati barriere, profondità, buffer, BIO, SATA, CESA, priorità e servizi. RAID10 potrà riusare l’idea solo dopo verifiche proprie.
+
+| Versione | Percorso verificato nel modulo H3 | Byte installabili | SHA-256 modulo | SHA-256 p1 |
+| --- | --- | ---: | --- | --- |
+| REF | Chiamata a memcmp a +57e8 | 40.124 | `017fd7f2` | `b4a5403a` |
+| [C4](https://github.com/LoreXaI/Revival-OS/blob/05935c9/tools/raid1-opt-01/C4.patch) | Otto letture di parola e quattro XOR, riduzione con OR | 40.348 | `ec36bd65` | `65e2d0f0` |
+| [LDMIA](https://github.com/LoreXaI/Revival-OS/blob/05935c9/tools/raid1-opt-01/LDMIA.patch) | Due letture multiple e quattro confronti per 16 B per lato | 40.284 | `f0c88ebc` | `fa8d7e51` |
+| [BITMAP](https://github.com/LoreXaI/Revival-OS/blob/05935c9/tools/raid1-opt-01/BITMAP.patch) | Chiamata diretta a `__bitmap_equal`, con 32.768 bit | 40.292 | `b4f0c79f` | Solo controllo |
+| [DIAG-REF](https://github.com/LoreXaI/Revival-OS/tree/30f71ab/tools/raid1-opt-01/diag) | Misura RC01 separata intorno al ciclo originale | 43.684 | `3e6d3c09` | `9c8dbab1` |
+
+La prima revisione C4 convertiva i puntatori prima di verificare l’allineamento. È stata esclusa prima delle prove comparative. La versione provata `e3ad15f8` differisce la conversione e usa la disciplina di aliasing del kernel. LDMIA è circoscritta ad ARM in stato ARM con CPU_32v5. Il resto non nullo segnala anche una differenza nell’ultimo gruppo. Il compilatore preserva i registri richiesti. Negli altri profili si torna a memcmp. Con il wrapper bitmap_equal era possibile ottenere di nuovo memcmp.
+
+## Come si distinguono quattro livelli di prova?
+
+1. **Build.** Il replay degli oggetti della 96 e la ricostruzione pulita da archivio riproducono il riferimento fino all’ELF installabile. H3 `e6f1dd08`, GCC 13.3.0, zImage `a94678e0`, Module.symvers `daf240c8`. I quattro moduli coincidono fra replay e Kbuild. Per il solo obiettivo raid1.ko la prima prova di modpost segnalava simboli di md-mod irrisolti. La ricetta usa la selezione storica completa. C4 e LDMIA importano gli stessi 92 simboli del riferimento, 69 da vmlinux e 23 da md-mod. BITMAP aggiunge un export già presente nel kernel.
+2. **Decisioni.** [MEM-04C](https://github.com/LoreXaI/Revival-OS/blob/295f13f/wiki/docs/testing/mem04c-pagine.md) partiva da 690 decisioni ARM e 552 host, 138 per metodo. Il nuovo test estrae il codice delle patch. Per ciascuna delle 11 esecuzioni verifica 159.753 confronti e 1.790 decisioni, di cui 895 repair. Copre da 1 a 128 settori, ogni byte, differenze multiple, sentinelle, errori, pagine protette e lunghezze parziali. Quattro esecuzioni host con sanitizzatori, quattro ARM926 e tre sui corpi macchina estratti dai moduli H3, ricollegando le chiamate. Su host LDMIA esercita il ripiego. In ARM sono verificati anche r4–r11. Nessuna divergenza. Sei controlli negativi rifiutano modifiche delle istruzioni o della destinazione.
+3. **Avvio e integrità in guest.** Le immagini ARM926 esercitano MD su volumi sintetici. Il kernel VersatilePB e il controller SCSI emulato differiscono dall’H3 e dal Marvell del NAS. Il caricamento dei moduli del guest e la verifica dei predicati H3 rispondono a domande distinte.
+4. **Servizio sul Kirkwood.** Le [misure RAM1](https://github.com/LoreXaI/Revival-OS/blob/295f13f/wiki/docs/testing/mem04c-ram1.md) riguardano il confronto isolato. Il risparmio di sistema richiede una nuova misura a dose controllata. I tempi TCG non entrano nella previsione fisica.
+
+## Quanto si trasferisce dal microbenchmark?
+
+Le mediane aggregate per numero di pagine sono calcolate di nuovo sulle 160 righe RAM1, raggruppando le distanze solo all’interno della medesima dimensione. Ogni campione confronta 4 MiB. Il rapporto nell’ultima colonna è (REF − C4) / (REF − LDMIA). Il [dossier originale](https://github.com/LoreXaI/Revival-OS/blob/295f13f/wiki/docs/testing/mem04c-ram1.md) mantiene separate le distanze e le coppie.
+
+| Pagine per lato | REF ms CPU/MiB | Bitmap | C4 | LDMIA | Quota del risparmio LDMIA ottenuta da C4 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 10,565 | 2,160 | 1,166 | 0,629 | 94,60% |
+| 16 | 11,557 | 3,134 | 2,136 | 1,637 | 94,97% |
+| 256 | 14,620 | 6,189 | 5,163 | 4,566 | 94,06% |
+
+La 96 ha sostenuto un check isolato per 47,87 s a 35,976 MiB/s con CPU occupata al 100%, iowait nullo e costo globale di 27,79 ms/MiB. Le due metà **della finestra** danno 36,994 e 34,958 MiB/s. La posizione sul disco resta una variabile da controllare. I 29.006 completamenti di lettura e i 28.998 IRQ storage non identificano i lotti EDMA, né il costo fisso di ogni notifica. Il successivo limite potrebbe dipendere dalle code, dai dischi, dal bus o dai completamenti.
+
+Se il confronto pesa una quota f del costo totale e il suo risparmio relativo è g, a parità di tutto il resto il risparmio globale è f × g. A 16 pagine, ipotizzando f = 20%, si avrebbe il 16,30% con C4 e il 17,17% circa con LDMIA. Per un vantaggio incrementale di due punti di CPU sul costo REF, il confronto dovrebbe pesare circa il 46,3%. Il dato dipende dal trasferimento dei rapporti locali. La memoria appena riempita da DMA può comportarsi diversamente. Sottrarre direttamente 11,557 dai 27,79 ms/MiB mescolerebbe prove diverse.
+
+## Come si passa da un modulo all’altro?
+
+Il selettore della root USB carica dodici moduli, esclude MD e verifica l’assenza di /proc/mdstat prima del passaggio. La RootFS1 `217a0435` conserva RAID1 originale per il soccorso. Il caricamento ordinario passa da S37, dopo il cambio di root. La p1 fornisce md-mod `49d31b94`, distinto da quello nella CPIO. La root è in sola lettura e il kernel non consente lo scaricamento dei moduli. Non esiste un selettore temporaneo già qualificato. Una seconda USB con lo stesso UUID introdurrebbe ambiguità e il problema della p2 aggiornata.
+
+La strategia scelta è una p1 derivata e verificata a freddo, a NOR, DTB e RootFS1 invariati. Per C4 e LDMIA differiscono dieci blocchi da 4 KiB del file più due blocchi di metadati. DIAG-REF usa un blocco dati aggiuntivo e quattro blocchi di metadati complessivi. Indici identici, 49 percorsi verificati ed e2fsck in sola lettura superato. Il vecchio build-raid-modules.sh appartiene a un altro profilo. Si riusa il suo controllo di dipendenze sul catalogo reale.
+
+**Dodici avvii di soccorso ARM926.** Sei nella fixture storica per le due finaliste, sei con il writer esatto `1d6514b5` e le sei librerie della RootFS1 per le tre immagini. Verificati rifiuto della chiave errata e della p2 montata, installazione, ritorno e identità dell’intero disco virtuale con p2 e GPT. Il writer reale non emette la riga aggiuntiva REVIVAL_IMAGES della fixture recente. La verifica indipendente dei byte conserva il vincolo di integrità. Queste prove usano chiavi effimere. Restano distinti il riavvio del NAS, il recupero da interruzione durante la scrittura e l’accettazione delle firme reali.
+
+A ogni esposizione B deve disporre di aggiornamento e ritorno firmati, copia esterna recuperabile e presidio per il soccorso. Verificare identità USB, immagine corrente, avvio nuovo, note kernel e FDT, root, catalogo, personalità RAID1 registrata, servizi, array e protezioni. L’identità del file su disco non esclude un caricamento anticipato. Confrontare anche lo stato live e il digest dei **36 byte binari** di /sys/module/raid1/notes/.note.gnu.build-id e della nota di md_mod. Non basta confrontare la release o la stringa esadecimale dell’ID. Stessi controlli al ritorno a REF. Il [percorso riproducibile](https://github.com/LoreXaI/Revival-OS/tree/30f71ab/tools/raid1-opt-01/root) resta specifico di questo profilo.
+
+## Che cosa misura RC01?
+
+S5 e S7 non isolano il confronto da allocazioni, completamenti e attesa del worker. La [sonda RC01](https://github.com/LoreXaI/Revival-OS/tree/30f71ab/tools/raid1-opt-01/diag) è disattivata all’avvio e separata da tutti i moduli competitivi. Delimita il ciclo sulle pagine con due letture del clock per blocco. Memorizza in RAM gruppi di 64 blocchi, minimo, massimo, somma, volumi, cambi di contesto e superamenti di 1 ms. Il residuo conserva la numerosità vera. La sessione termina alla chiusura o entro la scadenza logica di 12 s. Errori, saturazione, contesto cambiato e campioni incompleti escludono l’interpretazione.
+
+Con blocchi pieni da 64 KiB a 35,976 MiB/s, circa 576 B/s di aggregati contro 36,84 kB/s per evento per blocco e 1,18 MB/s per due eventi per pagina. Il limite è 256 gruppi più intestazione, 16.448 B. Nel guest la misura del riferimento su 231 blocchi (3.696 pagine) ha dato 83,973 ms trascorsi. La parentesi vuota su 220 blocchi ha dato 0,277 ms. Nei due casi nessuna perdita o variazione dei contatori di cambio di contesto. Restano compresi eventuali IRQ. Le dosi sono diverse. Non si può attribuire questo tempo alla sola CPU del confronto.
+
+Sul ferro confrontare REF, DIAG-REF spento, parentesi vuota e spento/attivo/spento a uguale posizione e dose. Misurare il costo complessivo della raccolta, oltre alla latenza del clock. Nessuna promozione della sonda o dei regolatori SIM-08.
+
+## Il risparmio arriva al servizio in ARM926?
+
+**Il check usa meno CPU in entrambi gli ordini. La latenza del lettore concorrente peggiora.** Il guest Linux 6.12.119-opt01 a 100 Hz usa immagini nuove, RAID1 con due membri e metadati 1.0, 130.944 settori logici (63,9375 MiB). Ogni riga è un avvio. Il confronto usa il REF dello stesso ordine. Il costo è la variazione dei tick occupati del sistema, esclusi idle e iowait, divisa per la dose logica. Un tick corrisponde a 0,1564 ms/MiB. Il campionamento di fine lavoro avviene a intervalli di circa 10 ms. La durata del check e i bordi CPU non sono simultanei.
+
+| Ordine | Modulo | Check libero ms CPU/MiB | MiB/s liberi | ms CPU/MiB con limite | MiB/s con limite | Lettore concorrente ms | p95 intervalli ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | REF | 11,26 | 86,97 | 10,48 | 19,63 | 210,126 | 4,996 |
+| 1 | BITMAP | 5,79 | 166,51 | 4,85 | 18,65 | 208,949 | 7,135 |
+| 1 | C4 | 4,38 | 184,63 | 4,54 | 18,99 | 209,711 | 5,674 |
+| 1 | LDMIA | 5,00 | 174,50 | 4,69 | 18,77 | 243,111 | 7,567 |
+| 2 | LDMIA | 4,54 | 206,68 | 4,54 | 18,92 | 228,156 | 6,536 |
+| 2 | C4 | 4,54 | 198,95 | 4,22 | 18,99 | 222,683 | 6,601 |
+| 2 | BITMAP | 5,94 | 150,72 | 6,41 | 18,39 | 225,058 | 6,097 |
+| 2 | REF | 11,57 | 84,92 | 10,32 | 19,51 | 221,014 | 5,646 |
+
+* **Pari dose.** Sul check libero C4 risparmia il 61,1% e il 60,8% dei tick occupati, LDMIA il 55,6% e il 60,8%, bitmap il 48,6% in entrambi gli ordini. LDMIA non supera C4 nel costo globale del guest. La velocità libera include gli effetti del backend e del clock virtuale. Per il controllo negativo repair i tick vanno da 62 a 74. L’effetto di C4 cambia segno. Su tutti i 32 tratti risultano 17 settori scritti per membro a intervallo, origine non attribuita.
+* **Velocità limitata.** L’impostazione a 16 MiB/s dà velocità superiori al nominale su questo volume breve. Entrambe le finaliste rientrano nella tolleranza del 5% rispetto al REF del proprio ordine. BITMAP nell’ordine inverso perde il 5,75% di velocità e va escluso da questo confronto. Un minor costo CPU può lasciare la banda quasi invariata.
+* **Lavoro concorrente.** Il lettore esegue 64 letture dirette da 128 KiB con verifica di ogni byte, tutte con check ancora attivo al riscontro. Il primo intervallo comprende l’avvio del check. Il p95 è il 61º intervallo ordinato. C4 varia la durata del lettore di −0,20% e +0,76%, il p95 di +13,57% e +16,91%. LDMIA allunga la durata del 15,70% e del 3,23%. Il p95 peggiora in sei coppie su sei, con soli due REF condivisi. I massimi hanno segno variabile. Il controllo misura anche la verifica applicativa e il controllo dello stato MD. Resta da distinguere il costo di una maggiore densità di completamenti da quello del dispositivo virtuale. Ripetere a pari avanzamento effettivo prima di attribuire la regressione alla patch.
+
+### Quali guasti sono stati coperti?
+
+I 45 avvii ammessi comprendono otto confronti ordinati, un avvio RC01, le dodici configurazioni della matrice storage, quattro prove aggiuntive con tre e quattro membri per C4 e LDMIA e cinque serie di quattro avvii. Tutti i guasti sono circoscritti a immagini sintetiche.
+
+* Quattro differenze in quattro gruppi da 64 KiB producono 512 settori discordanti sia al check sia al repair in ciascuna versione. Il check conserva entrambe le immagini. Il repair ristabilisce la copia di riferimento. Seguono verifica pulita, annullamento e ripresa, perdita simulata di una copia, lettura degradata, recovery, verifica separata del membro ricostruito, controllo ext4 e riassemblaggio.
+* Due serie di errori transitori arrivano allo strato a blocchi. Sul primo membro al settore 34.816 si contano 768 settori discordanti. Sul secondo al settore 132.864, partendo da sync_min 130.816, se ne contano 128. Il check completo successivo risulta pulito in tutti gli otto casi. Il primo tentativo simmetrico sul secondo membro si è arrestato in QEMU LSI ed è escluso. Il contenuto azzerato e le posizioni diverse limitano il risultato. Non è una verifica simmetrica di guasto persistente.
+* Una serie controlla scritture con fsync e annullamento a scrittore attivo. Un’altra verifica per ciascuna composizione un trasferimento SMB 3.1.1 cifrato e uno NFSv3 da 8 MiB ciascuno, su loopback con check attivo e confronto dei contenuti. In due prove NFS su quattro manca avanzamento visibile fra i bordi. Questi sono controlli di integrità. La prova fisica richiede il carico da RAM con due macchine distinte.
+* Il guest rifiuta il modulo mancante e poi carica con modprobe da un catalogo sintetico. Lo scambio di varianti con vermagic uguale va rifiutato per impronta. Il controllo dei simboli di md-mod sulla p1 reale resta distinto dal caricamento nel guest.
+
+## Come si decide sul Kirkwood?
+
+Prima di qualunque cambio di p1, sulla 96 originale servono due ammissioni di quiete a distanza di almeno 300 s, temperature fresche, custodia autonoma del solo check dedicato e prova di avanzamento. Il primo confronto usa un GET Direct120 cifrato di 49 MiB da RAM, QD1, READ da 1 MiB. I GET isolati della sequenza 1/8/8/1 hanno dato a 1 MiB 12,35 e 10,72 MiB/s, massimi di 101,56 e 299,08 ms, zero e 260 ritrasmissioni. La previsione congiunta richiede **SMB sotto 10,72 e MD sotto 34,958 MiB/s durante i dati**. Intervalli che includono l’allestimento del listener non bastano. Conservare tempi del primo dato, pause interne, progressi dei membri, IRQ, arresto e drenaggio. Su 49 consegne il p99 per rango superiore coincide col massimo.
+
+Riprendere i picchi di SIM-07 alle READ 7, 15, 23, 31, 39, 47 e 10, 18, 26, 34, 42. Controllare i massimi locali sopra 150 e 200 ms con intervalli da 0,90 a 1,10 s. A 1 MiB otto richieste e 8 MiB coincidono. Servono variazione della geometria e della fase e cronologia del regolatore per attribuire una causa. Mantenere separati recuperi TCP e pause senza ritrasmissioni.
+
+**Decisione attuale.** Conservare REF. C4 ha priorità di prova per portabilità e minore complessità, LDMIA resta in gara. Dopo la baseline confrontare pari settori sullo stesso tratto, pari velocità effettiva entro il 5% e profilo libero a regime per almeno 40 s. Ripetere a ordine inverso e con ritorno REF prima della selezione. Verificare anche i servizi ordinari. Cercare almeno il 5% di risparmio globale in entrambi gli ordini e nessuna regressione ripetuta del servizio oltre la dispersione dei controlli. Per preferire LDMIA occorrono altri due punti di risparmio sul costo REF, superiori anche a dispersione e incertezza. Qualunque errore di integrità o di rientro esclude la promozione.
+
+### Quanto dipende dal regolatore?
+
+Le 30 proiezioni di [MEM-04C](https://github.com/LoreXaI/Revival-OS/blob/295f13f/wiki/docs/testing/mem04c-phy.md) sono conservate. Con il 10% di risparmio netto si libererebbero 8,89 punti di core a 32 MiB/s e il tetto solo CPU diventerebbe 39,98 MiB/s. In 72 scenari di sensibilità SIM-08, profondità quattro, il profilo nativo senza limite esplicito con dischi da 28 MiB/s resta a 27,99 anche passando da zero a 25% di risparmio. Con capacità storage di 96 MiB/s sale da 35,98 a 47,97. Con limite 32 le attese passano da 4 a 10 in quest’ultimo scenario.
+
+Il costo del confronto nel kernel fisico, l’effetto netto sul servizio e il nuovo limite restano aperti. Ricalibrare soltanto dopo le misure globali, con profili REF, C4 e LDMIA distinti e controlli indipendenti. Riesaminare poi i regolatori nativo, a 100 ms, frazionario e adattivo, le barriere, gli arretrati, le scritture e il secondo lettore. Riservare a SCHED-01 la contesa residua.
+
+## Come ripetere la verifica?
+
+[Codice e prerequisiti](https://github.com/LoreXaI/Revival-OS/tree/3d35668/tools/raid1-opt-01) · [Avvii, tentativi esclusi e riproduzione](https://github.com/LoreXaI/Revival-OS/blob/3d35668/tools/raid1-opt-01/guest/README.md) · [Previsioni di C](https://github.com/LoreXaI/Revival-OS/blob/05935c9/tools/raid1-opt-01/guest/FORECAST.md).
+
+Il manifesto riporta i comandi e gli identificativi delle sorgenti. La riduzione indipendente dei 32 intervalli e la decodifica RC01 si ripetono dagli estratti. Le prove complete richiedono anche gli ingressi privati di laboratorio. Le console restano nel deposito con le ricevute di avvio. Il messaggio `check done` può precedere lo svuotamento delle richieste. Controllare anche il ritorno a idle e il contatore finale.
+
+* **Provenienza** · [manifest.json](evidence/raid1-opt-01/v1/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v1/SHA256SUMS.txt)
+* **Build e ritorno** · [modules.json](evidence/raid1-opt-01/v1/modules.json) · [abi.json](evidence/raid1-opt-01/v1/abi.json) · [semantic.json](evidence/raid1-opt-01/v1/semantic.json) · [usb.json](evidence/raid1-opt-01/v1/usb.json) · [diag.json](evidence/raid1-opt-01/v1/diag.json)
+* **ARM926 e sensibilità** · [orders.json](evidence/raid1-opt-01/v1/orders.json) · [guest.json](evidence/raid1-opt-01/v1/guest.json) · [sensitivity.json](evidence/raid1-opt-01/v1/sensitivity.json) · [sim.json](evidence/raid1-opt-01/v1/sim.json)
+* **RC01, confronto e parentesi vuota** · [rc01-1.hex.txt](evidence/raid1-opt-01/v1/rc01-1.hex.txt) · [rc01-1.json](evidence/raid1-opt-01/v1/rc01-1.json) · [rc01-2.hex.txt](evidence/raid1-opt-01/v1/rc01-2.hex.txt) · [rc01-2.json](evidence/raid1-opt-01/v1/rc01-2.json)

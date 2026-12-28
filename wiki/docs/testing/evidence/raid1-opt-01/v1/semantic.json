@@ -1,0 +1,193 @@
+{
+  "cc": "13.3.0",
+  "flags": {
+    "arm": [
+      "-Os",
+      "-march=armv5te",
+      "-mfloat-abi=soft",
+      "-marm",
+      "-mtune=xscale",
+      "-mapcs",
+      "-mno-sched-prolog",
+      "-fno-omit-frame-pointer",
+      "-fconserve-stack",
+      "-static"
+    ],
+    "common": [
+      "-fno-strict-aliasing",
+      "-fno-builtin",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-stack-protector"
+    ],
+    "host": [
+      "-O2",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie"
+    ]
+  },
+  "gcc": "15.2.0",
+  "mem04c": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+  "qemu": "qemu-arm version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.3)",
+  "sources": {
+    "decision.h": "afb3bb13144978bc5b8220636e79be050d1bcc13670e4d46a6e29535c1e22bd7",
+    "drivers/md/raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+    "lib/bitmap.c": "c616e82207126892621e6285f1d29690b1da0c8f167cab3b9ec898b559942806",
+    "page.c": "11bcaba6a834762375ffd4b1ee56ca7f6d6b742db9f897919ea9297e47a178f4"
+  },
+  "variants": {
+    "BITMAP": {
+      "arm926": {
+        "MEM04C": 159746,
+        "abi": 4,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 8203,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "host": {
+        "MEM04C": 159746,
+        "abi": 0,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 8203,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "linked": {
+        "bytes": 96,
+        "calls": {
+          "60": "counted",
+          "80": "__bitmap_equal"
+        },
+        "helper_sha256": "154ad48da06de96e30a823f93c7a90737b1c2dfc99b954df44ba504524f4417d"
+      },
+      "module": {
+        "MEM04C": 159746,
+        "abi": 4,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 8203,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "module_sha256": "b4f0c79f8dac8a1227a06fdeb5758b384fd5936d653f9285f9d360b8b8a52d55",
+      "patch_sha256": "c44e896cc4aaa0e0357c6f6fbec6bebebcc10a7e9971be9b95a1958e1d1f2879",
+      "raid1_c_sha256": "638115af54aff083620246d148cbcb4721553cc887673c63f7f94c5d2a323717"
+    },
+    "C4": {
+      "arm926": {
+        "MEM04C": 159746,
+        "abi": 4,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 8203,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "host": {
+        "MEM04C": 159746,
+        "abi": 0,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 8203,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "linked": {
+        "bytes": 184,
+        "calls": {
+          "76": "counted"
+        },
+        "helper_sha256": "d0b75b139705e123fd340b3b1d651fe1a023a29819257dbcc025cda6968b950d"
+      },
+      "module": {
+        "MEM04C": 159746,
+        "abi": 4,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 8203,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "module_sha256": "ec36bd659e35f6daae067df0260eb43bbebb4c3763a7d62a557fa961d97ed062",
+      "patch_sha256": "e3ad15f877465134ed764708e7eccc6f64200fa463c69e71abf1811c218ab5f8",
+      "raid1_c_sha256": "504c14e2e2d210b652c8172048d8334006d45ef74d13dceaa9f4307936bd5a52"
+    },
+    "LDMIA": {
+      "arm926": {
+        "MEM04C": 159746,
+        "abi": 4,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 8203,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "host": {
+        "MEM04C": 159746,
+        "abi": 0,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 0,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "linked": {
+        "bytes": 120,
+        "calls": {
+          "60": "counted"
+        },
+        "helper_sha256": "60453ddeaad9fce1822fb039e673d97c8a5b34615f4b882e83a427e8542320cf"
+      },
+      "module": {
+        "MEM04C": 159746,
+        "abi": 4,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 8203,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "module_sha256": "f0c88ebc429789028ccc377d7a8c728cb8c64af87a254ed7ece925d5bdd9016e",
+      "patch_sha256": "8013b70a65a06f8870f90886b1ef957a19a0cde21c16399ed2826c48d96c6470",
+      "raid1_c_sha256": "2172ac76c09ee87c0f0e2ef6b4788af64c3ed7f63a9bbfe3a4c09dd4c7afed92"
+    },
+    "REF": {
+      "arm926": {
+        "MEM04C": 159746,
+        "abi": 4,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 0,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "host": {
+        "MEM04C": 159746,
+        "abi": 0,
+        "compared": 7008,
+        "decisions": 1790,
+        "extra": 7,
+        "fast": 0,
+        "predicates": 159746,
+        "repair_cases": 895
+      },
+      "module_sha256": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073",
+      "raid1_c_sha256": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00"
+    }
+  }
+}
