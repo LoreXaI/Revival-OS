@@ -22,6 +22,8 @@ LOCK = "/run/revival-amule.service.lock"
 RUNTIME = "/run/revival-amule"
 JAIL_DATA = f"{RUNTIME}/jail/storage"
 DATA = "/srv/revival/data/amule"
+GATE = "/run/revival-storage-protection"
+PUBLISH_GATE = "/fixture/publish-storage-gate"
 
 
 def debugfs(image, command):
@@ -109,12 +111,45 @@ int main(int argc, char **argv)
         "usr/sbin/revival-thermal": '#!/bin/sh\n[ "$#:$1" = 1:ready ] && [ ! -e /run/thermal-not-ready ]\n',
         "usr/sbin/revival-apps": '#!/bin/sh\nset -eu\n[ "$#:$1:$2" = 2:materialize:amule ]\n'
         'mkdir -p /run/revival-apps/amule\n'
-        'cp -a /fixture/payload /run/revival-apps/amule/\n',
+        'cp -a /fixture/payload /run/revival-apps/amule/\n'
+        'if [ -f /run/amule-materialize-gate ]; then\n'
+        '    IFS= read -r mode </run/amule-materialize-gate\n'
+        '    rm /run/amule-materialize-gate\n'
+        '    case "$mode" in\n'
+        f'        renew) {PUBLISH_GATE} 0 ;;\n'
+        f'        revoke) {PUBLISH_GATE} 1 ;;\n'
+        f'        transient-block) {PUBLISH_GATE} 1 && {PUBLISH_GATE} 0 ;;\n'
+        '        *) exit 2 ;;\n'
+        '    esac\n'
+        'fi\n',
+        PUBLISH_GATE.removeprefix("/"): f"""#!/bin/sh
+set -eu
+case "$#:$1" in 1:[01]) ;; *) exit 2 ;; esac
+scope={GATE}
+mkdir -p "$scope"
+rev=0 last=0
+if [ -f "$scope/gate-proof" ]; then
+    read -r version rev ino sample p2p index check capacity shutdown last rest <"$scope/gate-proof"
+fi
+rev=$((rev + 1))
+if [ "$1" = 1 ]; then last=$rev; fi
+read -r uptime ignored </proc/uptime
+sample=${{uptime%%.*}}
+printf 'v1 %s %s 0 0 0 0\n' "$sample" "$1" >"$scope/.gate"
+chmod 0644 "$scope/.gate"
+ino=$(stat -c %i "$scope/.gate")
+printf 'v1 %s %s %s %s 0 0 0 0 %s 0 0 0 0\n' "$rev" "$ino" "$sample" "$1" "$last" >"$scope/.proof"
+chmod 0644 "$scope/.proof"
+mv -f "$scope/.gate" "$scope/gate"
+mv -f "$scope/.proof" "$scope/gate-proof"
+""",
     }.items():
         path = overlay / name
         path.write_text(script)
         path.chmod(0o755)
     shutil.copy2(BUILDROOT / "full-system/revival-raid-read-write", overlay / RAID.removeprefix("/"))
+    protection = overlay / "usr/lib/revival/storage-protection.sh"
+    shutil.copy2(BUILDROOT / "full-system/storage-protection/storage-protection.sh", protection)
     commands = work / "overlay.debugfs"
     with commands.open("w") as batch:
         for path in sorted(overlay.rglob("*")):
@@ -149,6 +184,7 @@ def prepare_guest(guest, address="192.0.2.15", *, ed2k=False):
           '! revivalctl config set amule.udp_port 4665 && '
           "revision=$(revivalctl config get amule | sed -n 's/.*\"revision\":\"\\([0-9a-f]*\\)\".*/\\1/p') && "
           "test -n \"$revision\" && revivalctl config apply amule \"$revision\"")
+    SHELL(guest, f"{PUBLISH_GATE} 0")
 
 
 def prepare_raid(guest):
@@ -175,6 +211,24 @@ def verify_automatic_shutdown(guest):
     SHELL(guest, f"for n in $(seq 1 12); do test ! -e /run/revival-amule/worker && break; sleep 1; done; "
           f"{SERVICE} summary | grep -Fq '\"payload_mounts\":\"unknown\"' && "
           "test ! -e /run/revival-amule/worker && ! pidof amuled amuleapi && unlink /run/thermal-not-ready")
+
+
+def verify_gate_lifecycle(guest):
+    marker = f"{GATE}/resume-amule"
+    clean = (f"! pidof amuled amuleapi && test ! -e {RUNTIME}/worker && "
+             f"test ! -e /run/revival-amule-gateway && ! grep -Fq '{RUNTIME}/jail' /proc/self/mountinfo")
+    SHELL(guest, f"{PUBLISH_GATE} 0 && {clean}")
+    for mode in ("revoke", "transient-block"):
+        SHELL(guest, f"printf '%s\\n' {mode} >/run/amule-materialize-gate && "
+              f"! {SERVICE} start && {SERVICE} summary | grep -Fq '\"last_error\":\"storage_protection_active\"' && "
+              f"{clean} && {PUBLISH_GATE} 0")
+    SHELL(guest, f"printf '%s\\n' renew >/run/amule-materialize-gate && {SERVICE} start && "
+          f"{SERVICE} summary | grep -Fq '\"api_ready\":true' && pidof amuled && pidof amuleapi")
+    SHELL(guest, f"{PUBLISH_GATE} 1 && {SERVICE} storage-pause && {clean} && test -f {marker}")
+    SHELL(guest, f"{PUBLISH_GATE} 0 && {SERVICE} storage-resume && "
+          f"{SERVICE} summary | grep -Fq '\"api_ready\":true' && test ! -e {marker}")
+    SHELL(guest, f"{SERVICE} stop && {clean} && test ! -e {marker}")
+    print("PASS aMule renewal during materialization, persistent and transient veto, protected pause/resume and cleanup")
 
 
 def verify(guest):
@@ -319,6 +373,7 @@ def verify(guest):
           f"{SERVICE} start && {fallback} && /fixture/occupy-api acl-present {DATA}/temp/999.part && "
           f"{SERVICE} stop && rm {DATA}/temp/999.part && "
           "echo 'PASS pre-existing partial ACL and metadata are retained in fallback'")
+    verify_gate_lifecycle(guest)
     SHELL(guest, "revivalctl config set amule.incoming_dir complete && "
           "revivalctl config set amule.temp_dir partial && "
           "revision=$(revivalctl config get amule | sed -n 's/.*\"revision\":\"\\([0-9a-f]*\\)\".*/\\1/p') && "

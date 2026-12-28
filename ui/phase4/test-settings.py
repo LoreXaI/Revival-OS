@@ -168,6 +168,9 @@ class Fixture(BaseHTTPRequestHandler):
     https_actions = []
     apps = []
     app_actions = []
+    amule_summary = (200, {"installed": False})
+    amule_after_start = None
+    amule_actions = []
     native_session = True
     authenticated = True
     update = {"schema": 1, "capable": True, "phase": "empty", "bytes": 0, "total": 0, "token": "",
@@ -224,6 +227,9 @@ class Fixture(BaseHTTPRequestHandler):
             self.read_torrent(parse_qs(request.query))
         elif request.path == "/api/apps":
             self.write(200, {"schema": 1, "apps": self.apps})
+        elif request.path == "/api/amule":
+            assert request.query == "action=summary"
+            self.write(*self.amule_summary)
         elif request.path == "/api/media":
             query = parse_qs(request.query)
             action, = query["action"]
@@ -387,6 +393,11 @@ class Fixture(BaseHTTPRequestHandler):
             return self.change_update(action, raw)
         if request.path == "/api/apps":
             return self.change_apps(action, raw)
+        if request.path == "/api/amule":
+            assert action == "start" and raw == b"{}" and self.amule_after_start is not None
+            Fixture.amule_actions.append(action)
+            Fixture.amule_summary = (200, self.amule_after_start)
+            return self.write(202, {"accepted": True, "action": action})
         if request.path == "/api/tls" and action == "import":
             assert self.headers["Content-Type"] == "application/octet-stream"
             self.https_actions.append((action, raw))
@@ -1874,7 +1885,59 @@ def exercise_torrents(run, screenshot, press, screenshots):
 
 
 
-def exercise(driver, browser_url, screenshots=None):
+def exercise_amule(run):
+    start = '[data-amule-action="start"]'
+    blocked = {"installed": True, "enabled": True, "running": False, "transition": False,
+               "reason": "storage_protection_active", "last_error": "raid_path_invalid"}
+
+    def button_disabled():
+        return run(f"return document.querySelector({json.dumps(start)})?.disabled")
+
+    def wait_reason(text):
+        eventually(lambda: text in (run("return document.querySelector('#amule-engine-reason')?.textContent") or ""))
+
+    def refresh():
+        run("document.querySelector('#torrents-reload').click()")
+
+    Fixture.amule_summary = (200, {**blocked, "enabled": False, "reason": "disabled", "last_error": "service_disabled"})
+    run("location.hash = 'services/torrents'")
+    wait_reason("seleziona Abilita servizio, poi Salva e Applica")
+    assert button_disabled()
+    assert run("return Boolean(document.querySelector('#amule-download-engine a[href=\"#settings/amule\"]'))")
+
+    Fixture.amule_summary = (200, blocked)
+    refresh()
+    wait_reason("La protezione del volume dati impedisce l’avvio")
+    wait_reason("Ultimo errore di aMule. Le cartelle aMule sul RAID non sono disponibili.")
+    assert button_disabled()
+    run(f"document.querySelector({json.dumps(start)}).click()")
+    assert not Fixture.amule_actions
+
+    ready = {**blocked, "reason": "stopped", "last_error": "storage_protection_active"}
+    Fixture.amule_summary = (200, ready)
+    refresh()
+    wait_reason("Ultimo errore di aMule. La protezione del volume dati impedisce l’avvio")
+    eventually(lambda: button_disabled() is False)
+
+    Fixture.amule_after_start = blocked
+    run(f"const start = document.querySelector({json.dumps(start)}); start.click(); start.click()")
+    wait_reason("Ultimo errore di aMule. Le cartelle aMule sul RAID non sono disponibili.")
+    assert button_disabled() and Fixture.amule_actions == ["start"]
+
+    Fixture.amule_summary = (200, ready)
+    refresh()
+    eventually(lambda: button_disabled() is False)
+    Fixture.amule_after_start = {**ready, "running": True, "reason": "api_unavailable",
+                                "api_ready": False, "last_error": None}
+    run(f"document.querySelector({json.dumps(start)}).click()")
+    eventually(lambda: run("return document.querySelector('#amule-engine-status').textContent") == "Attivo")
+    assert button_disabled() and Fixture.amule_actions == ["start", "start"]
+    wait_reason("Motore attivo. Interfaccia temporaneamente indisponibile.")
+    assert "Ultimo errore" not in run("return document.querySelector('#amule-engine-reason').textContent")
+    Fixture.amule_summary = (200, {"installed": False})
+
+
+def exercise(driver, browser_url, screenshots=None, amule_only=False):
     session = browser_request(driver, "/session", {"capabilities": {"alwaysMatch": {
         "browserName": "firefox", "acceptInsecureCerts": True, "moz:firefoxOptions": {
             "args": ["-headless"], "prefs": {"network.proxy.type": 0},
@@ -1895,6 +1958,9 @@ def exercise(driver, browser_url, screenshots=None):
         browser_request(driver, path + "/url", {"url": browser_url})
         eventually(lambda: run("return document.querySelector('#connection-state').dataset.state === 'online' && "
                                "!document.querySelector('.settings-nav').hidden"))
+        if amule_only:
+            exercise_amule(run)
+            return
         missing_navigation = run("""
             return ['#files', '#share-permissions', '#services/media', '#apps'].filter(route => {
               const link = document.querySelector(`nav a[href="${route}"]`);
@@ -2786,6 +2852,7 @@ def exercise(driver, browser_url, screenshots=None):
             ]})
 
         exercise_torrents(run, torrent_snapshot, press_key, screenshots)
+        exercise_amule(run)
         exercise_apps(run, lambda: browser_request(driver, path + "/screenshot"), screenshots)
         exercise_system_update(run)
         exercise_media(run, lambda: browser_request(driver, path + "/screenshot"), screenshots)
@@ -3768,18 +3835,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--screenshots", type=Path, help="directory for browser screenshots using fixture data")
     parser.add_argument("--public", type=Path, help="web assets extracted from a release image")
+    parser.add_argument("--amule-only", action="store_true", help="exercise only the aMule lifecycle card")
     args = parser.parse_args()
     if args.public:
-        exercise_public(args.public, args.screenshots)
+        exercise_public(args.public, args.screenshots, args.amule_only)
     else:
         with TemporaryDirectory(prefix="revival-dashboard-fixture-") as directory:
             public = Path(directory)
             build_public(public, packages=True, media=True)
-            exercise_public(public, args.screenshots)
-    print("PASS Firefox navigation, telemetry, settings, users, HTTPS/TLS, IPv4, logs, storage, power, remote access, rTorrent, packages and Revival Media")
+            exercise_public(public, args.screenshots, args.amule_only)
+    print("PASS Firefox aMule lifecycle" if args.amule_only else
+          "PASS Firefox navigation, telemetry, settings, users, HTTPS/TLS, IPv4, logs, storage, power, remote access, rTorrent, aMule, packages and Revival Media")
 
 
-def exercise_public(public, screenshots):
+def exercise_public(public, screenshots, amule_only=False):
     Fixture.public = public
     if screenshots:
         screenshots.mkdir(parents=True, exist_ok=True)
@@ -3798,7 +3867,7 @@ def exercise_public(public, screenshots):
                         return False
 
                 eventually(ready)
-                exercise(driver, f"http://127.0.0.1:{fixture.server_port}/", screenshots)
+                exercise(driver, f"http://127.0.0.1:{fixture.server_port}/", screenshots, amule_only)
             finally:
                 process.terminate()
                 fixture.shutdown()

@@ -122,7 +122,6 @@ def exercise(d):
     (d/'empty').touch()
     (d/'index-request').touch()
     (d/'volume-id').write_text('mock\n')
-    (d/'.version').write_text('1\n')
     (d/'autostart').touch()
     script('media-storage','echo ok')
     switches = '''
@@ -144,18 +143,7 @@ watch_scan() { :; }
 index_work
 wait
 '''
-    amule = function(APPS/'amule/revival-amule','start').replace('/usr/sbin/revival-apps materialize amule','swap') + '''
-enabled=true power_lock=power.lock runtime=. amule_payload=.
-validated_settings() { :; }
-core_alive() { return 1; }
-owned_worker() { return 1; }
-jail_mounted() { return 1; }
-active_version() { echo 1; }
-raid_ready() { :; }
-ready() { :; }
-start
-wait
-'''
+    # apps/amule/test-launch-storage.py covers the launcher that accepts a healthy renewal.
     # The boot-only deferral is a subshell. Ordinary start must never arm it.
     rt = (FS/'revival-rtorrent').read_text()
     start = rt.index('\ndefer_init() (') + 1
@@ -180,14 +168,14 @@ maintenance_token=$protect_token
 swap
 if maintenance_protected; then [ "$reason" = protection_pending ]; else touch launched; fi
 '''
-    for name, body in [('media',media), ('amule',amule), ('rtorrent',torrent), ('maintenance',scheduler)]:
+    for name, body in [('media',media), ('rtorrent',torrent), ('maintenance',scheduler)]:
         for change in (0,1):
             publish()
             publish(2,prefix='next-')
             script('runtime', 'if [ "$1" = identity ]; then echo mock; else '+
                    (move+'; ' if change else '')+'echo 1 idle; fi')
             (d/'launched').unlink(missing_ok=True)
-            sh('change='+str(change)+'\n'+switches+body,44 if change and name in ('amule','rtorrent') else 0)
+            sh('change='+str(change)+'\n'+switches+body,44 if change and name == 'rtorrent' else 0)
             assert (d/'launched').exists() == (not change), name
         print('PASS', name, 'stable admission and same-decision new revision blocked before dispatch')
 
