@@ -1,0 +1,330 @@
+{
+  "windows": {
+    "REF": {
+      "range_KiB": [
+        1564736,
+        3284096
+      ],
+      "intervals": 8,
+      "seconds": 48.29000000000087,
+      "MiB": 1679.0625,
+      "MiB_s": 34.770397597845715,
+      "cpu_ms_MiB": 28.76605248464545,
+      "user_ms_MiB": 2.3465475525777033,
+      "reads_MiB": 15.825497859668713,
+      "KiB_read": 129.4065934065934,
+      "irq_MiB": 15.818351014330913,
+      "inputs_MiB": 31.998808859110365,
+      "post_minus_pre_KiB": -2696
+    },
+    "LDMIA": {
+      "range_KiB": [
+        3126336,
+        6773312
+      ],
+      "intervals": 8,
+      "seconds": 50.14999999999998,
+      "MiB": 3561.5,
+      "MiB_s": 71.01694915254241,
+      "cpu_ms_MiB": 14.075529973325846,
+      "user_ms_MiB": 1.4151340727221677,
+      "reads_MiB": 7.518461322476485,
+      "KiB_read": 272.48459498823615,
+      "irq_MiB": 7.457251158219851,
+      "inputs_MiB": 32.01291590621929,
+      "post_minus_pre_KiB": -3084
+    },
+    "LDMIA-R": {
+      "range_KiB": [
+        3100992,
+        6750272
+      ],
+      "intervals": 8,
+      "seconds": 50.069999999999936,
+      "MiB": 3563.75,
+      "MiB_s": 71.17535450369492,
+      "cpu_ms_MiB": 14.049807085233251,
+      "user_ms_MiB": 1.2542967379866714,
+      "reads_MiB": 7.265941774815854,
+      "KiB_read": 282.0261064339229,
+      "irq_MiB": 7.201122413188355,
+      "inputs_MiB": 32.0199228340933,
+      "post_minus_pre_KiB": -7328
+    },
+    "LDMIA-R-U": {
+      "range_KiB": [
+        3423104,
+        7387840
+      ],
+      "intervals": 8,
+      "seconds": 48.72000000000003,
+      "MiB": 3871.8125,
+      "MiB_s": 79.47069991789814,
+      "cpu_ms_MiB": 12.180341894138728,
+      "user_ms_MiB": 0.9272143214579734,
+      "reads_MiB": 10.104828165103553,
+      "KiB_read": 202.56088334526123,
+      "irq_MiB": 10.026311966294855,
+      "inputs_MiB": 31.992251690907036,
+      "post_minus_pre_KiB": -148
+    },
+    "LDMIA-U": {
+      "range_KiB": [
+        3471872,
+        7345728
+      ],
+      "intervals": 8,
+      "seconds": 49.40000000000009,
+      "MiB": 3783.0625,
+      "MiB_s": 76.58021255060714,
+      "cpu_ms_MiB": 12.852021345140345,
+      "user_ms_MiB": 1.0758479406565449,
+      "reads_MiB": 9.431512167721257,
+      "KiB_read": 217.03677130044844,
+      "irq_MiB": 9.326570734689158,
+      "inputs_MiB": 31.986783194832228,
+      "post_minus_pre_KiB": 96
+    }
+  },
+  "pairs": [
+    {
+      "pair": [
+        "REF",
+        "LDMIA"
+      ],
+      "speed_gain_pct": 104.2454330661506,
+      "cpu_saved_pct": 51.068955391640934,
+      "region": {
+        "arms": [
+          "65b038bd2f037fde90a68de9929a07bfb4616ac15b505e904ad6bd29fb26dcfe",
+          "7dc74880554ffa45a83e0d661a666d81d3ca68ec1e54edac189204d309a63c82"
+        ],
+        "common_MiB": 154.0625,
+        "interior": [
+          null,
+          null
+        ],
+        "matching_KiB": [],
+        "same_region": null
+      }
+    },
+    {
+      "pair": [
+        "REF",
+        "LDMIA-U"
+      ],
+      "speed_gain_pct": 120.24543244035799,
+      "cpu_saved_pct": 55.32226275398611,
+      "region": {
+        "arms": [
+          "65b038bd2f037fde90a68de9929a07bfb4616ac15b505e904ad6bd29fb26dcfe",
+          "b81f2cbcb213583aab21dfcb0fe84e1562ddf0798bc619652e0a9f3b73690296"
+        ],
+        "common_MiB": 0.0,
+        "interior": [
+          null,
+          null
+        ],
+        "matching_KiB": [],
+        "same_region": null
+      }
+    },
+    {
+      "pair": [
+        "LDMIA",
+        "LDMIA-U"
+      ],
+      "speed_gain_pct": 7.833712183432429,
+      "cpu_saved_pct": 8.69245158444576,
+      "region": {
+        "arms": [
+          "7dc74880554ffa45a83e0d661a666d81d3ca68ec1e54edac189204d309a63c82",
+          "b81f2cbcb213583aab21dfcb0fe84e1562ddf0798bc619652e0a9f3b73690296"
+        ],
+        "common_MiB": 3224.0625,
+        "interior": [
+          {
+            "range_KiB": [
+              3619840,
+              6773312
+            ],
+            "intervals": 7,
+            "seconds": 44.25999999999999,
+            "MiB": 3079.5625,
+            "MiB_s": 69.57890872119296,
+            "cpu_ms_MiB": 14.36567694274755,
+            "user_ms_MiB": 1.5424268869360502,
+            "reads_MiB": 7.4377448095305745,
+            "KiB_read": 275.5534599432438,
+            "irq_MiB": 7.377996062752421
+          },
+          {
+            "range_KiB": [
+              3471872,
+              6442496
+            ],
+            "intervals": 6,
+            "seconds": 36.07000000000005,
+            "MiB": 2901.0,
+            "MiB_s": 80.42694760188512,
+            "cpu_ms_MiB": 12.213029989658738,
+            "user_ms_MiB": 0.8859014133057567,
+            "reads_MiB": 9.61047914512237,
+            "KiB_read": 213.06398852223816,
+            "irq_MiB": 9.499827645639435
+          }
+        ],
+        "matching_KiB": [],
+        "same_region": null
+      }
+    },
+    {
+      "pair": [
+        "LDMIA-R",
+        "LDMIA-R-U"
+      ],
+      "speed_gain_pct": 11.65480027749295,
+      "cpu_saved_pct": 13.305984770847024,
+      "region": {
+        "arms": [
+          "d8168e0fa2ec528b500587f7fe5a14341d110858a3c8f488a8d7cf5d948e63b0",
+          "b6c49abd10a9173805ddd167ab874ab02ad98a5f1688b9432a7681d017031ba9"
+        ],
+        "common_MiB": 3249.1875,
+        "interior": [
+          {
+            "range_KiB": [
+              3581184,
+              6750272
+            ],
+            "intervals": 7,
+            "seconds": 44.07999999999993,
+            "MiB": 3094.8125,
+            "MiB_s": 70.20899500907453,
+            "cpu_ms_MiB": 14.243189207746834,
+            "user_ms_MiB": 1.3441848254134943,
+            "reads_MiB": 7.185572631621463,
+            "KiB_read": 285.29184279161797,
+            "irq_MiB": 7.118363390350789
+          },
+          {
+            "range_KiB": [
+              3423104,
+              6463680
+            ],
+            "intervals": 6,
+            "seconds": 36.82999999999993,
+            "MiB": 2969.3125,
+            "MiB_s": 80.62211512354075,
+            "cpu_ms_MiB": 11.982571723252436,
+            "user_ms_MiB": 0.8688880001683892,
+            "reads_MiB": 10.202024879496516,
+            "KiB_read": 200.62615125606575,
+            "irq_MiB": 10.11479930118504
+          }
+        ],
+        "matching_KiB": [],
+        "same_region": null
+      }
+    },
+    {
+      "pair": [
+        "LDMIA",
+        "LDMIA-R"
+      ],
+      "speed_gain_pct": 0.2230528810978072,
+      "cpu_saved_pct": 0.18274898452379507,
+      "region": {
+        "arms": [
+          "7dc74880554ffa45a83e0d661a666d81d3ca68ec1e54edac189204d309a63c82",
+          "d8168e0fa2ec528b500587f7fe5a14341d110858a3c8f488a8d7cf5d948e63b0"
+        ],
+        "common_MiB": 3539.0,
+        "interior": [
+          {
+            "range_KiB": [
+              3126336,
+              6279936
+            ],
+            "intervals": 7,
+            "seconds": 43.66999999999996,
+            "MiB": 3079.6875,
+            "MiB_s": 70.52181131211364,
+            "cpu_ms_MiB": 14.173515981735159,
+            "user_ms_MiB": 1.4254693049213598,
+            "reads_MiB": 7.3721765601217655,
+            "KiB_read": 277.8040873854827,
+            "irq_MiB": 7.319898528665652
+          },
+          {
+            "range_KiB": [
+              3581184,
+              6750272
+            ],
+            "intervals": 7,
+            "seconds": 44.07999999999993,
+            "MiB": 3094.8125,
+            "MiB_s": 70.20899500907453,
+            "cpu_ms_MiB": 14.243189207746834,
+            "user_ms_MiB": 1.3441848254134943,
+            "reads_MiB": 7.185572631621463,
+            "KiB_read": 285.29184279161797,
+            "irq_MiB": 7.118363390350789
+          }
+        ],
+        "matching_KiB": [],
+        "same_region": null
+      }
+    },
+    {
+      "pair": [
+        "LDMIA-U",
+        "LDMIA-R-U"
+      ],
+      "speed_gain_pct": 3.7744572272907506,
+      "cpu_saved_pct": 5.226255333411778,
+      "region": {
+        "arms": [
+          "b81f2cbcb213583aab21dfcb0fe84e1562ddf0798bc619652e0a9f3b73690296",
+          "b6c49abd10a9173805ddd167ab874ab02ad98a5f1688b9432a7681d017031ba9"
+        ],
+        "common_MiB": 3783.0625,
+        "interior": [
+          {
+            "range_KiB": [
+              3471872,
+              7345728
+            ],
+            "intervals": 8,
+            "seconds": 49.40000000000009,
+            "MiB": 3783.0625,
+            "MiB_s": 76.58021255060714,
+            "cpu_ms_MiB": 12.852021345140345,
+            "user_ms_MiB": 1.0758479406565449,
+            "reads_MiB": 9.431512167721257,
+            "KiB_read": 217.03677130044844,
+            "irq_MiB": 9.326570734689158
+          },
+          {
+            "range_KiB": [
+              3942912,
+              6859456
+            ],
+            "intervals": 6,
+            "seconds": 36.86999999999989,
+            "MiB": 2848.1875,
+            "MiB_s": 77.24945755356681,
+            "cpu_ms_MiB": 12.534287156305545,
+            "user_ms_MiB": 1.0427684272892848,
+            "reads_MiB": 9.966338241425468,
+            "KiB_read": 205.4917212710491,
+            "irq_MiB": 9.884180728972373
+          }
+        ],
+        "matching_KiB": [],
+        "same_region": null
+      }
+    }
+  ],
+  "independent_orders": false
+}

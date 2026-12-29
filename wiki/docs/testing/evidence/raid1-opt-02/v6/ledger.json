@@ -1,0 +1,412 @@
+[
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ref-mixed-01",
+      "parent_sha256": "31ac371118a6face83f57564a7178e513d63d00d5461c40e5211c6e6ab4c2024",
+      "variant": "REF",
+      "formal_timing": false,
+      "formal_functional": false,
+      "payload_status": "verified_sha256_and_length",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "child_sha256": "6089d01cf15a26dfb1c3ce9cde52576d8fe5236d65a85001c321e7656228f6a9",
+      "postflight": false,
+      "listener": "fallback_cleanup_witness",
+      "payload_sha256": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+      "delivered_B": 51380224,
+      "metric_scope": "diagnostic_GET_and_intervals",
+      "telemetry": "missing_POST_census_and_TCP_pair"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "verified_sha256_and_length"
+      },
+      "measurements": "diagnostic_GET_and_intervals",
+      "telemetry": "missing_POST_census_and_TCP_pair",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "fallback_cleanup_witness"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ref-solo-01",
+      "parent_sha256": "65b038bd2f037fde90a68de9929a07bfb4616ac15b505e904ad6bd29fb26dcfe",
+      "variant": "REF",
+      "formal_timing": true,
+      "formal_functional": null,
+      "payload_status": "not_applicable",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "active_frames": 9,
+      "telemetry": "9/9",
+      "metric_scope": "isolated_plateau"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "not_applicable"
+      },
+      "measurements": "isolated_plateau",
+      "telemetry": "9/9",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmia-solo-01",
+      "parent_sha256": "7dc74880554ffa45a83e0d661a666d81d3ca68ec1e54edac189204d309a63c82",
+      "variant": "LDMIA",
+      "formal_timing": true,
+      "formal_functional": null,
+      "payload_status": "not_applicable",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "active_frames": 9,
+      "telemetry": "9/9",
+      "metric_scope": "isolated_plateau"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "not_applicable"
+      },
+      "measurements": "isolated_plateau",
+      "telemetry": "9/9",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmia-mixed-02",
+      "parent_sha256": "bbce12de0a14f5617116e314e4c7d8ae5ca30f576e8a527f481ccebeef4d18e9",
+      "variant": "LDMIA",
+      "formal_timing": false,
+      "formal_functional": false,
+      "payload_status": "no_GET",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "child_sha256": "5d4cb1c130e8de4c22e03c9d1e4a118e8cfe25dd72d967dfc750e1480f6a7d1d",
+      "postflight": true,
+      "listener": "fallback_cleanup_witness",
+      "metric_scope": "administrative_PRE_only",
+      "telemetry": "missing_active_before"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "no_GET"
+      },
+      "measurements": "administrative_PRE_only",
+      "telemetry": "missing_active_before",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "fallback_cleanup_witness"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmiar-solo-01",
+      "parent_sha256": "4d20d9fdb7289c974753f63a3848940eb0e3482048146486ee0b4a8d85261930",
+      "variant": "LDMIA-R",
+      "formal_timing": null,
+      "formal_functional": null,
+      "payload_status": "not_applicable",
+      "array_status": "no_anomaly_in_recovery",
+      "native_final": "unverified",
+      "md_return": "scope_released_later",
+      "supplement_sha256": "bb6733348754508c1f953e450ace4540d2e3c60677ed63000a8ed6b808cb7bed",
+      "metric_scope": "no_check",
+      "telemetry": "pre_only_start_error"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_in_recovery",
+        "payload": "not_applicable"
+      },
+      "measurements": "no_check",
+      "telemetry": "pre_only_start_error",
+      "recovery": {
+        "md": "scope_released_later",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmiar-solo-02",
+      "parent_sha256": "d8168e0fa2ec528b500587f7fe5a14341d110858a3c8f488a8d7cf5d948e63b0",
+      "variant": "LDMIA-R",
+      "formal_timing": true,
+      "formal_functional": null,
+      "payload_status": "not_applicable",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "active_frames": 9,
+      "telemetry": "9/9",
+      "metric_scope": "isolated_plateau"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "not_applicable"
+      },
+      "measurements": "isolated_plateau",
+      "telemetry": "9/9",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmiaru-solo-01",
+      "parent_sha256": "0019f2949a00b18274ce066ca482b0775c2316a16da2c8d2bb60faa281ae631e",
+      "variant": "LDMIA-R-U",
+      "formal_timing": false,
+      "formal_functional": null,
+      "payload_status": "not_applicable",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "active_frames": 0,
+      "telemetry": "0/9",
+      "metric_scope": "no_interval"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "not_applicable"
+      },
+      "measurements": "no_interval",
+      "telemetry": "0/9",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmiaru-solo-02",
+      "parent_sha256": "b68829b7436a7e73ace54efd0eac060859ffa950a9d5059404df656410077452",
+      "variant": "LDMIA-R-U",
+      "formal_timing": false,
+      "formal_functional": null,
+      "payload_status": "not_applicable",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "active_frames": 7,
+      "telemetry": "7/9",
+      "metric_scope": "diagnostic_prefix"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "not_applicable"
+      },
+      "measurements": "diagnostic_prefix",
+      "telemetry": "7/9",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmiaru-solo-03",
+      "parent_sha256": "b6c49abd10a9173805ddd167ab874ab02ad98a5f1688b9432a7681d017031ba9",
+      "variant": "LDMIA-R-U",
+      "formal_timing": true,
+      "formal_functional": null,
+      "payload_status": "not_applicable",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "active_frames": 9,
+      "telemetry": "9/9",
+      "metric_scope": "isolated_plateau"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "not_applicable"
+      },
+      "measurements": "isolated_plateau",
+      "telemetry": "9/9",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmiaru-fd3-continuous-01",
+      "parent_sha256": "e517f5028104f1c1737ac467390bb01a04f5beec9618f276ae18ecb23122c95e",
+      "variant": "LDMIA-R-U",
+      "formal_timing": false,
+      "formal_functional": null,
+      "payload_status": "no_report",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "volume_reads_merges_sectors_written": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worker_rc": 255,
+      "native_samples": {
+        "check_after": 0,
+        "check_before": 1,
+        "idle_after": 2,
+        "idle_before": 2
+      },
+      "metric_scope": "no_reader_time",
+      "telemetry": "missing_reader_output"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "no_report"
+      },
+      "measurements": "no_reader_time",
+      "telemetry": "missing_reader_output",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmiaru-fd3-continuous-02",
+      "parent_sha256": "a750ed4a11a4786a3162528cd811077d4b80d32538ec968aa93b637570d1eaec",
+      "variant": "LDMIA-R-U",
+      "formal_timing": false,
+      "formal_functional": null,
+      "payload_status": "length_and_volume_verified_content_untested",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "volume_reads_merges_sectors_written": [
+        1024,
+        0,
+        8192,
+        0
+      ],
+      "worker_rc": 80,
+      "native_samples": {
+        "check_after": 0,
+        "check_before": 1,
+        "idle_after": 2,
+        "idle_before": 2
+      },
+      "metric_scope": "diagnostic_pread",
+      "telemetry": {
+        "done": false,
+        "active_after": false
+      },
+      "pread_ns": {
+        "n": 1024,
+        "p50": 525050,
+        "p95": 4871410,
+        "p99": 7122355,
+        "maximum": 24794150,
+        "over_16ms": 1,
+        "over_100ms": 0
+      },
+      "delivered_B": 4194304
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "length_and_volume_verified_content_untested"
+      },
+      "measurements": "diagnostic_pread",
+      "telemetry": {
+        "done": false,
+        "active_after": false
+      },
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmiau-solo-01",
+      "parent_sha256": "1720d34e02c86e6473af5d1176c46a39298885904f27eb5c6817bb5736b49111",
+      "variant": "LDMIA-U",
+      "formal_timing": false,
+      "formal_functional": null,
+      "payload_status": "not_applicable",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "active_frames": 2,
+      "telemetry": "2/9",
+      "metric_scope": "diagnostic_prefix"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "not_applicable"
+      },
+      "measurements": "diagnostic_prefix",
+      "telemetry": "2/9",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  },
+  {
+    "evidence": {
+      "run": "raid1-opt-02-ldmiau-solo-02",
+      "parent_sha256": "b81f2cbcb213583aab21dfcb0fe84e1562ddf0798bc619652e0a9f3b73690296",
+      "variant": "LDMIA-U",
+      "formal_timing": true,
+      "formal_functional": null,
+      "payload_status": "not_applicable",
+      "array_status": "no_anomaly_at_idle_edges",
+      "native_final": "cancelled_verified",
+      "md_return": "native_cancel_scope_and_two_idle_verified",
+      "active_frames": 9,
+      "telemetry": "9/9",
+      "metric_scope": "isolated_plateau"
+    },
+    "axes": {
+      "integrity": {
+        "array": "no_anomaly_at_idle_edges",
+        "payload": "not_applicable"
+      },
+      "measurements": "isolated_plateau",
+      "telemetry": "9/9",
+      "recovery": {
+        "md": "native_cancel_scope_and_two_idle_verified",
+        "listener": "not_applicable"
+      }
+    }
+  }
+]

@@ -1,0 +1,146 @@
+{
+  "modules_sha256": "3112661cca12219b13db9f27f56234dd217567a2e3b046196a86ab9a5371ddb8",
+  "transitions": [
+    {
+      "source": "REF",
+      "target": "LDMIA",
+      "loaded": {
+        "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+        "raid1": "a004b288526740b05d8a5356d7f2561b0d8f85a412f7156ccb34ddc7636bd3bc"
+      },
+      "p1": "fa8d7e5148ceb31fcec34e20c157c1d6e6c2cad0d6dd247e17d225fbacf319b8",
+      "writer": "installed",
+      "final": "installed",
+      "different_boot": true,
+      "p2_mounted": true,
+      "protection_current": true,
+      "apps_restored": true,
+      "receipt_hashes": [
+        "bd255967b4812a69f6ee2f4458f60e53eae9169b2f204c0916ebcff3ac9ba53e",
+        "ceff1ae61336a7726105c49bd9328008703bb91e838736ea962fa3406d24bc20",
+        "4ac185b973b051eee3f4158582bbd7265bd6ccf205e858c155df70377a5fb046"
+      ]
+    },
+    {
+      "source": "LDMIA",
+      "target": "LDMIA-R",
+      "loaded": {
+        "md-mod": "8bed48ef0539e67191e0c97c39f01d51a9a096d2b76f7a045317fca771adf2d3",
+        "raid1": "a004b288526740b05d8a5356d7f2561b0d8f85a412f7156ccb34ddc7636bd3bc"
+      },
+      "p1": "69e8c7e7f061c85581cc240376818e4b901191e7fd55ee8e6d272f8d010d30f4",
+      "writer": "trial",
+      "final": "installed",
+      "different_boot": true,
+      "p2_mounted": true,
+      "protection_current": true,
+      "apps_restored": true,
+      "receipt_hashes": [
+        "6754620fddfd66e05644266670bf7ace37f15df49a91b2c7709e4b8b7b7d2b45",
+        "ceff1ae61336a7726105c49bd9328008703bb91e838736ea962fa3406d24bc20",
+        "a8639652dca4564cd569b89c9dc20a5624c25030c0971701e38b44c9d324986c"
+      ]
+    },
+    {
+      "source": "LDMIA-R",
+      "target": "LDMIA-R-U",
+      "loaded": {
+        "md-mod": "8bed48ef0539e67191e0c97c39f01d51a9a096d2b76f7a045317fca771adf2d3",
+        "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+      },
+      "p1": "079beea46553f352eeb7762785176b54319a2ffaeef9662fa5b6542c8990e23e",
+      "writer": "trial",
+      "final": "installed",
+      "different_boot": true,
+      "p2_mounted": true,
+      "protection_current": true,
+      "apps_restored": true,
+      "receipt_hashes": [
+        "f4dcb342c6f66e3797df26999089e736179230ba29a10c7f466ac2f9a956573b",
+        "ceff1ae61336a7726105c49bd9328008703bb91e838736ea962fa3406d24bc20",
+        "4cd463183e44403a27ffe68610921a27d376e5c2eb44df1b08ac4624ecc158dc"
+      ]
+    },
+    {
+      "source": "LDMIA-R-U",
+      "target": "LDMIA-U",
+      "loaded": {
+        "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+        "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+      },
+      "p1": "2e6dee83c928385d2c5b20ad8fc68f05c1939c34c97551b95ae28e7bae9a7719",
+      "writer": "trial",
+      "final": "installed",
+      "different_boot": true,
+      "p2_mounted": true,
+      "protection_current": true,
+      "apps_restored": true,
+      "receipt_hashes": [
+        "151bc9b03f5664b8d86ec1cb54a0c3b9b1f4ca24e0ef6b0cc0ac90cf2499959a",
+        "ceff1ae61336a7726105c49bd9328008703bb91e838736ea962fa3406d24bc20",
+        "2bfe14918c5337278e587efa966edfa81af9c33f13a9e6b24bee4d38e8eb6be7"
+      ]
+    },
+    {
+      "source": "LDMIA-U",
+      "target": "REF",
+      "loaded": {
+        "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+        "raid1": "adc0974d95db17f59903122c0f5aed2d2328762b9f1d8af08cfe4dbe2bd6fb82"
+      },
+      "p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+      "writer": "installed",
+      "final": "installed",
+      "different_boot": true,
+      "p2_mounted": true,
+      "protection_current": true,
+      "apps_restored": true,
+      "receipt_hashes": [
+        "18c4d9860f88c28037cac3d8b53f5011f5a56216467590c386638b37a5c032aa",
+        "ceff1ae61336a7726105c49bd9328008703bb91e838736ea962fa3406d24bc20",
+        "e61dc772c7faefc9e75a053296a42226aff6c3bb268ce2ae30d5c5ad52eb579c"
+      ]
+    },
+    {
+      "source": "REF",
+      "target": "LDMIA-U",
+      "loaded": {
+        "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+        "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+      },
+      "p1": "2e6dee83c928385d2c5b20ad8fc68f05c1939c34c97551b95ae28e7bae9a7719",
+      "writer": "trial",
+      "final": "installed",
+      "different_boot": true,
+      "p2_mounted": true,
+      "protection_current": true,
+      "apps_restored": true,
+      "receipt_hashes": [
+        "2bc73786eb36baf18e86df1557886ff73fb90b4ed9264dd46123603cbebde8d3",
+        "ceff1ae61336a7726105c49bd9328008703bb91e838736ea962fa3406d24bc20",
+        "9a6d75a9266ccdf76448245f3c235dac88fa01cedd644101e75b87e7d55050b8"
+      ]
+    },
+    {
+      "source": "LDMIA-U",
+      "target": "REF",
+      "loaded": {
+        "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+        "raid1": "adc0974d95db17f59903122c0f5aed2d2328762b9f1d8af08cfe4dbe2bd6fb82"
+      },
+      "p1": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2",
+      "writer": "trial",
+      "final": "installed",
+      "different_boot": true,
+      "p2_mounted": true,
+      "protection_current": true,
+      "apps_restored": true,
+      "receipt_hashes": [
+        "f709e415870a0810f5e79f154dfe4a2c095725e659e22fca5fa320afa2995070",
+        "ceff1ae61336a7726105c49bd9328008703bb91e838736ea962fa3406d24bc20",
+        "6b41422231fc8daa12a28ce1a780303e9e0c7958625b1474b910aaaa44403341"
+      ]
+    }
+  ],
+  "returned_to_ref": true
+}

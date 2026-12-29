@@ -1,0 +1,165 @@
+{
+  "use": "excluded prefix only",
+  "timing_eligible": false,
+  "parent_sha256": "1720d34e02c86e6473af5d1176c46a39298885904f27eb5c6817bb5736b49111",
+  "variant": "LDMIA-U",
+  "termination": "STOP",
+  "mem_available_KiB": [
+    471560,
+    471200,
+    446408,
+    443768,
+    471172,
+    469704
+  ],
+  "count": 2,
+  "last_snapshot_to_termination_ms": 6948.0,
+  "prefix": {
+    "span_s": 5.9500000000000455,
+    "ticks": [
+      27,
+      0,
+      547,
+      21,
+      0,
+      0,
+      0,
+      0
+    ],
+    "busy_pct": 96.47058823529412,
+    "iowait_pct": 0.0,
+    "busy_ms": 5740,
+    "dose_MiB": 507.1875,
+    "rate_MiB_s": 85.24159663865481,
+    "cpu_ms_MiB": 11.317313616759089,
+    "progress_KiB": [
+      3209920,
+      3729280
+    ],
+    "irq": {
+      "storage": 5393,
+      "eth": 83,
+      "total": 6140
+    },
+    "reads": 5449,
+    "storage_irq_MiB": 10.633148490449784,
+    "reads_MiB": 10.743561306223043,
+    "balance_pct": -0.2834257547751129,
+    "members": [
+      {
+        "read_ops": 2726,
+        "merged": 5369,
+        "read_sectors": 1036928,
+        "mean_KiB": 190.19222303741745,
+        "mean_queue": 5.047731092436936,
+        "busy_pct": 29.915966386554395,
+        "read_ms": 30033,
+        "mean_read_ms": 11.017241379310345,
+        "weighted_ms": 30034,
+        "in_flight": [
+          0,
+          0
+        ],
+        "flushes": 0,
+        "flush_ms": 0
+      },
+      {
+        "read_ops": 2723,
+        "merged": 5369,
+        "read_sectors": 1034624,
+        "mean_KiB": 189.9786999632758,
+        "mean_queue": 5.796806722689031,
+        "busy_pct": 29.411764705882128,
+        "read_ms": 34491,
+        "mean_read_ms": 12.666544252662504,
+        "weighted_ms": 34491,
+        "in_flight": [
+          0,
+          0
+        ],
+        "flushes": 0,
+        "flush_ms": 0
+      }
+    ],
+    "storage_irq_s": 906.3865546218418,
+    "worker_ticks": {
+      "md0_raid1": null,
+      "md0_resync": null
+    }
+  },
+  "segments": [
+    {
+      "span_s": 5.9500000000000455,
+      "ticks": [
+        27,
+        0,
+        547,
+        21,
+        0,
+        0,
+        0,
+        0
+      ],
+      "busy_pct": 96.47058823529412,
+      "iowait_pct": 0.0,
+      "busy_ms": 5740,
+      "dose_MiB": 507.1875,
+      "rate_MiB_s": 85.24159663865481,
+      "cpu_ms_MiB": 11.317313616759089,
+      "progress_KiB": [
+        3209920,
+        3729280
+      ],
+      "irq": {
+        "storage": 5393,
+        "eth": 83,
+        "total": 6140
+      },
+      "reads": 5449,
+      "storage_irq_MiB": 10.633148490449784,
+      "reads_MiB": 10.743561306223043,
+      "balance_pct": -0.2834257547751129,
+      "members": [
+        {
+          "read_ops": 2726,
+          "merged": 5369,
+          "read_sectors": 1036928,
+          "mean_KiB": 190.19222303741745,
+          "mean_queue": 5.047731092436936,
+          "busy_pct": 29.915966386554395,
+          "read_ms": 30033,
+          "mean_read_ms": 11.017241379310345,
+          "weighted_ms": 30034,
+          "in_flight": [
+            0,
+            0
+          ],
+          "flushes": 0,
+          "flush_ms": 0
+        },
+        {
+          "read_ops": 2723,
+          "merged": 5369,
+          "read_sectors": 1034624,
+          "mean_KiB": 189.9786999632758,
+          "mean_queue": 5.796806722689031,
+          "busy_pct": 29.411764705882128,
+          "read_ms": 34491,
+          "mean_read_ms": 12.666544252662504,
+          "weighted_ms": 34491,
+          "in_flight": [
+            0,
+            0
+          ],
+          "flushes": 0,
+          "flush_ms": 0
+        }
+      ],
+      "storage_irq_s": 906.3865546218418,
+      "worker_ticks": {
+        "md0_raid1": null,
+        "md0_resync": null
+      }
+    }
+  ]
+}

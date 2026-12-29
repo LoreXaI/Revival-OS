@@ -1,6 +1,6 @@
 # Quale composizione RAID1 conviene sul Kirkwood?
 
-**Qualificazione sperimentale in corso sulla 96, Linux 6.12.119, TS-419P+.** REF resta il riferimento e la via di rientro. Le prove precedenti hanno misurato un vantaggio nel check isolato. Restano da verificare la ripetibilità e il progresso dei servizi a pari velocità di manutenzione.
+**Campagna chiusa il 29 dicembre 2026. LDMIA-U selezionata per la candidata sperimentale 1.91.** Sul TS-419P+ con Linux 6.12.119 il check isolato raggiunge 76,58 MiB/s con 12,85 ms CPU/MiB. Il [confronto finale](#quale-composizione-passa-alla-191-sperimentale) separa il riuso dalla cessione R. Il rientro di fine campagna alla 96 è verificato. L’installazione della candidata integrata ha un mandato distinto.
 
 | Profilo | Confronto | Core MD | Scorta facoltativa | MiB/s storici | ms CPU/MiB storici |
 |---|---|---|---|---:|---:|
@@ -81,7 +81,7 @@ Sì, nel [check libero della replica](evidence/raid1-opt-02/v3/ldmia-solo-01.jso
 
 I due membri riportano 13.391 e 13.386 letture, 43.620 e 43.617 fusioni. Le medie di **272,45 e 272,52 KiB** superano quattro unità da 64 KiB. La profondità pesata è 2,47 e 2,49. I 26.559 IRQ storage condivisi corrispondono a 529,59/s e 7,46/MiB. Il numero totale di IRQ quasi uguale a REF accompagna una dose logica più che doppia. La sovrapposizione delle due regioni di progresso è di appena 154,06 MiB, senza intervalli di campionamento interi comuni. L'effetto specifico delle fusioni rimane indeterminato.
 
-La velocità è inferiore del 9,0% alla LDMIA di OPT-01. In questa replica gli otto intervalli vanno da 56,87 a 82,41 MiB/s. Nei due più lenti si registrano rispettivamente 116 e 103 tick utente. Il contatore globale non identifica i processi responsabili. Il vantaggio incrementale su C4 richiede il confronto in ordine inverso.
+La velocità è inferiore del 9,0% alla LDMIA di OPT-01. In questa replica gli otto intervalli vanno da 56,87 a 82,41 MiB/s. Nei due più lenti si registrano rispettivamente 116 e 103 tick utente. Il contatore globale non identifica i processi responsabili. La replica C4 è stata esclusa dal percorso finale. L'ordine inverso manca e non è dimostrato un vantaggio incrementale stabile rispetto a C4.
 
 ## L’attesa amministrativa compare anche prima del GET?
 
@@ -135,17 +135,117 @@ Per separare le due ipotesi servono, a parità di carico, gli istanti di submit 
 
 ### Lettore diretto e limiti del trasferimento
 
-Nel [guest senza check](evidence/raid1-opt-02/v5/load96.zip) e nel [guest con check R-U](evidence/raid1-opt-02/v5/owned96.zip) passano 128 letture cadenzate e 1024 continue, QD1 da 4 KiB sul primo blocco. Con check, zero scritture, discard e flush durante le letture. Fra termine e primo idle si osservano due scritture, due settori e due flush per membro in ciascun turno. Il core MD è integrato nel guest e modulare sul NAS. La lettura ripetuta dello stesso settore misura una geometria specifica e non rappresenta una copia sequenziale SMB. Il tentativo fisico R-U con lettore continuo si interrompe sul trasporto SSH prima del primo campione applicativo. Fra ultimo controllo iniziale e ultimo idle il volume mantiene 6096 letture e 50300 settori letti. Annullamento e rilascio verificati, nessuna latenza del lettore ricavabile.
+Nel [guest senza check](evidence/raid1-opt-02/v5/load96.zip) e nel [guest con check R-U](evidence/raid1-opt-02/v5/owned96.zip) passano 128 letture cadenzate e 1024 continue, QD1 da 4 KiB sul primo blocco. Con check, zero scritture, discard e flush durante le letture. Fra termine e primo idle si osservano due scritture, due settori e due flush per membro in ciascun turno. Il core MD è integrato nel guest e modulare sul NAS. La lettura ripetuta dello stesso settore misura una geometria specifica e non rappresenta una copia sequenziale SMB. Il primo tentativo fisico R-U con lettore continuo si interrompe sul trasporto SSH prima del primo campione applicativo. Fra ultimo controllo iniziale e ultimo idle il volume mantiene 6096 letture e 50300 settori letti. Annullamento e rilascio verificati, nessuna latenza del lettore ricavabile.
 
 [Manifesto](evidence/raid1-opt-02/v5/manifest.json) · [Impronte](evidence/raid1-opt-02/v5/SHA256SUMS.txt) · [Procedura di replay](https://github.com/LoreXaI/Revival-OS/blob/29e69d6/tools/raid1-opt-02/README.md)
+
+## Quali verifiche restano valide quando il turno fallisce?
+
+I quattro esiti riguardano oggetti diversi. L'integrità del file richiede confronto del contenuto. Le letture dirette verificano lunghezza ed esito del comando. I contatori RAID descrivono soltanto i tratti osservati. La chiusura del carico richiede sia l'arresto sia la verifica degli oggetti rimossi. Il ripristino della composizione all'ultimo riavvio ha una prova separata.
+
+| Turno escluso | Integrità osservata | Misura conservata | Telemetria mancante | Rientro verificato |
+|---|---|---|---|---|
+| REF SMB 01 | SHA-256 della copia riletta e lunghezza corretti | GET e 48 intervalli diagnostici | Censimento finale, continuità del processo e secondo bordo TCP | MD e recupero listener, autenticazione ritirata |
+| LDMIA SMB 02 | Nessun GET | Solo reattività amministrativa | Bordo MD prima del GET | MD e recupero listener, autenticazione ritirata |
+| R solo 01 | Array sano al recupero | Check mai avviato | Nessun ACK | Prima chiusura non verificata, ritiro separato documentato |
+| R-U solo 01 | Nessun allarme ai bordi | Nessun intervallo | Verifica di protezione prima di READY | MD e due quieti |
+| R-U solo 02 | Nessun allarme ai bordi | Sei intervalli diagnostici | Sette campioni su nove, identità non convalidata a seguire | MD e due quieti |
+| R-U lettore 01 | Nessuna lettura logica rilevata | Nessuna latenza | Reset SSH prima di ARMED del lettore | MD e due quieti |
+| R-U lettore 02 | 4 MiB esatti, contenuto non confrontato | 1024 durate locali | Terza guardia, DONE e bordo attivo finale | MD e due quieti |
+| U solo 01 | Nessun allarme ai bordi | Un intervallo diagnostico | Due campioni su nove, apertura del terzo interrotta con 52 | MD e due quieti |
+
+Il [registro separato per evidenza](evidence/raid1-opt-02/v6/ledger.json) mantiene invariati i verdetti originali e i [digest delle sessioni](evidence/raid1-opt-02/v6/runs.json). In entrambi i turni SMB il canale del listener si è chiuso con codice 1. La prova della rimozione successiva e dell'assenza di residui è positiva. Nessuno di questi due dati prova la continuità della sessione TCP durante il carico.
+
+### Perché può fallire il controllo dopo un lavoro riuscito?
+
+Nel lettore diretto il lancio su SSH è passato da 37326 a 388 byte, con verifica separata dei 35648 byte del programma sullo standard input. Al secondo tentativo il lettore termina con successo e il volume registra 1024 letture e 8192 settori, senza scritture logiche. Nei [tempi diagnostici di R-U](evidence/raid1-opt-02/v6/reader-ru.json) il p95 di pread è 4,871 ms, il p99 7,122 e il massimo 24,794. Una sola durata supera 16 ms. Il programma legge sempre lo stesso blocco. Non si può inferire la continuità di un servizio sequenziale.
+
+Il codice 80 del supervisore segue l'uscita riuscita del lettore e la chiusura dei descrittori. La terza guardia verifica nuovamente proprietà, identità, connessioni e protezione. **È una lacuna sulle condizioni sperimentali**. Il rientro è attestato a parte. Tra l'ultima lettura e STOP passano 4,750 s, compatibili con il limite di 4,5 s della guardia e con altre spiegazioni. Il supervisore ha ridotto a un booleano il risultato del figlio. Non si può attribuire il veto a scadenza, a segnale o a un singolo predicato.
+
+Il problema comune è l'accumulo di verifiche seriali e la perdita di precisione nelle cause registrate. In REF e LDMIA scadono due chiamate diverse prima del limite applicativo. Per FD3 i massimi di attesa ARMED, tre guardie e lettore raggiungono insieme 31,5 s rispetto a 27 s complessivi. Non risulta esaurito il totale nel turno osservato. Per la prossima qualifica integrata conservare primo errore e cronologia della pulizia separati, fase, tempi monotoni, uscita o segnale del figlio, stato del canale e margini del custode. Verificare che il budget lasci sempre spazio al rientro e riusare i soli controlli immutabili, mantenendo le verifiche di proprietà e sicurezza al punto d'uso.
+
+
+## Perché il campionatore poteva fermarsi con 52?
+
+**Il 52 di U-01 resta indeterminato.** Il terzo campione è stato interrotto all'apertura. La pubblicazione termica è avanzata da 654 a 687 s vicino all'errore. Mancano la coppia delle prove di protezione e lo stato dei marcatori in quell'istante. I due controlli successivi in quiete attestano il rientro. Non consentono di riconoscere retroattivamente un falso negativo.
+
+Nei [62 registri temporali precedenti alla replica](evidence/raid1-opt-02/v6/clocks.json) di PHY-01 r2, RAID1-OPT-01 e RAID1-OPT-02 si contano 57 uscite zero e cinque errori distinti (52, 53, 54, 55, 114). Tra le 123 righe JSONL associate con campo di scarto, una contiene 74. È il sesto campione di LDMIA solo-04 di RAID1-OPT-01, con nove campioni finali validi. Un codice di uscita termina invece l'acquisizione. Gli esiti delle chiamate applicative come il 74 dopo il GET REF appartengono ad altri registri.
+
+### Dove divergono gli osservatori?
+
+* Il generatore privato comune `physical/md96/sample96.py`, riga 45, emette l'unico `exit 52` operativo della famiglia. Riunisce fallimento di `storage_guard`, freschezza diversa da uno o almeno un bit effettivo attivo tra P2P, indicizzazione, manutenzione, capacità e arresto. È usato in quiete e in check, derivato anche da mixed e dai campioni FD3. Il supervisore FD3 possiede inoltre una guardia autonoma, il cui terzo fallimento diventa 80.
+* Le riletture dopo i due blocchi di telemetria, in origine insieme ai 53 e 55, distinguevano già token assente (71/111), errore di rilettura (72/112), freschezza (73/113) e token diverso (74/114). Il registratore applicativo conservava solo i codici tabellati, con trasporto concluso entro scadenza e uscite pulite. In REF il 74 era sul primo ricontrollo interno della chiamata successiva al GET, dopo il timeout del censimento. La successiva correzione di quel percorso riguarda solo il controllo finale in quiete.
+* Il custode in assestamento e durante l'attività controlla anche proprietà, identità, calendario e stato termico. Il lettore C di salute mantiene storia fra campioni. Un token di una chiamata remota non è una prova trasferibile a un'altra chiamata. Gli [episodi PHY-01](https://github.com/LoreXaI/Revival-OS/blob/295f13f24b0ab5d30ae929c0906ff4b455eb888c/wiki/docs/testing/phy01.md) di PENDING e DIAG_FUTURE distinguono fase della transazione e diagnostica di un membro successiva all'ingresso del produttore. Sono condizioni differenti.
+
+### Quale continuità si può dimostrare?
+
+Nella [sorgente della 96](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/storage-protection/storage-protection.c#L1025-L1128) preparazione, sostituzione del file della decisione, aggiornamento della storia e pubblicazione della prova avvengono in più passi. La revisione cresce senza obbligo di consecutività. Ciascuno dei cinque marcatori conserva l'ultima attivazione **pubblicata** del bit. Un impulso pubblicato e poi rientrato cambia quel marcatore anche se i due estremi mostrano zero. Marcatori invariati non escludono un pendente transitorio mai osservato, un risultato superato prima della pubblicazione o un guasto diagnostico esterno al protocollo. Nel percorso rapido della salute è richiesto MD inattivo. I tempi di pubblicazione durante il check possono differire.
+
+Il laboratorio ha corretto la generazione del campione passivo. La modifica è abilitata soltanto nel check isolato della replica U. Restano invariati protezioni della candidata, comandi di avvio e annullamento, scadenze, nove campioni e limiti temporali. Si conserva in memoria la prova del campione precedente. Solo se la lettura sui descrittori validati coincide con quella prova e si osserva un successore diverso sul percorso, si rivalidano identità, client, azione MD e assenza di sospensione. Si legge la nuova coppia e si pretende esattamente il successore visto. Servono revisione crescente, tempo non regressivo, cinque bit grezzi nulli e cinque marcatori invariati. Al termine si verificano nuovamente ambito e prova. Il totale dei recuperi possibili fra apertura e ricontrolli è uno per l'intero campionamento attivo. Un eventuale 52 nel campo di scarto identifica solo questo caso dimostrato.
+
+| Uscita | Significato alla nuova apertura |
+|---|---|
+| 117 / 118 | Pendente / overflow osservato |
+| 119 | Attivazione intermedia registrata |
+| 120 | Incoerenza o causa indeterminata |
+| 121 / 122 | Prova scaduta o non fresca / protezione attiva |
+| 123 | Sostituzione senza predecessore certo o con recupero già consumato |
+| 124 | Successore non confermato |
+| 125 / 126 | Ambito cambiato / errore esplicito di acquisizione |
+
+Tutte queste uscite bloccano la prova. Una seconda variazione non genera un altro tentativo. Restano i codici dei controlli successivi. La nuova diagnostica riconosce 119 e 122 anche al confronto dei token se la causa è dimostrabile.
+
+Le [impronte degli ingressi e delle trasformazioni](evidence/raid1-opt-02/v6/equivalence.json) consentono il riscontro sul deposito privato. Ripetuti 38 casi in quiete, 38 in check e 17 sul custode. Nei primi 76 la prima lettura era sempre simulata valida. Aggiunti 56 casi sul ciclo e 10 sugli effettivi descrittori. Un [replay indipendente](evidence/raid1-opt-02/v6/opening.json) usa BusyBox ARM con 27 casi, compresi i cinque veti effettivi e i cinque cambi di storia. Le sostituzioni sono deterministiche su file sintetici. Sono prove del meccanismo e dei rifiuti, non una riproduzione della causa fisica di U-01.
+
+## Quale composizione passa alla 1.91 sperimentale?
+
+**LDMIA-U, con il core MD originale della 96.** La [replica U-02](evidence/raid1-opt-02/v6/u-solo.json) ha prodotto nove campioni in 49,40 s, con distanza massima di 6,75 s. Non è stato necessario scartare alcuna lettura della protezione. Il [tentativo U-01](evidence/raid1-opt-02/v6/u-excluded.json) resta separato. I suoi due campioni descrivono soltanto 5,95 s.
+
+| Composizione | Finestra (s) | MiB/s | ms CPU/MiB | KiB/lettura | IRQ storage/MiB |
+|---|---:|---:|---:|---:|---:|
+| REF | 48,29 | 34,77 | 28,77 | 129,41 | 15,82 |
+| LDMIA | 50,15 | 71,02 | 14,08 | 272,48 | 7,46 |
+| LDMIA-R | 50,07 | 71,18 | 14,05 | 282,03 | 7,20 |
+| LDMIA-R-U | 48,72 | 79,47 | 12,18 | 202,56 | 10,03 |
+| **LDMIA-U** | **49,40** | **76,58** | **12,85** | **217,04** | **9,33** |
+
+Il [confronto dei cinque profili](evidence/raid1-opt-02/v6/factorial.json) ricostruisce le medie da dose logica, tempo e tick globali di ciascuna finestra ammessa. Rispetto alla replica REF, U guadagna il 120,25% di capacità e risparmia il 55,32% di CPU per MiB. Il core rimane occupato al 98,44% durante il check libero.
+
+* **Riuso con il core originale.** U rispetto a LDMIA guadagna il 7,83% di capacità e risparmia l’8,69% di CPU/MiB. Il risparmio supera la previsione del 5% anche senza R. Il segno concorda con R-U rispetto a R. Nell’intersezione di 3.224,06 MiB i soli intervalli interamente contenuti danno 69,58 contro 80,43 MiB/s. I confini osservati sono diversi.
+* **Cessione senza riuso.** R rispetto a LDMIA guadagna lo 0,22% in velocità e risparmia lo 0,18% in CPU/MiB. È entro il margine del 5% previsto per il check isolato.
+* **Cessione con riuso.** R-U ha la migliore singola finestra. Rispetto a U guadagna il 3,77% di velocità e risparmia il 5,23% di CPU/MiB. Sui soli intervalli interni alla regione comune lo scarto si restringe a 77,25 contro 76,58 MiB/s e 12,53 contro 12,85 ms CPU/MiB. Mancano replica inversa e beneficio dimostrato sul p95 di un lettore concorrente. Il check isolato non attesta quante cessioni siano avvenute. R resta per SCHED-01.
+
+**Memoria e rientro dal check.** In U-02 la memoria disponibile passa da 470.888 KiB al minimo campionato di 444.260 KiB, poi a 470.984 KiB. Non è visibile un deficit persistente a questo bordo. Durante la finestra non si osservano scritture. Al rientro ogni membro registra quattro settori scritti aggiuntivi. I due riscontri in quiete attestano minimo di sincronizzazione ripristinato, nessun degrado, discordanza o errore ext4.
+
+**Aggregazione.** Nei [contatori per membro e intervallo](evidence/raid1-opt-02/v6/disk-u.zip), U registra 17.837 e 17.843 letture, 42.667 e 42.661 fusioni, 7.743.872 settori letti per membro. Letture più fusioni rimangono a 31,987 per MiB logico sui due membri. La profondità media pesata sale a 4,27 e 4,29. In entrambe le [coppie LDMIA e U a velocità vicine](evidence/raid1-opt-02/v6/overlap-u.json) e nelle tre [coppie R e R-U](evidence/raid1-opt-02/v6/overlap-r.json) la taglia media diminuisce con U. Le due nuove intersezioni sono di 144,5 e 13 MiB. I conteggi usano intervalli interi, senza interpolazione. Il riscontro rafforza l'associazione con il riuso e lascia aperto il meccanismo.
+
+**Integrazione.** La [serie separabile LDMIA e U](evidence/raid1-opt-02/v6/ldmia-u.zip) si applica dopo 0008/0009 della 96. Le impronte verificano il sorgente finale e i moduli. Cambia solo `raid1.ko`. Il percorso di ripristino usa la composizione originale firmata e un riavvio controllato. La selezione riguarda la prossima composizione sperimentale. La candidata 96 e la stabile restano distinte.
+
+
+### Quali verifiche sono rinviate?
+
+La soglia del 5% riguarda il costo globale a parità di lavoro. La serie fisica non contiene due ordini indipendenti per le coppie con U. I campioni adiacenti condividono avvio e condizioni e non forniscono repliche di stabilità. Il confronto C4 a ordine invertito è stato ritirato dal piano. C4 resta l'alternativa portabile con 70,24 MiB/s e 14,21 ms CPU/MiB storici. Anche i confronti a 16 e 32 MiB/s restano sintetici. I tempi CPU misurati in saturazione non quantificano il core restituito a Samba.
+
+Per la candidata integrata verificare memoria sotto pressione e frammentazione, latenza di annullamento durante la crescita facoltativa del pool, rientro e stabilità su più avvii. Il vettore di `mempool_resize` può usare `GFP_KERNEL`. Un eventuale vincolo `memalloc_noio` richiederebbe una nuova verifica del binario modificato. La memoria disponibile comprende anche servizi e cache. La restituzione dei riferimenti è misurata esplicitamente solo nella diagnostica ARM926.
+
+Restano alla qualifica integrata i servizi concorrenti, il confronto a progresso effettivo equivalente, la continuità del lettore e dello scrittore e l'attribuzione delle pause ai flush. Il canale amministrativo a due fasi e il custode del limite hanno controlli sintetici, con integrazione ancora da verificare. Nessuna modifica globale ai timer, alla persistenza, a SATA, a Samba o al regolatore. Nessun aggiornamento dello stabile.
+
+### Come riprodurre la verifica?
+
+La [catena dei sette passaggi](evidence/raid1-opt-02/v6/boots-7.json) collega le identità di partenza e arrivo, le note dei due moduli effettivamente caricati, p1, stato del writer, servizi e protezione. Le ricevute complete restano private. Al primo rientro U → REF il controllo iniziale dei servizi ha restituito codice SSH 1. La chiusura è stata verificata sullo stesso avvio prima di preparare la replica.
+
+[Manifesto](evidence/raid1-opt-02/v6/manifest.json) · [Impronte](evidence/raid1-opt-02/v6/SHA256SUMS.txt) · [Riduttori e riproduzione](https://github.com/LoreXaI/Revival-OS/blob/bae1082a9a31b0b589e036d65e949e8c0701e927/tools/raid1-opt-02/README.md)
 
 ## Quali opportunità restano aperte?
 
 Aggiornamento locale del [registro di main](https://github.com/LoreXaI/Revival-OS/blob/9b23c44/wiki/docs/testing/opportunita.md) per il ramo sperimentale.
 
-| Voce | Evidenza | Decisione successiva |
+| Voce | Esito | Destinazione |
 |---|---|---|
-| RAID-CMP | LDMIA dimezza il costo per MiB rispetto a REF in due campagne. Il margine su C4 è sensibile al turno. | Confrontare C4 a ordine invertito. A parità entro la dispersione preferire C. |
-| RAID-POOL | Le prove di U distinguono crescita completa, parziale e rifiutata. Restano il costo della memoria e il recupero sotto pressione. | Confrontare a parità di R, verificare restituzione e costo dei servizi. |
-| R | La cessione condizionata cambia il core MD. Una sorgente RAM non assicura richieste ordinarie sul volume. | Separare la continuità SMB dall’effetto sul lettore diretto. Verificare anche la progressione dello scrittore. |
-| Osservazione amministrativa | La connessione SSH nuova e le scansioni seriali possono superare il budget prima del GET. | Distinguere fasi di avvio e comando, verificare eventuale riuso del canale preservando identità e veti. |
+| RAID-CMP | LDMIA selezionata, C4 resta il riferimento portabile storico | Integrazione sperimentale 1.91 |
+| RAID-POOL | Beneficio oltre il 5% di CPU/MiB sia con R sia senza R | Integrare U e verificare pressione, rilascio, concorrenza e ripetibilità nell’insieme |
+| R | Mancano vantaggio incrementale ripetuto e misure valide di servizio | Conservare per SCHED-01, senza modifiche al core MD |
+| APP01 | Il digest SMB è corretto ma il confronto con RAID non è qualificato | Qualifica integrata della prossima candidata, separando geometria SMB e variazione RAID |
+| Acquisizione amministrativa | Gestione della pubblicazione migliorata nel campionatore isolato, altri percorsi ancora distinti | Convalidare i rispettivi protocolli prima di riusare l’adattatore |
+
+La chiusura riguarda RAID1-OPT-02. Le prove di concorrenza residue passano alla qualifica della candidata. Il rilascio stabile resta separato.
