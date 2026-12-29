@@ -1,0 +1,84 @@
+{
+  "attachments": {
+    "ref-c4.json": "828101fc28cac9339773e1c5fe94fd0c936846e8ffb8289967795c8863260d65",
+    "ref.json": "01b7efd24afdbcd7363f7c00a70a148eb348d9e0a3398d47a8b101876e584c2c",
+    "rescue-direct.json": "bf061e799cf6c0721eb442ce409a8fde97343f518aeb35eded19723c8b7aff7f"
+  },
+  "conditions": "TS-419P+ Linux 6.12.119 H3 e6f1dd08, USB REF b4a5403a to C4 65e2d0f0. Separate ARM926 rescue C4/LDMIA/C4 with ephemeral keys.",
+  "limits": "Historical solo-03 on REF. The return from LDMIA to C4 here is synthetic only. The physical transfer to C4 required ordinary Media restart. Private inputs SOLO03, LIVE, RELEASE and GATE contain original custody, boot records, signed routes and authorization. No identifier or private key required for the unit tests.",
+  "reproduce": [
+    "(cd wiki/docs/testing/evidence/raid1-opt-01/v11 && sha256sum -c SHA256SUMS.txt)",
+    "cd tools/raid1-opt-01",
+    "python3 -B -m unittest test_solo && (cd root && python3 -B -m unittest test_identity test_transition)",
+    "python3 -B solo.py \"$SOLO03\" 64b4d4ee0208acbb3140aecacf90b36c80b67763c2b0fc75573862974b0dd871 REF",
+    "python3 -B root/transition.py REF-C4 \"$LIVE\" \"$RELEASE\" \"$GATE\" e8fc80e044f6be35d34b17cc2d3db00d7db04ab4701fddf2a288be7200f43681"
+  ],
+  "sources": {
+    "code": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+    "files": [
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/root/transition.py",
+        "sha256": "32528dbd77dbab05b817afee05c6283940eac25a88e4dafb8dd69fbf1dab2df0"
+      },
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/root/identity.py",
+        "sha256": "b66b0081b89f7404e2f2733c07def61e966bff90750c1ef7c9e42bdb9c9d30c9"
+      },
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/root/rescue96.py",
+        "sha256": "1c18b69fa995df4ec99071ea898759e169fd7d56c1ace06858945ff18a4388cc"
+      },
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/root/p1.py",
+        "sha256": "06527d34aeb998e8b91ce178c48ea9ee1ccd9991013b835e72c1f74d0b85df55"
+      },
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/root/test_transition.py",
+        "sha256": "404af8d0f1b25b818c80c40e35b6b2f264ec35fc8b128eac3d141e8bac524941"
+      },
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/solo.py",
+        "sha256": "ac690a713eebd735242e17d27dbd09259e217f4ab349c9be2f42621049b087c1"
+      },
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/test_solo.py",
+        "sha256": "444fea01d0f029c52866e7ae0072c6e19b5e1f8b21d20592635bdfdf8dfbd3d8"
+      },
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "9df70cd9141f369f6b1155199947f5975a5fcf3c",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      }
+    ],
+    "inputs": {
+      "before_media": "9170ce395532587a968c67c75cc0d0502267908ce2a69ea2ff408876c5a2d4ac",
+      "post_boot": {
+        "media-return": "4dad21f0545271e03b90c22cfc4c185a9a75ea266a23dc9329be22d293ba112b",
+        "media-return-intent": "a442d68d119138228d72b91f2008bf2069b5af9a00a23a3acf7af7db3e30514b",
+        "post-timeout": "f28c1a92575f39c189a4e5f75c724702910a01496b5b55e9dfedb63ed91b386b"
+      },
+      "replay_wrapper": "2e110f695b6de3aaa7956eb0aac6967bebcda2163afa8bd7b9b271a5a2ea03f5",
+      "swu_second_pair": "fa6dcf474a36d892a445ae04eae52d890cfa7eed8a9638219da4dd4ebfc37249"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v11"
+}
