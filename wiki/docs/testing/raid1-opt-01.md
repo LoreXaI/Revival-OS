@@ -290,6 +290,25 @@ Per discriminare la causa nel guest REF, C4 e R servono taglie finali al dispatc
 
 [REF.json](evidence/raid1-opt-01/v13/REF.json) · [C4.json](evidence/raid1-opt-01/v13/C4.json) · [REF-io.json](evidence/raid1-opt-01/v13/REF-io.json) · [C4-io.json](evidence/raid1-opt-01/v13/C4-io.json) · [aggregation.json](evidence/raid1-opt-01/v13/aggregation.json) · [witness.json](evidence/raid1-opt-01/v13/witness.json) · [manifest.json](evidence/raid1-opt-01/v13/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v13/SHA256SUMS.txt)
 
+### L’aumento della taglia richiede C4?
+
+Nei dati originali della 96 la taglia sale anche prima del GET, senza cambiare confronto. A posteriori si può confrontare un tratto di progresso interamente contenuto nei due intervalli di preparazione. Il carico di allestimento comprende listener e osservatori. I due turni restano esclusi dalla qualifica prestazionale.
+
+| REF | Progresso da–a (KiB) | MiB | Letture | IRQ | KiB/lettura |
+|---|---:|---:|---:|---:|---:|
+| Isolato, tratto interno | 2.022.400–2.881.152 | 838,625 | 13.921 | 13.919 | 123,34 |
+| Prima del GET 04 | 1.855.168–2.881.664 | 1.002,438 | 9.147 | 9.147 | 224,36 |
+| Prima del GET 05 | 1.896.320–2.966.720 | 1.045,313 | 9.884 | 9.883 | 216,59 |
+| Finestra che include il GET 05 | 2.966.720–3.472.320 | 493,750 | 5.442 | 5.442 | 186,21 |
+
+Anche assegnando tutte le letture delle finestre di preparazione al tratto interno si ottengono al massimo 10,91 e 11,79 letture/MiB contro 16,60. Sono limiti contabili riferiti al progresso osservato. I campioni leggono i contatori in sequenza e il margine finale del turno 04 è appena 512 KiB. Eliminando l’ultimo intervallo interno restano 9.978 letture in 613,813 MiB, ancora più delle due finestre più ampie prese singolarmente. Questo indebolisce una spiegazione basata sulla sola zona. La causalità fra contesa, restituzione dei buffer e durata del plug richiede osservazioni ai rispettivi punti. Il GET da 7,71 s occupa soltanto parte dei 22,37 s dell’ultima riga.
+
+## Come si identifica la variante ARM sul NAS?
+
+Il secondo aggiornamento firmato ha sostituito C4 con LDMIA al riavvio. La risposta del writer conferma la presa in carico. Sul nuovo avvio sono stati verificati p1 `fa8d7e51`, nota del modulo caricato `a004b288`, nota md-mod `e2596268`, kernel, FDT e GPT invariati, p2 montata e stato finale installed. Media è tornato in esecuzione mantenendo l’avvio automatico disabilitato. Il riscontro dell’avvio è indipendente dalla misura di velocità.
+
+[C4-LDMIA.json](evidence/raid1-opt-01/v14/C4-LDMIA.json) · [setup-io.json](evidence/raid1-opt-01/v14/setup-io.json) · [manifest.json](evidence/raid1-opt-01/v14/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v14/SHA256SUMS.txt)
+
 ## Come si decide sul Kirkwood?
 
 Il protocollo iniziale sulla 96 originale richiede due ammissioni di quiete a distanza di almeno 300 s, temperature fresche, custodia autonoma del solo check dedicato e prova di avanzamento. Il primo confronto usa un GET Direct120 cifrato di 49 MiB da RAM, QD1, READ da 1 MiB. I GET isolati della sequenza 1/8/8/1 hanno dato a 1 MiB 12,35 e 10,72 MiB/s, massimi di 101,56 e 299,08 ms, zero e 260 ritrasmissioni. La previsione congiunta richiede **SMB sotto 10,72 e MD sotto 34,958 MiB/s durante i dati**. Intervalli che includono l’allestimento del listener non bastano. Conservare tempi del primo dato, pause interne, progressi dei membri, IRQ, arresto e drenaggio. Su 49 consegne il p99 per rango superiore coincide col massimo.

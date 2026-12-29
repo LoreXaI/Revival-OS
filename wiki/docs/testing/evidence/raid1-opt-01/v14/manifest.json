@@ -1,0 +1,64 @@
+{
+  "attachments": {
+    "C4-LDMIA.json": "1cc7be838e50ebb64f90bf269706463ff7876059281a97403e2bc0a7ad1369cf",
+    "setup-io.json": "92789e3ecb3dac269cc2823b523a110fb278e8c7aa06150baaa67a4969fab062"
+  },
+  "conditions": "TS-419P+ Linux 6.12.119 H3 e6f1dd08, REF native check in isolation and during pre-GET preparation. Separate physical USB p1-only transition C4 to LDMIA.",
+  "limits": "Replay from v9. Both REF mixed turns excluded for comparison. No interpolation or synchronous LBA boundaries. Private signed materials and receipts required for update replay.",
+  "reproduce": [
+    "cd tools/raid1-opt-01",
+    "v=../../wiki/docs/testing/evidence/raid1-opt-01/v14",
+    "(cd \"$v\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B -m unittest test_solo test_aggregation",
+    "python3 -B setup_io.py | cmp - \"$v/setup-io.json\"",
+    "python3 -B root/transition.py C4-LDMIA \"$B/p1-only-c4-ldmia\" \"$RELEASE\" \"$GATE\" 2073464465de6a7e93aef921f86a989e66a717d5f4c98c74180f02ff3ea3bd06 | cmp - \"$v/C4-LDMIA.json\""
+  ],
+  "sources": {
+    "code": "85fde552e5acdf7e5d13fd085429e5a7e859dd9b",
+    "files": [
+      {
+        "commit": "85fde552e5acdf7e5d13fd085429e5a7e859dd9b",
+        "path": "tools/raid1-opt-01/setup_io.py",
+        "sha256": "9f04e500b34f79f323137959b6c0ea7525378a9337801df28f8071945e0ec4aa"
+      },
+      {
+        "commit": "85fde552e5acdf7e5d13fd085429e5a7e859dd9b",
+        "path": "tools/raid1-opt-01/aggregation.py",
+        "sha256": "58bdabadd75a7d246a2390286be99527963953c9debcc7d3e36b2e57d8b36f3a"
+      },
+      {
+        "commit": "85fde552e5acdf7e5d13fd085429e5a7e859dd9b",
+        "path": "tools/raid1-opt-01/setup_cost.py",
+        "sha256": "64905617d5aac975ecfca32d8352438e53fede2e13c502899dd392d0ef9ef9b3"
+      },
+      {
+        "commit": "85fde552e5acdf7e5d13fd085429e5a7e859dd9b",
+        "path": "tools/raid1-opt-01/observed.py",
+        "sha256": "96c103d90fb5f4f9314ed216c99426c585313ae3f99012c87c81b84af826695f"
+      },
+      {
+        "commit": "85fde552e5acdf7e5d13fd085429e5a7e859dd9b",
+        "path": "tools/raid1-opt-01/root/transition.py",
+        "sha256": "3a79f20a550df275f006256fa227e16deb723df15672b414834f334d69fb701d"
+      },
+      {
+        "commit": "85fde552e5acdf7e5d13fd085429e5a7e859dd9b",
+        "path": "tools/raid1-opt-01/root/identity.py",
+        "sha256": "b66b0081b89f7404e2f2733c07def61e966bff90750c1ef7c9e42bdb9c9d30c9"
+      },
+      {
+        "commit": "85fde552e5acdf7e5d13fd085429e5a7e859dd9b",
+        "path": "tools/raid1-opt-01/test_aggregation.py",
+        "sha256": "996290c158a6a527e44ab4966879b5fb7bc83862ca61df2172b289d43f397d4c"
+      }
+    ],
+    "inputs": {
+      "p1-next96.py": "2e763347d9abe65df41552daa71607a0dd902e159ffa55ef5d8eca6c661c45db",
+      "v9/observed.json": "6bf8bc0f3dfabb3f8fc6e200fe9fa00bfb135884e6fc8ab2a5d783e245e7a392",
+      "v9/setup.json": "a52580d3114320f7965ac666447a9e9b0e6da0213cf5f0d6cc3cbd458607510e"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v14"
+}
