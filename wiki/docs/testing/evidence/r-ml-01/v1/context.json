@@ -1,0 +1,497 @@
+{
+  "arm32": {
+    "first_8": [
+      0,
+      391,
+      782,
+      149,
+      540,
+      931,
+      298,
+      689
+    ],
+    "first_collision": [
+      6,
+      616
+    ],
+    "first_zero_alias": 987,
+    "index": 298,
+    "region_sectors": 131072
+  },
+  "git": {
+    "candidate/1.91": {
+      "commit": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "sha256": {
+        "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
+        "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28",
+        "kernel/patches/6.12/series": "3e3dcfb6b6b03493262bad90c8be5c99521d0f090da9b0f212345c8b5ac01197"
+      }
+    },
+    "experimental/kirkwood-sim": {
+      "commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "sha256": {
+        "tools/kirkwood-sim/sim08/release/barrier.py": "d9a86bc07b407ccc7a922f12d52b7333aac8ad84482b3f05f51b56471354f2db",
+        "tools/kirkwood-sim/sim08/release/carry.h": "e435fbf84b48070f7387176b3ef2f9d4661625c905975fb34951ee79f3fd829c",
+        "tools/kirkwood-sim/sim08/release/drbd.py": "576c0382e3cbcf23cfbcd0c18eee29df86065cc4f7548aa7c5af74bc1c7667a1",
+        "tools/kirkwood-sim/sim08/release/gate.inc": "a73b36e7b8da0ca85b72a10e645491744c7772dff22ea996f680246ea3af5982",
+        "tools/kirkwood-sim/sim08/release/images.sha256": "3a207f1dba35d8cfc95288f48032c493e4c628709c5cab60225d4cda51e7e42e",
+        "wiki/docs/testing/eth06-f6.md": "61af9e26dd4615a6bdc04f33502a3c1d14bee9f27a495dfeef9aeb752b29a144",
+        "wiki/docs/testing/eth06.md": "ddbff5ec41543a410c903259657169ed4e8365db800015d39490a3fe2c91c138",
+        "wiki/docs/testing/evidence/eth06/val-94-v1/SHA256SUMS.txt": "f96e972fb5cf91313f47621ddeab515ffd643f70e51ac4ecccdebf6d2492d80e",
+        "wiki/docs/testing/evidence/eth06/val-94-v1/manifest.json": "ad919179a38566277b553b1ef6f0247f4e8cd89c6f2cb7bbff83684f828930a0",
+        "wiki/docs/testing/evidence/mem04/v1/SHA256SUMS.txt": "84ff7b7301a97951baa19870829ae445f4e114ac7ba245e3c8ce43d22dca911a",
+        "wiki/docs/testing/evidence/mem04/v1/manifest.json": "d1abeb44c0c2f338900313346b2ed54021f9cea360c463048571a51f5e2c6034",
+        "wiki/docs/testing/evidence/mem04b/v1/SHA256SUMS.txt": "0511a021c752bf6c296c4632b8a16d966309cebbd30b99bf1ac8d7a71cd2b8c6",
+        "wiki/docs/testing/evidence/mem04b/v1/manifest.json": "1b75e5a31a425e2d9762f75e5fddf1ac07952659bc6d1b34090ec5cca548a319",
+        "wiki/docs/testing/evidence/mem04c/ram1/SHA256SUMS.txt": "031b534380400bbb5d052217ab14def7d0ddd22b0bde5fa14226f3120ded3028",
+        "wiki/docs/testing/evidence/mem04c/ram1/manifest.json": "490bfa34257e21865c22f05ee2a603ec3e1c253d1883267f79afe36740ba02f3",
+        "wiki/docs/testing/evidence/mem04c/v1/SHA256SUMS.txt": "97091179673251119da7c8286e1a0ae19d729101c80e55354126a3e0dfe8a45a",
+        "wiki/docs/testing/evidence/mem04c/v1/manifest.json": "0e48aba9e813a0626971c2f6a5ed84bb3c4cee311c066a345241fda40a9404fa",
+        "wiki/docs/testing/evidence/phy01/resume-v1/SHA256SUMS.txt": "ab8b68949fff39720f9401228d36010a981c2ec210e22316721f605e6f8b7853",
+        "wiki/docs/testing/evidence/phy01/resume-v1/manifest.json": "14780e6115df1d28afafe96ae576558cadfd2e8dc95f99efa45e63c19b719004",
+        "wiki/docs/testing/evidence/sim07/v1/SHA256SUMS.txt": "53796549332da0efc7bc20933a41e6e86766e0903e8667464fec996e7fbf7792",
+        "wiki/docs/testing/evidence/sim07/v1/manifest.json": "be71cf7af0427d4980bbff5ce3cbd48fb619806b47de09f73556835c9c542475",
+        "wiki/docs/testing/evidence/sim07/v2/SHA256SUMS.txt": "b7a80569bd0e304a7583099e9d4ed8e6bf9f0d625972888ae3f7c91f1b2e255f",
+        "wiki/docs/testing/evidence/sim07/v2/manifest.json": "01dd8f06de6b501db48b2a306778a9128458ae77e134a76a22da9cfce293fbc0",
+        "wiki/docs/testing/evidence/sim07c/v1/SHA256SUMS.txt": "a6501f3ab26cd36698e52317454e07d0ca3967b3e978ff560527d0a7770c75e9",
+        "wiki/docs/testing/evidence/sim07c/v1/manifest.json": "e5ec53ddc7895ddebb6f43ef975e624d999168ec1ef55f491267328558079b8c",
+        "wiki/docs/testing/evidence/sim08/v1/SHA256SUMS.txt": "1e691c397b56e3eac5358c6660fee5536485bd122ba5423b1846e1c399977c8d",
+        "wiki/docs/testing/evidence/sim08/v1/manifest.json": "2388d2f4e9dba76e6253e600155b3f7346f91b3c38ec825990755728005d2802",
+        "wiki/docs/testing/evidence/sim08/v2/SHA256SUMS.txt": "10b5bd85ebe9552d17bca35ed67ff3a7be23c2f8ed6571cccd406bafa24df330",
+        "wiki/docs/testing/evidence/sim08/v2/manifest.json": "f960ffd7a0cb3cadc0b0ae464073898c49bc3c5155530197c9ea8ae76087ecd9",
+        "wiki/docs/testing/mem04.md": "ed638dfc8c73b9cd0faf95a8a44c21b7a8ebb9e20d7ee058bfc8456f0ff2d164",
+        "wiki/docs/testing/mem04b.md": "d431268373e651330552291b16a5570c46e7eb7204d306cea047695b795e1a07",
+        "wiki/docs/testing/mem04c-phy.md": "abd3cb75de60aa0adf093e567e53bab4db4c73cf635bdfbe7f6ea81f93e9be6e",
+        "wiki/docs/testing/mem04c-ram1.md": "3950ddc529691a100c2c7830ade5adf34b990376a705aee1550345a6726a4793",
+        "wiki/docs/testing/mem04c.md": "0031aa5caf5d08a08bb936024ddadd15f56ee2de421ebd042d85c238200a71fa",
+        "wiki/docs/testing/phy01.md": "421fef294d4b2da701061fd4d7890f5c77af74de30f92dcfe528790d891a005b",
+        "wiki/docs/testing/sim07.md": "ae18bc62cb2dbb91b7973b3c80d092424e80fee26061c8464db283ebdc2d51f7",
+        "wiki/docs/testing/sim07c.md": "321c891bc5377b62c71875d71e2533459969733a688f3b06e97a0c541c116038",
+        "wiki/docs/testing/sim08.md": "f1a3c1dcbf3fc49eed6f0ca5653410cba182ab70165eb045642e4c5d240ede11"
+      }
+    },
+    "experimental/raid1-opt-01": {
+      "commit": "0efa96ce17ba063ffcb97576b12ccda0a46c885c",
+      "sha256": {
+        "tools/raid1-opt-01/BITMAP.patch": "c44e896cc4aaa0e0357c6f6fbec6bebebcc10a7e9971be9b95a1958e1d1f2879",
+        "tools/raid1-opt-01/C4.patch": "e3ad15f877465134ed764708e7eccc6f64200fa463c69e71abf1811c218ab5f8",
+        "tools/raid1-opt-01/LDMIA.patch": "8013b70a65a06f8870f90886b1ef957a19a0cde21c16399ed2826c48d96c6470",
+        "tools/raid1-opt-01/guest/modules.sha256": "7636c24d83af606ae40803623be905d796edc8c9aa1244328cce0a46b5432b7b",
+        "tools/raid1-opt-01/guest/pacing/resume/drains.py": "7a27e75e44e4a70d5ea62a439795de181f843033251280057999b47843ec6b6f",
+        "tools/raid1-opt-01/guest/pacing/resume/idle/adapt.py": "134677af2eeebeced5dd7a9bb175a0865d22c47b97553e450acb7776de651127",
+        "tools/raid1-opt-01/guest/pacing/resume/idle/validate/write/filter.py": "29ee1d7265cc31f0ac8b299931c51906e1098f5eeb86c0113c0684a62ded28e1",
+        "tools/raid1-opt-01/guest/pacing/resume/inject.py": "a7329907f55f655a5927a77779c3ba371e71fb631e04110ea65093ac5bd3c833",
+        "tools/raid1-opt-01/guest/pacing/resume/poll.c": "acbfa3f070661a3d4fdd1f5e414f66b38c1ef1d027b0423f5331a7931a12d80b",
+        "tools/raid1-opt-01/guest/pacing/resume/ramp.py": "b0b3a543e187c49b27c4adc206b0bc3ab748c3e69b08f3071a6bde80bb1b41e7",
+        "tools/raid1-opt-01/guest/run.py": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "wiki/docs/testing/evidence/raid1-opt-01/v1/SHA256SUMS.txt": "e2d27917ea4767dcab3b1aad6eabbd0b054c26325bb06c3295c0e393fb75bf62",
+        "wiki/docs/testing/evidence/raid1-opt-01/v1/manifest.json": "97030f6b46b343169727b2b5b2bf96954dc0d688dd071f578ff9a9b3002b8dcb",
+        "wiki/docs/testing/evidence/raid1-opt-01/v10/SHA256SUMS.txt": "971239d7a5b0dc20ad7627c371450fce988ec07ad672c461886560da3575b113",
+        "wiki/docs/testing/evidence/raid1-opt-01/v10/manifest.json": "93b5199805c442741c4fdbba8c1f8f40959e45e7f33e7196fc131ddc75d832c3",
+        "wiki/docs/testing/evidence/raid1-opt-01/v2/SHA256SUMS.txt": "814ee10fd619d27f1d648b0f3f4dd308778caf9f7687692621e3db9b1dfef358",
+        "wiki/docs/testing/evidence/raid1-opt-01/v2/manifest.json": "1500371b87736b66bb951b4ee8bb913fc8e04648e707e9c92bf25b8d2e688bd2",
+        "wiki/docs/testing/evidence/raid1-opt-01/v3/SHA256SUMS.txt": "7b776139551bb455819e363732d9211dc9a28eb5f23342aef78ec776c9a8fc0d",
+        "wiki/docs/testing/evidence/raid1-opt-01/v3/manifest.json": "c67b5f0bd713a9bcd7eba9a56d12e55df8c2a641fc12c478ae91981365e5a9a5",
+        "wiki/docs/testing/evidence/raid1-opt-01/v4/SHA256SUMS.txt": "7d030d190c29df464d045413b314ee79b68eca87304f1f66640e26820676abff",
+        "wiki/docs/testing/evidence/raid1-opt-01/v4/manifest.json": "44a73ad6ebcb95f6f3b0b7a0ec69af758c3268db12ad86e9cad688fc237200c4",
+        "wiki/docs/testing/evidence/raid1-opt-01/v5/SHA256SUMS.txt": "bb60035ce2adb226eca8fccccb4c5b6eb9ad29dd7c0c06c05ab578f770bb776f",
+        "wiki/docs/testing/evidence/raid1-opt-01/v5/manifest.json": "ab2a84b44d10db1f3addeaca1e57594fd4cf39b889758f5ccbd2e4d38c1b87cc",
+        "wiki/docs/testing/evidence/raid1-opt-01/v6/SHA256SUMS.txt": "f89e565827d0648845e3e00432c28457512c4b5c8754f211a866b7f813b278b1",
+        "wiki/docs/testing/evidence/raid1-opt-01/v6/manifest.json": "fc7b806e7bc60b6516a29ad20ba38c2f7b5bea9ee17ca86014f8e1887eefa009",
+        "wiki/docs/testing/evidence/raid1-opt-01/v7/SHA256SUMS.txt": "e688ace6d797398707a00dca083e873e27cb6bb65a1d01ba7fa48e42d678efc7",
+        "wiki/docs/testing/evidence/raid1-opt-01/v7/manifest.json": "af0619cad613f8bacddf1cf48b54bc4c094e2de245cdc393c0cf0330e2ab6d1c",
+        "wiki/docs/testing/evidence/raid1-opt-01/v8/SHA256SUMS.txt": "ebc054480ba59df6680a85ed29b32f610995af26fd5a107ccc3c138823777f8b",
+        "wiki/docs/testing/evidence/raid1-opt-01/v8/manifest.json": "454ec3f377f9314920a9263429779320645414e1fb922c0ef8847730559c95c0",
+        "wiki/docs/testing/evidence/raid1-opt-01/v9/SHA256SUMS.txt": "9636c2618d3fa709e658b4efb51580b96b5353b56ca2f4eb7f080cf9220a4f41",
+        "wiki/docs/testing/evidence/raid1-opt-01/v9/manifest.json": "7f456566f6245f08dc73190fbf37756a637ead700660e686175f2e824ee176d6",
+        "wiki/docs/testing/raid1-opt-01-drenaggi.md": "d9258ec93a27afc32e7bf62a786a217013349f940d69a0538d8f36cdfe61bad8",
+        "wiki/docs/testing/raid1-opt-01.md": "c546909b00eeed46ec1e9c27e446d301a49e0219f5b87e22f8de0af773868f48"
+      }
+    },
+    "experimental/raid1-opt-01@v11": {
+      "commit": "9a7a4b6ae0920edc808cab3b87727ce3ebd06c03",
+      "sha256": {
+        "wiki/docs/testing/evidence/raid1-opt-01/v11/SHA256SUMS.txt": "e4cb19174b75af97c4d1590163a6338583e147c03fdf4a4aea416dbb2d24ddca",
+        "wiki/docs/testing/evidence/raid1-opt-01/v11/manifest.json": "e48f5d4d7756913eab3f2d443691a2a9e1a195e9d6b58d88a1397bbc1bbd3039",
+        "wiki/docs/testing/raid1-opt-01.md": "926d8db56ad59e4fd56f331f017b599d17027d3ce197a89c7ff8dc93fda09838"
+      }
+    },
+    "experimental/sched-01": {
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "sha256": {
+        "wiki/docs/testing/sched01-dipendenze.md": "a0b557d7eb4f3271d344818fd492c119bbdaefe1fa89faaef3b0beb3656e4287",
+        "wiki/docs/testing/sched01-geometria.md": "fea566bf3f97a44492abb9a393877f86076da253d092d301d376bb8d449669f7",
+        "wiki/docs/testing/sched01-mem04c.md": "db9d2313643ca7b00257dd4698a51d649362e8f843ea1abd8ae28e339d4b503f",
+        "wiki/docs/testing/sched01-raid.md": "71f4f143daf3b609543d6c25b363b06250169bc43d21ce2033c7491702b1c6b2"
+      }
+    },
+    "main": {
+      "commit": "9b23c442bbd9886ce3a7eca41c83107bad93c1a0",
+      "sha256": {
+        "wiki/docs/testing/laboratorio.md": "9097e6d867fcd94008c6567ee96d096181de0cbc3abee2b22cac67176d6e56aa",
+        "wiki/docs/testing/metodo-laboratorio.md": "f3ccbddbebbfbf8fcf326893a087247e6193f139b26b3d0fff49052dd93cb49e",
+        "wiki/docs/testing/opportunita.md": "9440310a74f08d95b6c1326ff44cea5f2bd8473407e5c26afc55c2816a6084c7"
+      }
+    }
+  },
+  "historical_v10": [
+    {
+      "bundle_pct": 1.41,
+      "kind": 2,
+      "order": "start",
+      "policy": 4,
+      "service_pct": 15.69,
+      "set": "mix"
+    },
+    {
+      "bundle_pct": -5.54,
+      "kind": 3,
+      "order": "start",
+      "policy": 4,
+      "service_pct": -4.12,
+      "set": "mix"
+    },
+    {
+      "bundle_pct": -0.15,
+      "kind": 3,
+      "order": "return",
+      "policy": 4,
+      "service_pct": -3.32,
+      "set": "mix"
+    },
+    {
+      "bundle_pct": -5.84,
+      "kind": 2,
+      "order": "return",
+      "policy": 4,
+      "service_pct": 3.16,
+      "set": "mix"
+    },
+    {
+      "bundle_pct": -5.18,
+      "kind": 2,
+      "order": "start",
+      "policy": 4,
+      "service_pct": -3.52,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": -12.01,
+      "kind": 3,
+      "order": "start",
+      "policy": 4,
+      "service_pct": -24.47,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 9.75,
+      "kind": 5,
+      "order": "start",
+      "policy": 4,
+      "service_pct": 10.23,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 0.23,
+      "kind": 6,
+      "order": "start",
+      "policy": 4,
+      "service_pct": -3.69,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": -1.34,
+      "kind": 7,
+      "order": "start",
+      "policy": 4,
+      "service_pct": 15.9,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": -6.78,
+      "kind": 2,
+      "order": "start",
+      "policy": 19,
+      "service_pct": -6.79,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": -6.76,
+      "kind": 3,
+      "order": "start",
+      "policy": 19,
+      "service_pct": -13.66,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 5.69,
+      "kind": 5,
+      "order": "start",
+      "policy": 19,
+      "service_pct": -0.11,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 2.23,
+      "kind": 6,
+      "order": "start",
+      "policy": 19,
+      "service_pct": -3.59,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": -1.9,
+      "kind": 7,
+      "order": "start",
+      "policy": 19,
+      "service_pct": 2.97,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 5.96,
+      "drains_yields_R_19": [
+        [
+          30,
+          13
+        ],
+        [
+          28,
+          4
+        ]
+      ],
+      "kind": 3,
+      "order": "start",
+      "positions": {
+        "0": 2,
+        "4": 7,
+        "19": 12
+      },
+      "service_ns_R_19": [
+        312357000,
+        273253000
+      ],
+      "service_pct": 14.31,
+      "set": "direct19_vs_R"
+    },
+    {
+      "bundle_pct": 2.97,
+      "kind": 7,
+      "order": "return",
+      "policy": 19,
+      "service_pct": 31.5,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 5.57,
+      "kind": 6,
+      "order": "return",
+      "policy": 19,
+      "service_pct": 13.0,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": -2.59,
+      "kind": 5,
+      "order": "return",
+      "policy": 19,
+      "service_pct": -6.44,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 1.78,
+      "kind": 3,
+      "order": "return",
+      "policy": 19,
+      "service_pct": 10.59,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 2.3,
+      "kind": 2,
+      "order": "return",
+      "policy": 19,
+      "service_pct": 5.43,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": -3.42,
+      "kind": 7,
+      "order": "return",
+      "policy": 4,
+      "service_pct": 2.99,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 3.09,
+      "kind": 6,
+      "order": "return",
+      "policy": 4,
+      "service_pct": 9.41,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": -4.36,
+      "kind": 5,
+      "order": "return",
+      "policy": 4,
+      "service_pct": -0.68,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": -1.95,
+      "kind": 3,
+      "order": "return",
+      "policy": 4,
+      "service_pct": 1.93,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 1.96,
+      "kind": 2,
+      "order": "return",
+      "policy": 4,
+      "service_pct": 8.61,
+      "set": "writers"
+    },
+    {
+      "bundle_pct": 3.8,
+      "drains_yields_R_19": [
+        [
+          19,
+          3
+        ],
+        [
+          23,
+          3
+        ]
+      ],
+      "kind": 3,
+      "order": "return",
+      "positions": {
+        "0": 14,
+        "4": 9,
+        "19": 4
+      },
+      "service_ns_R_19": [
+        241048000,
+        222169000
+      ],
+      "service_pct": 8.5,
+      "set": "direct19_vs_R"
+    }
+  ],
+  "local_reference_sha256": {
+    ".config": "124afb7a79075f7d2e7591b308c956a0bde3a5638bf9ab8f500967be4b8493a9",
+    "96.config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "drivers/md/md.c": "a35c725362a78ab10d8df88ec8b8823107c49895931f9a8905f97bde1112ced1",
+    "drivers/md/raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+    "drivers/md/raid1.h": "fe4831cd3b81710fae1966dd90319f4e1dd593ba4237aa7ad5c2ee5884ceef20",
+    "include/linux/hash.h": "3619d01cd90fdaa882cccd85e1dfefe200de0578f7e2f5ccccb8cda9add4629c"
+  },
+  "ramp_v6": [
+    {
+      "distinct_reads": 36,
+      "groups": [
+        {
+          "after_endio": 18,
+          "after_endio_delivered": 0,
+          "delivered": 0,
+          "mask": null,
+          "n": 21,
+          "new_completion": false,
+          "switched": 0
+        },
+        {
+          "after_endio": 34,
+          "after_endio_delivered": 7,
+          "delivered": 7,
+          "mask": null,
+          "n": 34,
+          "new_completion": true,
+          "switched": 0
+        }
+      ],
+      "order": "start",
+      "post": 0,
+      "with_successor": 35
+    },
+    {
+      "distinct_reads": 38,
+      "groups": [
+        {
+          "after_endio": 24,
+          "after_endio_delivered": 22,
+          "delivered": 23,
+          "mask": 0,
+          "n": 27,
+          "new_completion": false,
+          "switched": 24
+        },
+        {
+          "after_endio": 31,
+          "after_endio_delivered": 8,
+          "delivered": 8,
+          "mask": 1,
+          "n": 31,
+          "new_completion": true,
+          "switched": 0
+        }
+      ],
+      "order": "start",
+      "post": 4,
+      "with_successor": 38
+    },
+    {
+      "distinct_reads": 32,
+      "groups": [
+        {
+          "after_endio": 15,
+          "after_endio_delivered": 1,
+          "delivered": 1,
+          "mask": null,
+          "n": 17,
+          "new_completion": false,
+          "switched": 0
+        },
+        {
+          "after_endio": 31,
+          "after_endio_delivered": 4,
+          "delivered": 4,
+          "mask": null,
+          "n": 31,
+          "new_completion": true,
+          "switched": 0
+        }
+      ],
+      "order": "return",
+      "post": 0,
+      "with_successor": 32
+    },
+    {
+      "distinct_reads": 40,
+      "groups": [
+        {
+          "after_endio": 25,
+          "after_endio_delivered": 22,
+          "delivered": 23,
+          "mask": 0,
+          "n": 27,
+          "new_completion": false,
+          "switched": 25
+        },
+        {
+          "after_endio": 31,
+          "after_endio_delivered": 13,
+          "delivered": 13,
+          "mask": 1,
+          "n": 31,
+          "new_completion": true,
+          "switched": 0
+        }
+      ],
+      "order": "return",
+      "post": 4,
+      "with_successor": 39
+    }
+  ]
+}

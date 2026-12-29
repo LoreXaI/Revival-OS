@@ -1,0 +1,169 @@
+{
+  "counts": {
+    "cases": 7800,
+    "different_mismatch_count": 220,
+    "extra_repair_sectors": 20901,
+    "no_source": 4400,
+    "readable": 300,
+    "two_aggregate_failures_but_recoverable": 1300
+  },
+  "examples": [
+    {
+      "check": [
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          128,
+          null,
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ]
+      ],
+      "events": [
+        "eq",
+        "ne",
+        "eq",
+        "eq"
+      ],
+      "repair": [
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          128,
+          "B",
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ]
+      ]
+    },
+    {
+      "check": [
+        [
+          128,
+          "A",
+          false
+        ],
+        [
+          128,
+          "B",
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ]
+      ],
+      "events": [
+        "xA",
+        "xB",
+        "eq",
+        "eq"
+      ],
+      "repair": [
+        [
+          128,
+          "A",
+          false
+        ],
+        [
+          128,
+          "B",
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ]
+      ]
+    },
+    {
+      "check": [
+        [
+          0,
+          null,
+          true
+        ],
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ]
+      ],
+      "events": [
+        "xx",
+        "eq",
+        "eq",
+        "eq"
+      ],
+      "repair": [
+        [
+          0,
+          null,
+          true
+        ],
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ],
+        [
+          0,
+          null,
+          false
+        ]
+      ]
+    }
+  ],
+  "unit": "sectors of 512 bytes"
+}

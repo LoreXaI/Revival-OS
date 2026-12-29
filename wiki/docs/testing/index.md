@@ -1,5 +1,7 @@
 # Collaudi
 
+[R-ML-01 · Barriere e politiche di cessione](r-ml-01.md)
+
 [RAID1-OPT-01 · Confronto delle copie e rientro sulla 96](raid1-opt-01.md)
 
 [RAID1-OPT-01 · Drenaggi e progresso del lettore](raid1-opt-01-drenaggi.md)

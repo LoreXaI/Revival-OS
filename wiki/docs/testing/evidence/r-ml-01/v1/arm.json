@@ -1,0 +1,158 @@
+{
+  "arch": "ARMv5TE",
+  "compiler": "arm-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0",
+  "dynamic": {
+    "active_body_max": 2,
+    "active_body_min": 2,
+    "body_slots": 2,
+    "bytes": 12,
+    "checks": 256,
+    "disassembly": [
+      "e1a00031 lsr r0, r1, r0",
+      "e2000001 and r0, r0, #1",
+      "e12fff1e bx lr"
+    ]
+  },
+  "flags": [
+    "-march=armv5te",
+    "-marm",
+    "-mfloat-abi=soft",
+    "-O2",
+    "-ffreestanding",
+    "-std=c11",
+    "-Wall",
+    "-Werror",
+    "-fno-lto",
+    "-fno-stack-protector"
+  ],
+  "limits": "Static predicates with inputs in registers. No signal collection, memory traffic for inputs, yield, caller, scheduler, inlining, cycle or per-MiB estimate.",
+  "objdump": "GNU objdump (GNU Binutils) 2.41",
+  "object_sha256": "cca631012e1798e638f4e85341314e34b55bc5b7cf2b01b0abe7ced6681dddb7",
+  "rules": {
+    "0": {
+      "active_body_max": 1,
+      "active_body_min": 1,
+      "body_slots": 1,
+      "bytes": 8,
+      "c": "0u",
+      "checks": 32,
+      "disassembly": [
+        "e3a00000 mov r0, #0",
+        "e12fff1e bx lr"
+      ],
+      "features": 0
+    },
+    "21845": {
+      "active_body_max": 2,
+      "active_body_min": 2,
+      "body_slots": 3,
+      "bytes": 16,
+      "c": "(x & 17u) == 0u",
+      "checks": 32,
+      "disassembly": [
+        "e3100011 tst r0, #17",
+        "03a00001 moveq r0, #1",
+        "13a00000 movne r0, #0",
+        "e12fff1e bx lr"
+      ],
+      "features": 2
+    },
+    "65021": {
+      "active_body_max": 5,
+      "active_body_min": 3,
+      "body_slots": 6,
+      "bytes": 28,
+      "c": "(x & 7u) != 1u && (x & 16u) == 0u",
+      "checks": 32,
+      "disassembly": [
+        "e2003007 and r3, r0, #7",
+        "e3530001 cmp r3, #1",
+        "11a00220 lsrne r0, r0, #4",
+        "12200001 eorne r0, r0, #1",
+        "12000001 andne r0, r0, #1",
+        "03a00000 moveq r0, #0",
+        "e12fff1e bx lr"
+      ],
+      "features": 4
+    },
+    "16777472": {
+      "active_body_max": 4,
+      "active_body_min": 4,
+      "body_slots": 4,
+      "bytes": 20,
+      "c": "(x & 15u) == 8u",
+      "checks": 32,
+      "disassembly": [
+        "e200000f and r0, r0, #15",
+        "e2400008 sub r0, r0, #8",
+        "e16f0f10 clz r0, r0",
+        "e1a002a0 lsr r0, r0, #5",
+        "e12fff1e bx lr"
+      ],
+      "features": 4
+    },
+    "16843009": {
+      "active_body_max": 2,
+      "active_body_min": 2,
+      "body_slots": 3,
+      "bytes": 16,
+      "c": "(x & 7u) == 0u",
+      "checks": 32,
+      "disassembly": [
+        "e3100007 tst r0, #7",
+        "03a00001 moveq r0, #1",
+        "13a00000 movne r0, #0",
+        "e12fff1e bx lr"
+      ],
+      "features": 3
+    },
+    "1431655765": {
+      "active_body_max": 2,
+      "active_body_min": 2,
+      "body_slots": 2,
+      "bytes": 12,
+      "c": "(x & 1u) == 0u",
+      "checks": 32,
+      "disassembly": [
+        "e1e00000 mvn r0, r0",
+        "e2000001 and r0, r0, #1",
+        "e12fff1e bx lr"
+      ],
+      "features": 1
+    },
+    "4244700416": {
+      "active_body_max": 4,
+      "active_body_min": 3,
+      "body_slots": 5,
+      "bytes": 24,
+      "c": "(x & 7u) != 1u && (x & 8u) != 0u",
+      "checks": 32,
+      "disassembly": [
+        "e2003007 and r3, r0, #7",
+        "e3530001 cmp r3, #1",
+        "11a001a0 lsrne r0, r0, #3",
+        "12000001 andne r0, r0, #1",
+        "03a00000 moveq r0, #0",
+        "e12fff1e bx lr"
+      ],
+      "features": 4
+    },
+    "4261281277": {
+      "active_body_max": 3,
+      "active_body_min": 2,
+      "body_slots": 3,
+      "bytes": 16,
+      "c": "(x & 7u) != 1u",
+      "checks": 32,
+      "disassembly": [
+        "e2000007 and r0, r0, #7",
+        "e2500001 subs r0, r0, #1",
+        "13a00001 movne r0, #1",
+        "e12fff1e bx lr"
+      ],
+      "features": 3
+    }
+  },
+  "source_sha256": "c48ab18d11931ccb52f419d22fcef7885e1efd71be535ba9efecfe65d3a9c385",
+  "units": "bytes include bx lr, body slots exclude return, active excludes false predicates"
+}

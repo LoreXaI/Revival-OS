@@ -4,6 +4,8 @@
 
 Esperimento RAID1-OPT-01, Linux 6.12.119, singolo core PREEMPT_NONE a 100 Hz, RAID1 sintetico sano. [Qualificazione e prove precedenti](raid1-opt-01.md) · [Indice](index.md). Nessuna modifica alla 96, alla diagnostica di A o al banco. Il vantaggio superiore a cinque volte misurato nel microbenchmark riguarda il solo confronto delle pagine. I tempi seguenti appartengono a QEMU.
 
+[Verifica successiva R-ML-01 sui carichi misti e sugli indici di barriera](r-ml-01.md)
+
 ## Quanto lavoro viene restituito al lettore?
 
 Nella serie RAMP ogni fase comprende un check di 63,9375 MiB e 64 letture dirette da 128 KiB sul volume ext4, con verifica dei byte. Due ordini speculari e medesima immagine. Nella variante **R** il produttore, dopo un drenaggio per contesa, rilegge senza azzerare le basi della 0009. Se non osserva progresso ordinario o se resta domanda, concede una sola opportunità di esecuzione tramite `yield()`. Il lavoro riprende anche quando nessun altro task ha eseguito. Nessun timer aggiunto. Nelle finestre native C4 strumentate le 54 cessioni richieste su 116 drenaggi nel lettore dipendono tutte dall’assenza di progresso. Nelle altre 62 valutazioni era già avanzato il contatore. Il caso con I/O ancora pendente rimane poco rappresentato.

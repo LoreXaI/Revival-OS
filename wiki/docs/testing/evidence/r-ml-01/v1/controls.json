@@ -1,0 +1,487 @@
+{
+  "runs": [
+    {
+      "admitted": true,
+      "hash": {
+        "console": "c7f498fdcf628e33b4d961ee7315215856f4ff2bcaec6fd6185667e943d1b66a",
+        "start.json": "e78cb588b0f22334c83ac1f27eb1f382b36140786927e73a7451dac8f706519a"
+      },
+      "inputs": {
+        "boot": {
+          "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+          "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+          "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+          "kernel": "81198bb06402024d62bd3bc77494c35238e509e6b6ef42b9143aa31a3d3b33f3",
+          "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+          "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+          "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+        },
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "kit": {
+          "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+          "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+          "expected": "236fe6d4003f8d6386bfabc29193776a365c90f6f1d4b506093b9762ab1600a3",
+          "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+          "functional.sh": "c56f7f8b5bc50b24f487fffb61aea878b2679b8f56253f1a08a426b9b783c190",
+          "guest.sh": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+          "note": "9374293f9c9d486f0fc8e8bb6e53a4d40860f55618ea823e5a05523eb7d35758",
+          "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+          "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+          "raid1.ko": "9118602b747b05f97d97081982dc36bf667481e6b1db485e68c30d994e0161a8",
+          "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+          "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+          "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+          "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+        },
+        "mode": "functional",
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "tag": "C4"
+      },
+      "name": "128-16-functional",
+      "result": [
+        "ONE 0 check 256",
+        "ONE 0 repair 256",
+        "ONE 1019 check 128",
+        "ONE 1019 repair 128",
+        "MISMATCH check 512",
+        "MISMATCH repair 512",
+        "CANCEL-RESUMED",
+        "FUNCTIONAL-PASS",
+        "RECOVERY-VERIFIED"
+      ]
+    },
+    {
+      "admitted": false,
+      "name": "256-8-bitmap",
+      "sha256": {
+        "console": "987f19db36025fff657cd7eac77150d6015c4452cfc83cb6a31518ba4bee275b",
+        "start.json": "886512ec5eb76748426303f453f22420896a2e38a8e14a68589c8828425d683a"
+      }
+    },
+    {
+      "admitted": true,
+      "hash": {
+        "console": "820303cfb8a2a2a2e9ca485f7ff105c62c82240c5601c8c801cfea42737812ab",
+        "start.json": "d97a98721dc0f13b83172639ad8526c751d1df195a84341ae9b6c5972ecc0e4f"
+      },
+      "inputs": {
+        "boot": {
+          "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+          "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+          "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+          "kernel": "81198bb06402024d62bd3bc77494c35238e509e6b6ef42b9143aa31a3d3b33f3",
+          "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+          "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+          "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+        },
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "kit": {
+          "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+          "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+          "expected": "b55412a79b6d0d0967380542366a6a7c284982d43e4d9dc387051c371ae928f9",
+          "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+          "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+          "guest.sh": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+          "note": "77c040e4877b9ce177507e921b68a5476cc1ec342a80a14b8923c922b40e71c1",
+          "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+          "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+          "raid1.ko": "eb3466fa17650d422cdd0f5e2fc0941c489cc678ba8121651025a448b9aaa9c3",
+          "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+          "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+          "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+          "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+        },
+        "mode": "fault0",
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "tag": "C4"
+      },
+      "name": "256-8-fault0",
+      "result": [
+        "FAULT-BEGIN",
+        "I/O error, dev sdb, sector 34816 op 0x0:(READ) flags 0x0 phys_seg 64 prio class 0",
+        "FAULT-MISMATCH 512",
+        "I/O error, dev sdb, sector 34816 op 0x0:(READ) flags 0x0 phys_seg 64 prio class 0",
+        "I/O error, dev sdb, sector 34816 op 0x0:(READ) flags 0x0 phys_seg 64 prio class 0",
+        "I/O error, dev sdb, sector 34816 op 0x0:(READ) flags 0x0 phys_seg 64 prio class 0",
+        "FAULT-EIO",
+        "FAULT-CLEAN sdb"
+      ]
+    },
+    {
+      "admitted": true,
+      "hash": {
+        "console": "879e467006b4ff6c74e16c2013eada5d6aa8f7c8818f5d5b2da49d4e115d850d",
+        "start.json": "6f050a7ab973c56eb405fab40efef16400a83652a94ceed6d666c10ffcffe600"
+      },
+      "inputs": {
+        "boot": {
+          "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+          "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+          "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+          "kernel": "81198bb06402024d62bd3bc77494c35238e509e6b6ef42b9143aa31a3d3b33f3",
+          "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+          "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+          "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+        },
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "kit": {
+          "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+          "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+          "expected": "b55412a79b6d0d0967380542366a6a7c284982d43e4d9dc387051c371ae928f9",
+          "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+          "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+          "guest.sh": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+          "note": "77c040e4877b9ce177507e921b68a5476cc1ec342a80a14b8923c922b40e71c1",
+          "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+          "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+          "raid1.ko": "eb3466fa17650d422cdd0f5e2fc0941c489cc678ba8121651025a448b9aaa9c3",
+          "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+          "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+          "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+          "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+        },
+        "mode": "fault1",
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "tag": "C4"
+      },
+      "name": "256-8-fault1",
+      "result": [
+        "FAULT-BEGIN",
+        "I/O error, dev sdc, sector 132864 op 0x0:(READ) flags 0x0 phys_seg 16 prio class 0",
+        "FAULT-MISMATCH 128",
+        "I/O error, dev sdc, sector 132864 op 0x0:(READ) flags 0x0 phys_seg 16 prio class 0",
+        "I/O error, dev sdc, sector 132864 op 0x0:(READ) flags 0x0 phys_seg 16 prio class 0",
+        "I/O error, dev sdc, sector 132864 op 0x0:(READ) flags 0x0 phys_seg 16 prio class 0",
+        "FAULT-EIO",
+        "FAULT-CLEAN sdc"
+      ]
+    },
+    {
+      "admitted": true,
+      "hash": {
+        "console": "39239fc6e1af869d88543c47f1f4fe7b6da33fe0617f10b0e2928b51301f4b62",
+        "start.json": "f3d499e2acc96f0cb4e5e6d8cc433a320f1ef14b212b369fddc4514a4100a6fb"
+      },
+      "inputs": {
+        "boot": {
+          "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+          "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+          "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+          "kernel": "81198bb06402024d62bd3bc77494c35238e509e6b6ef42b9143aa31a3d3b33f3",
+          "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+          "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+          "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+        },
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "kit": {
+          "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+          "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+          "expected": "b55412a79b6d0d0967380542366a6a7c284982d43e4d9dc387051c371ae928f9",
+          "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+          "functional.sh": "c56f7f8b5bc50b24f487fffb61aea878b2679b8f56253f1a08a426b9b783c190",
+          "guest.sh": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+          "note": "77c040e4877b9ce177507e921b68a5476cc1ec342a80a14b8923c922b40e71c1",
+          "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+          "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+          "raid1.ko": "eb3466fa17650d422cdd0f5e2fc0941c489cc678ba8121651025a448b9aaa9c3",
+          "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+          "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+          "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+          "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+        },
+        "mode": "functional",
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "tag": "C4"
+      },
+      "name": "256-8-functional",
+      "result": [
+        "ONE 0 check 512",
+        "ONE 0 repair 512",
+        "ONE 1019 check 384",
+        "ONE 1019 repair 384",
+        "MISMATCH check 512",
+        "MISMATCH repair 512",
+        "CANCEL-RESUMED",
+        "FUNCTIONAL-PASS",
+        "RECOVERY-VERIFIED"
+      ]
+    },
+    {
+      "admitted": true,
+      "hash": {
+        "console": "06d0831ac1277927eae71fddabc4c8da91b9ebba88994d84680e6a1f9525db2e",
+        "start.json": "b116538ef9dfa05b5824859331dc7040dd4c61b365fa41a71b18f808b2d287e7"
+      },
+      "inputs": {
+        "boot": {
+          "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+          "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+          "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+          "kernel": "81198bb06402024d62bd3bc77494c35238e509e6b6ef42b9143aa31a3d3b33f3",
+          "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+          "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+          "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+        },
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "kit": {
+          "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+          "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+          "expected": "3ba8a37d4648bfe4530c5695ede3cc6135c4826a7f4923aa3b6ed888cacd4b7a",
+          "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+          "functional.sh": "c56f7f8b5bc50b24f487fffb61aea878b2679b8f56253f1a08a426b9b783c190",
+          "guest.sh": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+          "note": "a4699960a75656ad4e4b0b270b2a7a7df0c351fcfdacbc59e595ded65316ed88",
+          "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+          "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+          "raid1.ko": "e5616238eb6e780f532f208d3516b7267fd00d9d58b8e2792aef7a2dad94d5dd",
+          "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+          "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+          "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+          "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+        },
+        "mode": "functional",
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "tag": "C4"
+      },
+      "name": "64-32-functional",
+      "result": [
+        "ONE 0 check 128",
+        "ONE 0 repair 128",
+        "ONE 1019 check 128",
+        "ONE 1019 repair 128",
+        "MISMATCH check 512",
+        "MISMATCH repair 512",
+        "CANCEL-RESUMED",
+        "FUNCTIONAL-PASS",
+        "RECOVERY-VERIFIED"
+      ]
+    },
+    {
+      "admitted": false,
+      "name": "256-8-badblock",
+      "sha256": {
+        "console": "eff32185e840767b846e687eed0bb985900f7a5d5747bd539a767f4f19aa934a",
+        "start.json": "bfefe701e5a3f414f1997b6268a1ae5a50e8619ff731331c982981e569111c61"
+      }
+    },
+    {
+      "admitted": true,
+      "hash": {
+        "console": "2d22ad1684875915eeee9ffb1e03af838c1236654cb8ec4ad8368cb410c60e26",
+        "start.json": "58b74868bb5ee6e32129b749222e306e450092dec6724d1b983491cb7088d861"
+      },
+      "inputs": {
+        "boot": {
+          "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+          "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+          "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+          "kernel": "81198bb06402024d62bd3bc77494c35238e509e6b6ef42b9143aa31a3d3b33f3",
+          "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+          "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+          "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+        },
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "kit": {
+          "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+          "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+          "expected": "b55412a79b6d0d0967380542366a6a7c284982d43e4d9dc387051c371ae928f9",
+          "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+          "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+          "guest.sh": "462129e0909a9761e9a77c2f03a633bd5d48e80ab1fd8125f0d86b8d614c4c85",
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+          "note": "77c040e4877b9ce177507e921b68a5476cc1ec342a80a14b8923c922b40e71c1",
+          "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+          "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+          "raid1.ko": "eb3466fa17650d422cdd0f5e2fc0941c489cc678ba8121651025a448b9aaa9c3",
+          "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+          "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+          "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+          "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+        },
+        "mode": "bitmap",
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "tag": "C4"
+      },
+      "name": "256-8-bitmap",
+      "result": [
+        "      bitmap: 1/1 pages [4KB], 64KB chunk"
+      ]
+    },
+    {
+      "admitted": true,
+      "hash": {
+        "console": "48181156001ca4c42eb3a7f0a81c87f793c718446b121b832506b2ac02160b22",
+        "start.json": "6c337c3449b6fc769b16038d7d873dff5e54d4643a3642f538fdc166be0fcefd"
+      },
+      "inputs": {
+        "boot": {
+          "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+          "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+          "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+          "kernel": "81198bb06402024d62bd3bc77494c35238e509e6b6ef42b9143aa31a3d3b33f3",
+          "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+          "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+          "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+        },
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "kit": {
+          "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+          "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+          "expected": "b55412a79b6d0d0967380542366a6a7c284982d43e4d9dc387051c371ae928f9",
+          "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+          "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+          "guest.sh": "f877f2c3af334bffcb5de5dd43b16967d939a5b95bc723c1c1a0dc7a43fc3fd0",
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+          "note": "77c040e4877b9ce177507e921b68a5476cc1ec342a80a14b8923c922b40e71c1",
+          "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+          "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+          "raid1.ko": "eb3466fa17650d422cdd0f5e2fc0941c489cc678ba8121651025a448b9aaa9c3",
+          "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+          "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+          "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+          "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+        },
+        "mode": "badblock",
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "tag": "C4"
+      },
+      "name": "256-8-badblock",
+      "result": [
+        "BBIN 136 8",
+        "BBCHECK 0 258 47 180361000 0 130704 0 0 242 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 47 0 0",
+        "BBOUT 136 8",
+        "BBAGAIN 136 8"
+      ]
+    },
+    {
+      "admitted": true,
+      "hash": {
+        "console": "def3eefb0b9d9b6e09a5a68b3e21a335ced61e1ed27e8cd351252ec0963fdd6e",
+        "start.json": "dcae3b0269c5338ce1abca10cbf30b11d229a362285068e4a69baaa4ec8b3900"
+      },
+      "inputs": {
+        "boot": {
+          "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+          "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+          "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+          "kernel": "81198bb06402024d62bd3bc77494c35238e509e6b6ef42b9143aa31a3d3b33f3",
+          "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+          "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+          "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+        },
+        "case": [
+          "raid1",
+          2,
+          "1.0"
+        ],
+        "kit": {
+          "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+          "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+          "expected": "b55412a79b6d0d0967380542366a6a7c284982d43e4d9dc387051c371ae928f9",
+          "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+          "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+          "guest.sh": "233ea5cd1b116ead1dcbff9b6536dc17331f2de32df6681fdbff6c867673e732",
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+          "note": "77c040e4877b9ce177507e921b68a5476cc1ec342a80a14b8923c922b40e71c1",
+          "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+          "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+          "raid1.ko": "eb3466fa17650d422cdd0f5e2fc0941c489cc678ba8121651025a448b9aaa9c3",
+          "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+          "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+          "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+          "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+        },
+        "mode": "boundary",
+        "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+        "tag": "C4"
+      },
+      "name": "256-8-boundary",
+      "result": [
+        "CROSS 2 0 0 130944 131072 0 391 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+        "ENDREGION 257 50 209979000 130944 261632 0 391 247 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 0 0"
+      ]
+    }
+  ],
+  "stack": {
+    "128-16": {
+      "frames": [
+        "drivers/md/raid1.c:2913:17:raid1_sync_request\t144\tstatic",
+        "drivers/md/raid1.c:2385:13:process_checks\t208\tstatic",
+        "drivers/md/raid1.c:2805:13:raid1d\t176\tstatic"
+      ],
+      "raw_sha256": "586751d96b0cf40b391fb8f8e9ee440136a0fa4ec7976a120946885079895d1c"
+    },
+    "128-32": {
+      "frames": [
+        "drivers/md/raid1.c:2913:17:raid1_sync_request\t144\tstatic",
+        "drivers/md/raid1.c:2385:13:process_checks\t208\tstatic",
+        "drivers/md/raid1.c:2805:13:raid1d\t176\tstatic"
+      ],
+      "raw_sha256": "586751d96b0cf40b391fb8f8e9ee440136a0fa4ec7976a120946885079895d1c"
+    },
+    "256-32": {
+      "frames": [
+        "drivers/md/raid1.c:2913:17:raid1_sync_request\t144\tstatic",
+        "drivers/md/raid1.c:2385:13:process_checks\t336\tstatic",
+        "drivers/md/raid1.c:2805:13:raid1d\t176\tstatic"
+      ],
+      "raw_sha256": "75815590e7560132b9f7a30342d1820b5e2e40be19f80e070aa055be2e6445e5"
+    },
+    "256-8": {
+      "frames": [
+        "drivers/md/raid1.c:2913:17:raid1_sync_request\t144\tstatic",
+        "drivers/md/raid1.c:2385:13:process_checks\t336\tstatic",
+        "drivers/md/raid1.c:2805:13:raid1d\t176\tstatic"
+      ],
+      "raw_sha256": "75815590e7560132b9f7a30342d1820b5e2e40be19f80e070aa055be2e6445e5"
+    },
+    "64-32": {
+      "frames": [
+        "drivers/md/raid1.c:2913:17:raid1_sync_request\t144\tstatic",
+        "drivers/md/raid1.c:2805:13:raid1d\t240\tstatic"
+      ],
+      "raw_sha256": "de350701d44e0878ddade8f941583803211d2cdae62e3361694a9b769fe4bd44"
+    }
+  }
+}
