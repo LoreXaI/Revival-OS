@@ -35,3 +35,14 @@ class Rpc(unittest.TestCase):
                     "progress-clock 0.01 1024 40960\nprogress-clock 1.01 2048 40960")
         self.assertEqual(out["samples"][1]["interval_MiB_s"],1)
         self.assertEqual(out["samples"][0]["stamp_from_origin_ns"],[-9999990,10000012])
+
+    def test_marker_clocks_separate(self):
+        self.trace.update(remote_marks=[dict(phase=s,pc_ns=106,uptime_cs=200+i)
+                                       for i,s in enumerate(("loader","body","smb-begin","smb-end"))],
+                          first_payload_ns=106)
+        last = clocks(self.trace,130,{})["marks"][-1]
+        self.assertEqual(last["arrival_ns"],6)
+        self.assertEqual(last["nas_from_first_cs"],3)
+        self.trace["remote_marks"][2]["uptime_cs"] = 110
+        with self.assertRaises(ValueError):
+            clocks(self.trace,130,{})

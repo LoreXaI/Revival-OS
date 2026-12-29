@@ -44,3 +44,12 @@ python3 -B "$tool/rpc.py" "$MIXED" "$PARENT_PIN" "$CHILD_PIN"
 ```
 
 Le durate sono in ns. Lo zero è il BEGIN del GET o, in assenza di righe client, l’inizio del primo censimento. Le fasi interne a ciascun RPC usano lo zero del rispettivo scambio. Le righe ricevute insieme hanno lo stesso tempo. EOF e uscita locale restano separati. La chiusura di stdin indica soltanto la consegna al processo SSH del PC. Fra letture del NAS e orologio locale si assume uno scarto costante nel turno. Per ogni campione con invio A, risposta B e uptime u troncato al centesimo, lo scarto PC meno NAS è compreso fra A − u − 10 ms e B − u. Si intersecano gli intervalli degli osservatori IRQ e salute, senza allineare i clock se manca un’intersezione. Le letture in /proc/mdstat precedono il rispettivo timbro nell’awk. Le velocità medie tra timbri non localizzano i singoli completamenti. I comandi e i valori di identità rimangono nel deposito riservato.
+
+## Regioni di avanzamento
+
+```sh
+python3 -B "$tool/contrast.py" "$data/v2/ref-solo-01.json" "$data/v3/ldmia-solo-01.json"
+(cd "$tool" && python3 -B -m unittest test_rpc test_contrast)
+```
+
+Per ogni coppia confrontare i profili, il limite, il boot e lo stato termico dai rispettivi ingressi. Il calcolo usa i contatori di tutti gli intervalli interi nella regione comune di avanzamento. Somma tempo e dose prima di calcolare le medie. Due bordi di progresso identici consentono anche un confronto sullo stesso tratto. Un valore nullo indica che la granularità dei dati non basta. I percorsi di allocazione e la topologia fisica non si deducono dalle sole coordinate logiche.

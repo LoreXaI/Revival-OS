@@ -29,7 +29,20 @@ def clocks(row, origin, watchers):
     if row["status"] == "ok":
         need(None not in times and row["ssh_rc"] == 0 and not row["stderr_bytes"] and
              row["wait_end_ns"] <= row["deadline_ns"], "local exit")
-    return dict(side=row["side"], from_origin_ns=start-origin, duration_ns=stop-start,
+    extras = {}
+    if "remote_marks" in row:
+        marks = row["remote_marks"]
+        labels = ["loader","body","smb-begin","smb-end"]
+        labels_seen = [m["phase"] for m in marks]
+        need(all(k in labels for k in labels_seen) and
+             labels_seen == sorted(set(labels_seen),key=labels.index), "marker sequence")
+        times = [delta(m["pc_ns"]) for m in marks]
+        ticks = [m["uptime_cs"] for m in marks]
+        need(times == sorted(times) and ticks == sorted(ticks), "marker clock")
+        extras.update(marks=[dict(phase=k, arrival_ns=t, nas_from_first_cs=u-ticks[0])
+                             for k,t,u in zip(labels_seen,times,ticks,strict=True)],
+                      first_payload_ns=delta(row["first_payload_ns"]))
+    return dict(**extras, side=row["side"], from_origin_ns=start-origin, duration_ns=stop-start,
                 budget_ns=row["budget_ns"], status=row["status"], error=row["error"],
                 ssh_rc=row["ssh_rc"], elapsed_ns=stamps, lines=arrivals,
                 watch_inside={key: sum(start <= a <= b <= stop for a,b,_ in samples)
