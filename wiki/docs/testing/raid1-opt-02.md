@@ -92,3 +92,30 @@ Durante il PRE si completano otto richieste IRQ e due di salute. Con l’ipotesi
 I controlli MD esterni riusciti prima e dopo richiedono 5,460 e 5,109 s. Fra le due letture di uptime del rispettivo campione passano solo 100 e 50 ms. Il primo intervallo comprende circa 3,36–3,38 s prima della prima lettura e 1,98–2,00 s dopo la seconda. Restano da separare avvio SSH, verifiche remote esterne al campione e ritorno. Il limite POST è ora 10 s con 15 s di riserva, ma qui non è stato esercitato. Le nuove letture di uptime sfruttano l’awk già attivo, senza nuovi processi o collegamenti.
 
 [Manifesto della replica](evidence/raid1-opt-02/v3/manifest.json) · [Impronte](evidence/raid1-opt-02/v3/SHA256SUMS.txt) · [Metodo di allineamento e riduttore](https://github.com/LoreXaI/Revival-OS/blob/04bd465/tools/raid1-opt-02/README.md)
+
+## Quanto pesa la regione attraversata?
+
+Il [confronto per intervalli interi](evidence/raid1-opt-02/v4/comparisons.json) riusa le misure di [LDMIA](evidence/raid1-opt-02/v4/LDMIA-opt01.json) e [C4](evidence/raid1-opt-02/v4/C4-opt01.json) di OPT-01 oltre alle due repliche. Nella regione di 3.459,125 MiB comune alle due LDMIA la replica raggiunge 69,58 MiB/s contro 77,14. Su 3.418,25 MiB comuni fra LDMIA della replica e C4 storica, i rispettivi intervalli interni danno 69,58 e 73,00 MiB/s. Nella prima campagna il confronto interno dava 76,87 e 70,24. Cambiano anche la durata e i bordi inclusi. Non ci sono due bordi esattamente coincidenti. Limitare la regione conserva la dispersione fra avvii. Il solo risultato migliore del primo turno non basta per preferire l’assembly.
+
+## Perché il rilascio del limite richiede il controllo del checkpoint?
+
+L'[esperimento sintetico riproducibile](evidence/raid1-opt-02/v4/cap.zip) verifica in ARM926 i limiti 16.384 e 32.768 KiB/s con superblocco sysfs in sola lettura e due configurazioni dei flag del mount. Dopo l’interruzione di un check richiesto, Linux conserva l’avanzamento in `sync_min`. In 4/4 controlli che hanno scritto direttamente `idle` il limite è rimasto locale e il ripristino automatico è stato giustamente rifiutato. Un azzeramento indiscriminato potrebbe sovrascrivere un checkpoint altrui.
+
+Con l’osservatore nativo della 96, `restore_minimum` verifica il proprio checkpoint e il descrittore dell’array prima di riportarlo a zero. In 4/4 prove il successivo rilascio ha ripristinato `200000 (system)`, identità del mount e flag. Altre 8/8 prove sintetiche hanno recuperato l’interruzione forzata dello scrittore prima o dopo la scrittura. Il protocollo di custodia della fixture e quello del NAS vanno distinti. La prova completa sul dispositivo richiede anche il rientro indipendente a perdita del controller. Nessun dato di queste prove virtuali entra nel confronto dei tempi fisici.
+
+Estrarre i sei file nella stessa directory ed eseguire `python3 -B cap-replay.py.txt`. Il [manifesto](evidence/raid1-opt-02/v4/manifest.json) e le [impronte](evidence/raid1-opt-02/v4/SHA256SUMS.txt) collegano le due verifiche ai [comandi di riproduzione](https://github.com/LoreXaI/Revival-OS/blob/45c6e2e/tools/raid1-opt-02/README.md).
+
+## Una lettura diretta implica assenza di scritture sui membri?
+
+Il [pilota sintetico QD1](evidence/raid1-opt-02/v4/qd1.zip) legge otto volte il primo blocco di 4 KiB via descrittore in sola lettura. In entrambi i guest il volume registra 64 settori letti. Due identità disco errate sono respinte. Il primo guest registra anche un settore scritto e un flush in più per membro, di origine non determinata. Nel controllo in quiete non ci sono scritture, discard o flush. Il solo modo di apertura del descrittore non qualifica l'intera finestra. Estrarre e verificare con `python3 -B qd1-replay.py.txt`.
+
+## Quali opportunità restano aperte?
+
+Aggiornamento locale del [registro di main](https://github.com/LoreXaI/Revival-OS/blob/9b23c44/wiki/docs/testing/opportunita.md) per il ramo sperimentale.
+
+| Voce | Evidenza | Decisione successiva |
+|---|---|---|
+| RAID-CMP | LDMIA dimezza il costo per MiB rispetto a REF in due campagne. Il margine su C4 è sensibile al turno. | Confrontare C4 a ordine invertito. A parità entro la dispersione preferire C. |
+| RAID-POOL | Le prove di U distinguono crescita completa, parziale e rifiutata. Restano il costo della memoria e il recupero sotto pressione. | Confrontare a parità di R, verificare restituzione e costo dei servizi. |
+| R | La cessione condizionata cambia il core MD. Una sorgente RAM non assicura richieste ordinarie sul volume. | Separare la continuità SMB dall’effetto sul lettore diretto. Verificare anche la progressione dello scrittore. |
+| Osservazione amministrativa | La connessione SSH nuova e le scansioni seriali possono superare il budget prima del GET. | Distinguere fasi di avvio e comando, verificare eventuale riuso del canale preservando identità e veti. |
