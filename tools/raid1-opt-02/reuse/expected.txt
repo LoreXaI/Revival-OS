@@ -1,0 +1,8 @@
+patching file raid1.c
+sha256 fixture a24fafb67bb9935927fd3e5f9f4a5cfa4c99af0e899668efcecbe3cc54d9da21
+init failures 2241 + grow failures 2241 + full success 1, all mock objects released
+fill 32..64, 40 outstanding each, fallback reserve 32->31, permuted returns, 128 resets ok
+128 flag combinations and six topology/architecture exclusions ok
+interrupt before growth => 32, at vector growth => 64 (no early stop), release all
+counterfactual two simultaneous observers at 33 => 31, no extension to multiple borrowers
+two independent arrays, interrupt first with 31 outstanding, drain + teardown + restart ok
