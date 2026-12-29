@@ -231,6 +231,23 @@ Il [riduttore del check](https://github.com/LoreXaI/Revival-OS/blob/9df70cd/tool
 
 [Verifica di avvio](https://github.com/LoreXaI/Revival-OS/blob/9df70cd/tools/raid1-opt-01/root/transition.py) · [ref-c4.json](evidence/raid1-opt-01/v11/ref-c4.json) · [rescue-direct.json](evidence/raid1-opt-01/v11/rescue-direct.json) · [ref.json](evidence/raid1-opt-01/v11/ref.json) · [manifest.json](evidence/raid1-opt-01/v11/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v11/SHA256SUMS.txt)
 
+## Quando il ricambio dello stato interrompe la misura?
+
+**C4 · Quattro tentativi esclusi.** I dati distinguono un problema del lettore da una regressione attribuibile alla patch. Per due tentativi la causa precisa resta aperta.
+
+| Tentativo | Evidenza conservata | Limite |
+| --- | --- | --- |
+| Solo 01 | Codice 53 in apertura a riposo, prima dell’avvio del custode. Rimozione dei file verificata separatamente | Stato termico o seconda verifica della stessa pubblicazione |
+| Solo 02 | Dopo 35,679 s da READY il custode segnala `owned-state`. Fra l’ultimo dato e il rientro cambiano gli attributi termici | La vicinanza temporale non prova il motivo. Nessuna finestra completa |
+| Solo 03 | Un campione valido, poi codice 114. La pubblicazione cambia durante la lettura del secondo | Due estremi validi necessari per stimare il lavoro |
+| Misto 01 | Cambio di pubblicazione durante l’assestamento a +26,672 s dalla conferma di avvio | Nessun GET partito |
+
+Dove il lavoro era partito, il custode ha annullato il proprio check, verificato il rilascio e osservato due campioni inattivi. Il lettore privato successivo scarta un campione passivo attraversato da un ricambio e consente una nuova lettura completa entro lo stesso budget. Entrambe le prove devono essere valide, con revisione crescente, tempo non decrescente, cinque bit grezzi a zero e cinque valori di ultima attivazione identici. La nuova lettura deve iniziare sulla versione appena trovata e chiudersi coerentemente. Restano vincolanti i controlli di proprietà, identità, calendario e protezione. Una richiesta pendente, un overflow, un errore, un secondo cambio o un’attivazione intermedia registrata fermano il turno. Nessun comando di avvio o annullamento viene ripetuto.
+
+Sono passati 38 casi a riposo e 38 sotto check con dati sintetici e shell ARM, più 17 sul percorso del custode. L’intervento riguarda il solo osservatore di laboratorio. Il servizio di protezione della candidata rimane invariato. Le riletture ammesse vanno conteggiate perché costano CPU e spostano il tempo dei campioni.
+
+[Riduttore delle esclusioni](https://github.com/LoreXaI/Revival-OS/blob/dd26275/tools/raid1-opt-01/c4_admission.py) · [c4-veto.json](evidence/raid1-opt-01/v12/c4-veto.json) · [manifest.json](evidence/raid1-opt-01/v12/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v12/SHA256SUMS.txt)
+
 ## Come si decide sul Kirkwood?
 
 Il protocollo iniziale sulla 96 originale richiede due ammissioni di quiete a distanza di almeno 300 s, temperature fresche, custodia autonoma del solo check dedicato e prova di avanzamento. Il primo confronto usa un GET Direct120 cifrato di 49 MiB da RAM, QD1, READ da 1 MiB. I GET isolati della sequenza 1/8/8/1 hanno dato a 1 MiB 12,35 e 10,72 MiB/s, massimi di 101,56 e 299,08 ms, zero e 260 ritrasmissioni. La previsione congiunta richiede **SMB sotto 10,72 e MD sotto 34,958 MiB/s durante i dati**. Intervalli che includono l’allestimento del listener non bastano. Conservare tempi del primo dato, pause interne, progressi dei membri, IRQ, arresto e drenaggio. Su 49 consegne il p99 per rango superiore coincide col massimo.

@@ -1,0 +1,64 @@
+[
+  {
+    "custody_started": false,
+    "files": 8,
+    "id": "raid1-opt-01-c4-solo-01",
+    "manifest": "dfb57ef4bd435152a1884115f27876222e33583db87c011cdd06d34e307e3f20",
+    "rc": 53,
+    "release_sha256": "22b4c61485b454cfb209424c46296fbdbfce96b91b32a8365bc7fa685e2c803c"
+  },
+  {
+    "custody_started": true,
+    "files": 19,
+    "hook": "owned owned-state",
+    "id": "raid1-opt-01-c4-solo-02",
+    "manifest": "d3599b13f4911c7202651889aaadd9f73431de78061a80af771b9375f4c866c1",
+    "ms_from_ack": {
+      "ACK": 0,
+      "ARMED": -4504,
+      "CANCEL": 72678,
+      "FINAL": 81157,
+      "GO": -4503,
+      "GUARD": 72677,
+      "READY": 36998,
+      "RELEASE": 81157
+    },
+    "post_idle_samples": 2
+  },
+  {
+    "custody_started": true,
+    "files": 21,
+    "id": "raid1-opt-01-c4-solo-03",
+    "manifest": "56031120e15081692fc5dae7f839c889b77d29011c8746bd6ba3b6d4d803b72f",
+    "ms_from_ack": {
+      "ACK": 0,
+      "ARMED": -4446,
+      "CANCEL": 52312,
+      "FINAL": 58036,
+      "GO": -4445,
+      "READY": 42280,
+      "RELEASE": 58036,
+      "STOP": 52311
+    },
+    "post_idle_samples": 2,
+    "rc": 114,
+    "valid_samples": 1
+  },
+  {
+    "custody_started": true,
+    "files": 19,
+    "hook": "settling storage-gate-replaced",
+    "id": "raid1-opt-01-c4-mixed-01",
+    "manifest": "5d086a20820c05c7ca2caf6c80a7522851a98b15315838337fd6e794a5106ea1",
+    "ms_from_ack": {
+      "ACK": 0,
+      "ARMED": -4442,
+      "CANCEL": 26673,
+      "FINAL": 32340,
+      "GO": -4441,
+      "GUARD": 26672,
+      "RELEASE": 32340
+    },
+    "post_idle_samples": 2
+  }
+]

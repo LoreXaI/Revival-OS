@@ -1,0 +1,60 @@
+{
+  "attachments": {
+    "c4-veto.json": "252194b79f474bcfc68833c317ed0c8a42c21c5a631950ecf1a82da8cfab3707"
+  },
+  "conditions": "TS-419P+ Linux 6.12.119 H3 e6f1dd08, C4 65e2d0f0. Four attempts before revised passive observer.",
+  "limits": "Private B contains sealed acquisition trees. Excluded runs. The third solo only retained one sample and the first mixed did not reach SMB.",
+  "reproduce": [
+    "(cd wiki/docs/testing/evidence/raid1-opt-01/v12 && sha256sum -c SHA256SUMS.txt)",
+    "cd tools/raid1-opt-01",
+    "python3 -B c4_admission.py \"$B\"",
+    "python3 -B -m unittest test_solo && (cd root && python3 -B -m unittest test_identity test_transition)"
+  ],
+  "sources": {
+    "code": "dd262757e5ff36fc5a6c972f42353d089c9a63b1",
+    "files": [
+      {
+        "commit": "dd262757e5ff36fc5a6c972f42353d089c9a63b1",
+        "path": "tools/raid1-opt-01/c4_admission.py",
+        "sha256": "f53589a13a3c53c08b8b96f7e2d5835881db291241ce13e73b21c024165d26ab"
+      },
+      {
+        "commit": "dd262757e5ff36fc5a6c972f42353d089c9a63b1",
+        "path": "tools/raid1-opt-01/solo.py",
+        "sha256": "d081e3330e69fe2b3c0ef1a5a47cb4f2c800347f87b5ab8433835da7b51ea53d"
+      },
+      {
+        "commit": "dd262757e5ff36fc5a6c972f42353d089c9a63b1",
+        "path": "tools/raid1-opt-01/root/transition.py",
+        "sha256": "3a79f20a550df275f006256fa227e16deb723df15672b414834f334d69fb701d"
+      },
+      {
+        "commit": "dd262757e5ff36fc5a6c972f42353d089c9a63b1",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "dd262757e5ff36fc5a6c972f42353d089c9a63b1",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "dd262757e5ff36fc5a6c972f42353d089c9a63b1",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      }
+    ],
+    "inputs": {
+      "check04.py": "00338a78569cfad5fe2dfa130aa4eaf28548996b693aee0c9c02c59052d670d8",
+      "clean-passive-dry.py": "40c1a5901915ce8b24ecb3d1e756cb722a5db5b1665b4661cec283d9cc011e22",
+      "clean_passive.py": "962bcd7419d72da3ef138f4f93a1ee0804373a693489dfdfb78140dc3eb6532c",
+      "fourth.py": "ba03de43e3d9c163076c9c8ecfabfa183e3b0ec494fe9e3d3c968dbade3ebe77",
+      "mixed02.py": "2f7f537df8ce50d3769dbbc665b413785d9dedaa156e3188c09c25f067aa718b",
+      "passive.py": "406ec9c9a4057f4b9ce1770a412d0ddf9c4b3a65efe5533c0cc748baad5d9e03",
+      "test_local.py": "f4f99299a283ad288d4a770c5cecfed50520ce29ab7688fae8aa6e4e985acc94"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v12"
+}
