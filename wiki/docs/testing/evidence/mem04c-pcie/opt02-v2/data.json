@@ -1,0 +1,1539 @@
+{
+  "pcie_sha256": "3e629859718d6aeaa7eefd52ff5cd6f880af4fd2a222afbcdc088179ab2a2d26",
+  "ports": {
+    "0000:00:01.0": {
+      "MPSS_B": 128,
+      "MPS_B": 128,
+      "MRRS_B": 512,
+      "capability": "0x60",
+      "devcap": "0x00008000",
+      "devctl": "0x2000",
+      "device": "0x6282",
+      "flags": "0x0141",
+      "lanes": 1,
+      "lnkcap": "0x0013ac11",
+      "lnksta": "0x3011",
+      "revision": "0x00",
+      "speed_code": 1,
+      "vendor": "0x11ab"
+    },
+    "0000:01:00.0": {
+      "MPSS_B": 256,
+      "MPS_B": 128,
+      "MRRS_B": 512,
+      "capability": "0x60",
+      "devcap": "0x00000081",
+      "devctl": "0x2000",
+      "device": "0x7042",
+      "flags": "0x0011",
+      "lanes": 1,
+      "lnkcap": "0x0003a441",
+      "lnksta": "0x1011",
+      "revision": "0x02",
+      "speed_code": 1,
+      "vendor": "0x11ab"
+    }
+  },
+  "ram1_process_ms_MiB_by_pair_KiB": {
+    "128": {
+      "BITMAP": 3.1339025,
+      "C1": 2.502335,
+      "C4": 2.13618125,
+      "LDMIA": 1.63694875,
+      "REF": 11.55672875
+    },
+    "2048": {
+      "BITMAP": 6.18936125,
+      "C1": 5.547320625,
+      "C4": 5.162975,
+      "LDMIA": 4.565706875,
+      "REF": 14.619809375
+    },
+    "8": {
+      "BITMAP": 2.16026375,
+      "C1": 1.4982575,
+      "C4": 1.165809375,
+      "LDMIA": 0.6293875,
+      "REF": 10.56502625
+    }
+  },
+  "ram_sha256": "85f7c8090caca646fe702b6f9477c1a164c08f5ebb0d0434cf16c513af3770cd",
+  "schema": "opt02-2",
+  "windows": {
+    "LDMIA": {
+      "parent_sha256": "7dc74880554ffa45a83e0d661a666d81d3ca68ec1e54edac189204d309a63c82",
+      "series": [
+        {
+          "members": [
+            {
+              "merged": 5755,
+              "read_ops": 1937,
+              "read_sectors": 985216,
+              "weighted_ms": 18271
+            },
+            {
+              "merged": 5749,
+              "read_ops": 1935,
+              "read_sectors": 984320,
+              "weighted_ms": 18303
+            }
+          ],
+          "progress_KiB": [
+            3126336,
+            3619840
+          ],
+          "span_ms": 5890,
+          "storage_irq": 3838,
+          "ticks": [
+            29,
+            0,
+            560,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 4697,
+              "read_ops": 1019,
+              "read_sectors": 731648,
+              "weighted_ms": 9034
+            },
+            {
+              "merged": 4700,
+              "read_ops": 1016,
+              "read_sectors": 731648,
+              "weighted_ms": 8800
+            }
+          ],
+          "progress_KiB": [
+            3619840,
+            3984384
+          ],
+          "span_ms": 6260,
+          "storage_irq": 2028,
+          "ticks": [
+            116,
+            0,
+            514,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 4951,
+              "read_ops": 1398,
+              "read_sectors": 810368,
+              "weighted_ms": 13331
+            },
+            {
+              "merged": 4958,
+              "read_ops": 1401,
+              "read_sectors": 813056,
+              "weighted_ms": 13058
+            }
+          ],
+          "progress_KiB": [
+            3984384,
+            4389760
+          ],
+          "span_ms": 6890,
+          "storage_irq": 2787,
+          "ticks": [
+            103,
+            0,
+            577,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5901,
+              "read_ops": 1894,
+              "read_sectors": 1000064,
+              "weighted_ms": 17084
+            },
+            {
+              "merged": 5894,
+              "read_ops": 1891,
+              "read_sectors": 997376,
+              "weighted_ms": 17778
+            }
+          ],
+          "progress_KiB": [
+            4389760,
+            4889600
+          ],
+          "span_ms": 6420,
+          "storage_irq": 3751,
+          "ticks": [
+            52,
+            0,
+            588,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5801,
+              "read_ops": 1912,
+              "read_sectors": 985088,
+              "weighted_ms": 17995
+            },
+            {
+              "merged": 5801,
+              "read_ops": 1913,
+              "read_sectors": 986112,
+              "weighted_ms": 18050
+            }
+          ],
+          "progress_KiB": [
+            4889600,
+            5382080
+          ],
+          "span_ms": 6210,
+          "storage_irq": 3802,
+          "ticks": [
+            35,
+            0,
+            583,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5884,
+              "read_ops": 1940,
+              "read_sectors": 1001856,
+              "weighted_ms": 18163
+            },
+            {
+              "merged": 5884,
+              "read_ops": 1939,
+              "read_sectors": 1000832,
+              "weighted_ms": 18250
+            }
+          ],
+          "progress_KiB": [
+            5382080,
+            5882496
+          ],
+          "span_ms": 5930,
+          "storage_irq": 3837,
+          "ticks": [
+            31,
+            0,
+            563,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 4933,
+              "read_ops": 1252,
+              "read_sectors": 791936,
+              "weighted_ms": 11295
+            },
+            {
+              "merged": 4957,
+              "read_ops": 1257,
+              "read_sectors": 795008,
+              "weighted_ms": 11561
+            }
+          ],
+          "progress_KiB": [
+            5882496,
+            6279936
+          ],
+          "span_ms": 6070,
+          "storage_irq": 2500,
+          "ticks": [
+            73,
+            0,
+            532,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5698,
+              "read_ops": 2039,
+              "read_sectors": 990592,
+              "weighted_ms": 18799
+            },
+            {
+              "merged": 5674,
+              "read_ops": 2034,
+              "read_sectors": 987520,
+              "weighted_ms": 19260
+            }
+          ],
+          "progress_KiB": [
+            6279936,
+            6773312
+          ],
+          "span_ms": 6480,
+          "storage_irq": 4016,
+          "ticks": [
+            65,
+            0,
+            582,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "sha256": "8155c7a7ae388546b82b0919337eea37b917cc7b9140306875a0efada39d7a4c",
+      "source": "ldmia-solo-01.json",
+      "total": {
+        "members": [
+          {
+            "merged": 43620,
+            "read_ops": 13391,
+            "read_sectors": 7296768,
+            "weighted_ms": 123972
+          },
+          {
+            "merged": 43617,
+            "read_ops": 13386,
+            "read_sectors": 7295872,
+            "weighted_ms": 125060
+          }
+        ],
+        "progress_KiB": [
+          3126336,
+          6773312
+        ],
+        "span_ms": 50150,
+        "storage_irq": 26559,
+        "ticks": [
+          504,
+          0,
+          4499,
+          3,
+          0,
+          0,
+          10,
+          0
+        ]
+      }
+    },
+    "LDMIA-R": {
+      "parent_sha256": "d8168e0fa2ec528b500587f7fe5a14341d110858a3c8f488a8d7cf5d948e63b0",
+      "series": [
+        {
+          "members": [
+            {
+              "merged": 5653,
+              "read_ops": 1828,
+              "read_sectors": 958464,
+              "weighted_ms": 16387
+            },
+            {
+              "merged": 5653,
+              "read_ops": 1828,
+              "read_sectors": 958464,
+              "weighted_ms": 16610
+            }
+          ],
+          "progress_KiB": [
+            3100992,
+            3581184
+          ],
+          "span_ms": 5990,
+          "storage_irq": 3633,
+          "ticks": [
+            31,
+            0,
+            568,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 6009,
+              "read_ops": 1790,
+              "read_sectors": 997760,
+              "weighted_ms": 17381
+            },
+            {
+              "merged": 6025,
+              "read_ops": 1792,
+              "read_sectors": 999296,
+              "weighted_ms": 17415
+            }
+          ],
+          "progress_KiB": [
+            3581184,
+            4078592
+          ],
+          "span_ms": 6170,
+          "storage_irq": 3545,
+          "ticks": [
+            31,
+            0,
+            588,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 4974,
+              "read_ops": 1088,
+              "read_sectors": 778112,
+              "weighted_ms": 8819
+            },
+            {
+              "merged": 4957,
+              "read_ops": 1086,
+              "read_sectors": 775552,
+              "weighted_ms": 8600
+            }
+          ],
+          "progress_KiB": [
+            4078592,
+            4468160
+          ],
+          "span_ms": 6490,
+          "storage_irq": 2159,
+          "ticks": [
+            90,
+            0,
+            556,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5354,
+              "read_ops": 1788,
+              "read_sectors": 914176,
+              "weighted_ms": 16794
+            },
+            {
+              "merged": 5354,
+              "read_ops": 1788,
+              "read_sectors": 914176,
+              "weighted_ms": 17132
+            }
+          ],
+          "progress_KiB": [
+            4468160,
+            4924736
+          ],
+          "span_ms": 6820,
+          "storage_irq": 3531,
+          "ticks": [
+            68,
+            0,
+            611,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5336,
+              "read_ops": 1374,
+              "read_sectors": 858112,
+              "weighted_ms": 11747
+            },
+            {
+              "merged": 5334,
+              "read_ops": 1376,
+              "read_sectors": 858112,
+              "weighted_ms": 11959
+            }
+          ],
+          "progress_KiB": [
+            4924736,
+            5354240
+          ],
+          "span_ms": 6120,
+          "storage_irq": 2728,
+          "ticks": [
+            61,
+            0,
+            549,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5610,
+              "read_ops": 1756,
+              "read_sectors": 942848,
+              "weighted_ms": 16177
+            },
+            {
+              "merged": 5610,
+              "read_ops": 1756,
+              "read_sectors": 942848,
+              "weighted_ms": 16427
+            }
+          ],
+          "progress_KiB": [
+            5354240,
+            5826176
+          ],
+          "span_ms": 5990,
+          "storage_irq": 3477,
+          "ticks": [
+            36,
+            0,
+            560,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5885,
+              "read_ops": 1899,
+              "read_sectors": 995584,
+              "weighted_ms": 18096
+            },
+            {
+              "merged": 5885,
+              "read_ops": 1900,
+              "read_sectors": 996608,
+              "weighted_ms": 18997
+            }
+          ],
+          "progress_KiB": [
+            5826176,
+            6323008
+          ],
+          "span_ms": 5940,
+          "storage_irq": 3761,
+          "ticks": [
+            31,
+            0,
+            561,
+            5,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5289,
+              "read_ops": 1423,
+              "read_sectors": 858240,
+              "weighted_ms": 12675
+            },
+            {
+              "merged": 5289,
+              "read_ops": 1422,
+              "read_sectors": 857216,
+              "weighted_ms": 12661
+            }
+          ],
+          "progress_KiB": [
+            6323008,
+            6750272
+          ],
+          "span_ms": 6550,
+          "storage_irq": 2829,
+          "ticks": [
+            99,
+            0,
+            557,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "sha256": "bc4d7675e6e243c52c8d096ca7149235383a9591c778e2b54b239df0fc54ad6c",
+      "source": "r-solo-02.json",
+      "total": {
+        "members": [
+          {
+            "merged": 44110,
+            "read_ops": 12946,
+            "read_sectors": 7303296,
+            "weighted_ms": 118076
+          },
+          {
+            "merged": 44107,
+            "read_ops": 12948,
+            "read_sectors": 7302272,
+            "weighted_ms": 119801
+          }
+        ],
+        "progress_KiB": [
+          3100992,
+          6750272
+        ],
+        "span_ms": 50070,
+        "storage_irq": 25663,
+        "ticks": [
+          447,
+          0,
+          4550,
+          6,
+          0,
+          0,
+          10,
+          0
+        ]
+      }
+    },
+    "LDMIA-R-U": {
+      "parent_sha256": "b6c49abd10a9173805ddd167ab874ab02ad98a5f1688b9432a7681d017031ba9",
+      "series": [
+        {
+          "members": [
+            {
+              "merged": 5466,
+              "read_ops": 2656,
+              "read_sectors": 1039616,
+              "weighted_ms": 30956
+            },
+            {
+              "merged": 5466,
+              "read_ops": 2656,
+              "read_sectors": 1039616,
+              "weighted_ms": 33062
+            }
+          ],
+          "progress_KiB": [
+            3423104,
+            3942912
+          ],
+          "span_ms": 5840,
+          "storage_irq": 5270,
+          "ticks": [
+            21,
+            0,
+            540,
+            23,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5254,
+              "read_ops": 2527,
+              "read_sectors": 995968,
+              "weighted_ms": 32749
+            },
+            {
+              "merged": 5254,
+              "read_ops": 2527,
+              "read_sectors": 995968,
+              "weighted_ms": 31123
+            }
+          ],
+          "progress_KiB": [
+            3942912,
+            4439680
+          ],
+          "span_ms": 6030,
+          "storage_irq": 5010,
+          "ticks": [
+            38,
+            0,
+            550,
+            16,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5418,
+              "read_ops": 2638,
+              "read_sectors": 1030400,
+              "weighted_ms": 30709
+            },
+            {
+              "merged": 5418,
+              "read_ops": 2638,
+              "read_sectors": 1030400,
+              "weighted_ms": 33576
+            }
+          ],
+          "progress_KiB": [
+            4439680,
+            4957312
+          ],
+          "span_ms": 6290,
+          "storage_irq": 5240,
+          "ticks": [
+            41,
+            0,
+            567,
+            17,
+            0,
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5074,
+              "read_ops": 2406,
+              "read_sectors": 958208,
+              "weighted_ms": 29208
+            },
+            {
+              "merged": 5074,
+              "read_ops": 2406,
+              "read_sectors": 958208,
+              "weighted_ms": 30212
+            }
+          ],
+          "progress_KiB": [
+            4957312,
+            5433984
+          ],
+          "span_ms": 6610,
+          "storage_irq": 4760,
+          "ticks": [
+            69,
+            0,
+            563,
+            25,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5558,
+              "read_ops": 2296,
+              "read_sectors": 1002752,
+              "weighted_ms": 26226
+            },
+            {
+              "merged": 5558,
+              "read_ops": 2296,
+              "read_sectors": 1002752,
+              "weighted_ms": 28418
+            }
+          ],
+          "progress_KiB": [
+            5433984,
+            5936832
+          ],
+          "span_ms": 6100,
+          "storage_irq": 4553,
+          "ticks": [
+            58,
+            0,
+            530,
+            19,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5578,
+              "read_ops": 2623,
+              "read_sectors": 1050112,
+              "weighted_ms": 29684
+            },
+            {
+              "merged": 5578,
+              "read_ops": 2624,
+              "read_sectors": 1051136,
+              "weighted_ms": 33909
+            }
+          ],
+          "progress_KiB": [
+            5936832,
+            6463680
+          ],
+          "span_ms": 5960,
+          "storage_irq": 5201,
+          "ticks": [
+            31,
+            0,
+            540,
+            24,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 4516,
+              "read_ops": 1703,
+              "read_sectors": 795648,
+              "weighted_ms": 19953
+            },
+            {
+              "merged": 4516,
+              "read_ops": 1702,
+              "read_sectors": 794624,
+              "weighted_ms": 20393
+            }
+          ],
+          "progress_KiB": [
+            6463680,
+            6859456
+          ],
+          "span_ms": 5880,
+          "storage_irq": 3388,
+          "ticks": [
+            60,
+            0,
+            510,
+            16,
+            0,
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5508,
+              "read_ops": 2713,
+              "read_sectors": 1052288,
+              "weighted_ms": 33669
+            },
+            {
+              "merged": 5508,
+              "read_ops": 2713,
+              "read_sectors": 1052288,
+              "weighted_ms": 34973
+            }
+          ],
+          "progress_KiB": [
+            6859456,
+            7387840
+          ],
+          "span_ms": 6010,
+          "storage_irq": 5398,
+          "ticks": [
+            41,
+            0,
+            544,
+            15,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sha256": "a6603b08e4f08f02452157623f3e2f0b81d7fd6aaf478e09fceb3d6939289d1b",
+      "source": "ru-solo-03.json",
+      "total": {
+        "members": [
+          {
+            "merged": 42372,
+            "read_ops": 19562,
+            "read_sectors": 7924992,
+            "weighted_ms": 233154
+          },
+          {
+            "merged": 42372,
+            "read_ops": 19562,
+            "read_sectors": 7924992,
+            "weighted_ms": 245666
+          }
+        ],
+        "progress_KiB": [
+          3423104,
+          7387840
+        ],
+        "span_ms": 48720,
+        "storage_irq": 38820,
+        "ticks": [
+          359,
+          0,
+          4344,
+          155,
+          0,
+          0,
+          13,
+          0
+        ]
+      }
+    },
+    "LDMIA-U": {
+      "parent_sha256": "b81f2cbcb213583aab21dfcb0fe84e1562ddf0798bc619652e0a9f3b73690296",
+      "series": [
+        {
+          "members": [
+            {
+              "merged": 5531,
+              "read_ops": 2378,
+              "read_sectors": 1010688,
+              "weighted_ms": 29119
+            },
+            {
+              "merged": 5531,
+              "read_ops": 2378,
+              "read_sectors": 1010688,
+              "weighted_ms": 28006
+            }
+          ],
+          "progress_KiB": [
+            3471872,
+            3979712
+          ],
+          "span_ms": 5890,
+          "storage_irq": 4705,
+          "ticks": [
+            36,
+            0,
+            549,
+            6,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5425,
+              "read_ops": 1168,
+              "read_sectors": 843904,
+              "weighted_ms": 10242
+            },
+            {
+              "merged": 5419,
+              "read_ops": 1174,
+              "read_sectors": 843904,
+              "weighted_ms": 10141
+            }
+          ],
+          "progress_KiB": [
+            3979712,
+            4400576
+          ],
+          "span_ms": 6210,
+          "storage_irq": 2336,
+          "ticks": [
+            89,
+            0,
+            530,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5377,
+              "read_ops": 2456,
+              "read_sectors": 1003648,
+              "weighted_ms": 27831
+            },
+            {
+              "merged": 5377,
+              "read_ops": 2456,
+              "read_sectors": 1003648,
+              "weighted_ms": 29308
+            }
+          ],
+          "progress_KiB": [
+            4400576,
+            4902912
+          ],
+          "span_ms": 6250,
+          "storage_irq": 4834,
+          "ticks": [
+            40,
+            0,
+            569,
+            13,
+            0,
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5467,
+              "read_ops": 2741,
+              "read_sectors": 1048704,
+              "weighted_ms": 33633
+            },
+            {
+              "merged": 5467,
+              "read_ops": 2741,
+              "read_sectors": 1048704,
+              "weighted_ms": 34656
+            }
+          ],
+          "progress_KiB": [
+            4902912,
+            5426816
+          ],
+          "span_ms": 5950,
+          "storage_irq": 5411,
+          "ticks": [
+            22,
+            0,
+            553,
+            17,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5364,
+              "read_ops": 2742,
+              "read_sectors": 1038848,
+              "weighted_ms": 33047
+            },
+            {
+              "merged": 5364,
+              "read_ops": 2742,
+              "read_sectors": 1038848,
+              "weighted_ms": 34599
+            }
+          ],
+          "progress_KiB": [
+            5426816,
+            5946304
+          ],
+          "span_ms": 5900,
+          "storage_irq": 5421,
+          "ticks": [
+            31,
+            0,
+            545,
+            14,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5319,
+              "read_ops": 2452,
+              "read_sectors": 994432,
+              "weighted_ms": 31001
+            },
+            {
+              "merged": 5319,
+              "read_ops": 2452,
+              "read_sectors": 994432,
+              "weighted_ms": 30654
+            }
+          ],
+          "progress_KiB": [
+            5946304,
+            6442496
+          ],
+          "span_ms": 5870,
+          "storage_irq": 4852,
+          "ticks": [
+            39,
+            0,
+            533,
+            15,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5090,
+              "read_ops": 1942,
+              "read_sectors": 901632,
+              "weighted_ms": 23020
+            },
+            {
+              "merged": 5090,
+              "read_ops": 1942,
+              "read_sectors": 901632,
+              "weighted_ms": 21754
+            }
+          ],
+          "progress_KiB": [
+            6442496,
+            6894336
+          ],
+          "span_ms": 6750,
+          "storage_irq": 3853,
+          "ticks": [
+            89,
+            0,
+            581,
+            7,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 5094,
+              "read_ops": 1958,
+              "read_sectors": 902016,
+              "weighted_ms": 23223
+            },
+            {
+              "merged": 5094,
+              "read_ops": 1958,
+              "read_sectors": 902016,
+              "weighted_ms": 22974
+            }
+          ],
+          "progress_KiB": [
+            6894336,
+            7345728
+          ],
+          "span_ms": 6580,
+          "storage_irq": 3871,
+          "ticks": [
+            61,
+            0,
+            586,
+            5,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "sha256": "ad993117875a2736914767679cf3395fbe2b2767af2f4441cd1555e8df542689",
+      "source": "u-solo-02.json",
+      "total": {
+        "members": [
+          {
+            "merged": 42667,
+            "read_ops": 17837,
+            "read_sectors": 7743872,
+            "weighted_ms": 211116
+          },
+          {
+            "merged": 42661,
+            "read_ops": 17843,
+            "read_sectors": 7743872,
+            "weighted_ms": 212092
+          }
+        ],
+        "progress_KiB": [
+          3471872,
+          7345728
+        ],
+        "span_ms": 49400,
+        "storage_irq": 35283,
+        "ticks": [
+          407,
+          0,
+          4446,
+          77,
+          0,
+          0,
+          9,
+          0
+        ]
+      }
+    },
+    "REF": {
+      "parent_sha256": "65b038bd2f037fde90a68de9929a07bfb4616ac15b505e904ad6bd29fb26dcfe",
+      "series": [
+        {
+          "members": [
+            {
+              "merged": 1786,
+              "read_ops": 1900,
+              "read_sectors": 471808,
+              "weighted_ms": 4396
+            },
+            {
+              "merged": 1793,
+              "read_ops": 1900,
+              "read_sectors": 471808,
+              "weighted_ms": 4676
+            }
+          ],
+          "progress_KiB": [
+            1564736,
+            1801280
+          ],
+          "span_ms": 5790,
+          "storage_irq": 3805,
+          "ticks": [
+            29,
+            0,
+            549,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 1637,
+              "read_ops": 1779,
+              "read_sectors": 437248,
+              "weighted_ms": 3694
+            },
+            {
+              "merged": 1630,
+              "read_ops": 1779,
+              "read_sectors": 437248,
+              "weighted_ms": 3843
+            }
+          ],
+          "progress_KiB": [
+            1801280,
+            2019328
+          ],
+          "span_ms": 6030,
+          "storage_irq": 3556,
+          "ticks": [
+            36,
+            0,
+            568,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 1748,
+              "read_ops": 1847,
+              "read_sectors": 459264,
+              "weighted_ms": 3764
+            },
+            {
+              "merged": 1748,
+              "read_ops": 1848,
+              "read_sectors": 460288,
+              "weighted_ms": 3996
+            }
+          ],
+          "progress_KiB": [
+            2019328,
+            2248960
+          ],
+          "span_ms": 6080,
+          "storage_irq": 3693,
+          "ticks": [
+            30,
+            0,
+            576,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 1503,
+              "read_ops": 1580,
+              "read_sectors": 395520,
+              "weighted_ms": 3491
+            },
+            {
+              "merged": 1503,
+              "read_ops": 1579,
+              "read_sectors": 394496,
+              "weighted_ms": 3649
+            }
+          ],
+          "progress_KiB": [
+            2248960,
+            2446720
+          ],
+          "span_ms": 5980,
+          "storage_irq": 3160,
+          "ticks": [
+            65,
+            0,
+            531,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 1890,
+              "read_ops": 1508,
+              "read_sectors": 434944,
+              "weighted_ms": 3773
+            },
+            {
+              "merged": 1896,
+              "read_ops": 1502,
+              "read_sectors": 434944,
+              "weighted_ms": 4102
+            }
+          ],
+          "progress_KiB": [
+            2446720,
+            2664192
+          ],
+          "span_ms": 5930,
+          "storage_irq": 3002,
+          "ticks": [
+            53,
+            0,
+            545,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 1491,
+              "read_ops": 1184,
+              "read_sectors": 341504,
+              "weighted_ms": 2939
+            },
+            {
+              "merged": 1491,
+              "read_ops": 1184,
+              "read_sectors": 341504,
+              "weighted_ms": 3077
+            }
+          ],
+          "progress_KiB": [
+            2664192,
+            2834880
+          ],
+          "span_ms": 6450,
+          "storage_irq": 2366,
+          "ticks": [
+            107,
+            0,
+            536,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 1794,
+              "read_ops": 1618,
+              "read_sectors": 437632,
+              "weighted_ms": 3607
+            },
+            {
+              "merged": 1794,
+              "read_ops": 1618,
+              "read_sectors": 437632,
+              "weighted_ms": 3791
+            }
+          ],
+          "progress_KiB": [
+            2834880,
+            3053760
+          ],
+          "span_ms": 6090,
+          "storage_irq": 3234,
+          "ticks": [
+            42,
+            0,
+            565,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "members": [
+            {
+              "merged": 1726,
+              "read_ops": 1873,
+              "read_sectors": 460672,
+              "weighted_ms": 3881
+            },
+            {
+              "merged": 1726,
+              "read_ops": 1873,
+              "read_sectors": 460672,
+              "weighted_ms": 4072
+            }
+          ],
+          "progress_KiB": [
+            3053760,
+            3284096
+          ],
+          "span_ms": 5940,
+          "storage_irq": 3744,
+          "ticks": [
+            32,
+            0,
+            561,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sha256": "b28058bb8c7674e9f5d09926d101e22d121649e52ce29b2a56dd060be7f44989",
+      "source": "ref-solo-01.json",
+      "total": {
+        "members": [
+          {
+            "merged": 13575,
+            "read_ops": 13289,
+            "read_sectors": 3438592,
+            "weighted_ms": 29545
+          },
+          {
+            "merged": 13581,
+            "read_ops": 13283,
+            "read_sectors": 3438592,
+            "weighted_ms": 31206
+          }
+        ],
+        "progress_KiB": [
+          1564736,
+          3284096
+        ],
+        "span_ms": 48290,
+        "storage_irq": 26560,
+        "ticks": [
+          394,
+          0,
+          4431,
+          0,
+          0,
+          0,
+          5,
+          0
+        ]
+      }
+    }
+  }
+}

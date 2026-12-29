@@ -1,0 +1,22 @@
+{
+  "base": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+  "code": {
+    "README.md": "a176078df78e0ebe9926e6b23d2c0fdb7570b3966c50367dbb8333674d5d0f81",
+    "__init__.py": "603f0137522805dd874853a65e8146fb1b555ec166868b68faafddc7c7528e94",
+    "crosscheck.py": "ecf41c8107122e856da97237a585f5b96b6651cf2251fb7d4534deb097e8adc8",
+    "extract.py": "b3adc3f4f320cb495b45778ab9f99f139a09b23e08543cc8ad4eee68c5528017",
+    "opt02.py": "525424ee2bc97af4b698ae5b9e2711495e1df5f776980bc20e5a532b2118135a",
+    "test_opt02.py": "18550f1f078103fc504dae1a7e1f9e8147c9db953506f9388087224c1ecb50c5"
+  },
+  "limits": "Isolated physical windows. Conditional CPU projection only. No service validation.",
+  "method": "9b23c442bbd9886ce3a7eca41c83107bad93c1a0",
+  "replay": "cd tools/kirkwood-sim && python3 -B -m raid1_opt02.opt02 && python3 -B -m unittest raid1_opt02.test_opt02",
+  "sources": [
+    "bae1082a9a31b0b589e036d65e949e8c0701e927:wiki/docs/testing/evidence/raid1-opt-02/{v2,v3,v5}",
+    "A / u-solo-02.json (see data.json for source and parent digests)",
+    "mem04c-pcie/v1/pcie.json",
+    "mem04c/ram1/ram.txt"
+  ],
+  "topic": "RAID1-OPT-02",
+  "version": "opt02-2"
+}

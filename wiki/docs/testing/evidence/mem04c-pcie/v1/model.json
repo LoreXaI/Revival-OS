@@ -1,0 +1,82 @@
+{
+  "assumptions": [
+    {
+      "logical_MiB_s": 90.82612537202381,
+      "overhead_B": 20,
+      "payload_B": 64,
+      "share_at_78_04_pct": 85.922414592
+    },
+    {
+      "logical_MiB_s": 86.6976651278409,
+      "overhead_B": 24,
+      "payload_B": 64,
+      "share_at_78_04_pct": 90.013958144
+    },
+    {
+      "logical_MiB_s": 82.92820142663044,
+      "overhead_B": 28,
+      "payload_B": 64,
+      "share_at_78_04_pct": 94.10550169599999
+    },
+    {
+      "logical_MiB_s": 103.09992609797297,
+      "overhead_B": 20,
+      "payload_B": 128,
+      "share_at_78_04_pct": 75.693555712
+    },
+    {
+      "logical_MiB_s": 100.38677014802632,
+      "overhead_B": 24,
+      "payload_B": 128,
+      "share_at_78_04_pct": 77.739327488
+    },
+    {
+      "logical_MiB_s": 97.81275040064102,
+      "overhead_B": 28,
+      "payload_B": 128,
+      "share_at_78_04_pct": 79.78509926400001
+    }
+  ],
+  "decoded_B_s": 250000000,
+  "historical": {
+    "C4": {
+      "at_128_20_pct": 68.12880197450963,
+      "cpu_ms_MiB": 14.208972420249154,
+      "decoded_pct": 58.92220711308941,
+      "logical_MiB_s": 70.23568682986064,
+      "payload_MiB_s": 140.48148897430755
+    },
+    "LDMIA": {
+      "at_128_20_pct": 75.6854298566524,
+      "cpu_ms_MiB": 12.767815274161991,
+      "decoded_pct": 65.4576690652129,
+      "logical_MiB_s": 78.03730062588316,
+      "payload_MiB_s": 156.0632444982836
+    },
+    "REF": {
+      "at_128_20_pct": 34.90413202423569,
+      "cpu_ms_MiB": 27.79023770640537,
+      "decoded_pct": 30.187357426366002,
+      "logical_MiB_s": 35.97634217673214,
+      "payload_MiB_s": 71.97226864425183
+    }
+  },
+  "illustrative_15pct_at_32": {
+    "after": {
+      "cpu_only_MiB_s": 92.1421200058971,
+      "link_only_MiB_s": 100.38677014802632,
+      "upper_MiB_s": 92.1421200058971
+    },
+    "before": {
+      "cpu_only_MiB_s": 78.32080200501252,
+      "link_only_MiB_s": 100.38677014802632,
+      "upper_MiB_s": 78.32080200501252
+    },
+    "cpu_saved_pct": 15.000000000000002,
+    "freed_cpu_points": 6.128640000000002,
+    "target_MiB_s": 32,
+    "upper_rate_change_pct": 17.647058823529417
+  },
+  "logical_no_TLP_MiB_s": 119.20928955078125,
+  "profile_sha256": "3e629859718d6aeaa7eefd52ff5cd6f880af4fd2a222afbcdc088179ab2a2d26"
+}

@@ -6,7 +6,7 @@
 
 **[Replay TCP · Dove cade la pausa?](tcp-replay.md)** · Classificazione delle ritrasmissioni e previsione della prima scrittura.
 
-**[MEM-04C · Geometria delle letture](mem04c.md)** · [Confronto fisico in RAM](mem04c-ram1.md) · [Decisioni e qualifiche](mem04c-decisioni.md).
+**[MEM-04C · Geometria delle letture](mem04c.md)** · [Confronto fisico in RAM](mem04c-ram1.md) · [Decisioni e qualifiche](mem04c-decisioni.md). · [PCIe e costo CPU](mem04c-pcie.md)
 
 **[MEM-04B · Memoria TCP e servizi concorrenti](mem04b.md)** · Samba, HTTP e rilascio del credito durante la scrittura.
 

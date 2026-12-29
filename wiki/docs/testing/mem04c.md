@@ -19,6 +19,8 @@
 
 ## Qual è il punto di partenza?
 
+Il [profilo PCIe della 96](mem04c-pcie.md) aggiunge la topologia misurata in RAID1-OPT-02 e il calcolo del margine a velocità RAID costante.
+
 La riproduzione dai quattro avvii di [MEM-04](mem04.md) conserva 32 scansioni da 128 MiB, 1 GiB per politica. Su 4 GiB, **28.687 letture e zero fusioni** contabilizzate sul dispositivo del guest. La dimensione media passa da 127,94 a 255,50 KiB. I dati sono già aggregati all'uscita verso la coda. Non sono disponibili i conteggi individuali di ogni passaggio BIO, IRQ e completamento.
 
 | Politica | Operazioni | CPU processo ms/MiB | Tick occupati | MiB/s scansione | MiB/s sessione |

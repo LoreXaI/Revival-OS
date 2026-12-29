@@ -1,0 +1,20 @@
+{
+  "attachments": {
+    "model.json": "95e911ec88d622cafb04ecaecd38528f602b4355312e7699576feb759b1b0b90",
+    "pcie.json": "3e629859718d6aeaa7eefd52ff5cd6f880af4fd2a222afbcdc088179ab2a2d26",
+    "windows.json": "d583e00b2f98baaa5394869fbbec580cccb59ada21f4c0fcc45cf57aaec46ebd"
+  },
+  "base": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+  "code": {
+    "pcie.py": "fc2f3ff22d049566f4cb7cd72cc6d16488b0d41bf38df31612e10e52c76e8c6c",
+    "test_pcie.py": "4d09ea653a0d560a6acc1c5986c52f3dd0ac782fb1a6fa95c65365357a005d3a"
+  },
+  "method": "9b23c442bbd9886ce3a7eca41c83107bad93c1a0",
+  "reproduce": "cd tools/kirkwood-sim && python3 -B -m mem04c.pcie && python3 -B -m unittest mem04c.test_pcie",
+  "sources": [
+    "e8c69c4b478299dfcb81f117d840b2c61ee7b787:wiki/docs/testing/evidence/raid1-opt-02/v1/pcie.json REF 96 / B / ref-passive-pcie.json 51878e7edc6473b7daaa224363cd831c54e736315702e8d4baebe6a0c6566fc7",
+    "bfaff82c86a7f30978f093dc150697c92462238e:wiki/docs/testing/evidence/r-ml-02/v1/bus.json"
+  ],
+  "topic": "mem04c-pcie",
+  "version": "v1"
+}
