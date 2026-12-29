@@ -1,0 +1,136 @@
+{
+  "attachments": {
+    "samples.json": "194d6af3562885e2b8da93c2e63f701d330618644995b7cf18a065d7c9af4c23",
+    "summary.json": "5c6410a739504356ebaf4d9b962a87ee53b03cd28a6b921890871d7504b00010"
+  },
+  "campaign": "RAID1-OPT-01 guest resume v6",
+  "conditions": "Linux 6.12.119 ARM926 UP synthetic RAID1 two members metadata 1.0, 130944 logical sectors and 64 x 128 KiB per reader, original grid reused separately",
+  "limits": "Software events only. Serial consoles private. Two orders. No adoption. No boots excluded.",
+  "reproduce": [
+    "E=wiki/docs/testing/evidence/raid1-opt-01/v6",
+    "(cd \"$E\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B tools/raid1-opt-01/guest/pacing/resume/publish.py replay \"$E/samples.json\" | cmp - \"$E/summary.json\"",
+    "cd tools/raid1-opt-01/guest/pacing/resume",
+    "OPT_PACING=\"$P\" python3 -B -m unittest test_resume",
+    "python3 -B publish.py reduce \"$P\" | cmp - \"$P/samples.json\""
+  ],
+  "result": "Conditional handoff improves reader p95, not all controls pass for RAID progress.",
+  "sources": {
+    "code": "a9fc5b8511c605bb64f7ede8a200fd4e938fe2ea",
+    "files": [
+      {
+        "console": "d2326da8aaebc1bdcc5dcc8d7cfffe9a470c37b2f727a3111f098c61bb1525ad",
+        "kernel": "dd3137a16fbc7e9495ac08db75ed964e6057ff5e9f70579fd1f99e4df039ac05",
+        "mode": "ascending",
+        "series": "grid",
+        "start.json": "aa1f1d8129028a7b6bc97da9d620eff5c6a1c31982a20cd7eca2a52c052e48de",
+        "tag": "REF"
+      },
+      {
+        "console": "893847772489c432a03a5cd67f2b99f27038608f9b61d454a578850c962a88f0",
+        "kernel": "dd3137a16fbc7e9495ac08db75ed964e6057ff5e9f70579fd1f99e4df039ac05",
+        "mode": "ascending",
+        "series": "grid",
+        "start.json": "943829a0d07159cf010ef26835bd7b0908350a26ccd335ca5342268b79ebb072",
+        "tag": "C4"
+      },
+      {
+        "console": "627599e559971609cfcb9c1268e6b946194ebfb8069e9977dd921dba7710260b",
+        "kernel": "dd3137a16fbc7e9495ac08db75ed964e6057ff5e9f70579fd1f99e4df039ac05",
+        "mode": "descending",
+        "series": "grid",
+        "start.json": "8875a69064bba844282a22f45a06cb333d01ce4da58c80a29ef1f80d1ea721ca",
+        "tag": "C4"
+      },
+      {
+        "console": "524a67982acbc5c182a08b7a908908a9a883e90f4b52e3e15a73152a9e824f5a",
+        "kernel": "dd3137a16fbc7e9495ac08db75ed964e6057ff5e9f70579fd1f99e4df039ac05",
+        "mode": "descending",
+        "series": "grid",
+        "start.json": "a4b77e5be263579d83c92f7d99f48cf155c8de5fb8a5441783402bcccf8fea55",
+        "tag": "REF"
+      },
+      {
+        "console": "cfbbb09fbe27ae78f5e79c51c8ee44976e197070c8fa2832058a1613b5d042c9",
+        "kernel": "bdfd6c87eaa0854081c6c51319de08b3fcf199fc2aae17e1a305bd6dabef7fc9",
+        "mode": "start",
+        "series": "ramp",
+        "start.json": "047b0a15c772e48a70a02449b399d31d77bd1db7914be2a5c38fc77e70be9ed0",
+        "tag": "REF"
+      },
+      {
+        "console": "383131448fb201c279e27c9720dc9f99b59d3053e702e44f2c64d33ded48821b",
+        "kernel": "bdfd6c87eaa0854081c6c51319de08b3fcf199fc2aae17e1a305bd6dabef7fc9",
+        "mode": "start",
+        "series": "ramp",
+        "start.json": "e3bc2ef8839f0aa626cabb87729bb1742208e2da290fc024d9b40a39b6ab7977",
+        "tag": "C4"
+      },
+      {
+        "console": "6b4c4ffd476ba3e2c38c9fb9c9d4ff28a1b8cd2a109307f733b57e6ad181a925",
+        "kernel": "bdfd6c87eaa0854081c6c51319de08b3fcf199fc2aae17e1a305bd6dabef7fc9",
+        "mode": "return",
+        "series": "ramp",
+        "start.json": "8bf2cfea1c0a0d98697140bed7dd5fe0975afef54092e6a9566988f8c7fac721",
+        "tag": "REF"
+      },
+      {
+        "console": "a14a65329576eae8c04a36f9166add8a8221d0d972bc88192c11d7b4b0a1a5bf",
+        "kernel": "bdfd6c87eaa0854081c6c51319de08b3fcf199fc2aae17e1a305bd6dabef7fc9",
+        "mode": "return",
+        "series": "ramp",
+        "start.json": "e7b09f714219daa0d8262783a075f0bdcba0a0b0b7fea1fdb9676cb1e0264bdd",
+        "tag": "C4"
+      },
+      {
+        "console": "0bc2e82d109d023402aea80b2916ec55eb4073b6c3909120d2b4e808c387d3b5",
+        "kernel": "d2964695c97f75973b74e136945cc41719e9f4cd1a5109c943958a91b74efac5",
+        "mode": "start",
+        "series": "resume",
+        "start.json": "bc462b7722c548c9bab65dcd83c5f62dabac6e61aced74d82140371f52199ddc",
+        "tag": "REF"
+      },
+      {
+        "console": "48b4bda98628d7c1209d18745fb700216988147413bd472c53abf98990e627a7",
+        "kernel": "d2964695c97f75973b74e136945cc41719e9f4cd1a5109c943958a91b74efac5",
+        "mode": "start",
+        "series": "resume",
+        "start.json": "2893e7e0c172b410c8cb63373895801d348a3a7c5c95f1d71576e2025b62f2df",
+        "tag": "C4"
+      },
+      {
+        "console": "5a5f8c7c06915bdf5c3edf23359f45d12a3d728ff858902d9dc33583ba7af79e",
+        "kernel": "d2964695c97f75973b74e136945cc41719e9f4cd1a5109c943958a91b74efac5",
+        "mode": "return",
+        "series": "resume",
+        "start.json": "550462248b0374a65804ef2795f9aa68099b4ebe37eb1725b973237247b978e0",
+        "tag": "REF"
+      },
+      {
+        "console": "be7ede54e69f8e1e41da658be44f5255fa5b29e70958982b76a63762d7e01218",
+        "kernel": "d2964695c97f75973b74e136945cc41719e9f4cd1a5109c943958a91b74efac5",
+        "mode": "return",
+        "series": "resume",
+        "start.json": "353d14f9bc59a71f3af4d3d1599bc3c832f686d29c5fa8c6a8fae8567f853d17",
+        "tag": "C4"
+      },
+      {
+        "console": "a416ce5c6593a77b654df024d05faef9b68b7da83110d3ac8c956b632f48bded",
+        "kernel": "ff6a78df11d346d30068ab4fdd2fb0350e8388204b742981ddd95276e2911173",
+        "mode": "start",
+        "series": "target",
+        "start.json": "ba42f091a934fc179a84f7855e4c5a663f188108346fe4719d2c01866696c6de",
+        "tag": "C4"
+      },
+      {
+        "console": "5dced652a99a719c1870700bdb9b6250da291ebbf539144ef38d2701e78ead52",
+        "kernel": "ff6a78df11d346d30068ab4fdd2fb0350e8388204b742981ddd95276e2911173",
+        "mode": "return",
+        "series": "target",
+        "start.json": "2c7edb4833b8b5732b3da6b2d4733ddf2c22712d84ac121e3e68da2f655f0221",
+        "tag": "C4"
+      }
+    ]
+  },
+  "units": "ns event clocks, ms times, MiB/s rates, busy ticks 10 ms, MD blocks 64 KiB"
+}

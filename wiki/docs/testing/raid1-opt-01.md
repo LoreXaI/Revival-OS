@@ -122,6 +122,8 @@ Due moduli di sola diagnosi contano 217 letture con barriera presente su 384 dur
 
 [Protocolli e riduttori](https://github.com/LoreXaI/Revival-OS/tree/745777e/tools/raid1-opt-01/guest/pacing) · [Controverifica](https://github.com/LoreXaI/Revival-OS/blob/745777e/tools/raid1-opt-01/paired.py) · [retro.json](evidence/raid1-opt-01/v4/retro.json) · [main.json](evidence/raid1-opt-01/v4/main.json) · [grid.json](evidence/raid1-opt-01/v4/grid.json) · [supplement.json](evidence/raid1-opt-01/v4/supplement.json) · [paired.json](evidence/raid1-opt-01/v4/paired.json) · [manifest.json](evidence/raid1-opt-01/v4/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v4/SHA256SUMS.txt)
 
+[Chi ottiene il core dopo un drenaggio?](raid1-opt-01-drenaggi.md) Nuova analisi del lettore e dei limiti delle cessioni nel solo guest.
+
 ## Perché il primo tentativo sulla 96 è escluso?
 
 **mixed96-01 · Check avviato e annullato prima di READY. Nessun GET.** Il primo bordo ha attestato la nota del modulo REF caricato e i membri a 24 e 22 °C. Al successivo è bastata una connessione NFS a vietare la prova. Il registro del PC ha identificato due riattivazioni dell’automount da parte di gvfsd-recent dopo 3,005 e 1,102 s. La seconda è stata rilevata localmente prima di interrogare il NAS. La pausa temporanea del solo servizio dei recenti, con ripresa autonoma verificata anche su guasti sintetici, ha permesso il riscontro a zero connessioni e 27 e 25 °C. Autofs conservato.
