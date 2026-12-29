@@ -1,6 +1,6 @@
 # Revival OS
 
-**Development branch · 1.91 candidate 96.** [Changelog](wiki/docs/changelog.md) · [TS-419P+ boot evidence and limitations](wiki/docs/testing/p4.md) · [Archived branches](wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv). Stable firmware remains 1.90.
+**Development branch · 1.91 candidate with RAID1 LDMIA-U.** [Integration and boot verification](wiki/docs/testing/raid1-191.md) · [Changelog](wiki/docs/changelog.md) · [TS-419P+ boot evidence and limitations](wiki/docs/testing/p4.md) · [Archived branches](wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv). Stable firmware remains 1.90.
 
 [Code signing policy](manager/docs/code-signing.md) · [Test results and limits](manager/docs/candidate-0.4.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
 

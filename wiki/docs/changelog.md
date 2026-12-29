@@ -1,54 +1,196 @@
-# Changelog di Revival OS
+# Changelog 1.91 rispetto alla stabile 1.90
 
-## 1.91 in preparazione · 27 dicembre 2026
+**Candidata sperimentale · 29 dicembre 2026 · TS-419P+.** Il confronto parte dalla [stabile 1.90](testing/v1.90.md) e arriva alla composizione **LDMIA-U** di [candidate/1.91](testing/raid1-191.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
 
-Prima raccolta delle modifiche rispetto alla [stabile 1.90](testing/v1.90.md). Il ramo `candidate/1.91` riporta ancora `1.91-rc1`. I tag di anteprima fotografano revisioni precedenti. Per la versione attuale fanno fede i [sorgenti e le verifiche di P4](testing/p4.md). La pubblicazione di un nuovo aggiornamento installabile resta da qualificare.
+[Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...fb459837fbe2cf2bdddbf32a457ba9c283f4ec5d) · [Inventario dei file modificati](testing/evidence/raid1-191/v1/changes.tsv) · [Verifiche e limiti](testing/index.md)
 
-### Dopo la composizione 96
+Il confronto tra `v1.90` e `fb45983` comprende 526 file aggiunti, 181 modificati, 4 rimossi e 1 rinominato. L’inventario include anche prove e documentazione.
 
-- **[Dashboard 1.91](testing/console-191.md)**. I sorgenti integrano le nuove viste, il modello locale delle risorse e la guida alle baie. Il frontale SVG riproduce sul PC una prova importata.
-- **[Identifica disco](testing/console-191.md#quale-comportamento-e-previsto-dopo-la-qualifica)**. Nella candidata un amministratore può richiamare il LED verde di un membro RAID1 sulle porte abilitate per l’esemplare. Il risveglio richiede conferma. La guida di laboratorio è separata. Il profilo generico mantiene il comando disabilitato.
-- **[Magnet in Download Station](testing/rtorrent.md#richieste-dei-magnet-nella-candidata-191)**. rTorrent raggruppa le richieste in chiaro e limita quelle simultanee con i peer meno compatibili. La lettura MSE gestisce anche un bitfield frammentato. Le due modalità sono verificate con peer controllati in ARM926. Sul TS-419P+ l’operatore ha osservato metadati in pochi secondi e l’avvio del download. Il trasporto dei metadati usato sul NAS è rimasto indeterminato.
-- **[Annulla download](flows/torrent-update.md#come-si-eliminano-i-file-di-un-download-incompleto)**. Per i nuovi download incompleti puoi eliminare con conferma i file creati dalla sessione. **Rimuovi dalla coda** conserva i dati. Il pannello di riuso distingue file locali e dati validi. L’operatore ha confermato il pulsante nel [collaudo della candidata sul NAS](testing/rtorrent.md#collaudo-funzionale-della-candidata-sul-nas).
-- **[Avvio di aMule](domains/applications.md#amule-327)**. Un normale rinnovo della protezione del volume può accompagnare l’avvio già autorizzato. Download Station mostra quando la protezione impedisce l’avvio e il log distingue la fase e il motivo del rifiuto.
-- **[Link eD2k in aMule](domains/applications.md#amule-327)**. L’esito di **Aggiungi** resta accanto al campo. Il gateway può riconoscere un duplicato tra i condivisi dopo il rifiuto del motore.
-- **[Percorso verso l’uso quotidiano](testing/p4.md#come-si-passa-dalla-96-alla-191-consolidata)**. La p1 con la nuova libtorrent è stata installata sul NAS con l’aggiornamento ordinario per il collaudo rTorrent. Le altre verifiche della candidata seguono il piano di P4.
+Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abilitazione indicata. I componenti per PC e gli strumenti di sviluppo sono elencati a parte.
 
-### Candidata 96 sul TS-419P+
+## Dashboard e accesso
 
-- **Ethernet.** Il supervisore recupera la portante con DHCP o indirizzo statico. Al cambio di indirizzo, Samba e NFS possono tornare in ascolto sul nuovo IP dopo la verifica delle autorizzazioni e del volume. Sul TS-419P+ l’operatore ha confermato il [recupero dell’IP senza riavvio dopo il distacco e il reinserimento del cavo](testing/p4.md#il-nas-recupera-lindirizzo-ip-dopo-aver-ricollegato-il-cavo). La prova con cambio IP e nuove connessioni Samba e NFS è stata eseguita in ARM926.
-- **Driver.** H3 riabilita le interruzioni solo quando Linux accetta il completamento NAPI. La correzione rispetta il contratto del kernel. Nessun guadagno di velocità attribuito al cambiamento.
-- **Dischi.** Il DTB SATA-01B configura i pin del controller integrato. La supervisione recupera un risveglio attraverso una risposta ATA incerta entro 75 secondi, a identità invariata. Il nuovo modulo ext4 segnala l’arresto forzato anche con zero errori storici. La protezione sospende P2P, indicizzazione e manutenzione.
-- **Aggiornamento.** Installata la p1 firmata dal soccorso in RAM sulla stessa USB. GPT e p2 invariate. [Avvio verificato, distinta, prove e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas).
+[Guida alla console](testing/console-191.md) · [Dashboard](domains/dashboard.md)
 
-Il limite SMB da 1 MiB resta in qualifica separata. Il riciclo TX e R1 RX restano nel laboratorio. La candidata non contiene sonde o selettori ETH-06.
+- **Primo accesso** — Una guida accompagna la configurazione iniziale e porta alle operazioni disponibili sul NAS.
+- **Navigazione** — La barra si adatta a monitor grandi, finestre intermedie e telefoni.
+- **Ricerca** — La lente e Ctrl K trovano le pagine accessibili al ruolo corrente.
+- **Console** — Tema, password, uscita e comandi di alimentazione sono riuniti in un unico menu.
+- **Tema** — Il tema iniziale è scuro e la scelta salvata vale anche nella pagina di accesso.
+- **Accesso** — La pagina di login rimane utilizzabile quando il browser blocca la memoria locale.
+- **Risorse della console** — Le viste riutilizzano i dati di sessione, inventario, permessi e telemetria già acquisiti.
+- **Caricamento** — Tabelle SMART e stili delle operazioni RAID sono caricati insieme alle viste interessate.
+- **Rete** — La dashboard separa il traffico totale da quello delle singole interfacce.
+- **CPU** — La vista mostra i contatori del processore ricavati dalle istantanee di telemetria già disponibili.
+- **Hardware** — L'amministratore può vedere un'anteprima ed esportare sul PC un JSON di valori diagnostici selezionati.
+- **Aggiornamenti** — La console distingue l'aggiornamento del sistema dal ripristino di un'applicazione.
 
-### Novità
+## Dischi, baie e SMART
 
-- **Dischi e volumi.** La [dashboard](domains/dashboard.md#dischi-e-volumi) riunisce dischi, baie e RAID. Mostra le porte SATA riconosciute, i dati SMART disponibili e l’avanzamento della ricostruzione. Al primo accesso guida la configurazione iniziale.
-- **Recupero e manutenzione.** All’avvio il NAS può recuperare volumi MD registrati e completi dopo i controlli di identità e protezione. La vista Manutenzione mostra il carico e la velocità MD osservata. La pianificazione distingue i volumi gestiti.
-- **Aree private facoltative.** È possibile pubblicare via SMB un’[area riservata a un gruppo](testing/private-areas.md). L’abilitazione è esplicita. Per un’area personale occorre un gruppo con un solo membro.
-- **Download Station.** Con [Aggiungi](flows/torrent-update.md) la ricerca dei metadati prosegue anche a pagina chiusa. Per i nuovi magnet con avvio richiesto e destinazione libera, il download parte al termine della ricerca. Le sovrapposizioni richiedono una scelta. I magnet precedenti senza richiesta di avvio restano fermi.
-- **Samba cifrato.** Sui sistemi r5 idonei con CESA abilitato, [S1](testing/samba-s1.md) si seleziona all’avvio. Resta disponibile il ritorno esplicito a S0.
+- **Dischi e volumi** — Un'unica sezione riunisce panoramica, SMART, RAID, manutenzione ed eventi.
+- **Frontale del NAS** — La rappresentazione delle baie collega i dischi riconosciuti ai rispettivi dettagli.
+- **Identità della baia** — L'interfaccia usa la corrispondenza fra identità e porta SATA prima di assegnare un numero fisico.
+- **Membri RAID** — La selezione di un volume evidenzia i membri e le dipendenze disponibili.
+- **Operazioni RAID1** — La console distingue i percorsi ammessi dal controller e spiega i motivi di esclusione.
+- **Altri dischi** — L'amministratore vede i dispositivi già censiti con l'orario dell'ultima lettura.
+- **SMART** — La vista mostra contatori, storico disponibile e ritardi dei controlli usando le istantanee già raccolte.
+- **Identifica disco** — Sulle porte abilitate per l'esemplare, letture limitate rendono riconoscibile il LED verde del membro RAID1.
+- **Guida alle baie** — Il frontale della console può riprodurre sul PC le osservazioni dei LED importate dal laboratorio.
+- **Risveglio del disco** — L'identificazione richiede conferma per un disco a riposo e rimane disabilitata nel profilo generico.
+- **Arresto dell'identificazione** — Un allarme SMART o un ritardo eccessivo dopo l'ammissione interrompe le letture.
 
-### Bug risolti
+## RAID, volumi e manutenzione
 
-| Sintomo | Correzione nella candidata | Verifica |
-|---|---|---|
-| Un magnet restava senza nome mentre un file torrent partiva | Le nuove cartelle temporanee sono private e attraversabili dal proprietario. **Riprova ricerca** può riparare la sola cartella vuota riconosciuta. | [NAS e ARM926](testing/rtorrent.md) |
-| Con alcuni peer la ricerca poteva fermarsi anche con permessi corretti | libtorrent consuma il bitfield già completo prima di attendere altri dati. | [Riproduzione ARM926](testing/rtorrent.md) |
-| Un avvio automatico interrotto molto presto lasciava rTorrent fermo senza richiesta di recupero | Il percorso S53 gestisce il recupero limitato anche prima della prima conferma di disponibilità. Un arresto manuale conserva il proprio significato. | [Prove di avvio e limiti](testing/p4.md#avvio-di-rtorrent) |
-| Il riepilogo Samba poteva contraddire i gruppi | Utenti e gruppi mostra il diritto effettivo sulla condivisione principale e conserva separatamente la regola da modificare. | [ARM926 e NAS](testing/accounts.md) |
-| Gruppi ritirati potevano esaurire lo spazio dei gruppi attivi | Le prenotazioni persistenti dei GID sono separate dai gruppi Linux attivi. Gli identificativi ritirati restano protetti dal riuso. | [Controlli r5](testing/samba-s1.md) |
-| Un campione in attesa di valutazione poteva sembrare già elaborato | Ricevute e recupero distinguono consegna, valutazione e contesa. La revisione della decisione conserva anche i blocchi intermedi per classe di servizio. | [Consegna iniziale](testing/sys-01-functional.md) e [revisione P4](testing/p4.md) |
+[Serie del kernel](architecture/kernel-maintenance.md) · [Qualifica fisica e ritorno](testing/raid1-191.md)
 
-### Prestazioni e affidabilità
+- **Driver MD** — Le configurazioni dei servizi includono i moduli per RAID0, RAID10 e RAID4/5/6 oltre a RAID1.
+- **Avvio a freddo** — Il NAS può riassemblare gli array completi registrati dopo la verifica di membri, geometria e filesystem.
+- **Prontezza termica** — Il rilevamento dei volumi rinviato all'avvio riprende quando è disponibile la protezione termica.
+- **RAID1 principale** — La verifica dei metadati riconosce le politiche ammesse di risincronizzazione e bitmap interna.
+- **Recupero** — La dashboard mostra lo stato del recupero all'avvio e guida l'operatore nelle azioni consentite.
+- **Avanzamento** — La telemetria associa il progresso MD all'identità verificata dell'array.
+- **Sostituzione** — La gestione dei membri controlla topologia e identità del volume prima di operare.
+- **Pianificazione** — La manutenzione distingue i volumi gestiti e mostra perché un lavoro è stato rinviato.
+- **Attività MD** — La vista mostra carico, avanzamento, velocità osservata e stato sospeso dell'array.
+- **Controlli SMART** — I tentativi successivi conservano le verifiche già superate.
+- **Avvio del check** — L'osservatore verifica che il worker abbia effettivamente iniziato ad avanzare.
+- **Annullamento del check** — Il ripristino di `sync_min` richiede che il checkpoint appartenga alla manutenzione osservata.
+- **Contabilità MD** — La patch 0008 corregge il conteggio delle operazioni completate nello stesso tick.
+- **Contesa MD** — La patch 0009 usa una soglia di quattro unità nel controllo della contesa durante il check.
+- **Confronto RAID1** — La patch 0010 confronta le pagine intere allineate con LDMIA su ARMv5 e conserva il confronto generico per repair e pagine parziali.
+- **Riuso RAID1** — La patch 0011 riutilizza i buffer in eccedenza nei check sani a due membri senza bitmap o cluster.
+- **Memoria RAID1** — La scorta aggiuntiva può crescere parzialmente fino a circa 8 MiB per array e preserva la riserva originale.
 
-- La cifratura delle risposte SMB idonee usa il percorso diretto CESA e riutilizza il socket per il singolo messaggio.
-- La telemetria HTTPS usa una CGI in C. Il supervisore web reagisce agli eventi e mantiene il controllo periodico. Discovery verifica i listener SMB con un lettore nativo.
-- La lettura termica riutilizza le informazioni già disponibili. Per due membri ATA sincronizzati il campionatore C mantiene la protezione standby di `smartctl`. Le altre configurazioni conservano il percorso di compatibilità.
-- La manutenzione ricontrolla identità e protezioni dopo la misura del carico. I pacchetti compatibili possono indicare una classe di esecuzione in background.
+## Protezione dei dati e temperatura
 
-### Limiti aperti
+[Consegna dei campioni e recupero](testing/sys-01-functional.md)
 
-La [misura di riposo](testing/p4.md#misura-di-riposo) riguarda un’unica finestra di cinque minuti per configurazione. Restano aperte la coerenza SD1, la copia Linux da 4.097 MiB, la segnalazione Windows da 4 GB e la continuità video durante il completamento di aMule. Anche eSATA, identificazione delle baie e LED richiedono riscontri dedicati. Non è ancora disponibile una stima del beneficio sotto quei carichi.
+- **ext4** — Il kernel espone l'arresto forzato anche quando il contatore storico degli errori è a zero.
+- **Volume non sicuro** — La protezione sospende P2P, indicizzazione e manutenzione quando il volume non è utilizzabile.
+- **Consegna dei campioni** — Le ricevute distinguono una richiesta accodata da una valutazione conclusa o in contesa.
+- **Recupero delle valutazioni** — Il servizio riprende le richieste pendenti e conserva il blocco se la coda non è affidabile.
+- **Pubblicazione delle decisioni** — Una prova collega la decisione al file effettivo e alla revisione che l'ha prodotta.
+- **Blocchi intermedi** — La cronologia conserva l'ultima attivazione di ciascuna delle cinque classi di protezione.
+- **Stato della protezione** — I servizi verificano freschezza e coerenza della decisione prima di ammettere un lavoro.
+- **Spegnimento protettivo** — L'arresto ordinato verifica che l'episodio sia ancora autorizzato dalla politica corrente.
+- **Campionamento termico** — Le letture riutilizzano le informazioni già disponibili e distinguono un campione dalla prontezza del controllo.
+- **Dischi ATA** — Per due membri sincronizzati il campionatore in C conserva la protezione standby di smartctl.
+- **Compatibilità termica** — Le configurazioni escluse dal percorso nativo continuano a usare il procedimento compatibile.
+- **Risveglio SATA** — Il supervisore gestisce per un massimo di 75 secondi una risposta ATA incerta se l'identità resta invariata.
+- **Controller SATA** — Il Device Tree SATA-01B configura i pin del controller integrato del Kirkwood.
+
+## Utenti, permessi e file
+
+[Account](testing/accounts.md) · [Aree private](testing/private-areas.md)
+
+- **Utenti Linux** — Il riepilogo Samba distingue l'accesso effettivo alla condivisione principale dalla regola salvata.
+- **Gruppi** — Le prenotazioni persistenti dei GID sono separate dai gruppi attivi per evitare l'esaurimento degli slot.
+- **Ritorno di versione** — Gli identificativi dei gruppi ritirati restano protetti da riuso e collisioni con la base.
+- **Permessi per cartella** — La console incrocia utente, gruppi e regole SMB dei percorsi superiori.
+- **Aree private facoltative** — Su ext4 gestito si può pubblicare esplicitamente una condivisione SMB cifrata per un gruppo Linux.
+- **Area personale** — Un gruppo con un solo membro permette di riservare una condivisione a un singolo utente.
+- **Proprietà dei file** — I nuovi file privati conservano l'UID dell'autore e il gruppo della directory.
+- **Revoca** — La proprietà di un file non permette di mantenere l'accesso SMB dopo la revoca della concessione.
+- **Confini dei servizi** — Il controllo delle identità e dei percorsi impedisce l'accesso ordinario alle aree private da app, SFTP e NFS.
+- **Creazione interrotta** — La procedura di recupero riconosce le aree private incomplete e verifica la destinazione prima di riprendere.
+- **Esplora file** — Griglia, elenco, percorso corrente e filtro locale facilitano la consultazione delle cartelle autorizzate.
+- **Eliminazione** — Il comando per singola voce richiede conferma definitiva e permette di eliminare cartelle vuote.
+- **Accesso durante il check** — Esplora file resta disponibile sul volume gestito durante un check RAID1 sano.
+
+## Rete, Samba e NFS
+
+[Servizio Samba S1](testing/samba-s1.md) · [Recupero della rete](testing/p4.md)
+
+- **Ethernet** — La supervisione recupera la portante dopo il reinserimento del cavo con DHCP o indirizzo statico.
+- **Cambio IP** — Samba e NFS possono tornare in ascolto sul nuovo indirizzo dopo la verifica di volume e autorizzazioni.
+- **Contabilità dei riavvii** — Un trasferimento riuscito del listener conserva il conteggio dei guasti precedenti senza consumare un tentativo.
+- **Avvio di rete** — Una concessione rinviata invalida il client precedente e impone una nuova acquisizione della portante.
+- **Driver Ethernet** — H3 riabilita le interruzioni solo quando Linux accetta il completamento NAPI.
+- **Discovery** — Un lettore nativo verifica che i listener SMB siano effettivamente disponibili.
+- **Samba S1** — All'avvio il sistema seleziona il percorso S1 sulle configurazioni r5 idonee con CESA abilitato.
+- **Cifratura SMB** — Le singole risposte READ CCM idonee usano il percorso diretto CESA e riutilizzano il socket per il messaggio.
+- **Ripiego Samba** — Restano disponibili la scelta esplicita di S0 e il recupero limitato se il primo avvio di S1 non riesce.
+- **Compatibilità Samba** — I kit LCD Net precedenti conservano S0 con la loro libreria privata.
+- **Modifica delle regole SMB** — Il servizio controlla i requisiti di riavvio prima di disconnettere i client e segnala i blocchi.
+- **NFS e rTorrent** — La configurazione verifica i prerequisiti del riavvio prima di cambiare il servizio.
+
+## Download Station e applicazioni
+
+[Download e aggiornamenti](flows/torrent-update.md) · [rTorrent](testing/rtorrent.md) · [aMule e Media](domains/applications.md)
+
+- **Magnet** — La ricerca dei metadati prosegue anche dopo la chiusura della pagina.
+- **Avvio automatico** — Un nuovo magnet con avvio richiesto parte all'arrivo dei metadati se la destinazione è libera.
+- **Compatibilità dei magnet** — I magnet precedenti senza richiesta di avvio conservano lo stato di attesa.
+- **Riutilizzo dei file** — La finestra di scelta compare in caso di sovrapposizione e distingue i dati presenti dai pezzi verificati.
+- **Cartelle temporanee** — La creazione conserva il permesso di attraversamento per il proprietario anche con la maschera restrittiva del broker.
+- **Riprova ricerca** — Il recupero dei permessi è limitato alla cartella vuota riconosciuta per la sessione.
+- **Metadati in chiaro** — libtorrent raggruppa le richieste e limita quelle simultanee con i peer meno compatibili.
+- **Bitfield completo** — Il client consuma i dati già disponibili prima di aspettare un'altra lettura.
+- **Bitfield frammentato** — La lettura cifrata MSE mantiene il corretto allineamento dei metadati tra frammenti.
+- **Annulla download** — Per un nuovo download incompleto la conferma consente di eliminare solo i file creati dalla sessione.
+- **Rimuovi dalla coda** — La rimozione della voce resta distinta dall'eliminazione dei dati locali.
+- **Avvio di rTorrent** — Il recupero limitato copre anche un'interruzione prima della prima conferma di disponibilità del servizio.
+- **Arresto manuale di rTorrent** — La scelta dell'utente viene distinta da una terminazione imprevista.
+- **Avvio di aMule** — Un rinnovo coerente della protezione del volume può accompagnare un avvio già autorizzato.
+- **Diagnosi di aMule** — Download Station mostra il blocco all'avvio e il log distingue la fase e il motivo del rifiuto.
+- **Link eD2k** — L'esito di Aggiungi rimane vicino al campo di inserimento.
+- **Duplicati eD2k** — Il gateway verifica se un link rifiutato dal motore corrisponde a un file già condiviso.
+- **Media** — Nei pacchetti abilitati lo scanner applica la priorità di fondo prima di aprire SQLite, mantenendo separato lo streaming.
+- **Risveglio dello scanner** — La patch del motore chiude la finestra in cui un segnale di scansione o arresto poteva perdersi prima dell'attesa SSDP.
+
+## Carico, pacchetti e supervisione
+
+- **Campione del carico** — La manutenzione registra l'attività di archiviazione e la freschezza dei dati prima di avviare un lavoro.
+- **Topologia in lettura** — Il rilevamento passivo del carico resta utilizzabile durante la contesa sul lock dello storage.
+- **Ammissione della manutenzione** — Identità e protezioni sono ricontrollate dopo il campionamento del carico.
+- **Classi di lavoro** — I pacchetti compatibili possono dichiarare una classe di esecuzione nel manifesto firmato.
+- **Priorità di fondo** — Il lanciatore applica la soglia nice prevista senza rialzare una priorità già più bassa.
+- **Stato dei lavori** — Le viste distinguono la priorità richiesta, il lavoro accettato e l'avanzamento verificabile.
+- **Telemetria HTTPS** — La raccolta per la dashboard passa a una CGI in C.
+- **Supervisione web** — Il controllo reagisce agli eventi sui descrittori e mantiene una verifica periodica di riserva.
+- **Risposte di servizio** — Il client di controllo usa limiti distinti per i dati di salute e manutenzione.
+
+## Immagini, aggiornamenti e recupero
+
+- **Serie kernel** — Catalogo, ordine, dipendenze e impronte delle patch Linux 6.12 sono verificabili nell'albero del progetto.
+- **Kernel H3** — La ricetta della candidata verifica la combinazione di kernel, Device Tree, RootFS1 e moduli della root USB.
+- **Moduli RAID** — La ricostruzione verifica identità del kernel, ABI, simboli e dipendenze dei moduli MD.
+- **Root USB** — Il kit confronta i moduli effettivi nell'immagine con quelli selezionati durante l'assemblaggio.
+- **Kit Samba** — La costruzione seleziona il pacchetto in base alla libreria GnuTLS privata e permette una scelta esplicita S0 o S1.
+- **Controlli S1** — La verifica richiede gli otto componenti distinti del pacchetto prima di accettarne le impronte.
+- **Revisioni di anteprima** — Le revisioni tecniche con la stessa etichetta sul NAS si distinguono tramite tag e ricevuta della root.
+
+## Revival OS Manager per PC
+
+[Manager e manuali](https://github.com/LoreXaI/Revival-OS/tree/fb459837fbe2cf2bdddbf32a457ba9c283f4ec5d/manager) · Queste modifiche appartengono al programma desktop separato, fino alla versione 0.4.1.
+
+- **Distribuzione** — Il repository include l'installatore per utente Windows, il pacchetto Debian e il wheel Python.
+- **Ambiente Windows** — Il controllo dei prerequisiti guida l'attivazione di WSL 2 e la configurazione Linux con consensi separati.
+- **Catalogo** — Il Manager distingue stabili, anteprime e archivio e mantiene la scelta del tag durante la navigazione.
+- **Download** — Il cambio di selezione azzera il risultato precedente e il programma verifica le impronte prima dell'uso.
+- **Fiducia del catalogo** — Il client include la radice pubblica TUF e verifica validità e freschezza dei metadati.
+- **Uso offline** — Il catalogo in cache resta utilizzabile entro la scadenza dei metadati verificati.
+- **Assemblaggio** — Il passaggio all'ambiente Linux conserva la versione selezionata e verifica i prerequisiti del kit.
+- **Supporti** — Il controllo di compatibilità riconosce le liste di stringhe del Device Tree.
+- **Scrittura Windows** — Le verifiche sui supporti di prova mantengono l'identità del dispositivo durante l'I/O esclusivo e riaprono per la rilettura.
+- **Aggiornamenti HTTPS** — Il flusso richiede l'approvazione esplicita del pacchetto e distingue la preparazione dall'installazione.
+- **Attività NAS** — Una vista in sola lettura mostra carico, lavori accettati e avanzamento esposto dal NAS.
+- **Interfaccia desktop** — Gli strumenti di compilazione verificano la presenza dei glifi italiani nei font usati su Windows e Linux.
+- **CLI** — L'uscita JSON resta leggibile con differenti pagine di codice Windows.
+- **Installazione Debian** — I permessi dei file installati non dipendono più dalla maschera del processo di assemblaggio.
+- **Manuali** — Le guide illustrate in italiano e inglese includono attività del NAS e classi di lavoro.
+
+## Sviluppo e verifica
+
+- **Controllo dei lanci** — La build verifica punti di avvio, configurazioni shell, hook facoltativi e incarichi cron della root assemblata.
+- **Controllo delle patch** — Il verificatore prova l'applicazione della serie anche sul percorso di primo avvio.
+- **Regressioni RAID** — Le prove ARM926 coprono geometrie MD, recupero, interruzione e riassemblaggio su volumi sintetici.
+- **Regressioni SMB** — Il banco verifica formato delle risposte, cifratura, interruzioni e ripiego del servizio.
+- **Regressioni delle applicazioni** — Le prove includono ricerche magnet, riuso, annullamento e avvio protetto.
+- **Automazione** — La verifica dei contributi al Manager separa compilazione, prove su Windows e WSL e richieste di firma protette.
+- **Attivazione del catalogo** — La procedura guidata per il gestore controlla la prima registrazione prima di attivare rinnovo e monitoraggio periodici.
+- **Pubblicazione** — Gli strumenti del catalogo distinguono i ruoli di firma offline, il rinnovo e il recupero dei metadati.
+
+## Limiti della candidata
+
+La 1.90 resta la [stabile](testing/v1.90.md). La configurazione sperimentale SMB con limite READ da 1 MiB, la cessione RAID1 R, i prototipi di riciclo Ethernet e le sonde diagnostiche di ricerca restano fuori dalla composizione. Le prove residue di concorrenza, comprese le copie lunghe e la continuità video durante il completamento di aMule, passano alla qualifica integrata. L'identificazione fisica delle baie e il supporto eSATA richiedono riscontri sulla configurazione reale.

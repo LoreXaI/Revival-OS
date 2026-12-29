@@ -1,5 +1,7 @@
 # Collaudi
 
+[RAID1 LDMIA-U nella 1.91](raid1-191.md) · [Modifiche rispetto alla 1.90](../changelog.md)
+
 [Dashboard 1.91 · integrazione e limiti delle prove LED](console-191.md)
 
 [Candidata sperimentale 96](p4.md#cosa-cambia-nella-composizione-96) · [Avvio fisico e recupero](p4.md#quale-versione-e-avviata-sul-nas) · [Rami e tag](evidence/p4/installazione-96-v1/rami.csv) · [ETH-06 e P4](p4.md#quali-risultati-di-eth-06-cambiano-p4) · [38 obiettivi e limiti delle prove](evidence/p4/consolidamento-96-v1/obiettivi.csv)
