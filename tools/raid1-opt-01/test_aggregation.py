@@ -53,3 +53,14 @@ class AggregationTest(unittest.TestCase):
         def counts(sizes):
             return len(sizes),128*sum(sizes),sum(s-1 for s in sizes)
         self.assertEqual(counts([4,4]),counts([3,5]))
+
+
+class WitnessTest(unittest.TestCase):
+    def test_histograms(self):
+        from quartets import pair, member
+        self.assertEqual(pair(4,16),([0,2,0,2],[0,0,4,0]))
+        self.assertEqual(pair(3,10),([1,1,0,1],[0,2,1,0]))
+        with self.assertRaises(ValueError):
+            pair(1,4)
+        sample=[dict(reads=4,merges=k,sectors=2048) for k in (10,15)]
+        self.assertEqual(member(sample)['boundary_credit'],[2,0,3])
