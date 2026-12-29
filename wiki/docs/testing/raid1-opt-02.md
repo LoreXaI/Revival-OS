@@ -74,3 +74,21 @@ Il [dettaglio delle operazioni seriali](https://github.com/LoreXaI/Revival-OS/bl
 Nei [precedenti verificati](evidence/raid1-opt-02/v2/precedents.json), mixed96-04 ha un censimento iniziale di 5,231 s e una verifica MD successiva di 4,854 s. In mixed96-05, i 10,708 s fra END e fine trasporto includono 5,893 s di censimento e 4,720 s di verifica MD. Nella parentesi TCP più ampia il PC passa da 3 a 13 ritrasmissioni, il NAS resta a zero. Il massimo dei 37 censimenti completati in 20 finestre ETH-06 esaminate è 3,564 s. Il riferimento a 3,401 s resta da ricondurre al tipo di telemetria originale.
 
 [Manifesto del lotto](evidence/raid1-opt-02/v2/manifest.json) · [Impronte](evidence/raid1-opt-02/v2/SHA256SUMS.txt) · [Riduttori e comandi di verifica](https://github.com/LoreXaI/Revival-OS/blob/d5f0506/tools/raid1-opt-02/README.md)
+
+## LDMIA conferma il vantaggio sul confronto originale?
+
+Sì, nel [check libero della replica](evidence/raid1-opt-02/v3/ldmia-solo-01.json). Dopo il riavvio il primo controllo dei servizi è terminato con errore. Sullo stesso boot il controllo successivo ha confermato installazione, entrambe le note dei moduli, protezioni e ripristino di ReadyMedia ad avvio manuale. Il check ha coperto 3.561,5 MiB in 50,15 s con **71,02 MiB/s** e **14,08 ms CPU/MiB**. Rispetto alla replica REF la capacità cresce del 104,2% e il costo globale per MiB scende del 51,1%. Il core resta occupato al 99,94%. Mancano i tempi separati dei worker.
+
+I due membri riportano 13.391 e 13.386 letture, 43.620 e 43.617 fusioni. Le medie di **272,45 e 272,52 KiB** superano quattro unità da 64 KiB. La profondità pesata è 2,47 e 2,49. I 26.559 IRQ storage condivisi corrispondono a 529,59/s e 7,46/MiB. Il numero totale di IRQ quasi uguale a REF accompagna una dose logica più che doppia. La sovrapposizione delle due regioni di progresso è di appena 154,06 MiB, senza intervalli di campionamento interi comuni. L'effetto specifico delle fusioni rimane indeterminato.
+
+La velocità è inferiore del 9,0% alla LDMIA di OPT-01. In questa replica gli otto intervalli vanno da 56,87 a 82,41 MiB/s. Nei due più lenti si registrano rispettivamente 116 e 103 tick utente. Il contatore globale non identifica i processi responsabili. Il vantaggio incrementale su C4 richiede il confronto in ordine inverso.
+
+## L’attesa amministrativa compare anche prima del GET?
+
+**Sì. LDMIA mixed-02 è esclusa prima del GET.** Il [censimento cronometrato](evidence/raid1-opt-02/v3/ldmia-mixed-02.rpc.json) si è concluso correttamente in 7,940 s su 8. Il processo locale parte in 0,292 ms. Dalla chiusura dell’ingresso locale a EDGE trascorrono 7,340 s, poi 258 ms fino a MAP1, 261 ms fino a MAP2 e 78 ms fino a complete. La chiusura dello standard output segue in meno di 1 ms. Il successivo controllo MD con client connesso scade dopo circa altri 7 s. Nessuna osservazione POST del censimento o di throughput. Custodia rilasciata e due riscontri in quiete.
+
+Durante il PRE si completano otto richieste IRQ e due di salute. Con l’ipotesi di scarto costante dei clock, l’intersezione dei loro vincoli temporali ha ampiezza 12,85 ms. Rispetto all’inizio di PRE, i timbri di avanzamento MD vicini a −0,99, +5,64 e +12,90 s delimitano intervalli da 46,72 e 40,32 MiB/s, preceduti da 56,61 MiB/s. Il check prosegue e rallenta nelle finestre sovrapposte. Il trasferimento dei dati SMB non è necessario perché si osservino attese amministrative lunghe.
+
+I controlli MD esterni riusciti prima e dopo richiedono 5,460 e 5,109 s. Fra le due letture di uptime del rispettivo campione passano solo 100 e 50 ms. Il primo intervallo comprende circa 3,36–3,38 s prima della prima lettura e 1,98–2,00 s dopo la seconda. Restano da separare avvio SSH, verifiche remote esterne al campione e ritorno. Il limite POST è ora 10 s con 15 s di riserva, ma qui non è stato esercitato. Le nuove letture di uptime sfruttano l’awk già attivo, senza nuovi processi o collegamenti.
+
+[Manifesto della replica](evidence/raid1-opt-02/v3/manifest.json) · [Impronte](evidence/raid1-opt-02/v3/SHA256SUMS.txt) · [Metodo di allineamento e riduttore](https://github.com/LoreXaI/Revival-OS/blob/04bd465/tools/raid1-opt-02/README.md)

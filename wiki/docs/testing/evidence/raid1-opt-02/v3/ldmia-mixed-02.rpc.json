@@ -1,0 +1,258 @@
+{
+  "use": "diagnostic only",
+  "parent_sha256": "bbce12de0a14f5617116e314e4c7d8ae5ca30f576e8a527f481ccebeef4d18e9",
+  "child_sha256": "5d4cb1c130e8de4c22e03c9d1e4a118e8cfe25dd72d967dfc750e1480f6a7d1d",
+  "origin": "PRE.begin",
+  "get_ns": null,
+  "rpc": [
+    {
+      "side": "before",
+      "from_origin_ns": 0,
+      "duration_ns": 7939769194,
+      "budget_ns": 8000000000,
+      "status": "ok",
+      "error": null,
+      "ssh_rc": 0,
+      "elapsed_ns": {
+        "spawn_begin": 1908199,
+        "spawn_end": 2200542,
+        "stdin_complete": 2246803,
+        "first_stdout": 7342305031,
+        "stdout_eof": 7938798383,
+        "stderr_eof": 7939711363,
+        "wait_begin": 7939724523,
+        "wait_end": 7939736443,
+        "process_end": 7939755783
+      },
+      "lines": [
+        [
+          "edge",
+          7342305031,
+          91
+        ],
+        [
+          "map1",
+          7600097181,
+          29
+        ],
+        [
+          "map2",
+          7860803282,
+          29
+        ],
+        [
+          "complete",
+          7938501550,
+          9
+        ]
+      ],
+      "watch_inside": {
+        "irq": 8,
+        "health": 2
+      }
+    }
+  ],
+  "progress": {
+    "offset_width_ns": 12854380,
+    "samples": [
+      {
+        "stamp_from_origin_ns": [
+          -60146906738,
+          -60124052358
+        ],
+        "uptime_cs": 92193,
+        "done_KiB": 3361024
+      },
+      {
+        "stamp_from_origin_ns": [
+          -54366906738,
+          -54344052358
+        ],
+        "uptime_cs": 92771,
+        "done_KiB": 3706752,
+        "interval_MiB_s": 58.41262975778547
+      },
+      {
+        "stamp_from_origin_ns": [
+          -47776906738,
+          -47754052358
+        ],
+        "uptime_cs": 93430,
+        "done_KiB": 4040832,
+        "interval_MiB_s": 49.50682852807284
+      },
+      {
+        "stamp_from_origin_ns": [
+          -42086906738,
+          -42064052358
+        ],
+        "uptime_cs": 93999,
+        "done_KiB": 4373824,
+        "interval_MiB_s": 57.15070298769771
+      },
+      {
+        "stamp_from_origin_ns": [
+          -36456906738,
+          -36434052358
+        ],
+        "uptime_cs": 94562,
+        "done_KiB": 4695872,
+        "interval_MiB_s": 55.86145648312611
+      },
+      {
+        "stamp_from_origin_ns": [
+          -30166906738,
+          -30144052358
+        ],
+        "uptime_cs": 95191,
+        "done_KiB": 5035456,
+        "interval_MiB_s": 52.72257551669316
+      },
+      {
+        "stamp_from_origin_ns": [
+          -24006906738,
+          -23984052358
+        ],
+        "uptime_cs": 95807,
+        "done_KiB": 5342720,
+        "interval_MiB_s": 48.7114448051948
+      },
+      {
+        "stamp_from_origin_ns": [
+          -18316906738,
+          -18294052358
+        ],
+        "uptime_cs": 96376,
+        "done_KiB": 5687424,
+        "interval_MiB_s": 59.160808435852374
+      },
+      {
+        "stamp_from_origin_ns": [
+          -12686906738,
+          -12664052358
+        ],
+        "uptime_cs": 96939,
+        "done_KiB": 6022336,
+        "interval_MiB_s": 58.09280639431616
+      },
+      {
+        "stamp_from_origin_ns": [
+          -6886906738,
+          -6864052358
+        ],
+        "uptime_cs": 97519,
+        "done_KiB": 6358912,
+        "interval_MiB_s": 56.67025862068966
+      },
+      {
+        "stamp_from_origin_ns": [
+          -996906738,
+          -974052358
+        ],
+        "uptime_cs": 98108,
+        "done_KiB": 6700352,
+        "interval_MiB_s": 56.61078098471987
+      },
+      {
+        "stamp_from_origin_ns": [
+          5633093262,
+          5655947642
+        ],
+        "uptime_cs": 98771,
+        "done_KiB": 7017536,
+        "interval_MiB_s": 46.71945701357466
+      },
+      {
+        "stamp_from_origin_ns": [
+          12893093262,
+          12915947642
+        ],
+        "uptime_cs": 99497,
+        "done_KiB": 7317312,
+        "interval_MiB_s": 40.323691460055095
+      },
+      {
+        "stamp_from_origin_ns": [
+          18643093262,
+          18665947642
+        ],
+        "uptime_cs": 100072,
+        "done_KiB": 7608064,
+        "interval_MiB_s": 49.380434782608695
+      },
+      {
+        "stamp_from_origin_ns": [
+          24553093262,
+          24575947642
+        ],
+        "uptime_cs": 100663,
+        "done_KiB": 7953152,
+        "interval_MiB_s": 57.021996615905245
+      },
+      {
+        "stamp_from_origin_ns": [
+          30293093262,
+          30315947642
+        ],
+        "uptime_cs": 101237,
+        "done_KiB": 8298048,
+        "interval_MiB_s": 58.67813588850174
+      },
+      {
+        "stamp_from_origin_ns": [
+          36333093262,
+          36355947642
+        ],
+        "uptime_cs": 101841,
+        "done_KiB": 8634880,
+        "interval_MiB_s": 54.459850993377486
+      },
+      {
+        "stamp_from_origin_ns": [
+          42213093262,
+          42235947642
+        ],
+        "uptime_cs": 102429,
+        "done_KiB": 8911296,
+        "interval_MiB_s": 45.907738095238095
+      },
+      {
+        "stamp_from_origin_ns": [
+          47893093262,
+          47915947642
+        ],
+        "uptime_cs": 102997,
+        "done_KiB": 9247680,
+        "interval_MiB_s": 57.83450704225352
+      }
+    ],
+    "active": {
+      "before": {
+        "start_from_origin_ns": -45656749575,
+        "rpc_ns": 5459761257,
+        "begin_to_uptime_ns": [
+          3359842837,
+          3382697217
+        ],
+        "uptime_span_cs": 10,
+        "uptime_end_to_reply_ns": [
+          1977064040,
+          1999918420
+        ]
+      },
+      "after": {
+        "start_from_origin_ns": 45568905684,
+        "rpc_ns": 5108958426,
+        "begin_to_uptime_ns": [
+          3274187578,
+          3297041958
+        ],
+        "uptime_span_cs": 5,
+        "uptime_end_to_reply_ns": [
+          1761916468,
+          1784770848
+        ]
+      }
+    }
+  }
+}
