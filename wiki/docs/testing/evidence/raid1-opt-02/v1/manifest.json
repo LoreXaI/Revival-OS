@@ -1,0 +1,15 @@
+{
+  "attachments": {
+    "modules.json": "3112661cca12219b13db9f27f56234dd217567a2e3b046196a86ab9a5371ddb8",
+    "pcie.json": "3e629859718d6aeaa7eefd52ff5cd6f880af4fd2a222afbcdc088179ab2a2d26"
+  },
+  "code": "130ec8764ddbddb8e56e6cc7681295c896baefad",
+  "reproduce": "python3 -B tools/raid1-opt-02/pcie.py wiki/docs/testing/evidence/raid1-opt-02/v1/pcie.json --check",
+  "sources": [
+    "python3 -B tools/raid1-opt-02/pcie.py wiki/docs/testing/evidence/raid1-opt-02/v1/pcie.json --check",
+    "REF PCIe 51878e7edc6473b7daaa224363cd831c54e736315702e8d4baebe6a0c6566fc7 lines[16,19:47], excluding member paths",
+    "H3 96 c2d0cab. Replay tools/raid1-opt-02/build.py OBJ SOURCE EMPTY twice with original Kbuild inputs, compare modules.json."
+  ],
+  "topic": "raid1-opt-02",
+  "version": "v1"
+}

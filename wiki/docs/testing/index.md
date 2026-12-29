@@ -1,5 +1,7 @@
 # Collaudi
 
+[RAID1-OPT-02 · Confronto, cessione e riuso sul Kirkwood](raid1-opt-02.md)
+
 [RAID1-OPT-01 · Confronto delle copie e rientro sulla 96](raid1-opt-01.md)
 
 [RAID1-OPT-01 · Drenaggi e progresso del lettore](raid1-opt-01-drenaggi.md)

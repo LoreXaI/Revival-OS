@@ -1,5 +1,7 @@
 # Revival OS
 
+**Laboratorio RAID1-OPT-02** · [Quale combinazione scegliere sul Kirkwood?](testing/raid1-opt-02.md)
+
 **Laboratorio RAID1-OPT-01** · [Confronto delle pagine su ARMv5TE](testing/raid1-opt-01.md) · [Wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md). Le guide ereditate descrivono la candidata 1.91.
 
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
