@@ -1,0 +1,3 @@
+# Controllo adattivo e segnale di ripresa
+
+Prima dei nuovi dati. Confrontare 0, R, 1→2 a termine, quota 1–4 guidata da media mobile troncata del ritmo ordinario e variante con R. Aggiungere una sola cessione se il lettore DIO attende di riprendere, senza identificazione. Atteso minor costo dei segnali privi di clock, ma una sola geometria. La segnalazione deve corrispondere al rientro nel codice del lettore, non è una misura dei cicli lavorati. Criteri del piano invariati e nessuna promozione. Controlli di mancata domanda, lettori intermittenti e scritture separati. Ogni azione deve finire anche se il client non torna.
