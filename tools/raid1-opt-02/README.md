@@ -53,3 +53,15 @@ python3 -B "$tool/contrast.py" "$data/v2/ref-solo-01.json" "$data/v3/ldmia-solo-
 ```
 
 Per ogni coppia confrontare i profili, il limite, il boot e lo stato termico dai rispettivi ingressi. Il calcolo usa i contatori di tutti gli intervalli interi nella regione comune di avanzamento. Somma tempo e dose prima di calcolare le medie. Due bordi di progresso identici consentono anche un confronto sullo stesso tratto. Un valore nullo indica che la granularità dei dati non basta. I percorsi di allocazione e la topologia fisica non si deducono dalle sole coordinate logiche.
+
+## Riavvii e lettore locale
+
+```sh
+python3 -B "$tool/boots.py" "$data/v1/modules.json" "$BOOT1" "$BOOT2"
+python3 -B "$tool/reader.py" "$READ_WINDOW" "$PARENT_PIN"
+(cd "$tool" && python3 -B -m unittest test_reader)
+```
+
+Per i riavvii fornire tutte le directory delle transizioni in ordine dalla 96. Il riduttore incrocia le ricevute di partenza, accettazione e avvio successivo, la continuità del boot fra passaggi, GPT, FDT, kernel, p1, le note dei due moduli, le applicazioni e la protezione. Non esporta identificativi fisici del NAS. La catena delle ricevute è complementare al controllo delle firme da parte del writer.
+
+Per le letture dirette distinguere la durata di pread dal tempo trascorso fra slot e completamento. Le scadenze mancate contano nel denominatore e non come richieste completate a latenza nulla. Nel profilo continuo il riferimento è la fine della lettura precedente. La progressione logica MD include anche l’intervallo amministrativo fra le due osservazioni. Il riduttore espone solo diagnostica, la validazione resta al custode.
