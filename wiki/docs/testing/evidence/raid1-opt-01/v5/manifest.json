@@ -1,0 +1,56 @@
+{
+  "attachments": {
+    "prearm.json": "b894c293348242ffa46b3cf6038e8b9ae8ecbbb0f8aec2d8357485b613c3919b"
+  },
+  "conditions": "TS-419P+, Linux 6.12.119 H3 e6f1dd08, p1 b4a5403a, RAID1 original 017fd7f2, GE0, native MD limits",
+  "limits": "Pre-ARM veto. No check or GET. Valid first sample only. Archive initially incomplete, independent final cleanup receipts required. No absolute host timestamps, secrets, device or process identities.",
+  "reproduce": [
+    "E=wiki/docs/testing/evidence/raid1-opt-01/v5",
+    "(cd \"$E\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B tools/raid1-opt-01/admission.py \"$E/prearm.json\" | cmp - \"$E/prearm.json\""
+  ],
+  "sources": {
+    "code": "d10183b48008a6b378f61d6e159e0d6684a73252",
+    "files": [
+      {
+        "commit": "d10183b48008a6b378f61d6e159e0d6684a73252",
+        "path": "tools/raid1-opt-01/admission.py",
+        "sha256": "fa1e341708238fd66e4636263beeb1902ae02016e0c38b521a4c8f46d2e13ea2"
+      },
+      {
+        "commit": "d10183b48008a6b378f61d6e159e0d6684a73252",
+        "path": "tools/raid1-opt-01/settling.py",
+        "sha256": "1a2696ac240dc8b498790538afe27d338793497600733ebda06144b4a0dfeb8b"
+      },
+      {
+        "commit": "d10183b48008a6b378f61d6e159e0d6684a73252",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "d10183b48008a6b378f61d6e159e0d6684a73252",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "d10183b48008a6b378f61d6e159e0d6684a73252",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      }
+    ],
+    "inputs": {
+      "private_manifest_release_pc_plan_sampler": [
+        "09624a0356f07fc0566c85f96049f60e5c74dfeffa1d4006e315a734b3da8adf",
+        "ea060cfd75dde084a879387edf97929e7c2d0c6a13e75bcee9dc36e3b79f94bf",
+        "3937837ab875733752b3b16c394395199a4c4bb58c2e76507bd2a5dadbcb970b",
+        "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563",
+        "ac9bb0d8e038d19f7e3f80e1b239b38aa18af7a63d09bcd7b404db276d5b6de6"
+      ],
+      "sampler_base": "cac2ae1b5f60c4c5b167c6da0736ad173fb25388a6004542f3025ac780397df6",
+      "survey": "27711b3049a0ab28d903b294f2725480bd313b455a36d1eb600cc300948d9577"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v5"
+}

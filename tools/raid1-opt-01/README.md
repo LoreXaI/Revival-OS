@@ -56,3 +56,18 @@ python3 -B tools/raid1-opt-01/settling.py "$E/veto.json" | cmp - "$E/veto.json"
 ```
 
 La raccolta dal deposito privato verifica tutti i file sigillati, la specularità del registro remoto e locale, le condizioni di uscita e i riscontri idle. Il replay pubblico ricalcola solo le durate del custode e le differenze fra i contatori. Senza READY né trasferimento SMB non esiste un intervallo comune sul quale valutare le previsioni.
+
+## Come separare le interruzioni dalle misure di servizio?
+
+Il controllo di proprietà raggiunge READY in mixed96-02. Il controllo preliminare di mixed96-03 si ferma prima di ARMED. Per il secondo caso il primo manifesto conserva volutamente lo stato interrotto. Il ritiro delle risorse è attestato da due ricevute successive. Dal deposito privato passare a ogni programma la directory del rispettivo turno di B. Dal ramo pubblicato si può ripetere la riduzione sulla selezione anonima.
+
+```bash
+E=wiki/docs/testing/evidence/raid1-opt-01
+D=tools/raid1-opt-01
+python3 -B "$D/owned.py" "$E/v3/owned.json" | cmp - "$E/v3/owned.json"
+python3 -B "$D/admission.py" "$E/v5/prearm.json" | cmp - "$E/v5/prearm.json"
+python3 -B "$D/paired.py" "$E/v4/paired.json" | cmp - "$E/v4/paired.json"
+(cd "$D" && python3 -B -m unittest test_mixed test_owned test_admission test_paired)
+```
+
+Il valore v3 `guard_to_edge_ms` è uno scarto fra CLOCK_MONOTONIC e uptime, senza prova simultanea del loro allineamento. La prova v5 distingue aggiornamento della pubblicazione termica e campionamento effettivo dei membri. Il controllo v4 è separato e riguarda solo il guest. Per ricalcolarlo dalle dieci console, passare a `paired.py` la directory privata con `main.json`, `grid.json` e i relativi avvii. Il p95 allineato alla disponibilità del lettore è un controllo a posteriori.

@@ -157,6 +157,19 @@ I due controlli finali confermano array inattivo, nessun degrado, discordanza o 
 
 [Riduzione indipendente](https://github.com/LoreXaI/Revival-OS/blob/c59b1a6/tools/raid1-opt-01/owned.py) · [owned.json](evidence/raid1-opt-01/v3/owned.json) · [manifest.json](evidence/raid1-opt-01/v3/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v3/SHA256SUMS.txt)
 
+
+## Come distinguere il terzo arresto da un errore MD?
+
+**mixed96-03 · Nessun avvio del check e nessun GET.** Il secondo dei due campioni a riposo ha restituito il codice 55. La richiesta è durata 6,692 s sul PC, pausa di cinque secondi inclusa. L’esito accorpa l’ultima lettura termica e la seconda verifica della stessa prova di protezione. I codici più fini del custode MD, provati su ARM per dieci casi accoppiati, sono successivi a questo punto e non sono entrati in funzione.
+
+Il primo campione valido è informativo. All’ammissione la pubblicazione portava il tempo 48.987 s, con attributi dei dischi del secondo 48.974 a 28 e 26 °C. Al primo campione, la parte intera di 49.035,16 s meno 28 s di età colloca una pubblicazione intermedia a **49.007 s**. Entrambi gli attributi hanno ancora 61 s di età. Il campione fallito non è disponibile. Proiettare una cadenza osservata di 32–33 s dal dato più recente porterebbe a 49.039–49.040 s, vicino alla seconda lettura. Non prova che ci sia stato un rinnovo, né che abbia causato il veto.
+
+Il [servizio termico](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/thermal-autonomy/stable/thermal-checkpoint.sh#L278) pianifica il prossimo tentativo dopo 30 s. La p1 conserva anche il campione ogni cinque minuti e la verifica degli eventi ogni minuto. Il solo tempo dell’ultima pubblicazione non permette di prevedere un intervallo libero da rivalutazioni. Il prossimo controllo utile è distinguere i motivi del rifiuto anche nella telemetria di ammissione e durante il servizio, mantenendo tutte le verifiche di coerenza.
+
+La prima ricevuta attesta l’interruzione. Il riscontro passivo e il rilascio successivo attestano separatamente array inattivo, limiti di sistema, zero errori e ritiro dei soli file temporanei del turno. Sul PC è ripartito il processo originario dei recenti. Sono verificabili otto elementi del manifesto, il bordo iniziale e le due ricevute finali. I tre tentativi restano esclusi dalle previsioni di servizio.
+
+[Riduttore e verifica del rientro](https://github.com/LoreXaI/Revival-OS/blob/d10183b/tools/raid1-opt-01/admission.py) · [prearm.json](evidence/raid1-opt-01/v5/prearm.json) · [manifest.json](evidence/raid1-opt-01/v5/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v5/SHA256SUMS.txt)
+
 ## Come si decide sul Kirkwood?
 
 Prima di qualunque cambio di p1, sulla 96 originale servono due ammissioni di quiete a distanza di almeno 300 s, temperature fresche, custodia autonoma del solo check dedicato e prova di avanzamento. Il primo confronto usa un GET Direct120 cifrato di 49 MiB da RAM, QD1, READ da 1 MiB. I GET isolati della sequenza 1/8/8/1 hanno dato a 1 MiB 12,35 e 10,72 MiB/s, massimi di 101,56 e 299,08 ms, zero e 260 ritrasmissioni. La previsione congiunta richiede **SMB sotto 10,72 e MD sotto 34,958 MiB/s durante i dati**. Intervalli che includono l’allestimento del listener non bastano. Conservare tempi del primo dato, pause interne, progressi dei membri, IRQ, arresto e drenaggio. Su 49 consegne il p99 per rango superiore coincide col massimo.
