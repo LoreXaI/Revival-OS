@@ -4,7 +4,8 @@
 | --- | --- |
 | Stabile 1.90 | [Aggiornamento dalla RC25 sul TS-419P+ e prove in QEMU](v1.90.md) |
 | Anteprima sorgente 1.91-rc1 r4 | [Qualifica storage del tag pubblicato](https://github.com/LoreXaI/Revival-OS/blob/v1.91-rc1-r4/docs/evidence/v1.91-rc1/storage-r4.md) |
-| Candidata 1.91 | [Composizione 96 e avvio fisico](laboratorio.md#candidata-191-composizione-96) · [Rami attivi e archivio](laboratorio.md#dove-prosegue-il-lavoro) |
+| Candidata 1.91 | [RAID1 LDMIA-U e installazione](laboratorio.md#raid1-191) · [Changelog rispetto alla 1.90](https://github.com/LoreXaI/Revival-OS/blob/a8ee03e11eb2261b8072eaa66cfa91dcbaca3073/wiki/docs/changelog.md) |
+| Base sperimentale 96 | [Composizione 96 e avvio fisico](laboratorio.md#candidata-191-composizione-96) · [Rami attivi e archivio](laboratorio.md#dove-prosegue-il-lavoro) |
 | Base storica 1.91 r5 | [Componenti integrati, verifiche e limiti della r5](laboratorio.md#candidata-191-r5) · [Storage e prove Samba su H3](laboratorio.md#sincronizzazione-storage-e-prove-samba-su-h3) · [F1111, riposo e servizi](laboratorio.md#f1111-riposo-e-servizi-della-candidata) |
 | Codice macchina della 96 | [Costi ARMv5 e verifiche sugli ELF](costi-armv5.md) |
 | Quale intervento provare | [Opportunità di ottimizzazione](opportunita.md) e prove che potrebbero escluderle |

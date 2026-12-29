@@ -1,6 +1,6 @@
 # Laboratorio e ricerca
 
-**TS-419P+ · 27 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
+**TS-419P+ · 29 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
 
 **Quale intervento provare per primo?** Il [registro delle opportunità](opportunita.md) collega le due sessioni PHY-01, le simulazioni e le dipendenze fra servizi alle modifiche minime, ai criteri di esclusione e alle prove mancanti.
 
@@ -8,9 +8,23 @@ Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno
 
 **Sigle del registro.** RX e TX indicano ricezione e trasmissione. NAPI è il meccanismo Linux che elabora gli eventi di rete con un budget per ciclo. MD gestisce il RAID software di Linux. C2 è il profilo Ethernet con crediti separati per ricezione, recupero TX e rifornimento dei buffer RX. H3 aggiunge le guardie usate nella r5. S0 è il percorso Samba precedente. S1 usa il percorso incrementale di cifratura delle risposte idonee. QK-01 collega le catture del guest ARM926 al simulatore Kirkwood. K5 e K6 identificano le campagne e i relativi contratti di scambio dati.
 
+## Candidata 1.91 · RAID1 LDMIA-U {#raid1-191}
+
+**La [candidata sperimentale fb45983](https://github.com/LoreXaI/Revival-OS/blob/a8ee03e11eb2261b8072eaa66cfa91dcbaca3073/wiki/docs/testing/raid1-191.md) è stata avviata sul TS-419P+ il 29 dicembre.** La [lista delle modifiche rispetto alla 1.90](https://github.com/LoreXaI/Revival-OS/blob/a8ee03e11eb2261b8072eaa66cfa91dcbaca3073/wiki/docs/changelog.md) distingue sistema, applicazioni, Manager e strumenti di sviluppo. L'etichetta `1.91-rc1` accomuna immagini diverse. La [distinta](https://github.com/LoreXaI/Revival-OS/blob/a8ee03e11eb2261b8072eaa66cfa91dcbaca3073/wiki/docs/testing/evidence/raid1-191/v1/candidate-release.json) identifica la root USB `2e6dee83` e le note caricate di `raid1` e `md-mod`. La distribuzione stabile resta 1.90.
+
+| Prova | Risultato e limite |
+| --- | --- |
+| [RAID1-OPT-01](https://github.com/LoreXaI/Revival-OS/blob/b79d1630ad4456c58223d8be8f7c869d3c143759/wiki/docs/testing/raid1-opt-01.md) | Primo check libero su Feroceon a 35,98 MiB/s con il riferimento, 70,24 con C4 e 78,04 con LDMIA. C4 resta un dato storico. |
+| [R-ML-01](https://github.com/LoreXaI/Revival-OS/blob/877b5ef9f40f741ed0ed07fb0ba9ff4078f9bb2d/wiki/docs/testing/r-ml-01.md) e [R-ML-02](https://github.com/LoreXaI/Revival-OS/blob/bfaff82c86a7f30978f093dc150697c92462238e/wiki/docs/testing/r-ml-02.md) | Il guest separa riuso dei buffer, cessione del core e pause legate ai metadati sul disco virtuale. L'effetto sul Marvell resta da misurare con servizi concorrenti. |
+| [RAID1-OPT-02](https://github.com/LoreXaI/Revival-OS/blob/11f62d77d875f4bd9d5f309120771cd2bef9480f/wiki/docs/testing/raid1-opt-02.md) | Confronto ARM e riuso a 64 KiB. La replica U-02 raggiunge 76,58 MiB/s e 12,85 ms CPU/MiB su 49,40 s contro 34,77 e 28,77 della replica REF. Una finestra ammessa per profilo. LDMIA-R-U raggiunge 79,47 MiB/s, ma manca un beneficio incrementale dimostrato per i servizi. R passa a SCHED-01. |
+| [PCIe e simulatore](https://github.com/LoreXaI/Revival-OS/blob/e6eb48382773b84af0e2c61d062f452ffea8f821/wiki/docs/testing/mem04c-pcie.md) | Collegamento a 2,5 GT/s ×1. Il root port rev. 00 consente 128 B e il 7042 consente 256 B. Entrambi sono configurati a 128 B. Pista di aumento del payload chiusa. Nessun registro modificato. |
+| [Installazione della candidata](https://github.com/LoreXaI/Revival-OS/blob/a8ee03e11eb2261b8072eaa66cfa91dcbaca3073/wiki/docs/testing/evidence/raid1-191/v1/install.json) | Dopo il ritorno verificato alla 96, B ha aggiornato p1 con il pacchetto firmato e verificato il nuovo avvio. NOR e GPT preservate, p2 montata, membri sincronizzati, RAID inattivo, protezioni e servizi regolari. Ritorno firmato alla 96 disponibile. |
+
+La [qualifica integrata](opportunita.md#ordine) dovrà confrontare i servizi a pari avanzamento RAID, incluse le code di latenza e gli scrittori. Le acquisizioni escluse conservano valore diagnostico distinto per dati, tempi, telemetria e ripristino. Una correzione degli osservatori di laboratorio ammette una sola rilettura passiva a continuità dimostrata. Le protezioni del firmware restano invariate.
+
 ## Candidata 1.91 · composizione 96
 
-**Il TS-419P+ ha avviato la [candidata sperimentale 96](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/testing/p4.md).** La stabile rimane 1.90. La sigla 1.91-rc1 è comune a più prove. Per identificare questa versione verificare il kernel e la root USB. Il [changelog della candidata](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/changelog.md) separa le modifiche dagli aspetti ancora in qualifica.
+**Il 27 dicembre il TS-419P+ ha avviato la [candidata sperimentale 96](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/testing/p4.md).** La stabile rimane 1.90. La sigla 1.91-rc1 è comune a più prove. Per identificare questa versione verificare il kernel e la root USB. Il [changelog della candidata](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/changelog.md) separa le modifiche dagli aspetti ancora in qualifica.
 
 | Ambito | Esito e limite |
 | --- | --- |
@@ -25,7 +39,7 @@ Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno
 
 - `main` conserva la documentazione ufficiale e la distribuzione stabile. `maintenance/1.90` segue le correzioni della 1.90.
 - `candidate/1.91` è la sola linea integrata. [Manifesto dei rami e dei residui](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv). Il riferimento storico a `feature/manager-workload` riguarda i sorgenti desktop già integrati. Per le versioni distribuite consultare la [guida Manager](../flows/manager.md).
-- [experimental/kirkwood-sim](https://github.com/LoreXaI/Revival-OS/tree/83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4/tools/kirkwood-sim) conserva simulatore, dataset, strumenti, esiti negativi e [ponte ARM926 QK-01](https://github.com/LoreXaI/Revival-OS/tree/83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4/tools/kirkwood-sim/qk01). L’origine del ponte, `174b2cf`, è già nella sua storia.
+- [experimental/kirkwood-sim](https://github.com/LoreXaI/Revival-OS/tree/e6eb48382773b84af0e2c61d062f452ffea8f821/tools/kirkwood-sim) conserva simulatore, dataset, strumenti, esiti negativi e [ponte ARM926 QK-01](https://github.com/LoreXaI/Revival-OS/tree/83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4/tools/kirkwood-sim/qk01). L’origine del ponte, `174b2cf`, è già nella sua storia.
 - [PHY-01 e simulazioni recenti](https://github.com/LoreXaI/Revival-OS/blob/48a762b/wiki/docs/testing/phy01.md) proseguono nel laboratorio Kirkwood. [PHY-01-DIAG](https://github.com/LoreXaI/Revival-OS/blob/01728f3/wiki/docs/testing/phy01-diag.md) conserva la strumentazione separata. Il [quaderno SCHED-01](https://github.com/LoreXaI/Revival-OS/blob/2c5585b/wiki/docs/testing/sched01.md) raccoglie ipotesi e dipendenze. Anche il [prototipo dashboard](https://github.com/LoreXaI/Revival-OS/tree/8b29e06) ha una linea sperimentale distinta.
 
 Per le 19 linee archiviate usare il prefisso `archive/191-96/` seguito dal nome precedente completo. I tag fissano la storia e consentono di ricreare una linea di lavoro. Nessuno di questi tag identifica un firmware installabile. I vecchi riferimenti delle campagne rimangono nelle edizioni storiche con le rispettive impronte.
