@@ -131,13 +131,13 @@ def pairs(rows):
             if b is None:
                 continue
             d={k:100*(r[k]/b[k]-1) for k in METRICS if b[k] and r[k] is not None}
-            matched=(abs(d["rate"])<=3 and (job=="solo" or abs(d.get("overlap_rate",999))<=3))
-            service=d["total_ms"]<=5 and all(d.get(k,0)<=5 for k in ("app_ms","p95")) and d.get("maximum",0)<=10
+            matched=(abs(d["rate"])<=3+1e-10 and (job=="solo" or abs(d.get("overlap_rate",999))<=3+1e-10))
+            service=d["total_ms"]<=5+1e-10 and all(d.get(k,0)<=5+1e-10 for k in ("app_ms","p95")) and d.get("maximum",0)<=10+1e-10
             out.append(dict(panel=panel,tag=tag,order=order,limit=limit,job=job,
                 pair=("helper-"+label if helper else target+"/"+control),pct=d,
                 matched=matched if limit==16384 else None,
-                service=service,cpu=d["cpu_ms_MiB"]<=-5,
-                continuity=job!="solo" and d.get("p95",0)<=-5 and d["rate"]>=-5))
+                service=service,cpu=d["cpu_ms_MiB"]<=-5+1e-10,
+                continuity=job!="solo" and d.get("p95",0)<=-5+1e-10 and d["rate"]>=-5-1e-10))
     return out
 
 if __name__=="__main__":

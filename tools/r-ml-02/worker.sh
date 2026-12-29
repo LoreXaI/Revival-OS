@@ -13,11 +13,11 @@ cd "$tmp/linux"
 sed -n '1,5p' "$here/../r-ml-01/light.sha256" |sha256sum --quiet -c -
 head -2 "$here/transfer.sha256" |sha256sum --quiet -c -
 case "${4:-worker}" in
-    worker|dispatch) variant=${4:-worker} ;;
+    worker|dispatch|queueprobe) variant=${4:-worker} ;;
     *) exit 2 ;;
 esac
 script=workers
-if test "$variant" = dispatch;then script=dispatch;fi
+if test "$variant" != worker;then script=$variant;fi
 python3 -B "$here/$script.py"
 export TMPDIR="$tmp"
 export ARCH=arm CROSS_COMPILE="$lab/legacy-compat/local/publication/legal-ts419/per-package/toolchain-external-bootlin/host/opt/ext-toolchain/bin/arm-linux-"

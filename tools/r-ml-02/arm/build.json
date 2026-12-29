@@ -1,0 +1,93 @@
+{
+  "binary_bytes": 598040,
+  "body": {
+    "abi": {
+      "body_sha256": "8dfbb3ca8cd363c1c650bb05ee8b3d630f1b987c59cb0786438e2211aa94d67f",
+      "bytes": 84
+    },
+    "c4": {
+      "body_sha256": "8c906db44ad498705e17242968dbe5c944e0da0a6f36fb2ac70ed77217619918",
+      "bytes": 180
+    },
+    "counted": {
+      "body_sha256": "82d8d13ac61c83e5fac318bf8841191070b8208325b64087b6d006f7701c4537",
+      "bytes": 44
+    },
+    "original": {
+      "body_sha256": "354a9b48807f75708b667f633d4344e82c3967f51acdadff98fd41389f8c0509",
+      "bytes": 120,
+      "equal_loop_slots": 2304,
+      "hints_per_input": 0,
+      "last_hint_B": null,
+      "loop_step_B": 16,
+      "registers": [
+        0,
+        1,
+        2
+      ],
+      "rounds": 256
+    },
+    "u32": {
+      "body_sha256": "0250baf8051d7b2092799ceba501ea992fbaeea82c627bafbc6ef53d93ddc216",
+      "bytes": 144,
+      "equal_loop_slots": 1920,
+      "hints_per_input": 0,
+      "last_hint_B": null,
+      "loop_step_B": 32,
+      "registers": [
+        0,
+        1,
+        2
+      ],
+      "rounds": 128
+    },
+    "u32_pld": {
+      "body_sha256": "08d87f6cd0ba36d34f2cadf57d2d741473729d870072b065396ce9ea44a76918",
+      "bytes": 208,
+      "equal_loop_slots": 2172,
+      "hints_per_input": 127,
+      "last_hint_B": 4064,
+      "loop_step_B": 32,
+      "registers": [
+        0,
+        1,
+        14
+      ],
+      "rounds": 127
+    }
+  },
+  "compiler": "arm-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0",
+  "files": {
+    "asm.txt": "3a82423c0c567de56a3310f9813921efc9baff4e4d55b9aa23db64dbdb0f861d",
+    "baseline.inc": "adf3481b21275b9105bc3ed9e401356bed1491b783f28a13582ff94ef6b77620",
+    "elf.txt": "29d8e8acea584010a6d671aa1cee694e80e5ba7fda71b9644274c355a2169aab",
+    "ram2": "a076b82a624eace8aeae741a39546628e062288df801f0ba1c334f7eaa32dd45"
+  },
+  "flags": [
+    "-fno-strict-aliasing",
+    "-fno-builtin",
+    "-Os",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-stack-protector",
+    "-march=armv5te",
+    "-mfloat-abi=soft",
+    "-marm",
+    "-mtune=xscale",
+    "-mapcs",
+    "-mno-sched-prolog",
+    "-fno-omit-frame-pointer",
+    "-fconserve-stack",
+    "-static"
+  ],
+  "patches": {
+    "C4.patch": "e3ad15f877465134ed764708e7eccc6f64200fa463c69e71abf1811c218ab5f8",
+    "LDMIA.patch": "8013b70a65a06f8870f90886b1ef957a19a0cde21c16399ed2826c48d96c6470"
+  },
+  "sources": {
+    "build.py": "4e860b09d7834da9fa837907f881f4cc9d4c51f637d238586b7ae72ee137ecdd",
+    "ram.c": "0a53512bd4a09b4b3e60b40bb3cc002ceacc53d822dabfd46075b69d7ef3ae03",
+    "variants.h": "8d6fdad7452166e7e8a116a7d8aede33c1caa58065b6adecbd0db2f903223178"
+  }
+}

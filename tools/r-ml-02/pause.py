@@ -54,12 +54,12 @@ if __name__=="__main__":
     pins=(T/"small.sha256").read_text().splitlines()[-1].split()[0]
     base.setup=setup
     for panel in sys.argv[4:]:
-        check(panel in ("headroom","verify","confirm","peer","again","pace","native","small","compact","work","shift","dispatch"),"panel")
+        check(panel in ("headroom","verify","bounded","confirm","peer","again","pace","native","small","compact","work","shift","dispatch"),"panel")
         instrumented=panel in ("work","shift","dispatch")
         if instrumented:
             PINS.update({f:h for h,f in (s.split() for s in (T/("dispatch.sha256" if panel=="dispatch" else "worker.sha256")).read_text().splitlines())})
         expected=pins if panel in ("small","compact","peer","confirm") else PINS["arch/arm/boot/zImage"]
-        if panel in ("headroom","verify"):
+        if panel in ("headroom","verify","bounded"):
             expected=(T/"headroom.sha256").read_text().splitlines()[-1].split()[0]
         check(sha(p["kernel"])==expected,"image")
         sequence=[("LDMIA","start"),("LDMIA","return")]
