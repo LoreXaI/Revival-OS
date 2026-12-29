@@ -151,7 +151,8 @@ if __name__=="__main__":
         (folder/"report.json").write_text(render(report))
         (folder/"SHA256SUMS.txt").write_text("".join(
             f"{sha(f)}  {f.name}\n" for f in sorted(folder.glob("*.json"))))
-    check((folder/"SHA256SUMS.txt").read_text()=="".join(
+    inventory = "guest.sha256.txt" if (folder/"guest.sha256.txt").exists() else "SHA256SUMS.txt"
+    check((folder/inventory).read_text()=="".join(
         f"{sha(folder/name)}  {name}\n" for name in ("report.json","samples.json")), "hashes")
     data=json.loads((folder/"samples.json").read_text())
     out=reduce(data)
