@@ -64,3 +64,18 @@ class WitnessTest(unittest.TestCase):
             pair(1,4)
         sample=[dict(reads=4,merges=k,sectors=2048) for k in (10,15)]
         self.assertEqual(member(sample)['boundary_credit'],[2,0,3])
+
+
+class ArchiveTest(unittest.TestCase):
+    def test_setup(self):
+        from setup_io import report
+        data=report()
+        self.assertFalse(data['timing_eligible'])
+        self.assertEqual(data['nested_solo']['reads'],13921)
+        for tag in ('04','05'):
+            outer=data['setup_'+tag]
+            core=data['without_last_interval']
+            self.assertLess(outer['range_KiB'][0],core['range_KiB'][0])
+            self.assertGreater(outer['range_KiB'][1],core['range_KiB'][1])
+            self.assertLess(outer['reads'],core['reads'])
+            self.assertLess(outer['irq'],core['irq'])
