@@ -87,6 +87,19 @@ I 45 avvii ammessi comprendono otto confronti ordinati, un avvio RC01, le dodici
 * Una serie controlla scritture con fsync e annullamento a scrittore attivo. Un’altra verifica per ciascuna composizione un trasferimento SMB 3.1.1 cifrato e uno NFSv3 da 8 MiB ciascuno, su loopback con check attivo e confronto dei contenuti. In due prove NFS su quattro manca avanzamento visibile fra i bordi. Questi sono controlli di integrità. La prova fisica richiede il carico da RAM con due macchine distinte.
 * Il guest rifiuta il modulo mancante e poi carica con modprobe da un catalogo sintetico. Lo scambio di varianti con vermagic uguale va rifiutato per impronta. Il controllo dei simboli di md-mod sulla p1 reale resta distinto dal caricamento nel guest.
 
+
+## Perché il primo tentativo sulla 96 è escluso?
+
+**mixed96-01 · Check avviato e annullato prima di READY. Nessun GET.** Il primo bordo ha attestato la nota del modulo REF caricato e i membri a 24 e 22 °C. Al successivo è bastata una connessione NFS a vietare la prova. Il registro del PC ha identificato due riattivazioni dell’automount da parte di gvfsd-recent dopo 3,005 e 1,102 s. La seconda è stata rilevata localmente prima di interrogare il NAS. La pausa temporanea del solo servizio dei recenti, con ripresa autonoma verificata anche su guasti sintetici, ha permesso il riscontro a zero connessioni e 27 e 25 °C. Autofs conservato.
+
+Il custode ha ricevuto conferma di avvio in 4,381 s. Dopo altri 35,340 s la guardia ha fermato l’assestamento. La fase viene selezionata **prima** di eseguire il controllo, il veto è registrato **dopo** il ritorno. Il superamento apparente dei 35 s non costituisce una prova di READY. L’ultimo aggiornamento termico osservato precede il veto di 31,508 s e risulta ancora lo stesso nei due controlli successivi. La causa resta indeterminata fra proprietà, identità, calendario e protezioni. Non c’è base per attribuirla a temperatura, rinnovo o prestazioni del RAID.
+
+B ha attestato la cancellazione del solo check posseduto, 5,499 s fra richiesta e rilascio, due controlli idle, ritiro della RAM e ripresa del processo originale. Credenziale revocata. Il listener non è mai stato creato. A ha verificato i 19 file sigillati. Fra l’ultimo bordo inattivo precedente e il primo successivo risultano 22.453 letture dei membri e 22.442 IRQ storage. Ciascun membro conta 2.704.128 settori letti e quattro settori scritti in più, con contatori logici di md0 invariati. Il varco comprende avvio e annullamento, senza localizzazione delle scritture. Non stimare velocità a regime né raggruppamento EDMA da questi delta.
+
+La prova successiva richiede codici di veto disgiunti, senza cambiare condizioni, soglie o numero di letture, e nuova ammissione. Restano sospesi esposizione delle p1 sperimentali e aggiornamento di SIM-08.
+
+[Verifica del veto](https://github.com/LoreXaI/Revival-OS/blob/319cf6d/tools/raid1-opt-01/settling.py) · [veto.json](evidence/raid1-opt-01/v2/veto.json) · [admissions.json](evidence/raid1-opt-01/v2/admissions.json) · [manifest.json](evidence/raid1-opt-01/v2/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v2/SHA256SUMS.txt)
+
 ## Come si decide sul Kirkwood?
 
 Prima di qualunque cambio di p1, sulla 96 originale servono due ammissioni di quiete a distanza di almeno 300 s, temperature fresche, custodia autonoma del solo check dedicato e prova di avanzamento. Il primo confronto usa un GET Direct120 cifrato di 49 MiB da RAM, QD1, READ da 1 MiB. I GET isolati della sequenza 1/8/8/1 hanno dato a 1 MiB 12,35 e 10,72 MiB/s, massimi di 101,56 e 299,08 ms, zero e 260 ritrasmissioni. La previsione congiunta richiede **SMB sotto 10,72 e MD sotto 34,958 MiB/s durante i dati**. Intervalli che includono l’allestimento del listener non bastano. Conservare tempi del primo dato, pause interne, progressi dei membri, IRQ, arresto e drenaggio. Su 49 consegne il p99 per rango superiore coincide col massimo.

@@ -1,0 +1,52 @@
+{
+  "attachments": {
+    "admissions.json": "52d371a4f4b9375773a9beca43b9f515466085ea3f396f28b3f8eb8735a880fb",
+    "veto.json": "ba3d87842f6f1038e51f84d3167e41c049f21e06e52e34a5195f76ed736017d0"
+  },
+  "conditions": "TS-419P+, Linux 6.12.119 H3 e6f1dd08, p1 b4a5403a, RAID1 original 017fd7f2, GE0, native MD limits",
+  "limits": "Pre-READY veto. No SMB, no speed or service inference. Full manifest verification requires private archive. Two PC reconnects from local journal. Admission records are selected fields.",
+  "reproduce": [
+    "E=wiki/docs/testing/evidence/raid1-opt-01/v2",
+    "(cd \"$E\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B tools/raid1-opt-01/settling.py \"$E/veto.json\" | cmp - \"$E/veto.json\""
+  ],
+  "sources": {
+    "code": "319cf6da7dfab8a3d1466a534ecfd63678feaecc",
+    "files": [
+      {
+        "commit": "319cf6da7dfab8a3d1466a534ecfd63678feaecc",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      },
+      {
+        "commit": "319cf6da7dfab8a3d1466a534ecfd63678feaecc",
+        "path": "tools/raid1-opt-01/settling.py",
+        "sha256": "1a2696ac240dc8b498790538afe27d338793497600733ebda06144b4a0dfeb8b"
+      },
+      {
+        "commit": "319cf6da7dfab8a3d1466a534ecfd63678feaecc",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "319cf6da7dfab8a3d1466a534ecfd63678feaecc",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "319cf6da7dfab8a3d1466a534ecfd63678feaecc",
+        "path": "tools/raid1-opt-01/test_mixed.py",
+        "sha256": "4b813121cd641b61dde08581b5633f30dca49addc96d69fad80acc8728d39ce3"
+      }
+    ],
+    "inputs": {
+      "SHA256SUMS-gvfs": "49f28b698f38847e50924c1d62ae71eed5cd8531de8dfad989058b40292dc9cb",
+      "SHA256SUMS-offline": "069b7a904746067ee7594c1823216e2ff01baf673134e9034a43a0ca880abd2b",
+      "keyring-close-02.json": "70a7b879bd54c5038e443363efb2ad5c3e08fc51b7b86fb179f20b5fff8b192c",
+      "raid1-opt-01-mixed96-01/manifest.json": "10e57214ca73b4857538dc79537b7baef4cd6e7741989542f008e342c699b922"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v2"
+}
