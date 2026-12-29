@@ -88,6 +88,40 @@ I 45 avvii ammessi comprendono otto confronti ordinati, un avvio RC01, le dodici
 * Il guest rifiuta il modulo mancante e poi carica con modprobe da un catalogo sintetico. Lo scambio di varianti con vermagic uguale va rifiutato per impronta. Il controllo dei simboli di md-mod sulla p1 reale resta distinto dal caricamento nel guest.
 
 
+
+## Il risparmio di CPU migliora le pause del lettore?
+
+**Nel guest dipende dal ritmo della manutenzione.** La prima serie aveva sei aumenti del p95 su sei confronti con due soli riferimenti. Una nuova serie separa il confronto delle pagine dal regolatore. I due ordini usano REF, C4 e LDMIA nel guest strumentato, con 63,9375 MiB di RAID1 e 8 MiB del lettore in 64 richieste da 128 KiB. Ogni richiesta include la verifica. Il carico usa il volume sintetico. La prova SMB fisica da RAM resta distinta.
+
+### Quanto cambia con la sola sostituzione del confronto?
+
+Confronti **C4 contro REF alla stessa politica e allo stesso limite**, senza campionamento supplementare. Ogni coppia riporta andata e ritorno. I tick occupati comprendono entrambi i lavori fino al drenaggio. Il p95 è il quarto valore più alto fra 64. Il p99 coincide col massimo.
+
+| Regolazione nel guest | Tick occupati | Velocità MD | p95 originale | p95 dal lettore pronto |
+|---|---:|---:|---:|---:|
+| Nativa, limite alto | −51,4 / −47,9% | +104,5 / +90,9% | +24,3 / +0,5% | +27,0 / +5,4% |
+| Nativa, 16 MiB/s | −56,3 / −52,8% | −3,3 / −4,2% | +8,5 / −33,5% | +7,3 / −31,1% |
+| Frazionaria, 19,5 MiB/s | −68,9 / −80,8% | −0,3 / −0,7% | −26,4 / −59,2% | −29,3 / −59,0% |
+| Frazionaria, 78 MiB/s | −44,4 / −53,6% | −2,5 / +0,6% | −31,7 / −17,6% | −27,6 / −11,2% |
+
+Il primo intervallo senza anticipo né campionamento include l’avvio del check. La colonna finale lo fa iniziare quando il lettore è pronto. È una sensibilità retrospettiva. Sposta il secondo risultato libero oltre il 5% e **non cambia il criterio congelato**. Il controllo indipendente ha riletto le dieci console delle serie principale e delle soglie, verificando 120 fasi, 7.680 intervalli, settori, tick e tempi. I confronti interni al frazionario quantificano il contributo del modulo con quella politica. Confrontare direttamente frazionario a 19,5 e nativo a 16 cambia anche il regolatore. Il limite di 78 con C4 perde l’8,2 e il 7,2% di velocità rispetto al nativo libero REF, fuori tolleranza anche se migliora il lettore.
+
+A 19,5, LDMIA contro REF con la stessa politica riduce il p95 dal lettore pronto del 48,3 e 43,4% senza campionamento. Con soli 10–18 tick occupati nelle quattro misure C4 e LDMIA, un tick pesa dal 5,6 al 10%. Una graduatoria fra i due basata solo su questi tick sarebbe fragile.
+
+### Il rilevatore di contesa perde le richieste?
+
+Nella serie principale libera con campionamento, al termine del lettore REF ha completato 204 e 228 blocchi da 64 KiB, C4 448 e 474, LDMIA 420 e 484. La manutenzione accelera anche durante il servizio. La soglia quattro di `md_sync_may_continue` vale 512 settori per RAID1. Durante il lettore C4 entra nel controllo 131 e 141 volte contro 47 e 61 per REF. L’ipotesi di una perdita sistematica del controllo per effetto della sola ottimizzazione è indebolita. La misura istantanea di I/O pendente può mancare lavoro già concluso, che il codice verifica anche con il contatore dei settori.
+
+In una seconda matrice, solo nel guest, la soglia è 1, 2, 4 o 8. In corsa libera senza campionamento il lettore con C4 a soglia quattro richiede 203,1 e 197,4 ms. A due passa a 267,8 e 243,1 ms, a uno a 238,7 e 239,1 ms, a otto a 232,9 e 250,9 ms. Una riduzione del solo p95 in qualche cella non giustifica cambiare la soglia. Restano distinti il moltiplicatore del controllo, la barriera RAID1 e le code dei dischi.
+
+### Quanto pesa chi misura?
+
+Con lo stesso eseguibile, leggere lo stato a ogni richiesta oppure soltanto all’ultima modifica anche la schedulazione. Nei due ordini il p95 mediano di C4 passa da 6,32 a 4,23 e da 5,05 a 4,70 ms. Con REF passa da 5,14 a 4,27 e da 5,92 a 3,77 ms. Il secondo confronto senza osservazioni intermedie lascia C4 sopra REF. L’osservatore pesa, ma la spiegazione esclusiva non supera entrambi gli ordini.
+
+Due moduli di sola diagnosi contano 217 letture con barriera presente su 384 durante le sei fasi con check, zero ingressi nel ramo di attesa di `wait_read_barrier`. Restano possibili le attese del produttore MD. Separare le due direzioni evita di attribuire ogni pausa direttamente a una barriera del lettore.
+
+[Protocolli e riduttori](https://github.com/LoreXaI/Revival-OS/tree/745777e/tools/raid1-opt-01/guest/pacing) · [Controverifica](https://github.com/LoreXaI/Revival-OS/blob/745777e/tools/raid1-opt-01/paired.py) · [retro.json](evidence/raid1-opt-01/v4/retro.json) · [main.json](evidence/raid1-opt-01/v4/main.json) · [grid.json](evidence/raid1-opt-01/v4/grid.json) · [supplement.json](evidence/raid1-opt-01/v4/supplement.json) · [paired.json](evidence/raid1-opt-01/v4/paired.json) · [manifest.json](evidence/raid1-opt-01/v4/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v4/SHA256SUMS.txt)
+
 ## Perché il primo tentativo sulla 96 è escluso?
 
 **mixed96-01 · Check avviato e annullato prima di READY. Nessun GET.** Il primo bordo ha attestato la nota del modulo REF caricato e i membri a 24 e 22 °C. Al successivo è bastata una connessione NFS a vietare la prova. Il registro del PC ha identificato due riattivazioni dell’automount da parte di gvfsd-recent dopo 3,005 e 1,102 s. La seconda è stata rilevata localmente prima di interrogare il NAS. La pausa temporanea del solo servizio dei recenti, con ripresa autonoma verificata anche su guasti sintetici, ha permesso il riscontro a zero connessioni e 27 e 25 °C. Autofs conservato.
@@ -110,8 +144,10 @@ Da questo primo veto deriva la richiesta di codici di veto disgiunti, senza camb
 | GO e conferma | 48.154,928 → 48.159,313 | 4,385 s fino alla risposta |
 | READY | 48.200,159 | 40,846 s di assestamento dopo la conferma |
 | Veto e richiesta di annullamento | 48.211,738 → 48.211,739 | Seconda verifica della protezione fallita dopo 11,579 s da READY |
-| Controllo di ammissione del client | 48.212,15 → 48.212,66 | Inizia 412 ms dopo il veto, durante l’annullamento |
+| Controllo di ammissione del client | 48.212,15 → 48.212,66 | Scarto apparente di +412 ms rispetto al veto |
 | Rilascio | 48.218,578 | Annullamento del check posseduto verificato |
+
+Il custode usa CLOCK_MONOTONIC, il controllo del client usa l’uptime del NAS in centesimi di secondo, basato su CLOCK_BOOTTIME. Lo scarto fra i clock non è stato misurato simultaneamente. La collocazione del controllo durante l’annullamento è plausibile, senza certezza dell’ordine al millisecondo. Nel riduttore v3, `guard_to_edge_ms` è questa differenza grezza.
 
 Le due osservazioni di protezione riportano entrambe modalità normale, con identificativi diversi. Nel secondo riscontro concordano stato, storico e ricevuta. La generazione inizia dalla richiesta in [enqueue](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/storage-protection/generation.h#L99), con correzione monotona possibile. Il valore della seconda corrisponde a circa 48.211,526 s sulla scala di avvio. Usarlo come istante di pubblicazione anticiperebbe indebitamente la prova di completamento. Il dato termico risale ancora a 48.193 s. Anche [la verifica di capacità](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/storage-events/revival-storage-events#L15) può rivalutare dati in cache.
 

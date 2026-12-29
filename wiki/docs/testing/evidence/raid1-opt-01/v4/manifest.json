@@ -1,0 +1,169 @@
+{
+  "attachments": {
+    "grid.json": "b6809a07fd230ca5e9bfb53439260e0e70b5e56c6b6459bedcd43805f61cc933",
+    "main.json": "22dc24241662f7e945655e15017afa6e4395a2c4529ce65b230ef42bc969ef50",
+    "paired.json": "3e553e9cb03aca9ec0fad0e6ab28582af42f1c46ee9f42a5f4037480de328d7e",
+    "retro.json": "a9721d917222579baaa00ef0abda7f5f4682e0ade8a430930989a2f3aaf5da0c",
+    "supplement.json": "7dbe97749a0ed8007cd5bf672bde1c4030d5528accbe0a59e34f857df61c653c"
+  },
+  "conditions": "QEMU ARM926 UP synthetic RAID1 metadata 1.0, Linux 6.12.119 instrumented guest, 130944 logical sectors per check and 64 reads of 128 KiB",
+  "limits": "Public paired.json has the 64 intervals per phase. Regenerating from serial consoles requires P, the private pacing archive. The derivative alignment starts every interval series at reader readiness. Original thresholds apply to the unmodified metric. No Kirkwood timing or deployment.",
+  "reproduce": [
+    "E=wiki/docs/testing/evidence/raid1-opt-01/v4",
+    "(cd \"$E\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B tools/raid1-opt-01/paired.py \"$E/paired.json\" | cmp - \"$E/paired.json\"",
+    "cd tools/raid1-opt-01/guest/pacing",
+    "OPT_PACING=\"$P\" python3 -B -m unittest test_pacing",
+    "python3 -B reduce.py \"$P\" | cmp - \"$P/main.json\"",
+    "python3 -B grid.py \"$P\" | cmp - \"$P/grid.json\"",
+    "python3 -B supplement.py \"$P\" | cmp - \"$P/supplement.json\""
+  ],
+  "sources": {
+    "code": "745777e60f80972c8f55411da8c38b30cb37bf25",
+    "files": [
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/paired.py",
+        "sha256": "0d28173ff59286a6044616e937687c80274cc7adaf096d925d854a5386afe666"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/run.py",
+        "sha256": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/measure.c",
+        "sha256": "71610d4d9ecb4ffffeaa77a840808cfb083a30aa744b93871c8dceb27b30e5a4"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/modules.sha256",
+        "sha256": "7636c24d83af606ae40803623be905d796edc8c9aa1244328cce0a46b5432b7b"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/DEPTH.md",
+        "sha256": "40bcab27d03affe36a88a303d726ec4b94e6c1faa5daca5fef9c72a33b5e9be5"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/PHYSICAL.md",
+        "sha256": "4fbdb5a2275db3fd2043260cd3767531eb98e027c2b4679fee0b7a3d3a480e11"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/PLAN.md",
+        "sha256": "1f024f31b879f50e5f2c85573b56b02cf5816548b4b3b9f4d71d88947f52a007"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/SUPPLEMENT.md",
+        "sha256": "04d8f2cbe0988e61e9e943405d5436a0d8ab6ed302386c07c89b2ec772f601b9"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/barrier.py",
+        "sha256": "62fc0927b2a8051b4d82ecf81c391e1e8d9d23ab9b3db60c50e2d557ba7efd7d"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/build.sh",
+        "sha256": "00e2da9a37421871d4bdfea1ee7585bdc7317b3231ce07283cab6192c13ee39e"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/consumers.sh",
+        "sha256": "6c7c2f866eca53feeed5a484800f4a3c0a2a4dae5d942f6aafb33acf4207d6fb"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/control.py",
+        "sha256": "0face7328c34f8a37f4a8c35543af2cd3751654d90701769dc4b1f6e5d137676"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/depth.py",
+        "sha256": "0b35770df330b2b997a34584f28342bd74c7895fa3f7c7360974d4acff3ed65e"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/dual.c",
+        "sha256": "aa478aec3bb00506670323ad40892612cc385b68602cc75acd814ce818d69829"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/experiment.py",
+        "sha256": "6eef45ef0550584b23d144725d39a526d3c2eac4cd1fd9f40c07df3cae318dc5"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/extra.py",
+        "sha256": "343ded81177a0ff7be9ee0e2237cce95e16c044a18cc1b2a5bcfeac5e1f0e81c"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/grid.py",
+        "sha256": "8e094f4674c261908da82336331f980822868f0f7bef3b05e12852e65e197797"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/observer.py",
+        "sha256": "5c5fef7766474375db23129153f51278595bea7cb737bc40fdffd59e4839d80f"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/phases.sh",
+        "sha256": "c13c375da96050aa42dbb3f9bf0bc7fbdd2c4c91f7e325e17706fbaee7cb1b86"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/probes.sh",
+        "sha256": "b89c2f4f57eb5dc0f8648d9937f2ba62a72cd895dff41e1318c6596dcd04e1f0"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/probes.sha256",
+        "sha256": "d01a4e219463aad34289354d626c00e52dd44bc7e533262d1fc59bac777f39d3"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/reduce.py",
+        "sha256": "81120663884dec91460c99be5656c4b02ba32c29880772692be33b1b5d0e3ddb"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/retro.py",
+        "sha256": "27883eaa27cf78be9085eadfcba857b141d92052a10d2804e9066232639d4c97"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/supplement.py",
+        "sha256": "de407a935aec3a60afefa96b078401a94fe8fe7694ea0fb0d39baec8a7d440ae"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/test_pacing.py",
+        "sha256": "be6df4957edc053f29462d8a876d536400e399e455165ca751decb6678bd1ceb"
+      },
+      {
+        "commit": "745777e60f80972c8f55411da8c38b30cb37bf25",
+        "path": "tools/raid1-opt-01/guest/pacing/timeline.c",
+        "sha256": "f16f1c505ee87358a358caac6770fa76343e7d78cf37452006786484074df2aa"
+      }
+    ],
+    "inputs": {
+      "grid.json": "40bcab27d03affe36a88a303d726ec4b94e6c1faa5daca5fef9c72a33b5e9be5",
+      "main.json": "1f024f31b879f50e5f2c85573b56b02cf5816548b4b3b9f4d71d88947f52a007",
+      "supplement.json": "04d8f2cbe0988e61e9e943405d5436a0d8ab6ed302386c07c89b2ec772f601b9"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B sectors, 100 Hz CPU ticks, ns unless suffixed, 64 KiB MD blocks, limits in KiB/s, relative differences in percent",
+  "version": "v4"
+}
