@@ -49,6 +49,10 @@ def panels(boots,partial=False):
             hist={v:sum((x&31)==v for x in states) for v in sorted(set(x&31 for x in states))}
             fixed={LABEL.get(m,str(m)):sum(n for v,n in hist.items() if m>>v&1) for m in learn.rules()}
             rows.append(dict(row,order=order,fold=fold,boot=boot["name"],hist=hist,fixed=fixed))
+    for fold in FOLDS.values():
+        members={x["boot"] for x in rows if x["fold"]==fold}
+        workers={b["start"]["kit"]["worker"] for b in boots if b["name"] in members}
+        check(len(workers)<=1,"worker identity")
     if not partial:
         for fold in FOLDS.values():
             check({x["order"] for x in rows if x["fold"]==fold}=={"start","return"},fold)
@@ -67,7 +71,10 @@ def contrast(a,b):
     ok=(metrics["service"]>=5 or metrics["p95"]<=-5) and all(
         v<=(10 if key.endswith("max") else 5) for key,v in metrics.items() if key!="service")
     divergent=any((a["mask"]^b["mask"])>>x&1 for x in a["hist"].keys()|b["hist"].keys())
-    return dict(pct={k:round(v,3) for k,v in metrics.items()},passes=ok and divergent,different_on_support=divergent)
+    first=delta(a["actors"][0]["ms"],b["actors"][0]["ms"])
+    return dict(pct={k:round(v,3) for k,v in metrics.items()},passes=ok and divergent,
+                first_ms_pct=round(first,3),both_jobs_ok=ok and first<=5,
+                different_on_support=divergent)
 
 
 def score(boots):

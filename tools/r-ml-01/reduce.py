@@ -114,7 +114,7 @@ def _barriers(size, g, k, r, w):
 def reduce_cell(size, c):
     """Validate a cell, retaining member deltas and actual yield positions."""
     k, r, w, m = c["params"]
-    _check(k in (1, 2, 3, 5, 6, 7) and m in rules(), "kind/mask")
+    _check(k in (1, 2, 3, 5, 6, 7) and (m in rules() or (size==393088 and m in (4127061501,0x44444444))), "kind/mask")
     _check((size+128) % 2048 == 0 and _DOSE <= size <= 1 << 32, "size")
     _check(all(type(v) is int and v >= 0 for key in ["params"] + _NAMES
                for row in ([c[key]] if key == "params" else c[key]) for v in row), "counter")

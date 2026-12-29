@@ -23,6 +23,7 @@ def collect(path):
 
 def report(boots):
     out=[]
+    check(len(boots)==2 and {b["start"]["mode"] for b in boots}=={"start","return"} and all(b["size"]==130944 and b["start"]["tag"]=="C4" for b in boots),"trace sessions")
     for b in boots:
         expected=matrix("trace",64)
         if b["start"]["mode"]=="return":
@@ -31,8 +32,8 @@ def report(boots):
         for c in b["cells"]:
             x=reduce_cell(b["size"],c)
             x["order"]=b["start"]["mode"]
-            origin,n,_,_,drains,_=c["OBS"]
-            check(c["EVENTS"][0]<=16384 and n==1023 and drains==x["drains"],"probe loss")
+            origin,n,done,waits,drains,rejected=c["OBS"]
+            check(c["EVENTS"][0]<=16384 and n==done==1023 and not waits and not rejected and drains==x["drains"],"probe loss")
             times=[]
             events=c["events"]
             job_ends=[list(accumulate(j[3:],initial=j[2]-sum(j[3:]))) for j in c["JOB"]]

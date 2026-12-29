@@ -60,6 +60,7 @@ def matrix(fold,size,winner=None):
         "train": (64,[(2,20,32),(3,20,32)]),
         "select": (128,[(2,40,52),(6,40,88)]),
         "test": (512,[(2,460,52),(3,460,472),(3,460,52),(3,40,52),(3,40,472),(5,40,472),(7,40,52),(3,444,52),(1,40,52)]),
+        "creative": (192,[(2,140,152),(3,140,152),(5,140,152),(3,40,52)]),
         "trace": (64,[(3,20,32),(5,20,32)]),
         "ref": (64,[(2,20,32),(3,20,32)]),
     }
@@ -71,6 +72,7 @@ def matrix(fold,size,winner=None):
         if winner not in rules() or winner in MANUAL: raise ValueError("winner")
         masks=(*MANUAL,winner)
     if fold=="ref": masks=[0]
+    if fold=="creative": masks=[0,MANUAL[1],0x55555555,4127061501,0x44444444]
     return [(kind,r,w,m) for kind,r,w in cases for m in masks]
 
 if __name__=="__main__":
