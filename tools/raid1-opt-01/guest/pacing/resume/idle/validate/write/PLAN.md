@@ -1,0 +1,1 @@
+Prima dei lanci. Se la causa è nel buffered ci aspettiamo assenza di malus con O_DIRECT a parità di sincronizzazione. Se basta restringere R ai drenaggi con letture pendenti o avanzate dal precedente drenaggio, recuperare banda con scrittore senza perdere oltre 5% rispetto a R sui due lettori, due ordini. Dosi uguali e fsync finale obbligatorio. Esplorativo.
