@@ -1,5 +1,7 @@
 # Collaudi
 
+[OPT-01 C · Selezione offline su LDMIA-U](opt-01-c.md)
+
 [RAID1 LDMIA-U nella 1.91](raid1-191.md) · [Modifiche rispetto alla 1.90](../changelog.md)
 
 [Dashboard 1.91 · integrazione e limiti delle prove LED](console-191.md)

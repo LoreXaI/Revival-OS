@@ -1,0 +1,48 @@
+{
+  "attachments": {
+    "misure.json": "f2203ca8615327c703c00f05d11b6bf6f741a0c8dec325482eb921157f6984df"
+  },
+  "conditions": "ARM926 QEMU, guest 256 MiB, Linux 6.12.119 LDMIA-U, base a8ee03e. DOM da MEM-04C.",
+  "limits": "Un avvio SMB con AF_ALG software. Prime due finestre con scritture MD. Nessuna prova fisica del pacchetto.",
+  "reproduce": "python3 -B tools/opt-01/c/replay.py",
+  "sources": [
+    {
+      "commit": "ceb64839bbca827620b6d11ceb275f6af2781c30",
+      "path": "tools/opt-01/c/SHA256SUMS",
+      "sha256": "bc1351ddd43fcd7c0063b598848e495dacdd38cdcbf62a5c4f4b0eb8cd1d888b"
+    },
+    {
+      "commit": "ceb64839bbca827620b6d11ceb275f6af2781c30",
+      "path": "tools/opt-01/c/replay.py",
+      "sha256": "6748676196c19b1d8cb4c363b3c2f01a1c0afd4e75ff890cae699c29b9741237"
+    },
+    {
+      "commit": "ceb64839bbca827620b6d11ceb275f6af2781c30",
+      "path": "tools/opt-01/c/context.json",
+      "sha256": "3a1dbb7dbbc06ad0c6aa16254b6ed4e82de648ceb924d4a881890ae5f6a3cf9d"
+    },
+    {
+      "commit": "ceb64839bbca827620b6d11ceb275f6af2781c30",
+      "path": "tools/opt-01/c/smb/report.json",
+      "sha256": "a633d0dce068afd9d391c63de0ae6470fc982d01da48aed90d988c8d507ed5d8"
+    },
+    {
+      "commit": "ceb64839bbca827620b6d11ceb275f6af2781c30",
+      "path": "tools/opt-01/c/raid/report.json",
+      "sha256": "a1b8e2ac6f1019d8695d51aa98abdeff561b73387cffc56e77f7b71d3aae90ed"
+    },
+    {
+      "commit": "ceb64839bbca827620b6d11ceb275f6af2781c30",
+      "path": "tools/opt-01/c/media/summary.json",
+      "sha256": "7ee47a36915d7b5cfc8c5965ebafd6a94b8e751ecba6747d9a7c92c6fbcafdea"
+    },
+    {
+      "commit": "ceb64839bbca827620b6d11ceb275f6af2781c30",
+      "path": "tools/opt-01/c/s1/dataset.json",
+      "sha256": "49b0851c5fbc0ea04052cf8edf78d8796d3d8ed6256f4e77438db89c9cdaf674"
+    }
+  ],
+  "topic": "OPT-01 C",
+  "units": "SMB MiB/s, ms, tick da 10 ms, settori da 512 B. RAID in ms/MiB e chiamate per 128 MiB. DOM in percentuale.",
+  "version": "v1"
+}
