@@ -1,0 +1,78 @@
+{
+  "attachments": {
+    "observed.json": "6bf8bc0f3dfabb3f8fc6e200fe9fa00bfb135884e6fc8ab2a5d783e245e7a392",
+    "setup.json": "a52580d3114320f7965ac666447a9e9b0e6da0213cf5f0d6cc3cbd458607510e"
+  },
+  "conditions": "TS-419P+, Linux 6.12.119 H3 e6f1dd08, p1 b4a5403a, RAID1 original 017fd7f2, GE0, native MD limits",
+  "limits": "Complete GET and separate return. Outer postflight rejected, descriptive only. PC intervals in ns, application_ns from first reader, pc_ns from begin, worker_ticks at 100 Hz, setup and enclosing counters include competing work. Full collection requires private manifests and the synthetic file.",
+  "reproduce": [
+    "E=wiki/docs/testing/evidence/raid1-opt-01/v9",
+    "(cd \"$E\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B tools/raid1-opt-01/observed.py \"$E/observed.json\" | cmp - \"$E/observed.json\"",
+    "python3 -B tools/raid1-opt-01/setup_cost.py \"$E/setup.json\" | cmp - \"$E/setup.json\""
+  ],
+  "sources": {
+    "code": "ed1790782ead6e85da4ac72909176eb254b841d6",
+    "files": [
+      {
+        "commit": "ed1790782ead6e85da4ac72909176eb254b841d6",
+        "path": "tools/raid1-opt-01/observed.py",
+        "sha256": "96c103d90fb5f4f9314ed216c99426c585313ae3f99012c87c81b84af826695f"
+      },
+      {
+        "commit": "ed1790782ead6e85da4ac72909176eb254b841d6",
+        "path": "tools/raid1-opt-01/setup_cost.py",
+        "sha256": "64905617d5aac975ecfca32d8352438e53fede2e13c502899dd392d0ef9ef9b3"
+      },
+      {
+        "commit": "ed1790782ead6e85da4ac72909176eb254b841d6",
+        "path": "tools/raid1-opt-01/prefix.py",
+        "sha256": "07f31d3d09509ce6eb611d30850a94f6df8fae834001fee08fb6d64dfd26eac6"
+      },
+      {
+        "commit": "ed1790782ead6e85da4ac72909176eb254b841d6",
+        "path": "tools/raid1-opt-01/owned.py",
+        "sha256": "70240d86fb7fa7eef3637612c31f44a443317e2cd5acefd1a6450b5ba9dba990"
+      },
+      {
+        "commit": "ed1790782ead6e85da4ac72909176eb254b841d6",
+        "path": "tools/raid1-opt-01/settling.py",
+        "sha256": "1a2696ac240dc8b498790538afe27d338793497600733ebda06144b4a0dfeb8b"
+      },
+      {
+        "commit": "ed1790782ead6e85da4ac72909176eb254b841d6",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "ed1790782ead6e85da4ac72909176eb254b841d6",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "ed1790782ead6e85da4ac72909176eb254b841d6",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      }
+    ],
+    "inputs": {
+      "metadata": "6edd13b06e260c69fbfd4839c4bad13a04d41d05b7067ac5591d6aab2e69e75f",
+      "plans": "c0095f67a542f7cdfdb50104397dd455e162fd26c985505d360660ddf102ae2b",
+      "private_parent_child_payloadproof_closure": [
+        "00346c10f3c41647dfe787944248f16212183a117c519934b38cf687bc499b54",
+        "ec05aa07c26317971811f13f430781e55207cf964f526363ed09a27f549b5c30",
+        "9cd9cb7cddcfe31291ee2bfa9fa510e5454f8e98041e59d975e09fe72d1943a1",
+        "e87d11029413dea992fe881f37304642287125f2d6c7bf4f91e43dd345924d12"
+      ],
+      "profile": {
+        "app-budget96.py": "e5be0c8ba5a6c81dc2166ec1ea0f6f3ab75ab31dda48f5a522a036c8c76d4b7d",
+        "diag-turn96-v5.py": "a4d4d28654bf89428bd879ce7307e53b313392b3230a97c09291ff0f275b8923",
+        "runtime-contract-review/observer05.py": "8ea048e912b33e75e3af529a6089b7683192a7ad19bd09d4b0c246e083b4e8b3"
+      },
+      "survey": "9170ce395532587a968c67c75cc0d0502267908ce2a69ea2ff408876c5a2d4ac"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v9"
+}

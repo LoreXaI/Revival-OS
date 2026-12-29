@@ -1,6 +1,6 @@
 # Quale confronto delle pagine conviene a RAID1?
 
-**RAID1-OPT-01 · TS-419P+ · Linux 6.12.119 · candidata sperimentale 96.** Entrambe le varianti sono costruibili come singolo modulo. C4 resta la prima finalista portabile. Per scegliere serve la misura globale sul Kirkwood dopo il confronto originale con SMB simultaneo. Nessuna modifica alla candidata, al regolatore MD o alla stabile.
+**RAID1-OPT-01 · TS-419P+ · Linux 6.12.119 · candidata sperimentale 96.** Entrambe le varianti sono costruibili come singolo modulo. C4 resta la prima finalista portabile. La 96 ha completato il GET simultaneo con integrità verificata e rientro separato. Per scegliere serve una comparativa globale ammessa sul Kirkwood. Nessuna modifica alla candidata, al regolatore MD o alla stabile.
 
 [Prove di partenza sulla 96](p4.md) · [Metodo 1.1 e priorità](https://github.com/LoreXaI/Revival-OS/blob/9b23c44/wiki/docs/testing/opportunita.md) · [Protocollo congelato](https://github.com/LoreXaI/Revival-OS/blob/05935c9/tools/raid1-opt-01/PLAN.md) · [Sorgenti e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/30f71ab/tools/raid1-opt-01)
 
@@ -192,6 +192,32 @@ Il successivo veto `owned storage-gate-bits` segue il primo arresto di 15,804 s.
 L’annullamento del check è verificato e le due letture finali danno RAID inattivo. Il listener è terminato alla chiusura del canale, ma la verifica contestuale è scaduta. **Un riscontro passivo separato** ha confermato stesso avvio e modulo, due membri presenti, nessun errore, nessuna connessione o ascolto sulla porta di prova e assenza delle sei aree temporanee. Questo chiude il rientro e lascia esclusa la misura.
 
 [Riduttore](https://github.com/LoreXaI/Revival-OS/blob/f9ad356/tools/raid1-opt-01/prefix.py) · [prefix.json](evidence/raid1-opt-01/v7/prefix.json) · [manifest.json](evidence/raid1-opt-01/v7/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v7/SHA256SUMS.txt)
+
+
+## Quanto avanza il RAID durante il GET della 96?
+
+**mixed96-05 · Trasferimento completo e integro. La velocità RAID nei soli 7,708 s del GET rimane indeterminata.** Il PC ha ricevuto 49 MiB a **6,357 MiB/s**, sotto entrambi i riferimenti isolati a 1 MiB (12,35 e 10,72). Il controllo finale esterno è fallito dopo il trasferimento. La misura resta descrittiva e non entra nella selezione delle patch.
+
+| Intervallo sul TS-419P+ | Durata | Lavoro MD | Velocità MD | CPU occupata |
+|---|---:|---:|---:|---:|
+| Check isolato PHY-01, solo-03 | 47,87 s | 1.722,19 MiB | 35,98 MiB/s | 100% |
+| Preparazione prima del GET, mixed96-04 | 45,70–45,82 s | 1.002,44 MiB | 21,88–21,94 MiB/s | 100% |
+| Preparazione prima del GET, mixed96-05 | 49,56–49,69 s | 1.045,31 MiB | 21,04–21,09 MiB/s | 100% |
+| Intervallo che comprende i dati, mixed96-05 | 22,30–22,42 s | 493,75 MiB | 22,02–22,14 MiB/s | 100% |
+
+Il check rallenta già nella preparazione. Il tratto del quarto tentativo ricade nella regione logica del check isolato, su un’esposizione diversa. Il tempo utente passa dal 6,92% al 28,87% e le letture complessive dei membri per MiB logico da 16,84 a 9,12. Includere il costo della strumentazione, dell’avvio dei servizi e dei controlli rende impropria l’attribuzione del delta al solo SMB. Nel quinto tentativo i due membri completano 2.721 letture ciascuno nella finestra che racchiude i dati, con 5.442 IRQ storage aggregati, zero scritture e zero iowait. Le letture dei membri si sovrappongono. La finestra comprende anche i controlli circostanti. La previsione congiunta su SMB e MD resta aperta.
+
+Il GET da RAM ha completato 49 READ cifrate da 1 MiB, SMB 3.1.1 QD1. Il primo dato arriva dopo 153,44 ms. Sui 48 intervalli interni la mediana è 147,21 ms, il p95 262,02 ms e il massimo 294,34 ms. Nessuna pausa da 500 ms e nessuna ritrasmissione sul socket osservato. Le ultime quattro consegne superano 200 ms. Con massimi locali stretti e senza estremi rimane la READ 48. A 150 ms compaiono 14, 16, 18, 21, 23, 29, 37 e 48. Solo due distanze consecutive rientrano fra 0,90 e 1,10 s. Manca la sequenza richiesta di quattro picchi della prova prospettica. Un singolo GET non esclude il meccanismo SIM-08. Il worker Samba accumula 2.020 ms CPU nella parentesi leggermente più larga.
+
+### Come sono stati separati i limiti del banco?
+
+Un’unica lettura diretta di 4 KiB di metadati con dischi già in rotazione ha prodotto otto settori letti e zero scritti. Il successivo campionamento ordinario ha fornito attributi nuovi a 29 e 27 °C. Restano le due ammissioni distanziate di almeno 300 s. È stata rimossa l’attesa supplementare dopo la chiusura dell’esperimento precedente.
+
+Il limite del lavoro applicativo, misurato dal primo osservatore, passa da 17,5 a 42 s, quello del supervisore da 25 a 50 s e quello dei lettori da 30 a 55 s. Restano 20 s per il GET, 90 per il listener e 210 per la custodia MD, con riserve di 10 e 30 s. Il GET va da +17,105 a +24,813 s e il trasporto termina a +35,521 s. Entrambi i controlli successivi alla consegna passano, con 10 campioni salute e 36 IRQ. L’impronta del file riletto è `aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62`.
+
+**Limite del rientro.** Il processo del listener termina normalmente. La verifica della rimozione via trasporto scade. Nel controllo esterno F0 la lettura PIC in cache è `unknown`, mentre il sensore termico risulta valido e la protezione corrente normale. La causa del timeout non è isolata. La custodia annulla il proprio check, conferma il rilascio e osserva due intervalli inattivi. Il riscontro indipendente verifica stesso avvio, RAID sano, porta libera e sei aree assenti. Fra il campione successivo ai dati e l’inattività risultano quattro settori scritti per membro senza incremento sul volume logico, origine ignota. Il rientro accertato separatamente non cambia i due esiti negativi di ammissione del turno.
+
+[Riduttore GET](https://github.com/LoreXaI/Revival-OS/blob/ed17907/tools/raid1-opt-01/observed.py) · [Confronto della preparazione](https://github.com/LoreXaI/Revival-OS/blob/ed17907/tools/raid1-opt-01/setup_cost.py) · [observed.json](evidence/raid1-opt-01/v9/observed.json) · [setup.json](evidence/raid1-opt-01/v9/setup.json) · [manifest.json](evidence/raid1-opt-01/v9/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v9/SHA256SUMS.txt)
 
 ## Come si decide sul Kirkwood?
 
