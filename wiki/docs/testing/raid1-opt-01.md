@@ -172,6 +172,27 @@ La prima ricevuta attesta l’interruzione. Il riscontro passivo e il rilascio s
 
 [Riduttore e verifica del rientro](https://github.com/LoreXaI/Revival-OS/blob/d10183b/tools/raid1-opt-01/admission.py) · [prearm.json](evidence/raid1-opt-01/v5/prearm.json) · [manifest.json](evidence/raid1-opt-01/v5/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v5/SHA256SUMS.txt)
 
+
+## Perché il quarto GET si è fermato dopo 12 MiB?
+
+**mixed96-04 · La finestra del banco ha lasciato al GET 1,708 s.** Sulla 96 originale la custodia ha raggiunto READY e Samba ha avviato il trasferimento. Il limite di 17,5 s preso dalla prova isolata comprendeva anche la preparazione con le sonde già attive. Il primo tentativo di ammissione di questo turno era stato escluso per attributi vecchi di circa 738 s. Al successivo i due campioni avevano circa 59 s e indicavano 29 e 27 °C.
+
+| Punto osservato | Secondi dal primo lettore di controllo sul PC |
+|---|---:|
+| Inizio del GET, dopo 4,854 s impiegati dal solo ultimo controllo sul check | 15,792 |
+| Dodicesima consegna da 1 MiB | 17,476 |
+| Invio della tredicesima richiesta | 17,476 |
+| Primo arresto dei lettori | 17,502 |
+| Ricezione del veto della custodia MD | 33,306 |
+
+Le due scadenze si distinguono sullo stesso clock monotono. La tredicesima richiesta è rimasta senza esito registrato. Mancano fine, impronta integrale e verifica conclusiva del servizio. **Nessuna stima di banda o di periodicità** da questa frazione. La prossima finestra deve coprire preparazione, tutti i dati e controlli conclusivi, comprese le scadenze interne dei lettori. Le previsioni sul lavoro utile restano invariate.
+
+Il successivo veto `owned storage-gate-bits` segue il primo arresto di 15,804 s. Le tre revisioni conservate sono normali con cinque bit a zero. La seconda è stata accodata circa 74 ms prima del veto sul tempo del NAS. Lo stato della coda esattamente a quell’istante resta ignoto. Il controllo finale non ha confermato una coda quieta. Il rinnovo degli attributi da 49.819 a 50.050 s è un altro possibile fattore di disturbo.
+
+L’annullamento del check è verificato e le due letture finali danno RAID inattivo. Il listener è terminato alla chiusura del canale, ma la verifica contestuale è scaduta. **Un riscontro passivo separato** ha confermato stesso avvio e modulo, due membri presenti, nessun errore, nessuna connessione o ascolto sulla porta di prova e assenza delle sei aree temporanee. Questo chiude il rientro e lascia esclusa la misura.
+
+[Riduttore](https://github.com/LoreXaI/Revival-OS/blob/f9ad356/tools/raid1-opt-01/prefix.py) · [prefix.json](evidence/raid1-opt-01/v7/prefix.json) · [manifest.json](evidence/raid1-opt-01/v7/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v7/SHA256SUMS.txt)
+
 ## Come si decide sul Kirkwood?
 
 Prima di qualunque cambio di p1, sulla 96 originale servono due ammissioni di quiete a distanza di almeno 300 s, temperature fresche, custodia autonoma del solo check dedicato e prova di avanzamento. Il primo confronto usa un GET Direct120 cifrato di 49 MiB da RAM, QD1, READ da 1 MiB. I GET isolati della sequenza 1/8/8/1 hanno dato a 1 MiB 12,35 e 10,72 MiB/s, massimi di 101,56 e 299,08 ms, zero e 260 ritrasmissioni. La previsione congiunta richiede **SMB sotto 10,72 e MD sotto 34,958 MiB/s durante i dati**. Intervalli che includono l’allestimento del listener non bastano. Conservare tempi del primo dato, pause interne, progressi dei membri, IRQ, arresto e drenaggio. Su 49 consegne il p99 per rango superiore coincide col massimo.

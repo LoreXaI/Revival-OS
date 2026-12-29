@@ -1,0 +1,59 @@
+{
+  "attachments": {
+    "prefix.json": "b44fb40663477e7d1b16b6189936959196c4fd4966e51ae682c7e94631040e3f"
+  },
+  "conditions": "TS-419P+, Linux 6.12.119 H3 e6f1dd08, p1 b4a5403a, RAID1 original 017fd7f2, GE0, native MD limits",
+  "limits": "Prefix only. No digest or timing qualification. Trace columns event, host end ns relative to first reader, seq, offset, length, result, file bytes, status. Events are name, relative host ns and native ms. History generations are enqueue times in ns. Full collector needs private archive.",
+  "reproduce": [
+    "E=wiki/docs/testing/evidence/raid1-opt-01/v7",
+    "(cd \"$E\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B tools/raid1-opt-01/prefix.py \"$E/prefix.json\" | cmp - \"$E/prefix.json\""
+  ],
+  "sources": {
+    "code": "f9ad3562c16825f671f1dd7bb7a96560c9a1f4b9",
+    "files": [
+      {
+        "commit": "f9ad3562c16825f671f1dd7bb7a96560c9a1f4b9",
+        "path": "tools/raid1-opt-01/prefix.py",
+        "sha256": "07f31d3d09509ce6eb611d30850a94f6df8fae834001fee08fb6d64dfd26eac6"
+      },
+      {
+        "commit": "f9ad3562c16825f671f1dd7bb7a96560c9a1f4b9",
+        "path": "tools/raid1-opt-01/owned.py",
+        "sha256": "70240d86fb7fa7eef3637612c31f44a443317e2cd5acefd1a6450b5ba9dba990"
+      },
+      {
+        "commit": "f9ad3562c16825f671f1dd7bb7a96560c9a1f4b9",
+        "path": "tools/raid1-opt-01/settling.py",
+        "sha256": "1a2696ac240dc8b498790538afe27d338793497600733ebda06144b4a0dfeb8b"
+      },
+      {
+        "commit": "f9ad3562c16825f671f1dd7bb7a96560c9a1f4b9",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "f9ad3562c16825f671f1dd7bb7a96560c9a1f4b9",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "f9ad3562c16825f671f1dd7bb7a96560c9a1f4b9",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      }
+    ],
+    "inputs": {
+      "guard_kit": "58ac18fb3484d25419425079f0be1073d04ca432744ee32a5f98040d80b95a37",
+      "private_parent_child_closure": [
+        "293c5add68d5ee6d391429b166891ebc99a198277719dfcf918bf05e2a0cc539",
+        "eaec20ba10449c2421271cdc300869794841c0abdd42bc1a3b486f5e354dc28d",
+        "947c3e1945a13b5e632aa5123e41238db93cae5ea3eccc7a3a50049062de2a69"
+      ],
+      "survey": "caada1bbfe5f56f328a7b13781f19bf71b995a68bcbf77af8bdfa59b7e1a2efa"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v7"
+}
