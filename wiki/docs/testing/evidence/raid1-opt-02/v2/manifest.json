@@ -1,0 +1,22 @@
+{
+  "attachments": {
+    "guest.sha256.txt": "42969374581360cb8d26f6036ec1970693d2385fcc1f2b77b3bd820f61c94c3a",
+    "precedents.json": "3b35661fbc5af76ed0a548f5a679a4db1534b4e85a7f502784e6f2c030aaffd2",
+    "ref-solo-01.json": "b28058bb8c7674e9f5d09926d101e22d121649e52ce29b2a56dd060be7f44989",
+    "report.json": "c94c4e0033e78993e8ddb81beb5f68f34a566f21a4814e6a8b4465c1323f1ca3",
+    "retro.json": "37700967feb6ef42ae3ce86f6b99523f53dc5d356a094483a3742e5f7e31a820",
+    "samples.json": "39e1ce85f39181eec455f1fe7bf653476a481a0dea69a220cca733dea01f73cb",
+    "usb-check.json": "875d2e8a09c95c3b3910492f6f60ac86bfe234092bc46f6b544bb559ad37dd99"
+  },
+  "code": "0a4b0b603f1965455cb0bff4dfc433c95b346b6a",
+  "reproduce": "python3 -B tools/raid1-opt-02/guest/report.py wiki/docs/testing/evidence/raid1-opt-02/v2",
+  "sources": [
+    "python3 -B tools/raid1-opt-02/guest/report.py wiki/docs/testing/evidence/raid1-opt-02/v2",
+    "REF solo 65b038bd2f037fde90a68de9929a07bfb4616ac15b505e904ad6bd29fb26dcfe, plateau.py ARCHIVE PIN REF",
+    "Excluded REF mixed parent 31ac371118a6face83f57564a7178e513d63d00d5461c40e5211c6e6ab4c2024 child 6089d01cf15a26dfb1c3ce9cde52576d8fe5236d65a85001c321e7656228f6a9. Private copy of 61 originals d2cff2251729f0690f9a3e9a724086ffeaf9f7dc85a577d262cf06c5088873df. retrospective.py ARCHIVE --payload PAYLOAD requires private receipts.",
+    "python3 -B tools/raid1-opt-02/precedents.py LAB_RESULTS. Requires the 23 private source archives pinned in the reducer.",
+    "python3 -B tools/raid1-opt-02/root/audit_writer.py LAB_RESULTS/raid1-opt-02/root. Private inputs ce17c2211945a231ad3d8f1cfc84076d496042e9c94ae85b1628ff6ea74840a4."
+  ],
+  "topic": "raid1-opt-02",
+  "version": "v2"
+}

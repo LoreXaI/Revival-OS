@@ -1,0 +1,3951 @@
+{
+  "audit": {
+    "available_KiB": {
+      "after": 208896,
+      "before": 220348,
+      "during": 70736
+    },
+    "cycles": {
+      "after": {
+        "attempts": 64,
+        "built": 64,
+        "closed": 1,
+        "cycle": 15,
+        "destroyed": 64,
+        "fast": 1023,
+        "fault": 0,
+        "floor": 33,
+        "got": 0,
+        "initial": 64,
+        "pages": 4096,
+        "private": 1,
+        "put": 4096,
+        "refbad": 0,
+        "returned": 1023,
+        "taken": 1023
+      },
+      "load": {
+        "attempts": 64,
+        "built": 64,
+        "closed": 1,
+        "cycle": 11,
+        "destroyed": 64,
+        "fast": 1023,
+        "fault": 0,
+        "floor": 33,
+        "got": 0,
+        "initial": 64,
+        "pages": 4096,
+        "private": 1,
+        "put": 4096,
+        "refbad": 0,
+        "returned": 1023,
+        "taken": 1023
+      },
+      "normal": {
+        "attempts": 64,
+        "built": 64,
+        "closed": 1,
+        "cycle": 10,
+        "destroyed": 64,
+        "fast": 1023,
+        "fault": 0,
+        "floor": 33,
+        "got": 0,
+        "initial": 64,
+        "pages": 4096,
+        "private": 1,
+        "put": 4096,
+        "refbad": 0,
+        "returned": 1023,
+        "taken": 1023
+      },
+      "partial": {
+        "attempts": 64,
+        "built": 63,
+        "closed": 1,
+        "cycle": 13,
+        "destroyed": 63,
+        "fast": 996,
+        "fault": 1,
+        "floor": 32,
+        "got": 0,
+        "initial": 36,
+        "pages": 4037,
+        "private": 1,
+        "put": 4037,
+        "refbad": 0,
+        "returned": 1023,
+        "taken": 1023
+      },
+      "refuse": {
+        "attempts": 1055,
+        "built": 1055,
+        "closed": 1,
+        "cycle": 12,
+        "destroyed": 1055,
+        "fast": 0,
+        "fault": 1,
+        "floor": 4294967295,
+        "got": 0,
+        "initial": 32,
+        "pages": 67520,
+        "private": 1,
+        "put": 67520,
+        "refbad": 0,
+        "returned": 1023,
+        "taken": 1023
+      },
+      "repair": {
+        "attempts": 1055,
+        "built": 1055,
+        "closed": 1,
+        "cycle": 14,
+        "destroyed": 1055,
+        "fast": 0,
+        "fault": 0,
+        "floor": 4294967295,
+        "got": 0,
+        "initial": 32,
+        "pages": 67520,
+        "private": 1,
+        "put": 67520,
+        "refbad": 0,
+        "returned": 1023,
+        "taken": 1023
+      },
+      "repeat": {
+        "attempts": 64,
+        "built": 64,
+        "closed": 1,
+        "cycle": 16,
+        "destroyed": 64,
+        "fast": 1023,
+        "fault": 0,
+        "floor": 33,
+        "got": 0,
+        "initial": 64,
+        "pages": 4096,
+        "private": 1,
+        "put": 4096,
+        "refbad": 0,
+        "returned": 1023,
+        "taken": 1023
+      }
+    }
+  },
+  "boots": 54,
+  "contrasts": [
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -68.42105263157893,
+        "logical_MiB_s": 117.32251613934478,
+        "ms": -53.98543980786551
+      },
+      "order": 1,
+      "phase": "free",
+      "ref": "REF",
+      "test": "C4"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": -1.6393442622950838,
+        "logical_MiB_s": -2.7373787604140998,
+        "ms": 2.814420098416992
+      },
+      "order": 1,
+      "phase": "repair",
+      "ref": "REF",
+      "test": "C4"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -68.75,
+        "logical_MiB_s": -4.972268694460247,
+        "ms": 5.232439653297716
+      },
+      "order": 1,
+      "phase": "limited",
+      "ref": "REF",
+      "test": "C4"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -64.38356164383562,
+        "logical_MiB_s": 96.23276910419727,
+        "ms": -49.040111671205544,
+        "reader_MiB_s": 4.460914119177062,
+        "reader_max_ms": 17.471298204297913,
+        "reader_p95_ms": 24.105584642233868
+      },
+      "order": 1,
+      "phase": "mixed",
+      "ref": "REF",
+      "test": "C4"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -63.1578947368421,
+        "logical_MiB_s": 103.3242383734061,
+        "ms": -50.81747223056139
+      },
+      "order": 1,
+      "phase": "free",
+      "ref": "REF",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": -1.6393442622950838,
+        "logical_MiB_s": 0.045450795388912724,
+        "ms": -0.04543014702574899
+      },
+      "order": 1,
+      "phase": "repair",
+      "ref": "REF",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -67.1875,
+        "logical_MiB_s": -4.95360918804415,
+        "ms": 5.211780421883239
+      },
+      "order": 1,
+      "phase": "limited",
+      "ref": "REF",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -49.31506849315068,
+        "logical_MiB_s": 100.34038343336688,
+        "ms": -50.08495127830284,
+        "reader_MiB_s": -14.61432059973703,
+        "reader_max_ms": 17.942302031204015,
+        "reader_p95_ms": 209.31500872600353
+      },
+      "order": 1,
+      "phase": "mixed",
+      "ref": "REF",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": 16.666666666666675,
+        "logical_MiB_s": -6.441245948470032,
+        "ms": 6.884706849475952
+      },
+      "order": 1,
+      "phase": "free",
+      "ref": "C4",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 0.0,
+        "logical_MiB_s": 2.861150070126217,
+        "ms": -2.7815653122443496
+      },
+      "order": 1,
+      "phase": "repair",
+      "ref": "C4",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 5.000000000000004,
+        "logical_MiB_s": 0.019635853828914307,
+        "ms": -0.01963199891833467
+      },
+      "order": 1,
+      "phase": "limited",
+      "ref": "C4",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 42.307692307692314,
+        "logical_MiB_s": 2.0932356751223846,
+        "ms": -2.0503176937044176,
+        "reader_MiB_s": -18.260643112075,
+        "reader_max_ms": 0.4009522616213568,
+        "reader_p95_ms": 149.2353664967481
+      },
+      "order": 1,
+      "phase": "mixed",
+      "ref": "C4",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": 38.888888888888886,
+        "logical_MiB_s": -10.764998690070737,
+        "ms": 12.063650509380231
+      },
+      "order": 1,
+      "phase": "free",
+      "ref": "C4",
+      "test": "C4-R"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 3.3333333333333215,
+        "logical_MiB_s": -0.03280103330544071,
+        "ms": 0.032811795913523234
+      },
+      "order": 1,
+      "phase": "repair",
+      "ref": "C4",
+      "test": "C4-R"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 10.000000000000009,
+        "logical_MiB_s": 0.5799640417543106,
+        "ms": -0.5766198539438383
+      },
+      "order": 1,
+      "phase": "limited",
+      "ref": "C4",
+      "test": "C4-R"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 30.76923076923077,
+        "logical_MiB_s": -0.11523939126767413,
+        "ms": 0.11537234565650589,
+        "reader_MiB_s": 12.239059706304767,
+        "reader_max_ms": -4.993108633003384,
+        "reader_p95_ms": 3.867111970469317
+      },
+      "order": 1,
+      "phase": "mixed",
+      "ref": "C4",
+      "test": "C4-R"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": 4.761904761904767,
+        "logical_MiB_s": 7.8628826509617555,
+        "ms": -7.289701941682381
+      },
+      "order": 1,
+      "phase": "free",
+      "ref": "LDMIA",
+      "test": "LDMIA-R"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 0.0,
+        "logical_MiB_s": -0.052323524296704615,
+        "ms": 0.052350916141041814
+      },
+      "order": 1,
+      "phase": "repair",
+      "ref": "LDMIA",
+      "test": "LDMIA-R"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": -4.761904761904767,
+        "logical_MiB_s": 0.243455775555379,
+        "ms": -0.24286450788416625
+      },
+      "order": 1,
+      "phase": "limited",
+      "ref": "LDMIA",
+      "test": "LDMIA-R"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -27.027027027027028,
+        "logical_MiB_s": -6.870411800524067,
+        "ms": 7.377259937849412,
+        "reader_MiB_s": 34.76709932799411,
+        "reader_max_ms": -12.760514164482718,
+        "reader_p95_ms": -73.0799069045772
+      },
+      "order": 1,
+      "phase": "mixed",
+      "ref": "LDMIA",
+      "test": "LDMIA-R"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -28.57142857142857,
+        "logical_MiB_s": 29.20925610448608,
+        "ms": -22.606163819150694
+      },
+      "order": 1,
+      "phase": "free",
+      "ref": "LDMIA",
+      "test": "LDMIA-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 8.333333333333325,
+        "logical_MiB_s": 1.3775935376735937,
+        "ms": -1.3588737802911477
+      },
+      "order": 1,
+      "phase": "repair",
+      "ref": "LDMIA",
+      "test": "LDMIA-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": -38.0952380952381,
+        "logical_MiB_s": 2.045759149178239,
+        "ms": -2.004746856934636
+      },
+      "order": 1,
+      "phase": "limited",
+      "ref": "LDMIA",
+      "test": "LDMIA-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -18.918918918918916,
+        "logical_MiB_s": 8.328580485825011,
+        "ms": -7.688257751069516,
+        "reader_MiB_s": 28.949787777527014,
+        "reader_max_ms": -7.899663047547733,
+        "reader_p95_ms": -56.964525001763164
+      },
+      "order": 1,
+      "phase": "mixed",
+      "ref": "LDMIA",
+      "test": "LDMIA-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -27.27272727272727,
+        "logical_MiB_s": 25.704105870376637,
+        "ms": -20.448103657713588
+      },
+      "order": 1,
+      "phase": "free",
+      "ref": "LDMIA-R",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": 3.3333333333333215,
+        "logical_MiB_s": -3.046811974446373,
+        "ms": 3.1425598647084607
+      },
+      "order": 1,
+      "phase": "repair",
+      "ref": "LDMIA-R",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": -30.000000000000004,
+        "logical_MiB_s": 2.1577040773129275,
+        "ms": -2.112130550310687
+      },
+      "order": 1,
+      "phase": "limited",
+      "ref": "LDMIA-R",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -22.22222222222221,
+        "logical_MiB_s": 19.54378656604927,
+        "ms": -16.34864272535912,
+        "reader_MiB_s": 9.458463747488821,
+        "reader_max_ms": 1.623632072097858,
+        "reader_p95_ms": -14.19963321980614
+      },
+      "order": 1,
+      "phase": "mixed",
+      "ref": "LDMIA-R",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": 6.666666666666665,
+        "logical_MiB_s": 4.936810481101062,
+        "ms": -4.704555492460094
+      },
+      "order": 1,
+      "phase": "free",
+      "ref": "LDMIA-U",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -4.61538461538461,
+        "logical_MiB_s": -4.4143234030801,
+        "ms": 4.618185025456367
+      },
+      "order": 1,
+      "phase": "repair",
+      "ref": "LDMIA-U",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 7.692307692307687,
+        "logical_MiB_s": 0.3534235639899741,
+        "ms": -0.35217888083771687
+      },
+      "order": 1,
+      "phase": "limited",
+      "ref": "LDMIA-U",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": -30.000000000000004,
+        "logical_MiB_s": 2.7712498841336863,
+        "ms": -2.6965225072751675,
+        "reader_MiB_s": 14.396463231080237,
+        "reader_max_ms": -3.7398373983739797,
+        "reader_p95_ms": -46.32907243526713
+      },
+      "order": 1,
+      "phase": "mixed",
+      "ref": "LDMIA-U",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -61.904761904761905,
+        "logical_MiB_s": 104.2145083275535,
+        "ms": -51.03188269091869
+      },
+      "order": 2,
+      "phase": "free",
+      "ref": "REF",
+      "test": "C4"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": 4.8387096774193505,
+        "logical_MiB_s": -6.689729950167333,
+        "ms": 7.169339394896879
+      },
+      "order": 2,
+      "phase": "repair",
+      "ref": "REF",
+      "test": "C4"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -70.96774193548387,
+        "logical_MiB_s": -3.852761215588396,
+        "ms": 4.007147021899771
+      },
+      "order": 2,
+      "phase": "limited",
+      "ref": "REF",
+      "test": "C4"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -66.66666666666666,
+        "logical_MiB_s": 86.9069687937867,
+        "ms": -46.49744702118122,
+        "reader_MiB_s": 10.271247940257755,
+        "reader_max_ms": -23.91433166850081,
+        "reader_p95_ms": 3.263041065482808
+      },
+      "order": 2,
+      "phase": "mixed",
+      "ref": "REF",
+      "test": "C4"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -65.07936507936508,
+        "logical_MiB_s": 92.60079182353648,
+        "ms": -48.07913350033297
+      },
+      "order": 2,
+      "phase": "free",
+      "ref": "REF",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": 4.8387096774193505,
+        "logical_MiB_s": -7.985712965931757,
+        "ms": 8.678775028681196
+      },
+      "order": 2,
+      "phase": "repair",
+      "ref": "REF",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -59.67741935483871,
+        "logical_MiB_s": -4.10240347272921,
+        "ms": 4.27790019905514
+      },
+      "order": 2,
+      "phase": "limited",
+      "ref": "REF",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -54.54545454545454,
+        "logical_MiB_s": 81.9815849679331,
+        "ms": -45.04938506958219,
+        "reader_MiB_s": 5.234343562699872,
+        "reader_max_ms": 19.39388808939302,
+        "reader_p95_ms": 48.19089900110989
+      },
+      "order": 2,
+      "phase": "mixed",
+      "ref": "REF",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -8.333333333333337,
+        "logical_MiB_s": -5.687018321631177,
+        "ms": 6.029942241700459
+      },
+      "order": 2,
+      "phase": "free",
+      "ref": "C4",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 0.0,
+        "logical_MiB_s": -1.3888964366647993,
+        "ms": 1.4084584661125499
+      },
+      "order": 2,
+      "phase": "repair",
+      "ref": "C4",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 38.888888888888886,
+        "logical_MiB_s": -0.2596457894132431,
+        "ms": 0.2603217037559613
+      },
+      "order": 2,
+      "phase": "limited",
+      "ref": "C4",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 36.363636363636374,
+        "logical_MiB_s": -2.635206090837483,
+        "ms": 2.706528699989885,
+        "reader_MiB_s": -4.567740432471357,
+        "reader_max_ms": 56.92033822874944,
+        "reader_p95_ms": 43.50816852966466
+      },
+      "order": 2,
+      "phase": "mixed",
+      "ref": "C4",
+      "test": "LDMIA"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -4.166666666666674,
+        "logical_MiB_s": -3.8683379190869283,
+        "ms": 4.023999830389902
+      },
+      "order": 2,
+      "phase": "free",
+      "ref": "C4",
+      "test": "C4-R"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 3.076923076923066,
+        "logical_MiB_s": 1.4681397458784717,
+        "ms": -1.4468972719469675
+      },
+      "order": 2,
+      "phase": "repair",
+      "ref": "C4",
+      "test": "C4-R"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 33.33333333333333,
+        "logical_MiB_s": -0.2726294871991719,
+        "ms": 0.273374787480396
+      },
+      "order": 2,
+      "phase": "limited",
+      "ref": "C4",
+      "test": "C4-R"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 27.27272727272727,
+        "logical_MiB_s": -0.2799304735290331,
+        "ms": 0.2807162839519872,
+        "reader_MiB_s": 9.009700987033087,
+        "reader_max_ms": 73.27547841566533,
+        "reader_p95_ms": -24.742046431642308
+      },
+      "order": 2,
+      "phase": "mixed",
+      "ref": "C4",
+      "test": "C4-R"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -9.090909090909093,
+        "logical_MiB_s": 11.299819416537371,
+        "ms": -10.152594564639871
+      },
+      "order": 2,
+      "phase": "free",
+      "ref": "LDMIA",
+      "test": "LDMIA-R"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -7.692307692307687,
+        "logical_MiB_s": 7.283855066253309,
+        "ms": -6.789330101677605
+      },
+      "order": 2,
+      "phase": "repair",
+      "ref": "LDMIA",
+      "test": "LDMIA-R"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": -32.00000000000001,
+        "logical_MiB_s": -0.020867682364944518,
+        "ms": 0.020872037875530047
+      },
+      "order": 2,
+      "phase": "limited",
+      "ref": "LDMIA",
+      "test": "LDMIA-R"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": 13.33333333333333,
+        "logical_MiB_s": -4.522239679150619,
+        "ms": 4.7364325094700455,
+        "reader_MiB_s": 8.575403418203997,
+        "reader_max_ms": -0.6735677821894437,
+        "reader_p95_ms": -45.131815458358304
+      },
+      "order": 2,
+      "phase": "mixed",
+      "ref": "LDMIA",
+      "test": "LDMIA-R"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -22.72727272727273,
+        "logical_MiB_s": 34.02885189665999,
+        "ms": -25.38919897851335
+      },
+      "order": 2,
+      "phase": "free",
+      "ref": "LDMIA",
+      "test": "LDMIA-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -4.61538461538461,
+        "logical_MiB_s": 7.209785697535365,
+        "ms": -6.72493247759669
+      },
+      "order": 2,
+      "phase": "repair",
+      "ref": "LDMIA",
+      "test": "LDMIA-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": -44.00000000000001,
+        "logical_MiB_s": 2.3783660600081635,
+        "ms": -2.323113907301577
+      },
+      "order": 2,
+      "phase": "limited",
+      "ref": "LDMIA",
+      "test": "LDMIA-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -16.666666666666675,
+        "logical_MiB_s": 13.021316278897244,
+        "ms": -11.521115403367954,
+        "reader_MiB_s": 4.6539848949127105,
+        "reader_max_ms": -8.529495178672708,
+        "reader_p95_ms": -4.358897543439189
+      },
+      "order": 2,
+      "phase": "mixed",
+      "ref": "LDMIA",
+      "test": "LDMIA-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -15.000000000000002,
+        "logical_MiB_s": 16.815408212910256,
+        "ms": -14.394854643029731
+      },
+      "order": 2,
+      "phase": "free",
+      "ref": "LDMIA-R",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 6.666666666666665,
+        "logical_MiB_s": -1.5428440222148954,
+        "ms": 1.5670207075278553
+      },
+      "order": 2,
+      "phase": "repair",
+      "ref": "LDMIA-R",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 11.764705882352944,
+        "logical_MiB_s": 2.695752359976833,
+        "ms": -2.6249891529373848
+      },
+      "order": 2,
+      "phase": "limited",
+      "ref": "LDMIA-R",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": false,
+      "delta_pct": {
+        "cpu_ms_MiB": -29.411764705882348,
+        "logical_MiB_s": 18.3898635167683,
+        "ms": -15.533309162201725,
+        "reader_MiB_s": 5.600208831635567,
+        "reader_max_ms": -10.807338139767298,
+        "reader_p95_ms": -13.704613704613699
+      },
+      "order": 2,
+      "phase": "mixed",
+      "ref": "LDMIA-R",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 0.0,
+        "logical_MiB_s": -2.994514575185969,
+        "ms": 3.0869538584051837
+      },
+      "order": 2,
+      "phase": "free",
+      "ref": "LDMIA-U",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 3.2258064516129004,
+        "logical_MiB_s": -1.4748216925218438,
+        "ms": 1.4968982729665514
+      },
+      "order": 2,
+      "phase": "repair",
+      "ref": "LDMIA-U",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": 35.71428571428572,
+        "logical_MiB_s": 0.28908067978974383,
+        "ms": -0.2882474122110179
+      },
+      "order": 2,
+      "phase": "limited",
+      "ref": "LDMIA-U",
+      "test": "LDMIA-R-U"
+    },
+    {
+      "comparable3": true,
+      "delta_pct": {
+        "cpu_ms_MiB": -3.9999999999999925,
+        "logical_MiB_s": 0.01298326219036916,
+        "ms": -0.01298157675821976,
+        "reader_MiB_s": 9.557082670616657,
+        "reader_max_ms": -3.1470428648942006,
+        "reader_p95_ms": -50.49334377447141
+      },
+      "order": 2,
+      "phase": "mixed",
+      "ref": "LDMIA-U",
+      "test": "LDMIA-R-U"
+    }
+  ],
+  "counts": {
+    "audit": 1,
+    "compat": 12,
+    "direct": 4,
+    "fault0": 4,
+    "fault1": 4,
+    "functional": 7,
+    "perf": 14,
+    "services": 4,
+    "writer": 4
+  },
+  "phases": [
+    {
+      "free": {
+        "busy_pct": 85.07462686567165,
+        "cpu": [
+          0,
+          0,
+          57,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 8.914956011730204,
+        "edge_ms": 669.914,
+        "logical_MiB_s": 95.97343140198139,
+        "members": [
+          {
+            "KiB_per_read": 202.07407407407408,
+            "depth": 1.5613944476455186,
+            "merges": 699,
+            "reads": 324,
+            "sectors": 130944,
+            "weighted_ms": 1046
+          },
+          {
+            "KiB_per_read": 202.07407407407408,
+            "depth": 1.7464928334084673,
+            "merges": 699,
+            "reads": 324,
+            "sectors": 130944,
+            "weighted_ms": 1170
+          }
+        ],
+        "ms": 666.2,
+        "operations": [
+          324,
+          324
+        ],
+        "polls": 32,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 57
+      },
+      "limited": {
+        "busy_pct": 19.814241486068113,
+        "cpu": [
+          0,
+          0,
+          64,
+          259,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 10.009775171065494,
+        "edge_ms": 3220.886,
+        "logical_MiB_s": 19.86315200845009,
+        "members": [
+          {
+            "KiB_per_read": 202.07407407407408,
+            "depth": 0.49613677727184385,
+            "merges": 699,
+            "reads": 324,
+            "sectors": 130944,
+            "weighted_ms": 1598
+          },
+          {
+            "KiB_per_read": 202.07407407407408,
+            "depth": 0.5172489805600075,
+            "merges": 699,
+            "reads": 324,
+            "sectors": 130944,
+            "weighted_ms": 1666
+          }
+        ],
+        "ms": 3218.9,
+        "operations": [
+          324,
+          324
+        ],
+        "polls": 162,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 64
+      },
+      "mixed": {
+        "busy_pct": 89.02439024390245,
+        "cpu": [
+          2,
+          0,
+          71,
+          7,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 11.41739980449658,
+        "edge_ms": 819.711,
+        "logical_MiB_s": 78.15212023722798,
+        "members": [
+          {
+            "KiB_per_read": 182.69387755102042,
+            "depth": 1.3236372331224053,
+            "merges": 679,
+            "reads": 392,
+            "sectors": 143232,
+            "weighted_ms": 1085
+          },
+          {
+            "KiB_per_read": 188.07799442896936,
+            "depth": 1.490769307719428,
+            "merges": 680,
+            "reads": 359,
+            "sectors": 135040,
+            "weighted_ms": 1222
+          }
+        ],
+        "ms": 818.116,
+        "operations": [
+          392,
+          359
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 32,
+        "reader_MiB_s": 39.99920001599968,
+        "reader_max_ms": 13.588,
+        "reader_ms": 200.004,
+        "reader_p95_ms": 4.584,
+        "sectors": [
+          143232,
+          135040
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 73
+      },
+      "repair": {
+        "busy_pct": 91.04477611940298,
+        "cpu": [
+          0,
+          0,
+          61,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.540566959921799,
+        "edge_ms": 668.629,
+        "logical_MiB_s": 95.86435727587045,
+        "members": [
+          {
+            "KiB_per_read": 193.13274336283186,
+            "depth": 2.49017018406321,
+            "merges": 684,
+            "reads": 339,
+            "sectors": 130944,
+            "weighted_ms": 1665
+          },
+          {
+            "KiB_per_read": 193.13274336283186,
+            "depth": 2.5828972419682663,
+            "merges": 684,
+            "reads": 339,
+            "sectors": 130944,
+            "weighted_ms": 1727
+          }
+        ],
+        "ms": 666.958,
+        "operations": [
+          339,
+          339
+        ],
+        "polls": 33,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 61
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 58.064516129032256,
+        "cpu": [
+          0,
+          0,
+          18,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.8152492668621703,
+        "edge_ms": 310.148,
+        "logical_MiB_s": 208.571875948054,
+        "members": [
+          {
+            "KiB_per_read": 283.42857142857144,
+            "depth": 2.585862233514322,
+            "merges": 792,
+            "reads": 231,
+            "sectors": 130944,
+            "weighted_ms": 802
+          },
+          {
+            "KiB_per_read": 283.42857142857144,
+            "depth": 2.5826379663902395,
+            "merges": 792,
+            "reads": 231,
+            "sectors": 130944,
+            "weighted_ms": 801
+          }
+        ],
+        "ms": 306.549,
+        "operations": [
+          231,
+          231
+        ],
+        "polls": 15,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 18
+      },
+      "limited": {
+        "busy_pct": 5.899705014749262,
+        "cpu": [
+          0,
+          0,
+          20,
+          319,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.1280547409579667,
+        "edge_ms": 3389.012,
+        "logical_MiB_s": 18.875502719400874,
+        "members": [
+          {
+            "KiB_per_read": 258.7826086956522,
+            "depth": 0.2817930417478604,
+            "merges": 770,
+            "reads": 253,
+            "sectors": 130944,
+            "weighted_ms": 955
+          },
+          {
+            "KiB_per_read": 258.7826086956522,
+            "depth": 0.27736697302930763,
+            "merges": 770,
+            "reads": 253,
+            "sectors": 130944,
+            "weighted_ms": 940
+          }
+        ],
+        "ms": 3387.327,
+        "operations": [
+          253,
+          253
+        ],
+        "polls": 171,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 20
+      },
+      "mixed": {
+        "busy_pct": 61.904761904761905,
+        "cpu": [
+          3,
+          0,
+          23,
+          13,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 4.066471163245357,
+        "edge_ms": 418.917,
+        "logical_MiB_s": 153.3600696551542,
+        "members": [
+          {
+            "KiB_per_read": 253.0600706713781,
+            "depth": 1.8428471511063051,
+            "merges": 788,
+            "reads": 283,
+            "sectors": 143232,
+            "weighted_ms": 772
+          },
+          {
+            "KiB_per_read": 269.003984063745,
+            "depth": 1.8643311204844875,
+            "merges": 788,
+            "reads": 251,
+            "sectors": 135040,
+            "weighted_ms": 781
+          }
+        ],
+        "ms": 416.911,
+        "operations": [
+          283,
+          251
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 12,
+        "reader_MiB_s": 41.78352997707129,
+        "reader_max_ms": 15.962,
+        "reader_ms": 191.463,
+        "reader_p95_ms": 5.689,
+        "sectors": [
+          143232,
+          135040
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 26
+      },
+      "repair": {
+        "busy_pct": 86.95652173913044,
+        "cpu": [
+          0,
+          0,
+          60,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.3841642228739,
+        "edge_ms": 687.477,
+        "logical_MiB_s": 93.24018672099328,
+        "members": [
+          {
+            "KiB_per_read": 207.84761904761905,
+            "depth": 1.2611330997255181,
+            "merges": 708,
+            "reads": 315,
+            "sectors": 130944,
+            "weighted_ms": 867
+          },
+          {
+            "KiB_per_read": 207.84761904761905,
+            "depth": 1.282952011485475,
+            "merges": 708,
+            "reads": 315,
+            "sectors": 130944,
+            "weighted_ms": 882
+          }
+        ],
+        "ms": 685.729,
+        "operations": [
+          315,
+          315
+        ],
+        "polls": 35,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 60
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 61.76470588235294,
+        "cpu": [
+          0,
+          0,
+          21,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.2844574780058653,
+        "edge_ms": 331.403,
+        "logical_MiB_s": 195.13724843890202,
+        "members": [
+          {
+            "KiB_per_read": 261.888,
+            "depth": 2.4411366221790387,
+            "merges": 773,
+            "reads": 250,
+            "sectors": 130944,
+            "weighted_ms": 809
+          },
+          {
+            "KiB_per_read": 261.888,
+            "depth": 2.48941620926787,
+            "merges": 773,
+            "reads": 250,
+            "sectors": 130944,
+            "weighted_ms": 825
+          }
+        ],
+        "ms": 327.654,
+        "operations": [
+          250,
+          250
+        ],
+        "polls": 17,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 21
+      },
+      "limited": {
+        "busy_pct": 6.1946902654867255,
+        "cpu": [
+          0,
+          0,
+          21,
+          318,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.2844574780058653,
+        "edge_ms": 3388.368,
+        "logical_MiB_s": 18.87920908552433,
+        "members": [
+          {
+            "KiB_per_read": 254.75486381322958,
+            "depth": 0.30604704093534113,
+            "merges": 766,
+            "reads": 257,
+            "sectors": 130944,
+            "weighted_ms": 1037
+          },
+          {
+            "KiB_per_read": 254.75486381322958,
+            "depth": 0.3113593328705737,
+            "merges": 766,
+            "reads": 257,
+            "sectors": 130944,
+            "weighted_ms": 1055
+          }
+        ],
+        "ms": 3386.662,
+        "operations": [
+          257,
+          257
+        ],
+        "polls": 172,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 21
+      },
+      "mixed": {
+        "busy_pct": 90.2439024390244,
+        "cpu": [
+          8,
+          0,
+          29,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 5.786901270772239,
+        "edge_ms": 410.096,
+        "logical_MiB_s": 156.57025734456843,
+        "members": [
+          {
+            "KiB_per_read": 262.1494661921708,
+            "depth": 1.5459794779758886,
+            "merges": 806,
+            "reads": 281,
+            "sectors": 147328,
+            "weighted_ms": 634
+          },
+          {
+            "KiB_per_read": 301.7142857142857,
+            "depth": 1.467948968046506,
+            "merges": 806,
+            "reads": 217,
+            "sectors": 130944,
+            "weighted_ms": 602
+          }
+        ],
+        "ms": 408.363,
+        "operations": [
+          281,
+          217
+        ],
+        "over100": 0,
+        "over16": 1,
+        "overlap": 64,
+        "polls": 9,
+        "reader_MiB_s": 34.153588688331425,
+        "reader_max_ms": 16.026,
+        "reader_ms": 234.236,
+        "reader_p95_ms": 14.179,
+        "sectors": [
+          147328,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 37
+      },
+      "repair": {
+        "busy_pct": 89.55223880597015,
+        "cpu": [
+          0,
+          0,
+          60,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.3841642228739,
+        "edge_ms": 668.392,
+        "logical_MiB_s": 95.9079283887468,
+        "members": [
+          {
+            "KiB_per_read": 231.34982332155477,
+            "depth": 1.3779339070485581,
+            "merges": 740,
+            "reads": 283,
+            "sectors": 130944,
+            "weighted_ms": 921
+          },
+          {
+            "KiB_per_read": 231.34982332155477,
+            "depth": 1.4766783564136015,
+            "merges": 740,
+            "reads": 283,
+            "sectors": 130944,
+            "weighted_ms": 987
+          }
+        ],
+        "ms": 666.655,
+        "operations": [
+          283,
+          283
+        ],
+        "polls": 33,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 60
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 70.96774193548387,
+        "cpu": [
+          0,
+          0,
+          22,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.4408602150537635,
+        "edge_ms": 307.278,
+        "logical_MiB_s": 210.48066129196857,
+        "members": [
+          {
+            "KiB_per_read": 261.888,
+            "depth": 3.3422503400829213,
+            "merges": 773,
+            "reads": 250,
+            "sectors": 130944,
+            "weighted_ms": 1027
+          },
+          {
+            "KiB_per_read": 261.888,
+            "depth": 3.4268642727432486,
+            "merges": 773,
+            "reads": 250,
+            "sectors": 130944,
+            "weighted_ms": 1053
+          }
+        ],
+        "ms": 303.769,
+        "operations": [
+          250,
+          250
+        ],
+        "polls": 15,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 22
+      },
+      "limited": {
+        "busy_pct": 5.9171597633136095,
+        "cpu": [
+          0,
+          0,
+          20,
+          318,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.1280547409579667,
+        "edge_ms": 3380.467,
+        "logical_MiB_s": 18.925171610422215,
+        "members": [
+          {
+            "KiB_per_read": 240.7058823529412,
+            "depth": 0.3682923099086605,
+            "merges": 751,
+            "reads": 272,
+            "sectors": 130944,
+            "weighted_ms": 1245
+          },
+          {
+            "KiB_per_read": 241.59409594095942,
+            "depth": 0.36267178469720307,
+            "merges": 752,
+            "reads": 271,
+            "sectors": 130944,
+            "weighted_ms": 1226
+          }
+        ],
+        "ms": 3378.437,
+        "operations": [
+          272,
+          271
+        ],
+        "polls": 170,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 20
+      },
+      "mixed": {
+        "busy_pct": 61.36363636363637,
+        "cpu": [
+          6,
+          0,
+          21,
+          13,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 4.222873900293255,
+        "edge_ms": 440.577,
+        "logical_MiB_s": 145.8132359078563,
+        "members": [
+          {
+            "KiB_per_read": 238.39482200647248,
+            "depth": 1.8498469053082662,
+            "merges": 778,
+            "reads": 309,
+            "sectors": 147328,
+            "weighted_ms": 815
+          },
+          {
+            "KiB_per_read": 267.2326530612245,
+            "depth": 1.8543864069163847,
+            "merges": 778,
+            "reads": 245,
+            "sectors": 130944,
+            "weighted_ms": 817
+          }
+        ],
+        "ms": 438.489,
+        "operations": [
+          309,
+          245
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 15,
+        "reader_MiB_s": 46.027800791678175,
+        "reader_max_ms": 13.981,
+        "reader_ms": 173.808,
+        "reader_p95_ms": 3.817,
+        "sectors": [
+          147328,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 27
+      },
+      "repair": {
+        "busy_pct": 89.55223880597015,
+        "cpu": [
+          0,
+          0,
+          60,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.3841642228739,
+        "edge_ms": 668.841,
+        "logical_MiB_s": 95.85774598053385,
+        "members": [
+          {
+            "KiB_per_read": 212.57142857142858,
+            "depth": 1.6909848529022593,
+            "merges": 715,
+            "reads": 308,
+            "sectors": 130944,
+            "weighted_ms": 1131
+          },
+          {
+            "KiB_per_read": 212.57142857142858,
+            "depth": 1.8674094440980742,
+            "merges": 715,
+            "reads": 308,
+            "sectors": 130944,
+            "weighted_ms": 1249
+          }
+        ],
+        "ms": 667.004,
+        "operations": [
+          308,
+          308
+        ],
+        "polls": 33,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 60
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 57.69230769230769,
+        "cpu": [
+          0,
+          0,
+          15,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.346041055718475,
+        "edge_ms": 257.086,
+        "logical_MiB_s": 252.1353870906682,
+        "members": [
+          {
+            "KiB_per_read": 267.2326530612245,
+            "depth": 2.687816528321262,
+            "merges": 778,
+            "reads": 245,
+            "sectors": 130944,
+            "weighted_ms": 691
+          },
+          {
+            "KiB_per_read": 267.2326530612245,
+            "depth": 2.7111550220548764,
+            "merges": 778,
+            "reads": 245,
+            "sectors": 130944,
+            "weighted_ms": 697
+          }
+        ],
+        "ms": 253.584,
+        "operations": [
+          245,
+          245
+        ],
+        "polls": 13,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 15
+      },
+      "limited": {
+        "busy_pct": 3.903903903903904,
+        "cpu": [
+          0,
+          0,
+          13,
+          320,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.0332355816226784,
+        "edge_ms": 3320.898,
+        "logical_MiB_s": 19.265432232683935,
+        "members": [
+          {
+            "KiB_per_read": 228.92307692307693,
+            "depth": 0.3408716557991242,
+            "merges": 737,
+            "reads": 286,
+            "sectors": 130944,
+            "weighted_ms": 1132
+          },
+          {
+            "KiB_per_read": 228.92307692307693,
+            "depth": 0.34297951939505517,
+            "merges": 737,
+            "reads": 286,
+            "sectors": 130944,
+            "weighted_ms": 1139
+          }
+        ],
+        "ms": 3318.768,
+        "operations": [
+          286,
+          286
+        ],
+        "polls": 167,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 13
+      },
+      "mixed": {
+        "busy_pct": 78.94736842105263,
+        "cpu": [
+          5,
+          0,
+          25,
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 4.69208211143695,
+        "edge_ms": 378.798,
+        "logical_MiB_s": 169.61033724437416,
+        "members": [
+          {
+            "KiB_per_read": 231.0193548387097,
+            "depth": 2.0116262493466173,
+            "merges": 761,
+            "reads": 310,
+            "sectors": 143232,
+            "weighted_ms": 762
+          },
+          {
+            "KiB_per_read": 242.87769784172662,
+            "depth": 2.133063004556518,
+            "merges": 761,
+            "reads": 278,
+            "sectors": 135040,
+            "weighted_ms": 808
+          }
+        ],
+        "ms": 376.967,
+        "operations": [
+          310,
+          278
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 10,
+        "reader_MiB_s": 44.04098013201284,
+        "reader_max_ms": 14.76,
+        "reader_ms": 181.649,
+        "reader_p95_ms": 6.102,
+        "sectors": [
+          143232,
+          135040
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 30
+      },
+      "repair": {
+        "busy_pct": 98.48484848484848,
+        "cpu": [
+          0,
+          0,
+          65,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 10.166177908113392,
+        "edge_ms": 659.353,
+        "logical_MiB_s": 97.22914981234679,
+        "members": [
+          {
+            "KiB_per_read": 227.33333333333334,
+            "depth": 1.6925683207629298,
+            "merges": 735,
+            "reads": 288,
+            "sectors": 130944,
+            "weighted_ms": 1116
+          },
+          {
+            "KiB_per_read": 227.33333333333334,
+            "depth": 1.780533341017634,
+            "merges": 735,
+            "reads": 288,
+            "sectors": 130944,
+            "weighted_ms": 1174
+          }
+        ],
+        "ms": 657.596,
+        "operations": [
+          288,
+          288
+        ],
+        "polls": 33,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 65
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 64.0,
+        "cpu": [
+          0,
+          0,
+          16,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.5024437927663734,
+        "edge_ms": 245.127,
+        "logical_MiB_s": 264.58283330712504,
+        "members": [
+          {
+            "KiB_per_read": 282.2068965517241,
+            "depth": 2.317166203641378,
+            "merges": 791,
+            "reads": 232,
+            "sectors": 130944,
+            "weighted_ms": 568
+          },
+          {
+            "KiB_per_read": 282.2068965517241,
+            "depth": 2.321245721605535,
+            "merges": 791,
+            "reads": 232,
+            "sectors": 130944,
+            "weighted_ms": 569
+          }
+        ],
+        "ms": 241.654,
+        "operations": [
+          232,
+          232
+        ],
+        "polls": 12,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 16
+      },
+      "limited": {
+        "busy_pct": 4.229607250755287,
+        "cpu": [
+          0,
+          0,
+          14,
+          317,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.1896383186705766,
+        "edge_ms": 3308.734,
+        "logical_MiB_s": 19.33352080989876,
+        "members": [
+          {
+            "KiB_per_read": 244.29850746268656,
+            "depth": 0.27714527671308725,
+            "merges": 755,
+            "reads": 268,
+            "sectors": 130944,
+            "weighted_ms": 917
+          },
+          {
+            "KiB_per_read": 246.13533834586465,
+            "depth": 0.27382074231412984,
+            "merges": 757,
+            "reads": 266,
+            "sectors": 130944,
+            "weighted_ms": 906
+          }
+        ],
+        "ms": 3307.08,
+        "operations": [
+          268,
+          266
+        ],
+        "polls": 166,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 14
+      },
+      "mixed": {
+        "busy_pct": 56.75675675675676,
+        "cpu": [
+          5,
+          0,
+          16,
+          11,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.2844574780058653,
+        "edge_ms": 368.587,
+        "logical_MiB_s": 174.31066351873764,
+        "members": [
+          {
+            "KiB_per_read": 243.11551155115512,
+            "depth": 1.8286049155287627,
+            "merges": 784,
+            "reads": 303,
+            "sectors": 147328,
+            "weighted_ms": 674
+          },
+          {
+            "KiB_per_read": 273.94142259414224,
+            "depth": 1.9615450355004382,
+            "merges": 784,
+            "reads": 239,
+            "sectors": 130944,
+            "weighted_ms": 723
+          }
+        ],
+        "ms": 366.802,
+        "operations": [
+          303,
+          239
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 11,
+        "reader_MiB_s": 50.38132364332542,
+        "reader_max_ms": 14.208,
+        "reader_ms": 158.789,
+        "reader_p95_ms": 3.275,
+        "sectors": [
+          147328,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 21
+      },
+      "repair": {
+        "busy_pct": 89.85507246376811,
+        "cpu": [
+          0,
+          0,
+          62,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.696969696969697,
+        "edge_ms": 689.725,
+        "logical_MiB_s": 92.93714069756456,
+        "members": [
+          {
+            "KiB_per_read": 198.4,
+            "depth": 1.6426836782775744,
+            "merges": 693,
+            "reads": 330,
+            "sectors": 130944,
+            "weighted_ms": 1133
+          },
+          {
+            "KiB_per_read": 198.4,
+            "depth": 1.763021494073725,
+            "merges": 693,
+            "reads": 330,
+            "sectors": 130944,
+            "weighted_ms": 1216
+          }
+        ],
+        "ms": 687.965,
+        "operations": [
+          330,
+          330
+        ],
+        "polls": 35,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 62
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 71.42857142857143,
+        "cpu": [
+          0,
+          0,
+          25,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.9100684261974585,
+        "edge_ms": 347.121,
+        "logical_MiB_s": 186.11911623439002,
+        "members": [
+          {
+            "KiB_per_read": 239.82417582417582,
+            "depth": 4.208906980562974,
+            "merges": 750,
+            "reads": 273,
+            "sectors": 130944,
+            "weighted_ms": 1461
+          },
+          {
+            "KiB_per_read": 239.82417582417582,
+            "depth": 4.367353170796351,
+            "merges": 750,
+            "reads": 273,
+            "sectors": 130944,
+            "weighted_ms": 1516
+          }
+        ],
+        "ms": 343.53,
+        "operations": [
+          273,
+          273
+        ],
+        "polls": 18,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 25
+      },
+      "limited": {
+        "busy_pct": 6.528189910979228,
+        "cpu": [
+          0,
+          0,
+          22,
+          315,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.4408602150537635,
+        "edge_ms": 3369.775,
+        "logical_MiB_s": 18.984973847873757,
+        "members": [
+          {
+            "KiB_per_read": 249.89312977099237,
+            "depth": 0.29378816093062593,
+            "merges": 761,
+            "reads": 262,
+            "sectors": 130944,
+            "weighted_ms": 990
+          },
+          {
+            "KiB_per_read": 249.89312977099237,
+            "depth": 0.29141411518573196,
+            "merges": 761,
+            "reads": 262,
+            "sectors": 130944,
+            "weighted_ms": 982
+          }
+        ],
+        "ms": 3367.795,
+        "operations": [
+          262,
+          262
+        ],
+        "polls": 170,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 22
+      },
+      "mixed": {
+        "busy_pct": 80.95238095238095,
+        "cpu": [
+          8,
+          0,
+          26,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 5.317693059628543,
+        "edge_ms": 419.565,
+        "logical_MiB_s": 153.18333844443592,
+        "members": [
+          {
+            "KiB_per_read": 264.2656826568266,
+            "depth": 1.818550165051899,
+            "merges": 800,
+            "reads": 271,
+            "sectors": 143232,
+            "weighted_ms": 763
+          },
+          {
+            "KiB_per_read": 282.510460251046,
+            "depth": 1.8233170069000035,
+            "merges": 800,
+            "reads": 239,
+            "sectors": 135040,
+            "weighted_ms": 765
+          }
+        ],
+        "ms": 417.392,
+        "operations": [
+          271,
+          239
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 13,
+        "reader_MiB_s": 46.897441158366796,
+        "reader_max_ms": 15.165,
+        "reader_ms": 170.585,
+        "reader_p95_ms": 5.909,
+        "sectors": [
+          143232,
+          135040
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 34
+      },
+      "repair": {
+        "busy_pct": 89.85507246376811,
+        "cpu": [
+          0,
+          0,
+          62,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.696969696969697,
+        "edge_ms": 687.928,
+        "logical_MiB_s": 93.20960297629287,
+        "members": [
+          {
+            "KiB_per_read": 219.70469798657717,
+            "depth": 1.6179018734518729,
+            "merges": 725,
+            "reads": 298,
+            "sectors": 130944,
+            "weighted_ms": 1113
+          },
+          {
+            "KiB_per_read": 219.70469798657717,
+            "depth": 1.780709609145143,
+            "merges": 725,
+            "reads": 298,
+            "sectors": 130944,
+            "weighted_ms": 1225
+          }
+        ],
+        "ms": 685.954,
+        "operations": [
+          298,
+          298
+        ],
+        "polls": 34,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 62
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 65.71428571428571,
+        "cpu": [
+          0,
+          0,
+          23,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.5972629521016617,
+        "edge_ms": 346.963,
+        "logical_MiB_s": 186.1597589203826,
+        "members": [
+          {
+            "KiB_per_read": 232.9964412811388,
+            "depth": 2.510354129979277,
+            "merges": 742,
+            "reads": 281,
+            "sectors": 130944,
+            "weighted_ms": 871
+          },
+          {
+            "KiB_per_read": 232.9964412811388,
+            "depth": 2.4728861578900343,
+            "merges": 742,
+            "reads": 281,
+            "sectors": 130944,
+            "weighted_ms": 858
+          }
+        ],
+        "ms": 343.455,
+        "operations": [
+          281,
+          281
+        ],
+        "polls": 18,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 23
+      },
+      "limited": {
+        "busy_pct": 7.079646017699115,
+        "cpu": [
+          0,
+          0,
+          24,
+          315,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.7536656891495603,
+        "edge_ms": 3389.464,
+        "logical_MiB_s": 18.87315703529306,
+        "members": [
+          {
+            "KiB_per_read": 232.9964412811388,
+            "depth": 0.38442656420012133,
+            "merges": 742,
+            "reads": 281,
+            "sectors": 130944,
+            "weighted_ms": 1303
+          },
+          {
+            "KiB_per_read": 233.82857142857142,
+            "depth": 0.38855701078400595,
+            "merges": 743,
+            "reads": 280,
+            "sectors": 130944,
+            "weighted_ms": 1317
+          }
+        ],
+        "ms": 3387.748,
+        "operations": [
+          281,
+          280
+        ],
+        "polls": 170,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 24
+      },
+      "mixed": {
+        "busy_pct": 66.66666666666667,
+        "cpu": [
+          4,
+          0,
+          24,
+          12,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 4.379276637341153,
+        "edge_ms": 418.583,
+        "logical_MiB_s": 153.49961107429922,
+        "members": [
+          {
+            "KiB_per_read": 256.66898954703834,
+            "depth": 1.7774252657179102,
+            "merges": 800,
+            "reads": 287,
+            "sectors": 147328,
+            "weighted_ms": 744
+          },
+          {
+            "KiB_per_read": 293.5964125560538,
+            "depth": 1.8060934151649732,
+            "merges": 800,
+            "reads": 223,
+            "sectors": 130944,
+            "weighted_ms": 756
+          }
+        ],
+        "ms": 416.532,
+        "operations": [
+          287,
+          223
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 13,
+        "reader_MiB_s": 48.38397522740468,
+        "reader_max_ms": 15.574,
+        "reader_ms": 165.344,
+        "reader_p95_ms": 3.501,
+        "sectors": [
+          147328,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 28
+      },
+      "repair": {
+        "busy_pct": 93.05555555555556,
+        "cpu": [
+          0,
+          0,
+          67,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 10.478983382209188,
+        "edge_ms": 717.434,
+        "logical_MiB_s": 89.38219863083597,
+        "members": [
+          {
+            "KiB_per_read": 211.88349514563106,
+            "depth": 1.6308120328838611,
+            "merges": 714,
+            "reads": 309,
+            "sectors": 130944,
+            "weighted_ms": 1170
+          },
+          {
+            "KiB_per_read": 211.88349514563106,
+            "depth": 1.796680949048972,
+            "merges": 714,
+            "reads": 309,
+            "sectors": 130944,
+            "weighted_ms": 1289
+          }
+        ],
+        "ms": 715.327,
+        "operations": [
+          309,
+          309
+        ],
+        "polls": 36,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 67
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 60.714285714285715,
+        "cpu": [
+          1,
+          0,
+          16,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.6588465298142716,
+        "edge_ms": 272.83,
+        "logical_MiB_s": 237.45724376901052,
+        "members": [
+          {
+            "KiB_per_read": 244.29850746268656,
+            "depth": 2.481398673166441,
+            "merges": 755,
+            "reads": 268,
+            "sectors": 130944,
+            "weighted_ms": 677
+          },
+          {
+            "KiB_per_read": 244.29850746268656,
+            "depth": 2.5290473921489576,
+            "merges": 755,
+            "reads": 268,
+            "sectors": 130944,
+            "weighted_ms": 690
+          }
+        ],
+        "ms": 269.259,
+        "operations": [
+          268,
+          268
+        ],
+        "polls": 14,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 17
+      },
+      "limited": {
+        "busy_pct": 5.740181268882175,
+        "cpu": [
+          0,
+          0,
+          19,
+          312,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.9716520039100685,
+        "edge_ms": 3301.092,
+        "logical_MiB_s": 19.38040889593732,
+        "members": [
+          {
+            "KiB_per_read": 232.17021276595744,
+            "depth": 0.32231758460533666,
+            "merges": 741,
+            "reads": 282,
+            "sectors": 130944,
+            "weighted_ms": 1064
+          },
+          {
+            "KiB_per_read": 231.34982332155477,
+            "depth": 0.3314054864269157,
+            "merges": 740,
+            "reads": 283,
+            "sectors": 130944,
+            "weighted_ms": 1094
+          }
+        ],
+        "ms": 3299.079,
+        "operations": [
+          282,
+          283
+        ],
+        "polls": 167,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 19
+      },
+      "mixed": {
+        "busy_pct": 63.1578947368421,
+        "cpu": [
+          3,
+          0,
+          21,
+          11,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.7536656891495603,
+        "edge_ms": 379.151,
+        "logical_MiB_s": 169.4116992440562,
+        "members": [
+          {
+            "KiB_per_read": 254.79245283018867,
+            "depth": 1.767105981521874,
+            "merges": 774,
+            "reads": 265,
+            "sectors": 135040,
+            "weighted_ms": 670
+          },
+          {
+            "KiB_per_read": 241.13131313131314,
+            "depth": 1.9754662390446023,
+            "merges": 774,
+            "reads": 297,
+            "sectors": 143232,
+            "weighted_ms": 749
+          }
+        ],
+        "ms": 377.409,
+        "operations": [
+          265,
+          297
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 12,
+        "reader_MiB_s": 48.56549664291005,
+        "reader_max_ms": 12.495,
+        "reader_ms": 164.726,
+        "reader_p95_ms": 3.161,
+        "sectors": [
+          135040,
+          143232
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 24
+      },
+      "repair": {
+        "busy_pct": 91.42857142857143,
+        "cpu": [
+          0,
+          0,
+          64,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 10.009775171065494,
+        "edge_ms": 699.018,
+        "logical_MiB_s": 91.75480389765079,
+        "members": [
+          {
+            "KiB_per_read": 184.42816901408452,
+            "depth": 1.409119650709996,
+            "merges": 668,
+            "reads": 355,
+            "sectors": 130944,
+            "weighted_ms": 985
+          },
+          {
+            "KiB_per_read": 184.42816901408452,
+            "depth": 1.510690711827163,
+            "merges": 668,
+            "reads": 355,
+            "sectors": 130944,
+            "weighted_ms": 1056
+          }
+        ],
+        "ms": 696.83,
+        "operations": [
+          355,
+          355
+        ],
+        "polls": 35,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 64
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 62.96296296296296,
+        "cpu": [
+          0,
+          0,
+          17,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.6588465298142716,
+        "edge_ms": 264.72,
+        "logical_MiB_s": 244.7874393176006,
+        "members": [
+          {
+            "KiB_per_read": 248.94296577946767,
+            "depth": 3.0976125717739493,
+            "merges": 760,
+            "reads": 263,
+            "sectors": 130944,
+            "weighted_ms": 820
+          },
+          {
+            "KiB_per_read": 248.94296577946767,
+            "depth": 3.04472650347537,
+            "merges": 760,
+            "reads": 263,
+            "sectors": 130944,
+            "weighted_ms": 806
+          }
+        ],
+        "ms": 261.196,
+        "operations": [
+          263,
+          263
+        ],
+        "polls": 14,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 17
+      },
+      "limited": {
+        "busy_pct": 4.216867469879518,
+        "cpu": [
+          0,
+          0,
+          14,
+          318,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.1896383186705766,
+        "edge_ms": 3310.706,
+        "logical_MiB_s": 19.324545368818864,
+        "members": [
+          {
+            "KiB_per_read": 235.5107913669065,
+            "depth": 0.2957073204325603,
+            "merges": 745,
+            "reads": 278,
+            "sectors": 130944,
+            "weighted_ms": 979
+          },
+          {
+            "KiB_per_read": 235.5107913669065,
+            "depth": 0.29691552194607435,
+            "merges": 745,
+            "reads": 278,
+            "sectors": 130944,
+            "weighted_ms": 983
+          }
+        ],
+        "ms": 3308.616,
+        "operations": [
+          278,
+          278
+        ],
+        "polls": 166,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 14
+      },
+      "mixed": {
+        "busy_pct": 65.78947368421052,
+        "cpu": [
+          7,
+          0,
+          18,
+          9,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.9100684261974585,
+        "edge_ms": 379.27,
+        "logical_MiB_s": 169.38970693428143,
+        "members": [
+          {
+            "KiB_per_read": 238.39482200647248,
+            "depth": 1.8113744825585996,
+            "merges": 778,
+            "reads": 309,
+            "sectors": 147328,
+            "weighted_ms": 687
+          },
+          {
+            "KiB_per_read": 267.2326530612245,
+            "depth": 1.8403775674321725,
+            "merges": 778,
+            "reads": 245,
+            "sectors": 130944,
+            "weighted_ms": 698
+          }
+        ],
+        "ms": 377.458,
+        "operations": [
+          309,
+          245
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 10,
+        "reader_MiB_s": 44.328942920944876,
+        "reader_max_ms": 12.901,
+        "reader_ms": 180.469,
+        "reader_p95_ms": 6.385,
+        "sectors": [
+          147328,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 25
+      },
+      "repair": {
+        "busy_pct": 89.85507246376811,
+        "cpu": [
+          0,
+          0,
+          62,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.696969696969697,
+        "edge_ms": 688.283,
+        "logical_MiB_s": 93.12827997255856,
+        "members": [
+          {
+            "KiB_per_read": 200.83435582822085,
+            "depth": 1.7725267077641027,
+            "merges": 697,
+            "reads": 326,
+            "sectors": 130944,
+            "weighted_ms": 1220
+          },
+          {
+            "KiB_per_read": 200.83435582822085,
+            "depth": 1.8960224210099623,
+            "merges": 697,
+            "reads": 326,
+            "sectors": 130944,
+            "weighted_ms": 1305
+          }
+        ],
+        "ms": 686.553,
+        "operations": [
+          326,
+          326
+        ],
+        "polls": 35,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 62
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 62.5,
+        "cpu": [
+          0,
+          0,
+          20,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.1280547409579667,
+        "edge_ms": 318.032,
+        "logical_MiB_s": 203.27561868911667,
+        "members": [
+          {
+            "KiB_per_read": 260.8446215139442,
+            "depth": 3.656864718015797,
+            "merges": 772,
+            "reads": 251,
+            "sectors": 130944,
+            "weighted_ms": 1163
+          },
+          {
+            "KiB_per_read": 260.8446215139442,
+            "depth": 3.5719676007445793,
+            "merges": 772,
+            "reads": 251,
+            "sectors": 130944,
+            "weighted_ms": 1136
+          }
+        ],
+        "ms": 314.536,
+        "operations": [
+          251,
+          251
+        ],
+        "polls": 16,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 20
+      },
+      "limited": {
+        "busy_pct": 5.014749262536873,
+        "cpu": [
+          0,
+          0,
+          17,
+          322,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.6588465298142716,
+        "edge_ms": 3389.849,
+        "logical_MiB_s": 18.871675264624056,
+        "members": [
+          {
+            "KiB_per_read": 247.0641509433962,
+            "depth": 0.39677283560418175,
+            "merges": 758,
+            "reads": 265,
+            "sectors": 130944,
+            "weighted_ms": 1345
+          },
+          {
+            "KiB_per_read": 247.0641509433962,
+            "depth": 0.39647783721339797,
+            "merges": 758,
+            "reads": 265,
+            "sectors": 130944,
+            "weighted_ms": 1344
+          }
+        ],
+        "ms": 3388.014,
+        "operations": [
+          265,
+          265
+        ],
+        "polls": 172,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 17
+      },
+      "mixed": {
+        "busy_pct": 75.55555555555556,
+        "cpu": [
+          2,
+          0,
+          32,
+          8,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 5.317693059628543,
+        "edge_ms": 448.667,
+        "logical_MiB_s": 143.09645624353757,
+        "members": [
+          {
+            "KiB_per_read": 228.80511182108626,
+            "depth": 2.0193149930795,
+            "merges": 758,
+            "reads": 313,
+            "sectors": 143232,
+            "weighted_ms": 906
+          },
+          {
+            "KiB_per_read": 240.28469750889678,
+            "depth": 2.1218409198804458,
+            "merges": 758,
+            "reads": 281,
+            "sectors": 135040,
+            "weighted_ms": 952
+          }
+        ],
+        "ms": 446.814,
+        "operations": [
+          313,
+          281
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 14,
+        "reader_MiB_s": 45.98996269064277,
+        "reader_max_ms": 14.009,
+        "reader_ms": 173.951,
+        "reader_p95_ms": 3.663,
+        "sectors": [
+          143232,
+          135040
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 34
+      },
+      "repair": {
+        "busy_pct": 86.95652173913044,
+        "cpu": [
+          0,
+          0,
+          60,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.3841642228739,
+        "edge_ms": 687.933,
+        "logical_MiB_s": 93.19262067487855,
+        "members": [
+          {
+            "KiB_per_read": 216.79470198675497,
+            "depth": 1.8795435020561595,
+            "merges": 721,
+            "reads": 302,
+            "sectors": 130944,
+            "weighted_ms": 1293
+          },
+          {
+            "KiB_per_read": 216.79470198675497,
+            "depth": 2.003102046274855,
+            "merges": 721,
+            "reads": 302,
+            "sectors": 130944,
+            "weighted_ms": 1378
+          }
+        ],
+        "ms": 686.079,
+        "operations": [
+          302,
+          302
+        ],
+        "polls": 34,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 60
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 61.111111111111114,
+        "cpu": [
+          0,
+          0,
+          22,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.4408602150537635,
+        "edge_ms": 354.018,
+        "logical_MiB_s": 182.63786927484733,
+        "members": [
+          {
+            "KiB_per_read": 254.75486381322958,
+            "depth": 2.7202006677626565,
+            "merges": 766,
+            "reads": 257,
+            "sectors": 130944,
+            "weighted_ms": 963
+          },
+          {
+            "KiB_per_read": 254.75486381322958,
+            "depth": 2.660881650085589,
+            "merges": 766,
+            "reads": 257,
+            "sectors": 130944,
+            "weighted_ms": 942
+          }
+        ],
+        "ms": 350.078,
+        "operations": [
+          257,
+          257
+        ],
+        "polls": 19,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 22
+      },
+      "limited": {
+        "busy_pct": 7.374631268436578,
+        "cpu": [
+          0,
+          0,
+          25,
+          314,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.9100684261974585,
+        "edge_ms": 3389.176,
+        "logical_MiB_s": 18.87561416783303,
+        "members": [
+          {
+            "KiB_per_read": 254.75486381322958,
+            "depth": 0.3469869962492358,
+            "merges": 766,
+            "reads": 257,
+            "sectors": 130944,
+            "weighted_ms": 1176
+          },
+          {
+            "KiB_per_read": 254.75486381322958,
+            "depth": 0.3469869962492358,
+            "merges": 766,
+            "reads": 257,
+            "sectors": 130944,
+            "weighted_ms": 1176
+          }
+        ],
+        "ms": 3387.307,
+        "operations": [
+          257,
+          257
+        ],
+        "polls": 170,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 25
+      },
+      "mixed": {
+        "busy_pct": 69.76744186046511,
+        "cpu": [
+          2,
+          0,
+          28,
+          9,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 4.69208211143695,
+        "edge_ms": 428.434,
+        "logical_MiB_s": 149.8741233169561,
+        "members": [
+          {
+            "KiB_per_read": 239.51839464882943,
+            "depth": 1.8859380908144543,
+            "merges": 772,
+            "reads": 299,
+            "sectors": 143232,
+            "weighted_ms": 808
+          },
+          {
+            "KiB_per_read": 252.88389513108615,
+            "depth": 1.9979740170014517,
+            "merges": 772,
+            "reads": 267,
+            "sectors": 135040,
+            "weighted_ms": 856
+          }
+        ],
+        "ms": 426.608,
+        "operations": [
+          299,
+          267
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 12,
+        "reader_MiB_s": 42.35762543151831,
+        "reader_max_ms": 14.104,
+        "reader_ms": 188.868,
+        "reader_p95_ms": 6.676,
+        "sectors": [
+          143232,
+          135040
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 30
+      },
+      "repair": {
+        "busy_pct": 87.83783783783784,
+        "cpu": [
+          0,
+          0,
+          65,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 10.166177908113392,
+        "edge_ms": 737.93,
+        "logical_MiB_s": 86.8654660268568,
+        "members": [
+          {
+            "KiB_per_read": 209.84615384615384,
+            "depth": 1.5272451316520539,
+            "merges": 711,
+            "reads": 312,
+            "sectors": 130944,
+            "weighted_ms": 1127
+          },
+          {
+            "KiB_per_read": 209.84615384615384,
+            "depth": 1.6641144824034801,
+            "merges": 711,
+            "reads": 312,
+            "sectors": 130944,
+            "weighted_ms": 1228
+          }
+        ],
+        "ms": 736.052,
+        "operations": [
+          312,
+          312
+        ],
+        "polls": 36,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 65
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 70.58823529411765,
+        "cpu": [
+          0,
+          0,
+          24,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.7536656891495603,
+        "edge_ms": 333.845,
+        "logical_MiB_s": 193.65082730359302,
+        "members": [
+          {
+            "KiB_per_read": 247.0641509433962,
+            "depth": 3.1541583669067976,
+            "merges": 758,
+            "reads": 265,
+            "sectors": 130944,
+            "weighted_ms": 1053
+          },
+          {
+            "KiB_per_read": 247.0641509433962,
+            "depth": 3.2230526142371456,
+            "merges": 758,
+            "reads": 265,
+            "sectors": 130944,
+            "weighted_ms": 1076
+          }
+        ],
+        "ms": 330.169,
+        "operations": [
+          265,
+          265
+        ],
+        "polls": 17,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 24
+      },
+      "limited": {
+        "busy_pct": 5.325443786982248,
+        "cpu": [
+          0,
+          0,
+          18,
+          320,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 2.8152492668621703,
+        "edge_ms": 3380.674,
+        "logical_MiB_s": 18.924751488229138,
+        "members": [
+          {
+            "KiB_per_read": 245.2134831460674,
+            "depth": 0.2777552641869639,
+            "merges": 756,
+            "reads": 267,
+            "sectors": 130944,
+            "weighted_ms": 939
+          },
+          {
+            "KiB_per_read": 245.2134831460674,
+            "depth": 0.28662923428878384,
+            "merges": 756,
+            "reads": 267,
+            "sectors": 130944,
+            "weighted_ms": 969
+          }
+        ],
+        "ms": 3378.512,
+        "operations": [
+          267,
+          267
+        ],
+        "polls": 172,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 18
+      },
+      "mixed": {
+        "busy_pct": 52.38095238095238,
+        "cpu": [
+          2,
+          0,
+          20,
+          13,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 3.4408602150537635,
+        "edge_ms": 417.471,
+        "logical_MiB_s": 153.93050947838773,
+        "members": [
+          {
+            "KiB_per_read": 253.0600706713781,
+            "depth": 1.6695770484656418,
+            "merges": 788,
+            "reads": 283,
+            "sectors": 143232,
+            "weighted_ms": 697
+          },
+          {
+            "KiB_per_read": 269.003984063745,
+            "depth": 1.7294614476215113,
+            "merges": 788,
+            "reads": 251,
+            "sectors": 135040,
+            "weighted_ms": 722
+          }
+        ],
+        "ms": 415.366,
+        "operations": [
+          283,
+          251
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 13,
+        "reader_MiB_s": 44.38501783722904,
+        "reader_max_ms": 8.988,
+        "reader_ms": 180.241,
+        "reader_p95_ms": 4.652,
+        "sectors": [
+          143232,
+          135040
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 22
+      },
+      "repair": {
+        "busy_pct": 89.04109589041096,
+        "cpu": [
+          0,
+          0,
+          65,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 10.166177908113392,
+        "edge_ms": 727.685,
+        "logical_MiB_s": 88.08893003724017,
+        "members": [
+          {
+            "KiB_per_read": 202.07407407407408,
+            "depth": 1.3123810439956851,
+            "merges": 699,
+            "reads": 324,
+            "sectors": 130944,
+            "weighted_ms": 955
+          },
+          {
+            "KiB_per_read": 202.07407407407408,
+            "depth": 1.390711640338883,
+            "merges": 699,
+            "reads": 324,
+            "sectors": 130944,
+            "weighted_ms": 1012
+          }
+        ],
+        "ms": 725.829,
+        "operations": [
+          324,
+          324
+        ],
+        "polls": 38,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 65
+      }
+    },
+    {
+      "free": {
+        "busy_pct": 92.6470588235294,
+        "cpu": [
+          0,
+          0,
+          63,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.853372434017595,
+        "edge_ms": 677.82,
+        "logical_MiB_s": 94.82716428402988,
+        "members": [
+          {
+            "KiB_per_read": 234.66666666666666,
+            "depth": 1.5166268330825292,
+            "merges": 744,
+            "reads": 279,
+            "sectors": 130944,
+            "weighted_ms": 1028
+          },
+          {
+            "KiB_per_read": 234.66666666666666,
+            "depth": 1.6641586261839425,
+            "merges": 744,
+            "reads": 279,
+            "sectors": 130944,
+            "weighted_ms": 1128
+          }
+        ],
+        "ms": 674.253,
+        "operations": [
+          279,
+          279
+        ],
+        "polls": 34,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 63
+      },
+      "limited": {
+        "busy_pct": 19.076923076923077,
+        "cpu": [
+          0,
+          0,
+          62,
+          263,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.696969696969697,
+        "edge_ms": 3250.067,
+        "logical_MiB_s": 19.68309410389164,
+        "members": [
+          {
+            "KiB_per_read": 207.18987341772151,
+            "depth": 0.49629746094465127,
+            "merges": 707,
+            "reads": 316,
+            "sectors": 130944,
+            "weighted_ms": 1613
+          },
+          {
+            "KiB_per_read": 207.84761904761905,
+            "depth": 0.519066222327109,
+            "merges": 708,
+            "reads": 315,
+            "sectors": 130944,
+            "weighted_ms": 1687
+          }
+        ],
+        "ms": 3248.346,
+        "operations": [
+          316,
+          315
+        ],
+        "polls": 164,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 62
+      },
+      "mixed": {
+        "busy_pct": 84.61538461538461,
+        "cpu": [
+          1,
+          0,
+          65,
+          10,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 10.32258064516129,
+        "edge_ms": 778.439,
+        "logical_MiB_s": 82.35675238424005,
+        "members": [
+          {
+            "KiB_per_read": 197.28925619834712,
+            "depth": 0.9930129399991522,
+            "merges": 708,
+            "reads": 363,
+            "sectors": 143232,
+            "weighted_ms": 773
+          },
+          {
+            "KiB_per_read": 203.98791540785498,
+            "depth": 1.1291828903741976,
+            "merges": 708,
+            "reads": 331,
+            "sectors": 135040,
+            "weighted_ms": 879
+          }
+        ],
+        "ms": 776.348,
+        "operations": [
+          363,
+          331
+        ],
+        "over100": 0,
+        "over16": 0,
+        "overlap": 64,
+        "polls": 28,
+        "reader_MiB_s": 40.25076224881009,
+        "reader_max_ms": 11.813,
+        "reader_ms": 198.754,
+        "reader_p95_ms": 4.505,
+        "sectors": [
+          143232,
+          135040
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 66
+      },
+      "repair": {
+        "busy_pct": 91.17647058823529,
+        "cpu": [
+          0,
+          0,
+          62,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cpu_ms_MiB": 9.696969696969697,
+        "edge_ms": 679.011,
+        "logical_MiB_s": 94.4043244009432,
+        "members": [
+          {
+            "KiB_per_read": 204.6,
+            "depth": 1.4992393348561364,
+            "merges": 703,
+            "reads": 320,
+            "sectors": 130944,
+            "weighted_ms": 1018
+          },
+          {
+            "KiB_per_read": 204.6,
+            "depth": 1.6288395917002818,
+            "merges": 703,
+            "reads": 320,
+            "sectors": 130944,
+            "weighted_ms": 1106
+          }
+        ],
+        "ms": 677.273,
+        "operations": [
+          320,
+          320
+        ],
+        "polls": 34,
+        "sectors": [
+          130944,
+          130944
+        ],
+        "sectors_written": [
+          17,
+          17
+        ],
+        "ticks": 62
+      }
+    }
+  ]
+}

@@ -1,0 +1,1020 @@
+{
+  "clock": "PC monotonic, durations in ns",
+  "historical": {
+    "complete_censuses": 37,
+    "limit": "No origin assigned to the 3401 ms clue beyond these records",
+    "max_census_ns": 3563761765,
+    "rounding_to_3401_ms": 0,
+    "scope": "ETH-06 P4 applications and 91 R4 supplement 95 only",
+    "side": "after",
+    "window": "eth06-95-r7-08-smb-010",
+    "windows": 20
+  },
+  "use": "diagnostic only, observer overlap is not causation",
+  "windows": [
+    {
+      "after_get_to_transport_ns": null,
+      "checks": {
+        "before": {
+          "active96": {
+            "after_census_ns": 1637337,
+            "duration_ns": 4854371221,
+            "observer_rpcs": {
+              "health": 1,
+              "irq": 5
+            },
+            "observer_union_ns": 351184539,
+            "until_next_edge_ns": 4092155959
+          },
+          "command_bytes": 10682,
+          "duration_ns": 5230533780,
+          "from_census_to_get_ns": 8948164517,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 5
+          },
+          "observer_union_ns": 350708863
+        }
+      },
+      "end_from_first_ns": null,
+      "get_from_first_ns": 15791512818,
+      "id": "raid1-opt-01-mixed96-04-smb",
+      "manifest_sha256": "eaec20ba10449c2421271cdc300869794841c0abdd42bc1a3b486f5e354dc28d",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 1403590180,
+          "n": 5
+        },
+        "irq": {
+          "max_rpc_ns": 1303109508,
+          "n": 18
+        }
+      },
+      "status": "interrupted",
+      "transport_from_first_ns": null,
+      "transport_status": "interrupted"
+    },
+    {
+      "after_get_to_transport_ns": 10707675259,
+      "checks": {
+        "after": {
+          "active96": {
+            "after_census_ns": 1181782,
+            "duration_ns": 4720106454,
+            "observer_rpcs": {
+              "health": 1,
+              "irq": 4
+            },
+            "observer_union_ns": 300615999,
+            "until_next_edge_ns": 61212252
+          },
+          "command_bytes": 10695,
+          "duration_ns": 5893010385,
+          "from_get_end_to_census_ns": 32164386,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 6
+          },
+          "observer_union_ns": 400795875
+        },
+        "before": {
+          "active96": {
+            "after_census_ns": 1602535,
+            "duration_ns": 6344545652,
+            "observer_rpcs": {
+              "health": 2,
+              "irq": 6
+            },
+            "observer_union_ns": 601206068,
+            "until_next_edge_ns": 3680155006
+          },
+          "command_bytes": 10695,
+          "duration_ns": 5280294240,
+          "from_census_to_get_ns": 10026303193,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 5
+          },
+          "observer_union_ns": 350719114
+        }
+      },
+      "end_from_first_ns": 24813031805,
+      "get_from_first_ns": 17105443405,
+      "id": "raid1-opt-01-mixed96-05-smb",
+      "manifest_sha256": "ec05aa07c26317971811f13f430781e55207cf964f526363ed09a27f549b5c30",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 1503540403,
+          "n": 10
+        },
+        "irq": {
+          "max_rpc_ns": 1453084098,
+          "n": 36
+        }
+      },
+      "status": "interrupted",
+      "transport_from_first_ns": 35520707064,
+      "transport_status": "transport-complete",
+      "wider_tcp": {
+        "nas": {
+          "counters": {
+            "bytes_retrans": [
+              0,
+              0
+            ],
+            "dsack_dups": [
+              0,
+              0
+            ],
+            "total_retrans": [
+              0,
+              0
+            ],
+            "total_rto": [
+              0,
+              0
+            ]
+          },
+          "span_ns": [
+            19117054268,
+            19125954085
+          ]
+        },
+        "pc": {
+          "counters": {
+            "bytes_retrans": [
+              866,
+              1971
+            ],
+            "dsack_dups": [
+              3,
+              13
+            ],
+            "total_retrans": [
+              3,
+              13
+            ],
+            "total_rto": [
+              0,
+              0
+            ]
+          },
+          "span_ns": [
+            19119414721,
+            19123750103
+          ]
+        }
+      }
+    },
+    {
+      "after_get_to_transport_ns": null,
+      "checks": {
+        "before": {
+          "active96": {
+            "after_census_ns": 1572957,
+            "duration_ns": 4742670455,
+            "observer_rpcs": {
+              "health": 1,
+              "irq": 5
+            },
+            "observer_union_ns": 400883657,
+            "until_next_edge_ns": 3722508733
+          },
+          "command_bytes": 10682,
+          "duration_ns": 5450794318,
+          "from_census_to_get_ns": 8466752145,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 5
+          },
+          "observer_union_ns": 400819344
+        }
+      },
+      "end_from_first_ns": 23720945082,
+      "get_from_first_ns": 15713653515,
+      "id": "raid1-opt-02-ref-mixed-01-smb",
+      "manifest_sha256": "6089d01cf15a26dfb1c3ce9cde52576d8fe5236d65a85001c321e7656228f6a9",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 1402811325,
+          "n": 8
+        },
+        "irq": {
+          "max_rpc_ns": 1403147059,
+          "n": 32
+        }
+      },
+      "status": "interrupted",
+      "transport_from_first_ns": null,
+      "transport_status": "interrupted"
+    },
+    {
+      "after_get_to_transport_ns": 2828480720,
+      "checks": {
+        "after": {
+          "command_bytes": 10681,
+          "duration_ns": 2792955769,
+          "from_get_end_to_census_ns": 5575305,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 3
+          },
+          "observer_union_ns": 155865349
+        },
+        "before": {
+          "command_bytes": 10681,
+          "duration_ns": 2843052143,
+          "from_census_to_get_ns": 2060362770,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 3
+          },
+          "observer_union_ns": 200405427
+        }
+      },
+      "end_from_first_ns": 11118458008,
+      "get_from_first_ns": 6224164875,
+      "id": "eth06-95-r4-05-smb-100",
+      "manifest_sha256": "f704f01ef4bff8be6cd4d990ea3550e55adb78b4b4c8d0d67e4a5a4540a0d2ad",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 1102410918,
+          "n": 5
+        },
+        "irq": {
+          "max_rpc_ns": 1052114102,
+          "n": 16
+        }
+      },
+      "status": "interrupted",
+      "transport_from_first_ns": 13946938728,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 2183978125,
+      "checks": {
+        "after": {
+          "command_bytes": 10683,
+          "duration_ns": 2148725250,
+          "from_get_end_to_census_ns": 5735297,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 2
+          },
+          "observer_union_ns": 100307165
+        },
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 2779438167,
+          "from_census_to_get_ns": 1869666538,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100201250
+        }
+      },
+      "end_from_first_ns": 11320593858,
+      "get_from_first_ns": 5806312499,
+      "id": "eth06-95-r5-06-smb-110",
+      "manifest_sha256": "3bf4fedcbe0c57965e2234149f01fed492560653c829ece085fb09db6f598350",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 902013451,
+          "n": 5
+        },
+        "irq": {
+          "max_rpc_ns": 851731949,
+          "n": 17
+        }
+      },
+      "status": "interrupted",
+      "transport_from_first_ns": 13504571983,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 2206483079,
+      "checks": {
+        "after": {
+          "command_bytes": 10683,
+          "duration_ns": 2161274933,
+          "from_get_end_to_census_ns": 15293878,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 3
+          },
+          "observer_union_ns": 115301122
+        },
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 2756107713,
+          "from_census_to_get_ns": 1424357546,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100227599
+        }
+      },
+      "end_from_first_ns": 11049310462,
+      "get_from_first_ns": 5339996867,
+      "id": "eth06-95-r7-07-smb-000",
+      "manifest_sha256": "d3932f4736fd84fc38733c49031a1a2b5866de0df240392e48122df1d6f60f32",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 901990626,
+          "n": 5
+        },
+        "irq": {
+          "max_rpc_ns": 851699600,
+          "n": 17
+        }
+      },
+      "status": "success",
+      "transport_from_first_ns": 13255793541,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 3597998597,
+      "checks": {
+        "after": {
+          "command_bytes": 10670,
+          "duration_ns": 3563761765,
+          "from_get_end_to_census_ns": 5648505,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 4
+          },
+          "observer_union_ns": 209038321
+        },
+        "before": {
+          "command_bytes": 10670,
+          "duration_ns": 2760079767,
+          "from_census_to_get_ns": 1861112617,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100177817
+        }
+      },
+      "end_from_first_ns": 10061895591,
+      "get_from_first_ns": 5775317344,
+      "id": "eth06-95-r7-08-smb-010",
+      "manifest_sha256": "5b83917d6c415229d63569df2ae964c2152f0f9ea362e8a2d8bf45752b203a6a",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 901878160,
+          "n": 5
+        },
+        "irq": {
+          "max_rpc_ns": 851700336,
+          "n": 17
+        }
+      },
+      "status": "success",
+      "transport_from_first_ns": 13659894188,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": null,
+      "checks": {
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 2131182952,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 3
+          },
+          "observer_union_ns": 119258450
+        }
+      },
+      "end_from_first_ns": null,
+      "get_from_first_ns": null,
+      "id": "eth06-95-r7-09-mixed-110",
+      "manifest_sha256": "f9d03d02f2b8978eda0b68a5f440b85722bbf8bc5aea3ab9f674f92c87df1b8e",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 1052341580,
+          "n": 3
+        },
+        "irq": {
+          "max_rpc_ns": 1002172232,
+          "n": 9
+        }
+      },
+      "status": "interrupted",
+      "transport_from_first_ns": null,
+      "transport_status": "interrupted"
+    },
+    {
+      "after_get_to_transport_ns": null,
+      "checks": {
+        "after": {
+          "command_bytes": 10683,
+          "duration_ns": 2772381041,
+          "from_get_end_to_census_ns": 5721923,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 3
+          },
+          "observer_union_ns": 250507281
+        },
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 2750556924,
+          "from_census_to_get_ns": 3509466682,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 3
+          },
+          "observer_union_ns": 207504415
+        }
+      },
+      "end_from_first_ns": 14677332376,
+      "get_from_first_ns": 9415987258,
+      "id": "eth06-95-r8-09-mixed-110",
+      "manifest_sha256": "ac376595f9810844b5b2091dd23ae34cb1bcb572edb939050c4155e1c3d22b41",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 1202671815,
+          "n": 5
+        },
+        "irq": {
+          "max_rpc_ns": 1102215839,
+          "n": 18
+        }
+      },
+      "status": "interrupted",
+      "transport_from_first_ns": null,
+      "transport_status": "interrupted"
+    },
+    {
+      "after_get_to_transport_ns": 1919722573,
+      "checks": {
+        "after": {
+          "command_bytes": 10655,
+          "duration_ns": 1862508044,
+          "from_get_end_to_census_ns": 5632650,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100218237
+        },
+        "before": {
+          "command_bytes": 10655,
+          "duration_ns": 1979637188,
+          "from_census_to_get_ns": 1354952921,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100202051
+        }
+      },
+      "end_from_first_ns": 8425394707,
+      "get_from_first_ns": 4542319925,
+      "id": "eth06-f6-92-d-a8",
+      "manifest_sha256": "dfbb6e875f600e5545bda9f0a81633c3f6f5877dcff5d92760434ef3173da7f2",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851697840,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 852117705,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 10345117280,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": null,
+      "checks": {},
+      "end_from_first_ns": null,
+      "get_from_first_ns": null,
+      "id": "eth06-f6-92-d-b1",
+      "manifest_sha256": "0f9dcfb131ca585a378f30d6651626295e6faae2a4bc9456e4dba95c6c018f7c",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851649703,
+          "n": 1
+        },
+        "irq": {
+          "max_rpc_ns": 852046587,
+          "n": 2
+        }
+      },
+      "status": "interrupted",
+      "transport_from_first_ns": null,
+      "transport_status": "interrupted"
+    },
+    {
+      "after_get_to_transport_ns": 2008043069,
+      "checks": {
+        "after": {
+          "command_bytes": 10683,
+          "duration_ns": 1961319609,
+          "from_get_end_to_census_ns": 12050457,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100188612
+        },
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 2368941420,
+          "from_census_to_get_ns": 1490657433,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100227416
+        }
+      },
+      "end_from_first_ns": 8694746028,
+      "get_from_first_ns": 5019548033,
+      "id": "eth06-f6-92-extra-d-default-1-r2",
+      "manifest_sha256": "186a84026a1d8686b87155e94fff3db34fa6ae2c9a3155bb5d6e18f79c33cf07",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851664296,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 851828168,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 10702789097,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 1970751699,
+      "checks": {
+        "after": {
+          "command_bytes": 10683,
+          "duration_ns": 1936380293,
+          "from_get_end_to_census_ns": 9744651,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100204804
+        },
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 2109011513,
+          "from_census_to_get_ns": 1366281626,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100199717
+        }
+      },
+      "end_from_first_ns": 8799690497,
+      "get_from_first_ns": 4629850332,
+      "id": "eth06-f6-92-extra-d-default-8-r2",
+      "manifest_sha256": "27fc92464bf28d6158d0c74d615926b1a0fc1e05a56c6954791f0c25c230b8dd",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851841021,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 851973093,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 10770442196,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 2565171300,
+      "checks": {
+        "after": {
+          "command_bytes": 10683,
+          "duration_ns": 2532138073,
+          "from_get_end_to_census_ns": 5548910,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 3
+          },
+          "observer_union_ns": 150346807
+        },
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 1877947704,
+          "from_census_to_get_ns": 1352324395,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 71727708
+        }
+      },
+      "end_from_first_ns": 8631950629,
+      "get_from_first_ns": 4385987445,
+      "id": "eth06-f6-92-extra-first128-8-r2",
+      "manifest_sha256": "adb468f184849b9bd968224d8c36f8a570d0511012b88e37012deae6ac2b1ac7",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851662014,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 851845686,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 11197121929,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 1982455682,
+      "checks": {
+        "after": {
+          "command_bytes": 10670,
+          "duration_ns": 1946370169,
+          "from_get_end_to_census_ns": 5655354,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100235354
+        },
+        "before": {
+          "command_bytes": 10670,
+          "duration_ns": 1874297221,
+          "from_census_to_get_ns": 1431376867,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 66646008
+        }
+      },
+      "end_from_first_ns": 8394844911,
+      "get_from_first_ns": 4461910152,
+      "id": "eth06-f6-92-extra-iov120-1-r2",
+      "manifest_sha256": "a943e88bb6a367de91ce93f01e347ee15a6b045c53172f28d56702101e616f3b",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 852236173,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 852563316,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 10377300593,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 2087820660,
+      "checks": {
+        "after": {
+          "command_bytes": 10683,
+          "duration_ns": 2055940230,
+          "from_get_end_to_census_ns": 5614042,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100407402
+        },
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 1887495177,
+          "from_census_to_get_ns": 1466314707,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 80053323
+        }
+      },
+      "end_from_first_ns": 8632043568,
+      "get_from_first_ns": 4508284302,
+      "id": "eth06-f6-92-extra-iov132-1-r2",
+      "manifest_sha256": "675fff9573617e5ea82e3df005db50f46a3d86e656e2730c54cafb993bb82026",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 1002053030,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 951902583,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 10719864228,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 2031970215,
+      "checks": {
+        "after": {
+          "command_bytes": 10681,
+          "duration_ns": 1999855410,
+          "from_get_end_to_census_ns": 5626612,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100202599
+        },
+        "before": {
+          "command_bytes": 10681,
+          "duration_ns": 1940742685,
+          "from_census_to_get_ns": 1342922740,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100199571
+        }
+      },
+      "end_from_first_ns": 8862502290,
+      "get_from_first_ns": 4441491212,
+      "id": "eth06-f6-92-d-b1-r2",
+      "manifest_sha256": "e6e5f9bfe906efb65beae1877fcdac1620e824bd562ec158eb682d46fb7056f2",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 901806015,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 902205349,
+          "n": 13
+        }
+      },
+      "status": "interrupted",
+      "transport_from_first_ns": 10894472505,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 1889045338,
+      "checks": {
+        "after": {
+          "command_bytes": 10681,
+          "duration_ns": 1850764897,
+          "from_get_end_to_census_ns": 6735438,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 1
+          },
+          "observer_union_ns": 50103603
+        },
+        "before": {
+          "command_bytes": 10681,
+          "duration_ns": 1851950050,
+          "from_census_to_get_ns": 1952650178,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 1
+          },
+          "observer_union_ns": 50106813
+        }
+      },
+      "end_from_first_ns": 10094339254,
+      "get_from_first_ns": 4961144833,
+      "id": "eth06-f6-92-d-a2",
+      "manifest_sha256": "a57801074cf2d0a7796fe111581a0b3f097eee78a8bab0b13c90cc74f40c9629",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851775799,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 852183413,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 11983384592,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 2364381785,
+      "checks": {
+        "after": {
+          "command_bytes": 10681,
+          "duration_ns": 2321801240,
+          "from_get_end_to_census_ns": 13561200,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100204060
+        },
+        "before": {
+          "command_bytes": 10681,
+          "duration_ns": 2070968164,
+          "from_census_to_get_ns": 1361394324,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100201791
+        }
+      },
+      "end_from_first_ns": 8599791152,
+      "get_from_first_ns": 4588982606,
+      "id": "eth06-f6-92-d-b1-r3",
+      "manifest_sha256": "0638af6134de17290671b52caec57356c9d81ffd6270d933e50657c0a316e5cf",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851744198,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 852143472,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 10964172937,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 2414383360,
+      "checks": {
+        "after": {
+          "command_bytes": 10681,
+          "duration_ns": 2377942573,
+          "from_get_end_to_census_ns": 5867251,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 3
+          },
+          "observer_union_ns": 150317428
+        },
+        "before": {
+          "command_bytes": 10681,
+          "duration_ns": 2062190060,
+          "from_census_to_get_ns": 1360736462,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100195253
+        }
+      },
+      "end_from_first_ns": 8789001046,
+      "get_from_first_ns": 4580705621,
+      "id": "eth06-f6-92-d-b2",
+      "manifest_sha256": "c7ae37d74d93a36f2bd904e42b6a23be1bf9661a161395a936fad9e2ede050f6",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851675034,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 852103338,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 11203384406,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 1978576576,
+      "checks": {
+        "after": {
+          "command_bytes": 10670,
+          "duration_ns": 1930743069,
+          "from_get_end_to_census_ns": 17279327,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100213664
+        },
+        "before": {
+          "command_bytes": 10670,
+          "duration_ns": 1850033831,
+          "from_census_to_get_ns": 1618537249,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 1
+          },
+          "observer_union_ns": 50118853
+        }
+      },
+      "end_from_first_ns": 8836280716,
+      "get_from_first_ns": 4624183892,
+      "id": "eth06-f6-92-p4-igb-01-off-after",
+      "manifest_sha256": "28c2cf47dc6f3a4fd71ca88c33a104bafdc371105022f4018600fdac342ee69a",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851794750,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 801597366,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 10814857292,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 2114534109,
+      "checks": {
+        "after": {
+          "command_bytes": 10683,
+          "duration_ns": 2081223103,
+          "from_get_end_to_census_ns": 5665252,
+          "observer_rpcs": {
+            "health": 1,
+            "irq": 2
+          },
+          "observer_union_ns": 100299383
+        },
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 1929835779,
+          "from_census_to_get_ns": 3446858710,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100207014
+        }
+      },
+      "end_from_first_ns": 10812949178,
+      "get_from_first_ns": 6532933280,
+      "id": "eth06-f6-92-p4-igb-01-off-before",
+      "manifest_sha256": "c895a5f57cc656b5641e331f1ef1a72c27accbbdbda7a023ccb2ba1412339906",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851982869,
+          "n": 5
+        },
+        "irq": {
+          "max_rpc_ns": 801602794,
+          "n": 17
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 12927483287,
+      "transport_status": "transport-complete"
+    },
+    {
+      "after_get_to_transport_ns": 1962647117,
+      "checks": {
+        "after": {
+          "command_bytes": 10683,
+          "duration_ns": 1929501516,
+          "from_get_end_to_census_ns": 5770163,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100209462
+        },
+        "before": {
+          "command_bytes": 10683,
+          "duration_ns": 1907987909,
+          "from_census_to_get_ns": 1418000829,
+          "observer_rpcs": {
+            "health": 0,
+            "irq": 2
+          },
+          "observer_union_ns": 100214053
+        }
+      },
+      "end_from_first_ns": 8637459472,
+      "get_from_first_ns": 4484532863,
+      "id": "eth06-f6-92-p4-igb-01-on",
+      "manifest_sha256": "69323b5fb10868603d50bb043c8031c86844b8831d047f7ff8aa26da3b3c4bb0",
+      "observers": {
+        "health": {
+          "max_rpc_ns": 851834768,
+          "n": 4
+        },
+        "irq": {
+          "max_rpc_ns": 851993120,
+          "n": 13
+        }
+      },
+      "status": "pass",
+      "transport_from_first_ns": 10600106589,
+      "transport_status": "transport-complete"
+    }
+  ]
+}

@@ -1,0 +1,2309 @@
+{
+  "after_to_idle": {
+    "devices": {
+      "md": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_ms": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "weighted_io_ms": 0,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.0,
+        "mean_read_KiB": null,
+        "read_MiB_s": 0.0
+      },
+      "whole0": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 94,
+          "flushes": 4,
+          "io_ms": 660,
+          "merged_discards": 0,
+          "merged_reads": 1639,
+          "merged_writes": 0,
+          "read_ms": 2869,
+          "read_sectors": 332928,
+          "reads": 955,
+          "weighted_io_ms": 3058,
+          "write_ms": 95,
+          "write_sectors": 4,
+          "writes": 2
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.21265646731571625,
+        "mean_read_KiB": 174.30785340314137,
+        "read_MiB_s": 11.304763560500694
+      },
+      "whole1": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 124,
+          "flushes": 4,
+          "io_ms": 720,
+          "merged_discards": 0,
+          "merged_reads": 1639,
+          "merged_writes": 0,
+          "read_ms": 2997,
+          "read_sectors": 332928,
+          "reads": 955,
+          "weighted_io_ms": 3245,
+          "write_ms": 125,
+          "write_sectors": 4,
+          "writes": 2
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.2256606397774687,
+        "mean_read_KiB": 174.30785340314137,
+        "read_MiB_s": 11.304763560500694
+      }
+    },
+    "from_cs": [
+      494090,
+      494091
+    ],
+    "seconds_midpoint": 14.38,
+    "to_cs": [
+      495525,
+      495532
+    ]
+  },
+  "after_veto": {
+    "edge": "opening",
+    "exit_code": 74,
+    "reason": "storage-gate-replaced"
+  },
+  "before_get_only": {
+    "all_work_cpu_ms": 46910,
+    "busy_pct": 100.0,
+    "dose_MiB": 1041.0625,
+    "iowait_pct": 0.0,
+    "irq": {
+      "cesa": 44,
+      "eth": 2086,
+      "storage": 9470,
+      "total": 16861
+    },
+    "members": [
+      {
+        "merged": 11916,
+        "read_await_ms": 3.7942169691853103,
+        "read_ops": 4738,
+        "read_sectors": 2130560,
+        "weighted_queue_range": [
+          0.3824079982982344,
+          0.38395984621956486
+        ],
+        "write_sectors": 0
+      },
+      {
+        "merged": 11916,
+        "read_await_ms": 3.793838362523739,
+        "read_ops": 4739,
+        "read_sectors": 2131584,
+        "weighted_queue_range": [
+          0.3824505424377792,
+          0.38400256300726243
+        ],
+        "write_sectors": 0
+      }
+    ],
+    "rate_range_MiB_s": [
+      22.145554137417573,
+      22.23542289619824
+    ],
+    "span_s": [
+      46.81999999999993,
+      47.01
+    ]
+  },
+  "child_sha256": "6089d01cf15a26dfb1c3ce9cde52576d8fe5236d65a85001c321e7656228f6a9",
+  "client_before_to_idle_system": {
+    "available_KiB": [
+      380316,
+      469964
+    ],
+    "cpu_ticks": [
+      1427,
+      0,
+      4314,
+      254,
+      1,
+      0,
+      27,
+      0
+    ],
+    "eth0_delta": [
+      537279,
+      3715,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      51643792,
+      1861,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eth0_rx_B": 537279,
+    "eth0_tx_B": 51643792,
+    "from_s": 4895.03,
+    "global_busy_ms": 57680,
+    "irq": {
+      "cesa": 1050,
+      "eth": 4387,
+      "storage": 11812,
+      "total": 23939
+    },
+    "soc_C": [
+      40.366,
+      40.366
+    ],
+    "softirq": {
+      "eth": 4999,
+      "storage": 0,
+      "total": 20823
+    },
+    "to_s": 4955.25
+  },
+  "client_before_to_outer_after": {
+    "devices": {
+      "md": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_ms": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "weighted_io_ms": 0,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.0,
+        "mean_read_KiB": null,
+        "read_MiB_s": 0.0
+      },
+      "whole0": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 3290,
+          "merged_discards": 0,
+          "merged_reads": 11392,
+          "merged_writes": 0,
+          "read_ms": 17198,
+          "read_sectors": 2092928,
+          "reads": 4957,
+          "weighted_io_ms": 17198,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.375092693565976,
+        "mean_read_KiB": 211.108331652209,
+        "read_MiB_s": 22.288713195201744
+      },
+      "whole1": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 3300,
+          "merged_discards": 0,
+          "merged_reads": 11392,
+          "merged_writes": 0,
+          "read_ms": 17226,
+          "read_sectors": 2091904,
+          "reads": 4956,
+          "weighted_io_ms": 17226,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.37570338058887676,
+        "mean_read_KiB": 211.04761904761904,
+        "read_MiB_s": 22.2778080697928
+      }
+    },
+    "from_cs": [
+      489503,
+      489508
+    ],
+    "seconds_midpoint": 45.85,
+    "to_cs": [
+      494090,
+      494091
+    ]
+  },
+  "files": [
+    19,
+    40
+  ],
+  "first_fault": [
+    {
+      "file": "client_flow.py",
+      "function": "boundary",
+      "line": 131
+    },
+    {
+      "file": "client_runtime.py",
+      "function": "point",
+      "line": 282
+    },
+    {
+      "file": "kit92.py+client_modules",
+      "function": "capture",
+      "line": 8
+    },
+    {
+      "file": "client_runtime.py",
+      "function": "census",
+      "line": 239
+    },
+    {
+      "file": "transport_body.py",
+      "function": "long_checked",
+      "line": 37
+    },
+    {
+      "file": "edge92r3.py",
+      "function": "checked",
+      "line": 97
+    },
+    {
+      "file": "boundary81.py",
+      "function": "forward",
+      "line": 153
+    },
+    {
+      "file": "wire.py",
+      "function": "checked",
+      "line": 97
+    },
+    {
+      "file": "wire.py",
+      "function": "exchange",
+      "line": 30
+    },
+    {
+      "file": "wire.py",
+      "function": "need",
+      "line": 12
+    }
+  ],
+  "from_end_ns": {
+    "after_open": 33850042453,
+    "app_remaining_at_failure": 10252938297,
+    "census_failure": 8026116621,
+    "stop": 38639408695
+  },
+  "idle_to_idle_storage": {
+    "devices": {
+      "md": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_ms": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "weighted_io_ms": 0,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.0,
+        "mean_read_KiB": null,
+        "read_MiB_s": 0.0
+      },
+      "whole0": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 94,
+          "flushes": 4,
+          "io_ms": 14030,
+          "merged_discards": 0,
+          "merged_reads": 40563,
+          "merged_writes": 0,
+          "read_ms": 71280,
+          "read_sectors": 8435328,
+          "reads": 25338,
+          "weighted_io_ms": 71468,
+          "write_ms": 95,
+          "write_sectors": 4,
+          "writes": 2
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.4160801094518674,
+        "mean_read_KiB": 166.45607388112717,
+        "read_MiB_s": 23.979346781940443
+      },
+      "whole1": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 124,
+          "flushes": 4,
+          "io_ms": 14660,
+          "merged_discards": 0,
+          "merged_reads": 40562,
+          "merged_writes": 0,
+          "read_ms": 73174,
+          "read_sectors": 8435328,
+          "reads": 25339,
+          "weighted_io_ms": 73422,
+          "write_ms": 125,
+          "write_sectors": 4,
+          "writes": 2
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.42745611736966205,
+        "mean_read_KiB": 166.44950471605037,
+        "read_MiB_s": 23.979346781940443
+      }
+    },
+    "from_cs": [
+      478350,
+      478354
+    ],
+    "seconds_midpoint": 171.765,
+    "to_cs": [
+      495525,
+      495532
+    ]
+  },
+  "idle_to_idle_system": {
+    "available_KiB": [
+      471084,
+      469964
+    ],
+    "cpu_ticks": [
+      3513,
+      0,
+      13052,
+      461,
+      105,
+      0,
+      45,
+      0
+    ],
+    "eth0_delta": [
+      4061484,
+      7431,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      52006755,
+      3718,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eth0_rx_B": 4061484,
+    "eth0_tx_B": 52006755,
+    "from_s": 4783.5,
+    "global_busy_ms": 166100,
+    "irq": {
+      "cesa": 1094,
+      "eth": 7949,
+      "storage": 50653,
+      "total": 78939
+    },
+    "soc_C": [
+      36.697,
+      40.366
+    ],
+    "softirq": {
+      "eth": 8192,
+      "storage": 0,
+      "total": 48802
+    },
+    "to_s": 4955.25
+  },
+  "observers": {
+    "POST_envelope": {
+      "from_get_ns": [
+        8021065922,
+        16033408188
+      ],
+      "health_rpc_ns": [
+        150312641,
+        150290090
+      ],
+      "irq_rpc_ns": [
+        50112777,
+        50106057,
+        50095337,
+        50114106,
+        50096867,
+        50099747,
+        50098007,
+        50112957
+      ]
+    },
+    "PRE": {
+      "from_get_ns": [
+        -13917546463,
+        -8466752145
+      ],
+      "health_rpc_ns": [
+        150297740
+      ],
+      "irq_rpc_ns": [
+        50103237,
+        50103377,
+        50112047,
+        50102666,
+        50100277
+      ]
+    },
+    "eth_bounds": {
+      "get_delta_range": [
+        2312,
+        2747
+      ],
+      "inner": {
+        "delta": 2312,
+        "elapsed_cs": 701,
+        "irq_per_s": 329.81455064194006,
+        "samples": [
+          17,
+          24
+        ]
+      },
+      "outer": {
+        "delta": 2747,
+        "elapsed_cs": 902,
+        "irq_per_s": 304.54545454545456,
+        "samples": [
+          16,
+          25
+        ]
+      }
+    },
+    "health": {
+      "first_rpc_ns": 1402811325,
+      "phases": {
+        "after": {
+          "max_ns": 150312641,
+          "median_ns": 150301365.5,
+          "n": 2
+        },
+        "before": {
+          "max_ns": 1402811325,
+          "median_ns": 150294900.5,
+          "n": 4
+        },
+        "inside": {
+          "max_ns": 100203274,
+          "median_ns": 100194969.0,
+          "n": 2
+        }
+      },
+      "samples": [
+        {
+          "count": 0,
+          "count_decreased": false,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "publication_age_s": 12,
+          "reply_from_get_ns": -14304582124,
+          "rpc_ns": 1402811325,
+          "sample": 1,
+          "send_from_get_ns": -15707393449,
+          "smart": [
+            {
+              "age_s": 144,
+              "firmware": "passed",
+              "health": "good"
+            },
+            {
+              "age_s": 144,
+              "firmware": "passed",
+              "health": "good"
+            }
+          ],
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 488598
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "publication_age_s": 15,
+          "reply_from_get_ns": -11548503416,
+          "rpc_ns": 150297740,
+          "sample": 2,
+          "send_from_get_ns": -11698801156,
+          "smart": [
+            {
+              "age_s": 147,
+              "firmware": "passed",
+              "health": "good"
+            },
+            {
+              "age_s": 147,
+              "firmware": "passed",
+              "health": "good"
+            }
+          ],
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 488872
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "publication_age_s": 19,
+          "reply_from_get_ns": -7540114929,
+          "rpc_ns": 150292061,
+          "sample": 3,
+          "send_from_get_ns": -7690406990,
+          "smart": [
+            {
+              "age_s": 151,
+              "firmware": "passed",
+              "health": "good"
+            },
+            {
+              "age_s": 151,
+              "firmware": "passed",
+              "health": "good"
+            }
+          ],
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489274
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "publication_age_s": 23,
+          "reply_from_get_ns": -3581767203,
+          "rpc_ns": 100202024,
+          "sample": 4,
+          "send_from_get_ns": -3681969227,
+          "smart": [
+            {
+              "age_s": 155,
+              "firmware": "passed",
+              "health": "good"
+            },
+            {
+              "age_s": 155,
+              "firmware": "passed",
+              "health": "good"
+            }
+          ],
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489671
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "publication_age_s": 27,
+          "reply_from_get_ns": 426425754,
+          "rpc_ns": 100186664,
+          "sample": 5,
+          "send_from_get_ns": 326239090,
+          "smart": [
+            {
+              "age_s": 159,
+              "firmware": "passed",
+              "health": "good"
+            },
+            {
+              "age_s": 159,
+              "firmware": "passed",
+              "health": "good"
+            }
+          ],
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490072
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "publication_age_s": 31,
+          "reply_from_get_ns": 4434902850,
+          "rpc_ns": 100203274,
+          "sample": 6,
+          "send_from_get_ns": 4334699576,
+          "smart": [
+            {
+              "age_s": 163,
+              "firmware": "passed",
+              "health": "good"
+            },
+            {
+              "age_s": 163,
+              "firmware": "passed",
+              "health": "good"
+            }
+          ],
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490475
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "publication_age_s": 35,
+          "reply_from_get_ns": 8493388968,
+          "rpc_ns": 150312641,
+          "sample": 7,
+          "send_from_get_ns": 8343076327,
+          "smart": [
+            {
+              "age_s": 167,
+              "firmware": "passed",
+              "health": "good"
+            },
+            {
+              "age_s": 167,
+              "firmware": "passed",
+              "health": "good"
+            }
+          ],
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490881
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "publication_age_s": 39,
+          "reply_from_get_ns": 12501789755,
+          "rpc_ns": 150290090,
+          "sample": 8,
+          "send_from_get_ns": 12351499665,
+          "smart": [
+            {
+              "age_s": 171,
+              "firmware": "passed",
+              "health": "good"
+            },
+            {
+              "age_s": 171,
+              "firmware": "passed",
+              "health": "good"
+            }
+          ],
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 491278
+        }
+      ],
+      "without_first": {
+        "after": {
+          "max_ns": 150312641,
+          "median_ns": 150301365.5,
+          "n": 2
+        },
+        "before": {
+          "max_ns": 150297740,
+          "median_ns": 150292061,
+          "n": 3
+        },
+        "inside": {
+          "max_ns": 100203274,
+          "median_ns": 100194969.0,
+          "n": 2
+        }
+      }
+    },
+    "initial_only": {
+      "nas": {
+        "reply_before_get_ns": 661378434,
+        "tcp": {
+          "bytes_retrans": 0,
+          "bytes_sent": 2852,
+          "data_segs_out": 14,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "worker_ticks": [
+          3,
+          3
+        ]
+      },
+      "pc": {
+        "reply_before_get_ns": 661549686,
+        "tcp": {
+          "bytes_retrans": 219,
+          "bytes_sent": 3024,
+          "data_segs_out": 41,
+          "dsack_dups": 2,
+          "total_retrans": 2,
+          "total_rto": 0
+        },
+        "worker_ticks": [
+          215,
+          34
+        ]
+      }
+    },
+    "irq": {
+      "first_rpc_ns": 1403147059,
+      "phases": {
+        "after": {
+          "eth": {
+            "delta": 110,
+            "elapsed_cs": 701,
+            "irq_per_s": 15.691868758915835,
+            "samples": [
+              25,
+              32
+            ]
+          },
+          "max_ns": 50114106,
+          "median_ns": 50102902.0,
+          "n": 8
+        },
+        "before": {
+          "eth": {
+            "delta": 454,
+            "elapsed_cs": 1407,
+            "irq_per_s": 32.26723525230988,
+            "samples": [
+              1,
+              16
+            ]
+          },
+          "max_ns": 1403147059,
+          "median_ns": 50105327.0,
+          "n": 16
+        },
+        "inside": {
+          "eth": {
+            "delta": 2312,
+            "elapsed_cs": 701,
+            "irq_per_s": 329.81455064194006,
+            "samples": [
+              17,
+              24
+            ]
+          },
+          "max_ns": 50145877,
+          "median_ns": 50106931.5,
+          "n": 8
+        }
+      },
+      "samples": [
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 66793,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -14304238100,
+          "rpc_ns": 1403147059,
+          "sample": 1,
+          "send_from_get_ns": -15707385159,
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 488598
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 66802,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -14254081833,
+          "rpc_ns": 50110897,
+          "sample": 2,
+          "send_from_get_ns": -14304192730,
+          "since_previous": {
+            "delta": 9,
+            "elapsed_cs": 4,
+            "irq_per_s": 225.0,
+            "phase": "before",
+            "samples": [
+              1,
+              2
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 488602
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 66911,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -13251997773,
+          "rpc_ns": 50103237,
+          "sample": 3,
+          "send_from_get_ns": -13302101010,
+          "since_previous": {
+            "delta": 109,
+            "elapsed_cs": 100,
+            "irq_per_s": 109.0,
+            "phase": "before",
+            "samples": [
+              2,
+              3
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 488702
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 66931,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -12249920843,
+          "rpc_ns": 50103377,
+          "sample": 4,
+          "send_from_get_ns": -12300024220,
+          "since_previous": {
+            "delta": 20,
+            "elapsed_cs": 100,
+            "irq_per_s": 20.0,
+            "phase": "before",
+            "samples": [
+              3,
+              4
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 488802
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 66952,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -11247775553,
+          "rpc_ns": 50112047,
+          "sample": 5,
+          "send_from_get_ns": -11297887600,
+          "since_previous": {
+            "delta": 21,
+            "elapsed_cs": 100,
+            "irq_per_s": 21.0,
+            "phase": "before",
+            "samples": [
+              4,
+              5
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 488902
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 66957,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -10245687524,
+          "rpc_ns": 50102666,
+          "sample": 6,
+          "send_from_get_ns": -10295790190,
+          "since_previous": {
+            "delta": 5,
+            "elapsed_cs": 101,
+            "irq_per_s": 4.9504950495049505,
+            "phase": "before",
+            "samples": [
+              5,
+              6
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489003
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 66974,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -9243635835,
+          "rpc_ns": 50100277,
+          "sample": 7,
+          "send_from_get_ns": -9293736112,
+          "since_previous": {
+            "delta": 17,
+            "elapsed_cs": 100,
+            "irq_per_s": 17.0,
+            "phase": "before",
+            "samples": [
+              6,
+              7
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489103
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67007,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -8241590526,
+          "rpc_ns": 50129398,
+          "sample": 8,
+          "send_from_get_ns": -8291719924,
+          "since_previous": {
+            "delta": 33,
+            "elapsed_cs": 101,
+            "irq_per_s": 32.67326732673267,
+            "phase": "before",
+            "samples": [
+              7,
+              8
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489204
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67051,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -7239425107,
+          "rpc_ns": 50123897,
+          "sample": 9,
+          "send_from_get_ns": -7289549004,
+          "since_previous": {
+            "delta": 44,
+            "elapsed_cs": 99,
+            "irq_per_s": 44.44444444444444,
+            "phase": "before",
+            "samples": [
+              8,
+              9
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489303
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67061,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -6237400009,
+          "rpc_ns": 50099657,
+          "sample": 10,
+          "send_from_get_ns": -6287499666,
+          "since_previous": {
+            "delta": 10,
+            "elapsed_cs": 100,
+            "irq_per_s": 10.0,
+            "phase": "before",
+            "samples": [
+              9,
+              10
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489403
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67077,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -5235341142,
+          "rpc_ns": 50119067,
+          "sample": 11,
+          "send_from_get_ns": -5285460209,
+          "since_previous": {
+            "delta": 16,
+            "elapsed_cs": 102,
+            "irq_per_s": 15.686274509803921,
+            "phase": "before",
+            "samples": [
+              10,
+              11
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489505
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67090,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -4233214563,
+          "rpc_ns": 50119577,
+          "sample": 12,
+          "send_from_get_ns": -4283334140,
+          "since_previous": {
+            "delta": 13,
+            "elapsed_cs": 99,
+            "irq_per_s": 13.131313131313131,
+            "phase": "before",
+            "samples": [
+              11,
+              12
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489604
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67150,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -3230966474,
+          "rpc_ns": 50105737,
+          "sample": 13,
+          "send_from_get_ns": -3281072211,
+          "since_previous": {
+            "delta": 60,
+            "elapsed_cs": 100,
+            "irq_per_s": 60.0,
+            "phase": "before",
+            "samples": [
+              12,
+              13
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489704
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67187,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -2228903467,
+          "rpc_ns": 50098837,
+          "sample": 14,
+          "send_from_get_ns": -2279002304,
+          "since_previous": {
+            "delta": 37,
+            "elapsed_cs": 100,
+            "irq_per_s": 37.0,
+            "phase": "before",
+            "samples": [
+              13,
+              14
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489804
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67203,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -1226972531,
+          "rpc_ns": 50104917,
+          "sample": 15,
+          "send_from_get_ns": -1277077448,
+          "since_previous": {
+            "delta": 16,
+            "elapsed_cs": 101,
+            "irq_per_s": 15.841584158415841,
+            "phase": "before",
+            "samples": [
+              14,
+              15
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 489905
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67247,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "before",
+          "reply_from_get_ns": -224924245,
+          "rpc_ns": 50101877,
+          "sample": 16,
+          "send_from_get_ns": -275026122,
+          "since_previous": {
+            "delta": 44,
+            "elapsed_cs": 100,
+            "irq_per_s": 44.0,
+            "phase": "before",
+            "samples": [
+              15,
+              16
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490005
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67568,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "reply_from_get_ns": 777258553,
+          "rpc_ns": 50101177,
+          "sample": 17,
+          "send_from_get_ns": 727157376,
+          "since_previous": {
+            "delta": 321,
+            "elapsed_cs": 100,
+            "irq_per_s": 321.0,
+            "phase": "boundary",
+            "samples": [
+              16,
+              17
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490105
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 67964,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "reply_from_get_ns": 1779374809,
+          "rpc_ns": 50104516,
+          "sample": 18,
+          "send_from_get_ns": 1729270293,
+          "since_previous": {
+            "delta": 396,
+            "elapsed_cs": 100,
+            "irq_per_s": 396.0,
+            "phase": "inside",
+            "samples": [
+              17,
+              18
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490205
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 68333,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "reply_from_get_ns": 2781470686,
+          "rpc_ns": 50110057,
+          "sample": 19,
+          "send_from_get_ns": 2731360629,
+          "since_previous": {
+            "delta": 369,
+            "elapsed_cs": 101,
+            "irq_per_s": 365.34653465346537,
+            "phase": "inside",
+            "samples": [
+              18,
+              19
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490306
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 68657,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "reply_from_get_ns": 3783604082,
+          "rpc_ns": 50145877,
+          "sample": 20,
+          "send_from_get_ns": 3733458205,
+          "since_previous": {
+            "delta": 324,
+            "elapsed_cs": 99,
+            "irq_per_s": 327.27272727272725,
+            "phase": "inside",
+            "samples": [
+              19,
+              20
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490405
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 68975,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "reply_from_get_ns": 4785648057,
+          "rpc_ns": 50093866,
+          "sample": 21,
+          "send_from_get_ns": 4735554191,
+          "since_previous": {
+            "delta": 318,
+            "elapsed_cs": 101,
+            "irq_per_s": 314.8514851485148,
+            "phase": "inside",
+            "samples": [
+              20,
+              21
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490506
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 69390,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "reply_from_get_ns": 5787636122,
+          "rpc_ns": 50095257,
+          "sample": 22,
+          "send_from_get_ns": 5737540865,
+          "since_previous": {
+            "delta": 415,
+            "elapsed_cs": 102,
+            "irq_per_s": 406.8627450980392,
+            "phase": "inside",
+            "samples": [
+              21,
+              22
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490608
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 69647,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "reply_from_get_ns": 6789861459,
+          "rpc_ns": 50111207,
+          "sample": 23,
+          "send_from_get_ns": 6739750252,
+          "since_previous": {
+            "delta": 257,
+            "elapsed_cs": 98,
+            "irq_per_s": 262.2448979591837,
+            "phase": "inside",
+            "samples": [
+              22,
+              23
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490706
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 69880,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "inside",
+          "reply_from_get_ns": 7791896963,
+          "rpc_ns": 50109347,
+          "sample": 24,
+          "send_from_get_ns": 7741787616,
+          "since_previous": {
+            "delta": 233,
+            "elapsed_cs": 100,
+            "irq_per_s": 233.0,
+            "phase": "inside",
+            "samples": [
+              23,
+              24
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490806
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 69994,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "reply_from_get_ns": 8794076619,
+          "rpc_ns": 50112777,
+          "sample": 25,
+          "send_from_get_ns": 8743963842,
+          "since_previous": {
+            "delta": 114,
+            "elapsed_cs": 101,
+            "irq_per_s": 112.87128712871286,
+            "phase": "boundary",
+            "samples": [
+              24,
+              25
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 490907
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 70015,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "reply_from_get_ns": 9796101463,
+          "rpc_ns": 50106057,
+          "sample": 26,
+          "send_from_get_ns": 9745995406,
+          "since_previous": {
+            "delta": 21,
+            "elapsed_cs": 100,
+            "irq_per_s": 21.0,
+            "phase": "after",
+            "samples": [
+              25,
+              26
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 491007
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 70034,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "reply_from_get_ns": 10798086126,
+          "rpc_ns": 50095337,
+          "sample": 27,
+          "send_from_get_ns": 10747990789,
+          "since_previous": {
+            "delta": 19,
+            "elapsed_cs": 100,
+            "irq_per_s": 19.0,
+            "phase": "after",
+            "samples": [
+              26,
+              27
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 491107
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 70043,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "reply_from_get_ns": 11800312501,
+          "rpc_ns": 50114106,
+          "sample": 28,
+          "send_from_get_ns": 11750198395,
+          "since_previous": {
+            "delta": 9,
+            "elapsed_cs": 100,
+            "irq_per_s": 9.0,
+            "phase": "after",
+            "samples": [
+              27,
+              28
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 491207
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 70054,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "reply_from_get_ns": 12802444626,
+          "rpc_ns": 50096867,
+          "sample": 29,
+          "send_from_get_ns": 12752347759,
+          "since_previous": {
+            "delta": 11,
+            "elapsed_cs": 100,
+            "irq_per_s": 11.0,
+            "phase": "after",
+            "samples": [
+              28,
+              29
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 491307
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 70063,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "reply_from_get_ns": 13804469989,
+          "rpc_ns": 50099747,
+          "sample": 30,
+          "send_from_get_ns": 13754370242,
+          "since_previous": {
+            "delta": 9,
+            "elapsed_cs": 101,
+            "irq_per_s": 8.910891089108912,
+            "phase": "after",
+            "samples": [
+              29,
+              30
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 491408
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 70091,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "reply_from_get_ns": 14806437941,
+          "rpc_ns": 50098007,
+          "sample": 31,
+          "send_from_get_ns": 14756339934,
+          "since_previous": {
+            "delta": 28,
+            "elapsed_cs": 100,
+            "irq_per_s": 28.0,
+            "phase": "after",
+            "samples": [
+              30,
+              31
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 491508
+        },
+        {
+          "count": 0,
+          "count_decreased": false,
+          "irq": 70104,
+          "last_changed": false,
+          "last_unhandled_ms": 0,
+          "phase": "after",
+          "reply_from_get_ns": 15808507014,
+          "rpc_ns": 50112957,
+          "sample": 32,
+          "send_from_get_ns": 15758394057,
+          "since_previous": {
+            "delta": 13,
+            "elapsed_cs": 100,
+            "irq_per_s": 13.0,
+            "phase": "after",
+            "samples": [
+              31,
+              32
+            ]
+          },
+          "unhandled": 0,
+          "unhandled_state": "unchanged",
+          "uptime_cs": 491608
+        }
+      ],
+      "without_first": {
+        "after": {
+          "eth": {
+            "delta": 110,
+            "elapsed_cs": 701,
+            "irq_per_s": 15.691868758915835,
+            "samples": [
+              25,
+              32
+            ]
+          },
+          "max_ns": 50114106,
+          "median_ns": 50102902.0,
+          "n": 8
+        },
+        "before": {
+          "eth": {
+            "delta": 445,
+            "elapsed_cs": 1403,
+            "irq_per_s": 31.717747683535283,
+            "samples": [
+              2,
+              16
+            ]
+          },
+          "max_ns": 50129398,
+          "median_ns": 50104917,
+          "n": 15
+        },
+        "inside": {
+          "eth": {
+            "delta": 2312,
+            "elapsed_cs": 701,
+            "irq_per_s": 329.81455064194006,
+            "samples": [
+              17,
+              24
+            ]
+          },
+          "max_ns": 50145877,
+          "median_ns": 50106931.5,
+          "n": 8
+        }
+      }
+    },
+    "use": "interrupted observers, global ETH only, no endpoint deltas"
+  },
+  "owner_ms": {
+    "ACK": 4561,
+    "ARMED": 0,
+    "CANCEL": 159753,
+    "FINAL": 165120,
+    "GO": 1,
+    "READY": 44392,
+    "RELEASE": 165120,
+    "STOP": 159752
+  },
+  "parent_sha256": "31ac371118a6face83f57564a7178e513d63d00d5461c40e5211c6e6ab4c2024",
+  "post_census_limit_s": 8,
+  "pre_census_B": 10682,
+  "pre_census_ns": 5450794318,
+  "pre_client_system": {
+    "available_KiB": [
+      444284,
+      380316
+    ],
+    "cpu_ticks": [
+      1298,
+      0,
+      3380,
+      0,
+      0,
+      0,
+      13,
+      0
+    ],
+    "eth0_delta": [
+      3320326,
+      2887,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      179867,
+      1116,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eth0_rx_B": 3320326,
+    "eth0_tx_B": 179867,
+    "from_s": 4848.08,
+    "global_busy_ms": 46910,
+    "irq": {
+      "cesa": 44,
+      "eth": 2086,
+      "storage": 9470,
+      "total": 16861
+    },
+    "soc_C": [
+      38.899,
+      40.366
+    ],
+    "softirq": {
+      "eth": 1787,
+      "storage": 0,
+      "total": 13106
+    },
+    "to_s": 4895.03
+  },
+  "progress_KiB": [
+    1557056,
+    1705344,
+    1840896,
+    1949568,
+    2059456,
+    2194944,
+    2334464,
+    2468736,
+    2597632,
+    2728256,
+    2853312,
+    2981312,
+    3113344,
+    3259072,
+    3359936,
+    3469696,
+    3612032,
+    3746752,
+    3881088,
+    4013888,
+    4129664
+  ],
+  "qualification": {
+    "functional_eligible": false,
+    "listener_release_verified": false,
+    "native_release_verified": true,
+    "remote_cleanup_verified": true,
+    "state": "released",
+    "timing_eligible": false
+  },
+  "same_boot": true,
+  "tcp_edges": 1,
+  "transfer": {
+    "bytes": 51380224,
+    "cipher_id": 1,
+    "delivered_ns": [
+      154625756,
+      300782173,
+      436320538,
+      570917463,
+      699094621,
+      849338590,
+      1000493570,
+      1132048863,
+      1276911046,
+      1409720603,
+      1530458662,
+      1680128316,
+      1804286441,
+      1930231005,
+      2059756147,
+      2206340189,
+      2350257962,
+      2517014445,
+      2658026078,
+      2824916842,
+      2984460430,
+      3146471473,
+      3316259268,
+      3470107536,
+      3634099970,
+      3819754682,
+      3986369354,
+      4136629224,
+      4306995475,
+      4471097410,
+      4641981447,
+      4807461167,
+      4983147054,
+      5116480055,
+      5234096622,
+      5375614950,
+      5507559967,
+      5619961839,
+      5746648221,
+      5899428087,
+      6026237450,
+      6186812918,
+      6399656546,
+      6644074606,
+      6881047147,
+      7192101847,
+      7499543969,
+      7728920421,
+      8007159906
+    ],
+    "elapsed_ns": 8007291567,
+    "first_recv_ns": 154221642,
+    "first_sink_ns": 154625756,
+    "gt_ms": {
+      "100": 48,
+      "150": 26,
+      "16": 48,
+      "200": 7,
+      "250": 3,
+      "500": 0
+    },
+    "max_outstanding": 1,
+    "max_read_number": 46,
+    "min_credit_pre": 8192,
+    "p99_ms": null,
+    "payload_sha256": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+    "per_read_ns": {
+      "before_submit": [
+        23120,
+        101601,
+        257742,
+        153901,
+        148611,
+        152951,
+        151042,
+        163712,
+        153112,
+        164962,
+        166841,
+        172372,
+        180712,
+        169862,
+        164642,
+        141662,
+        157381,
+        155692,
+        148682,
+        157731,
+        162132,
+        140561,
+        157762,
+        197183,
+        134891,
+        153422,
+        161452,
+        147712,
+        155791,
+        146672,
+        160852,
+        151611,
+        156301,
+        137521,
+        155802,
+        132112,
+        130611,
+        167682,
+        130301,
+        160771,
+        153932,
+        163702,
+        143592,
+        129652,
+        130931,
+        134782,
+        173332,
+        146942,
+        130401
+      ],
+      "recv_to_sink": [
+        404114,
+        462195,
+        474155,
+        432185,
+        460055,
+        428334,
+        433405,
+        426274,
+        439224,
+        438955,
+        431044,
+        441385,
+        478925,
+        434024,
+        433644,
+        418865,
+        436615,
+        450595,
+        441025,
+        441914,
+        377724,
+        433404,
+        437984,
+        364964,
+        449794,
+        461715,
+        443815,
+        435465,
+        470905,
+        446914,
+        479575,
+        427105,
+        398955,
+        443194,
+        343743,
+        347034,
+        428164,
+        381184,
+        363044,
+        364534,
+        465215,
+        399114,
+        408434,
+        375184,
+        411014,
+        377634,
+        379364,
+        388534,
+        386754
+      ],
+      "submit": [
+        22210,
+        29310,
+        33371,
+        28341,
+        24671,
+        34541,
+        23470,
+        26080,
+        28020,
+        28050,
+        29811,
+        29630,
+        30420,
+        31680,
+        29570,
+        26100,
+        28631,
+        27730,
+        24760,
+        26901,
+        28260,
+        25071,
+        27440,
+        25700,
+        24910,
+        26060,
+        27960,
+        24080,
+        26631,
+        23800,
+        27940,
+        26451,
+        27380,
+        26050,
+        28310,
+        23980,
+        23310,
+        24400,
+        22611,
+        23491,
+        23230,
+        24600,
+        23490,
+        28180,
+        22250,
+        29830,
+        28610,
+        22280,
+        26200
+      ],
+      "submitted_to_recv": [
+        154176312,
+        145563311,
+        134773097,
+        133982498,
+        127543821,
+        149628143,
+        150547063,
+        130939227,
+        144241827,
+        132177590,
+        120110363,
+        149026267,
+        123468068,
+        125308998,
+        128897286,
+        145997415,
+        143295146,
+        166122466,
+        140397166,
+        166264218,
+        158975472,
+        161412007,
+        169164609,
+        153260421,
+        163382839,
+        185013515,
+        165981445,
+        149652613,
+        169712924,
+        163484549,
+        170215670,
+        164874553,
+        175103251,
+        132726236,
+        117088712,
+        141015202,
+        131362932,
+        111828606,
+        126170426,
+        152231070,
+        126166986,
+        159988052,
+        212268112,
+        243885044,
+        236408346,
+        310512454,
+        306860816,
+        228818696,
+        277696130
+      ]
+    },
+    "phases": {
+      "before_submit": {
+        "ge500": 0,
+        "max_ms": 0.257742,
+        "median_ms": 0.153901,
+        "n": 49,
+        "p95_ms": 0.180712,
+        "total_ns": 7434739
+      },
+      "internal": {
+        "ge500": 0,
+        "max_ms": 311.0547,
+        "median_ms": 150.707425,
+        "n": 48,
+        "p95_ms": 278.239485,
+        "total_ns": 7852534150
+      },
+      "recv_to_sink": {
+        "ge500": 0,
+        "max_ms": 0.479575,
+        "median_ms": 0.433404,
+        "n": 49,
+        "p95_ms": 0.474155,
+        "total_ns": 20697395
+      },
+      "submit": {
+        "ge500": 0,
+        "max_ms": 0.034541,
+        "median_ms": 0.026451,
+        "n": 49,
+        "p95_ms": 0.03168,
+        "total_ns": 1305802
+      },
+      "submitted_to_recv": {
+        "ge500": 0,
+        "max_ms": 310.512454,
+        "median_ms": 150.547063,
+        "n": 49,
+        "p95_ms": 277.69613,
+        "total_ns": 7977721970
+      }
+    },
+    "proof_sha256": "1e103d3656741ee1d0f27fa07b65b9dad2a555a5a7996204c78756687cffff6f",
+    "rate_MiB_s": 6.1194224776253865,
+    "sha256_trace": "7b1b7da369b9d1c4bd7fff5e6ae4f74902f3f34cd62760376f1bd23658bf5652"
+  },
+  "use": "diagnostic only",
+  "wider_storage": {
+    "devices": {
+      "md": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_ms": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "weighted_io_ms": 0,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.0,
+        "mean_read_KiB": null,
+        "read_MiB_s": 0.0
+      },
+      "part0": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 6950,
+          "merged_discards": 0,
+          "merged_reads": 24263,
+          "merged_writes": 0,
+          "read_ms": 36610,
+          "read_sectors": 4393600,
+          "reads": 10069,
+          "weighted_io_ms": 36610,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          2
+        ],
+        "mean_depth": 0.37685933398527977,
+        "mean_read_KiB": 218.17459529248188,
+        "read_MiB_s": 22.0836121262031
+      },
+      "part1": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 7120,
+          "merged_discards": 0,
+          "merged_reads": 24263,
+          "merged_writes": 0,
+          "read_ms": 36631,
+          "read_sectors": 4393600,
+          "reads": 10069,
+          "weighted_io_ms": 36630,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          2
+        ],
+        "mean_depth": 0.37706521179679864,
+        "mean_read_KiB": 218.17459529248188,
+        "read_MiB_s": 22.0836121262031
+      },
+      "whole0": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 6610,
+          "merged_discards": 0,
+          "merged_reads": 24263,
+          "merged_writes": 0,
+          "read_ms": 36610,
+          "read_sectors": 4393600,
+          "reads": 10069,
+          "weighted_io_ms": 36609,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.3768490400947038,
+        "mean_read_KiB": 218.17459529248188,
+        "read_MiB_s": 22.0836121262031
+      },
+      "whole1": {
+        "delta": {
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "io_ms": 6750,
+          "merged_discards": 0,
+          "merged_reads": 24263,
+          "merged_writes": 0,
+          "read_ms": 36631,
+          "read_sectors": 4393600,
+          "reads": 10069,
+          "weighted_io_ms": 36630,
+          "write_ms": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "inflight": [
+          0,
+          0
+        ],
+        "mean_depth": 0.37706521179679864,
+        "mean_read_KiB": 218.17459529248188,
+        "read_MiB_s": 22.0836121262031
+      }
+    },
+    "from_cs": [
+      484376,
+      484376
+    ],
+    "seconds_midpoint": 97.145,
+    "to_cs": [
+      494090,
+      494091
+    ]
+  }
+}

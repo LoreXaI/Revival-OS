@@ -36,3 +36,41 @@ Nel [rilievo passivo REF](evidence/raid1-opt-02/v1/pcie.json) entrambe le capabi
 In Linux 6.12.119 [pci-mvebu.c](https://github.com/gregkh/linux/blob/v6.12.119/drivers/pci/controller/pci-mvebu.c#L628-L634) legge DevCap e DevCtl dal controller. [probe.c](https://github.com/gregkh/linux/blob/v6.12.119/drivers/pci/probe.c#L1586) ricava MPSS e [pcie_set_mps](https://github.com/gregkh/linux/blob/v6.12.119/drivers/pci/pci.c#L6089-L6106) rifiuta il superamento del limite del dispositivo. Il [rapporto Debian 855017](https://bugs.debian.org/855017) riporta gli stessi payload su un TS-419P II con porta rev. 01. Il riscontro locale sulla rev. 00 decide la chiusura. Nessuna scrittura PCIe e nessuna prova a 256 B prevista. Riaprire soltanto con evidenza di un percorso integralmente capace di 256 B.
 
 [Provenienza e riproduzione](evidence/raid1-opt-02/v1/manifest.json) · [Impronte](evidence/raid1-opt-02/v1/SHA256SUMS.txt) · [Indice dei collaudi](index.md)
+
+## Quali controlli hanno superato le sette composizioni?
+
+Le [54 esecuzioni ARM926](evidence/raid1-opt-02/v2/report.json) comprendono 7 avvii funzionali, 12 configurazioni, 8 guasti transitori, 4 scritture dirette sincrone, 4 buffered con fsync, 4 prove SMB e NFS, 1 controllo della scorta e 14 confronti nei due ordini. Qui R cambia il kernel del guest. Sul NAS cambia il modulo MD. La compatibilità funzionale del guest va affiancata alla verifica della coppia H3 realmente caricata.
+
+* Discordanze su 512 settori e coda da 8, riparazione, interruzione, ripresa e recupero hanno conservato gli esiti attesi. Nei guasti iniettati su ciascun membro i successivi check sono risultati puliti.
+* Il modello host ha esercitato 4.482 guasti di allocazione. Nel guest a crescita parziale il pool ha prestato 996 volte dalla scorta e usato 27 volte la via ordinaria. Il conteggio è tornato a zero a fine ciclo. La prova non garantisce una latenza massima di recupero memoria sul Kirkwood.
+* A velocità libera U aggiunta a LDMIA-R ha ridotto il costo da 22 a 16 e da 20 a 17 tick. Il p95 del lettore è migliorato del 14,2% e 13,7%, con massimi rispettivamente +1,6% e −10,8%. A velocità effettive appaiate entro il 3%, prossime a 19 MiB/s con limite nominale 16, i tick sono passati da 20 a 14 e da 17 a 19. Il vantaggio CPU sotto limite non si ripete in entrambi gli ordini.
+
+[Campioni sintetici](evidence/raid1-opt-02/v2/samples.json) · [Impronte del guest](evidence/raid1-opt-02/v2/guest.sha256.txt) · [Riproduzione e limiti](https://github.com/LoreXaI/Revival-OS/blob/1811b76/tools/raid1-opt-02/guest/README.md)
+
+Il [collaudo del programma di aggiornamento](evidence/raid1-opt-02/v2/usb-check.json) ha verificato separatamente i quattro passaggi LDMIA → LDMIA-R → LDMIA-R-U → LDMIA-U → C4. Ogni prova ARM926 ha ripristinato il proprio punto di partenza. Otto scritture rilette, p2 e GPT invariati, quattro firme errate e otto casi con p2 montata respinti. La verifica operativa della personalità caricata rimane specifica di ciascun avvio fisico.
+
+## Quanto si ripete il riferimento sul NAS?
+
+Il [check isolato REF](evidence/raid1-opt-02/v2/ref-solo-01.json) è ammesso. In 48,29 s ha coperto 1.679,06 MiB a **34,77 MiB/s** e **28,77 ms CPU/MiB**. CPU occupata al 100%, iowait nullo. Rispetto a PHY-01 la velocità scende del 3,35% circa e il costo sale del 3,51%. Due osservazioni non stimano tutta la variabilità. Mancano i tick distinti dei worker MD.
+
+| Membro | Letture | Fusioni | Settori da 512 B | KiB/lettura | Tempo pesato in ms | Profondità media |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 13.289 | 13.575 | 3.438.592 | 129,38 | 29.545 | 0,612 |
+| 1 | 13.283 | 13.581 | 3.438.592 | 129,44 | 31.206 | 0,646 |
+
+I 26.560 IRQ storage condivisi corrispondono a 550,01/s e 15,82/MiB. Il check è stato interrotto intenzionalmente dopo la finestra, con rilascio confermato e due riscontri in quiete.
+
+## Quanto tempo richiede il censimento?
+
+**REF mixed-01 resta esclusa dalla qualifica.** Il [recupero retrospettivo](evidence/raid1-opt-02/v2/retro.json) conserva separatamente i riscontri verificabili. Nell’archivio privato sono sigillati 19 file del custode e 40 del client più i due manifesti. I 51.380.224 byte del file ricevuto, identificati anche dal descrittore originale, sono stati copiati e riletti. SHA-256 uguale al riferimento. I 49 READ QD1 da 1 MiB e il record finale sono completi. Primo MiB ricevuto a 154,22 ms, prima consegna a 154,63 ms. Durata 8,007 s, 6,119 MiB/s. Fra le 48 consegne successive la mediana è 150,71 ms, il p95 278,24 ms e il massimo 311,05 ms alla READ 46. Sette intervalli superano 200 ms. Nessun p99 stimato.
+
+1. Il censimento iniziale dura 5,451 s. Segue il controllo MD di 4,743 s. Ogni censimento lancia una nuova connessione SSH, con multiplexing disabilitato. La chiamata serializza anche verifiche di processi, share, cifratura, descrittori e socket.
+2. Il primo errore arriva **8,026117 s dopo END**. Il limite operativo del censimento è il minimo fra 8 s e il tempo residuo. La scadenza comprende apertura SSH, comando, risposta e chiusura. Il controllo si interrompe durante lo scambio, prima di interpretare la risposta. Restano 10,253 s nel budget applicativo. Il secondo estremo di processo e TCP manca. Non si può confermare la continuità del worker e del socket né calcolare le ritrasmissioni. È una perdita di prova delle condizioni sperimentali. L’integrità dei byte è verificata indipendentemente.
+3. Durante la finestra del timeout rispondono ancora otto richieste IRQ e due di salute sui canali già aperti. Il diverso ciclo di vita dei canali impedisce di attribuire il ritardo al solo scheduler o al trasporto. Il controllo esterno successivo si interrompe separatamente per sostituzione della prova di protezione, codice 74. Il rientro di emergenza ha rimosso le risorse. Una replica richiede regressioni sulla scadenza e sulla lettura coerente senza deroghe alle condizioni di protezione.
+4. I campioni che delimitano il GET circoscrivono fra 2.312 e 2.747 gli IRQ Ethernet globali. I due dischi non registrano flush nella finestra esterna di circa 97,15 s che include il GET. Nel tratto successivo fino alla prima quiete aumentano entrambi di 4 flush e 4 settori scritti ciascuno, con volume logico invariato. Il tratto include anche l’annullamento. Nessun nesso causale dimostrato e nessuna velocità MD sincrona al solo GET ricostruibile.
+
+Il [dettaglio delle operazioni seriali](https://github.com/LoreXaI/Revival-OS/blob/880c486/tools/raid1-opt-02/CENSUS.md) ricostruisce almeno 76 invocazioni di utility sul percorso completo. Il numero dipende dalla posizione dei descrittori e dai processi osservati. Le sostituzioni di comando possono sovrapporsi alle esecuzioni esterne. Per questo il numero di fork effettivi resta indeterminato.
+
+Nei [precedenti verificati](evidence/raid1-opt-02/v2/precedents.json), mixed96-04 ha un censimento iniziale di 5,231 s e una verifica MD successiva di 4,854 s. In mixed96-05, i 10,708 s fra END e fine trasporto includono 5,893 s di censimento e 4,720 s di verifica MD. Nella parentesi TCP più ampia il PC passa da 3 a 13 ritrasmissioni, il NAS resta a zero. Il massimo dei 37 censimenti completati in 20 finestre ETH-06 esaminate è 3,564 s. Il riferimento a 3,401 s resta da ricondurre al tipo di telemetria originale.
+
+[Manifesto del lotto](evidence/raid1-opt-02/v2/manifest.json) · [Impronte](evidence/raid1-opt-02/v2/SHA256SUMS.txt) · [Riduttori e comandi di verifica](https://github.com/LoreXaI/Revival-OS/blob/d5f0506/tools/raid1-opt-02/README.md)
