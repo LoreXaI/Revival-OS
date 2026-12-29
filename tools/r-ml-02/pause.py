@@ -7,7 +7,7 @@ from transfer import check,sha,base,T,PINS
 def setup(folder,p,tag,mode,case,work):
     tr.panel="gate"
     image,manifest=tr.setup(folder,p,tag,mode,case,work)
-    if panel in ("again","small","peer","confirm"):
+    if panel in ("headroom","verify","again","small","peer","confirm"):
         return image,manifest
     kit=folder/"kit"
     src=(T/"exposure.c").read_text().replace("?64:1024","?64:256").replace(
@@ -54,15 +54,17 @@ if __name__=="__main__":
     pins=(T/"small.sha256").read_text().splitlines()[-1].split()[0]
     base.setup=setup
     for panel in sys.argv[4:]:
-        check(panel in ("confirm","peer","again","pace","native","small","compact","work","shift","dispatch"),"panel")
+        check(panel in ("headroom","verify","confirm","peer","again","pace","native","small","compact","work","shift","dispatch"),"panel")
         instrumented=panel in ("work","shift","dispatch")
         if instrumented:
             PINS.update({f:h for h,f in (s.split() for s in (T/("dispatch.sha256" if panel=="dispatch" else "worker.sha256")).read_text().splitlines())})
         expected=pins if panel in ("small","compact","peer","confirm") else PINS["arch/arm/boot/zImage"]
+        if panel in ("headroom","verify"):
+            expected=(T/"headroom.sha256").read_text().splitlines()[-1].split()[0]
         check(sha(p["kernel"])==expected,"image")
         sequence=[("LDMIA","start"),("LDMIA","return")]
         if panel=="peer": sequence=[("C4","start"),("C4","return")]
-        if instrumented: sequence=[("C4","start")]+sequence+[("C4","return")]
+        if instrumented or panel=="headroom": sequence=[("C4","start")]+sequence+[("C4","return")]
         for tag,mode in sequence:
             check(not any((d/"STOP").exists() for d in (work,work/"pacing",out)),"stop")
             base.boot(p,base.CASES[1],tag,mode,out/f"{panel}-{tag}-{mode}",work)
