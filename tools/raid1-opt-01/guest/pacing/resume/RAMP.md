@@ -1,0 +1,3 @@
+# Ripresa a due stadi
+
+Prima della prova dedicata. Verificare a parità di lavoro se rendere eleggibile il primo controllo dopo il drenaggio è sufficiente. Soglia temporanea 2 al solo primo richiamo del rilevatore successivo a una decisione di contesa, poi ritorno a 4 salvo un nuovo drenaggio. Nessun tetto alle emissioni, timer o attesa del lettore. C4 nei due ordini, confronto interno alla medesima immagine contro D4 e D2, nativo e riporto 78. Predizione di meccanismo, più prime verifiche a due blocchi rispetto a D4 salvo se attivi meno di due. Stesso criterio di selezione di PLAN rispetto a D4, confronto descrittivo D2. Se la prima verifica non si anticipa o il servizio non migliora in entrambe le direzioni, non selezionare.

@@ -1,0 +1,3 @@
+# Destinatario della cessione
+
+Solo C4 D4 in corsa libera. Nel guest sintetico UP con un solo lettore sincrono riconoscibile al submit iniziale, mantenere un riferimento fino all'uscita dalla finestra. Mai usare un PID riciclato. Non trasferire questa identificazione ai percorsi asincroni. Confrontare rilievo senza azione, cond_resched, schedule, yield condizionato e yield_to, seguiti dalla stessa lettura passiva della 0009. Una sola opportunità per drenaggio. Attesi pochi cambi con cond_resched e nessun cambio garantito con le altre chiamate. Separare esito API, primo task, servizio e consegna, sia a strumentazione completa sia senza cronologia per i tempi. Due ordini inversi e criterio principale invariato.
