@@ -1,0 +1,20 @@
+--- a/buildroot/full-system/samba-s1/format.h
++++ b/buildroot/full-system/samba-s1/format.h
+@@ -27,9 +27,14 @@
+ 
+ static void counters(uint8_t *stream, const uint8_t *nonce, size_t first, size_t padded)
+ {
+-    for (size_t offset = 0; offset < padded; offset += BLOCK) {
+-        stream[offset] = 3;
+-        memcpy(stream + offset + 1, nonce, NONCE);
++    if (!padded)
++        return;
++    stream = __builtin_assume_aligned(stream, 4);
++    stream[0] = 3;
++    memcpy(stream + 1, nonce, NONCE);
++    put_u32(stream + 1 + NONCE, first);
++    for (size_t offset = BLOCK; offset < padded; offset += BLOCK) {
++        memcpy(stream + offset, stream, 1 + NONCE);
+         put_u32(stream + offset + 1 + NONCE, first + offset / BLOCK);
+     }
+ }

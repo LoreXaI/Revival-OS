@@ -1,0 +1,47 @@
+--- a/upnphttp.c
++++ b/upnphttp.c
+@@ -1335,7 +1335,7 @@
+ }
+ 
+ static void
+-send_file(struct upnphttp * h, int sendfd, off_t offset, off_t end_offset)
++send_file(struct upnphttp * h, int sendfd, off_t offset, off_t end_offset, int eligible)
+ {
+ 	off_t send_size;
+ 	off_t ret;
+@@ -1350,6 +1350,14 @@
+ 		if( try_sendfile )
+ 		{
+ 			send_size = ( ((end_offset - offset) < MAX_BUFFER_SIZE) ? (end_offset - offset + 1) : MAX_BUFFER_SIZE);
++			if (eligible) {
++				if (offset < 1048576 && send_size > 1048576 - offset)
++					send_size = 1048576 - offset;
++				else if (offset >= 1048576) {
++					(void)posix_fadvise(sendfd, 0, 0, POSIX_FADV_SEQUENTIAL);
++					eligible = 0;
++				}
++			}
+ 			ret = sys_sendfile(h->ev.fd, sendfd, &offset, send_size);
+ 			if( ret == -1 )
+ 			{
+@@ -1534,7 +1542,7 @@
+ 	if( send_data(h, str.data, str.off, MSG_MORE) == 0 )
+ 	{
+ 		if( h->req_command != EHead )
+-			send_file(h, fd, 0, size-1);
++			send_file(h, fd, 0, size-1, 0);
+ 	}
+ 	close(fd);
+ 	CloseSocket_upnphttp(h);
+@@ -1760,7 +1768,10 @@
+ 	if( send_data(h, str.data, str.off, MSG_MORE) == 0 )
+ 	{
+ 		if( h->req_command != EHead )
+-			send_file(h, sendfh, offset, last);
++			send_file(h, sendfh, offset, last,
++			          h->req_command == EGet && !partial && !offset &&
++			          !(h->reqflags & FLAG_XFERBACKGROUND) &&
++			          total >= 2097152 && !strncmp(last_file.mime, "video/", 6));
+ 	}
+ 	close(sendfh);
+ 

@@ -1,0 +1,52 @@
+--- a/drivers/md/raid1.h
++++ b/drivers/md/raid1.h
+@@ -66,6 +66,7 @@
+ };
+ 
+ struct r1conf {
++	struct r1bio *ordinary_spare;
+ 	struct mddev		*mddev;
+ 	struct raid1_info	*mirrors;	/* twice 'raid_disks' to
+ 						 * allow for replacements.
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -254,6 +254,10 @@
+ 	struct r1conf *conf = r1_bio->mddev->private;
+ 
+ 	put_all_bios(conf, r1_bio);
++	/* Only cache surplus. Always refill the forward-progress pool first. */
++	if (mempool_is_saturated(&conf->r1bio_pool) &&
++	    !cmpxchg(&conf->ordinary_spare, NULL, r1_bio))
++		return;
+ 	mempool_free(r1_bio, &conf->r1bio_pool);
+ }
+ 
+@@ -1304,7 +1308,11 @@
+ 	struct r1conf *conf = mddev->private;
+ 	struct r1bio *r1_bio;
+ 
+-	r1_bio = mempool_alloc(&conf->r1bio_pool, GFP_NOIO);
++	r1_bio = xchg(&conf->ordinary_spare, NULL);
++	if (r1_bio)
++		memset(r1_bio, 0, offsetof(struct r1bio, bios[conf->poolinfo->raid_disks]));
++	else
++		r1_bio = mempool_alloc(&conf->r1bio_pool, GFP_NOIO);
+ 	/* Ensure no bio records IO_BLOCKED */
+ 	memset(r1_bio->bios, 0, conf->raid_disks * sizeof(r1_bio->bios[0]));
+ 	init_r1bio(r1_bio, mddev, bio);
+@@ -3374,6 +3382,7 @@
+ {
+ 	struct r1conf *conf = priv;
+ 
++	kfree(conf->ordinary_spare);
+ 	mempool_exit(&conf->r1bio_pool);
+ 	kfree(conf->mirrors);
+ 	safe_put_page(conf->tmppage);
+@@ -3490,6 +3499,7 @@
+ 	freeze_array(conf, 0);
+ 
+ 	/* ok, everything is stopped */
++	kfree(xchg(&conf->ordinary_spare, NULL));
+ 	oldpool = conf->r1bio_pool;
+ 	conf->r1bio_pool = newpool;
+ 	init_waitqueue_head(&conf->r1bio_pool.wait);

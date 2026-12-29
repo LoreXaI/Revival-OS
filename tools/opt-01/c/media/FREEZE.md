@@ -1,0 +1,3 @@
+OPT-01 base a8ee03e, main 55dcc629. Prove isolate, nessun accesso al NAS.
+MC-14 · Nel ramo esplicito il riferimento dovrebbe leggere solo le pagine estreme di ciascun frammento. Si richiede esattamente il sottoinsieme coperto dal range, zero accessi oltre, zero modifiche ai dati, comportamento invariato per zero e advice. Una divergenza esclude la correzione. Preload spento resta spento e nessun guadagno previsto nella configurazione standard.
+MC-13/DOM · Anticipo dedicato soltanto a video lungo e lineare, valore iniziale prudente di 1 MiB già inviato prima della decisione. Conservare richieste brevi, Range, HEAD, seek, sottotitoli e scanner. Se il costo di anticipo sprecato cresce o mancano prove di beneficio concorrente, rinviare la promozione.

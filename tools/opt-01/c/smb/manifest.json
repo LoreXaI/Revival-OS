@@ -1,0 +1,31 @@
+{
+  "attachments": {
+    "README.md": "8e2d4ea6a8853df3f7bed3dcc0dbf2bb526b8dcc714da5e8bd9f9d09d0d83438",
+    "cost-plan.md": "3070c94e402a977f7970cd249050b803bdc4905c3dcb0b84b1e82594f7346294",
+    "cost.c": "823ae4a162ab64778d38407b56da523f93afff30d02a334a0b3eb90269b9895e",
+    "cost.csv": "3b1c47b2b0036c9b4e36fd6ab5c776163de988f3c921dbd3e51d9033039f0647",
+    "data.json": "7edc237acd952232da0b4df7868eb58611fb63edc09b601d09a4b78938cf614e",
+    "replay.py": "973563ef329880cea67d7fb56d3f71e481658d0207adee710a880939d6be4ebf",
+    "report.json": "a633d0dce068afd9d391c63de0ae6470fc982d01da48aed90d988c8d507ed5d8"
+  },
+  "conditions": "ARM926 Linux 6.12.119 AF_ALG software; ext4 RAID1 metadata 1.0; one boot; separate qemu-arm costs",
+  "limits": "No physical measurements, no CESA, READ changes queue depth, concurrent writes in first two windows, GO/no-GO requires service qualification.",
+  "reproduce": "python3 -B replay.py | cmp - report.json",
+  "sha256": {
+    "CTR_format": "41b415382bd3e7cf6fde460f46c61e37c0be540cd120e478bce9add2d5efaf93",
+    "REF_format": "cc29e4da3c8b9281e09acf41b15720e70bfedede147559fe606b1d1f773f3d1e",
+    "compiler": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "cost_arm": "ab3f8ef4556f099fc834d00ed51ead2fb3cd73bb846585b292fda4daa1827191",
+    "libc_191": "e30f3a0e7476f722a283f638ecdbf8d40d1e822db6651d0bc8e1e10f30522a25",
+    "qemu_user": "fb33bdb2d95dcbe87c958c98edba56ff3370fac56b9d9555d1c7c09ca60e130c",
+    "raid1_ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6"
+  },
+  "sources": [
+    "a8ee03e11eb2261b8072eaa66cfa91dcbaca3073 buildroot/full-system/samba-s1",
+    "11f62d77d875f4bd9d5f309120771cd2bef9480f tools/raid1-opt-02/guest",
+    "e6eb48382773b84af0e2c61d062f452ffea8f821 tools/kirkwood-sim/qk01/eth06/f6_smb_guest.py",
+    "Private guest logs, source and trace digests listed in data.json"
+  ],
+  "topic": "OPT-01 SMB",
+  "version": "v1"
+}

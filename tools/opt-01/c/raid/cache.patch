@@ -1,0 +1,42 @@
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -690,7 +690,8 @@
+ 		goto exit_acitve_io;
+ 	}
+ 
+-	err = bioset_init(&mddev->bio_set, BIO_POOL_SIZE, 0, BIOSET_NEED_BVECS);
++	err = bioset_init(&mddev->bio_set, BIO_POOL_SIZE, 0,
++			  BIOSET_NEED_BVECS | BIOSET_PERCPU_CACHE);
+ 	if (err)
+ 		goto exit_writes_pending;
+ 
+@@ -699,7 +700,7 @@
+ 		goto exit_bio_set;
+ 
+ 	err = bioset_init(&mddev->io_clone_set, BIO_POOL_SIZE,
+-			  offsetof(struct md_io_clone, bio_clone), 0);
++			  offsetof(struct md_io_clone, bio_clone), BIOSET_PERCPU_CACHE);
+ 	if (err)
+ 		goto exit_sync_set;
+ 
+@@ -8975,8 +8976,18 @@
+ {
+ 	struct block_device *bdev = (*bio)->bi_bdev;
+ 	struct md_io_clone *md_io_clone;
+-	struct bio *clone =
+-		bio_alloc_clone(bdev, *bio, GFP_NOIO, &mddev->io_clone_set);
++	struct bio *clone;
++
++	/* Lab only. Give a private view the hint, never modify the caller's bio. */
++	if (mddev->level == 1 && (bio_op(*bio) == REQ_OP_READ ||
++				  bio_op(*bio) == REQ_OP_WRITE)) {
++		struct bio view = **bio;
++
++		view.bi_opf |= REQ_ALLOC_CACHE;
++		clone = bio_alloc_clone(bdev, &view, GFP_NOIO, &mddev->io_clone_set);
++	} else {
++		clone = bio_alloc_clone(bdev, *bio, GFP_NOIO, &mddev->io_clone_set);
++	}
+ 
+ 	md_io_clone = container_of(clone, struct md_io_clone, bio_clone);
+ 	md_io_clone->orig_bio = *bio;

@@ -1,0 +1,68 @@
+{
+  "artifacts": {
+    "CTR": {
+      "check.csv": "5fea3cc735f34def51e899d275713413534a1ce9379b43e6b0b9b6c7f55c0894",
+      "check.log": "dafa5abd24c3cc8c3d97075cf847504d175bfdc01c3bf63ad9d13e751b470df8",
+      "exports.txt": "57785187d85ce61bdcbbbde5dfc2d42c4ea2d3352844402a2167826f0371ba4d",
+      "format.h": "41b415382bd3e7cf6fde460f46c61e37c0be540cd120e478bce9add2d5efaf93",
+      "tx.so": "03995260fc0fbe1f1ffc8035fd8397b122076142ef8dae6e198d2db9e44f4ec6"
+    },
+    "REF": {
+      "check.csv": "5fea3cc735f34def51e899d275713413534a1ce9379b43e6b0b9b6c7f55c0894",
+      "check.log": "dafa5abd24c3cc8c3d97075cf847504d175bfdc01c3bf63ad9d13e751b470df8",
+      "exports.txt": "57785187d85ce61bdcbbbde5dfc2d42c4ea2d3352844402a2167826f0371ba4d",
+      "format.h": "cc29e4da3c8b9281e09acf41b15720e70bfedede147559fe606b1d1f773f3d1e",
+      "tx.so": "7e680214b3b5cce273c1314e0d0f0ef6524791a2b12a40b7f29d85b5be0244b3"
+    },
+    "REG": {
+      "check.csv": "5fea3cc735f34def51e899d275713413534a1ce9379b43e6b0b9b6c7f55c0894",
+      "check.log": "dafa5abd24c3cc8c3d97075cf847504d175bfdc01c3bf63ad9d13e751b470df8",
+      "exports.txt": "57785187d85ce61bdcbbbde5dfc2d42c4ea2d3352844402a2167826f0371ba4d",
+      "format.h": "696a36f0574183afd0cd5f10373a74f6f03a44e864a81c45c3fceda1d9329b2b",
+      "tx.so": "c213f349a4ccd7a6e6f995e45ea95e64e258c75cf1209710cb3433e9d2526ec4"
+    },
+    "U1": {
+      "check.csv": "5fea3cc735f34def51e899d275713413534a1ce9379b43e6b0b9b6c7f55c0894",
+      "check.log": "dafa5abd24c3cc8c3d97075cf847504d175bfdc01c3bf63ad9d13e751b470df8",
+      "exports.txt": "57785187d85ce61bdcbbbde5dfc2d42c4ea2d3352844402a2167826f0371ba4d",
+      "format.h": "a8aaff9c63ac9a363c02448f248f21e1cc6fb751b7e4eb11f729e25018ec5e51",
+      "tx.so": "d3fc53dc08ed5ebbdf1cc360417b9d8f53524878aaaecb44eb5196bee66441ec"
+    },
+    "U4": {
+      "check.csv": "5fea3cc735f34def51e899d275713413534a1ce9379b43e6b0b9b6c7f55c0894",
+      "check.log": "dafa5abd24c3cc8c3d97075cf847504d175bfdc01c3bf63ad9d13e751b470df8",
+      "exports.txt": "57785187d85ce61bdcbbbde5dfc2d42c4ea2d3352844402a2167826f0371ba4d",
+      "format.h": "a8aaff9c63ac9a363c02448f248f21e1cc6fb751b7e4eb11f729e25018ec5e51",
+      "tx.so": "a98cd8d13561fbd63067e02ff3577ff66ec376504a118ed4a2adb5227e123310"
+    },
+    "U8": {
+      "check.csv": "5fea3cc735f34def51e899d275713413534a1ce9379b43e6b0b9b6c7f55c0894",
+      "check.log": "dafa5abd24c3cc8c3d97075cf847504d175bfdc01c3bf63ad9d13e751b470df8",
+      "exports.txt": "57785187d85ce61bdcbbbde5dfc2d42c4ea2d3352844402a2167826f0371ba4d",
+      "format.h": "a8aaff9c63ac9a363c02448f248f21e1cc6fb751b7e4eb11f729e25018ec5e51",
+      "tx.so": "b44a6557831ab2a2eb558f1b2a0ccdb071fc7478849d9b144cf31ab4791cc883"
+    }
+  },
+  "attachments": {
+    "dataset.json": "49b0851c5fbc0ea04052cf8edf78d8796d3d8ed6256f4e77438db89c9cdaf674"
+  },
+  "candidate": "a8ee03e11eb2261b8072eaa66cfa91dcbaca3073",
+  "limits": "QEMU user ARM926 Nettle, no CESA, no sockets, no hardware timing",
+  "method": "55dcc629b39a96f81bf3f073cee593295fa0ff97",
+  "p1": "2e6dee83c928385d2c5b20ad8fc68f05c1939c34c97551b95ae28e7bae9a7719",
+  "reproduce": "python3 -B replay.py",
+  "sources": {
+    "buildroot/full-system/samba-s1/abi.h": "f1d427e0631d05ad2ff4119c1eaa968636c6424aa4915a20b3b9dc691af34c79",
+    "buildroot/full-system/samba-s1/bridge.c": "33697e79540c58c05ff745cdb33dcd9b45b7aad2dbc6e69b557ef12f99bf7c8e",
+    "buildroot/full-system/samba-s1/exports.map": "c99cf2a2ba1680d1a76c3d19ec602acffc93826909b8faef4509007c8255be76",
+    "buildroot/full-system/samba-s1/format.h": "cc29e4da3c8b9281e09acf41b15720e70bfedede147559fe606b1d1f773f3d1e",
+    "buildroot/full-system/samba-s1/tx.c": "e86e49428ae46003c5054bfeca146993f108cfdcf442985b7149d443cacc924f",
+    "buildroot/full-system/samba-s1/tx.h": "12bf82aae2165b1446a276f6dc22bdfb4d05d6eca9ae6dc846244417a4c36fd4",
+    "tools/smb-s1/headers.sha256": "0d876ff1176fd7a8b1b59bae433a1b429a705b83aba18a18b8d3410dc15dc13c",
+    "tools/smb-s1/test.c": "f623a6e64cba7845fc1ee0b91fd2b975a401b5e87c0132c490531b1f340381cf",
+    "tools/smb-s1/vector.h": "1cb522b77d8e867d03c722630be501681686777f4ba0bd8cb4c5cad2c3f8c6c7"
+  },
+  "topic": "OPT-01 S1 user ARM926",
+  "units": "CLOCK_PROCESS_CPUTIME_ID ns per synthetic response, 49 responses of 1 MiB per pass",
+  "version": "v1"
+}
