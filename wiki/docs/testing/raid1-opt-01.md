@@ -1,6 +1,6 @@
 # Quale confronto delle pagine conviene a RAID1?
 
-**RAID1-OPT-01 · TS-419P+ · Linux 6.12.119 · candidata sperimentale 96.** Entrambe le varianti sono costruibili come singolo modulo. C4 resta la prima finalista portabile. La 96 ha completato il GET simultaneo con integrità verificata e rientro separato. Per scegliere serve una comparativa globale ammessa sul Kirkwood. Nessuna modifica alla candidata, al regolatore MD o alla stabile.
+**RAID1-OPT-01 · TS-419P+ · Linux 6.12.119 · candidata sperimentale 96.** Entrambe le varianti sono costruibili come singolo modulo. C4 resta la prima finalista portabile. La 96 ha completato il GET simultaneo con integrità verificata e rientro separato. Il check isolato C4 raggiunge 70,24 contro 35,98 MiB/s. La comparazione fra servizi e la replica in ordine inverso restano aperte. Nessuna modifica alla candidata, al regolatore MD o alla stabile.
 
 [Prove di partenza sulla 96](p4.md) · [Metodo 1.1 e priorità](https://github.com/LoreXaI/Revival-OS/blob/9b23c44/wiki/docs/testing/opportunita.md) · [Protocollo congelato](https://github.com/LoreXaI/Revival-OS/blob/05935c9/tools/raid1-opt-01/PLAN.md) · [Sorgenti e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/30f71ab/tools/raid1-opt-01)
 
@@ -247,6 +247,48 @@ Dove il lavoro era partito, il custode ha annullato il proprio check, verificato
 Sono passati 38 casi a riposo e 38 sotto check con dati sintetici e shell ARM, più 17 sul percorso del custode. L’intervento riguarda il solo osservatore di laboratorio. Il servizio di protezione della candidata rimane invariato. Le riletture ammesse vanno conteggiate perché costano CPU e spostano il tempo dei campioni.
 
 [Riduttore delle esclusioni](https://github.com/LoreXaI/Revival-OS/blob/dd26275/tools/raid1-opt-01/c4_admission.py) · [c4-veto.json](evidence/raid1-opt-01/v12/c4-veto.json) · [manifest.json](evidence/raid1-opt-01/v12/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v12/SHA256SUMS.txt)
+
+## Quante letture risparmia il check con C4?
+
+Sul TS-419P+ il primo check isolato C4 valido **quasi raddoppia l’avanzamento (+95,23%) e riduce del 48,87% il tempo CPU globale per MiB**. Il core resta saturo. Sono due finestre su avvii diversi, a limiti nativi invariati, senza client, ciascuna con nove campioni a regime e due a riposo per lato. Entrambi i check dedicati sono stati annullati con conferma e rientro. Nessuna rilettura passiva scartata con C4. Il confronto non misura il solo predicato né un intero check.
+
+| Misura | REF · PHY-01 r2 solo-03 | C4 · solo-04 |
+|---|---:|---:|
+| Finestra e avanzamento | 47,87 s · 1.722,19 MiB | 49,43 s · 3.471,75 MiB |
+| MiB/s logici | 35,976 | 70,236 |
+| CPU occupata · ms/MiB | 100% · 27,790 | 99,76% · 14,209 |
+| Letture · fusioni | 29.006 · 26.112 | 28.101 · 82.995 |
+| KiB per lettura · equivalenti da 64 KiB | 121,63 · 1,90 | 253,04 · 3,95 |
+| Letture/s · per MiB | 605,93 · 16,843 | 568,50 · 8,094 |
+| IRQ storage totali · al secondo · per MiB | 28.998 · 605,77 · 16,838 | 27.864 · 563,71 · 8,026 |
+| (Letture + fusioni) / MiB logico | 32,005 | 32,000 |
+
+| Disco del membro | Settori letti | Letture | Fusioni | ms pesati | Profondità media | Letture/s | Letture/MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| REF 1 | 3.528.576 | 14.501 | 13.059 | 29.156 | 0,609 | 302,92 | 8,42 |
+| REF 2 | 3.527.424 | 14.505 | 13.053 | 30.699 | 0,641 | 303,01 | 8,42 |
+| C4 1 | 7.110.656 | 14.062 | 41.486 | 117.368 | 2,374 | 284,48 | 4,05 |
+| C4 2 | 7.110.656 | 14.039 | 41.509 | 121.927 | 2,467 | 284,02 | 4,04 |
+
+I settori valgono 512 B. I MiB al denominatore sono logici. Il conteggio IRQ è condiviso e compare una volta sola. Il rapporto IRQ/lettura cambia poco, da 1,000 a 0,992. Non dimostra coalescenza SATA. Durante le finestre zero scritture ai membri e nessun I/O ordinario sul volume MD. Fra ultimo campione e primo riposo si aggiungono quattro settori scritti per membro su entrambi gli avvii, di origine indeterminata.
+
+Il progresso comune è limitato a 3.273.024–3.331.840 KiB, appena 57,4375 MiB senza bordi coincidenti. Nessun conteggio interpolato né equivalenza fra progresso MD e LBA su disco. La profondità è stimata dividendo la variazione dei millisecondi pesati per la durata in millisecondi. In [part_stat.h](https://github.com/gregkh/linux/blob/v6.12.119/include/linux/part_stat.h#L60-L80) le somme includono il contributo delle partizioni sul disco padre, mentre il contatore istantaneo è locale. Gli zeri di `stat[8]` nei nove campioni del disco non escludono lavoro sulla partizione. [Origine dei tempi](https://github.com/gregkh/linux/blob/v6.12.119/block/genhd.c#L979-L1020).
+
+### Sono necessariamente quattro BIO per richiesta?
+
+No. La [0009](https://github.com/LoreXaI/Revival-OS/blob/6a6e1b1/buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch) sul check ARM usa 4 × 128 settori come soglia per esaminare la contesa sopra il minimo. Non impone la profondità 4. La barriera RAID1 ha `RESYNC_DEPTH=32` e `raid1_sync_request` costruisce BIO fino a 64 KiB. Il produttore apre un plug e il worker libera il buffer prima di segnalare il completamento nel caso sano. Un confronto più veloce può quindi cambiare quando il produttore torna a emettere e quando si svuota il plug.
+
+[blk_mq_submit_bio](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-mq.c#L2955-L2970) tenta la [fusione nel plug per coda](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-merge.c#L1187-L1210) e poi quella dello scheduler, qui mq-deadline. La [soglia di 128 KiB](https://github.com/gregkh/linux/blob/v6.12.119/block/blk-mq.c#L1375-L1400) interviene all’aggiunta di una nuova richiesta. Un BIO assorbito può far crescere la richiesta già presente oltre tale soglia. Il contatore di fusioni unisce più vie, incluse fusioni fra richieste.
+
+Negli ultimi due intervalli C4 le medie per membro superano 256 KiB. Nell’ultimo sono **315,32 e 318,34 KiB**. Il controesempio riproducibile assume sole unità intere da 64 KiB. In ogni intervallo ricostruisce le stesse letture e gli stessi settori con taglie da 2, 3 o 5 unità oppure con 3, 4 o 5. Nel primo caso le richieste da quattro sono zero, nel secondo sono 11.196 e 11.193. Il saldo ai bordi concilia le fusioni registrate prima della conclusione delle letture. I due esempi illustrano un limite dei contatori. Non ricostruiscono la sequenza congiunta delle due code.
+
+Per discriminare la causa nel guest REF, C4 e R servono taglie finali al dispatch, motivi di svuotamento, tempi di restituzione dei buffer, pause del produttore e lavoro emesso fra due drenaggi. Variare una sola leva alla volta. Un gruppo logico da 256 KiB in R-ML-01 potrebbe arrivare ai due dischi frazionato o accorpato ad altro lavoro. Prima di attribuire il risultato alla cessione, confrontare con e senza cessione a volume, geometria e tasso effettivo equivalenti.
+
+**SMB su C4 resta aperto.** Il bordo 06 è escluso per cambio della prova di protezione. Con il bordo 07 il tentativo mixed-02 ha restituito `start lock` prima dell’ACK, senza check o GET. Lo stato finale del lanciatore era indeterminato. B ha confermato separatamente RAID inattivo, assenza di errori, ritiro dei file propri e ripresa del processo desktop. Nessuna stima del vantaggio applicativo da questo tentativo.
+
+[Codice della riduzione](https://github.com/LoreXaI/Revival-OS/blob/6a6e1b1/tools/raid1-opt-01/aggregation.py)
+
+[REF.json](evidence/raid1-opt-01/v13/REF.json) · [C4.json](evidence/raid1-opt-01/v13/C4.json) · [REF-io.json](evidence/raid1-opt-01/v13/REF-io.json) · [C4-io.json](evidence/raid1-opt-01/v13/C4-io.json) · [aggregation.json](evidence/raid1-opt-01/v13/aggregation.json) · [witness.json](evidence/raid1-opt-01/v13/witness.json) · [manifest.json](evidence/raid1-opt-01/v13/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v13/SHA256SUMS.txt)
 
 ## Come si decide sul Kirkwood?
 

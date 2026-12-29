@@ -1,0 +1,657 @@
+{
+  "elapsed_ms": {
+    "ACK": 4508,
+    "ARMED": 0,
+    "CANCEL": 96689,
+    "FINAL": 102838,
+    "GO": 1,
+    "READY": 45449,
+    "RELEASE": 102838,
+    "STOP": 96689
+  },
+  "files": 21,
+  "halves": [
+    {
+      "balance_pct": 0.03174379232506741,
+      "busy_ms": 23950,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 27.03160270880361,
+      "dose_MiB": 886.0,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 580,
+        "storage": 15163,
+        "total": 18357
+      },
+      "members": [
+        {
+          "busy_pct": 15.448851774532148,
+          "mean_KiB": 119.67308199314527,
+          "mean_queue": 0.6336951983299308,
+          "merged": 6592,
+          "read_ops": 7586,
+          "read_sectors": 1815680
+        },
+        {
+          "busy_pct": 16.367432150315143,
+          "mean_KiB": 119.62869198312237,
+          "mean_queue": 0.6668893528184526,
+          "merged": 6592,
+          "read_ops": 7584,
+          "read_sectors": 1814528
+        }
+      ],
+      "progress_KiB": [
+        1568320,
+        2475584
+      ],
+      "rate_MiB_s": 36.99373695198779,
+      "reads": 15170,
+      "reads_MiB": 17.121896162528216,
+      "span_s": 23.94999999999709,
+      "storage_irq_MiB": 17.113995485327315,
+      "ticks": [
+        141,
+        0,
+        2250,
+        0,
+        0,
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "balance_pct": 0.022423200538157495,
+      "busy_ms": 23910,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 28.594065326257567,
+      "dose_MiB": 836.1875,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 338,
+        "storage": 13835,
+        "total": 16803
+      },
+      "members": [
+        {
+          "busy_pct": 13.336120401338766,
+          "mean_KiB": 123.85365148228489,
+          "mean_queue": 0.5844063545150928,
+          "merged": 6467,
+          "read_ops": 6915,
+          "read_sectors": 1712896
+        },
+        {
+          "busy_pct": 13.921404682275265,
+          "mean_KiB": 123.74627943938737,
+          "mean_queue": 0.6156772575251286,
+          "merged": 6461,
+          "read_ops": 6921,
+          "read_sectors": 1712896
+        }
+      ],
+      "progress_KiB": [
+        2475584,
+        3331840
+      ],
+      "rate_MiB_s": 34.957671404684824,
+      "reads": 13836,
+      "reads_MiB": 16.546528141116674,
+      "span_s": 23.919999999998254,
+      "storage_irq_MiB": 16.545332237087973,
+      "ticks": [
+        190,
+        0,
+        2199,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    }
+  ],
+  "idle": [
+    {
+      "busy_ms": 500,
+      "busy_pct": 9.328358208955224,
+      "iowait_pct": 0.0,
+      "span_s": 5.360000000000582,
+      "ticks": [
+        12,
+        0,
+        37,
+        486,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "busy_ms": 1110,
+      "busy_pct": 19.964028776978417,
+      "iowait_pct": 0.0,
+      "span_s": 5.569999999999709,
+      "ticks": [
+        51,
+        0,
+        60,
+        445,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "intervals": [
+    {
+      "balance_pct": 0.15754798052134422,
+      "busy_ms": 5860,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 26.857633915783442,
+      "dose_MiB": 218.1875,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 210,
+        "storage": 3601,
+        "total": 4455
+      },
+      "members": [
+        {
+          "busy_pct": 14.310051107336735,
+          "mean_KiB": 124.27287853577371,
+          "mean_queue": 0.6461669505967648,
+          "merged": 1691,
+          "read_ops": 1803,
+          "read_sectors": 448128
+        },
+        {
+          "busy_pct": 14.991482112448008,
+          "mean_KiB": 124.09106052193226,
+          "mean_queue": 0.6729131175473821,
+          "merged": 1691,
+          "read_ops": 1801,
+          "read_sectors": 446976
+        }
+      ],
+      "progress_KiB": [
+        1568320,
+        1791744
+      ],
+      "rate_MiB_s": 37.169931856928976,
+      "reads": 3604,
+      "reads_MiB": 16.517903179604698,
+      "span_s": 5.869999999995343,
+      "storage_irq_MiB": 16.50415353766829,
+      "ticks": [
+        33,
+        0,
+        550,
+        0,
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "balance_pct": -0.02774694783573839,
+      "busy_ms": 6160,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 27.34739178690344,
+      "dose_MiB": 225.25,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 240,
+        "storage": 3942,
+        "total": 4845
+      },
+      "members": [
+        {
+          "busy_pct": 16.720779220769742,
+          "mean_KiB": 116.9923896499239,
+          "mean_queue": 0.632792207791849,
+          "merged": 1632,
+          "read_ops": 1971,
+          "read_sectors": 461184
+        },
+        {
+          "busy_pct": 18.019480519470303,
+          "mean_KiB": 116.9923896499239,
+          "mean_queue": 0.6727272727268914,
+          "merged": 1632,
+          "read_ops": 1971,
+          "read_sectors": 461184
+        }
+      ],
+      "progress_KiB": [
+        1791744,
+        2022400
+      ],
+      "rate_MiB_s": 36.56655844153771,
+      "reads": 3942,
+      "reads_MiB": 17.500554938956714,
+      "span_s": 6.1600000000034925,
+      "storage_irq_MiB": 17.500554938956714,
+      "ticks": [
+        41,
+        0,
+        574,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "balance_pct": 0.18131101813110284,
+      "busy_ms": 6110,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 27.26917712691771,
+      "dose_MiB": 224.0625,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 72,
+        "storage": 3896,
+        "total": 4638
+      },
+      "members": [
+        {
+          "busy_pct": 14.449917898202047,
+          "mean_KiB": 117.90339157245631,
+          "mean_queue": 0.6257799671596364,
+          "merged": 1648,
+          "read_ops": 1946,
+          "read_sectors": 458880
+        },
+        {
+          "busy_pct": 15.927750410518165,
+          "mean_KiB": 118.08820512820513,
+          "mean_queue": 0.6576354679806727,
+          "merged": 1648,
+          "read_ops": 1950,
+          "read_sectors": 460544
+        }
+      ],
+      "progress_KiB": [
+        2022400,
+        2251840
+      ],
+      "rate_MiB_s": 36.79187192120337,
+      "reads": 3896,
+      "reads_MiB": 17.38800557880056,
+      "span_s": 6.0899999999965075,
+      "storage_irq_MiB": 17.38800557880056,
+      "ticks": [
+        32,
+        0,
+        579,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "balance_pct": -0.18592677345538045,
+      "busy_ms": 5820,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 26.63615560640732,
+      "dose_MiB": 218.5,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 58,
+        "storage": 3724,
+        "total": 4419
+      },
+      "members": [
+        {
+          "busy_pct": 16.295025728983113,
+          "mean_KiB": 119.90568060021437,
+          "mean_queue": 0.6303602058317151,
+          "merged": 1621,
+          "read_ops": 1866,
+          "read_sectors": 447488
+        },
+        {
+          "busy_pct": 16.466552315603987,
+          "mean_KiB": 119.71643394199785,
+          "mean_queue": 0.6643224699826483,
+          "merged": 1621,
+          "read_ops": 1862,
+          "read_sectors": 445824
+        }
+      ],
+      "progress_KiB": [
+        2251840,
+        2475584
+      ],
+      "rate_MiB_s": 37.47855917666116,
+      "reads": 3728,
+      "reads_MiB": 17.06178489702517,
+      "span_s": 5.830000000001746,
+      "storage_irq_MiB": 17.043478260869566,
+      "ticks": [
+        35,
+        0,
+        547,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "balance_pct": 0.0,
+      "busy_ms": 5860,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 34.21897810218978,
+      "dose_MiB": 171.25,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 133,
+        "storage": 2360,
+        "total": 3149
+      },
+      "members": [
+        {
+          "busy_pct": 10.068259385664529,
+          "mean_KiB": 149.36967632027256,
+          "mean_queue": 0.5085324232081406,
+          "merged": 1575,
+          "read_ops": 1174,
+          "read_sectors": 350720
+        },
+        {
+          "busy_pct": 9.897610921500723,
+          "mean_KiB": 148.61016949152543,
+          "mean_queue": 0.5286689419794697,
+          "merged": 1569,
+          "read_ops": 1180,
+          "read_sectors": 350720
+        }
+      ],
+      "progress_KiB": [
+        2475584,
+        2650944
+      ],
+      "rate_MiB_s": 29.223549488051706,
+      "reads": 2354,
+      "reads_MiB": 13.745985401459855,
+      "span_s": 5.860000000000582,
+      "storage_irq_MiB": 13.781021897810218,
+      "ticks": [
+        78,
+        0,
+        508,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "balance_pct": -0.09730330831247969,
+      "busy_ms": 5820,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 25.888240200166805,
+      "dose_MiB": 224.8125,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 74,
+        "storage": 3939,
+        "total": 4649
+      },
+      "members": [
+        {
+          "busy_pct": 14.579759862774363,
+          "mean_KiB": 116.57026889903602,
+          "mean_queue": 0.6385934819895172,
+          "merged": 1616,
+          "read_ops": 1971,
+          "read_sectors": 459520
+        },
+        {
+          "busy_pct": 16.466552315603987,
+          "mean_KiB": 116.73833671399595,
+          "mean_queue": 0.6782161234989392,
+          "merged": 1616,
+          "read_ops": 1972,
+          "read_sectors": 460416
+        }
+      ],
+      "progress_KiB": [
+        2650944,
+        2881152
+      ],
+      "rate_MiB_s": 38.561320754705434,
+      "reads": 3943,
+      "reads_MiB": 17.539060328051153,
+      "span_s": 5.830000000001746,
+      "storage_irq_MiB": 17.521267723102586,
+      "ticks": [
+        26,
+        0,
+        556,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "balance_pct": 0.10051694428490077,
+      "busy_ms": 6290,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 28.90292935094773,
+      "dose_MiB": 217.625,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 93,
+        "storage": 3712,
+        "total": 4495
+      },
+      "members": [
+        {
+          "busy_pct": 14.513556618827188,
+          "mean_KiB": 120.3103448275862,
+          "mean_queue": 0.5851674641151313,
+          "merged": 1627,
+          "read_ops": 1856,
+          "read_sectors": 446592
+        },
+        {
+          "busy_pct": 15.151515151522888,
+          "mean_KiB": 120.13369272237196,
+          "mean_queue": 0.6180223285489599,
+          "merged": 1627,
+          "read_ops": 1855,
+          "read_sectors": 445696
+        }
+      ],
+      "progress_KiB": [
+        2881152,
+        3104000
+      ],
+      "rate_MiB_s": 34.708931419475455,
+      "reads": 3711,
+      "reads_MiB": 17.052268811028146,
+      "span_s": 6.269999999996799,
+      "storage_irq_MiB": 17.05686387133831,
+      "ticks": [
+        51,
+        0,
+        577,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "balance_pct": 0.08426966292134352,
+      "busy_ms": 5940,
+      "busy_pct": 100.0,
+      "cpu_ms_MiB": 26.696629213483146,
+      "dose_MiB": 222.5,
+      "iowait_pct": 0.0,
+      "irq": {
+        "eth": 38,
+        "storage": 3824,
+        "total": 4510
+      },
+      "members": [
+        {
+          "busy_pct": 14.09395973154569,
+          "mean_KiB": 119.13897596656217,
+          "mean_queue": 0.6052013422819679,
+          "merged": 1649,
+          "read_ops": 1914,
+          "read_sectors": 456064
+        },
+        {
+          "busy_pct": 14.09395973154569,
+          "mean_KiB": 119.13897596656217,
+          "mean_queue": 0.6375838926175431,
+          "merged": 1649,
+          "read_ops": 1914,
+          "read_sectors": 456064
+        }
+      ],
+      "progress_KiB": [
+        3104000,
+        3331840
+      ],
+      "rate_MiB_s": 37.33221476510614,
+      "reads": 3828,
+      "reads_MiB": 17.20449438202247,
+      "span_s": 5.959999999999127,
+      "storage_irq_MiB": 17.186516853932584,
+      "ticks": [
+        35,
+        0,
+        558,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "limits": [
+    0,
+    "max",
+    "1000 (system)",
+    "200000 (system)"
+  ],
+  "max_sample_s": 0.06999999999970896,
+  "parent_sha256": "64b4d4ee0208acbb3140aecacf90b36c80b67763c2b0fc75573862974b0dd871",
+  "total": {
+    "balance_pct": 0.027218290691344293,
+    "busy_ms": 47860,
+    "busy_pct": 100.0,
+    "cpu_ms_MiB": 27.79023770640537,
+    "dose_MiB": 1722.1875,
+    "iowait_pct": 0.0,
+    "irq": {
+      "eth": 918,
+      "storage": 28998,
+      "total": 35160
+    },
+    "members": [
+      {
+        "busy_pct": 14.39314810946453,
+        "mean_KiB": 121.66664367974623,
+        "mean_queue": 0.6090662210153088,
+        "merged": 13059,
+        "read_ops": 14501,
+        "read_sectors": 3528576
+      },
+      {
+        "busy_pct": 15.145184875706509,
+        "mean_KiB": 121.5933815925543,
+        "mean_queue": 0.641299352412847,
+        "merged": 13053,
+        "read_ops": 14505,
+        "read_sectors": 3527424
+      }
+    ],
+    "progress_KiB": [
+      1568320,
+      3331840
+    ],
+    "rate_MiB_s": 35.97634217673214,
+    "reads": 29006,
+    "reads_MiB": 16.842533115587006,
+    "span_s": 47.86999999999534,
+    "storage_irq_MiB": 16.83788786064235,
+    "ticks": [
+      331,
+      0,
+      4449,
+      0,
+      0,
+      0,
+      6,
+      0
+    ]
+  },
+  "variant": "REF",
+  "volume_KiB": 1951945556,
+  "writes_sectors_and_thermal": [
+    {
+      "celsius": [
+        30,
+        27
+      ],
+      "md": 48,
+      "members": [
+        62,
+        62
+      ]
+    },
+    {
+      "celsius": [
+        30,
+        27
+      ],
+      "md": 48,
+      "members": [
+        62,
+        62
+      ]
+    },
+    {
+      "celsius": [
+        30,
+        27
+      ],
+      "md": 48,
+      "members": [
+        62,
+        62
+      ]
+    },
+    {
+      "celsius": [
+        30,
+        27
+      ],
+      "md": 48,
+      "members": [
+        66,
+        66
+      ]
+    }
+  ]
+}

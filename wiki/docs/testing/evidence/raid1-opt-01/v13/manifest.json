@@ -1,0 +1,76 @@
+{
+  "attachments": {
+    "C4-io.json": "364051ac27ba7efed382f32d9f45a2fe0de0274a79bc3eceb33b1fae1d26a8a6",
+    "C4.json": "a3c037fac8bdb9e76d4fbf77ce9e9127d01538d4f49791e4874805aaa6ed4254",
+    "REF-io.json": "8d0ac6977ea84bdde97a6c2c471abfef933b53fc2c844910892178d89a79495b",
+    "REF.json": "01b7efd24afdbcd7363f7c00a70a148eb348d9e0a3398d47a8b101876e584c2c",
+    "aggregation.json": "443eba4958be89730a958f6214d6b74ab2b27be914dceeee8a26f3540747ffdc",
+    "witness.json": "0fc96653a1305a8e403b8ba713e34a0b02bb0a5ccc8ac3385ed1c9e01e8cbf9f"
+  },
+  "conditions": "TS-419P+ Linux 6.12.119 H3 e6f1dd08, PHY-01 r2 solo-03 versus C4 solo-04, native RAID1 check, 2 members, no client.",
+  "limits": "Private archives required for admission and extraction. Nine snapshots per plateau. Parent disk counters, shared IRQ. No per-request size or common interval. Accounting witnesses, not observed histograms.",
+  "reproduce": [
+    "cd tools/raid1-opt-01",
+    "v=../../wiki/docs/testing/evidence/raid1-opt-01/v13",
+    "(cd \"$v\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B -m unittest test_solo test_aggregation",
+    "python3 -B aggregation.py --compare \"$v/REF-io.json\" \"$v/C4-io.json\" | cmp - \"$v/aggregation.json\"",
+    "python3 -B quartets.py \"$v/C4-io.json\" | cmp - \"$v/witness.json\"",
+    "python3 -B solo.py \"$REF_ARCHIVE\" 64b4d4ee0208acbb3140aecacf90b36c80b67763c2b0fc75573862974b0dd871 REF | cmp - \"$v/REF.json\"",
+    "python3 -B aggregation.py --extract \"$REF_ARCHIVE\" 64b4d4ee0208acbb3140aecacf90b36c80b67763c2b0fc75573862974b0dd871 REF | cmp - \"$v/REF-io.json\"",
+    "python3 -B solo.py \"$C4_ARCHIVE\" c5f6fc6ce69a0c80132a5843cca778d697c174e18757f33aafee44df8698b006 C4 | cmp - \"$v/C4.json\"",
+    "python3 -B aggregation.py --extract \"$C4_ARCHIVE\" c5f6fc6ce69a0c80132a5843cca778d697c174e18757f33aafee44df8698b006 C4 | cmp - \"$v/C4-io.json\""
+  ],
+  "sources": {
+    "code": "6a6e1b18947007c58a41ea963fb96a6a1b4740b0",
+    "files": [
+      {
+        "commit": "6a6e1b18947007c58a41ea963fb96a6a1b4740b0",
+        "path": "tools/raid1-opt-01/solo.py",
+        "sha256": "d081e3330e69fe2b3c0ef1a5a47cb4f2c800347f87b5ab8433835da7b51ea53d"
+      },
+      {
+        "commit": "6a6e1b18947007c58a41ea963fb96a6a1b4740b0",
+        "path": "tools/raid1-opt-01/aggregation.py",
+        "sha256": "58bdabadd75a7d246a2390286be99527963953c9debcc7d3e36b2e57d8b36f3a"
+      },
+      {
+        "commit": "6a6e1b18947007c58a41ea963fb96a6a1b4740b0",
+        "path": "tools/raid1-opt-01/quartets.py",
+        "sha256": "25c9adfba1774972864223f22eb3873fc1e2d6ffc89750b6111120307c9ab2cb"
+      },
+      {
+        "commit": "6a6e1b18947007c58a41ea963fb96a6a1b4740b0",
+        "path": "tools/raid1-opt-01/test_aggregation.py",
+        "sha256": "2512f93287df816a9e4e800d0adbe3b18821a175be603eb6e6bbd68ca56b3786"
+      },
+      {
+        "commit": "6a6e1b18947007c58a41ea963fb96a6a1b4740b0",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "6a6e1b18947007c58a41ea963fb96a6a1b4740b0",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "6a6e1b18947007c58a41ea963fb96a6a1b4740b0",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      }
+    ],
+    "inputs": {
+      "C4": "c5f6fc6ce69a0c80132a5843cca778d697c174e18757f33aafee44df8698b006",
+      "REF": "64b4d4ee0208acbb3140aecacf90b36c80b67763c2b0fc75573862974b0dd871",
+      "c4-mixed-02-scope-close.txt": "472eab6f3f8d6c4734282a638976f7e8fc5a29b689dd31ab338dc92d2aa50828",
+      "io-plateau-ref-c4.json": "ee157fcc9e26352960c3cd1da236d8e8fd949a3f76c94e31ded4ed4cfb2a1f50",
+      "io-plateau96.py": "2a1de1d589d6b7cdee1861640eb1f66329ac873b17be2c80fcd87fd6aad6f954",
+      "raid1-opt-01-c4-mixed-02/manifest.json": "030057a0e7feb11a2fe61abc3d270d5bf2a83882008d6ec3ac1f79be2ee50752",
+      "solo-C4/survey-before-2-06.json": "86bb1894f57deefa5cb8d35b85896872e4023998135561869043c80274569323"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v13"
+}

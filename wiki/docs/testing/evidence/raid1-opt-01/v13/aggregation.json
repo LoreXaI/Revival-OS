@@ -1,0 +1,952 @@
+{
+  "regions": {
+    "REF-C4": {
+      "common_MiB": 57.4375,
+      "intersection_KiB": [
+        3273024,
+        3331840
+      ],
+      "matched_edges_KiB": []
+    }
+  },
+  "runs": {
+    "C4": {
+      "inflight": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "total": {
+        "dose_MiB": 3471.75,
+        "duration_s": 49.429999999999836,
+        "irq": 27864,
+        "irq_MiB": 8.025923525599481,
+        "irq_s": 563.7062512644162,
+        "mean_KiB": 253.0392512721967,
+        "members": [
+          {
+            "mean_KiB": 252.83231403783245,
+            "mean_depth": 2.3744284847258825,
+            "merges": 41486,
+            "merges_MiB": 11.949593144667675,
+            "merges_s": 839.2878818531284,
+            "read_ms": 117367,
+            "reads": 14062,
+            "reads_MiB": 4.050406855332326,
+            "reads_s": 284.48310742464184,
+            "residue_sectors": 512,
+            "sectors": 7110656,
+            "units64_per_read": 3.950504906841132,
+            "weighted_ms": 117368
+          },
+          {
+            "mean_KiB": 253.2465275304509,
+            "mean_depth": 2.466659923123617,
+            "merges": 41509,
+            "merges_MiB": 11.956218045654209,
+            "merges_s": 839.7531863240974,
+            "read_ms": 121928,
+            "reads": 14039,
+            "reads_MiB": 4.043781954345791,
+            "reads_s": 284.0178029536728,
+            "residue_sectors": 512,
+            "sectors": 7110656,
+            "units64_per_read": 3.956976992663295,
+            "weighted_ms": 121927
+          }
+        ],
+        "merges": 82995,
+        "ops_plus_merges_MiB": 32.0,
+        "range_KiB": [
+          3273024,
+          6828096
+        ],
+        "reads": 28101,
+        "reads_MiB": 8.094188809678116,
+        "reads_s": 568.5009103783146
+      },
+      "windows": [
+        {
+          "dose_MiB": 459.8125,
+          "duration_s": 6.059999999999945,
+          "irq": 3863,
+          "irq_MiB": 8.401250509718635,
+          "irq_s": 637.4587458745932,
+          "mean_KiB": 243.52263374485597,
+          "members": [
+            {
+              "mean_KiB": 243.5820895522388,
+              "mean_depth": 2.697689768976922,
+              "merges": 5442,
+              "merges_MiB": 11.835258937066738,
+              "merges_s": 898.0198019802061,
+              "read_ms": 16347,
+              "reads": 1943,
+              "reads_MiB": 4.225635449232024,
+              "reads_s": 320.62706270627353,
+              "residue_sectors": 1280,
+              "sectors": 946560,
+              "units64_per_read": 3.8059701492537314,
+              "weighted_ms": 16348
+            },
+            {
+              "mean_KiB": 243.46323907455013,
+              "mean_depth": 2.778877887788804,
+              "merges": 5442,
+              "merges_MiB": 11.835258937066738,
+              "merges_s": 898.0198019802061,
+              "read_ms": 16841,
+              "reads": 1945,
+              "reads_MiB": 4.229985048253364,
+              "reads_s": 320.9570957095738,
+              "residue_sectors": 1536,
+              "sectors": 947072,
+              "units64_per_read": 3.804113110539846,
+              "weighted_ms": 16840
+            }
+          ],
+          "merges": 10884,
+          "ops_plus_merges_MiB": 32.126138371618865,
+          "range_KiB": [
+            3273024,
+            3743872
+          ],
+          "reads": 3888,
+          "reads_MiB": 8.455620497485388,
+          "reads_s": 641.5841584158474
+        },
+        {
+          "dose_MiB": 466.125,
+          "duration_s": 6.269999999999982,
+          "irq": 3945,
+          "irq_MiB": 8.46339501206758,
+          "irq_s": 629.1866028708152,
+          "mean_KiB": 239.25955734406438,
+          "members": [
+            {
+              "mean_KiB": 239.20361990950227,
+              "mean_depth": 2.65693779904307,
+              "merges": 5443,
+              "merges_MiB": 11.677125234647358,
+              "merges_s": 868.1020733652338,
+              "read_ms": 16660,
+              "reads": 1989,
+              "reads_MiB": 4.267095736122285,
+              "reads_s": 317.22488038277606,
+              "residue_sectors": 256,
+              "sectors": 951552,
+              "units64_per_read": 3.737556561085973,
+              "weighted_ms": 16659
+            },
+            {
+              "mean_KiB": 239.3155510820332,
+              "mean_depth": 2.699043062200965,
+              "merges": 5443,
+              "merges_MiB": 11.677125234647358,
+              "merges_s": 868.1020733652338,
+              "read_ms": 16922,
+              "reads": 1987,
+              "reads_MiB": 4.262805041566104,
+              "reads_s": 316.90590111642837,
+              "residue_sectors": 0,
+              "sectors": 951040,
+              "units64_per_read": 3.739305485656769,
+              "weighted_ms": 16923
+            }
+          ],
+          "merges": 10886,
+          "ops_plus_merges_MiB": 31.884151246983105,
+          "range_KiB": [
+            3743872,
+            4221184
+          ],
+          "reads": 3976,
+          "reads_MiB": 8.529900777688388,
+          "reads_s": 634.1307814992044
+        },
+        {
+          "dose_MiB": 469.375,
+          "duration_s": 6.2999999999999545,
+          "irq": 3794,
+          "irq_MiB": 8.083089214380825,
+          "irq_s": 602.2222222222266,
+          "mean_KiB": 250.64302477183833,
+          "members": [
+            {
+              "mean_KiB": 250.75574112734864,
+              "mean_depth": 2.5777777777777966,
+              "merges": 5593,
+              "merges_MiB": 11.915845539280959,
+              "merges_s": 887.7777777777842,
+              "read_ms": 16239,
+              "reads": 1916,
+              "reads_MiB": 4.08202396804261,
+              "reads_s": 304.1269841269863,
+              "residue_sectors": -256,
+              "sectors": 960896,
+              "units64_per_read": 3.9180584551148225,
+              "weighted_ms": 16240
+            },
+            {
+              "mean_KiB": 250.53048462741012,
+              "mean_depth": 2.623809523809543,
+              "merges": 5607,
+              "merges_MiB": 11.945672436750998,
+              "merges_s": 890.0000000000065,
+              "read_ms": 16530,
+              "reads": 1919,
+              "reads_MiB": 4.088415446071904,
+              "reads_s": 304.6031746031768,
+              "residue_sectors": -1792,
+              "sectors": 961536,
+              "units64_per_read": 3.914538822303283,
+              "weighted_ms": 16530
+            }
+          ],
+          "merges": 11200,
+          "ops_plus_merges_MiB": 32.031957390146474,
+          "range_KiB": [
+            4221184,
+            4701824
+          ],
+          "reads": 3835,
+          "reads_MiB": 8.170439414114513,
+          "reads_s": 608.7301587301631
+        },
+        {
+          "dose_MiB": 391.3125,
+          "duration_s": 6.190000000000055,
+          "irq": 3137,
+          "irq_MiB": 8.016610765053505,
+          "irq_s": 506.7851373182508,
+          "mean_KiB": 254.09258084971464,
+          "members": [
+            {
+              "mean_KiB": 254.0126742712294,
+              "mean_depth": 2.142487883683341,
+              "merges": 4683,
+              "merges_MiB": 11.967417345471969,
+              "merges_s": 756.5428109854538,
+              "read_ms": 13262,
+              "reads": 1578,
+              "reads_MiB": 4.0325826545280306,
+              "reads_s": 254.9273021001593,
+              "residue_sectors": 256,
+              "sectors": 801664,
+              "units64_per_read": 3.9689480354879594,
+              "weighted_ms": 13262
+            },
+            {
+              "mean_KiB": 254.17258883248732,
+              "mean_depth": 2.2074313408723554,
+              "merges": 4669,
+              "merges_MiB": 11.931640313049034,
+              "merges_s": 754.2810985460353,
+              "read_ms": 13665,
+              "reads": 1576,
+              "reads_MiB": 4.0274716498961824,
+              "reads_s": 254.60420032309952,
+              "residue_sectors": 1792,
+              "sectors": 801152,
+              "units64_per_read": 3.9714467005076144,
+              "weighted_ms": 13664
+            }
+          ],
+          "merges": 9352,
+          "ops_plus_merges_MiB": 31.959111962945215,
+          "range_KiB": [
+            4701824,
+            5102528
+          ],
+          "reads": 3154,
+          "reads_MiB": 8.060054304424213,
+          "reads_s": 509.5315024232588
+        },
+        {
+          "dose_MiB": 439.6875,
+          "duration_s": 6.119999999999891,
+          "irq": 3583,
+          "irq_MiB": 8.148969438521677,
+          "irq_s": 585.4575163398797,
+          "mean_KiB": 248.6174273858921,
+          "members": [
+            {
+              "mean_KiB": 247.74421168687982,
+              "mean_depth": 2.39199346405233,
+              "merges": 5220,
+              "merges_MiB": 11.872068230277186,
+              "merges_s": 852.9411764706034,
+              "read_ms": 14639,
+              "reads": 1814,
+              "reads_MiB": 4.125657427149965,
+              "reads_s": 296.4052287581752,
+              "residue_sectors": -1536,
+              "sectors": 898816,
+              "units64_per_read": 3.8710033076074972,
+              "weighted_ms": 14639
+            },
+            {
+              "mean_KiB": 249.49694614103277,
+              "mean_depth": 2.644934640522923,
+              "merges": 5232,
+              "merges_MiB": 11.899360341151386,
+              "merges_s": 854.9019607843289,
+              "read_ms": 16187,
+              "reads": 1801,
+              "reads_MiB": 4.096090973702914,
+              "reads_s": 294.2810457516392,
+              "residue_sectors": -1536,
+              "sectors": 898688,
+              "units64_per_read": 3.898389783453637,
+              "weighted_ms": 16187
+            }
+          ],
+          "merges": 10452,
+          "ops_plus_merges_MiB": 31.99317697228145,
+          "range_KiB": [
+            5102528,
+            5552768
+          ],
+          "reads": 3615,
+          "reads_MiB": 8.221748400852878,
+          "reads_s": 590.6862745098144
+        },
+        {
+          "dose_MiB": 460.25,
+          "duration_s": 5.940000000000055,
+          "irq": 3863,
+          "irq_MiB": 8.39326453014666,
+          "irq_s": 650.3367003366943,
+          "mean_KiB": 241.65037112874327,
+          "members": [
+            {
+              "mean_KiB": 241.50819672131146,
+              "mean_depth": 2.7185185185184935,
+              "merges": 5402,
+              "merges_MiB": 11.737099402498641,
+              "merges_s": 909.427609427601,
+              "read_ms": 16148,
+              "reads": 1952,
+              "reads_MiB": 4.241173275393808,
+              "reads_s": 328.6195286195256,
+              "residue_sectors": 1536,
+              "sectors": 942848,
+              "units64_per_read": 3.7735655737704916,
+              "weighted_ms": 16148
+            },
+            {
+              "mean_KiB": 241.7923273657289,
+              "mean_depth": 2.8678451178450914,
+              "merges": 5427,
+              "merges_MiB": 11.791417707767518,
+              "merges_s": 913.6363636363552,
+              "read_ms": 17035,
+              "reads": 1955,
+              "reads_MiB": 4.247691472026073,
+              "reads_s": 329.1245791245761,
+              "residue_sectors": 512,
+              "sectors": 945408,
+              "units64_per_read": 3.778005115089514,
+              "weighted_ms": 17035
+            }
+          ],
+          "merges": 10829,
+          "ops_plus_merges_MiB": 32.01738185768604,
+          "range_KiB": [
+            5552768,
+            6024064
+          ],
+          "reads": 3907,
+          "reads_MiB": 8.48886474741988,
+          "reads_s": 657.7441077441017
+        },
+        {
+          "dose_MiB": 460.5625,
+          "duration_s": 6.230000000000018,
+          "irq": 3591,
+          "irq_MiB": 7.796987379563034,
+          "irq_s": 576.4044943820207,
+          "mean_KiB": 259.8558459422283,
+          "members": [
+            {
+              "mean_KiB": 259.8723872387239,
+              "mean_depth": 2.5277688603531225,
+              "merges": 5577,
+              "merges_MiB": 12.10910571312254,
+              "merges_s": 895.184590690206,
+              "read_ms": 15748,
+              "reads": 1818,
+              "reads_MiB": 3.9473469941647443,
+              "reads_s": 291.8138041733539,
+              "residue_sectors": -1664,
+              "sectors": 944896,
+              "units64_per_read": 4.060506050605061,
+              "weighted_ms": 15748
+            },
+            {
+              "mean_KiB": 259.8392955421024,
+              "mean_depth": 2.578651685393251,
+              "merges": 5566,
+              "merges_MiB": 12.085221875424073,
+              "merges_s": 893.4189406099492,
+              "read_ms": 16064,
+              "reads": 1817,
+              "reads_MiB": 3.9451757361921564,
+              "reads_s": 291.6532905296942,
+              "residue_sectors": -768,
+              "sectors": 944256,
+              "units64_per_read": 4.05998899284535,
+              "weighted_ms": 16065
+            }
+          ],
+          "merges": 11143,
+          "ops_plus_merges_MiB": 32.086850318903515,
+          "range_KiB": [
+            6024064,
+            6495680
+          ],
+          "reads": 3635,
+          "reads_MiB": 7.892522730356901,
+          "reads_s": 583.467094703048
+        },
+        {
+          "dose_MiB": 324.625,
+          "duration_s": 6.319999999999936,
+          "irq": 2088,
+          "irq_MiB": 6.432036965729688,
+          "irq_s": 330.3797468354464,
+          "mean_KiB": 316.81683405069344,
+          "members": [
+            {
+              "mean_KiB": 315.31558935361215,
+              "mean_depth": 1.31708860759495,
+              "merges": 4126,
+              "merges_MiB": 12.710050057758952,
+              "merges_s": 652.8481012658293,
+              "read_ms": 8324,
+              "reads": 1052,
+              "reads_MiB": 3.240662302656912,
+              "reads_s": 166.45569620253332,
+              "residue_sectors": 640,
+              "sectors": 663424,
+              "units64_per_read": 4.92680608365019,
+              "weighted_ms": 8324
+            },
+            {
+              "mean_KiB": 318.33686236766124,
+              "mean_depth": 1.373892405063305,
+              "merges": 4123,
+              "merges_MiB": 12.700808625336927,
+              "merges_s": 652.3734177215256,
+              "read_ms": 8684,
+              "reads": 1039,
+              "reads_MiB": 3.2006160954948015,
+              "reads_s": 164.39873417721685,
+              "residue_sectors": 768,
+              "sectors": 661504,
+              "units64_per_read": 4.974013474494707,
+              "weighted_ms": 8683
+            }
+          ],
+          "merges": 8249,
+          "ops_plus_merges_MiB": 31.852137081247594,
+          "range_KiB": [
+            6495680,
+            6828096
+          ],
+          "reads": 2091,
+          "reads_MiB": 6.441278398151714,
+          "reads_s": 330.85443037975017
+        }
+      ]
+    },
+    "REF": {
+      "inflight": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "total": {
+        "dose_MiB": 1722.1875,
+        "duration_s": 47.86999999999534,
+        "irq": 28998,
+        "irq_MiB": 16.83788786064235,
+        "irq_s": 605.7656152079136,
+        "mean_KiB": 121.63000758463767,
+        "members": [
+          {
+            "mean_KiB": 121.66664367974623,
+            "mean_depth": 0.6090662210153088,
+            "merges": 13059,
+            "merges_MiB": 7.582798040283071,
+            "merges_s": 272.80133695427764,
+            "read_ms": 29156,
+            "reads": 14501,
+            "reads_MiB": 8.42010524405734,
+            "reads_s": 302.9245874243035,
+            "residue_sectors": 896,
+            "sectors": 3528576,
+            "units64_per_read": 1.9010413074960348,
+            "weighted_ms": 29156
+          },
+          {
+            "mean_KiB": 121.5933815925543,
+            "mean_depth": 0.641299352412847,
+            "merges": 13053,
+            "merges_MiB": 7.579314099074578,
+            "merges_s": 272.67599749323733,
+            "read_ms": 30698,
+            "reads": 14505,
+            "reads_MiB": 8.422427871529669,
+            "reads_s": 303.0081470649971,
+            "residue_sectors": 0,
+            "sectors": 3527424,
+            "units64_per_read": 1.8998965873836609,
+            "weighted_ms": 30699
+          }
+        ],
+        "merges": 26112,
+        "ops_plus_merges_MiB": 32.004645254944656,
+        "range_KiB": [
+          1568320,
+          3331840
+        ],
+        "reads": 29006,
+        "reads_MiB": 16.842533115587006,
+        "reads_s": 605.9327344893006
+      },
+      "windows": [
+        {
+          "dose_MiB": 218.1875,
+          "duration_s": 5.869999999995343,
+          "irq": 3601,
+          "irq_MiB": 16.50415353766829,
+          "irq_s": 613.4582623514236,
+          "mean_KiB": 124.18201997780244,
+          "members": [
+            {
+              "mean_KiB": 124.27287853577371,
+              "mean_depth": 0.6461669505967648,
+              "merges": 1691,
+              "merges_MiB": 7.750214838155256,
+              "merges_s": 288.0749574107907,
+              "read_ms": 3793,
+              "reads": 1803,
+              "reads_MiB": 8.263534803781152,
+              "reads_s": 307.15502555390634,
+              "residue_sectors": 896,
+              "sectors": 448128,
+              "units64_per_read": 1.9417637271214643,
+              "weighted_ms": 3793
+            },
+            {
+              "mean_KiB": 124.09106052193226,
+              "mean_depth": 0.6729131175473821,
+              "merges": 1691,
+              "merges_MiB": 7.750214838155256,
+              "merges_s": 288.0749574107907,
+              "read_ms": 3950,
+              "reads": 1801,
+              "reads_MiB": 8.254368375823546,
+              "reads_s": 306.81431005135073,
+              "residue_sectors": 0,
+              "sectors": 446976,
+              "units64_per_read": 1.9389228206551916,
+              "weighted_ms": 3950
+            }
+          ],
+          "merges": 3382,
+          "ops_plus_merges_MiB": 32.01833285591521,
+          "range_KiB": [
+            1568320,
+            1791744
+          ],
+          "reads": 3604,
+          "reads_MiB": 16.517903179604698,
+          "reads_s": 613.9693356052571
+        },
+        {
+          "dose_MiB": 225.25,
+          "duration_s": 6.1600000000034925,
+          "irq": 3942,
+          "irq_MiB": 17.500554938956714,
+          "irq_s": 639.9350649347022,
+          "mean_KiB": 116.9923896499239,
+          "members": [
+            {
+              "mean_KiB": 116.9923896499239,
+              "mean_depth": 0.632792207791849,
+              "merges": 1632,
+              "merges_MiB": 7.245283018867925,
+              "merges_s": 264.93506493491475,
+              "read_ms": 3898,
+              "reads": 1971,
+              "reads_MiB": 8.750277469478357,
+              "reads_s": 319.9675324673511,
+              "residue_sectors": 0,
+              "sectors": 461184,
+              "units64_per_read": 1.8280060882800608,
+              "weighted_ms": 3898
+            },
+            {
+              "mean_KiB": 116.9923896499239,
+              "mean_depth": 0.6727272727268914,
+              "merges": 1632,
+              "merges_MiB": 7.245283018867925,
+              "merges_s": 264.93506493491475,
+              "read_ms": 4144,
+              "reads": 1971,
+              "reads_MiB": 8.750277469478357,
+              "reads_s": 319.9675324673511,
+              "residue_sectors": 0,
+              "sectors": 461184,
+              "units64_per_read": 1.8280060882800608,
+              "weighted_ms": 4144
+            }
+          ],
+          "merges": 3264,
+          "ops_plus_merges_MiB": 31.991120976692564,
+          "range_KiB": [
+            1791744,
+            2022400
+          ],
+          "reads": 3942,
+          "reads_MiB": 17.500554938956714,
+          "reads_s": 639.9350649347022
+        },
+        {
+          "dose_MiB": 224.0625,
+          "duration_s": 6.0899999999965075,
+          "irq": 3896,
+          "irq_MiB": 17.38800557880056,
+          "irq_s": 639.7372742203997,
+          "mean_KiB": 117.99589322381931,
+          "members": [
+            {
+              "mean_KiB": 117.90339157245631,
+              "mean_depth": 0.6257799671596364,
+              "merges": 1648,
+              "merges_MiB": 7.355090655509065,
+              "merges_s": 270.6075533663292,
+              "read_ms": 3811,
+              "reads": 1946,
+              "reads_MiB": 8.68507670850767,
+              "reads_s": 319.5402298852407,
+              "residue_sectors": -1152,
+              "sectors": 458880,
+              "units64_per_read": 1.84224049331963,
+              "weighted_ms": 3811
+            },
+            {
+              "mean_KiB": 118.08820512820513,
+              "mean_depth": 0.6576354679806727,
+              "merges": 1648,
+              "merges_MiB": 7.355090655509065,
+              "merges_s": 270.6075533663292,
+              "read_ms": 4004,
+              "reads": 1950,
+              "reads_MiB": 8.702928870292887,
+              "reads_s": 320.197044335159,
+              "residue_sectors": 0,
+              "sectors": 460544,
+              "units64_per_read": 1.8451282051282052,
+              "weighted_ms": 4005
+            }
+          ],
+          "merges": 3296,
+          "ops_plus_merges_MiB": 32.09818688981869,
+          "range_KiB": [
+            2022400,
+            2251840
+          ],
+          "reads": 3896,
+          "reads_MiB": 17.38800557880056,
+          "reads_s": 639.7372742203997
+        },
+        {
+          "dose_MiB": 218.5,
+          "duration_s": 5.830000000001746,
+          "irq": 3724,
+          "irq_MiB": 17.043478260869566,
+          "irq_s": 638.765008576138,
+          "mean_KiB": 119.81115879828326,
+          "members": [
+            {
+              "mean_KiB": 119.90568060021437,
+              "mean_depth": 0.6303602058317151,
+              "merges": 1621,
+              "merges_MiB": 7.418764302059497,
+              "merges_s": 278.0445969124382,
+              "read_ms": 3675,
+              "reads": 1866,
+              "reads_MiB": 8.540045766590389,
+              "reads_s": 320.0686106345525,
+              "residue_sectors": 1152,
+              "sectors": 447488,
+              "units64_per_read": 1.8735262593783495,
+              "weighted_ms": 3675
+            },
+            {
+              "mean_KiB": 119.71643394199785,
+              "mean_depth": 0.6643224699826483,
+              "merges": 1621,
+              "merges_MiB": 7.418764302059497,
+              "merges_s": 278.0445969124382,
+              "read_ms": 3874,
+              "reads": 1862,
+              "reads_MiB": 8.521739130434783,
+              "reads_s": 319.382504288069,
+              "residue_sectors": 0,
+              "sectors": 445824,
+              "units64_per_read": 1.8705692803437164,
+              "weighted_ms": 3873
+            }
+          ],
+          "merges": 3242,
+          "ops_plus_merges_MiB": 31.899313501144164,
+          "range_KiB": [
+            2251840,
+            2475584
+          ],
+          "reads": 3728,
+          "reads_MiB": 17.06178489702517,
+          "reads_s": 639.4511149226215
+        },
+        {
+          "dose_MiB": 171.25,
+          "duration_s": 5.860000000000582,
+          "irq": 2360,
+          "irq_MiB": 13.781021897810218,
+          "irq_s": 402.73037542658113,
+          "mean_KiB": 148.9889549702634,
+          "members": [
+            {
+              "mean_KiB": 149.36967632027256,
+              "mean_depth": 0.5085324232081406,
+              "merges": 1575,
+              "merges_MiB": 9.197080291970803,
+              "merges_s": 268.7713310579938,
+              "read_ms": 2979,
+              "reads": 1174,
+              "reads_MiB": 6.855474452554745,
+              "reads_s": 200.34129692830774,
+              "residue_sectors": -1152,
+              "sectors": 350720,
+              "units64_per_read": 2.3339011925042588,
+              "weighted_ms": 2980
+            },
+            {
+              "mean_KiB": 148.61016949152543,
+              "mean_depth": 0.5286689419794697,
+              "merges": 1569,
+              "merges_MiB": 9.162043795620438,
+              "merges_s": 267.74744027301097,
+              "read_ms": 3097,
+              "reads": 1180,
+              "reads_MiB": 6.890510948905109,
+              "reads_s": 201.36518771329057,
+              "residue_sectors": -1152,
+              "sectors": 350720,
+              "units64_per_read": 2.3220338983050848,
+              "weighted_ms": 3098
+            }
+          ],
+          "merges": 3144,
+          "ops_plus_merges_MiB": 32.105109489051095,
+          "range_KiB": [
+            2475584,
+            2650944
+          ],
+          "reads": 2354,
+          "reads_MiB": 13.745985401459855,
+          "reads_s": 401.7064846415983
+        },
+        {
+          "dose_MiB": 224.8125,
+          "duration_s": 5.830000000001746,
+          "irq": 3939,
+          "irq_MiB": 17.521267723102586,
+          "irq_s": 675.6432246996261,
+          "mean_KiB": 116.65432411869135,
+          "members": [
+            {
+              "mean_KiB": 116.57026889903602,
+              "mean_depth": 0.6385934819895172,
+              "merges": 1616,
+              "merges_MiB": 7.188212399221573,
+              "merges_s": 277.18696397933377,
+              "read_ms": 3724,
+              "reads": 1971,
+              "reads_MiB": 8.767306088407006,
+              "reads_s": 338.07890222974436,
+              "residue_sectors": 384,
+              "sectors": 459520,
+              "units64_per_read": 1.8214104515474379,
+              "weighted_ms": 3723
+            },
+            {
+              "mean_KiB": 116.73833671399595,
+              "mean_depth": 0.6782161234989392,
+              "merges": 1616,
+              "merges_MiB": 7.188212399221573,
+              "merges_s": 277.18696397933377,
+              "read_ms": 3954,
+              "reads": 1972,
+              "reads_MiB": 8.771754239644148,
+              "reads_s": 338.25042881636523,
+              "residue_sectors": 1152,
+              "sectors": 460416,
+              "units64_per_read": 1.8240365111561867,
+              "weighted_ms": 3954
+            }
+          ],
+          "merges": 3232,
+          "ops_plus_merges_MiB": 31.9154851264943,
+          "range_KiB": [
+            2650944,
+            2881152
+          ],
+          "reads": 3943,
+          "reads_MiB": 17.539060328051153,
+          "reads_s": 676.3293310461096
+        },
+        {
+          "dose_MiB": 217.625,
+          "duration_s": 6.269999999996799,
+          "irq": 3712,
+          "irq_MiB": 17.05686387133831,
+          "irq_s": 592.0255183416101,
+          "mean_KiB": 120.22204257612503,
+          "members": [
+            {
+              "mean_KiB": 120.3103448275862,
+              "mean_depth": 0.5851674641151313,
+              "merges": 1627,
+              "merges_MiB": 7.476163124641011,
+              "merges_s": 259.4896331739762,
+              "read_ms": 3669,
+              "reads": 1856,
+              "reads_MiB": 8.528431935669156,
+              "reads_s": 296.01275917080505,
+              "residue_sectors": 768,
+              "sectors": 446592,
+              "units64_per_read": 1.8798491379310345,
+              "weighted_ms": 3669
+            },
+            {
+              "mean_KiB": 120.13369272237196,
+              "mean_depth": 0.6180223285489599,
+              "merges": 1627,
+              "merges_MiB": 7.476163124641011,
+              "merges_s": 259.4896331739762,
+              "read_ms": 3875,
+              "reads": 1855,
+              "reads_MiB": 8.52383687535899,
+              "reads_s": 295.85326953763115,
+              "residue_sectors": 0,
+              "sectors": 445696,
+              "units64_per_read": 1.877088948787062,
+              "weighted_ms": 3875
+            }
+          ],
+          "merges": 3254,
+          "ops_plus_merges_MiB": 32.004595060310166,
+          "range_KiB": [
+            2881152,
+            3104000
+          ],
+          "reads": 3711,
+          "reads_MiB": 17.052268811028146,
+          "reads_s": 591.8660287084361
+        },
+        {
+          "dose_MiB": 222.5,
+          "duration_s": 5.959999999999127,
+          "irq": 3824,
+          "irq_MiB": 17.186516853932584,
+          "irq_s": 641.6107382551276,
+          "mean_KiB": 119.13897596656217,
+          "members": [
+            {
+              "mean_KiB": 119.13897596656217,
+              "mean_depth": 0.6052013422819679,
+              "merges": 1649,
+              "merges_MiB": 7.4112359550561795,
+              "merges_s": 276.6778523490338,
+              "read_ms": 3607,
+              "reads": 1914,
+              "reads_MiB": 8.602247191011235,
+              "reads_s": 321.1409395973625,
+              "residue_sectors": 0,
+              "sectors": 456064,
+              "units64_per_read": 1.861546499477534,
+              "weighted_ms": 3607
+            },
+            {
+              "mean_KiB": 119.13897596656217,
+              "mean_depth": 0.6375838926175431,
+              "merges": 1649,
+              "merges_MiB": 7.4112359550561795,
+              "merges_s": 276.6778523490338,
+              "read_ms": 3800,
+              "reads": 1914,
+              "reads_MiB": 8.602247191011235,
+              "reads_s": 321.1409395973625,
+              "residue_sectors": 0,
+              "sectors": 456064,
+              "units64_per_read": 1.861546499477534,
+              "weighted_ms": 3800
+            }
+          ],
+          "merges": 3298,
+          "ops_plus_merges_MiB": 32.02696629213483,
+          "range_KiB": [
+            3104000,
+            3331840
+          ],
+          "reads": 3828,
+          "reads_MiB": 17.20449438202247,
+          "reads_s": 642.281879194725
+        }
+      ]
+    }
+  }
+}
