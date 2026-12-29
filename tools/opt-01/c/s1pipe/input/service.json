@@ -1,0 +1,716 @@
+[
+  {
+    "MiB_s": 11.590195075597512,
+    "app_ns": 4227711413,
+    "between_ge500": 5,
+    "busy_wide_ms_MiB": 104.48979591836735,
+    "cesa_irqs": 932,
+    "delays_ns": [
+      {
+        "drain_to_recv": 14840259,
+        "header_to_drain": 76216004,
+        "pre_submit": 38320,
+        "to_header": 516965064,
+        "to_sink": 3024250,
+        "total": 611083897
+      },
+      {
+        "drain_to_recv": 13703408,
+        "header_to_drain": 74046612,
+        "pre_submit": 697207,
+        "to_header": 524131726,
+        "to_sink": 2861538,
+        "total": 615440491
+      },
+      {
+        "drain_to_recv": 13168982,
+        "header_to_drain": 78928031,
+        "pre_submit": 1129192,
+        "to_header": 515281457,
+        "to_sink": 2895859,
+        "total": 611403521
+      },
+      {
+        "drain_to_recv": 14599786,
+        "header_to_drain": 83152654,
+        "pre_submit": 945940,
+        "to_header": 583429880,
+        "to_sink": 3302203,
+        "total": 685430463
+      },
+      {
+        "drain_to_recv": 14482685,
+        "header_to_drain": 84056933,
+        "pre_submit": 1446415,
+        "to_header": 873247876,
+        "to_sink": 2867599,
+        "total": 976101508
+      },
+      {
+        "drain_to_recv": 13956080,
+        "header_to_drain": 78166914,
+        "pre_submit": 1214222,
+        "to_header": 549884654,
+        "to_sink": 4450495,
+        "total": 647672365
+      },
+      {
+        "drain_to_recv": 1775548,
+        "header_to_drain": 10948460,
+        "pre_submit": 1293413,
+        "to_header": 66077922,
+        "to_sink": 468184,
+        "total": 80563527
+      }
+    ],
+    "depth": 1,
+    "end_after_sink_ns": 15641,
+    "first_ms": 611.083897,
+    "ge500": 6,
+    "header_median_full_ms": 537.00819,
+    "kernel_ticks": 129,
+    "median_full_ms": 631.556428,
+    "p95_max_ms": 976.101508,
+    "post_wide_ns": [
+      1996510931,
+      1998640992
+    ],
+    "pre_wide_ns": [
+      335051100,
+      337204621
+    ],
+    "pump_median_full_ms": 78.5474725,
+    "read_B": [
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      1048576
+    ],
+    "retrans_B": [
+      128872,
+      0
+    ],
+    "retransmits": [
+      89,
+      0
+    ],
+    "seal": "a423680a7f2b1f3c5bb462bd1c6b24ce5f6c1e78410c92457ea60e331c5cd377",
+    "tail_ms": 80.563527,
+    "user_ticks": 47,
+    "v": "REF",
+    "worker_bounds_ns": {
+      "counter_span_ns": [
+        4234530911,
+        4235771993
+      ],
+      "post_ns": [
+        1839778,
+        2427424
+      ],
+      "pre_ns": [
+        4979720,
+        5633156
+      ]
+    },
+    "worker_ms_MiB": 35.91836734693877,
+    "worker_ticks": 176
+  },
+  {
+    "MiB_s": 12.437095048327999,
+    "app_ns": 3939826769,
+    "between_ge500": 5,
+    "busy_wide_ms_MiB": 100.81632653061224,
+    "cesa_irqs": 934,
+    "delays_ns": [
+      {
+        "drain_to_recv": 15886140,
+        "header_to_drain": 77555678,
+        "pre_submit": 43040,
+        "to_header": 509370982,
+        "to_sink": 2550825,
+        "total": 605406665
+      },
+      {
+        "drain_to_recv": 13859599,
+        "header_to_drain": 86620939,
+        "pre_submit": 687197,
+        "to_header": 514433963,
+        "to_sink": 3803648,
+        "total": 619405346
+      },
+      {
+        "drain_to_recv": 14754968,
+        "header_to_drain": 81401607,
+        "pre_submit": 1037301,
+        "to_header": 519577304,
+        "to_sink": 2844019,
+        "total": 619615199
+      },
+      {
+        "drain_to_recv": 13112391,
+        "header_to_drain": 80971273,
+        "pre_submit": 1128111,
+        "to_header": 669829762,
+        "to_sink": 3024431,
+        "total": 768065968
+      },
+      {
+        "drain_to_recv": 14119502,
+        "header_to_drain": 100349637,
+        "pre_submit": 1004900,
+        "to_header": 511570454,
+        "to_sink": 3319213,
+        "total": 630363706
+      },
+      {
+        "drain_to_recv": 13104232,
+        "header_to_drain": 80516648,
+        "pre_submit": 1201762,
+        "to_header": 518980078,
+        "to_sink": 2991350,
+        "total": 616794070
+      },
+      {
+        "drain_to_recv": 1788378,
+        "header_to_drain": 10340763,
+        "pre_submit": 1152562,
+        "to_header": 66470777,
+        "to_sink": 410865,
+        "total": 80163345
+      }
+    ],
+    "depth": 1,
+    "end_after_sink_ns": 12470,
+    "first_ms": 605.406665,
+    "ge500": 6,
+    "header_median_full_ms": 516.7070205,
+    "kernel_ticks": 128,
+    "median_full_ms": 619.5102725,
+    "p95_max_ms": 768.065968,
+    "post_wide_ns": [
+      2066363668,
+      2068551470
+    ],
+    "pre_wide_ns": [
+      322057222,
+      324207504
+    ],
+    "pump_median_full_ms": 81.18644,
+    "read_B": [
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      1048576
+    ],
+    "retrans_B": [
+      654496,
+      0
+    ],
+    "retransmits": [
+      452,
+      0
+    ],
+    "seal": "da2e3cb03e4c84362e45b760190907d8b869ac8d2219b36f675346e15682fd7a",
+    "tail_ms": 80.163345,
+    "user_ticks": 38,
+    "v": "CTR",
+    "worker_bounds_ns": {
+      "counter_span_ns": [
+        3946894150,
+        3948253873
+      ],
+      "post_ns": [
+        1979440,
+        2577195
+      ],
+      "pre_ns": [
+        5087941,
+        5849909
+      ]
+    },
+    "worker_ms_MiB": 33.87755102040816,
+    "worker_ticks": 166
+  },
+  {
+    "MiB_s": 12.353840085476996,
+    "app_ns": 3966378038,
+    "between_ge500": 5,
+    "busy_wide_ms_MiB": 90.0,
+    "cesa_irqs": 932,
+    "delays_ns": [
+      {
+        "drain_to_recv": 17171442,
+        "header_to_drain": 77000143,
+        "pre_submit": 44071,
+        "to_header": 536420498,
+        "to_sink": 2541806,
+        "total": 633177960
+      },
+      {
+        "drain_to_recv": 14455155,
+        "header_to_drain": 73744791,
+        "pre_submit": 543605,
+        "to_header": 499613158,
+        "to_sink": 2840868,
+        "total": 591197577
+      },
+      {
+        "drain_to_recv": 15056332,
+        "header_to_drain": 80557569,
+        "pre_submit": 1411765,
+        "to_header": 496709348,
+        "to_sink": 2935749,
+        "total": 596670763
+      },
+      {
+        "drain_to_recv": 13890169,
+        "header_to_drain": 300840752,
+        "pre_submit": 1292993,
+        "to_header": 506886791,
+        "to_sink": 3070011,
+        "total": 825980716
+      },
+      {
+        "drain_to_recv": 15308094,
+        "header_to_drain": 85880053,
+        "pre_submit": 1101291,
+        "to_header": 507068953,
+        "to_sink": 2931829,
+        "total": 612290220
+      },
+      {
+        "drain_to_recv": 14211243,
+        "header_to_drain": 86684801,
+        "pre_submit": 1133181,
+        "to_header": 518121404,
+        "to_sink": 3259383,
+        "total": 623410012
+      },
+      {
+        "drain_to_recv": 1828759,
+        "header_to_drain": 11164702,
+        "pre_submit": 1096781,
+        "to_header": 69158284,
+        "to_sink": 391254,
+        "total": 83639780
+      }
+    ],
+    "depth": 1,
+    "end_after_sink_ns": 11010,
+    "first_ms": 633.17796,
+    "ge500": 6,
+    "header_median_full_ms": 506.977872,
+    "kernel_ticks": 134,
+    "median_full_ms": 617.850116,
+    "p95_max_ms": 825.980716,
+    "post_wide_ns": [
+      2063296174,
+      2065498616
+    ],
+    "pre_wide_ns": [
+      337313157,
+      339487909
+    ],
+    "pump_median_full_ms": 83.218811,
+    "read_B": [
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      1048576
+    ],
+    "retrans_B": [
+      722552,
+      0
+    ],
+    "retransmits": [
+      499,
+      0
+    ],
+    "seal": "e5ded7c3b30256708b85025d36da5febb558e4949c6097e069b536469396ae67",
+    "tail_ms": 83.63978,
+    "user_ticks": 34,
+    "v": "U8",
+    "worker_bounds_ns": {
+      "counter_span_ns": [
+        3973304477,
+        3974565359
+      ],
+      "post_ns": [
+        1932619,
+        2530885
+      ],
+      "pre_ns": [
+        4993820,
+        5656436
+      ]
+    },
+    "worker_ms_MiB": 34.285714285714285,
+    "worker_ticks": 168
+  },
+  {
+    "MiB_s": 13.034958088320181,
+    "app_ns": 3759122175,
+    "between_ge500": 5,
+    "busy_wide_ms_MiB": 96.93877551020408,
+    "cesa_irqs": 934,
+    "delays_ns": [
+      {
+        "drain_to_recv": 14866210,
+        "header_to_drain": 78631600,
+        "pre_submit": 47381,
+        "to_header": 577058630,
+        "to_sink": 2519435,
+        "total": 673123256
+      },
+      {
+        "drain_to_recv": 13705887,
+        "header_to_drain": 73129716,
+        "pre_submit": 495035,
+        "to_header": 521874115,
+        "to_sink": 2730218,
+        "total": 611934971
+      },
+      {
+        "drain_to_recv": 13427895,
+        "header_to_drain": 73305647,
+        "pre_submit": 1102381,
+        "to_header": 506907465,
+        "to_sink": 3228572,
+        "total": 597971960
+      },
+      {
+        "drain_to_recv": 12774388,
+        "header_to_drain": 74351978,
+        "pre_submit": 1378754,
+        "to_header": 514196948,
+        "to_sink": 2744528,
+        "total": 605446596
+      },
+      {
+        "drain_to_recv": 12846809,
+        "header_to_drain": 73623270,
+        "pre_submit": 914589,
+        "to_header": 503991786,
+        "to_sink": 3048171,
+        "total": 594424625
+      },
+      {
+        "drain_to_recv": 13622107,
+        "header_to_drain": 74177376,
+        "pre_submit": 917789,
+        "to_header": 505810484,
+        "to_sink": 3091461,
+        "total": 597619217
+      },
+      {
+        "drain_to_recv": 1873329,
+        "header_to_drain": 9496245,
+        "pre_submit": 1416034,
+        "to_header": 65453018,
+        "to_sink": 352854,
+        "total": 78591480
+      }
+    ],
+    "depth": 1,
+    "end_after_sink_ns": 10070,
+    "first_ms": 673.123256,
+    "ge500": 6,
+    "header_median_full_ms": 510.5522065,
+    "kernel_ticks": 133,
+    "median_full_ms": 601.709278,
+    "p95_max_ms": 673.123256,
+    "post_wide_ns": [
+      2015591010,
+      2019990784
+    ],
+    "pre_wide_ns": [
+      676080705,
+      678233376
+    ],
+    "pump_median_full_ms": 73.900323,
+    "read_B": [
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      1048576
+    ],
+    "retrans_B": [
+      0,
+      113
+    ],
+    "retransmits": [
+      0,
+      1
+    ],
+    "seal": "806227b5175c4f8179bf8f7e863280a61381268ad5630444da2a8eb0794017a8",
+    "tail_ms": 78.59148,
+    "user_ticks": 36,
+    "v": "U8",
+    "worker_bounds_ns": {
+      "counter_span_ns": [
+        3777854352,
+        3779535429
+      ],
+      "post_ns": [
+        1963369,
+        2563605
+      ],
+      "pre_ns": [
+        16768808,
+        17849649
+      ]
+    },
+    "worker_ms_MiB": 34.48979591836735,
+    "worker_ticks": 169
+  },
+  {
+    "MiB_s": 13.272593345020825,
+    "app_ns": 3691818074,
+    "between_ge500": 5,
+    "busy_wide_ms_MiB": 87.34693877551021,
+    "cesa_irqs": 932,
+    "delays_ns": [
+      {
+        "drain_to_recv": 14387714,
+        "header_to_drain": 73810953,
+        "pre_submit": 42311,
+        "to_header": 498342092,
+        "to_sink": 2456655,
+        "total": 589039725
+      },
+      {
+        "drain_to_recv": 12855049,
+        "header_to_drain": 73484120,
+        "pre_submit": 480815,
+        "to_header": 500752946,
+        "to_sink": 3063781,
+        "total": 590636711
+      },
+      {
+        "drain_to_recv": 12320994,
+        "header_to_drain": 75003015,
+        "pre_submit": 1000870,
+        "to_header": 496779106,
+        "to_sink": 2705737,
+        "total": 587809722
+      },
+      {
+        "drain_to_recv": 13278733,
+        "header_to_drain": 75746352,
+        "pre_submit": 876909,
+        "to_header": 507447444,
+        "to_sink": 2728278,
+        "total": 600077716
+      },
+      {
+        "drain_to_recv": 13165023,
+        "header_to_drain": 75732502,
+        "pre_submit": 1031610,
+        "to_header": 560472847,
+        "to_sink": 2870079,
+        "total": 653272061
+      },
+      {
+        "drain_to_recv": 12861330,
+        "header_to_drain": 81518680,
+        "pre_submit": 1554365,
+        "to_header": 496621505,
+        "to_sink": 2707847,
+        "total": 595263727
+      },
+      {
+        "drain_to_recv": 1701027,
+        "header_to_drain": 9056901,
+        "pre_submit": 1065431,
+        "to_header": 63512809,
+        "to_sink": 371704,
+        "total": 75707872
+      }
+    ],
+    "depth": 1,
+    "end_after_sink_ns": 10540,
+    "first_ms": 589.039725,
+    "ge500": 6,
+    "header_median_full_ms": 499.547519,
+    "kernel_ticks": 120,
+    "median_full_ms": 592.950219,
+    "p95_max_ms": 653.272061,
+    "post_wide_ns": [
+      1912727429,
+      1917128273
+    ],
+    "pre_wide_ns": [
+      334769767,
+      336943299
+    ],
+    "pump_median_full_ms": 75.3677585,
+    "read_B": [
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      1048576
+    ],
+    "retrans_B": [
+      0,
+      0
+    ],
+    "retransmits": [
+      0,
+      0
+    ],
+    "seal": "4daa473a11f250c77bd22d5a12c92352f3f3621da60e7e190bc7a76c3927f49c",
+    "tail_ms": 75.707872,
+    "user_ticks": 44,
+    "v": "CTR",
+    "worker_bounds_ns": {
+      "counter_span_ns": [
+        3698514030,
+        3699799294
+      ],
+      "post_ns": [
+        1862688,
+        2475665
+      ],
+      "pre_ns": [
+        4833268,
+        5505555
+      ]
+    },
+    "worker_ms_MiB": 33.46938775510204,
+    "worker_ticks": 164
+  },
+  {
+    "MiB_s": 11.747437400400026,
+    "app_ns": 4171122461,
+    "between_ge500": 5,
+    "busy_wide_ms_MiB": 101.42857142857143,
+    "cesa_irqs": 932,
+    "delays_ns": [
+      {
+        "drain_to_recv": 13289574,
+        "header_to_drain": 80141276,
+        "pre_submit": 45870,
+        "to_header": 540172467,
+        "to_sink": 2458005,
+        "total": 636107192
+      },
+      {
+        "drain_to_recv": 13214463,
+        "header_to_drain": 77129976,
+        "pre_submit": 565476,
+        "to_header": 598366922,
+        "to_sink": 2806768,
+        "total": 692083605
+      },
+      {
+        "drain_to_recv": 12786489,
+        "header_to_drain": 75494670,
+        "pre_submit": 962590,
+        "to_header": 803510917,
+        "to_sink": 2764447,
+        "total": 895519113
+      },
+      {
+        "drain_to_recv": 13295034,
+        "header_to_drain": 79380638,
+        "pre_submit": 914580,
+        "to_header": 536125656,
+        "to_sink": 3099041,
+        "total": 632814949
+      },
+      {
+        "drain_to_recv": 12927870,
+        "header_to_drain": 76150067,
+        "pre_submit": 1000171,
+        "to_header": 523484668,
+        "to_sink": 2731357,
+        "total": 616294133
+      },
+      {
+        "drain_to_recv": 13150412,
+        "header_to_drain": 74835123,
+        "pre_submit": 897949,
+        "to_header": 527225417,
+        "to_sink": 2797499,
+        "total": 618906400
+      },
+      {
+        "drain_to_recv": 1712248,
+        "header_to_drain": 8959170,
+        "pre_submit": 973469,
+        "to_header": 67366128,
+        "to_sink": 375763,
+        "total": 79386778
+      }
+    ],
+    "depth": 1,
+    "end_after_sink_ns": 10291,
+    "first_ms": 636.107192,
+    "ge500": 6,
+    "header_median_full_ms": 538.1490615,
+    "kernel_ticks": 127,
+    "median_full_ms": 634.4610705,
+    "p95_max_ms": 895.519113,
+    "post_wide_ns": [
+      1920236977,
+      1922419729
+    ],
+    "pre_wide_ns": [
+      328358665,
+      330507626
+    ],
+    "pump_median_full_ms": 76.6400215,
+    "read_B": [
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      1048576
+    ],
+    "retrans_B": [
+      0,
+      0
+    ],
+    "retransmits": [
+      0,
+      0
+    ],
+    "seal": "c963e4c2e2d59f925da393f36026f3b673abce3459f853273e9e0dbeb28ac383",
+    "tail_ms": 79.386778,
+    "user_ticks": 55,
+    "v": "REF",
+    "worker_bounds_ns": {
+      "counter_span_ns": [
+        4178264622,
+        4179567895
+      ],
+      "post_ns": [
+        2262842,
+        2860208
+      ],
+      "pre_ns": [
+        4879319,
+        5585226
+      ]
+    },
+    "worker_ms_MiB": 37.142857142857146,
+    "worker_ticks": 182
+  }
+]
