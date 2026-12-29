@@ -1,0 +1,582 @@
+{
+  "base": "a8ee03e",
+  "excluded": {
+    "run1": "cwd before boot",
+    "run2": "guard inputs missing",
+    "run3": "fixture hook not reached",
+    "run4": "observer insufficient without protection evaluation"
+  },
+  "mc14": {
+    "layout_actual_expected": {
+      "advice": [
+        0,
+        0
+      ],
+      "aligned": [
+        256,
+        256
+      ],
+      "boundary": [
+        2,
+        2
+      ],
+      "empty": [
+        0,
+        0
+      ],
+      "first": [
+        1,
+        1
+      ],
+      "last": [
+        1,
+        1
+      ],
+      "misaligned": [
+        257,
+        257
+      ],
+      "short": [
+        4,
+        4
+      ],
+      "split": [
+        257,
+        257
+      ],
+      "split-cross": [
+        11,
+        11
+      ],
+      "split-left": [
+        16,
+        16
+      ],
+      "split-right": [
+        9,
+        9
+      ],
+      "tail": [
+        7,
+        7
+      ]
+    },
+    "library": "c7fb0ded80869adacf1cc2e5beb2d555aad811102635afaacec092d23258f8ec",
+    "system_arm": {
+      "hwm_KiB": [
+        9588,
+        9744
+      ],
+      "md0_sda_at_start_then_restart": [
+        [
+          199,
+          0,
+          3298,
+          0,
+          155,
+          0,
+          27506,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          349,
+          100,
+          30024,
+          75,
+          6,
+          12,
+          144,
+          2,
+          0,
+          0,
+          77,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          199,
+          0,
+          3298,
+          0,
+          155,
+          0,
+          27506,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          356,
+          100,
+          30928,
+          76,
+          12,
+          14,
+          208,
+          12,
+          0,
+          0,
+          89,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "user_arm_samples": [
+      [
+        {
+          "VmHWM": 37128,
+          "VmRSS": 37128,
+          "rchar": 61526,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 44992,
+          "VmRSS": 44992,
+          "rchar": 64951,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ],
+      [
+        {
+          "VmHWM": 37132,
+          "VmRSS": 37132,
+          "rchar": 61526,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 44940,
+          "VmRSS": 44940,
+          "rchar": 63881,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ],
+      [
+        {
+          "VmHWM": 37132,
+          "VmRSS": 37132,
+          "rchar": 61526,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 44916,
+          "VmRSS": 44916,
+          "rchar": 65441,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ],
+      [
+        {
+          "VmHWM": 43128,
+          "VmRSS": 43128,
+          "rchar": 63405,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 44944,
+          "VmRSS": 44944,
+          "rchar": 64816,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ],
+      [
+        {
+          "VmHWM": 39204,
+          "VmRSS": 39204,
+          "rchar": 61526,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 41900,
+          "VmRSS": 41900,
+          "rchar": 63575,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ]
+    ]
+  },
+  "patch": "7c9727a8a6143e3a7ceba5891cdc9a4865f8e04ec82450547a4cb17134047982",
+  "ref": {
+    "layout_actual_expected": {
+      "advice": [
+        0,
+        0
+      ],
+      "aligned": [
+        2,
+        256
+      ],
+      "boundary": [
+        2,
+        2
+      ],
+      "empty": [
+        0,
+        0
+      ],
+      "first": [
+        1,
+        1
+      ],
+      "last": [
+        1,
+        1
+      ],
+      "misaligned": [
+        2,
+        257
+      ],
+      "short": [
+        2,
+        4
+      ],
+      "split": [
+        4,
+        257
+      ],
+      "split-cross": [
+        4,
+        11
+      ],
+      "split-left": [
+        2,
+        16
+      ],
+      "split-right": [
+        2,
+        9
+      ],
+      "tail": [
+        2,
+        7
+      ]
+    },
+    "library": "afb9dce64a9498d8252e3f1ade02a357259ddbab014938afa7e839e48a35e082",
+    "system_arm": {
+      "hwm_KiB": [
+        9656,
+        9708
+      ],
+      "md0_sda_at_start_then_restart": [
+        [
+          199,
+          0,
+          3298,
+          30,
+          154,
+          0,
+          27504,
+          20,
+          0,
+          0,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          349,
+          100,
+          30024,
+          73,
+          7,
+          11,
+          144,
+          3,
+          0,
+          0,
+          77,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          199,
+          0,
+          3298,
+          30,
+          162,
+          0,
+          27520,
+          20,
+          0,
+          0,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          356,
+          100,
+          30928,
+          75,
+          15,
+          19,
+          272,
+          9,
+          0,
+          0,
+          85,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    "user_arm_samples": [
+      [
+        {
+          "VmHWM": 37136,
+          "VmRSS": 37136,
+          "rchar": 61526,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 45004,
+          "VmRSS": 45004,
+          "rchar": 64951,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ],
+      [
+        {
+          "VmHWM": 37136,
+          "VmRSS": 37136,
+          "rchar": 61526,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 44944,
+          "VmRSS": 44944,
+          "rchar": 63883,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ],
+      [
+        {
+          "VmHWM": 37132,
+          "VmRSS": 37132,
+          "rchar": 61526,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 44912,
+          "VmRSS": 44912,
+          "rchar": 65441,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ],
+      [
+        {
+          "VmHWM": 43136,
+          "VmRSS": 43136,
+          "rchar": 63405,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 44948,
+          "VmRSS": 44948,
+          "rchar": 64816,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ],
+      [
+        {
+          "VmHWM": 39200,
+          "VmRSS": 39200,
+          "rchar": 61526,
+          "read_bytes": 0,
+          "write_bytes": 0
+        },
+        {
+          "VmHWM": 41888,
+          "VmRSS": 41888,
+          "rchar": 63574,
+          "read_bytes": 0,
+          "write_bytes": 0
+        }
+      ]
+    ]
+  },
+  "wire": [
+    {
+      "case": "PaddingWire",
+      "initial_pieces": 1,
+      "legacy_uploaded_bytes": 221105,
+      "logical_bytes": 221105,
+      "request_ranges": [
+        [
+          0,
+          0,
+          16384
+        ],
+        [
+          0,
+          32768,
+          16384
+        ],
+        [
+          0,
+          49152,
+          16384
+        ],
+        [
+          2,
+          0,
+          16384
+        ],
+        [
+          3,
+          0,
+          16384
+        ]
+      ],
+      "wire_padding_bytes": 9616,
+      "wire_payload_bytes": 81920
+    },
+    {
+      "case": "OrdinaryWire",
+      "initial_pieces": 0,
+      "logical_bytes": 98813,
+      "request_ranges": [
+        [
+          0,
+          0,
+          16384
+        ],
+        [
+          0,
+          16384,
+          16384
+        ],
+        [
+          0,
+          32768,
+          16384
+        ],
+        [
+          0,
+          49152,
+          16384
+        ],
+        [
+          1,
+          0,
+          16384
+        ],
+        [
+          1,
+          16384,
+          16384
+        ],
+        [
+          1,
+          32768,
+          509
+        ]
+      ],
+      "wire_padding_bytes": 0,
+      "wire_payload_bytes": 98813
+    },
+    {
+      "case": "PaddingResume",
+      "logical_bytes": 221105,
+      "request_ranges": [
+        [
+          0,
+          0,
+          16384
+        ],
+        [
+          0,
+          32768,
+          16384
+        ],
+        [
+          0,
+          49152,
+          16384
+        ],
+        [
+          2,
+          0,
+          16384
+        ],
+        [
+          3,
+          0,
+          16384
+        ]
+      ],
+      "request_ranges_before_restart": [
+        [
+          2,
+          0,
+          16384
+        ]
+      ],
+      "wire_padding_bytes": 9616,
+      "wire_payload_bytes": 81920
+    },
+    {
+      "case": "InvalidPaddingHash",
+      "completed": false,
+      "diagnostic": "Padding-only piece does not match the SHA-1 of zero bytes."
+    }
+  ]
+}

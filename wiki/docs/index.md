@@ -2,7 +2,7 @@
 
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
 
-**1.91 sperimentale · RAID1 LDMIA-U sul TS-419P+.** [Composizione e verifica](testing/raid1-191.md) · [Avvio, servizi e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas) · [Changelog della candidata 1.91](changelog.md) · [Componenti e verifiche P4](testing/p4.md)
+**1.91 sperimentale · RAID1 LDMIA-U sul TS-419P+.** [CTR e MC-14](testing/opt-01.md) · [Composizione e verifica](testing/raid1-191.md) · [Avvio, servizi e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas) · [Changelog della candidata 1.91](changelog.md) · [Componenti e verifiche P4](testing/p4.md)
 
 **Candidata 1.91 · Download Station.** [Aggiungere un magnet](flows/torrent-update.md) · [Avvio automatico e prove sul NAS](testing/rtorrent.md) · [Dischi e volumi nella dashboard](domains/dashboard.md#dischi-e-volumi)
 

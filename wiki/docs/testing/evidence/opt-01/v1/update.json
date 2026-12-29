@@ -1,0 +1,38 @@
+{
+  "forward": {
+    "console": "e6b75bd2ab4b7dc234c0779682ef35ec6ebe9a037c57342ad813c8cd63613af5",
+    "initial_final_p1": "2e6dee83c928385d2c5b20ad8fc68f05c1939c34c97551b95ae28e7bae9a7719",
+    "pair": {
+      "reverse": false,
+      "runner": "1c18b69fa995df4ec99071ea898759e169fd7d56c1ace06858945ff18a4388cc",
+      "source": "2e6dee83c928385d2c5b20ad8fc68f05c1939c34c97551b95ae28e7bae9a7719",
+      "target": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+      "variant": "MC14-CTR"
+    },
+    "receipt_sha256": "7033a9a425c68282827b786d64ca11c87e6f7cebebc8307280d4d2f486f029b1",
+    "rejected_ed25519": 1,
+    "rejected_mounted_p2": 2,
+    "signed_for_device": false,
+    "variant_p1": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+    "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+    "verified_writes": 2
+  },
+  "reverse": {
+    "console": "b508baf7837bcf988a21a5ce7609cc423969be441a8f9c7b67edbdf13dfcec90",
+    "initial_final_p1": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+    "pair": {
+      "reverse": true,
+      "runner": "1c18b69fa995df4ec99071ea898759e169fd7d56c1ace06858945ff18a4388cc",
+      "source": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+      "target": "2e6dee83c928385d2c5b20ad8fc68f05c1939c34c97551b95ae28e7bae9a7719",
+      "variant": "MC14-CTR"
+    },
+    "receipt_sha256": "2ef1110e49fa3bbb45796a940b85829f9cc80154033b9d81ba10d63f7a46cb3e",
+    "rejected_ed25519": 1,
+    "rejected_mounted_p2": 2,
+    "signed_for_device": false,
+    "variant_p1": "2e6dee83c928385d2c5b20ad8fc68f05c1939c34c97551b95ae28e7bae9a7719",
+    "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+    "verified_writes": 2
+  }
+}

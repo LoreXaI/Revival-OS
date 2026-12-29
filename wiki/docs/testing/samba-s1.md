@@ -1,5 +1,7 @@
 # Samba S1 nella candidata 1.91
 
+[OPT-01](opt-01.md) documenta la scelta di CTR nella 1.91, le prove del servizio e i limiti del confronto.
+
 [P4](p4.md) aggiunge il percorso diretto CESA, il riuso del socket entro il messaggio e la verifica nativa dei listener di Discovery. I risultati della r5 di partenza rimangono riferiti alle immagini indicate in questa pagina.
 
 **Nella r5 con p1 `52406872`, Samba sceglie S1 all’avvio quando CESA è già abilitato e verificato.** S1 elabora le risposte SMB cifrate idonee in blocchi fino a 120 KiB. Il client può continuare a richiedere 8 MiB per lettura. Rimangono invariati i permessi, la scelta persistente di CESA e la stabile 1.90.

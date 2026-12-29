@@ -1,0 +1,31 @@
+{
+  "topic": "opt-01",
+  "version": "v1",
+  "code": "85c4a56ea1b64bdcffd78e5ef6b3923533624447",
+  "sources": [
+    "OPT-01, base a8ee03e11eb2261b8072eaa66cfa91dcbaca3073, main 55dcc629b39a96f81bf3f073cee593295fa0ff97",
+    "S1V1, kit 72c5d93804da4b76a9917f86dbcd4c1b3a9b9993, archivio fisico cafe25ba3aa86e2b6f15a8a7296dae464756e16452e2fbb5a8003d9e647733ff",
+    "SMB RAM, 296 file sigillati 0ee9edb94150db782ad5828d2cbc9c6846c6d94de8ee0e727cf9a57ad8277291, piano 28d6a60ef661043da11f3e1d57b4e2e25c6bd0f3933558a74b18c042436f8069",
+    "MC-14, verifica separata del pacchetto fbec359d23cdb6e0710027ce2213f0ffca438fcad29e6855cead4ae164d8b571",
+    "Inventario git diff --name-status -M50% v1.90 85c4a56",
+    "S1-PIPE, riduzione C 67389dff80e476681d46167989d17bf03f00298a875ccbd11353980b910c518f, solo sei righe di servizio",
+    "ARM926 combinata, sigillo 2f9fac7140a7ab990fc1d940cba82f9b7c1b008915fd5610f55ee69fcadc22ea",
+    "Riduzione privata replay.py 166ff06b5e1dd4195f0014fdc3a3e09ca7490d4fed6a6c0eca64ce46c25723d7 con metrics.py 3c632be7589a522832907008ff1c6af469eeca3c56b7804d0ced495367cdb1fb",
+    "Coppia di aggiornamenti 33ef2556e0a204779fc0817223815c2c5ab995846c4126cae587ce27a80a5d1c, ricevuta dei file f93eb82529b9b4988e590994ce10e9af1bef9a0d00ebdf008eb66ad4437922c0"
+  ],
+  "attachments": {
+    "changes.tsv": "14cb2f4a0d5b12a06f78b0d2eea20e2609b98a15f15b2931cc971ae14ef640a3",
+    "guest.json": "efee822b615b248153551aefc130c1ae79289db93f80b90887169b126ca65a04",
+    "install.json": "d879461840b30ce5c0e89c9109356e574a3634fd4fe8c913fa110f064c2f388f",
+    "libraries.json": "cfc4bc794e5573ce417540cf8e737cafb529eb89070e7300201753eb4d4921d8",
+    "local.json": "9abf5696660e5a957a28105595a53105b37c9db9bee43af9860947f7d1653d4a",
+    "mc14.json": "07a4436b850446744748a0e2f4f701a54ece6c4dd3c74976b1530056d9f86594",
+    "phases.json": "4a634eab291a03b31c614b30b71ff72141657eb6c463c02f3130ca05d503a85d",
+    "replay.py.txt": "f5d1eaad4b508ba049abb06234c56715c3d14037326b569a9f837ca20ff6398c",
+    "root.json": "016f52f5617a94948206262801224b4490f26f3932a1391510c029fd8241802d",
+    "smb.json": "00d6f2395e8416f03aff78a3b13a4a77f684efd6ef4254e7ba2b25cb8fce568f",
+    "update.json": "08a86a81f76b80ab7d46901a0dc41a0ad0590ea0e0902ee73b6c5a5675318e80",
+    "vectors.csv": "a24cdfbce4a393029f854bee0c0e66b98c42cecb5379ab96abb88ad94b0a4f82"
+  },
+  "reproduce": "python3 -B replay.py.txt nella directory v1 verifica i file e ricalcola fasi e confronti dai sei campioni. Le identità dei socket, la rilettura dei payload, il controllo dei processi e gli ingressi firmware richiedono gli archivi privati."
+}

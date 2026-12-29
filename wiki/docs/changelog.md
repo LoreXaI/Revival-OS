@@ -1,10 +1,10 @@
 # Changelog 1.91 rispetto alla stabile 1.90
 
-**Candidata sperimentale · 29 dicembre 2026 · TS-419P+.** Il confronto parte dalla [stabile 1.90](testing/v1.90.md) e arriva alla composizione **LDMIA-U** di [candidate/1.91](testing/raid1-191.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
+**Candidata sperimentale · 29 dicembre 2026 · TS-419P+.** Il confronto parte dalla [stabile 1.90](testing/v1.90.md) e arriva alla composizione **LDMIA-U, CTR e MC-14** di [candidate/1.91](testing/opt-01.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
 
-[Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...fb459837fbe2cf2bdddbf32a457ba9c283f4ec5d) · [Inventario dei file modificati](testing/evidence/raid1-191/v1/changes.tsv) · [Verifiche e limiti](testing/index.md)
+[Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...85c4a56ea1b64bdcffd78e5ef6b3923533624447) · [Inventario dei file modificati](testing/evidence/opt-01/v1/changes.tsv) · [Verifiche e limiti](testing/index.md)
 
-Il confronto tra `v1.90` e `fb45983` comprende 526 file aggiunti, 181 modificati, 4 rimossi e 1 rinominato. L’inventario include anche prove e documentazione.
+Il confronto tra `v1.90` e `85c4a56` comprende 533 file aggiunti, 181 modificati, 4 rimossi e 1 rinominato. L’inventario include anche prove e documentazione.
 
 Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abilitazione indicata. I componenti per PC e gli strumenti di sviluppo sono elencati a parte.
 
@@ -109,6 +109,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 - **Discovery** — Un lettore nativo verifica che i listener SMB siano effettivamente disponibili.
 - **Samba S1** — All'avvio il sistema seleziona il percorso S1 sulle configurazioni r5 idonee con CESA abilitato.
 - **Cifratura SMB** — Le singole risposte READ CCM idonee usano il percorso diretto CESA e riutilizzano il socket per il messaggio.
+- **[Samba CTR](testing/opt-01.md)** — Il server prepara una sola volta per lotto il prefisso comune ai contatori delle risposte cifrate.
 - **Ripiego Samba** — Restano disponibili la scelta esplicita di S0 e il recupero limitato se il primo avvio di S1 non riesce.
 - **Compatibilità Samba** — I kit LCD Net precedenti conservano S0 con la loro libreria privata.
 - **Modifica delle regole SMB** — Il servizio controlla i requisiti di riavvio prima di disconnettere i client e segnala i blocchi.
@@ -118,6 +119,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 
 [Download e aggiornamenti](flows/torrent-update.md) · [rTorrent](testing/rtorrent.md) · [aMule e Media](domains/applications.md)
 
+- **[Precaricamento rTorrent](testing/opt-01.md#quali-file-cambiano)** — Quando richiesto, libtorrent visita tutte le pagine del blocco. La funzione resta disattivata per impostazione predefinita.
 - **Magnet** — La ricerca dei metadati prosegue anche dopo la chiusura della pagina.
 - **Avvio automatico** — Un nuovo magnet con avvio richiesto parte all'arrivo dei metadati se la destinazione è libera.
 - **Compatibilità dei magnet** — I magnet precedenti senza richiesta di avvio conservano lo stato di attesa.
@@ -162,7 +164,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 
 ## Revival OS Manager per PC
 
-[Manager e manuali](https://github.com/LoreXaI/Revival-OS/tree/fb459837fbe2cf2bdddbf32a457ba9c283f4ec5d/manager) · Queste modifiche appartengono al programma desktop separato, fino alla versione 0.4.1.
+[Manager e manuali](https://github.com/LoreXaI/Revival-OS/tree/85c4a56ea1b64bdcffd78e5ef6b3923533624447/manager) · Queste modifiche appartengono al programma desktop separato, fino alla versione 0.4.1.
 
 - **Distribuzione** — Il repository include l'installatore per utente Windows, il pacchetto Debian e il wheel Python.
 - **Ambiente Windows** — Il controllo dei prerequisiti guida l'attivazione di WSL 2 e la configurazione Linux con consensi separati.

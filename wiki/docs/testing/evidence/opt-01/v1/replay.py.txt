@@ -1,0 +1,52 @@
+"""OPT-01. Run with python3 -B replay.py.txt on the complete public directory."""
+import hashlib, json, statistics
+from pathlib import Path
+
+def require(test, label):
+    if not test:
+        raise ValueError(label)
+
+def comparisons(records):
+    require([r['v'] for r in records]==['REF','CTR','U8','U8','CTR','REF'],'complete order')
+    require(len({r['seal'] for r in records})==6,'duplicate')
+    pairs={}
+    for n,base in [('CTR','REF'),('U8','CTR'),('U8','REF')]:
+        a,b=([r for r in records if r['v']==v] for v in (n,base))
+        def drift(k):return max(t[k] for t in b)/min(t[k] for t in b)-1
+        bounds=[max(4,abs(b[0]['worker_ticks']-b[1]['worker_ticks'])),max(.02,drift('MiB_s'))]
+        changes=[dict(tick_saving=y['worker_ticks']-x['worker_ticks'],**{k:x[k]/y[k]-1 for k in ['MiB_s','worker_ms_MiB','busy_wide_ms_MiB','first_ms','p95_max_ms','median_full_ms','header_median_full_ms','pump_median_full_ms']}) for x,y in zip(a,b)]
+        cpu=all(c['tick_saving']>bounds[0] for c in changes)
+        rate=all(c['MiB_s']>bounds[1] for c in changes) and not all(c['tick_saving']<0 for c in changes)
+        hold=any(c['MiB_s']<-.02 for c in changes) or all(c['p95_max_ms']>.10 for c in changes)
+        pairs[n+'/'+base]=dict(tick_threshold=bounds[0],rate_threshold=bounds[1],cpu=cpu,rate=rate,hold=hold,
+            review_wide=all(c['busy_wide_ms_MiB']>.05 for c in changes),changes=changes)
+    return pairs
+
+def main():
+    root = Path(__file__).resolve().parent
+    for line in (root / "SHA256SUMS.txt").read_text().splitlines():
+        expected, leaf = line.split("  ")
+        require(Path(leaf).name == leaf, "local files only")
+        require(hashlib.sha256((root / leaf).read_bytes()).hexdigest() == expected, leaf)
+    report = json.loads((root / "smb.json").read_bytes())
+    for row in report["samples"]:
+        spans = row["delays_ns"]
+        gaps = [s["total"] for s in spans]
+        require(row["depth"] == 1 and row["read_B"] == [8388608]*6 + [1048576], "geometry")
+        require(len(spans) == 7 and sum(gaps) + row["end_after_sink_ns"] == row["app_ns"] and row["end_after_sink_ns"] >= 0, "elapsed")
+        for s in spans:
+            require(min(s.values()) >= 0 and sum(s.values()) == 2*s["total"], "partition")
+        require(row["first_ms"] == gaps[0]/1e6 and row["p95_max_ms"] == max(gaps)/1e6, "gap")
+        require(row["median_full_ms"] == statistics.median(gaps[:6])/1e6, "median")
+        require(row["user_ticks"] + row["kernel_ticks"] == row["worker_ticks"], "worker")
+        require(row["worker_ms_MiB"] == 10*row["worker_ticks"]/49, "CPU per MiB")
+        require(abs(49e9/row["app_ns"] - row["MiB_s"]) < 1e-8, "payload rate")
+        require(row["cesa_irqs"] > 0, "IRQ")
+        print(row["v"], round(row["MiB_s"], 3), row["worker_ticks"], round(row["p95_max_ms"], 3))
+    pairs = comparisons(report["samples"])
+    require(pairs == report["paired"], "paired observations")
+    for pair, r in pairs.items():
+        print(pair, "worker", r["cpu"], "rate", r["rate"], "hold", r["hold"])
+
+if __name__ == "__main__":
+    main()

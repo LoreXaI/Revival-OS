@@ -1,6 +1,6 @@
 # Collaudi
 
-[RAID1 LDMIA-U nella 1.91](raid1-191.md) · [Modifiche rispetto alla 1.90](../changelog.md)
+[OPT-01 · Samba CTR e MC-14](opt-01.md) · [RAID1 LDMIA-U nella 1.91](raid1-191.md) · [Modifiche rispetto alla 1.90](../changelog.md)
 
 [Dashboard 1.91 · integrazione e limiti delle prove LED](console-191.md)
 

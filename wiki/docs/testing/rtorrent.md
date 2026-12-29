@@ -1,5 +1,7 @@
 # rTorrent e risoluzione dei magnet
 
+[MC-14](opt-01.md#quali-file-cambiano) corregge il precaricamento esplicito nella 1.91. Il valore predefinito resta zero.
+
 Per distinguere la mancata partenza del servizio al boot dalla ricerca dei metadati, vedere [Avvio di rTorrent in P4](p4.md#avvio-di-rtorrent).
 
 ## Annullare un download
