@@ -1,6 +1,6 @@
 # Collaudi
 
-[OPT-01 C · Selezione su LDMIA-U e confronto S1 sul Feroceon](opt-01-c.md)
+[OPT-01 C · S1 sul Feroceon e bilancio SMB](opt-01-c.md)
 
 [RAID1 LDMIA-U nella 1.91](raid1-191.md) · [Modifiche rispetto alla 1.90](../changelog.md)
 

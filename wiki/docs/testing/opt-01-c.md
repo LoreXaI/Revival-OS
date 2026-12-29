@@ -1,8 +1,30 @@
-# Quali varianti S1 arrivano al confronto SMB?
+# Quanto del risparmio S1 arriva al servizio SMB?
 
-**U8 supera la soglia per il confronto con CTR e REF a READ ordinaria di 8 MiB.** Su TS-419P+ con [1.91 LDMIA-U](raid1-191.md), p1 `2e6dee83`, il processo ha speso il 2,10% e il 2,41% di CPU in meno per MiB rispetto a CTR. Il primo margine supera di appena 0,10 punti la soglia prefissata. Resta da verificare quanto guadagni il servizio. A parità si preferisce CTR. Il ramo `experimental/opt-01-c` conserva la prova isolata, senza attivare patch nella candidata.
+**La [candidata 1.91](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/opt-01.md) adotta CTR e MC-14.** Sul Feroceon, CTR ha ridotto il costo CPU del worker Samba del 5,68% e del 9,89% rispetto a REF. La banda è aumentata del 7,31% e del 12,98%. Il ramo sperimentale conserva anche i risultati di U4 e U8 e i controlli in emulazione. La stabile 1.90 rimane invariata.
 
-## Che cosa cambia con il provider Marvell?
+## Quanto pesa la parte esterna alla trasformazione?
+
+Su TS-419P+ con [1.91 LDMIA-U](raid1-191.md), p1 `2e6dee83`, il confronto fisico ha usato sei GET cifrati da RAM su GE0. Il client richiedeva 49 MiB per volta con una sola READ in volo, sei da 8 MiB e una da 1 MiB. Le misure precedono la composizione definitiva. Il confronto SMB su disco resta circoscritto al guest.
+
+| Variante | MiB/s nei due ordini | CPU worker ms/MiB | Massimo fra consegne ms, prima inclusa |
+|---|---:|---:|---:|
+| REF | 11,59 / 11,75 | 35,92 / 37,14 | 976 / 896 |
+| CTR | 12,44 / 13,27 | 33,88 / 33,47 | 768 / 653 |
+| U8 | 12,35 / 13,03 | 34,29 / 34,49 | 826 / 673 |
+
+Il worker con U8 ha risparmiato 4 e 8 tick utente rispetto a CTR, ma ha speso 6 e 13 tick di sistema in più. I contatori a 100 Hz non localizzano la differenza nel kernel. La finestra CPU globale include anche lavoro estraneo al GET.
+
+Nella seconda CTR, senza ritrasmissioni, il GET richiede 75,343 ms/MiB. Il TX isolato del secondo ordine richiede 58,736 ms/MiB. La differenza è **16,607 ms/MiB** e quella fra le due misure CPU di processo è **9,221 ms/MiB**. Le geometrie differiscono e il servizio non registra direttamente la durata del TX. Il costo delle copie VFS e TCP rimane da isolare.
+
+A QD1 il trasferimento utile della risposta precedente termina prima della domanda successiva. S1-PIPE simula la presenza anticipata di una seconda richiesta e il drenaggio di dati già affidati a TCP. Nella stessa sessione CTR il modello ideale nasconde fino a 8,826 ms/MiB del transito al proxy. Il residuo di 7,781 ms/MiB dipende da questa ipotesi. La somiglianza con i 7,031 ms CPU/MiB del TX storico GE0 non prova una causa comune.
+
+Per il [replay pubblico](https://github.com/LoreXaI/Revival-OS/tree/190122391d6979b1bd3033e38d08acf4bb71bdaf/tools/opt-01/c) entrare separatamente in `s1pipe` e `bilancio`. Eseguire `sha256sum -c SHA256SUMS`, `python3 -B replay.py | cmp - result.json` e `python3 -B -m unittest`. Gli estratti bastano per ripetere i calcoli senza rete. Solo la nuova estrazione richiede gli archivi privati.
+
+[Pipeline e scenari](evidence/opt-01-c/pipe-v1/s1pipe.json) · [Bilancio dei tempi](evidence/opt-01-c/pipe-v1/bilancio.json) · [Manifesto e fonti](evidence/opt-01-c/pipe-v1/manifest.json) · [Impronte](evidence/opt-01-c/pipe-v1/SHA256SUMS.txt)
+
+## Perché U8 era entrata in finale?
+
+U8 ha superato la soglia del 2% di risparmio CPU nella trasformazione isolata rispetto a CTR. Il primo margine superava la soglia di appena 0,10 punti percentuali.
 
 B ha eseguito una prova RAM e una TX sullo stesso avvio. In RAM si riusa il buffer Direct120. In TX ogni dose contiene 49 risposte sintetiche da 1 MiB già residenti. Il tempo di riempimento iniziale e la verifica indipendente con Nettle sono esterni alla finestra. Tutte le 392 trasformazioni hanno superato il confronto integrale di dati e tag interno ed esterno.
 
@@ -22,7 +44,7 @@ Il binario usato sul Feroceon richiede `mv-cbc-aes` e `mv-ecb-aes` per ogni risp
 
 Il contatore complessivo dei major fault è diagnostico e vale zero nei due processi. L’eseguibile interrompe la prova per ogni major fault durante la misura. Servizi e contatori I/O sorvegliati sono rimasti invariati ai bordi. B ha confermato la rimozione dell’eseguibile temporaneo e il massimo NFS del server di 65.536 B. La dimensione negoziata dal client resta da distinguere.
 
-A ha ricostruito il binario identico. A, B e C concordano sulla selezione. Per il servizio verificare libreria caricata, uso effettivo di Direct120, profondità, banda, costo CPU, pause e integrità. Una dose SMB a 8 MiB può generare sei READ piene e una da 1 MiB, diversa dalle 49 qui provate.
+A ha ricostruito il binario identico. A, B e C hanno ammesso U8 al confronto di servizio insieme a CTR e REF.
 
 ### Come riprodurre la riduzione fisica?
 
@@ -47,4 +69,4 @@ Dalla radice del [commit del kit](https://github.com/LoreXaI/Revival-OS/tree/ceb
 
 [Misure per ordine e profilo](evidence/opt-01-c/v1/misure.json) · [Manifesto e fonti](evidence/opt-01-c/v1/manifest.json) · [Impronte](evidence/opt-01-c/v1/SHA256SUMS.txt)
 
-Nel JSON RAID, `ar/r` indica il riferimento, `ao/o` il riuso degli oggetti e `ab/b` la cache BIO. Le tre colonne dei conteggi seguono l’ordine oggetto, clone amministrativo e BIO dei membri. I suffissi 0 e 1 identificano andata e ritorno. Per DOM, D indica file distinti e U lo stesso inode. A cura la sintesi in main alla decisione di integrazione.
+Nel JSON RAID, `ar/r` indica il riferimento, `ao/o` il riuso degli oggetti e `ab/b` la cache BIO. Le tre colonne dei conteggi seguono l’ordine oggetto, clone amministrativo e BIO dei membri. I suffissi 0 e 1 identificano andata e ritorno. Per DOM, D indica file distinti e U lo stesso inode. La sintesi in main resta in carico ad A, con riferimento alla qualifica della candidata e al kit di questo ramo.
