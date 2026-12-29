@@ -1,0 +1,37 @@
+{
+  "c4": {
+    "archive_sha256": "030057a0e7feb11a2fe61abc3d270d5bf2a83882008d6ec3ac1f79be2ee50752",
+    "desktop_sha256": "ec6186e656e3145eaf10468f33bab6000bda289c3040c743e87c9e97c4d6db04",
+    "eligible": false,
+    "events_ms": {
+      "ARMED": 0,
+      "FINAL": 4365,
+      "GO": 5,
+      "START_ERROR": 442
+    },
+    "files": 16,
+    "initial_final": "unverified",
+    "post_idle": 2,
+    "separate_close_sha256": "472eab6f3f8d6c4734282a638976f7e8fc5a29b689dd31ab338dc92d2aa50828",
+    "veto": "start lock"
+  },
+  "ldmia": {
+    "archive_sha256": "04b5d6782e67877972bf278d7fd3fe82f228475f608edf539a4a304e9d56e208",
+    "desktop_sha256": "108b48e80efca214a135a9ff394f4a405316ef7bd739b64d860deb8c28dfea7a",
+    "elapsed_after_ack_ms": 37541,
+    "eligible": false,
+    "events_ms": {
+      "ACK": 4392,
+      "ARMED": 0,
+      "CANCEL": 41934,
+      "FINAL": 47484,
+      "GO": 1,
+      "GUARD": 41933,
+      "RELEASE": 47482
+    },
+    "files": 19,
+    "initial_final": "cancelled_verified",
+    "post_idle": 2,
+    "veto": "settling identity"
+  }
+}

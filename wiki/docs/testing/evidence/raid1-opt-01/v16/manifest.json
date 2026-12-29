@@ -1,0 +1,64 @@
+{
+  "attachments": {
+    "LDMIA-REF.json": "c370667ea3fdc9c6a305333864a3e8be4e7d228d634e7f459724ce020c538374",
+    "veto.json": "4a3d815bc84403624898a9e3ac243ce505c7185b04eab0bd26fb5132a001a82a"
+  },
+  "conditions": "TS-419P+ Linux 6.12.119 H3 e6f1dd08, C4 and LDMIA mixed-02 aborted before GET. Physical return through signed USB p1 only.",
+  "limits": "Exclusions do not identify a failed subpredicate. Private archives for full replay. Diagnostic prototype outside images and outside measured runs.",
+  "reproduce": [
+    "cd tools/raid1-opt-01",
+    "v=../../wiki/docs/testing/evidence/raid1-opt-01/v16",
+    "(cd \"$v\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B mixed_veto.py \"$B\" | cmp - \"$v/veto.json\"",
+    "python3 -B root/transition.py LDMIA-REF \"$B/p1-only-ldmia-ref\" \"$RELEASE\" \"$GATE\" 23ba22342be5cb93a8c850bc3d2a52a2d353a4e3db3a45667a71180c6cab4a08 | cmp - \"$v/LDMIA-REF.json\"",
+    "(cd \"$B\" && python3 -B start-lock-dry.py)",
+    "cd \"$B/../a/solo\" && python3 -B identity_reason_test.py"
+  ],
+  "sources": {
+    "code": "58fe6f501cb9186fab41a5ee7608e8661664ad3b",
+    "files": [
+      {
+        "commit": "58fe6f501cb9186fab41a5ee7608e8661664ad3b",
+        "path": "tools/raid1-opt-01/mixed_veto.py",
+        "sha256": "666fe322f25678c0f1258c64bc1bab3613defe3fc7c27cf46529a03e6554f201"
+      },
+      {
+        "commit": "58fe6f501cb9186fab41a5ee7608e8661664ad3b",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "58fe6f501cb9186fab41a5ee7608e8661664ad3b",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "58fe6f501cb9186fab41a5ee7608e8661664ad3b",
+        "path": "tools/raid1-opt-01/root/transition.py",
+        "sha256": "3a79f20a550df275f006256fa227e16deb723df15672b414834f334d69fb701d"
+      },
+      {
+        "commit": "58fe6f501cb9186fab41a5ee7608e8661664ad3b",
+        "path": "tools/raid1-opt-01/root/identity.py",
+        "sha256": "b66b0081b89f7404e2f2733c07def61e966bff90750c1ef7c9e42bdb9c9d30c9"
+      }
+    ],
+    "inputs": {
+      "desktop_close_sha256": "924966bd1877d3553009100dca10e611ee45b23f8fbdcc7ce593fe61f7e66e3c",
+      "identity_reason.py": "11108697cfc628545d5f3800ec7214b67326d140e9430c288be3d786565da67b",
+      "identity_reason_test.py": "e5d79de82a8eadf5f25df7d83727fd7fdad65fb8469da86c7b0754706978d146",
+      "p1-next96.py": "2e763347d9abe65df41552daa71607a0dd902e159ffa55ef5d8eca6c661c45db",
+      "solo-LDMIA/survey-before-1.json": "5fb435e3a6c51917e8c34ff0a23f7cfb99d36fddd89be3c263455bb15dd622a9",
+      "solo-LDMIA/survey-before-2-02.json": "7ec6a85150c3c257078b3bf3030924cb1d76fc1dec856fc07654e8a4853cc179",
+      "solo-LDMIA/survey-before-2-03.json": "c6be7f47a056060cd2db3d034258cb76a6d063c482fb30356d45ddf38ccecffb",
+      "solo-LDMIA/survey-before-2-04.json": "212782eff4f3cdea0c9ae9d2a7b17b02856309a3e0a14c6f78bea586a28979d9",
+      "solo-LDMIA/survey-before-2-05.json": "e692aa5d968bc548aedaafee9ddbd329cfea739db54adf1e8861bbb7d2819fd4",
+      "solo-LDMIA/survey-before-2.json": "34be2b0841d76d1f0e0269d854a5b0b547e4f82f52279ae5707f85cc996f02ed",
+      "start-lock-dry.py": "b9e99622091f1f41cd2abca369869024220880416e9045d24ce623db359f99a1",
+      "start-lock96.py": "608295b6f446f86c53c5cf0942e2e32ad2e677d50576b0ac524b0018697eb4a8"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v16"
+}

@@ -1,6 +1,6 @@
 # Quale confronto delle pagine conviene a RAID1?
 
-**RAID1-OPT-01 · TS-419P+ · Linux 6.12.119 · candidata sperimentale 96.** Entrambe le varianti sono costruibili come singolo modulo. C4 resta la prima finalista portabile. La 96 ha completato il GET simultaneo con integrità verificata e rientro separato. Il check isolato C4 raggiunge 70,24 contro 35,98 MiB/s. La comparazione fra servizi e la replica in ordine inverso restano aperte. Nessuna modifica alla candidata, al regolatore MD o alla stabile.
+**RAID1-OPT-01 · TS-419P+ · Linux 6.12.119 · candidata sperimentale 96.** Entrambe le varianti sono costruibili come singolo modulo. Il NAS è rientrato sulla 96 originale. Nessuna promozione. La 96 ha completato il GET simultaneo con integrità verificata e rientro separato. Nel check isolato REF raggiunge 35,98 MiB/s, C4 70,24 e LDMIA 78,04. La comparazione fra servizi e la replica in ordine inverso restano aperte. Nessuna modifica alla candidata, al regolatore MD o alla stabile.
 
 [Prove di partenza sulla 96](p4.md) · [Metodo 1.1 e priorità](https://github.com/LoreXaI/Revival-OS/blob/9b23c44/wiki/docs/testing/opportunita.md) · [Protocollo congelato](https://github.com/LoreXaI/Revival-OS/blob/05935c9/tools/raid1-opt-01/PLAN.md) · [Sorgenti e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/30f71ab/tools/raid1-opt-01)
 
@@ -352,13 +352,34 @@ Nel modello a quattro posti su LDMIA si passa da 18 attese native a 94 con inter
 
 [LDMIA.json](evidence/raid1-opt-01/v15/LDMIA.json) · [LDMIA-io.json](evidence/raid1-opt-01/v15/LDMIA-io.json) · [regions.json](evidence/raid1-opt-01/v15/regions.json) · [profiles.json](evidence/raid1-opt-01/v15/profiles.json) · [manifest.json](evidence/raid1-opt-01/v15/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v15/SHA256SUMS.txt)
 
+## Perché mancano le misure simultanee delle varianti?
+
+Il GET integro della 96 resta un riferimento descrittivo. Con C4 e LDMIA i tentativi mixed-02 si sono fermati prima dell’apertura del servizio di prova. Il [riduttore delle esclusioni](https://github.com/LoreXaI/Revival-OS/blob/58fe6f5/tools/raid1-opt-01/mixed_veto.py) verifica i due archivi, la corrispondenza fra eventi lato NAS e lato PC, l’assenza di READY e il rientro separato dei due casi.
+
+- **C4.** L’avvio ha restituito `start lock` dopo 437 ms dal GO. Sul primario il controllo usa i descrittori 8 e 9 per pianificatore e avvio RAID. Il segnale comprende anche tipo, proprietà e identità del file aperto. Non dimostra contesa. Il custode è uscito senza conferma del ritiro. B ha verificato la chiusura separatamente.
+- **LDMIA.** Il custode ha segnalato `settling identity` 37,541 s dopo ACK. Il controllo precede calendario e protezione termica nel giro fallito. Comprende identità di avvio, topologia, mount, errori, mismatch, limiti e scrivibilità del volume. L’annullamento è confermato. I due campioni a riposo seguenti sono regolari. Nessun dato permette di scegliere quale predicato fosse falso nell’istante del veto.
+
+La diagnostica passiva di laboratorio successiva annota il predicato prima delle letture. Nei 16 casi su host e nei 16 su BusyBox ARM926 emulata ha conservato decisioni e numero di controlli, senza nuovo tentativo. Per esempio, un transitorio `write-pending` è distinguibile nella prova sintetica. Attribuirlo al NAS sarebbe arbitrario. Le verifiche non sono entrate nelle immagini.
+
+**Ordine operativo per una futura ripresa.** Prima di lasciare una variante con una prova mista incompleta, chiudere il rientro del carico, esaminare la causa e stabilire se sia correggibile sullo stesso avvio. In questa sessione il ripristino era già in corso alla richiesta di riprova. La riprova è stata annullata. Non sono stati aggiunti riavvii.
+
+Il prototipo separato per i lock distingue file, apertura, inode, contesa ed errore sul singolo descrittore. La modalità predefinita fa un tentativo. In laboratorio è stata esaminata anche una variante che ripete la sola acquisizione per contesa esplicita, senza ripetere il comando di avvio. Sono stati verificati 24 casi con BusyBox ARM emulata. Nessuna delle due modalità ha partecipato alle misure pubblicate.
+
+## È stato verificato il ritorno alla 96?
+
+**Sì.** L’aggiornamento firmato LDMIA → REF ha chiuso la sequenza REF → C4 → LDMIA → REF. In ciascun avvio si è confrontata l’impronta della partizione p1 insieme alla nota del modulo effettivamente caricato. L’ultimo avvio restituisce p1 `b4a5403a`, RAID1 `adc0974d` e md-mod `e2596268`. Kernel, FDT e GPT sono invariati, p2 è montata. Nessuna riscrittura NOR o sostituzione a caldo. L’avvio di prova è passato a installed, con protezione storage normale, GE0 a 1 Gbit/s, GE1 senza portante, Samba e web presenti, Media e rTorrent attivi e aMule fermo. Nessuna modifica alle politiche di avvio. Il processo desktop ha ripreso l’esecuzione, è rimasto solo l’automount sul PC e B ha verificato l’assenza di entrambe le credenziali temporanee.
+
+La sostituzione modulare su p1 firmata è percorribile per questa specifica composizione. Presuppone codice assente dal caricamento anticipato, compatibilità dei simboli e degli indici, prova del modulo in uso, pacchetto di ritorno verificato e gestione dei servizi che richiedono un ripristino esplicito. Non trasferire automaticamente la procedura ai driver necessari prima del cambio di root.
+
+[LDMIA-REF.json](evidence/raid1-opt-01/v16/LDMIA-REF.json) · [veto.json](evidence/raid1-opt-01/v16/veto.json) · [manifest.json](evidence/raid1-opt-01/v16/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v16/SHA256SUMS.txt)
+
 ## Come si decide sul Kirkwood?
 
 Il protocollo iniziale sulla 96 originale richiede due ammissioni di quiete a distanza di almeno 300 s, temperature fresche, custodia autonoma del solo check dedicato e prova di avanzamento. Il primo confronto usa un GET Direct120 cifrato di 49 MiB da RAM, QD1, READ da 1 MiB. I GET isolati della sequenza 1/8/8/1 hanno dato a 1 MiB 12,35 e 10,72 MiB/s, massimi di 101,56 e 299,08 ms, zero e 260 ritrasmissioni. La previsione congiunta richiede **SMB sotto 10,72 e MD sotto 34,958 MiB/s durante i dati**. Intervalli che includono l’allestimento del listener non bastano. Conservare tempi del primo dato, pause interne, progressi dei membri, IRQ, arresto e drenaggio. Su 49 consegne il p99 per rango superiore coincide col massimo.
 
 Riprendere i picchi di SIM-07 alle READ 7, 15, 23, 31, 39, 47 e 10, 18, 26, 34, 42. Controllare i massimi locali sopra 150 e 200 ms con intervalli da 0,90 a 1,10 s. A 1 MiB otto richieste e 8 MiB coincidono. Servono variazione della geometria e della fase e cronologia del regolatore per attribuire una causa. Mantenere separati recuperi TCP e pause senza ritrasmissioni.
 
-**Decisione attuale.** Conservare REF. C4 ha priorità di prova per portabilità e minore complessità, LDMIA resta in gara. Dopo la baseline confrontare pari settori sullo stesso tratto, pari velocità effettiva entro il 5% e profilo libero a regime per almeno 40 s. Ripetere a ordine inverso e con ritorno REF prima della selezione. Verificare anche i servizi ordinari. Cercare almeno il 5% di risparmio globale in entrambi gli ordini e nessuna regressione ripetuta del servizio oltre la dispersione dei controlli. Per preferire LDMIA occorrono altri due punti di risparmio sul costo REF, superiori anche a dispersione e incertezza. Qualunque errore di integrità o di rientro esclude la promozione.
+**Decisione attuale.** Conservare REF. LDMIA merita la controprova per il vantaggio osservato, C4 resta la finalista portabile. Per decidere confrontare pari settori sullo stesso tratto, pari velocità effettiva entro il 5% e profilo libero a regime per almeno 40 s. Ripetere a ordine inverso e con ritorno REF prima della selezione. Verificare anche i servizi ordinari. Cercare almeno il 5% di risparmio globale in entrambi gli ordini e nessuna regressione ripetuta del servizio oltre la dispersione dei controlli. Per preferire LDMIA occorrono altri due punti di risparmio sul costo REF, superiori anche a dispersione e incertezza. Qualunque errore di integrità o di rientro esclude la promozione.
 
 ### Quanto dipende dal regolatore?
 
