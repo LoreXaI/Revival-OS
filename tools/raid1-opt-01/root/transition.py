@@ -58,8 +58,17 @@ def reduce(edge, path, release, gate, pin):
     validate(edge,old,new)
     require(auth['identity']==old['identity'] and old['identity']['p1_sha256']==images['rollback']
             and images['candidate']==new['identity']['p1_sha256']==auth['target_p1_sha256'],'pairing')
-    require(read('arm')==dict(boot=old['identity']['boot_id_sha256'],candidate=images['candidate']),
-            'transition intent')
+    intent = dict(boot=old['identity']['boot_id_sha256'],candidate=images['candidate'])
+    if edge!='REF-C4':
+        apps = old['apps']
+        require(auth['source_apps']==apps and auth['source_torrent']==old['torrent'] and
+                new['apps']==dict(amule=apps['amule'],media=apps['media']['running']),
+                'explicit application census')
+        intent.update(apps=apps,before_sha256=receipts['before'])
+        if (path/'arm-accepted.json').exists():
+            require(read('arm-accepted')==dict(phase='armed'), 'writer reply')
+            receipts['arm-accepted']=digest(path/'arm-accepted.json')
+    require(read('arm')==intent,'transition intent')
     budget = read('capacity')
     require(budget['free_kib']>=budget['required_kib']==auth['minimum_p2_kib']>=metadata['p2_min_kib'],
             'capacity')

@@ -87,6 +87,11 @@ def summary(root,pin,tag):
     before, after = idle(root,'before'),idle(root,'after')
     active = list(map(json.loads,(root/'check.jsonl').read_bytes().splitlines()))
     chain = before+active+after
+    repeats = [f.get('discarded_passive_rc',0) for f in chain]
+    need(all(x in (0,74,114) for x in repeats),'replaced proof')
+    for f in chain:
+        need(f.get('discarded_passive_rc',0)==0 or plan.get(
+             'clean_republication_limit_per_passive_snapshot')==1, 'reader version')
     def signature(f):
         return (f['array_diskseq'],[m['diskseq'] for m in f['members']], f['sync_min'],
                 f['sync_max'],f['sync_speed_min'],f['sync_speed_max'])
@@ -104,6 +109,10 @@ def summary(root,pin,tag):
                    edge(f) for f in (before[-1],active[0],active[-1],after[0])],
                volume_KiB=active[0]['total_kib'], limits=[active[0][k] for k in
                    ('sync_min','sync_max','sync_speed_min','sync_speed_max')])
+    if 'clean_republication_limit_per_passive_snapshot' in plan:
+        need(all('discarded_passive_rc' in f for f in chain),'passive discard counters')
+        out['passive_discard_codes']=repeats
+        out['custody_discards']=(root/'hooks.log').read_text().count('passive-discarded ')
     return out
 
 
