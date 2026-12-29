@@ -35,7 +35,7 @@ def setup(folder,p,tag,mode,case,work):
     }
     sync();''').replace('write_mode?"/tmp/data/sink":"/tmp/data/payload"','"/tmp/data/arena"').replace(',n*sizeof(buf)',',pos[reverse]+n*sizeof(buf)').replace('    dump(&a','    fill(0,1);fill(1,1);\n    dump(&a')
     code=code.replace('    snap();','    int bs=open("/sys/module/raid1/parameters/bstats",O_WRONLY);OK(bs>=0 && write(bs,"0",1)==1 && !close(bs)); snap();',1).replace('    fill(0,1);','    printf("GATES %s",get("/sys/module/raid1/parameters/bstats"));fill(0,1);')
-    if fold=="trace":
+    if fold in ("trace","distance"):
         code=code.replace('    dump(&a,start,0);',r'    printf("ORIGIN %llu\n",start);dump(&a,start,0);')
     (folder/"work.c").write_text(code)
     sp.run([p["cc"],"-O2","-I",G,"-I",T,"-D_FILE_OFFSET_BITS=64","-DARENA="+str(size-22),"-DINVERT="+str(int(fold!="geometry")),"-Wall","-Wextra","-Werror","-static",folder/"work.c","-o",k/"worker"],check=True)
@@ -49,8 +49,11 @@ def setup(folder,p,tag,mode,case,work):
 
 def script(fold):
     body=(T/"phases.sh").read_text()
-    if fold=="trace":
+    if fold in ("trace","distance"):
         body=(T/"trace.sh").read_text()+body.replace("done < plan",(T/"events.sh").read_text()+"done < plan")
+    if fold=="distance":
+        body=body.replace((T/"events.sh").read_text(),(T/"distance.sh").read_text())
+        body=body.replace('echo "$mask" > "$ctl/mlmask"', 'case "$mask" in\n      30|31) echo "$mask" > "$ctl/pass08";echo 4261281277 > "$ctl/mlmask";;\n      *) echo 0 > "$ctl/pass08";echo "$mask" > "$ctl/mlmask";;\n    esac')
     return body.encode()
 
 
@@ -61,6 +64,7 @@ def matrix(fold,size,winner=None):
         "select": (128,[(2,40,52),(6,40,88)]),
         "test": (512,[(2,460,52),(3,460,472),(3,460,52),(3,40,52),(3,40,472),(5,40,472),(7,40,52),(3,444,52),(1,40,52)]),
         "creative": (192,[(2,140,152),(3,140,152),(5,140,152),(3,40,52)]),
+        "distance": (64,[(2,20,32),(3,20,32),(5,20,32)]),
         "trace": (64,[(3,20,32),(5,20,32)]),
         "ref": (64,[(2,20,32),(3,20,32)]),
     }
@@ -72,6 +76,7 @@ def matrix(fold,size,winner=None):
         if winner not in rules() or winner in MANUAL: raise ValueError("winner")
         masks=(*MANUAL,winner)
     if fold=="ref": masks=[0]
+    if fold=="distance": masks=[0,MANUAL[1],30,31]
     if fold=="creative": masks=[0,MANUAL[1],0x55555555,4127061501,0x44444444]
     return [(kind,r,w,m) for kind,r,w in cases for m in masks]
 
@@ -83,7 +88,7 @@ if __name__=="__main__":
     size=int(mb)
     if order not in ("start","return") or tag!=("REF" if fold=="ref" else "C4"):
         raise ValueError("profile")
-    pins={line.split()[1]:line.split()[0] for line in (T/"ml.sha256").read_text().splitlines()}
+    pins={line.split()[1]:line.split()[0] for line in (T/("distance.sha256" if fold=="distance" else "ml.sha256")).read_text().splitlines()}
     for f in (tag+".ko",tag+".note","arch/arm/boot/zImage"):
         base.check(sha((tmp/"linux" if "/" in f else tmp)/f)==pins[f],f)
     winner=json.loads((out/"choice.json").read_text())["winner_mask"] if fold=="test" else None

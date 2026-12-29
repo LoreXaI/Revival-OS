@@ -20,7 +20,7 @@ def manifest(out,root,result,exclusions):
     files=sorted(out.iterdir())
     if (out/"manifest.json").exists() or (out/"SHA256SUMS.txt").exists():
         raise ValueError("use a new version")
-    records=load(out/"samples.json")+load(out/"trace.json")
+    records=load(out/"samples.json")+load(out/"trace.json")+load(out/"creative.json")+load(out/"distance.json")
     src=Path(__file__).resolve().parent
     code=subprocess.check_output(["git","log","-1","--format=%H","--","."],cwd=src,text=True).strip()
     if subprocess.check_output(["git","status","--porcelain","--","."],cwd=src):

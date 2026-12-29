@@ -102,6 +102,9 @@ def evaluate(boots):
                 if kind:
                     key="end" if i+1==len(states) else "near" if (states[i+1]>>5)-(x>>5)<=4 else "far"
                     gaps.setdefault(kind,{}).setdefault(m,Counter())[key]+=1
+                    if key!="end":
+                        delta=(states[i+1]>>5)-(x>>5)
+                        gaps[kind][m]["blocks_"+str(delta)]+=1
     trees={}
     for m in learn.rules():
         tree=compile_tree(m,by_fold[64][m])

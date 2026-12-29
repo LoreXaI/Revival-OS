@@ -9,8 +9,8 @@ from reduce import acquire,reduce_cell
 from score import check,dump
 
 
-def collect(path):
-    b=acquire(path,script("trace"))
+def collect(path,distance=False):
+    b=acquire(path,script("distance" if distance else "trace"),distance)
     chunks=(path/"console").read_text().split("\nCELL ")[1:]
     for c,text in zip(b["cells"],chunks,strict=True):
         c["origin"]=int(re.search("^ORIGIN ([0-9]+)",text,re.M)[1])

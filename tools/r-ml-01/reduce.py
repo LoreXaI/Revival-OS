@@ -23,7 +23,7 @@ def _digest(data):
     return sha256(data).hexdigest()
 
 
-def acquire(path: Path, phases=None):
+def acquire(path: Path, phases=None, distance=False):
     """Check sealed inputs and guest completion before extracting raw records."""
     raw = {name: (path / name).read_bytes() for name in ("start.json", "console")}
     end = json.loads((path / "end.json").read_bytes())
@@ -32,7 +32,7 @@ def acquire(path: Path, phases=None):
     tag, order, kit = start["tag"], start["mode"], start["kit"]
     _check(tag in ("REF", "C4") and order in ("start", "return")
            and start["case"] == ["raid1", 2, "1.0"], "profile")
-    pins = {k: h for h, k in (x.split() for x in (_HERE / "ml.sha256").read_text().splitlines())}
+    pins = {k: h for h, k in (x.split() for x in (_HERE / ("distance.sha256" if distance else "ml.sha256")).read_text().splitlines())}
     _check(start["boot"]["kernel"] == pins["arch/arm/boot/zImage"]
            and kit["raid1.ko"] == pins[tag+".ko"] and kit["note"] == pins[tag+".note"]
            and kit["phases.sh"] == _digest(phases or (_HERE / "phases.sh").read_bytes()), "kit pins")
@@ -70,7 +70,7 @@ def acquire(path: Path, phases=None):
     plan = "".join(" ".join(map(str, c["params"]))+"\n" for c in cells)
     _check(_digest(plan.encode()) == kit["plan"], "plan digest")
     for cell in cells:
-        reduce_cell(size, cell)
+        reduce_cell(size, cell, distance)
     return dict(name=path.name, size=size, start=start, sha256=end, cells=cells)
 
 
@@ -111,16 +111,18 @@ def _barriers(size, g, k, r, w):
         _check(g[16] and g[19] <= w*2048 and g[20] >= w*2048, "write range")
 
 
-def reduce_cell(size, c):
+def reduce_cell(size, c, distance=False):
     """Validate a cell, retaining member deltas and actual yield positions."""
     k, r, w, m = c["params"]
-    _check(k in (1, 2, 3, 5, 6, 7) and (m in rules() or (size==393088 and m in (4127061501,0x44444444))), "kind/mask")
+    _check(k in (1, 2, 3, 5, 6, 7) and ((distance and m in (30,31)) or m in rules() or (size==393088 and m in (4127061501,0x44444444))), "kind/mask")
     _check((size+128) % 2048 == 0 and _DOSE <= size <= 1 << 32, "size")
     _check(all(type(v) is int and v >= 0 for key in ["params"] + _NAMES
                for row in ([c[key]] if key == "params" else c[key]) for v in row), "counter")
     _mapping(size, c["MAP"], r, w)
     (g,), (mix,), (states,), ([count],) = (c[key] for key in ("GATES", "MIX", "STATES", "YIELDS"))
-    _barriers(size, g, k, r, w)
+    if distance:
+        _check(len(g)==32,"extra gates")
+    _barriers(size, g[:30] if distance else g, k, r, w)
 
     def delta(key, width):
         x, y = c[key]
@@ -150,6 +152,16 @@ def reduce_cell(size, c):
     _check(len(states) < 512 and all(0 < x <= _DOSE//128 for x in positions)
            and all(a < b for a, b in zip(positions, positions[1:])), "state log")
     slots = [x >> 5 for x in states if (m >> (x & 31)) & 1]
+    if distance and m in (30,31):
+        slots=[]
+        for x in states:
+            block=x>>5
+            if (x&7)==1:
+                continue
+            if m==30 and (not slots or block-slots[-1]>4):
+                slots.append(block)
+            if m==31 and block+1<_DOSE//128:
+                slots.append(block+1)
     _check(len(slots) == count, "yield count")
     return dict(case=f"{(size+128)//2048}-{k}-{r}-{w}", mask=m,
                 app_ms=max(a["ms"] for a in latency), total_ms=mix[1]/1e6, ticks=ticks,

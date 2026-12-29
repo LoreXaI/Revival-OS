@@ -71,3 +71,29 @@ python3 -B witness.py "$X" "$X"/trace{start,return} > "$X/events.json"
 - GATES ha 30 campi descritti in barrier.py. Le cause di attesa possono sovrapporsi. Le scritture comprendono anche metadati. I tempi comprendono riacquisizione di lock e CPU. Non sommarli ai tempi dei job. La sonda legge condizioni già verificate nel percorso nativo. Il salvataggio dei contatori è protetto localmente su UP. Una sola istanza, una sessione per volta.
 - STATES codifica il numero di blocchi logici MD da 64 KiB emessi dal punto di partenza nei bit superiori e lo stato x nei cinque inferiori. YIELDS è il conteggio effettivo delle chiamate. Una lista piena, un passo incoerente o una discordanza escludono l'acquisizione. In timing.json si confrontano anche posizioni a conteggio uguale e si ricalcolano scelte a cronologia fissa. Il credito di lavoro misura una posizione, senza unità di tempo.
 - Le sessioni trace separano tempo e posizione. ORIGIN è l'inizio comune, EVENTS il numero totale registrato prima del filtro, OBS i contatori del produttore. E5, E6 ed E7 indicano ingresso nel drenaggio, ritorno e fine decisione. E2 indica una deselezione del produttore. Il riferimento temporale nel kernel è il monotono veloce, in userspace CLOCK_MONOTONIC. Le consegne allo stesso timestamp sono contate come già avvenute. Le sonde alterano il carico. Le tracce non entrano nella selezione.
+
+
+## Come interpretare lo studio della distanza?
+
+Dopo il congelamento primario, gli [esperimenti creativi](CREATIVE.md) e la distanza formano due pannelli retrospettivi separati. Aggiungere i due avvii creativi solo al termine del confronto principale, senza aprire il file di selezione per modificarlo. Per la distanza usare una seconda copia privata con la stessa base C4 verificata. L'estensione risponde a una domanda diversa dal test a 512 MiB. La cessione ritardata può avvenire con il plug del produttore ancora carico e la barriera impegnata. Si osserva lo stato senza forzare alcun flush.
+
+```sh
+for order in start return; do
+    run_panel "creative$order" creative C4 192 "$order"
+done
+python3 -B creative.py "$X" "$X"/creative{start,return} > "$X/pilot.json"
+python3 -B distill.py "$X/samples.json" > "$X/distill.json"
+python3 -B distance_v6.py > "$X/prior.json"
+extra=$(mktemp -d)
+nice -n 19 bash extend.sh "$OUT" "$tmp" "$extra"
+cmp distance.sha256 "$extra/distance.sha256"
+for order in start return; do
+    nice -n 19 python3 -B boot.py "$OUT" "$extra" "$X" "distance$order" distance C4 64 "$order"
+done
+python3 -B distance.py "$X" "$X"/distance{start,return} > "$X/links.json"
+```
+
+- Soglia D4 invariata. Il selettore 30 usa R ed esclude la cessione se dall'ultima chiamata si sono ammessi al massimo 512 settori. Memoria azzerata a ogni check. Unità iniziale sempre eleggibile se R lo consente. La sottrazione è fra conteggi logici cumulativi monotoni dello stesso check. Il selettore 31 rinvia l'azione a dopo il primo blocco di 128 settori realmente ammesso. La richiesta è consumata e scartata su skip, lunghezza diversa, fine, interruzione o perdita dei requisiti. Nessuna attesa condizionata al lettore. Alla prima decisione già chiusa, la nuova ammissione non dipende dal risultato della cessione. Nessuna modifica al credito, allo svegliare il produttore, ai completamenti o al protocollo delle barriere.
+- A differenza del primo pannello, i marcatori E81 ed E82 circondano la chiamata effettiva. E80 riporta recovery_active in settori all'ingresso del drenaggio. Nella variante 31, E85 ed E83 sono rq_count prima e dopo l'ammissione, E84 rileva callback nel plug, E86 il pendente logico. E14 ed E15 sono presentazioni e completamenti software delle letture. GATES esteso con conteggio e tempo di parete in ns del sonno preesistente su nr_waiting prima di raise_barrier. Le richieste del plug non contano comandi inviati a SATA.
+- Ogni link richiede due ritorni consecutivi E6. Le consegne completate nell'intervallo e fino a 2 o 10 ms dal primo ritorno sono distinte dai submit prima del drenaggio seguente. Le finestre possono sovrapporsi. Un link può avere zero progressi applicativi perché un lavoro è terminato. Usare unfinished per separare i casi. In RAID1 precedenti misure retrospettive nel file prior.json, ogni gruppo richiede due ritorni E6 entro il lettore. Non equiparare le 54 cessioni selezionate sui passaggi a zero al campione censurato sui ritorni. L'istante di fine logica del BIO precede la possibile riconsegna del core.
+- Il rapporto fra opportunità ravvicinate è condizionato all'esistenza di un drenaggio successivo. Non si presume indipendenza degli eventi nella stessa fase. Il pannello temporale usa PROBE attivo. Confrontare solo modalità dello stesso binario. Il costo dei controlli di sync_action dopo ogni consegna concorre a tutti gli intervalli seguenti. La variante intermittente comprende anche sette pause nominali da due millisecondi.
