@@ -33,3 +33,14 @@ python3 -B "$tool/pair.py" "$MIXED_ADMITTED" "$MIXED_PIN"
 ```
 
 Conservare distinti tempo del client, intervallo misurato da due snapshot e lavoro fra bordi di quiete. La durata del comando SSH include l'avvio e il ritorno locale. Una perdita di osservabilità non trasforma in zero un dato mancante.
+
+## Durata del censimento amministrativo
+
+Da LDMIA mixed-02 il padre conserva i tempi locali del trasporto SSH del censimento e le coppie avanzamento e uptime del controllo MD. Il riduttore richiede i due manifesti privati e non assegna ammissioni.
+
+```sh
+python3 -B "$tool/rpc.py" "$MIXED" "$PARENT_PIN" "$CHILD_PIN"
+(cd "$tool" && python3 -B -m unittest test_rpc)
+```
+
+Le durate sono in ns. Lo zero è il BEGIN del GET o, in assenza di righe client, l’inizio del primo censimento. Le fasi interne a ciascun RPC usano lo zero del rispettivo scambio. Le righe ricevute insieme hanno lo stesso tempo. EOF e uscita locale restano separati. La chiusura di stdin indica soltanto la consegna al processo SSH del PC. Fra letture del NAS e orologio locale si assume uno scarto costante nel turno. Per ogni campione con invio A, risposta B e uptime u troncato al centesimo, lo scarto PC meno NAS è compreso fra A − u − 10 ms e B − u. Si intersecano gli intervalli degli osservatori IRQ e salute, senza allineare i clock se manca un’intersezione. Le letture in /proc/mdstat precedono il rispettivo timbro nell’awk. Le velocità medie tra timbri non localizzano i singoli completamenti. I comandi e i valori di identità rimangono nel deposito riservato.
