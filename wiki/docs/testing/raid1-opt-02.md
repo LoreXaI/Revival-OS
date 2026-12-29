@@ -109,6 +109,36 @@ Estrarre i sei file nella stessa directory ed eseguire `python3 -B cap-replay.py
 
 Il [pilota sintetico QD1](evidence/raid1-opt-02/v4/qd1.zip) legge otto volte il primo blocco di 4 KiB via descrittore in sola lettura. In entrambi i guest il volume registra 64 settori letti. Due identità disco errate sono respinte. Il primo guest registra anche un settore scritto e un flush in più per membro, di origine non determinata. Nel controllo in quiete non ci sono scritture, discard o flush. Il solo modo di apertura del descrittore non qualifica l'intera finestra. Estrarre e verificare con `python3 -B qd1-replay.py.txt`.
 
+## Che cosa cambia quando si riutilizzano le pagine?
+
+Nel check isolato, con R già presente, U aumenta la velocità dell’11,65% e riduce i ms CPU/MiB del 13,31%. Aumentano le richieste completate e gli IRQ per MiB. Il risparmio osservato convive quindi con una minore aggregazione. Una sola finestra ammessa per avvio lascia aperta la ripetibilità.
+
+| Composizione | MiB/s | ms CPU/MiB | KiB/lettura | Letture + fusioni/MiB sui due membri | IRQ storage/MiB |
+|---|---:|---:|---:|---:|---:|
+| REF | 34,77 | 28,77 | 129,41 | 31,999 | 15,82 |
+| LDMIA | 71,02 | 14,08 | 272,48 | 32,013 | 7,46 |
+| [LDMIA-R](evidence/raid1-opt-02/v5/r-solo-02.json) | 71,18 | 14,05 | 282,03 | 32,020 | 7,20 |
+| [LDMIA-R-U](evidence/raid1-opt-02/v5/ru-solo-03.json) | 79,47 | 12,18 | 202,56 | 31,992 | 10,03 |
+
+Nei [tratti interni alla regione comune](evidence/raid1-opt-02/v5/regions-ru.json) R e R-U restano a 285,29 e 200,63 KiB. Gli estremi campionati differiscono. Su ciascun membro la riduzione è visibile in tutti gli otto intervalli completi R-U rispetto a tutti gli otto di R. Gli intervalli consecutivi condividono il boot e i campioni ai bordi. Sul primo membro la coda media pesata sale da 2,36 a 4,79. Gli IRQ sono condivisi. MemAvailable raggiunge un minimo di 444736 e 442952 KiB. A fine turno la differenza dall'ultimo campione iniziale vale −7328 e −148 KiB rispettivamente. La memoria disponibile globale comprende altri consumatori. Mancano contatori fisici dei prelievi dal pool e della pressione dovuta al riuso.
+
+Il primo tentativo R si ferma prima del check durante la verifica di quiete. Il primo R-U si interrompe durante l'assestamento per la verifica di protezione. Nel secondo R-U la verifica di identità interrompe il check dopo sette campioni. La [riduzione esclusa](evidence/raid1-opt-02/v5/ru-excluded.json) conserva sei intervalli su 36,27 s, 213,98 KiB per lettura e 32,020 ingressi stimati/MiB, tra 31,896 e 32,132 per intervallo. La chiusura è verificata. Il tempo resta escluso dalla comparativa. Non si può ricostruire il singolo predicato fallito dai messaggi aggregati.
+
+### Perché le fusioni possono cambiare a parità di volume?
+
+Il [CSV con i campioni riproducibili](evidence/raid1-opt-02/v5/disk.zip) usa l’ordine dei dispositivi padre e il riduttore `raid1-opt-01/aggregation.py`. I contatori suggeriscono circa 16 ingressi da 64 KiB per membro e per MiB logico. È una verifica contabile. Una fusione viene conteggiata quando avviene, i settori all’avanzamento della richiesta e una lettura al completamento. I residui in settori del prefisso sono −1792 per lato e nella serie completa R-U −2560 per lato. Sono conservati senza correzioni. In Linux 6.12.119 `part_stat_add` riporta anche al padre i contatori della partizione, mentre `part_stat_local_inc/dec` agisce sul singolo oggetto. Perciò tutti gli zeri di `stat[8]` del padre lasciano sconosciuti i lavori pendenti sulla partizione e i BIO ancora nel plug.
+
+* **Cadenza.** In `drivers/md/md.c` il plug copre il ciclo di `md_do_sync`. Una sospensione può svuotarlo in `sched_submit_work`. La soglia quattro della 0009 riguarda il controllo di contesa, distinta dalla profondità RAID1 di 32. In `block/blk-mq.c` la fusione nel plug e quella nello scheduler precedono l'aggiunta di una nuova richiesta. Il controllo dei 128 KiB in `blk_add_rq_to_plug` lascia possibili letture più grandi. Una diversa cadenza di alimentazione è compatibile con i dati. I campioni distano diversi secondi e non misurano i singoli svuotamenti.
+* **Segmenti.** In `drivers/md/raid1.c` il BIO pieno usa sedici chiamate a `__bio_add_page` con offset zero su pagine da 4 KiB. In `block/bio.c` ciascuna aggiunge una voce. `bio_may_need_split` in `block/blk.h` porta il BIO multivettore a `bio_split_rw_at` in `block/blk-merge.c`, che conta ciascun vettore di pagina. Senza split, `ll_new_hw_segment` somma quindi 16 segmenti per BIO indipendentemente dalla contiguità fisica. A parità di limiti, il solo cambio di pagine non anticipa questo limite. Il driver `sata_mv` prevede 128 voci SCSI e confine DMA a 64 KiB. I limiti effettivi della coda vanno distinti dai valori di sorgente. In seguito `__blk_bios_map_sg` prova la coalescenza al confine tra BIO. Per quattro BIO interi sono possibili al massimo tre accorpamenti su 64 voci in quel passaggio. Restano aperti gli effetti indiretti sui tempi di mapping, DMA e completamento.
+
+Per separare le due ipotesi servono, a parità di carico, gli istanti di submit e unplug, il motivo di mancata fusione, il conteggio segmenti prima del merge e quello mappato. Queste tracce mancano nelle acquisizioni ordinarie. Nessun cambiamento alle sonde fisiche per questa analisi.
+
+### Lettore diretto e limiti del trasferimento
+
+Nel [guest senza check](evidence/raid1-opt-02/v5/load96.zip) e nel [guest con check R-U](evidence/raid1-opt-02/v5/owned96.zip) passano 128 letture cadenzate e 1024 continue, QD1 da 4 KiB sul primo blocco. Con check, zero scritture, discard e flush durante le letture. Fra termine e primo idle si osservano due scritture, due settori e due flush per membro in ciascun turno. Il core MD è integrato nel guest e modulare sul NAS. La lettura ripetuta dello stesso settore misura una geometria specifica e non rappresenta una copia sequenziale SMB. Il tentativo fisico R-U con lettore continuo si interrompe sul trasporto SSH prima del primo campione applicativo. Fra ultimo controllo iniziale e ultimo idle il volume mantiene 6096 letture e 50300 settori letti. Annullamento e rilascio verificati, nessuna latenza del lettore ricavabile.
+
+[Manifesto](evidence/raid1-opt-02/v5/manifest.json) · [Impronte](evidence/raid1-opt-02/v5/SHA256SUMS.txt) · [Procedura di replay](https://github.com/LoreXaI/Revival-OS/blob/29e69d6/tools/raid1-opt-02/README.md)
+
 ## Quali opportunità restano aperte?
 
 Aggiornamento locale del [registro di main](https://github.com/LoreXaI/Revival-OS/blob/9b23c44/wiki/docs/testing/opportunita.md) per il ramo sperimentale.

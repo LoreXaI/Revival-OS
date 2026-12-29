@@ -1,0 +1,19 @@
+{
+  "attachments": {
+    "disk.zip": "7e755763f5f765c4c47f3e87c20d1edd51a9196ffe1fc2f1ae06d4b598cf7668",
+    "load96.zip": "a321d3f8cd5e7926e808bbe8a455d63d788298b70af0f847c188bfe2e1e0d595",
+    "owned96.zip": "e14f3e2293097800e1fb7f4754f639567e7cf24098878c6d7f35d9535f0ca175",
+    "r-solo-02.json": "bc4d7675e6e243c52c8d096ca7149235383a9591c778e2b54b239df0fc54ad6c",
+    "regions-ru.json": "9d5adc64d7cab2eee0ac16356e6b579110064225727028e7a19ad72193dd9320",
+    "ru-excluded.json": "4475bb4a7092b7732cd389191556a422f067d935e8e1581b5a7633a8c5197a04",
+    "ru-solo-03.json": "a6603b08e4f08f02452157623f3e2f0b81d7fd6aaf478e09fceb3d6939289d1b"
+  },
+  "code": "29e69d62373b52e0a51076c38af049904a16107b",
+  "reproduce": "Dopo estrazione, python3 -B \"$T/balance.py\" --csv *.json > check.csv e cmp check.csv disks.csv nella cartella disk. Nelle cartelle guest eseguire il replay omonimo -replay.py.txt con Python 3.",
+  "sources": [
+    "Dopo estrazione, python3 -B \"$T/balance.py\" --csv *.json > check.csv e cmp check.csv disks.csv nella cartella disk. Nelle cartelle guest eseguire il replay omonimo -replay.py.txt con Python 3.",
+    "OPT02 plateau REF-01, LDMIA-01, R-02, RU-03 e prefisso RU-02 escluso, identificati da archive_sha256. Guest C owned e load, vedere manifesti interni."
+  ],
+  "topic": "raid1-opt-02",
+  "version": "v5"
+}
