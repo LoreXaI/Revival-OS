@@ -1,0 +1,1410 @@
+[
+  {
+    "boot": {
+      "flush": 198,
+      "lsi_scripts_timer_start": 5,
+      "lsi_scripts_timer_triggered": 5
+    },
+    "idle_max_ns": 3344000,
+    "name": "file-start",
+    "phases": [
+      {
+        "driver_return": [
+          0,
+          24000
+        ],
+        "first_flush0_relative_ns": -1011000,
+        "first_progress_relative_ns": -4944000,
+        "first_read_after_flush_marker": 144,
+        "flush_ns": [
+          [
+            15789000,
+            3491000,
+            2974000,
+            2642000,
+            3484000,
+            3449000,
+            3717000,
+            3164000,
+            3000000,
+            2868000,
+            3541000,
+            3834000,
+            2758000,
+            2771000,
+            2837000
+          ],
+          [
+            14894000,
+            2588000,
+            1863000,
+            1847000,
+            2015000,
+            2461000,
+            2811000,
+            2106000,
+            1873000,
+            2033000,
+            2671000,
+            2166000,
+            1837000,
+            1845000,
+            1988000
+          ]
+        ],
+        "label": "B",
+        "markers": {
+          "85": 704,
+          "86": 704,
+          "87": 0,
+          "88": 0,
+          "89": 151,
+          "90": 151,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 400,
+          "100": 0
+        },
+        "max_run_ns": 562000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 151,
+        "pending": 0,
+        "phase_ns": 7182000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 151
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 2,
+        "worst": {
+          "at": 215095000,
+          "bio": 14712000,
+          "done": 0,
+          "driver": 14614000,
+          "driver_to_end": 11000,
+          "idle_in_driver": 14478000,
+          "index": 144,
+          "issue": 0,
+          "last_wait_event": 41,
+          "md_to_driver": 87000,
+          "ns": 15989000,
+          "post": 336000,
+          "producer": 0,
+          "since_wait_event_ns": 26305000,
+          "to_submit": 162000,
+          "verify": 779000,
+          "wake_to_run": 159000,
+          "worker": 0
+        }
+      },
+      {
+        "driver_return": [
+          0,
+          18000
+        ],
+        "first_flush0_relative_ns": -796000,
+        "first_progress_relative_ns": -1615000,
+        "first_read_after_flush_marker": 141,
+        "flush_ns": [
+          [
+            15848000,
+            3578000,
+            3336000,
+            3195000,
+            1916000,
+            2949000,
+            3448000,
+            3285000,
+            2948000,
+            3151000,
+            2939000,
+            2839000,
+            3106000,
+            8567000,
+            2921000
+          ],
+          [
+            14878000,
+            2096000,
+            2479000,
+            2590000,
+            1053000,
+            1858000,
+            2030000,
+            2405000,
+            2019000,
+            3155000,
+            2028000,
+            1978000,
+            1833000,
+            2592000,
+            2049000
+          ]
+        ],
+        "label": "D",
+        "markers": {
+          "85": 703,
+          "86": 703,
+          "87": 0,
+          "88": 0,
+          "89": 155,
+          "90": 155,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 396,
+          "100": 0
+        },
+        "max_run_ns": 639000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 155,
+        "pending": 0,
+        "phase_ns": 3304000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 155
+        },
+        "skip_first": true,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 1,
+        "worst": {
+          "at": 201709000,
+          "bio": 15018000,
+          "done": 4,
+          "driver": 14931000,
+          "driver_to_end": 10000,
+          "idle_in_driver": 14761000,
+          "index": 141,
+          "issue": 4,
+          "last_wait_event": 41,
+          "md_to_driver": 77000,
+          "ns": 17842000,
+          "post": 1852000,
+          "producer": 159000,
+          "since_wait_event_ns": 12753000,
+          "to_submit": 126000,
+          "verify": 846000,
+          "wake_to_run": 173000,
+          "worker": 383000
+        }
+      }
+    ],
+    "timed": false
+  },
+  {
+    "boot": {
+      "flush": 198,
+      "lsi_scripts_timer_start": 22,
+      "lsi_scripts_timer_triggered": 22
+    },
+    "idle_max_ns": 3437000,
+    "name": "ram-start",
+    "phases": [
+      {
+        "driver_return": [
+          0,
+          21000
+        ],
+        "first_flush0_relative_ns": 201191000,
+        "first_progress_relative_ns": 198310000,
+        "first_read_after_flush_marker": 143,
+        "flush_ns": [
+          [
+            136000,
+            499000,
+            981000,
+            1354000,
+            615000,
+            624000,
+            1196000,
+            729000,
+            1067000,
+            433000,
+            727000,
+            589000,
+            1011000,
+            1084000,
+            483000
+          ],
+          [
+            92000,
+            492000,
+            965000,
+            631000,
+            290000,
+            604000,
+            679000,
+            728000,
+            443000,
+            424000,
+            673000,
+            530000,
+            994000,
+            1072000,
+            471000
+          ]
+        ],
+        "label": "B",
+        "markers": {
+          "85": 702,
+          "86": 702,
+          "87": 0,
+          "88": 0,
+          "89": 149,
+          "90": 149,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 397,
+          "100": 0
+        },
+        "max_run_ns": 574000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 149,
+        "pending": 0,
+        "phase_ns": 8845000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 149
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 1,
+        "worst": {
+          "at": 9801000,
+          "bio": 2252000,
+          "done": 12,
+          "driver": 2133000,
+          "driver_to_end": 40000,
+          "idle_in_driver": 1269000,
+          "index": 0,
+          "issue": 0,
+          "last_wait_event": 40,
+          "md_to_driver": 79000,
+          "ns": 4400000,
+          "post": 996000,
+          "producer": 0,
+          "since_wait_event_ns": 4384000,
+          "to_submit": 400000,
+          "verify": 752000,
+          "wake_to_run": 874000,
+          "worker": 1567000
+        }
+      },
+      {
+        "driver_return": [
+          0,
+          20000
+        ],
+        "first_flush0_relative_ns": 203433000,
+        "first_progress_relative_ns": 201400000,
+        "first_read_after_flush_marker": 150,
+        "flush_ns": [
+          [
+            117000,
+            617000,
+            770000,
+            954000,
+            188000,
+            146000,
+            108000,
+            826000,
+            1308000,
+            265000,
+            136000,
+            408000,
+            807000,
+            1121000,
+            331000
+          ],
+          [
+            129000,
+            595000,
+            764000,
+            948000,
+            172000,
+            100000,
+            124000,
+            449000,
+            1311000,
+            259000,
+            85000,
+            403000,
+            800000,
+            1116000,
+            304000
+          ]
+        ],
+        "label": "D",
+        "markers": {
+          "85": 704,
+          "86": 704,
+          "87": 0,
+          "88": 0,
+          "89": 149,
+          "90": 149,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 397,
+          "100": 0
+        },
+        "max_run_ns": 191000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 149,
+        "pending": 0,
+        "phase_ns": 3078000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 149
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 0,
+        "worst": {
+          "at": 5151000,
+          "bio": 3266000,
+          "done": 18,
+          "driver": 3177000,
+          "driver_to_end": 14000,
+          "idle_in_driver": 1939000,
+          "index": 0,
+          "issue": 0,
+          "last_wait_event": 40,
+          "md_to_driver": 75000,
+          "ns": 5020000,
+          "post": 641000,
+          "producer": 0,
+          "since_wait_event_ns": 885000,
+          "to_submit": 353000,
+          "verify": 760000,
+          "wake_to_run": 562000,
+          "worker": 1650000
+        }
+      }
+    ],
+    "timed": false
+  },
+  {
+    "boot": {
+      "flush": 198,
+      "lsi_scripts_timer_start": 21,
+      "lsi_scripts_timer_triggered": 21
+    },
+    "idle_max_ns": 3852000,
+    "name": "ram-return",
+    "phases": [
+      {
+        "driver_return": [
+          0,
+          43000
+        ],
+        "first_flush0_relative_ns": 198046000,
+        "first_progress_relative_ns": 196019000,
+        "first_read_after_flush_marker": 145,
+        "flush_ns": [
+          [
+            1247000,
+            611000,
+            472000,
+            986000,
+            1534000,
+            307000,
+            493000,
+            461000,
+            885000,
+            1015000,
+            88000,
+            561000,
+            586000,
+            147000,
+            1415000
+          ],
+          [
+            1250000,
+            353000,
+            455000,
+            980000,
+            621000,
+            298000,
+            447000,
+            452000,
+            881000,
+            782000,
+            97000,
+            538000,
+            369000,
+            96000,
+            1194000
+          ]
+        ],
+        "label": "D",
+        "markers": {
+          "85": 702,
+          "86": 702,
+          "87": 0,
+          "88": 0,
+          "89": 146,
+          "90": 146,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 395,
+          "100": 0
+        },
+        "max_run_ns": 861000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 146,
+        "pending": 0,
+        "phase_ns": 227000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 146
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 0,
+        "worst": {
+          "at": 10328000,
+          "bio": 303000,
+          "done": 6,
+          "driver": 150000,
+          "driver_to_end": 31000,
+          "idle_in_driver": 0,
+          "index": 0,
+          "issue": 0,
+          "last_wait_event": 40,
+          "md_to_driver": 122000,
+          "ns": 4117000,
+          "post": 1121000,
+          "producer": 0,
+          "since_wait_event_ns": 4268000,
+          "to_submit": 1959000,
+          "verify": 734000,
+          "wake_to_run": null,
+          "worker": 463000
+        }
+      },
+      {
+        "driver_return": [
+          0,
+          21000
+        ],
+        "first_flush0_relative_ns": 193440000,
+        "first_progress_relative_ns": 190516000,
+        "first_read_after_flush_marker": 135,
+        "flush_ns": [
+          [
+            140000,
+            653000,
+            722000,
+            1686000,
+            171000,
+            736000,
+            401000,
+            628000,
+            981000,
+            139000,
+            776000,
+            853000,
+            798000,
+            1499000,
+            584000
+          ],
+          [
+            87000,
+            646000,
+            716000,
+            1693000,
+            182000,
+            730000,
+            355000,
+            623000,
+            977000,
+            86000,
+            454000,
+            613000,
+            793000,
+            1032000,
+            399000
+          ]
+        ],
+        "label": "B",
+        "markers": {
+          "85": 704,
+          "86": 704,
+          "87": 0,
+          "88": 0,
+          "89": 147,
+          "90": 147,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 396,
+          "100": 0
+        },
+        "max_run_ns": 493000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 147,
+        "pending": 0,
+        "phase_ns": 3321000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 147
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 0,
+        "worst": {
+          "at": 5545000,
+          "bio": 4502000,
+          "done": 22,
+          "driver": 4395000,
+          "driver_to_end": 25000,
+          "idle_in_driver": 1633000,
+          "index": 0,
+          "issue": 0,
+          "last_wait_event": 40,
+          "md_to_driver": 82000,
+          "ns": 5912000,
+          "post": 167000,
+          "producer": 0,
+          "since_wait_event_ns": 1508000,
+          "to_submit": 364000,
+          "verify": 879000,
+          "wake_to_run": 71000,
+          "worker": 2669000
+        }
+      }
+    ],
+    "timed": false
+  },
+  {
+    "boot": {
+      "flush": 198,
+      "lsi_scripts_timer_start": 24,
+      "lsi_scripts_timer_triggered": 24
+    },
+    "idle_max_ns": 1964000,
+    "name": "file-return",
+    "phases": [
+      {
+        "driver_return": [
+          0,
+          16000
+        ],
+        "first_flush0_relative_ns": -785000,
+        "first_progress_relative_ns": -7128000,
+        "first_read_after_flush_marker": 136,
+        "flush_ns": [
+          [
+            6764000,
+            2399000,
+            2129000,
+            2673000,
+            3441000,
+            2363000,
+            2733000,
+            3262000,
+            3444000,
+            3202000,
+            2496000,
+            2634000,
+            2915000,
+            2694000,
+            3691000
+          ],
+          [
+            2496000,
+            1518000,
+            1201000,
+            1839000,
+            1630000,
+            1424000,
+            1373000,
+            1360000,
+            2466000,
+            2380000,
+            1596000,
+            1432000,
+            1992000,
+            1831000,
+            2455000
+          ]
+        ],
+        "label": "D",
+        "markers": {
+          "85": 700,
+          "86": 700,
+          "87": 0,
+          "88": 0,
+          "89": 139,
+          "90": 139,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 394,
+          "100": 0
+        },
+        "max_run_ns": 864000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 139,
+        "pending": 0,
+        "phase_ns": 1321000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 139
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 0,
+        "worst": {
+          "at": 198073000,
+          "bio": 5958000,
+          "done": 0,
+          "driver": 5885000,
+          "driver_to_end": 13000,
+          "idle_in_driver": 5752000,
+          "index": 136,
+          "issue": 0,
+          "last_wait_event": 40,
+          "md_to_driver": 60000,
+          "ns": 7297000,
+          "post": 412000,
+          "producer": 0,
+          "since_wait_event_ns": 2711000,
+          "to_submit": 136000,
+          "verify": 791000,
+          "wake_to_run": 216000,
+          "worker": 0
+        }
+      },
+      {
+        "driver_return": [
+          0,
+          23000
+        ],
+        "first_flush0_relative_ns": -992000,
+        "first_progress_relative_ns": -3982000,
+        "first_read_after_flush_marker": 150,
+        "flush_ns": [
+          [
+            16046000,
+            3221000,
+            3050000,
+            2819000,
+            3576000,
+            2377000,
+            2892000,
+            2640000,
+            3836000,
+            2118000,
+            2595000,
+            3618000,
+            3301000,
+            3906000,
+            3266000
+          ],
+          [
+            15034000,
+            2292000,
+            2077000,
+            1985000,
+            1136000,
+            1463000,
+            1247000,
+            1792000,
+            2812000,
+            1174000,
+            1347000,
+            2670000,
+            2307000,
+            2338000,
+            1878000
+          ]
+        ],
+        "label": "B",
+        "markers": {
+          "85": 704,
+          "86": 704,
+          "87": 0,
+          "88": 0,
+          "89": 157,
+          "90": 157,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 397,
+          "100": 0
+        },
+        "max_run_ns": 1632000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 157,
+        "pending": 0,
+        "phase_ns": 7550000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 157
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 2,
+        "worst": {
+          "at": 208524000,
+          "bio": 14991000,
+          "done": 0,
+          "driver": 14901000,
+          "driver_to_end": 11000,
+          "idle_in_driver": 14770000,
+          "index": 150,
+          "issue": 0,
+          "last_wait_event": 41,
+          "md_to_driver": 79000,
+          "ns": 16379000,
+          "post": 353000,
+          "producer": 0,
+          "since_wait_event_ns": 16560000,
+          "to_submit": 159000,
+          "verify": 876000,
+          "wake_to_run": 184000,
+          "worker": 0
+        }
+      }
+    ],
+    "timed": false
+  },
+  {
+    "boot": {
+      "flush": 198,
+      "lsi_scripts_timer_start": 5,
+      "lsi_scripts_timer_triggered": 5
+    },
+    "idle_max_ns": 4432000,
+    "name": "file-start",
+    "phases": [
+      {
+        "driver_return": [
+          0,
+          530000
+        ],
+        "first_flush0_relative_ns": -116927000,
+        "first_progress_relative_ns": -118411000,
+        "first_read_after_flush_marker": 124,
+        "flush_ns": [
+          [
+            2923000,
+            2936000,
+            2040000,
+            2914000,
+            4323000,
+            3893000,
+            2905000,
+            3023000,
+            3268000,
+            4054000,
+            2526000,
+            3088000,
+            3186000,
+            3607000,
+            3138000
+          ],
+          [
+            2095000,
+            2071000,
+            1184000,
+            1992000,
+            3300000,
+            2032000,
+            2032000,
+            2061000,
+            2319000,
+            2285000,
+            2012000,
+            2341000,
+            1958000,
+            2052000,
+            1459000
+          ]
+        ],
+        "host": {
+          "bracket_us": 3733,
+          "fdatasync_offset_duration_us": [
+            [
+              2471,
+              1812
+            ],
+            [
+              4385,
+              837
+            ]
+          ],
+          "first_flush_line": 13722,
+          "thread_wait_ns": [
+            0,
+            6050,
+            9770,
+            57780,
+            62560,
+            63270,
+            545100,
+            1168150,
+            5541610,
+            7273130
+          ],
+          "transient_threads": 0,
+          "window_us": 61240
+        },
+        "label": "B",
+        "markers": {
+          "85": 708,
+          "86": 708,
+          "87": 0,
+          "88": 0,
+          "89": 192,
+          "90": 190,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 396,
+          "100": 0
+        },
+        "max_run_ns": 4589000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 112,
+        "pending": 2,
+        "phase_ns": 9596000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 192
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 0,
+        "worst": {
+          "at": 363347000,
+          "bio": 497000,
+          "done": 22,
+          "driver": 311000,
+          "driver_to_end": 83000,
+          "idle_in_driver": 0,
+          "index": 187,
+          "issue": 28,
+          "last_wait_event": 40,
+          "md_to_driver": 103000,
+          "ns": 17985000,
+          "post": 16572000,
+          "producer": 7744000,
+          "since_wait_event_ns": 96861000,
+          "to_submit": 218000,
+          "verify": 698000,
+          "wake_to_run": null,
+          "worker": 3898000
+        }
+      },
+      {
+        "driver_return": [
+          0,
+          18000
+        ],
+        "first_flush0_relative_ns": 5009000,
+        "first_progress_relative_ns": 1788000,
+        "first_read_after_flush_marker": 162,
+        "flush_ns": [
+          [
+            14785000,
+            4811000,
+            3216000,
+            3136000,
+            2787000,
+            3272000,
+            7208000,
+            2815000,
+            2980000,
+            3607000,
+            3543000,
+            4296000,
+            2811000,
+            2784000,
+            3277000
+          ],
+          [
+            14228000,
+            2083000,
+            2462000,
+            2082000,
+            2022000,
+            1937000,
+            2270000,
+            2031000,
+            2088000,
+            2206000,
+            2153000,
+            2248000,
+            2030000,
+            2327000,
+            2039000
+          ]
+        ],
+        "host": {
+          "bracket_us": 3536,
+          "fdatasync_offset_duration_us": [
+            [
+              1415,
+              13917
+            ],
+            [
+              15438,
+              86
+            ]
+          ],
+          "first_flush_line": 19302,
+          "thread_wait_ns": [
+            0,
+            94850,
+            127130,
+            271990,
+            332490,
+            1082150
+          ],
+          "transient_threads": 0,
+          "window_us": 64065
+        },
+        "label": "D",
+        "markers": {
+          "85": 696,
+          "86": 696,
+          "87": 0,
+          "88": 0,
+          "89": 202,
+          "90": 202,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 401,
+          "100": 0
+        },
+        "max_run_ns": 2738000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 202,
+        "pending": 0,
+        "phase_ns": 5758000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 202
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 1,
+        "worst": {
+          "at": 242109000,
+          "bio": 14321000,
+          "done": 26,
+          "driver": 14245000,
+          "driver_to_end": 17000,
+          "idle_in_driver": 14211000,
+          "index": 162,
+          "issue": 26,
+          "last_wait_event": 40,
+          "md_to_driver": 59000,
+          "ns": 23539000,
+          "post": 2677000,
+          "producer": 2005000,
+          "since_wait_event_ns": 94377000,
+          "to_submit": 5675000,
+          "verify": 866000,
+          "wake_to_run": 2585000,
+          "worker": 2344000
+        }
+      }
+    ],
+    "timed": true
+  },
+  {
+    "boot": {
+      "flush": 198,
+      "lsi_scripts_timer_start": 3,
+      "lsi_scripts_timer_triggered": 3
+    },
+    "idle_max_ns": 4561000,
+    "name": "ram-start",
+    "phases": [
+      {
+        "driver_return": [
+          0,
+          208000
+        ],
+        "first_flush0_relative_ns": 5864000,
+        "first_progress_relative_ns": 2630000,
+        "first_read_after_flush_marker": 145,
+        "flush_ns": [
+          [
+            210000,
+            487000,
+            300000,
+            1439000,
+            200000,
+            2332000,
+            662000,
+            605000,
+            277000,
+            2276000,
+            259000,
+            437000,
+            302000,
+            1607000,
+            543000
+          ],
+          [
+            315000,
+            265000,
+            246000,
+            1764000,
+            326000,
+            2442000,
+            277000,
+            698000,
+            706000,
+            2414000,
+            378000,
+            474000,
+            248000,
+            725000,
+            529000
+          ]
+        ],
+        "host": {
+          "bracket_us": 3619,
+          "fdatasync_offset_duration_us": [
+            [
+              2289,
+              16
+            ],
+            [
+              2403,
+              7
+            ]
+          ],
+          "first_flush_line": 13815,
+          "thread_wait_ns": [
+            0,
+            31100,
+            46240,
+            55910,
+            58890,
+            721670,
+            1416540
+          ],
+          "transient_threads": 0,
+          "window_us": 64466
+        },
+        "label": "B",
+        "markers": {
+          "85": 696,
+          "86": 696,
+          "87": 0,
+          "88": 0,
+          "89": 185,
+          "90": 185,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 393,
+          "100": 0
+        },
+        "max_run_ns": 1081000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 185,
+        "pending": 0,
+        "phase_ns": 6228000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 185
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 0,
+        "worst": {
+          "at": 230772000,
+          "bio": 460000,
+          "done": 24,
+          "driver": 376000,
+          "driver_to_end": 19000,
+          "idle_in_driver": 0,
+          "index": 144,
+          "issue": 24,
+          "last_wait_event": 40,
+          "md_to_driver": 65000,
+          "ns": 11929000,
+          "post": 10519000,
+          "producer": 3764000,
+          "since_wait_event_ns": 82091000,
+          "to_submit": 164000,
+          "verify": 786000,
+          "wake_to_run": 1177000,
+          "worker": 2743000
+        }
+      },
+      {
+        "driver_return": [
+          0,
+          318000
+        ],
+        "first_flush0_relative_ns": 8459000,
+        "first_progress_relative_ns": 5633000,
+        "first_read_after_flush_marker": 128,
+        "flush_ns": [
+          [
+            274000,
+            1231000,
+            667000,
+            1164000,
+            265000,
+            210000,
+            1135000,
+            310000,
+            788000,
+            247000,
+            185000,
+            308000,
+            1177000,
+            1520000,
+            385000
+          ],
+          [
+            374000,
+            1314000,
+            661000,
+            1145000,
+            366000,
+            326000,
+            1245000,
+            475000,
+            893000,
+            364000,
+            303000,
+            431000,
+            1279000,
+            1647000,
+            242000
+          ]
+        ],
+        "host": {
+          "bracket_us": 3483,
+          "fdatasync_offset_duration_us": [
+            [
+              905,
+              9
+            ],
+            [
+              1014,
+              10
+            ]
+          ],
+          "first_flush_line": 19084,
+          "thread_wait_ns": [
+            0,
+            50780,
+            90940,
+            539670,
+            829220
+          ],
+          "transient_threads": 0,
+          "window_us": 63103
+        },
+        "label": "D",
+        "markers": {
+          "85": 696,
+          "86": 696,
+          "87": 0,
+          "88": 0,
+          "89": 176,
+          "90": 176,
+          "91": 0,
+          "92": 0,
+          "93": 0,
+          "94": 0,
+          "95": 60,
+          "96": 60,
+          "97": 15,
+          "98": 15,
+          "99": 396,
+          "100": 0
+        },
+        "max_run_ns": 1131000,
+        "near": {
+          "flush": 2
+        },
+        "paired": 176,
+        "pending": 0,
+        "phase_ns": 94000,
+        "refusals": [
+          0,
+          0
+        ],
+        "run_ms": {
+          "0": 176
+        },
+        "skip_first": false,
+        "stream": {
+          "flush": 2
+        },
+        "ticks_during_driver": 0,
+        "worst": {
+          "at": 199414000,
+          "bio": 404000,
+          "done": 24,
+          "driver": 253000,
+          "driver_to_end": 18000,
+          "idle_in_driver": 0,
+          "index": 127,
+          "issue": 24,
+          "last_wait_event": 40,
+          "md_to_driver": 133000,
+          "ns": 11145000,
+          "post": 9565000,
+          "producer": 3047000,
+          "since_wait_event_ns": 88251000,
+          "to_submit": 160000,
+          "verify": 1016000,
+          "wake_to_run": null,
+          "worker": 2093000
+        }
+      }
+    ],
+    "timed": true
+  }
+]

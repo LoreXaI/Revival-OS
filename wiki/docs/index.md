@@ -1,6 +1,6 @@
 # Revival OS
 
-**R-ML-01 · Ricerca su Linux 6.12.119** · [Barriere e regole locali](testing/r-ml-01.md) · [Confronto delle pagine su ARMv5TE](testing/raid1-opt-01.md) · [Wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md). Le guide ereditate descrivono la candidata 1.91.
+**R-ML-02 · Ricerca su Linux 6.12.119** · [Riuso e continuità](testing/r-ml-02.md) · [Barriere e regole locali](testing/r-ml-01.md) · [Confronto delle pagine su ARMv5TE](testing/raid1-opt-01.md) · [Wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md). Le guide ereditate descrivono la candidata 1.91.
 
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
 

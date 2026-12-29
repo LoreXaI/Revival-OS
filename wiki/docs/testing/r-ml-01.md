@@ -1,5 +1,7 @@
 # Quando è utile cedere il core dopo un drenaggio RAID1?
 
+Prosecuzione sperimentale in [R-ML-02 · Riuso e continuità su C4 e LDMIA](r-ml-02.md).
+
 **R-ML-01 · laboratorio ARM926, Linux 6.12.119.** Il punto di decisione è locale al produttore del check. Le misure riguardano il guest, senza interventi sulla candidata 96 o sul NAS. [Origine del problema](raid1-opt-01-drenaggi.md) · [Confronto delle copie](raid1-opt-01.md) · [Indice](index.md).
 
 **Esito della selezione congelata.** R resta il riferimento manuale. La regola appresa a un solo segnale non generalizza abbastanza per sostituirlo. Nessuna politica di cessione supera ogni confronto a 512 MiB. La pista successiva a maggiore rendimento informativo è il riuso dei buffer a 64 KiB, conservando il confronto C4 e la riserva di progresso. Il miglioramento nel guest giustifica ulteriori verifiche, senza promozione sulla 96.

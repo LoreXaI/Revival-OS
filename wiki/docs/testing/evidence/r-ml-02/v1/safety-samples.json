@@ -1,0 +1,826 @@
+[
+  {
+    "filesystem_checks": 2,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "ee33bb8e7c621ac3d066192b61873c1008ab6848670d794ac1ecbffb6966e40d",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c1482d19a203dc51ef15ecb080834b25c40cd9211f9a67c598e0e604a5019b78",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "b2dc585580f8a4e61da88b25a669dd97509e265910b16886536462790070153b",
+        "guest.sh": "2549c07c395fb76786f1620cca84ff36e1d7b0658e8b9baeb79a9c7a6f5ceeb9",
+        "helpers.sh": "391465e223f2b42f8942a1a4bdb2b669a5b5dd1c8dba79639b9a2a6f42dec158",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "bd3ef5f83b81a6795a27ba1fc406d15475d257e0ea07750aed86c96d2437326f",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "pressure": "8c8fab17f0c507c56946de59460e857e14d09ad5395d2347ff7337821cec7fe8",
+        "raid1.ko": "7befccd82bfec212c0b16da6bc1190b7913e6a1cf5051d9ddbb27c301b2374fa",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "safety.sh": "e68dba5b8622c995f73bb00f0234dd723e37fe017e39da05e64c17e3f503a196",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "under.sh": "6f1e95a371efcc343694b0c11bf8d9f299f8a24b1be519e534d83210bc3ea178",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "f8f352568adf99b1b750fb05c68e2c762db2aa3aae6ae56258ac2a1b62c092e5"
+      },
+      "mode": "functional",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "REF"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY REF",
+      "FINISH rc=0",
+      "VERIFIED REF functional raid1 2 1.0",
+      "FUNCTIONAL-PASS",
+      "CANCEL-RESUMED",
+      "RECOVERY-VERIFIED",
+      "MISMATCH check 512",
+      "MISMATCH repair 512",
+      "STRIPED-OK 20480"
+    ],
+    "payload_ok": 6,
+    "read_errors": [],
+    "receipt": {
+      "console": "8209dad3be2556194d51448e3f23d9ad99719fb2a0ee99a3980277b99c4ac924",
+      "start.json": "024c01d8924620e132ddc349b65817c0ce96648dfe0a8aaa54fa17bd64aba59b"
+    },
+    "records": [
+      "LEDGER multi-check check 512 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16353,4,32,64,1156362000,0,840542968,17,2433075224,6",
+      "LEDGER multi-repair repair 512 2 0 67520,67520,67520,1055,1055,1055,1023,32,0,32,1023,0,0,31 1023,0,0,63,0,31,0,1023,32,0,16353,4,0,32,1227017000,0,70798264,16,3750903224,6",
+      "LEDGER cancelled check 0 2 0 4096,4096,4096,64,64,64,32,64,0,64,32,32,0,31 31,1,0,64,0,31,0,0,33,0,512,0,32,64,533615000,0,3947664928,7,610710000,0",
+      "LEDGER restart check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,1241592000,0,2029721672,18,3896085224,6",
+      "LEDGER native check 0 0 0 67520,67520,67520,1055,1055,1055,1023,32,0,32,1023,0,0,31 1023,0,0,63,0,31,0,1023,32,0,16368,0,32,32,1209858000,0,1906748560,15,1839936224,6",
+      "LEDGER surplus check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,1144217000,0,97048968,17,2379269224,6",
+      "MEMORY before 220348",
+      "BUDDY before Normal 3 2 2 0 2 0 2 2 0 3 50",
+      "MEMORY held 126284",
+      "BUDDY held Normal 17412 5 3 1 1 1 2 2 0 3 10",
+      "LEDGER pressure check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,1075678000,0,1788264,16,448892224,6",
+      "MEMORY after 208188",
+      "BUDDY after Normal 3088 9 5 1 3 1 3 3 1 4 43",
+      "LEDGER eight check 0 3 0 29952,29952,29952,468,468,468,1023,40,0,40,1023,595,0,31 436,587,0,63,0,31,0,428,32,0,16368,0,32,40,1194089000,0,1307561264,16,2318376224,6",
+      "LEDGER emergency check 0 3 41 31493,31493,31493,493,492,492,1023,40,0,40,1023,570,1,31 461,562,0,63,0,31,0,453,31,1,16368,0,32,40,1163983000,0,3314572560,15,851996224,6",
+      "LEDGER partial check 0 2 37 4037,4037,4037,64,63,63,1023,63,0,36,1023,996,0,31 31,992,0,63,0,31,0,27,32,1,16368,0,32,64,1152189000,0,3701858264,16,2698231224,6",
+      "LEDGER restored check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,1158044000,0,963924968,17,2054800224,6",
+      "LEDGER tail-check check 8 2 0 4096,4096,4096,64,64,64,1,64,0,64,1,1,0,1 1,0,0,64,0,1,0,0,63,0,1,1,32,64,4584000,0,173005000,0,492000,0",
+      "LEDGER tail-repair repair 8 2 0 2112,2112,2112,33,33,33,1,32,0,32,1,0,0,1 1,0,0,33,0,1,0,1,32,0,1,1,0,32,2881000,0,62834000,0,597000,0",
+      "LEDGER final check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,1151419000,0,556616968,17,2054704224,6",
+      "LEDGER recovery recover 0 2 0 16880,16880,67520,1055,1055,1055,1023,32,0,32,1023,0,0,31 1023,0,0,63,0,31,0,1023,32,0,0,0,0,32,813585000,0,2731400928,7,2466320704,1",
+      "LEDGER rebuilt check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,1171793000,0,1861001968,17,3170429224,6"
+    ],
+    "session": "b/REF-functional"
+  },
+  {
+    "filesystem_checks": 2,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "d2411179713cd42bdbd804de014ce87f055e57f4401dcdc457722b5178e9ca8e",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "b2dc585580f8a4e61da88b25a669dd97509e265910b16886536462790070153b",
+        "guest.sh": "2549c07c395fb76786f1620cca84ff36e1d7b0658e8b9baeb79a9c7a6f5ceeb9",
+        "helpers.sh": "391465e223f2b42f8942a1a4bdb2b669a5b5dd1c8dba79639b9a2a6f42dec158",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "f854fd61a90f2b9d09c97e0debad1c558c5903ef543bd14fb92ec64fe2b8f639",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "pressure": "8c8fab17f0c507c56946de59460e857e14d09ad5395d2347ff7337821cec7fe8",
+        "raid1.ko": "4caf5fa952354862f2f78fd61e91607b984a5c5e3444bdbb4271f46128376e07",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "safety.sh": "e68dba5b8622c995f73bb00f0234dd723e37fe017e39da05e64c17e3f503a196",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "under.sh": "6f1e95a371efcc343694b0c11bf8d9f299f8a24b1be519e534d83210bc3ea178",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "mode": "functional",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "C4"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY C4",
+      "FINISH rc=0",
+      "VERIFIED C4 functional raid1 2 1.0",
+      "FUNCTIONAL-PASS",
+      "CANCEL-RESUMED",
+      "RECOVERY-VERIFIED",
+      "MISMATCH check 512",
+      "MISMATCH repair 512",
+      "STRIPED-OK 20480"
+    ],
+    "payload_ok": 6,
+    "read_errors": [],
+    "receipt": {
+      "console": "ebc93726f0b9398915791e5d9a42b979332e887739cb142ee8e614ed4e457cc5",
+      "start.json": "4f573566c9b099b79845cfd6da540d76b0b9d8ff9a495b7f3fb24069dc1f842c"
+    },
+    "records": [
+      "LEDGER multi-check check 512 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16353,4,32,64,780499000,0,2530714744,11,581415816,4",
+      "LEDGER multi-repair repair 512 2 0 67520,67520,67520,1055,1055,1055,1023,32,0,32,1023,0,0,31 1023,0,0,63,0,31,0,1023,32,0,16353,4,0,32,1237774000,0,104155264,16,3439576224,6",
+      "LEDGER cancelled check 0 2 0 4096,4096,4096,64,64,64,32,64,0,64,32,32,0,31 31,1,0,64,0,31,0,0,33,0,512,0,32,64,528651000,0,3636604928,7,354997000,0",
+      "LEDGER restart check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,776683000,0,2344773744,11,638199816,4",
+      "LEDGER native check 0 0 0 67520,67520,67520,1055,1055,1055,1023,32,0,32,1023,0,0,31 1023,0,0,63,0,31,0,1023,32,0,16368,0,32,32,832384000,0,2641025040,10,1768910816,4",
+      "LEDGER surplus check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,756770000,0,1072985744,11,4138511112,3",
+      "MEMORY before 219932",
+      "BUDDY before Normal 2 2 2 1 1 1 2 3 1 2 50",
+      "MEMORY held 125864",
+      "BUDDY held Normal 17411 5 3 2 2 1 2 3 1 2 10",
+      "LEDGER pressure check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,695283000,0,1426934040,10,3148313112,3",
+      "MEMORY after 209036",
+      "BUDDY after Normal 3478 40 5 3 5 2 6 5 2 4 42",
+      "LEDGER eight check 0 3 0 35328,35328,35328,552,552,552,1023,40,0,40,1023,511,0,31 520,503,0,63,0,31,0,512,32,0,16368,0,32,40,802302000,0,3433684040,10,1151972816,4",
+      "LEDGER emergency check 0 3 41 36869,36869,36869,577,576,576,1023,40,0,40,1023,486,1,31 545,478,0,63,0,31,0,537,31,1,16368,0,32,40,795309000,0,3020385040,10,786975816,4",
+      "LEDGER partial check 0 2 37 4037,4037,4037,64,63,63,1023,63,0,36,1023,996,0,31 31,992,0,63,0,31,0,27,32,1,16368,0,32,64,785549000,0,2016515744,11,1262378816,4",
+      "LEDGER restored check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,785682000,0,2918093744,11,644089816,4",
+      "LEDGER tail-check check 8 2 0 4096,4096,4096,64,64,64,1,64,0,64,1,1,0,1 1,0,0,64,0,1,0,0,63,0,1,1,32,64,4614000,0,172799000,0,461000,0",
+      "LEDGER tail-repair repair 8 2 0 2112,2112,2112,33,33,33,1,32,0,32,1,0,0,1 1,0,0,33,0,1,0,1,32,0,1,1,0,32,2984000,0,66888000,0,660000,0",
+      "LEDGER final check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,765880000,0,1651586744,11,55887816,4",
+      "LEDGER recovery recover 0 2 0 16880,16880,67520,1055,1055,1055,1023,32,0,32,1023,0,0,31 1023,0,0,63,0,31,0,1023,32,0,0,0,0,32,818894000,0,3340935928,7,2908021704,1",
+      "LEDGER rebuilt check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,760739000,0,1313849744,11,95401816,4"
+    ],
+    "session": "b/C4-functional"
+  },
+  {
+    "filesystem_checks": 2,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "61f6014bfb3c806288e7fabe8d3ad841b8f14772d2b5250e1057cb74d3eb107c",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "31afcd397e95619da7a4a4969cf98b5b27c41747371b4e24aa554e32298a2d8b",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "b2dc585580f8a4e61da88b25a669dd97509e265910b16886536462790070153b",
+        "guest.sh": "2549c07c395fb76786f1620cca84ff36e1d7b0658e8b9baeb79a9c7a6f5ceeb9",
+        "helpers.sh": "391465e223f2b42f8942a1a4bdb2b669a5b5dd1c8dba79639b9a2a6f42dec158",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "386eb7f63f47537ab1bfe2e3c2803dcc717e98aa02a01f2d3db98ff4c5518653",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "pressure": "8c8fab17f0c507c56946de59460e857e14d09ad5395d2347ff7337821cec7fe8",
+        "raid1.ko": "bf5e2a9fe06a5b910993d53c0478e3a49ea9a387d7bf6315aacdc6e889776c0e",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "safety.sh": "e68dba5b8622c995f73bb00f0234dd723e37fe017e39da05e64c17e3f503a196",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "under.sh": "6f1e95a371efcc343694b0c11bf8d9f299f8a24b1be519e534d83210bc3ea178",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "mode": "functional",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "LDMIA"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY LDMIA",
+      "FINISH rc=0",
+      "VERIFIED LDMIA functional raid1 2 1.0",
+      "FUNCTIONAL-PASS",
+      "CANCEL-RESUMED",
+      "RECOVERY-VERIFIED",
+      "MISMATCH check 512",
+      "MISMATCH repair 512",
+      "STRIPED-OK 20480"
+    ],
+    "payload_ok": 6,
+    "read_errors": [],
+    "receipt": {
+      "console": "9bf96af08caa3aaf15c7a4ccac56aa1241935cdb703732883c54fcab7664a0a1",
+      "start.json": "6a45987730848c7ae05e402390e3373f5e87d39aafb26dc9bd03a76df4839b3a"
+    },
+    "records": [
+      "LEDGER multi-check check 512 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16353,4,32,64,769975000,0,1875259744,11,4225032112,3",
+      "LEDGER multi-repair repair 512 2 0 67520,67520,67520,1055,1055,1055,1023,32,0,32,1023,0,0,31 1023,0,0,63,0,31,0,1023,32,0,16353,4,0,32,1302708000,0,182380968,17,1438098928,7",
+      "LEDGER cancelled check 0 2 0 4096,4096,4096,64,64,64,48,64,0,64,48,48,0,31 31,17,0,64,0,31,0,0,33,0,768,0,32,64,533234000,0,3937233928,7,744573000,0",
+      "LEDGER restart check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,777981000,0,2430900744,11,826783816,4",
+      "LEDGER native check 0 0 0 67520,67520,67520,1055,1055,1055,1023,32,0,32,1023,0,0,31 1023,0,0,63,0,31,0,1023,32,0,16368,0,32,32,823156000,0,821185040,10,244964816,4",
+      "LEDGER surplus check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,735679000,0,4016907040,10,3270967112,3",
+      "MEMORY before 220412",
+      "BUDDY before Normal 2 2 2 0 1 1 2 2 0 3 50",
+      "MEMORY held 126344",
+      "BUDDY held Normal 17409 6 3 1 2 1 2 2 0 3 10",
+      "LEDGER pressure check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,705847000,0,2102982040,10,3110922112,3",
+      "MEMORY after 208280",
+      "BUDDY after Normal 3081 10 4 1 3 2 3 3 1 4 43",
+      "LEDGER eight check 0 3 0 35648,35648,35648,557,557,557,1023,40,0,40,1023,506,0,31 525,498,0,63,0,31,0,517,32,0,16368,0,32,40,801175000,0,3347336040,10,1106600816,4",
+      "LEDGER emergency check 0 3 41 34693,34693,34693,543,542,542,1023,40,0,40,1023,520,1,31 511,512,0,63,0,31,0,503,31,1,16368,0,32,40,820146000,0,244392744,11,1548364816,4",
+      "LEDGER partial check 0 2 37 4037,4037,4037,64,63,63,1023,63,0,36,1023,996,0,31 31,992,0,63,0,31,0,27,32,1,16368,0,32,64,772243000,0,1254272744,11,412628816,4",
+      "LEDGER restored check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,764259000,0,1544967744,11,4114976112,3",
+      "LEDGER tail-check check 8 2 0 4096,4096,4096,64,64,64,1,64,0,64,1,1,0,1 1,0,0,64,0,1,0,0,63,0,1,1,32,64,4605000,0,175061000,0,478000,0",
+      "LEDGER tail-repair repair 8 2 0 2112,2112,2112,33,33,33,1,32,0,32,1,0,0,1 1,0,0,33,0,1,0,1,32,0,1,1,0,32,2966000,0,66082000,0,602000,0",
+      "LEDGER final check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,826876000,0,1262951448,12,2464652816,4",
+      "LEDGER recovery recover 0 2 0 16880,16880,67520,1055,1055,1055,1023,32,0,32,1023,0,0,31 1023,0,0,63,0,31,0,1023,32,0,0,0,0,32,827818000,0,3895018928,7,3175820704,1",
+      "LEDGER rebuilt check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,774673000,0,2213296744,11,518652816,4"
+    ],
+    "session": "b/LDMIA-functional"
+  },
+  {
+    "filesystem_checks": 1,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "61f6014bfb3c806288e7fabe8d3ad841b8f14772d2b5250e1057cb74d3eb107c",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "31afcd397e95619da7a4a4969cf98b5b27c41747371b4e24aa554e32298a2d8b",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "b2dc585580f8a4e61da88b25a669dd97509e265910b16886536462790070153b",
+        "guest.sh": "2549c07c395fb76786f1620cca84ff36e1d7b0658e8b9baeb79a9c7a6f5ceeb9",
+        "helpers.sh": "391465e223f2b42f8942a1a4bdb2b669a5b5dd1c8dba79639b9a2a6f42dec158",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "386eb7f63f47537ab1bfe2e3c2803dcc717e98aa02a01f2d3db98ff4c5518653",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "pressure": "8c8fab17f0c507c56946de59460e857e14d09ad5395d2347ff7337821cec7fe8",
+        "raid1.ko": "bf5e2a9fe06a5b910993d53c0478e3a49ea9a387d7bf6315aacdc6e889776c0e",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "safety.sh": "e68dba5b8622c995f73bb00f0234dd723e37fe017e39da05e64c17e3f503a196",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "under.sh": "6f1e95a371efcc343694b0c11bf8d9f299f8a24b1be519e534d83210bc3ea178",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "mode": "fault0",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "LDMIA"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY LDMIA",
+      "FINISH rc=0",
+      "VERIFIED LDMIA fault0 raid1 2 1.0",
+      "FAULT-EIO",
+      "FAULT-CLEAN sdb"
+    ],
+    "payload_ok": 4,
+    "read_errors": [
+      [
+        "sdb",
+        34816,
+        96
+      ]
+    ],
+    "receipt": {
+      "console": "4998221995b331ca6ee2b9de2550d474caa3b084c4d7adf712a475cb45bf75ab",
+      "start.json": "0b0eafe22f2d2aebb6512be7210da3ebdb6b5e7674efd31da9dac8a685df1d2b"
+    },
+    "records": [
+      "LEDGER error check 768 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16272,0,32,64,4174131000,0,643022648,62,176848336,9",
+      "LEDGER retry check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,848975000,0,2677633448,12,2346614816,4"
+    ],
+    "session": "a/LDMIA-fault0"
+  },
+  {
+    "filesystem_checks": 1,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "61f6014bfb3c806288e7fabe8d3ad841b8f14772d2b5250e1057cb74d3eb107c",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "31afcd397e95619da7a4a4969cf98b5b27c41747371b4e24aa554e32298a2d8b",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "b2dc585580f8a4e61da88b25a669dd97509e265910b16886536462790070153b",
+        "guest.sh": "2549c07c395fb76786f1620cca84ff36e1d7b0658e8b9baeb79a9c7a6f5ceeb9",
+        "helpers.sh": "391465e223f2b42f8942a1a4bdb2b669a5b5dd1c8dba79639b9a2a6f42dec158",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "386eb7f63f47537ab1bfe2e3c2803dcc717e98aa02a01f2d3db98ff4c5518653",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "pressure": "8c8fab17f0c507c56946de59460e857e14d09ad5395d2347ff7337821cec7fe8",
+        "raid1.ko": "bf5e2a9fe06a5b910993d53c0478e3a49ea9a387d7bf6315aacdc6e889776c0e",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "safety.sh": "e68dba5b8622c995f73bb00f0234dd723e37fe017e39da05e64c17e3f503a196",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "under.sh": "6f1e95a371efcc343694b0c11bf8d9f299f8a24b1be519e534d83210bc3ea178",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "mode": "fault1",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "LDMIA"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY LDMIA",
+      "FINISH rc=0",
+      "VERIFIED LDMIA fault1 raid1 2 1.0",
+      "FAULT-EIO",
+      "FAULT-CLEAN sdc"
+    ],
+    "payload_ok": 4,
+    "read_errors": [
+      [
+        "sdc",
+        132864,
+        16
+      ]
+    ],
+    "receipt": {
+      "console": "b18f171eddf8545e6a5f7479feb8409345ccea1b41e27d791faaf3bd40d8393e",
+      "start.json": "6bc98d33e11be812a84afbbaa7a247a8e588d3de1ff6077c41c366c52b4aee77"
+    },
+    "records": [
+      "LEDGER error check 128 2 0 4096,4096,4096,64,64,64,1,64,0,64,1,1,0,1 1,0,0,64,0,1,0,0,63,0,0,0,32,64,3367926000,0,583977200,50,3360225000,0",
+      "LEDGER retry check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,816623000,0,605140448,12,1700256816,4"
+    ],
+    "session": "a/LDMIA-fault1"
+  },
+  {
+    "filesystem_checks": 1,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "ee33bb8e7c621ac3d066192b61873c1008ab6848670d794ac1ecbffb6966e40d",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c1482d19a203dc51ef15ecb080834b25c40cd9211f9a67c598e0e604a5019b78",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "b2dc585580f8a4e61da88b25a669dd97509e265910b16886536462790070153b",
+        "guest.sh": "2549c07c395fb76786f1620cca84ff36e1d7b0658e8b9baeb79a9c7a6f5ceeb9",
+        "helpers.sh": "391465e223f2b42f8942a1a4bdb2b669a5b5dd1c8dba79639b9a2a6f42dec158",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "bd3ef5f83b81a6795a27ba1fc406d15475d257e0ea07750aed86c96d2437326f",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "pressure": "8c8fab17f0c507c56946de59460e857e14d09ad5395d2347ff7337821cec7fe8",
+        "raid1.ko": "7befccd82bfec212c0b16da6bc1190b7913e6a1cf5051d9ddbb27c301b2374fa",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "safety.sh": "e68dba5b8622c995f73bb00f0234dd723e37fe017e39da05e64c17e3f503a196",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "under.sh": "6f1e95a371efcc343694b0c11bf8d9f299f8a24b1be519e534d83210bc3ea178",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "f8f352568adf99b1b750fb05c68e2c762db2aa3aae6ae56258ac2a1b62c092e5"
+      },
+      "mode": "fault0",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "REF"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY REF",
+      "FINISH rc=0",
+      "VERIFIED REF fault0 raid1 2 1.0",
+      "FAULT-EIO",
+      "FAULT-CLEAN sdb"
+    ],
+    "payload_ok": 4,
+    "read_errors": [
+      [
+        "sdb",
+        34816,
+        96
+      ]
+    ],
+    "receipt": {
+      "console": "07e610791f1f76b9a5d89efcd9a171cb588d7265f79a91e4a78a0868d25e3016",
+      "start.json": "24e6c8fa8cb601d7965e01d87010cf05aa4133e1dee74975e8a73e451068699e"
+    },
+    "records": [
+      "LEDGER error check 768 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16272,0,32,64,123448704,1,3412573760,65,3989946040,10",
+      "LEDGER retry check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,1152315000,0,616571968,17,2124479224,6"
+    ],
+    "session": "a/REF-fault0"
+  },
+  {
+    "filesystem_checks": 1,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "ee33bb8e7c621ac3d066192b61873c1008ab6848670d794ac1ecbffb6966e40d",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c1482d19a203dc51ef15ecb080834b25c40cd9211f9a67c598e0e604a5019b78",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "b2dc585580f8a4e61da88b25a669dd97509e265910b16886536462790070153b",
+        "guest.sh": "2549c07c395fb76786f1620cca84ff36e1d7b0658e8b9baeb79a9c7a6f5ceeb9",
+        "helpers.sh": "391465e223f2b42f8942a1a4bdb2b669a5b5dd1c8dba79639b9a2a6f42dec158",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "bd3ef5f83b81a6795a27ba1fc406d15475d257e0ea07750aed86c96d2437326f",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "pressure": "8c8fab17f0c507c56946de59460e857e14d09ad5395d2347ff7337821cec7fe8",
+        "raid1.ko": "7befccd82bfec212c0b16da6bc1190b7913e6a1cf5051d9ddbb27c301b2374fa",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "safety.sh": "e68dba5b8622c995f73bb00f0234dd723e37fe017e39da05e64c17e3f503a196",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "under.sh": "6f1e95a371efcc343694b0c11bf8d9f299f8a24b1be519e534d83210bc3ea178",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "f8f352568adf99b1b750fb05c68e2c762db2aa3aae6ae56258ac2a1b62c092e5"
+      },
+      "mode": "fault1",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "REF"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY REF",
+      "FINISH rc=0",
+      "VERIFIED REF fault1 raid1 2 1.0",
+      "FAULT-EIO",
+      "FAULT-CLEAN sdc"
+    ],
+    "payload_ok": 4,
+    "read_errors": [
+      [
+        "sdc",
+        132864,
+        16
+      ]
+    ],
+    "receipt": {
+      "console": "eada4ef60b989f3f0bbf9de55a35f814d49910c13f82e4456b08b828eb731156",
+      "start.json": "3cfc23b4ab73db0fb313bc238ed4a2c79e05c08763fc02e16702f56e3127db38"
+    },
+    "records": [
+      "LEDGER error check 128 2 0 4096,4096,4096,64,64,64,1,64,0,64,1,1,0,1 1,0,0,64,0,1,0,0,63,0,0,0,32,64,3339311000,0,3048086496,49,3331755000,0",
+      "LEDGER retry check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,1243570000,0,2163965672,18,4170304224,6"
+    ],
+    "session": "b/REF-fault1"
+  },
+  {
+    "filesystem_checks": 1,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "d2411179713cd42bdbd804de014ce87f055e57f4401dcdc457722b5178e9ca8e",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "b2dc585580f8a4e61da88b25a669dd97509e265910b16886536462790070153b",
+        "guest.sh": "2549c07c395fb76786f1620cca84ff36e1d7b0658e8b9baeb79a9c7a6f5ceeb9",
+        "helpers.sh": "391465e223f2b42f8942a1a4bdb2b669a5b5dd1c8dba79639b9a2a6f42dec158",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "f854fd61a90f2b9d09c97e0debad1c558c5903ef543bd14fb92ec64fe2b8f639",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "pressure": "8c8fab17f0c507c56946de59460e857e14d09ad5395d2347ff7337821cec7fe8",
+        "raid1.ko": "4caf5fa952354862f2f78fd61e91607b984a5c5e3444bdbb4271f46128376e07",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "safety.sh": "e68dba5b8622c995f73bb00f0234dd723e37fe017e39da05e64c17e3f503a196",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "under.sh": "6f1e95a371efcc343694b0c11bf8d9f299f8a24b1be519e534d83210bc3ea178",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "mode": "fault0",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "C4"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY C4",
+      "FINISH rc=0",
+      "VERIFIED C4 fault0 raid1 2 1.0",
+      "FAULT-EIO",
+      "FAULT-CLEAN sdb"
+    ],
+    "payload_ok": 4,
+    "read_errors": [
+      [
+        "sdb",
+        34816,
+        96
+      ]
+    ],
+    "receipt": {
+      "console": "fddabd27443a534a22c40ab741aef08d619d53055363ef81fa1ea50fd20741d2",
+      "start.json": "4e20849154c63829894e941e2e720b63942482bb9ba1518ecc71509b31c3ea1c"
+    },
+    "records": [
+      "LEDGER error check 768 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16272,0,32,64,2814448000,0,3826891864,41,87176928,7",
+      "LEDGER retry check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,783456000,0,2781149744,11,549358816,4"
+    ],
+    "session": "b/C4-fault0"
+  },
+  {
+    "filesystem_checks": 1,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "d2411179713cd42bdbd804de014ce87f055e57f4401dcdc457722b5178e9ca8e",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "b2dc585580f8a4e61da88b25a669dd97509e265910b16886536462790070153b",
+        "guest.sh": "2549c07c395fb76786f1620cca84ff36e1d7b0658e8b9baeb79a9c7a6f5ceeb9",
+        "helpers.sh": "391465e223f2b42f8942a1a4bdb2b669a5b5dd1c8dba79639b9a2a6f42dec158",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "f854fd61a90f2b9d09c97e0debad1c558c5903ef543bd14fb92ec64fe2b8f639",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "pressure": "8c8fab17f0c507c56946de59460e857e14d09ad5395d2347ff7337821cec7fe8",
+        "raid1.ko": "4caf5fa952354862f2f78fd61e91607b984a5c5e3444bdbb4271f46128376e07",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "safety.sh": "e68dba5b8622c995f73bb00f0234dd723e37fe017e39da05e64c17e3f503a196",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "under.sh": "6f1e95a371efcc343694b0c11bf8d9f299f8a24b1be519e534d83210bc3ea178",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "mode": "fault1",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "C4"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY C4",
+      "FINISH rc=0",
+      "VERIFIED C4 fault1 raid1 2 1.0",
+      "FAULT-EIO",
+      "FAULT-CLEAN sdc"
+    ],
+    "payload_ok": 4,
+    "read_errors": [
+      [
+        "sdc",
+        132864,
+        16
+      ]
+    ],
+    "receipt": {
+      "console": "7c50713209ca4db9db54c6d0eddc5f3a76389f89b7297ac1d9d975fa432bcb98",
+      "start.json": "8b3a489d7e59efc0725d736683e62740e5221ec0ff698204389fcca5860d5f97"
+    },
+    "records": [
+      "LEDGER error check 128 2 0 4096,4096,4096,64,64,64,1,64,0,64,1,1,0,1 1,0,0,64,0,1,0,0,63,0,0,0,32,64,3357743000,0,4225863496,49,3350028000,0",
+      "LEDGER retry check 0 2 0 4096,4096,4096,64,64,64,1023,64,0,64,1023,1023,0,31 31,992,0,64,0,31,0,0,33,0,16368,0,32,64,822059000,0,954094448,12,1676649816,4"
+    ],
+    "session": "c/C4-fault1"
+  },
+  {
+    "filesystem_checks": 2,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "37518f06676523dc154752bee97b4c9bd035bf8cc89d89f01a295bfba8bf679c",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "4612ba77b39a9c6297150a7184d7d85bab05c45dd5b01c62a90b27a92df8c22c",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "c60b87ca350ee8f9d7e75ae7c34a9a139abd3977a95d0b61678cb9af4d36ded9",
+        "guest.sh": "7cbbb33c43dd5294605765dfeafc2293a8ce0fea130b01da7e92fa188cd213ef",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "184ac4c7ff9195ea2ac6579d1aa07b7f91f1d083141986d93385319104135e69",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "raid1.ko": "881b5d2568110a5f1b89756abb03277938dac6ecc0322636d24669886d8899f1",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "mode": "functional",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "C4"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY C4",
+      "FINISH rc=0",
+      "VERIFIED C4 functional raid1 2 1.0",
+      "FUNCTIONAL-PASS",
+      "CANCEL-RESUMED",
+      "RECOVERY-VERIFIED",
+      "MISMATCH check 512",
+      "MISMATCH repair 512"
+    ],
+    "payload_ok": 6,
+    "read_errors": [],
+    "receipt": {
+      "console": "f1b8bd892621622d9a1ae2de296435beb329ed043bdfa7f323ff5d82dca945e5",
+      "start.json": "f80eeacee0bad9535ef2c56a8621f183f9ae8a1d24b82277bfb9640a05b373c7"
+    },
+    "records": [
+      "LIGHT multi-check check 512 0,0,0,64,64,64,1023,64,0,64,1023,1023,0,31,0,0,0,0,0,0",
+      "LIGHT multi-repair repair 512 0,0,0,1055,1055,1055,1023,32,0,32,1023,0,0,31,0,0,0,0,0,1023",
+      "LIGHT cancelled check 0 0,0,0,64,64,64,32,64,0,64,32,32,0,31,0,0,0,0,0,0",
+      "LIGHT restart check 0 0,0,0,64,64,64,1023,64,0,64,1023,1023,0,31,0,0,0,0,0,0",
+      "LIGHT tail-check check 8 0,0,0,64,64,64,1,64,0,64,1,1,0,1,0,0,0,0,0,0",
+      "LIGHT tail-repair repair 8 0,0,0,33,33,33,1,32,0,32,1,0,0,1,0,0,0,0,0,1",
+      "LIGHT final check 0 0,0,0,64,64,64,1023,64,0,64,1023,1023,0,31,0,0,0,0,0,0",
+      "LIGHT recovery recover 0 0,0,0,1055,1055,1055,1023,32,0,32,1023,0,0,31,0,0,0,0,0,1023",
+      "LIGHT rebuilt check 0 0,0,0,64,64,64,1023,64,0,64,1023,1023,0,31,0,0,0,0,0,0"
+    ],
+    "session": "light/C4-functional"
+  },
+  {
+    "filesystem_checks": 2,
+    "inputs": {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "541453f6e6e5bc81fe22859af6fb2eea09753d67537ec50a663aede3e66e4575",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "kit": {
+        "bad.ko": "61f6014bfb3c806288e7fabe8d3ad841b8f14772d2b5250e1057cb74d3eb107c",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "22743feb08073676b804a539e3e599dafd8fd27b682166b7ea468224b0f2ce6f",
+        "fault.sh": "1d6f4a5964694dc82f814f447b214ecc86f254331098cc5a0e7156ff676d9f20",
+        "functional.sh": "c60b87ca350ee8f9d7e75ae7c34a9a139abd3977a95d0b61678cb9af4d36ded9",
+        "guest.sh": "7cbbb33c43dd5294605765dfeafc2293a8ce0fea130b01da7e92fa188cd213ef",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "7119f0604c96014337ac5a2d452885758dd69181fb5d77985f8701065749a63a",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "raid1.ko": "d9823cbcbade43973cdc2184717120884da49308f36cac900f5510cfbb7e2a7d",
+        "recover.sh": "0f75bc3adfc96c70cd21aae805ff038ed35154e85da2b8b6b0115056c4e7da60",
+        "services.sh": "cb5841c889f169f7cd8b1593c1faaf31fc811db67c47f55ecc8584282386bebb",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "mode": "functional",
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "tag": "LDMIA"
+    },
+    "markers": [
+      "NEGATIVE-ABI",
+      "NEGATIVE-SHA",
+      "IDENTITY LDMIA",
+      "FINISH rc=0",
+      "VERIFIED LDMIA functional raid1 2 1.0",
+      "FUNCTIONAL-PASS",
+      "CANCEL-RESUMED",
+      "RECOVERY-VERIFIED",
+      "MISMATCH check 512",
+      "MISMATCH repair 512"
+    ],
+    "payload_ok": 6,
+    "read_errors": [],
+    "receipt": {
+      "console": "a10c5fdfe49ff57c485e35447126ca483d65f4384cd493fec353212400b346c0",
+      "start.json": "666141701a1a33a08fd42d74159f3292774602c350d28e605590fe3139c6a222"
+    },
+    "records": [
+      "LIGHT multi-check check 512 0,0,0,64,64,64,1023,64,0,64,1023,1023,0,31,0,0,0,0,0,0",
+      "LIGHT multi-repair repair 512 0,0,0,1055,1055,1055,1023,32,0,32,1023,0,0,31,0,0,0,0,0,1023",
+      "LIGHT cancelled check 0 0,0,0,64,64,64,20,64,0,64,20,20,0,20,0,0,0,0,0,0",
+      "LIGHT restart check 0 0,0,0,64,64,64,1023,64,0,64,1023,1023,0,31,0,0,0,0,0,0",
+      "LIGHT tail-check check 8 0,0,0,64,64,64,1,64,0,64,1,1,0,1,0,0,0,0,0,0",
+      "LIGHT tail-repair repair 8 0,0,0,33,33,33,1,32,0,32,1,0,0,1,0,0,0,0,0,1",
+      "LIGHT final check 0 0,0,0,64,64,64,1023,64,0,64,1023,1023,0,31,0,0,0,0,0,0",
+      "LIGHT recovery recover 0 0,0,0,1055,1055,1055,1023,32,0,32,1023,0,0,31,0,0,0,0,0,1023",
+      "LIGHT rebuilt check 0 0,0,0,64,64,64,1023,64,0,64,1023,1023,0,31,0,0,0,0,0,0"
+    ],
+    "session": "light/LDMIA-functional"
+  }
+]
