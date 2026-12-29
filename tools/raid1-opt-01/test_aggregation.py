@@ -79,3 +79,21 @@ class ArchiveTest(unittest.TestCase):
             self.assertGreater(outer['range_KiB'][1],core['range_KiB'][1])
             self.assertLess(outer['reads'],core['reads'])
             self.assertLess(outer['irq'],core['irq'])
+
+
+class RegionTest(unittest.TestCase):
+    def test_interior(self):
+        from regions import regions
+        a=fixture()
+        b=copy.deepcopy(a)
+        b['variant']='LDMIA'
+        for frame in b['frames']:
+            frame['done_KiB']+=512
+        r=regions([a,b])['C4-LDMIA']
+        self.assertEqual(r['identical_ranges']['LDMIA']['range_KiB'],[512,2048])
+        for frame in b['frames']:
+            frame['done_KiB']+=64
+        r=regions([a,b])['C4-LDMIA']
+        self.assertEqual(r['identical_ranges'],{})
+        self.assertEqual(r['within_common']['C4']['range_KiB'],[768,2048])
+        self.assertEqual(r['within_common']['LDMIA']['range_KiB'],[576,1856])
