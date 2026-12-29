@@ -65,7 +65,12 @@ def measure(root,pin):
     plan = json.loads((root/"gate.json").read_bytes())["plan"]
     need(plan["input_sha256"]["md-read-load96.arm"]==
          "5126f8eb3a8a7532e4d151c59352c80ee1e104e461de837e30d454119629dee9","reader identity")
-    report = parse((root/"worker-stdout").read_bytes(),plan["md_foreground"])
+    from hashlib import sha256
+    profile = plan["md_foreground"]
+    pin_profile = sha256(json.dumps(profile,sort_keys=True,separators=(",",":"),allow_nan=False).encode("ascii")).hexdigest()
+    need(pin_profile == plan["md_foreground_sha256"] ==
+         "b7e8e3597c3a212eaf9993e91707536eb20b26f0c4cea36d399182f6f6d76903", "profile")
+    report = parse((root/"worker-stdout").read_bytes(),profile["mode"])
     report.update(parent_sha256=pin, variant=plan["variant"], use="diagnostic")
     if (root/"worker-after.json").exists():
         a,b = [json.loads((root/("worker-"+s+".json")).read_bytes()) for s in ("before","after")]
