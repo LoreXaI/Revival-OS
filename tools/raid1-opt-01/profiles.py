@@ -110,20 +110,20 @@ def compare(x, ref):
                     for cap in CAPS if cap is not None])
 
 
-def project(models, capacity, cap):
+def project(models, capacity, cap, depth=DEPTH):
     pacing, carry, drbd = models
     rows = {}
     for key, policy in [('native','native'),('100ms','smooth'),('carry',carry.Carry())]:
         rate, waits, same, p10, p20, p100, end = pacing.compact(
-            policy, capacity=capacity, cap=cap, depth=DEPTH)
+            policy, capacity=capacity, cap=cap, depth=depth)
         rows[key] = dict(rate_MiB_s=rate, waits=waits, consecutive_waits_same_issued=same,
                          done10_KiB=p10, done20_KiB=p20, done100_KiB=p100,
                          end_us=end, dose_KiB=8191*64)
     # DRBD uses a different 128 MiB model. Its own open-loop control isolates
     # feedback from the tick-driven local dispatch, not from Linux native MD.
-    for key, mode in [('drbd','fixed'), ('drbd_open_control','open')]:
+    for key, mode in [('drbd','fixed'), ('drbd_dynamic','dynamic'), ('drbd_open_control','open')]:
         d = drbd.simulate(mode=mode, paced=True, cap=cap, members=(capacity,capacity),
-                          depth=DEPTH)['summary']
+                          depth=depth)['summary']
         rows[key] = dict(rate_MiB_s=d['MiB_s'], end_us=d['end_us'],
                          dose_KiB=d['logical_sectors']//2, **{k:d[k] for k in
                          ('done10_KiB','done100_KiB','feedback_samples','activations',
@@ -141,7 +141,8 @@ def report(root=DATA, sim=SIM):
                                         zip(profile['halves'],ref['halves'],strict=True)]
         capacity = math.floor(profile['total']['rate_MiB_s']*1024)/1024
         profile['sensitivity'] = [project(models,capacity,cap) for cap in CAPS]
-    return dict(schema='raid1-opt-01-solo-sensitivity-v1', profiles=data,
+        profile['slot31_control'] = [project(models,capacity,cap,31) for cap in CAPS]
+    return dict(schema='raid1-opt-01-solo-sensitivity-v2', profiles=data,
                 missing=[tag for tag in TAGS if tag not in data], sim08_sha256=PINS,
                 depth_scenario=DEPTH, physical_fit=False, adoption=False,
                 assumptions=[
@@ -149,7 +150,8 @@ def report(root=DATA, sim=SIM):
                     'CPU is global busy including unrelated work. Fixed rates assume constant cost.',
                     'No additional CPU stage. Timing from ideal service, not measured IRQ or DMA.',
                     'Null cap means 200000 KiB/s. 100ms is smooth (fine denominator and 10 ticks).',
-                    'DRBD fixed vs open only, 128 MiB, equal members. Pacing uses 8191 blocks.',
+                    'Slots 4 and 31 bound the model queue. Neither models the contention test of patch 0009.',
+                    'DRBD fixed and dynamic vs open, 128 MiB, equal members. Pacing uses 8191 blocks.',
                     'Four 64 KiB slots per 10 ms bound paced DRBD issue to 25 MiB/s at steady state.',
                     'No SMB latency, write contention, measured wake cost, causal fit or promotion.'])
 

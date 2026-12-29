@@ -65,7 +65,12 @@ class ProfilesTest(unittest.TestCase):
         models=p.load(p.SIM)
         rate=math.floor(self.s['total']['rate_MiB_s']*1024)/1024
         rows=p.project(models,rate,32)['models']
-        self.assertEqual(set(rows), {'native','100ms','carry','drbd','drbd_open_control'})
+        self.assertEqual(set(rows), {'native','100ms','carry','drbd','drbd_dynamic','drbd_open_control'})
+        wider=p.project(models,rate,32,31)['models']
+        # The 25 MiB/s ceiling already holds without feedback at four slots.
+        for mode in ('drbd_open_control','drbd','drbd_dynamic'):
+            self.assertLess(rows[mode]['rate_MiB_s'],26)
+            self.assertGreater(wider[mode]['rate_MiB_s'],31)
         for name, row in rows.items():
             self.assertLessEqual(abs(row['rate_MiB_s']-
                 row['dose_KiB']*1e6/(1024*row['end_us'])),.000051)
