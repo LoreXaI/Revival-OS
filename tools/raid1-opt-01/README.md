@@ -45,3 +45,14 @@ Da questa directory usare `python3 -B -m unittest test_mixed` e, su un lotto con
 La durata di ciascun intervallo deriva dalle due coppie di istanti NAS, allargate di un centesimo per la risoluzione di uptime. Il tempo del GET usa il clock del client. Con progresso monotono, anche attribuendo al solo GET tutto l'avanzamento racchiuso dai bordi interni, si ottiene soltanto un limite superiore alla velocità MD durante i dati. La frequenza di campionamento non identifica eventuali sospensioni. Gli IRQ sono contatori di classe. I delta TCP riguardano il socket fra i due rilievi. Per i picchi si usa il tempo cumulativo di consegna al sink, escludendo dai massimi locali i due estremi privi di entrambi i vicini.
 
 Per il controllo congiunto, prima usare `python3 -B custody.py "$BATCH" "$PIN" > "$WORK/batch.json"` sul lotto privato e sull’impronta del manifesto padre comunicata separatamente. La procedura controlla anche il manifesto del figlio, il registro remoto contro la copia locale, gli intervalli di quiete e la continuità del boot e dei membri. Il JSON prodotto include i dati per il ricalcolo con mixed.py. Il confronto integrale di questo file richiede il deposito privato. I test possono essere eseguiti senza accesso al NAS.
+
+## Come verificare l’esclusione prima di READY?
+
+Il ramo di analisi per `mixed96-01` si esegue con `python3 -B settling.py "$BATCH" > "$WORK/veto.json"`. Dal deposito pubblico è sufficiente eseguire il comando seguente dalla radice del ramo.
+
+```bash
+E=wiki/docs/testing/evidence/raid1-opt-01/v2
+python3 -B tools/raid1-opt-01/settling.py "$E/veto.json" | cmp - "$E/veto.json"
+```
+
+La raccolta dal deposito privato verifica tutti i file sigillati, la specularità del registro remoto e locale, le condizioni di uscita e i riscontri idle. Il replay pubblico ricalcola solo le durate del custode e le differenze fra i contatori. Senza READY né trasferimento SMB non esiste un intervallo comune sul quale valutare le previsioni.
