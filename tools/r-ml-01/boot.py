@@ -38,7 +38,7 @@ def setup(folder,p,tag,mode,case,work):
     if fold in ("trace","distance"):
         code=code.replace('    dump(&a,start,0);',r'    printf("ORIGIN %llu\n",start);dump(&a,start,0);')
     (folder/"work.c").write_text(code)
-    sp.run([p["cc"],"-O2","-I",G,"-I",T,"-D_FILE_OFFSET_BITS=64","-DARENA="+str(size-22),"-DINVERT="+str(int(fold!="geometry")),"-Wall","-Wextra","-Werror","-static",folder/"work.c","-o",k/"worker"],check=True)
+    sp.run([p["cc"],"-O2","-I",G,"-I",T,"-D_FILE_OFFSET_BITS=64","-DARENA="+str(size-(30 if size==512 else 22)),"-DINVERT="+str(int(fold!="geometry")),"-Wall","-Wextra","-Werror","-static",folder/"work.c","-o",k/"worker"],check=True)
     (k/"phases.sh").write_bytes(script(fold))
     (k/"plan").write_text("".join(" ".join(map(str,row))+"\n" for row in rows))
     manifest={f.name:sha(f) for f in sorted(k.iterdir()) if f.name!="checks"}

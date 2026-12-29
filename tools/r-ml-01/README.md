@@ -97,3 +97,44 @@ python3 -B distance.py "$X" "$X"/distance{start,return} > "$X/links.json"
 - A differenza del primo pannello, i marcatori E81 ed E82 circondano la chiamata effettiva. E80 riporta recovery_active in settori all'ingresso del drenaggio. Nella variante 31, E85 ed E83 sono rq_count prima e dopo l'ammissione, E84 rileva callback nel plug, E86 il pendente logico. E14 ed E15 sono presentazioni e completamenti software delle letture. GATES esteso con conteggio e tempo di parete in ns del sonno preesistente su nr_waiting prima di raise_barrier. Le richieste del plug non contano comandi inviati a SATA.
 - Ogni link richiede due ritorni consecutivi E6. Le consegne completate nell'intervallo e fino a 2 o 10 ms dal primo ritorno sono distinte dai submit prima del drenaggio seguente. Le finestre possono sovrapporsi. Un link può avere zero progressi applicativi perché un lavoro è terminato. Usare unfinished per separare i casi. In RAID1 precedenti misure retrospettive nel file prior.json, ogni gruppo richiede due ritorni E6 entro il lettore. Non equiparare le 54 cessioni selezionate sui passaggi a zero al campione censurato sui ritorni. L'istante di fine logica del BIO precede la possibile riconsegna del core.
 - Il rapporto fra opportunità ravvicinate è condizionato all'esistenza di un drenaggio successivo. Non si presume indipendenza degli eventi nella stessa fase. Il pannello temporale usa PROBE attivo. Confrontare solo modalità dello stesso binario. Il costo dei controlli di sync_action dopo ogni consegna concorre a tutti gli intervalli seguenti. La variante intermittente comprende anche sette pause nominali da due millisecondi.
+
+## Geometria, scorta e folio
+
+Continuare soltanto in copie private dedicate al guest. Le procedure richiedono le immagini sintetiche con identità verificata e moduli del guest. Non eseguire i frammenti shell del guest sull'host. La radice OUT, il laboratorio temporaneo tmp e X sono quelli sopra. Ogni registrazione usa una nuova directory. L'arresto fra avvii è ottenuto creando STOP nella destinazione. Gli avvii invalidi restano archiviati, senza riciclare il nome. Usare una directory distinta anche per le contromisure dopo gli errori.
+
+- [Audit dei rischi](BLOCK.md) e [piano dei blocchi](BLOCK-PLAN.md). blocks.sh crea un include privato per la sola unità di compilazione raid1.c. Anche le varianti con misura standard usano lo stesso kernel con D16 disponibile, più l'opzione GCC per lo stack. Conservare il file condiviso raid1-10.c invariato. Le varianti con blocchi maggiorati alterano volutamente il significato del contatore di mismatch. Non sono moduli installabili.
+- [Scorta](POOL-PLAN.md). pool.sh usa una diversa copia del kernel primario. I parametri sono impostati solo a check fermo. ac[0..13] registra chiamate e successi di alloc_page, chiamate put_page, tentativi e successi del costruttore, distruzioni, restituzioni, elementi prima della chiusura, errore resize, elementi creati all'avvio, richieste, riusi, prelievi nativi senza costruttore riuscito, massimo delle richieste non ancora restituite. Le letture dei contatori si fanno a fine check. Nessuna stima di cicli per singola chiamata.
+- [Confronti a velocità equivalente](MATCHED.md). folio.sh usa ancora un'altra copia. ac[14..19] registra tentativi logici, successi di folio, ripieghi, folio_put, ripieghi forzati e casi a scorta non superiore al minimo. Le pagine dei folio costituiscono un solo oggetto con un solo riferimento di proprietà, contate separatamente dalle allocazioni di ordine zero. Non sommare tempi inclusivi.
+
+```sh
+set -eu
+b=$(mktemp -d)
+p=$(mktemp -d)
+f=$(mktemp -d)
+mkdir "$X/blocks" "$X/pooled" "$X/mt"
+for pair in "blocks:$b" "pool:$p" "folio:$f";do
+    kit=${pair%:*}
+    dir=${pair#*:}
+    nice -n19 bash "$kit.sh" "$OUT" "$tmp" "$dir"
+    cmp "$kit.sha256" "$dir/$kit.sha256"
+done
+nice -n19 python3 -B blocks.py "$OUT" "$b" "$X/blocks" \
+    64-32/start 128-16/start 256-8/start 128-32/start 256-32/start \
+    256-32/return 128-32/return 256-8/return 128-16/return 64-32/return
+nice -n19 python3 -B blocks.py "$OUT" "$b" "$X/blocks" \
+    256-8/functional 128-16/functional 64-32/functional 256-8/fault1 \
+    256-8/fault0 256-8/bitmap 256-8/badblock 256-8/boundary
+nice -n19 python3 -B blocks.py "$OUT" "$p" "$X/pooled" pool/start pool/return
+nice -n19 python3 -B matched.py "$OUT" "$f" "$X/mt" \
+    equal/start equal/return alloc/start alloc/return steady/start steady/return
+light=$(mktemp -d)
+nice -n19 bash folio.sh "$OUT" "$tmp" "$light" light
+cmp light.sha256 "$light/light.sha256"
+nice -n19 python3 -B matched.py "$OUT" "$light" "$X/mt" light/start light/return
+python3 -B block_report.py "$X" "$X/blocks" > "$X/blocks.json"
+python3 -B functional_report.py "$b" "$X/blocks" > "$X/controls.json"
+python3 -B pool_report.py "$X" "$X/pooled" > "$X/pool.json"
+python3 -B matched_report.py "$X" "$X/mt" > "$X/matched.json"
+```
+
+Per una sessione seriale ricostruire gli ordini senza simultaneità fra guest. Condizioni di arresto, estensioni ed esclusioni sono descritte nel dossier. I pannelli precedenti sono verificabili senza ripetere questi avvii.
