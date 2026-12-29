@@ -8,6 +8,7 @@ MemAvailable is a proxy, not a measurement of pool ownership or PSI. Worker
 ticks are subsets of the CPU budget. IRQ counts are shared, never per disk.
 """
 import argparse
+import opening
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
@@ -48,6 +49,21 @@ def load_solo():
 
 solo = load_solo()
 need = solo.need
+
+
+def validate_discards(plan, variant, codes):
+    """52 is a discarded read only inside the reviewed active sampler."""
+    need(len(codes) == 13 and all(type(x) is int for x in codes), 'discard layout')
+    if 'opening_publication_recovery' not in plan:
+        need(all(x in (0, 74, 114) for x in codes), 'replaced proof')
+        return
+    need(variant == 'LDMIA-U' and plan['opening_publication_recovery'] == opening.POLICY
+         and plan.get('source_sha256', {}).get('opening-passive96.py') == opening.SAMPLER_PIN,
+         'unknown opening policy')
+    active = codes[2:11]
+    need(all(x in (0, 74, 114) for x in codes[:2] + codes[11:]), 'idle proof')
+    need(active[0] != 52 and all(x in (0, 52, 74, 114) for x in active)
+         and sum(x != 0 for x in active) <= 1, 'active proof')
 
 
 def limits(frame):
@@ -195,7 +211,7 @@ def summary(root, pin, tag, cap_kib_s=None):
     if not historical or 'clean_republication_limit_per_passive_snapshot' in plan:
         need(plan['clean_republication_limit_per_passive_snapshot'] == 1, 'reader version')
         repeats = [f['discarded_passive_rc'] for f in chain]
-        need(all(x in (0, 74, 114) for x in repeats), 'replaced proof')
+        validate_discards(plan, tag, repeats)
         out['passive_discard_codes'] = repeats
         out['custody_discards'] = (root/'hooks.log').read_text().count('passive-discarded ')
     return out

@@ -64,6 +64,21 @@ class PlateauTest(unittest.TestCase):
         manifest.write_text(json.dumps(files))
         return sha256(manifest.read_bytes()).hexdigest()
 
+    def test_one_proven_turnover(self):
+        plan = dict(opening_publication_recovery=p.opening.POLICY,
+                    source_sha256={'opening-passive96.py': p.opening.SAMPLER_PIN})
+        codes = [0]*13
+        codes[5] = 52
+        p.validate_discards(plan, 'LDMIA-U', codes)
+        for tag, scope in [('REF', plan), ('LDMIA-U', {}), ('LDMIA-U', dict(plan, source_sha256={}))]:
+            with self.assertRaises(ValueError):
+                p.validate_discards(scope, tag, codes)
+        for idx, rc in ((0, 52), (2, 52), (12, 52), (5, 117), (6, 74), (8, 114), (9, 52)):
+            invalid = codes.copy() if idx >= 3 else [0]*13
+            invalid[idx] = rc
+            with self.assertRaises(ValueError):
+                p.validate_discards(plan, 'LDMIA-U', invalid)
+
     def test_summary(self):
         pin = self.archive()
         out = p.summary(self.root, pin, 'REF')

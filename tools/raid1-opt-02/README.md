@@ -77,3 +77,30 @@ La stessa `aggregation.py` di OPT-01 calcola ogni intervallo. Il ramo interrotto
 `python3 -B ledger.py "$E/b" runs.json > ledger.json` rilegge gli archivi privati dell’elenco e verifica le impronte del manifesto e dei file. Il risultato formale resta quello registrato a caldo. Le quattro dimensioni indipendenti sono integrità osservata del volume e del contenuto, misure utilizzabili, copertura temporale e rientro. Il campo `native_final` conserva anche un eventuale insuccesso iniziale con rientro verificato separatamente. La verifica del rientro dopo un carico riguarda MD e l'eventuale listener sperimentale. Il ritorno alla composizione REF è verificato separatamente da `boots.py`.
 
 `python3 -B reader.py DIR PIN` conserva i tempi locali del lettore anche quando manca il marcatore finale. L'intervallo completo allora rimane nullo. `python3 -B overlap.py PRIMA.json DOPO.json` riporta tutte le coppie di intervalli integri che hanno intersezione positiva del progresso e rapporto fra velocità massima e minima entro 1,03. Si tratta di una selezione descrittiva retrospettiva. Ogni campione può concorrere a più coppie e i contatori non sono riproporzionati.
+
+### Osservazione passiva della protezione
+
+`opening.py` contiene la trasformazione della replica U, utilizzabile sul testo del campionatore isolato dopo le trasformazioni diagnostiche di OPT-01. Richiede gli ancoraggi esatti e verifica il digest del lettore nativo della 96. Il solo adattatore privato convalida anche i generatori a monte, la composizione e il profilo. Le due trasformazioni producono gli stessi byte sui due ingressi di laboratorio. Nessun programma qui installa o avvia una prova sul NAS.
+
+Dalla radice degli strumenti, fornire il binario qemu-arm, il prefisso delle librerie ARM e l'eseguibile BusyBox compatibile. Le impronte del replay sono in `v6/opening.json`.
+
+```sh
+python3 -B replay_opening.py "$QEMU_ARM" "$ARM_LIB" "$ARM_BUSYBOX" > check-opening.json
+cmp check-opening.json "$DATA/v6/opening.json"
+python3 -B -m unittest discover
+```
+
+La prova usa file locali temporanei, normalizza proprietario e gruppo dell'utente di prova e sostituisce uptime, controllo dell'ambito e directory del produttore. La sostituzione deterministica dei nomi avviene fra verifica dei descrittori e confronto dei percorsi. Conserva dimensioni, link, mode e inode. Le interruzioni su avvio e annullamento restano fuori dalla trasformazione. Il riduttore ammette uno scarto 52 solo dopo il primo campione attivo, con l'impronta e il piano previsti. Un'uscita 52 dell'acquisitore invalida la finestra.
+
+### Confronto finale a velocità libera
+
+Da questa directory, `DATA` indica la directory assoluta `wiki/docs/testing/evidence/raid1-opt-02`. Il confronto usa i soli cinque profili ammessi dalla verifica del registro e controlla dose, somma dei tick, codice caricato, durata e limiti. Le intersezioni usano solo intervalli completi. I passaggi non sono repliche indipendenti in ordine inverso.
+
+```sh
+python3 -B factorial.py "$DATA" > check-final.json
+cmp check-final.json "$DATA/v6/factorial.json"
+python3 -B overlap.py "$DATA/v3/ldmia-solo-01.json" "$DATA/v6/u-solo.json" > check-u.json
+cmp check-u.json "$DATA/v6/overlap-u.json"
+```
+
+Per ricostruire il solo confronto dei dischi estrarre `v6/disk-u.zip` in una cartella vuota e ripetere il comando di `balance.py` usato per v5. La serie incompleta U-01 ha `timing_eligible=false` e rimane diagnostica.

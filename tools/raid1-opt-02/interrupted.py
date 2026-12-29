@@ -24,11 +24,16 @@ def prefix(root, pin):
     validate_limits(before,active,after,None)
     need(2<=len(active)<9,"incomplete series")
     timeline = [(s.split()[0],int(s.split()[1])) for s in (root/"events").read_text().splitlines()]
-    need([k for k,t in timeline]==["ARMED","GO","ACK","READY","GUARD","CANCEL","RELEASE","FINAL"],
+    reason = timeline[4][0] if len(timeline) == 8 else None
+    if reason == "STOP":
+        need(read("check.clock")["rc"] != 0 and not ctrl["verified"] and ctrl["issues"],
+             "missing acquisition failure")
+    need(reason in ("GUARD", "STOP") and
+         [k for k,t in timeline]==["ARMED","GO","ACK","READY",reason,"CANCEL","RELEASE","FINAL"],
          "veto sequence")
     bounds = dict(timeline)
     need(bounds["READY"] <= active[0]["uptime"]*1000 and
-         active[-1]["uptime_end"]*1000 <= bounds["GUARD"],"active brackets")
+         active[-1]["uptime_end"]*1000 <= bounds[reason],"active brackets")
     rows = before+active+after
     need(all(r["boot_sha256"]==plan["identity"] and r["array_diskseq"]==rows[0]["array_diskseq"]
              and [m["diskseq"] for m in r["members"]]==[m["diskseq"] for m in rows[0]["members"]]
@@ -39,8 +44,8 @@ def prefix(root, pin):
         enrich(stats,f)
         return stats
     return dict(use="excluded prefix only",timing_eligible=False,parent_sha256=pin,
-                variant=plan["variant"],mem_available_KiB=[r["mem_available_kib"] for r in rows],
-                count=len(active),last_snapshot_to_guard_ms=bounds["GUARD"]-active[-1]["uptime_end"]*1000,
+                variant=plan["variant"],termination=reason,mem_available_KiB=[r["mem_available_kib"] for r in rows],
+                count=len(active),last_snapshot_to_termination_ms=bounds[reason]-active[-1]["uptime_end"]*1000,
                 prefix=measure(active),segments=[measure([a,b]) for a,b in zip(active,active[1:])])
 
 
