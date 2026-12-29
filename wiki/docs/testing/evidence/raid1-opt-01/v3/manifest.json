@@ -1,0 +1,52 @@
+{
+  "attachments": {
+    "owned.json": "4f52f93c8c9a5af18ebd1414ab9a8533d8fa4fce89f77bb7f36efbcfbb2c4581"
+  },
+  "conditions": "TS-419P+, Linux 6.12.119 H3 e6f1dd08, p1 b4a5403a, RAID1 original 017fd7f2, GE0, native MD limits",
+  "limits": "Two idle pairs and admission only. Generation identifier is allocated at enqueue and can be advanced for ordering. No token, client identity or traffic. Full input validation requires both private archives.",
+  "reproduce": [
+    "E=wiki/docs/testing/evidence/raid1-opt-01/v3",
+    "(cd \"$E\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B tools/raid1-opt-01/owned.py \"$E/owned.json\" | cmp - \"$E/owned.json\""
+  ],
+  "sources": {
+    "code": "c59b1a638adad6d3045e0c8c70d64838afa71a52",
+    "files": [
+      {
+        "commit": "c59b1a638adad6d3045e0c8c70d64838afa71a52",
+        "path": "tools/raid1-opt-01/owned.py",
+        "sha256": "70240d86fb7fa7eef3637612c31f44a443317e2cd5acefd1a6450b5ba9dba990"
+      },
+      {
+        "commit": "c59b1a638adad6d3045e0c8c70d64838afa71a52",
+        "path": "tools/raid1-opt-01/settling.py",
+        "sha256": "1a2696ac240dc8b498790538afe27d338793497600733ebda06144b4a0dfeb8b"
+      },
+      {
+        "commit": "c59b1a638adad6d3045e0c8c70d64838afa71a52",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "c59b1a638adad6d3045e0c8c70d64838afa71a52",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "c59b1a638adad6d3045e0c8c70d64838afa71a52",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      }
+    ],
+    "inputs": {
+      "freeze": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563",
+      "private_parent_child_manifests": [
+        "bdfaa0dfabfa67059a140a95574f5ab66eb48ebbc0cf140f0cb9b5114385d358",
+        "3539a2d230ad209ac686c343bc2c612b210733b5efe6ca8f23db7ce8e07df598"
+      ]
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v3"
+}

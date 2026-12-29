@@ -96,9 +96,30 @@ Il custode ha ricevuto conferma di avvio in 4,381 s. Dopo altri 35,340 s la guar
 
 B ha attestato la cancellazione del solo check posseduto, 5,499 s fra richiesta e rilascio, due controlli idle, ritiro della RAM e ripresa del processo originale. Credenziale revocata. Il listener non è mai stato creato. A ha verificato i 19 file sigillati. Fra l’ultimo bordo inattivo precedente e il primo successivo risultano 22.453 letture dei membri e 22.442 IRQ storage. Ciascun membro conta 2.704.128 settori letti e quattro settori scritti in più, con contatori logici di md0 invariati. Il varco comprende avvio e annullamento, senza localizzazione delle scritture. Non stimare velocità a regime né raggruppamento EDMA da questi delta.
 
-La prova successiva richiede codici di veto disgiunti, senza cambiare condizioni, soglie o numero di letture, e nuova ammissione. Restano sospesi esposizione delle p1 sperimentali e aggiornamento di SIM-08.
+Da questo primo veto deriva la richiesta di codici di veto disgiunti, senza cambiare condizioni, soglie o numero di letture, e nuova ammissione. Restano sospesi esposizione delle p1 sperimentali e aggiornamento di SIM-08.
 
 [Verifica del veto](https://github.com/LoreXaI/Revival-OS/blob/319cf6d/tools/raid1-opt-01/settling.py) · [veto.json](evidence/raid1-opt-01/v2/veto.json) · [admissions.json](evidence/raid1-opt-01/v2/admissions.json) · [manifest.json](evidence/raid1-opt-01/v2/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v2/SHA256SUMS.txt)
+
+
+## Che cosa distingue il secondo veto?
+
+**mixed96-02 · Il check originale ha raggiunto READY. La guardia ha fermato la prova durante l’ammissione di SMB, prima di aprire il listener.** Gli stessi controlli con codici di esito distinti hanno superato 38 verifiche ARM offline. La nuova ammissione ha rilevato 27 e 26 °C e nessuna connessione SMB o NFS. La verifica indipendente copre i 19 file della custodia e i sei dell’ammissione. Mancano ancora le misure simultanee.
+
+| Evento | Secondi dall’avvio del NAS | Interpretazione |
+|---|---:|---|
+| GO e conferma | 48.154,928 → 48.159,313 | 4,385 s fino alla risposta |
+| READY | 48.200,159 | 40,846 s di assestamento dopo la conferma |
+| Veto e richiesta di annullamento | 48.211,738 → 48.211,739 | Seconda verifica della protezione fallita dopo 11,579 s da READY |
+| Controllo di ammissione del client | 48.212,15 → 48.212,66 | Inizia 412 ms dopo il veto, durante l’annullamento |
+| Rilascio | 48.218,578 | Annullamento del check posseduto verificato |
+
+Le due osservazioni di protezione riportano entrambe modalità normale, con identificativi diversi. Nel secondo riscontro concordano stato, storico e ricevuta. La generazione inizia dalla richiesta in [enqueue](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/storage-protection/generation.h#L99), con correzione monotona possibile. Il valore della seconda corrisponde a circa 48.211,526 s sulla scala di avvio. Usarlo come istante di pubblicazione anticiperebbe indebitamente la prova di completamento. Il dato termico risale ancora a 48.193 s. Anche [la verifica di capacità](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/storage-events/revival-storage-events#L15) può rivalutare dati in cache.
+
+Il codice `owned storage-gate-token` localizza il secondo controllo. Restano compatibili una transazione pendente, una prova già cambiata o un errore di rilettura. L’errore aggregato della successiva richiesta del client non identifica una seconda causa. Per distinguere gli esiti occorre separare lettura, validità e uguaglianza della prova nella medesima verifica, senza registrare la credenziale di transazione. Conservare il veto a ogni discontinuità. Non attribuire retrospettivamente questo meccanismo al primo tentativo.
+
+I due controlli finali confermano array inattivo, nessun degrado, discordanza o errore ext4. Fra i bordi inattivi più vicini si contano 28.441 letture e 28.420 IRQ storage, con 3.678.848 settori letti e quattro scritti in più per membro. I contatori logici di md0 sono invariati. L’origine delle scritture resta aperta. Questo intervallo include le transizioni. B ha ritirato l’area in RAM, rilasciato la pausa dei recenti e verificato il ritorno del PC con il solo automount.
+
+[Riduzione indipendente](https://github.com/LoreXaI/Revival-OS/blob/c59b1a6/tools/raid1-opt-01/owned.py) · [owned.json](evidence/raid1-opt-01/v3/owned.json) · [manifest.json](evidence/raid1-opt-01/v3/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v3/SHA256SUMS.txt)
 
 ## Come si decide sul Kirkwood?
 
