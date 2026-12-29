@@ -1,6 +1,6 @@
 # Chi ottiene il core quando RAID1 si svuota?
 
-**La soluzione da replicare nel laboratorio è C4 con soglia 4 e una sola opportunità di cessione dopo contesa.** Nel guest ARM926 il lettore termina prima e il p95 migliora in entrambi gli ordini. La variante sposta parte del check oltre la fine della lettura. Una replica strumentata perde il 5,51% di velocità RAID rispetto a C4 libero. Il massimo peggiora in una replica senza cronologia. Conserviamo il riferimento ordinario.
+**Dopo il confronto v8 resta finalista C4 con soglia 4 e una sola opportunità di cessione dopo contesa.** Nel guest ARM926 il lettore termina prima e il p95 migliora in entrambi gli ordini. La variante sposta parte del check oltre la fine della lettura. Una replica strumentata perde il 5,51% di velocità RAID rispetto a C4 libero. Il massimo peggiora in una replica senza cronologia. Conserviamo il riferimento ordinario.
 
 Esperimento RAID1-OPT-01, Linux 6.12.119, singolo core PREEMPT_NONE a 100 Hz, RAID1 sintetico sano. [Qualificazione e prove precedenti](raid1-opt-01.md) · [Indice](index.md). Nessuna modifica alla 96, alla diagnostica di A o al banco. Il vantaggio superiore a cinque volte misurato nel microbenchmark riguarda il solo confronto delle pagine. I tempi seguenti appartengono a QEMU.
 
@@ -102,13 +102,113 @@ Il [conteggio dei task](https://github.com/gregkh/linux/blob/v6.12.119/kernel/sc
 
 **Limite progettuale.** Il kernel sconsiglia espressamente yield. Un normale schedule può riselezionare chi lo chiama. La cessione fair può rinunciare al servizio virtuale residuo. In laboratorio la cessione è singola e facoltativa. Nessuna correttezza o garanzia di progresso dipende dal suo successo. Non viene rallentato raid1d, che gestisce anche lavoro già impegnato e altri percorsi.
 
-## Come discriminare una soluzione più semplice?
+## Quali controlli erano stati fissati nella v6?
 
 1. Mantenere C4 libero come controllo competitivo. Confrontare R con un’azione locale sul solo lavoro futuro. Richiedere p95 e tempo del lettore entro +5%, velocità di verifica almeno al 95% di C4 e mantenimento del risparmio CPU rispetto a REF. Verificare anche il massimo, l’assenza di fame e l’eventuale debito accumulato a dose e orizzonte comuni. Prima di scegliere, alternare letture continue e intermittenti, più lettori, cache, storage e check completamente isolato. Distinguere il costo per decisione dai cambi di contesto indotti.
 2. Se il ritardo segue endio, verificare nel solo laboratorio se una granularità più breve del lettore fair tramite sched_setattr già disponibile produce lo stesso effetto. Se il ritardo precede endio, studiare un limite transitorio alle nuove ammissioni per singola sync_request con recupero sui completamenti. La 0009 non è quel limite. [BFQ](https://github.com/gregkh/linux/blob/v6.12.119/block/bfq-iosched.c#L6597-L6675) e [mClock](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/osdi10_proceedings.pdf) suggeriscono di distinguere lavoro aggiuntivo, quota minima e capacità libera. Nessuna nuova politica SCHED-01.
 3. Per A e B la previsione aggiuntiva è direzionale. In caso di regressione sotto letture dirette, cercare prima il lettore pronto con I/O già concluso quando MD torna sul core. Se prevale invece attesa prima del completamento, cade la spiegazione principale del guest. I soli bordi della 96 non risolvono questo ordine. S5/S7 richiedono identità e copertura dei due percorsi e l’estremo del BIO ordinario. La prova SMB da RAM non vede la stessa domanda della 0009. Nessuna nuova acquisizione richiesta ora.
 
-## Riproduzione
+## Dopo endio chi deve ancora lavorare?
+
+**v8 · Linux 6.12.119-opt01, C4, ARM926 UP, PREEMPT_NONE a 100 Hz, RAID1 sintetico.** Il punto di confronto è C4 con R. La soglia ordinaria della 0009 rimane quattro blocchi da 64 KiB. La finestra dei nuovi tentativi inizia solo al ritorno dal drenaggio per contesa. Nessuna modifica di mq-deadline, della candidata o del firmware diagnostico.
+
+### La domanda può sparire dai contatori prima di essere soddisfatta?
+
+Nelle due fasi RAMP native C4 D4 con cronologia, 98 dei 103 passaggi a zero durante la lettura seguono il completamento software osservato e precedono il ritorno di read. Sono 68 letture distinte. Due passaggi riguardano la lettura finale, per cui non ci sarà una richiesta successiva. Le 67 letture con successore consentono di ricostruire il tempo fino alla nuova presentazione.
+
+| Componente | Somma su 67 intervalli | Quota |
+|---|---:|---:|
+| Fine BIO → ritorno read | 143,575 ms | 57,06% |
+| Ritorno read → verifica dei dati completata | 58,768 ms | 23,35% |
+| Verifica → successivo submit | 49,295 ms | 19,59% |
+
+Il totale è 251,638 ms. La mediana è 3,542 ms e il p95 7,728 ms. Il campionamento ai drenaggi favorisce gli intervalli più lunghi. Sui 126 intervalli disponibili fra operazioni consecutive, anche senza attraversamento di zero, il primo tratto pesa il 50,90%. Include tempi di risveglio, coda e lavoro ancora necessario, non è una misura pura della contesa CPU. La verifica del contenuto dipende dal programma di laboratorio.
+
+[Iyer e Druschel, SOSP 2001](https://cgi.cse.unsw.edu.au/~cs3231/09s1/lectures/p117-iyer.pdf) descrivono l'assenza apparente di domanda fra due operazioni sincrone. La corrispondenza è nel rischio di decidere troppo presto. Il loro scheduler poteva lasciare brevemente inattivo il disco per evitare un riposizionamento. Qui è MD a poter rinviare la prossima ammissione. Il guest non dimostra un costo di seek del Kirkwood. Stimare il tempo di riflessione su tutta la pausa comporta un rischio di retroazione. Più MD tiene fuori il lettore, più il lettore sembra lento. Se si autorizza allora più manutenzione, si può amplificare il ritardo.
+
+Distinguere anche un difetto di contabilizzazione. Nella [discussione MD di aprile 2025](https://lkml.iu.edu/2504.1/02617.html) e nella [revisione successiva](https://lists.openwall.net/linux-kernel/2025/04/18/37) il lavoro di sincronizzazione emesso e quello completato possono nascondere I/O ordinario ancora presente. La [correzione del rilevatore](https://github.com/torvalds/linux/commit/e5797ae7033f) e la [soglia di profondità](https://github.com/torvalds/linux/commit/03720d82d730) non garantiscono che il consumatore abbia già ottenuto il core.
+
+### È possibile distinguere risveglio e ripresa senza conoscere il PID?
+
+Il produttore MD ordinario non dispone di una risposta specifica per una lettura. Il contatore di task eseguibili non indica quale abbia ottenuto il core. I cambi volontari e involontari sono conteggiati sul task uscente. Neppure l'esito di una cessione dimostra che la lettura sia progredita.
+
+Nel percorso sincrono ext4 O_DIRECT si può ottenere un riscontro più forte con due punti locali. [iomap_dio_done](https://github.com/gregkh/linux/blob/v6.12.119/fs/iomap/direct-io.c#L169-L183) dispone già del waiter. La variante 17 alimenta un contatore quando il completamento di una lettura sincrona di md0 è eseguito in un altro contesto, prima che il riferimento sia cancellato e prima di [blk_wake_io_task](https://github.com/gregkh/linux/blob/v6.12.119/include/linux/blkdev.h#L1581-L1595). Il lettore sottrae l'unità quando supera [la propria attesa](https://github.com/gregkh/linux/blob/v6.12.119/fs/iomap/direct-io.c#L730-L761). Non si conserva un task né si richiedono schedstats. La scelta di cedere dipende solo dal saldo positivo. Non attende il suo azzeramento.
+
+L'uscita dall'attesa prova che il codice del consumatore è proseguito. Il saldo positivo non dimostra da solo che il lettore non sia mai stato selezionato. Il completamento può precedere il sonno effettivo, il lettore può essere tornato sul core in precedenza, la lettura può concludersi nel chiamante. Il controllo indipendente allinea submit, fine software dell'ultimo BIO osservato, risveglio, selezione del lettore, uscita dall'attesa, ritorno read e nuova domanda. L'osservatore riconosce il singolo lettore di laboratorio per nome. La politica non usa questa informazione. Il punto di selezione dello scheduler precede l'effettivo trasferimento del controllo.
+
+Su 768 letture con cronologia della seconda immagine ci sono 756 coppie di ingresso e uscita bilanciate, in tutte risveglio e selezione del lettore nell'ordine previsto. Per 12 manca la coppia e non si assume che il lettore dormisse. Nella variante 17 il saldo risulta positivo in 79/98 decisioni durante la lettura. In 16 di quelle 79 il lettore, dopo il risveglio, era già stato selezionato ed era di nuovo uscito dal core prima della decisione. Nessuna parità temporale con gli estremi in quei confronti. Si può evitare la stima per riconoscere quel tratto dell'attesa. Prevedere la domanda successiva resta un problema diverso.
+
+Il segnale richiede strumentazione aggiuntiva in iomap, un flag per richiesta e due aggiornamenti atomici nei casi coperti. Si applica al solo md0 sintetico UP. Non va generalizzato a SMP, cache, readahead condiviso, I/O asincrono o ai worker di rete. A più lettori il saldo aggregato non identifica un beneficiario. Il percorso a costo minore resta verificare un progresso già contabilizzato se il risultato applicativo è equivalente.
+
+### Quanto conviene recuperare da BFQ?
+
+| Meccanismo in Linux 6.12.119 | Principio sottoposto a prova |
+|---|---|
+| [Tempo di riflessione](https://github.com/gregkh/linux/blob/v6.12.119/block/bfq-iosched.c#L5904-L5992) | BFQ limita l'intervallo a due volte slice_idle e attenua storia e peso dei campioni con fattore 7/8. Distingue code sincrone e riferimenti attivi. Una media MD di settori aggregati non ha la stessa identità |
+| [Ripristino del limite e intensità](https://github.com/gregkh/linux/blob/v6.12.119/block/bfq-iosched.c#L1994-L2079) | Il credito iniziale di BFQ può essere zero o uno in base al comportamento e alla dipendenza dal risvegliante. In MD si ammette sempre almeno un blocco, anche senza una prossima lettura |
+| [Iniezione](https://github.com/gregkh/linux/blob/v6.12.119/block/bfq-iosched.c#L4664-L4751) e [correzione](https://github.com/gregkh/linux/blob/v6.12.119/block/bfq-iosched.c#L6597-L6652) | BFQ confronta il tempo di servizio con quello senza iniezione e corregge il limite. Qui si prova una variazione di un blocco entro 1–4, soglia 1,5 volte il minimo storico osservato. Manca il riferimento indipendente a interferenza zero |
+
+La variante adattiva campiona i drenaggi, dividendo il tempo trascorso per le unità complete da 128 KiB di progresso ordinario. La saturazione a circa 16,78 ms e il peso 1/8 sono ipotesi di laboratorio. Un intervallo senza progresso non aggiorna la media. Nelle finestre miste si sommano letture e scritture. Il limite cambia il primo controllo della nuova ammissione. Se il lavoro pendente lo raggiunge, si scarica il plug e si attende la discesa del proprio carico, con uscita per interruzione. Nessuna attesa di una nuova domanda. La cessione di R resta singola e condizionata. [Le avvertenze del kernel](https://github.com/gregkh/linux/blob/v6.12.119/kernel/sched/syscalls.c#L1441-L1468) escludono qualsiasi dipendenza di correttezza da yield.
+
+Sul codice ARM del guest la nuova stima comporta una lettura del clock, letture dei contatori e una divisione senza segno a 32 bit quando il denominatore è positivo. Nel ramo di aggiornamento di md_do_sync compaiono ktime_get e __aeabi_uidiv. La media e il confronto usano scorrimenti e operazioni intere. Nessuna nuova divisione a 64 bit. Il costo in cicli sul Feroceon non è misurato.
+
+### Confronto applicativo e decisione
+
+**Chiudiamo la ricerca sulle varianti di ammissione con C4 + R finalista per le letture continue.** Nelle due serie senza cronologia R riduce il p95 rispetto a C4 libero in tutti e quattro i confronti. Nessun'altra variante migliora il p95 di R di almeno il 5% nei due ordini della propria serie. Il criterio originario rispetto a C4 richiede anche durata del lettore entro +5%, velocità di check almeno al 95% e veto se i tick aumentano oltre il 5% in entrambi gli ordini. La stessa griglia applicata a R è una selezione successiva. Le due serie usano kernel diversi e condividono controlli al loro interno.
+
+| Serie e trattamento | p95 ms | Massimo ms | Lettore MiB/s | RAID MiB/s | Totale ms | Tick occupati |
+|---|---:|---:|---:|---:|---:|---:|
+| Credito · C4 | 6,25 / 5,68 | 9,68 / 9,47 | 41,04 / 35,11 | 171,26 / 157,67 | 373 / 406 | 36 / 39 |
+| Credito · R | **3,48 / 2,96** | 6,72 / 8,62 | 48,72 / 50,30 | 162,71 / 160,56 | 393 / 398 | 36 / 37 |
+| Credito · 2 blocchi | 4,59 / 4,73 | 7,66 / 9,25 | 39,34 / 39,56 | 166,50 / 154,05 | 384 / 415 | 35 / 37 |
+| Adattiva · C4 | 4,09 / 4,87 | 15,21 / 9,76 | 41,57 / 41,37 | 163,98 / 164,33 | 390 / 389 | 34 / 37 |
+| Adattiva · R | **3,17 / 3,77** | 10,96 / 10,90 | 48,14 / 46,01 | 158,70 / 163,25 | 403 / 392 | 38 / 35 |
+| Adattiva · 1 poi 2 | 6,01 / 5,69 | 9,68 / 8,31 | 37,01 / 37,14 | 156,23 / 156,78 | 409 / 408 | 36 / 39 |
+| Adattiva · media mobile | 4,59 / 5,59 | 8,77 / 12,19 | 41,00 / 37,24 | 162,26 / 163,06 | 394 / 392 | 36 / 36 |
+| Adattiva · R e media mobile | 3,24 / 3,37 | 10,80 / 11,03 | 47,24 / 48,28 | 159,06 / 158,96 | 402 / 402 | 37 / 34 |
+| Adattiva · segnale DIO | 5,16 / 4,92 | 8,70 / 10,09 | 43,83 / 45,99 | 154,15 / 163,30 | 415 / 392 | 35 / 36 |
+
+La sola quota di due blocchi supera la selezione rispetto a C4 nella prima serie, ma il lettore perde banda rispetto a R. Con cronologia la quota adattiva raggiunge quattro blocchi in 101/108 decisioni da sola e 109/115 con R. Il poco tempo passato a credito ridotto limita la capacità di correggere la contesa. R più media risparmia un tick rispetto a R nei due ordini senza cronologia. La differenza è di una sola unità contabile e non si accompagna a un vantaggio stabile del p95. Con R il costo globale a dose uguale nella seconda serie è 5,94 / 5,47 ms per MiB logico RAID, rispetto a 5,32 / 5,79 di C4. Non è isolabile il costo proprio del regolatore.
+
+**Con cronologia nella serie adattiva**, il p95 fine BIO → ritorno read passa da 3,142 / 3,487 ms con C4 a 1,850 / 1,893 con R. Le consegne osservate tra zero e la successiva richiesta MD salgono da 13/110 a 58/116. Con il segnale DIO sono 46/98. I denominatori cambiano con l'esperimento. Separare le cronologie dalle prestazioni senza registrazione.
+
+### Dove si perde il vantaggio?
+
+Il carico MIX usa il vero percorso ext4 su dispositivi sintetici, con mq-deadline verificato su sdb. Ciascun flusso ha osservato il check attivo a tutte le 64 consegne. I dati sono confrontati integralmente. P95 del lettore principale in ms nei due ordini.
+
+| Domanda | C4 | R | Media mobile | R e media | Segnale DIO |
+|---|---:|---:|---:|---:|---:|
+| Intermittente | 9,59 / 10,28 | 11,34 / 12,35 | 11,50 / 8,40 | 11,46 / 11,77 | 11,08 / 11,81 |
+| Secondo lettore inverso | 6,82 / 6,64 | 5,81 / 5,47 | 6,53 / 7,24 | 5,58 / 5,58 | 5,54 / 5,49 |
+| Scrittore con fsync | 7,12 / 5,15 | 6,54 / 6,54 | 5,41 / 6,35 | 7,02 / 6,01 | 4,97 / 5,87 |
+| Lettore con slice breve | 5,76 / 4,62 | 3,11 / 3,27 | 3,81 / 5,89 | 4,42 / 3,92 | 3,98 / 4,35 |
+
+* Intermittente, con R il lettore sale da 29,32 / 31,15 a 33,80 / 33,79 MiB/s. Il p95 completo peggiora. In tutte e quattro le finestre C4 e R i quattro intervalli più lunghi includono la pausa richiesta dal programma. Togliendo a posteriori i sette intervalli con pausa, il p95 scende da 6,65 / 4,92 a 4,39 / 4,69 ms. È una sensibilità, non una sostituzione del risultato.
+* Due lettori, R più media riduce il tempo totale rispetto a R da 495 / 503 a 464 / 471 ms e il p95 del secondo lettore da 5,91 / 5,55 a 5,55 / 5,46 ms. Sul primo il p95 cambia segno fra gli ordini. Risultato circoscritto.
+* Con scrittore, la media da sola supera R sui p95 di entrambi i flussi e sul tempo totale. I tick passano da 48 / 41 a 44 / 45. La variante DIO migliora il primo lettore rispetto a R, ma il p95 dello scrittore peggiora da 10,67 / 10,23 a 10,85 / 12,22 ms.
+* Senza lettori né scrittori applicativi il check dura 285 / 325 ms con C4 e 325 / 326 con R. Sono presenti scritture di servizio del filesystem. Senza cronologia manca il conteggio delle attivazioni. Non è dimostrato un costo nullo a riposo.
+
+La [discussione EEVDF di agosto 2024](https://lkml.iu.edu/2408.2/02019.html) documenta anche l'aumento dei cambi di contesto del carico con slice lunga. In MIX il controllo richiede una slice locale al lettore e ne verifica la lettura da 700 a 250 µs. Non forza preemption in ogni punto di PREEMPT_NONE. Non si può attribuire l'effetto alla sola slice confrontando due programmi di misura diversi.
+
+### Quale limite resta prima del ferro?
+
+[Netlink](https://github.com/gregkh/linux/blob/v6.12.119/net/netlink/af_netlink.c#L1549-L1553) offre una cessione condizionata dopo consegna quando può bloccare. [JFS](https://github.com/gregkh/linux/blob/v6.12.119/fs/jfs/jfs_txnmgr.c#L2650-L2663) e [UBI](https://github.com/gregkh/linux/blob/v6.12.119/drivers/mtd/ubi/wl.c#L1389-L1400) riprovano in percorsi differenti. Il precedente non garantisce il destinatario. [yield_task_fair](https://github.com/gregkh/linux/blob/v6.12.119/kernel/sched/fair.c#L9103-L9140) può rinunciare al tempo virtuale residuo per un'entità eleggibile. Non esiste un trasferimento nominativo della quota. Nel guest R è confinata ad ACTION_CHECK RAID1 sano, due membri senza bitmap, fuori dalla sezione RCU, una sola volta per drenaggio. Il ritorno non verifica chi abbia eseguito. La configurazione H3 e6f1dd08 usa md-mod.ko e raid1.ko distinti. Prima della prova sul ferro occorre qualificare anche il componente comune MD, controllare la politica effettiva del produttore e verificare una cessione inefficace e un concorrente estraneo sempre pronto.
+
+La selezione delle alternative termina qui. Conservare C4 libero per isolare il beneficio computazionale e come possibile scelta finale. Le precedenti [prove di SMB e NFS](raid1-opt-01.md) verificano integrità con i moduli di confronto, senza dimostrare un beneficio di R. Sul Feroceon separare 96 originale, C4, C4 + R sullo stesso volume e a domanda verificata. Usare prima una lettura effettiva da storage e un secondo servizio, poi la sorgente RAM come controllo. Una richiesta servita dalla cache può non attivare il rilevatore. Misurare classe del produttore, decisioni e destinatari, tempo sul core e alle consegne, settori a pari tempo e durata a pari dose. Una perdita sistematica sul secondo servizio, stallo o regressione dei massimi impone riesame anche se migliora il p95. Nessuna promozione o accesso al banco.
+
+### Riprodurre il supplemento v8
+
+Sei avvii nuovi, due per serie. Le 28 fasi di credito e le 24 adattive alternano cronologia accesa e spenta. Le 60 miste lavorano senza cronologia. Le serie usano ordini inversi e check a dose uguale di 130.944 settori logici. Il controllo separato di scrittura con annullamento è ripetuto a fine MIX. Nessun nuovo profilo fisico.
+
+[Codice e protocollo](https://github.com/LoreXaI/Revival-OS/tree/1b2a05cc25447a76fc68fc9927ff4498ce59c9c6/tools/raid1-opt-01/guest/pacing/resume/idle) · [Campioni](evidence/raid1-opt-01/v8/samples.json) · [Confronti](evidence/raid1-opt-01/v8/summary.json) · [Manifesto](evidence/raid1-opt-01/v8/manifest.json) · [Impronte](evidence/raid1-opt-01/v8/SHA256SUMS.txt)
+
+```sh
+E=wiki/docs/testing/evidence/raid1-opt-01/v8
+(cd "$E" && sha256sum -c SHA256SUMS.txt)
+python3 -B tools/raid1-opt-01/guest/pacing/resume/idle/report.py replay "$E/samples.json" | cmp - "$E/summary.json"
+```
+
+## Riproduzione della v6
 
 Dieci nuovi avvii, 108 fasi e 6.912 intervalli verificati. Si riutilizzano a parte quattro avvii e 48 fasi GRID. I dati pubblici includono le osservazioni ridotte e l’ordine degli eventi. I confronti fra sonde attive e spente descrivono anche perturbazioni del metodo. Per ricalcolare la corrispondenza dei timestamp occorrono le console private. La ricostruzione copre callback e ingressi software, senza osservazione dei tempi fisici SATA.
 

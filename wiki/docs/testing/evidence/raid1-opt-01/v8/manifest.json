@@ -1,0 +1,110 @@
+{
+  "attachments": {
+    "samples.json": "78e3aeb57c2493baf81d04534797478090e809b7d01afa657f2017d964b287ce",
+    "summary.json": "73c8deaaa97e2bbe0acc519f697c82f09e862abc559e6d29e796ead8bd7b1190"
+  },
+  "campaign": "RAID1-OPT-01 / guest / idle v8",
+  "conditions": "Linux 6.12.119-opt01 ARM926 UP C4 D4 two synthetic members 1.0, 130944 logical sectors per check and 64 x 128 KiB per reader, RAMP v6 reused separately",
+  "limits": "Short guest series. No new physical or network load. Serial consoles private. No adoption.",
+  "reproduce": [
+    "E=wiki/docs/testing/evidence/raid1-opt-01/v8",
+    "(cd \"$E\" && sha256sum -c SHA256SUMS.txt)",
+    "python3 -B tools/raid1-opt-01/guest/pacing/resume/idle/report.py replay \"$E/samples.json\" | cmp - \"$E/summary.json\""
+  ],
+  "result": "The synchronous DIO waiter can signal progress without PID. No reproducible global superiority over R demonstrated.",
+  "sources": {
+    "base": "bd713a7db4b0812d45c65d7c623b94a74eecf2b2",
+    "code": "1b2a05cc25447a76fc68fc9927ff4498ce59c9c6",
+    "files": [
+      {
+        "binaries": {
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "phases.sh": "1bb4089a2e58e84ff5f5dd54d9a1514db758f708f955b97dd9cd912e6323aeaf",
+          "timeline": "4f21a86aa876bc8e2c03acc5e3d836a2c78cc2f78a25947978dfbacb4865a659"
+        },
+        "kernel": "3fef61a0bb2fa8a5c19968abbcd6245284ce98cc4f4acda5f68d4a576116c62a",
+        "order": "start",
+        "receipts": {
+          "console": "78f46272c1d1367505c4f6ce98f5add8858eb8a6f648ddd8892b32759affe6fe",
+          "start.json": "f5f0940872d61b3c4313ce3e30f0d43866fe7355208525361d7f8e2bcb961843"
+        },
+        "series": "credit"
+      },
+      {
+        "binaries": {
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "phases.sh": "1bb4089a2e58e84ff5f5dd54d9a1514db758f708f955b97dd9cd912e6323aeaf",
+          "timeline": "4f21a86aa876bc8e2c03acc5e3d836a2c78cc2f78a25947978dfbacb4865a659"
+        },
+        "kernel": "3fef61a0bb2fa8a5c19968abbcd6245284ce98cc4f4acda5f68d4a576116c62a",
+        "order": "return",
+        "receipts": {
+          "console": "c58494bf6168fa7ffc5b7374675a108f6d38a29a21390912f30029bf2f4c1227",
+          "start.json": "006ab17edf9df36761f52a2e10bbb8b350570333af1a931cb2d58515da0d5447"
+        },
+        "series": "credit"
+      },
+      {
+        "binaries": {
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "phases.sh": "1bb4089a2e58e84ff5f5dd54d9a1514db758f708f955b97dd9cd912e6323aeaf",
+          "timeline": "4f21a86aa876bc8e2c03acc5e3d836a2c78cc2f78a25947978dfbacb4865a659"
+        },
+        "kernel": "97e8e564d5cb29d628aca4ef6c8a9d83b13cdef0cfd1c112c419c2d71bc7965d",
+        "order": "start",
+        "receipts": {
+          "console": "c067e27e2339c844722006d46845150bf2b1f3127d1d12a12c4a33ff8e5f3078",
+          "start.json": "46def2c56214ead8e5912561abccb92f921252b6768c192912729c61913d355a"
+        },
+        "series": "adaptive"
+      },
+      {
+        "binaries": {
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "phases.sh": "1bb4089a2e58e84ff5f5dd54d9a1514db758f708f955b97dd9cd912e6323aeaf",
+          "timeline": "4f21a86aa876bc8e2c03acc5e3d836a2c78cc2f78a25947978dfbacb4865a659"
+        },
+        "kernel": "97e8e564d5cb29d628aca4ef6c8a9d83b13cdef0cfd1c112c419c2d71bc7965d",
+        "order": "return",
+        "receipts": {
+          "console": "1596ec4e30bff85a4c4d9600c7955a21457c22c423f8263c75976379d7a391d0",
+          "start.json": "20fc6b62909154b4fc5c5e39abb04934834048ba7fb1b797feff9312051e4a0d"
+        },
+        "series": "adaptive"
+      },
+      {
+        "binaries": {
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "mix": "b867849b0111abf4a0e365166bfddf1dd5d683549ca7c92f27f9b28b215f661e",
+          "phases.sh": "b067ac96144fb6d751d39719e80379d2ea1931b44ef40a8d057fcbd3cbbf7c94",
+          "timeline": "4f21a86aa876bc8e2c03acc5e3d836a2c78cc2f78a25947978dfbacb4865a659"
+        },
+        "kernel": "97e8e564d5cb29d628aca4ef6c8a9d83b13cdef0cfd1c112c419c2d71bc7965d",
+        "order": "start",
+        "receipts": {
+          "console": "94080b12fc4a29ba5628c65bcb7ce66a2134c622ce28665588aabaa2e577d3ba",
+          "start.json": "c41936f8fe7f653350c685956663a1237ee304609f00b686e43c8c5581a0d088"
+        },
+        "series": "mix"
+      },
+      {
+        "binaries": {
+          "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+          "mix": "b867849b0111abf4a0e365166bfddf1dd5d683549ca7c92f27f9b28b215f661e",
+          "phases.sh": "b067ac96144fb6d751d39719e80379d2ea1931b44ef40a8d057fcbd3cbbf7c94",
+          "timeline": "4f21a86aa876bc8e2c03acc5e3d836a2c78cc2f78a25947978dfbacb4865a659"
+        },
+        "kernel": "97e8e564d5cb29d628aca4ef6c8a9d83b13cdef0cfd1c112c419c2d71bc7965d",
+        "order": "return",
+        "receipts": {
+          "console": "87912c861e55a60ff407aba2f77e7260b2e40bb1d02047879e012141a91358e0",
+          "start.json": "8ec1b5592bd21935511b1171de3b2cd943f423b80058067c13ca4e3bb8ae4f54"
+        },
+        "series": "mix"
+      }
+    ],
+    "main": "9b23c442",
+    "v6_samples_sha256": "194d6af3562885e2b8da93c2e63f701d330618644995b7cf18a065d7c9af4c23"
+  },
+  "units": "ns event clocks, ms times unless indicated, MiB/s rates, busy ticks 10 ms, MD blocks 64 KiB, disk sectors 512 B, JOB primary interval p95 nearest rank, samples in start and return order"
+}
