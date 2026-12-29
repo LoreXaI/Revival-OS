@@ -27,7 +27,7 @@ def collect(root,panels=PANELS):
             result.append(dict(name=path.name,hashes=hashes,meta=meta,points=lines))
     return result
 
-def one(lines,request):
+def one(lines,request,*,diagnostic=False):
     def get(label):
         check(bool(lines) and lines[0][0]==label,label)
         return lines.pop(0)[1:]
@@ -46,6 +46,9 @@ def one(lines,request):
     check(len(b)==len(c)==17 and min(cpu+b[:8]+c[:8])>=0,"counters")
     start,u,p0,v,begin,last,x,p1,y,stop,live,polls=nums("SPAN")
     n={"solo":0,"short":64,"spread":64,"long":1024,"late":1024}[job]
+    if diagnostic:
+        check(job in ("long","late"),"diagnostic job")
+        n=256
     check(t0<=start<=u<=v<=begin<=last<=x<=y<=stop<=t1 and stop>start,"time")
     check(live in (0,1) and 0<=polls<=12000,"state")
     check((begin-start>=125000000) if job=="late" else True,"phase")
