@@ -1,0 +1,47 @@
+{
+  "manifest_sha256": "cafe25ba3aa86e2b6f15a8a7296dae464756e16452e2fbb5a8003d9e647733ff",
+  "admission_sha256": "2548c73fbd888ef0badeabd21557f5c8f27da5aacf65341b4682d55ba5b1de7c",
+  "elf_sha256": "f22480ee478244cb67b45268f9fe83c9a25f89d811da9e45a09e3324c82cade7",
+  "pins_sha256": "33049b7dfeff147dfad794ed1b5f166cf02cdd655dbe657271cab430ca00ecd6",
+  "drivers": [
+    [
+      "cesa_driver",
+      "mv-cbc-aes",
+      "cbc(aes)",
+      "skcipher",
+      "marvell_cesa",
+      "passed"
+    ],
+    [
+      "cesa_driver",
+      "mv-ecb-aes",
+      "ecb(aes)",
+      "skcipher",
+      "marvell_cesa",
+      "passed"
+    ]
+  ],
+  "nfs_max_block_size_B": 65536,
+  "ram": {
+    "irq38": [
+      0,
+      0
+    ],
+    "stdout_sha256": "6794beac56d9715bba299bb3a990bd93778cb862ce76e596b17c78396c967af1",
+    "stream_sha256": "35c9d2bd7744fd8d0a040e5a89e103932d03c254199e2f9a0a758e15b71e2d46",
+    "services_and_io_unchanged": true,
+    "scope_absent": true,
+    "rc": 0
+  },
+  "tx": {
+    "irq38": [
+      0,
+      7056
+    ],
+    "stdout_sha256": "99aae8102ab78791ccb0edabaad904ac69dcc814a80e5282e895ad6b63c2e9af",
+    "stream_sha256": "21e5a5cba24e39d62c26fba960c8c8da307c81e30420e01d7ec17b966c72faf2",
+    "services_and_io_unchanged": true,
+    "scope_absent": true,
+    "rc": 0
+  }
+}
