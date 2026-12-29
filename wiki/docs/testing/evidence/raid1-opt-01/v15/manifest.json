@@ -1,0 +1,84 @@
+{
+  "attachments": {
+    "LDMIA-io.json": "6186846d67ec031ef5710bd31550f58b686d44b21d8c02465134f4a3d7aa6b5d",
+    "LDMIA.json": "8f5418894cca85afc9724abf304e89a98d2341289a06be2a7b29ad5ed16744ed",
+    "profiles.json": "52fa64aad6123c942b11db86dbd48e41f62d6088acfc25da33931ca4f0370cea",
+    "regions.json": "1a5bcb2ee7bb57650ee28d245ba0635f05410881469c6443e1f97ce1eac72bcb"
+  },
+  "conditions": "TS-419P+ Linux 6.12.119 H3 e6f1dd08, isolated healthy two-member RAID1 checks. Separate simulated 4 and 31 slots, SIM-08, native and capped.",
+  "limits": "Private LDMIA_ARCHIVE for extraction only. Use separate SIM_CHECKOUT at pinned commit. Descriptive single-order physical profiles, then conditional model. No matched-rate measurement or selection.",
+  "reproduce": [
+    "cd tools/raid1-opt-01",
+    "e=../../wiki/docs/testing/evidence/raid1-opt-01",
+    "(cd \"$e/v15\" && sha256sum -c SHA256SUMS.txt)",
+    "export RAID1_SIM=\"$SIM_CHECKOUT/tools/kirkwood-sim\"",
+    "python3 -B -m unittest discover",
+    "python3 -B regions.py \"$e/v13/REF-io.json\" \"$e/v13/C4-io.json\" \"$e/v15/LDMIA-io.json\" | cmp - \"$e/v15/regions.json\"",
+    "tmp=$(mktemp -d)",
+    "cp \"$e/v13/REF.json\" \"$e/v13/C4.json\" \"$e/v15/LDMIA.json\" \"$tmp/\"",
+    "python3 -B profiles.py --profiles \"$tmp\" | cmp - \"$e/v15/profiles.json\"",
+    "python3 -B solo.py \"$LDMIA_ARCHIVE\" 8048c31f4091a14adcd0d1094ef541bb005a53dcaa816ead4c85338c3d74216d LDMIA | cmp - \"$e/v15/LDMIA.json\"",
+    "python3 -B aggregation.py --extract \"$LDMIA_ARCHIVE\" 8048c31f4091a14adcd0d1094ef541bb005a53dcaa816ead4c85338c3d74216d LDMIA | cmp - \"$e/v15/LDMIA-io.json\""
+  ],
+  "sources": {
+    "code": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+    "files": [
+      {
+        "commit": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+        "path": "tools/raid1-opt-01/solo.py",
+        "sha256": "d081e3330e69fe2b3c0ef1a5a47cb4f2c800347f87b5ab8433835da7b51ea53d"
+      },
+      {
+        "commit": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+        "path": "tools/raid1-opt-01/aggregation.py",
+        "sha256": "58bdabadd75a7d246a2390286be99527963953c9debcc7d3e36b2e57d8b36f3a"
+      },
+      {
+        "commit": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+        "path": "tools/raid1-opt-01/regions.py",
+        "sha256": "1e26d03709fa861b6d1da165b05d8a7458d2c2a9e8f02cc536b113312f7c24d3"
+      },
+      {
+        "commit": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+        "path": "tools/raid1-opt-01/profiles.py",
+        "sha256": "cfcef17f0d514c0fa8a192822ed0ad546c43e5e3a5902e14681bacbf991c404d"
+      },
+      {
+        "commit": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+        "path": "tools/raid1-opt-01/test_profiles.py",
+        "sha256": "2eff7d7ee6465d0567f65bb98c7e63eac01fb2e75fa538a508fb0f948653a02d"
+      },
+      {
+        "commit": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+        "path": "tools/raid1-opt-01/test_aggregation.py",
+        "sha256": "2f1c141aea192b3d6033973abdfcdcea413261aac3f35e2e20b8ebc1f500f6cb"
+      },
+      {
+        "commit": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+        "path": "tools/raid1-opt-01/custody.py",
+        "sha256": "23f809ca8d869649df6493d9e1051b0addcc6e8890d94da1280df8a43d8dd688"
+      },
+      {
+        "commit": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+        "path": "tools/raid1-opt-01/mixed.py",
+        "sha256": "bdbad75e5c85d86946d436b514af35a4e6d583711292bcd2eaeaa4028a461d5a"
+      },
+      {
+        "commit": "993079e5d1fe0b1544a6859945e448a2aa04823f",
+        "path": "tools/raid1-opt-01/PLAN.md",
+        "sha256": "f2b6d2bfe0ee41b5b305ab2f65b485cbaf7821d2dd1073d86c45b81bd99e7563"
+      }
+    ],
+    "inputs": {
+      "LDMIA": "8048c31f4091a14adcd0d1094ef541bb005a53dcaa816ead4c85338c3d74216d",
+      "sim08_commit": "295f13f24b0ab5d30ae929c0906ff4b455eb888c",
+      "v13/C4-io.json": "364051ac27ba7efed382f32d9f45a2fe0de0274a79bc3eceb33b1fae1d26a8a6",
+      "v13/C4.json": "a3c037fac8bdb9e76d4fbf77ce9e9127d01538d4f49791e4874805aaa6ed4254",
+      "v13/REF-io.json": "8d0ac6977ea84bdde97a6c2c471abfef933b53fc2c844910892178d89a79495b",
+      "v13/REF.json": "01b7efd24afdbcd7363f7c00a70a148eb348d9e0a3398d47a8b101876e584c2c"
+    }
+  },
+  "topic": "raid1-opt-01",
+  "units": "512 B per sector, counters as captured, uptime s, custody ms, CPU ticks at 100 Hz, temperatures Celsius",
+  "version": "v15"
+}

@@ -1,0 +1,2586 @@
+{
+  "adoption": false,
+  "assumptions": [
+    "Measured isolated rate floored to KiB/s as effective service, not device speed.",
+    "CPU is global busy including unrelated work. Fixed rates assume constant cost.",
+    "No additional CPU stage. Timing from ideal service, not measured IRQ or DMA.",
+    "Null cap means 200000 KiB/s. 100ms is smooth (fine denominator and 10 ticks).",
+    "Slots 4 and 31 bound the model queue. Neither models the contention test of patch 0009.",
+    "DRBD fixed and dynamic vs open, 128 MiB, equal members. Pacing uses 8191 blocks.",
+    "Four 64 KiB slots per 10 ms bound paced DRBD issue to 25 MiB/s at steady state.",
+    "No SMB latency, write contention, measured wake cost, causal fit or promotion."
+  ],
+  "depth_scenario": 4,
+  "missing": [],
+  "physical_fit": false,
+  "profiles": {
+    "C4": {
+      "comparison": {
+        "cost_only_ceiling_MiB_s": 70.37806608554632,
+        "cpu_saving_pct": 48.87063374425858,
+        "fixed_rate_sensitivity": [
+          {
+            "global_core_points_saved": 10.865012228924973,
+            "rate_MiB_s": 8,
+            "within_both_observed_rates": true
+          },
+          {
+            "global_core_points_saved": 21.730024457849947,
+            "rate_MiB_s": 16,
+            "within_both_observed_rates": true
+          },
+          {
+            "global_core_points_saved": 32.59503668677492,
+            "rate_MiB_s": 24,
+            "within_both_observed_rates": true
+          },
+          {
+            "global_core_points_saved": 43.46004891569989,
+            "rate_MiB_s": 32,
+            "within_both_observed_rates": true
+          }
+        ],
+        "rate_gain_pct": 95.22742608137045
+      },
+      "half_comparisons": [
+        {
+          "cost_only_ceiling_MiB_s": 72.01229343006852,
+          "cpu_saving_pct": 48.62858105205593,
+          "fixed_rate_sensitivity": [
+            {
+              "global_core_points_saved": 10.516067866336249,
+              "rate_MiB_s": 8,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 21.032135732672497,
+              "rate_MiB_s": 16,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 31.548203599008747,
+              "rate_MiB_s": 24,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 42.064271465344994,
+              "rate_MiB_s": 32,
+              "within_both_observed_rates": true
+            }
+          ],
+          "rate_gain_pct": 94.58234161809229
+        },
+        {
+          "cost_only_ceiling_MiB_s": 68.7245106035889,
+          "cpu_saving_pct": 49.112344895712845,
+          "fixed_rate_sensitivity": [
+            {
+              "global_core_points_saved": 11.234572786189645,
+              "rate_MiB_s": 8,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 22.46914557237929,
+              "rate_MiB_s": 16,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 33.703718358568935,
+              "rate_MiB_s": 24,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 44.93829114475858,
+              "rate_MiB_s": 32,
+              "within_both_observed_rates": true
+            }
+          ],
+          "rate_gain_pct": 95.87455022620934
+        }
+      ],
+      "halves": [
+        {
+          "busy_pct": 99.8792270531401,
+          "cpu_ms_MiB": 13.8865178758833,
+          "dose_MiB": 1786.625,
+          "progress_KiB": [
+            3273024,
+            5102528
+          ],
+          "rate_MiB_s": 71.98327961321533,
+          "reads_MiB": 8.313440145525782,
+          "span_s": 24.819999999999936,
+          "storage_irq_MiB": 8.249632687329463
+        },
+        {
+          "busy_pct": 99.63429500203169,
+          "cpu_ms_MiB": 14.550849343520511,
+          "dose_MiB": 1685.125,
+          "progress_KiB": [
+            5102528,
+            6828096
+          ],
+          "rate_MiB_s": 68.4731816334826,
+          "reads_MiB": 7.86173132556932,
+          "span_s": 24.6099999999999,
+          "storage_irq_MiB": 7.788739707736815
+        }
+      ],
+      "parent_sha256": "c5f6fc6ce69a0c80132a5843cca778d697c174e18757f33aafee44df8698b006",
+      "profile_sha256": "a3c037fac8bdb9e76d4fbf77ce9e9127d01538d4f49791e4874805aaa6ed4254",
+      "sensitivity": [
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": 8,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 1152,
+              "done10_KiB": 768,
+              "done20_KiB": 1152,
+              "dose_KiB": 524224,
+              "end_us": 64076230,
+              "rate_MiB_s": 7.9895,
+              "waits": 577
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 1280,
+              "done10_KiB": 640,
+              "done20_KiB": 640,
+              "dose_KiB": 524224,
+              "end_us": 63982670,
+              "rate_MiB_s": 8.0012,
+              "waits": 819
+            },
+            "drbd": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000890,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99956
+            },
+            "drbd_dynamic": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000890,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99956
+            },
+            "drbd_open_control": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000890,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99956
+            },
+            "native": {
+              "consecutive_waits_same_issued": 48,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 63635910,
+              "rate_MiB_s": 8.0448,
+              "waits": 111
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": 16,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 2304,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 31985810,
+              "rate_MiB_s": 16.0051,
+              "waits": 246
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 2304,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 31986230,
+              "rate_MiB_s": 16.0049,
+              "waits": 329
+            },
+            "drbd": {
+              "activations": 803,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 1,
+              "end_us": 8020890,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.95833
+            },
+            "drbd_dynamic": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8000890,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.99822
+            },
+            "drbd_open_control": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8000890,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.99822
+            },
+            "native": {
+              "consecutive_waits_same_issued": 17,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 31523390,
+              "rate_MiB_s": 16.2399,
+              "waits": 48
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": 24,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 21412670,
+              "rate_MiB_s": 23.9082,
+              "waits": 143
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3072,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 21270050,
+              "rate_MiB_s": 24.0685,
+              "waits": 177
+            },
+            "drbd": {
+              "activations": 538,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 3,
+              "end_us": 5370890,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.83218
+            },
+            "drbd_dynamic": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5332670,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 24.00299
+            },
+            "drbd_open_control": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5331780,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 24.00699
+            },
+            "native": {
+              "consecutive_waits_same_issued": 7,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 21329470,
+              "rate_MiB_s": 24.0014,
+              "waits": 28
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": 32,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 6400,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 15997430,
+              "rate_MiB_s": 32.0012,
+              "waits": 88
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 4992,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 15999790,
+              "rate_MiB_s": 31.9965,
+              "waits": 107
+            },
+            "drbd": {
+              "activations": 519,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 5,
+              "end_us": 5180890,
+              "expired_sectors": 41984,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 24.70618
+            },
+            "drbd_dynamic": {
+              "activations": 514,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 1,
+              "end_us": 5131780,
+              "expired_sectors": 71552,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 24.94261
+            },
+            "drbd_open_control": {
+              "activations": 512,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5113560,
+              "expired_sectors": 72960,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 25.03148
+            },
+            "native": {
+              "consecutive_waits_same_issued": 2,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 15873010,
+              "rate_MiB_s": 32.2521,
+              "waits": 17
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": null,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 7289990,
+              "rate_MiB_s": 70.2247,
+              "waits": 0
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 7289990,
+              "rate_MiB_s": 70.2247,
+              "waits": 0
+            },
+            "drbd": {
+              "activations": 632,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 120,
+              "end_us": 6313560,
+              "expired_sectors": 964736,
+              "feedback_samples": 64,
+              "full_checks": 0,
+              "rate_MiB_s": 20.27382
+            },
+            "drbd_dynamic": {
+              "activations": 632,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 120,
+              "end_us": 6313560,
+              "expired_sectors": 1001984,
+              "feedback_samples": 64,
+              "full_checks": 0,
+              "rate_MiB_s": 20.27382
+            },
+            "drbd_open_control": {
+              "activations": 512,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5113560,
+              "expired_sectors": 1778816,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 25.03148
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 7289990,
+              "rate_MiB_s": 70.2247,
+              "waits": 0
+            }
+          }
+        }
+      ],
+      "slot31_control": [
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": 8,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 381,
+              "done100_KiB": 2944,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 63884450,
+              "rate_MiB_s": 8.0135,
+              "waits": 575
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 1280,
+              "done10_KiB": 640,
+              "done20_KiB": 640,
+              "dose_KiB": 524224,
+              "end_us": 63982670,
+              "rate_MiB_s": 8.0012,
+              "waits": 819
+            },
+            "drbd": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000890,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99956
+            },
+            "drbd_dynamic": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000890,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99956
+            },
+            "drbd_open_control": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000890,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99956
+            },
+            "native": {
+              "consecutive_waits_same_issued": 50,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 63056070,
+              "rate_MiB_s": 8.1188,
+              "waits": 113
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": 16,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 128,
+              "done100_KiB": 3968,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 31948270,
+              "rate_MiB_s": 16.024,
+              "waits": 265
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 2816,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 31971570,
+              "rate_MiB_s": 16.0123,
+              "waits": 358
+            },
+            "drbd": {
+              "activations": 803,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 1,
+              "end_us": 8020890,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.95833
+            },
+            "drbd_dynamic": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8000890,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.99822
+            },
+            "drbd_open_control": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8000890,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.99822
+            },
+            "native": {
+              "consecutive_waits_same_issued": 18,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 31558470,
+              "rate_MiB_s": 16.2219,
+              "waits": 49
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": 24,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 5248,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 21310470,
+              "rate_MiB_s": 24.0228,
+              "waits": 187
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3072,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 21295810,
+              "rate_MiB_s": 24.0394,
+              "waits": 235
+            },
+            "drbd": {
+              "activations": 538,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 3,
+              "end_us": 5370890,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.83218
+            },
+            "drbd_dynamic": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5332670,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 24.00299
+            },
+            "drbd_open_control": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5331780,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 24.00699
+            },
+            "native": {
+              "consecutive_waits_same_issued": 8,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 21564550,
+              "rate_MiB_s": 23.7398,
+              "waits": 29
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": 32,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 15999370,
+              "rate_MiB_s": 31.9974,
+              "waits": 112
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3328,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 15999790,
+              "rate_MiB_s": 31.9965,
+              "waits": 160
+            },
+            "drbd": {
+              "activations": 405,
+              "done100_KiB": 3328,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 4,
+              "end_us": 4044450,
+              "expired_sectors": 0,
+              "feedback_samples": 41,
+              "full_checks": 0,
+              "rate_MiB_s": 31.64831
+            },
+            "drbd_dynamic": {
+              "activations": 401,
+              "done100_KiB": 3328,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 4001780,
+              "expired_sectors": 0,
+              "feedback_samples": 41,
+              "full_checks": 0,
+              "rate_MiB_s": 31.98577
+            },
+            "drbd_open_control": {
+              "activations": 401,
+              "done100_KiB": 3328,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 4000890,
+              "expired_sectors": 0,
+              "feedback_samples": 41,
+              "full_checks": 0,
+              "rate_MiB_s": 31.99288
+            },
+            "native": {
+              "consecutive_waits_same_issued": 2,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 15873010,
+              "rate_MiB_s": 32.2521,
+              "waits": 17
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 70.2353515625,
+          "limit_MiB_s": null,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 7289990,
+              "rate_MiB_s": 70.2247,
+              "waits": 0
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 7289990,
+              "rate_MiB_s": 70.2247,
+              "waits": 0
+            },
+            "drbd": {
+              "activations": 202,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "dose_KiB": 131072,
+              "empty": 34,
+              "end_us": 2034820,
+              "expired_sectors": 60672,
+              "feedback_samples": 21,
+              "full_checks": 0,
+              "rate_MiB_s": 62.90483
+            },
+            "drbd_dynamic": {
+              "activations": 193,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "dose_KiB": 131072,
+              "empty": 16,
+              "end_us": 1943010,
+              "expired_sectors": 126080,
+              "feedback_samples": 20,
+              "full_checks": 0,
+              "rate_MiB_s": 65.87717
+            },
+            "drbd_open_control": {
+              "activations": 181,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 1822720,
+              "expired_sectors": 458624,
+              "feedback_samples": 19,
+              "full_checks": 0,
+              "rate_MiB_s": 70.22472
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 7232,
+              "done10_KiB": 768,
+              "done20_KiB": 1472,
+              "dose_KiB": 524224,
+              "end_us": 7289990,
+              "rate_MiB_s": 70.2247,
+              "waits": 0
+            }
+          }
+        }
+      ],
+      "total": {
+        "busy_pct": 99.75733063700707,
+        "cpu_ms_MiB": 14.208972420249154,
+        "dose_MiB": 3471.75,
+        "progress_KiB": [
+          3273024,
+          6828096
+        ],
+        "rate_MiB_s": 70.23568682986064,
+        "reads_MiB": 8.094188809678116,
+        "span_s": 49.429999999999836,
+        "storage_irq_MiB": 8.025923525599481
+      },
+      "volume_KiB": 1951945556
+    },
+    "LDMIA": {
+      "comparison": {
+        "cost_only_ceiling_MiB_s": 78.32193515704154,
+        "cpu_saving_pct": 54.05647332329533,
+        "fixed_rate_sensitivity": [
+          {
+            "global_core_points_saved": 12.017937945794703,
+            "rate_MiB_s": 8,
+            "within_both_observed_rates": true
+          },
+          {
+            "global_core_points_saved": 24.035875891589406,
+            "rate_MiB_s": 16,
+            "within_both_observed_rates": true
+          },
+          {
+            "global_core_points_saved": 36.05381383738411,
+            "rate_MiB_s": 24,
+            "within_both_observed_rates": true
+          },
+          {
+            "global_core_points_saved": 48.07175178317881,
+            "rate_MiB_s": 32,
+            "within_both_observed_rates": true
+          }
+        ],
+        "rate_gain_pct": 116.91282633050486
+      },
+      "half_comparisons": [
+        {
+          "cost_only_ceiling_MiB_s": 80.17302980808493,
+          "cpu_saving_pct": 53.857628880263775,
+          "fixed_rate_sensitivity": [
+            {
+              "global_core_points_saved": 11.646864213835823,
+              "rate_MiB_s": 8,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 23.293728427671645,
+              "rate_MiB_s": 16,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 34.940592641507465,
+              "rate_MiB_s": 24,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 46.58745685534329,
+              "rate_MiB_s": 32,
+              "within_both_observed_rates": true
+            }
+          ],
+          "rate_gain_pct": 115.75147334780529
+        },
+        {
+          "cost_only_ceiling_MiB_s": 76.49839098954143,
+          "cpu_saving_pct": 54.28362417080792,
+          "fixed_rate_sensitivity": [
+            {
+              "global_core_points_saved": 12.417515965488766,
+              "rate_MiB_s": 8,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 24.835031930977532,
+              "rate_MiB_s": 16,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 37.2525478964663,
+              "rate_MiB_s": 24,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 49.670063861955065,
+              "rate_MiB_s": 32,
+              "within_both_observed_rates": true
+            }
+          ],
+          "rate_gain_pct": 118.21703505444066
+        }
+      ],
+      "halves": [
+        {
+          "busy_pct": 99.59333062220415,
+          "cpu_ms_MiB": 12.473022441508833,
+          "dose_MiB": 1963.4375,
+          "progress_KiB": [
+            3231168,
+            5241728
+          ],
+          "rate_MiB_s": 79.81453252032513,
+          "reads_MiB": 8.445901639344262,
+          "span_s": 24.600000000000023,
+          "storage_irq_MiB": 8.352697755849116
+        },
+        {
+          "busy_pct": 99.71921379863618,
+          "cpu_ms_MiB": 13.07217036939661,
+          "dose_MiB": 1901.75,
+          "progress_KiB": [
+            5241728,
+            7189120
+          ],
+          "rate_MiB_s": 76.28359406337727,
+          "reads_MiB": 7.827527277507559,
+          "span_s": 24.930000000000064,
+          "storage_irq_MiB": 7.742868410674379
+        }
+      ],
+      "parent_sha256": "8048c31f4091a14adcd0d1094ef541bb005a53dcaa816ead4c85338c3d74216d",
+      "profile_sha256": "8f5418894cca85afc9724abf304e89a98d2341289a06be2a7b29ad5ed16744ed",
+      "sensitivity": [
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": 8,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 1152,
+              "done10_KiB": 832,
+              "done20_KiB": 1152,
+              "dose_KiB": 524224,
+              "end_us": 64047209,
+              "rate_MiB_s": 7.9931,
+              "waits": 582
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 1280,
+              "done10_KiB": 640,
+              "done20_KiB": 640,
+              "dose_KiB": 524224,
+              "end_us": 63982403,
+              "rate_MiB_s": 8.0012,
+              "waits": 819
+            },
+            "drbd": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000801,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.9996
+            },
+            "drbd_dynamic": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000801,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.9996
+            },
+            "drbd_open_control": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000801,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.9996
+            },
+            "native": {
+              "consecutive_waits_same_issued": 50,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 63515319,
+              "rate_MiB_s": 8.0601,
+              "waits": 113
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": 16,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 2304,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 31983229,
+              "rate_MiB_s": 16.0064,
+              "waits": 246
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 2368,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 31985607,
+              "rate_MiB_s": 16.0052,
+              "waits": 329
+            },
+            "drbd": {
+              "activations": 803,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 1,
+              "end_us": 8020801,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.95851
+            },
+            "drbd_dynamic": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8000801,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.9984
+            },
+            "drbd_open_control": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8000801,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.9984
+            },
+            "native": {
+              "consecutive_waits_same_issued": 18,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 31391051,
+              "rate_MiB_s": 16.3084,
+              "waits": 49
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": 24,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3840,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 21405607,
+              "rate_MiB_s": 23.916,
+              "waits": 143
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3072,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 21266045,
+              "rate_MiB_s": 24.073,
+              "waits": 177
+            },
+            "drbd": {
+              "activations": 538,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 3,
+              "end_us": 5370801,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.83257
+            },
+            "drbd_dynamic": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5332403,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 24.00419
+            },
+            "drbd_open_control": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5331602,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 24.00779
+            },
+            "native": {
+              "consecutive_waits_same_issued": 8,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 21188523,
+              "rate_MiB_s": 24.1611,
+              "waits": 29
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": 32,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 5760,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 15989687,
+              "rate_MiB_s": 32.0167,
+              "waits": 94
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 4608,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 15969637,
+              "rate_MiB_s": 32.0569,
+              "waits": 117
+            },
+            "drbd": {
+              "activations": 519,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 5,
+              "end_us": 5180801,
+              "expired_sectors": 41984,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 24.7066
+            },
+            "drbd_dynamic": {
+              "activations": 514,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 1,
+              "end_us": 5131602,
+              "expired_sectors": 71552,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 24.94348
+            },
+            "drbd_open_control": {
+              "activations": 512,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5113204,
+              "expired_sectors": 72960,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 25.03323
+            },
+            "native": {
+              "consecutive_waits_same_issued": 3,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 15597709,
+              "rate_MiB_s": 32.8213,
+              "waits": 18
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": null,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 6560991,
+              "rate_MiB_s": 78.0275,
+              "waits": 0
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 6560991,
+              "rate_MiB_s": 78.0275,
+              "waits": 0
+            },
+            "drbd": {
+              "activations": 632,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 120,
+              "end_us": 6313204,
+              "expired_sectors": 964736,
+              "feedback_samples": 64,
+              "full_checks": 0,
+              "rate_MiB_s": 20.27497
+            },
+            "drbd_dynamic": {
+              "activations": 632,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 120,
+              "end_us": 6313204,
+              "expired_sectors": 1001984,
+              "feedback_samples": 64,
+              "full_checks": 0,
+              "rate_MiB_s": 20.27497
+            },
+            "drbd_open_control": {
+              "activations": 512,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5113204,
+              "expired_sectors": 1778816,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 25.03323
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 6560991,
+              "rate_MiB_s": 78.0275,
+              "waits": 0
+            }
+          }
+        }
+      ],
+      "slot31_control": [
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": 8,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 381,
+              "done100_KiB": 2816,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 63884005,
+              "rate_MiB_s": 8.0135,
+              "waits": 575
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 1280,
+              "done10_KiB": 640,
+              "done20_KiB": 640,
+              "dose_KiB": 524224,
+              "end_us": 63982403,
+              "rate_MiB_s": 8.0012,
+              "waits": 819
+            },
+            "drbd": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000801,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.9996
+            },
+            "drbd_dynamic": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000801,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.9996
+            },
+            "drbd_open_control": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16000801,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.9996
+            },
+            "native": {
+              "consecutive_waits_same_issued": 54,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 63050463,
+              "rate_MiB_s": 8.1195,
+              "waits": 114
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": 16,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 128,
+              "done100_KiB": 4096,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 32032015,
+              "rate_MiB_s": 15.9821,
+              "waits": 266
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 2816,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 31970413,
+              "rate_MiB_s": 16.0129,
+              "waits": 358
+            },
+            "drbd": {
+              "activations": 803,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 1,
+              "end_us": 8020801,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.95851
+            },
+            "drbd_dynamic": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8000801,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.9984
+            },
+            "drbd_open_control": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8000801,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.9984
+            },
+            "native": {
+              "consecutive_waits_same_issued": 19,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 31428623,
+              "rate_MiB_s": 16.2889,
+              "waits": 50
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": 24,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 4736,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 21308423,
+              "rate_MiB_s": 24.0251,
+              "waits": 187
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3136,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 21293229,
+              "rate_MiB_s": 24.0423,
+              "waits": 235
+            },
+            "drbd": {
+              "activations": 538,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 3,
+              "end_us": 5370801,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.83257
+            },
+            "drbd_dynamic": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5332403,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 24.00419
+            },
+            "drbd_open_control": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5331602,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 24.00779
+            },
+            "native": {
+              "consecutive_waits_same_issued": 9,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 21376095,
+              "rate_MiB_s": 23.9491,
+              "waits": 30
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": 32,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 6528,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 15974055,
+              "rate_MiB_s": 32.0481,
+              "waits": 120
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3328,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 15998811,
+              "rate_MiB_s": 31.9985,
+              "waits": 160
+            },
+            "drbd": {
+              "activations": 405,
+              "done100_KiB": 3328,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 4,
+              "end_us": 4044005,
+              "expired_sectors": 0,
+              "feedback_samples": 41,
+              "full_checks": 0,
+              "rate_MiB_s": 31.65179
+            },
+            "drbd_dynamic": {
+              "activations": 401,
+              "done100_KiB": 3328,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 4001602,
+              "expired_sectors": 0,
+              "feedback_samples": 41,
+              "full_checks": 0,
+              "rate_MiB_s": 31.98719
+            },
+            "drbd_open_control": {
+              "activations": 401,
+              "done100_KiB": 3328,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 4000801,
+              "expired_sectors": 0,
+              "feedback_samples": 41,
+              "full_checks": 0,
+              "rate_MiB_s": 31.99359
+            },
+            "native": {
+              "consecutive_waits_same_issued": 3,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 15597709,
+              "rate_MiB_s": 32.8213,
+              "waits": 18
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 78.037109375,
+          "limit_MiB_s": null,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 6560991,
+              "rate_MiB_s": 78.0275,
+              "waits": 0
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 6560991,
+              "rate_MiB_s": 78.0275,
+              "waits": 0
+            },
+            "drbd": {
+              "activations": 193,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "dose_KiB": 131072,
+              "empty": 40,
+              "end_us": 1935869,
+              "expired_sectors": 59392,
+              "feedback_samples": 20,
+              "full_checks": 0,
+              "rate_MiB_s": 66.12018
+            },
+            "drbd_dynamic": {
+              "activations": 173,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "dose_KiB": 131072,
+              "empty": 12,
+              "end_us": 1739823,
+              "expired_sectors": 125312,
+              "feedback_samples": 18,
+              "full_checks": 0,
+              "rate_MiB_s": 73.5707
+            },
+            "drbd_open_control": {
+              "activations": 163,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 1640448,
+              "expired_sectors": 381952,
+              "feedback_samples": 17,
+              "full_checks": 0,
+              "rate_MiB_s": 78.02747
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 8000,
+              "done10_KiB": 832,
+              "done20_KiB": 1600,
+              "dose_KiB": 524224,
+              "end_us": 6560991,
+              "rate_MiB_s": 78.0275,
+              "waits": 0
+            }
+          }
+        }
+      ],
+      "total": {
+        "busy_pct": 99.65670436187399,
+        "cpu_ms_MiB": 12.767815274161991,
+        "dose_MiB": 3865.1875,
+        "progress_KiB": [
+          3231168,
+          7189120
+        ],
+        "rate_MiB_s": 78.03730062588316,
+        "reads_MiB": 8.14164901443979,
+        "span_s": 49.530000000000086,
+        "storage_irq_MiB": 8.05264945102922
+      },
+      "volume_KiB": 1951945556
+    },
+    "REF": {
+      "comparison": {
+        "cost_only_ceiling_MiB_s": 35.98385917258671,
+        "cpu_saving_pct": 0.0,
+        "fixed_rate_sensitivity": [
+          {
+            "global_core_points_saved": 0.0,
+            "rate_MiB_s": 8,
+            "within_both_observed_rates": true
+          },
+          {
+            "global_core_points_saved": 0.0,
+            "rate_MiB_s": 16,
+            "within_both_observed_rates": true
+          },
+          {
+            "global_core_points_saved": 0.0,
+            "rate_MiB_s": 24,
+            "within_both_observed_rates": true
+          },
+          {
+            "global_core_points_saved": 0.0,
+            "rate_MiB_s": 32,
+            "within_both_observed_rates": true
+          }
+        ],
+        "rate_gain_pct": 0.0
+      },
+      "half_comparisons": [
+        {
+          "cost_only_ceiling_MiB_s": 36.9937369519833,
+          "cpu_saving_pct": 0.0,
+          "fixed_rate_sensitivity": [
+            {
+              "global_core_points_saved": 0.0,
+              "rate_MiB_s": 8,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 0.0,
+              "rate_MiB_s": 16,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 0.0,
+              "rate_MiB_s": 24,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 0.0,
+              "rate_MiB_s": 32,
+              "within_both_observed_rates": true
+            }
+          ],
+          "rate_gain_pct": 0.0
+        },
+        {
+          "cost_only_ceiling_MiB_s": 34.97229192806357,
+          "cpu_saving_pct": 0.0,
+          "fixed_rate_sensitivity": [
+            {
+              "global_core_points_saved": 0.0,
+              "rate_MiB_s": 8,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 0.0,
+              "rate_MiB_s": 16,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 0.0,
+              "rate_MiB_s": 24,
+              "within_both_observed_rates": true
+            },
+            {
+              "global_core_points_saved": 0.0,
+              "rate_MiB_s": 32,
+              "within_both_observed_rates": true
+            }
+          ],
+          "rate_gain_pct": 0.0
+        }
+      ],
+      "halves": [
+        {
+          "busy_pct": 100.0,
+          "cpu_ms_MiB": 27.03160270880361,
+          "dose_MiB": 886.0,
+          "progress_KiB": [
+            1568320,
+            2475584
+          ],
+          "rate_MiB_s": 36.99373695198779,
+          "reads_MiB": 17.121896162528216,
+          "span_s": 23.94999999999709,
+          "storage_irq_MiB": 17.113995485327315
+        },
+        {
+          "busy_pct": 100.0,
+          "cpu_ms_MiB": 28.594065326257567,
+          "dose_MiB": 836.1875,
+          "progress_KiB": [
+            2475584,
+            3331840
+          ],
+          "rate_MiB_s": 34.957671404684824,
+          "reads_MiB": 16.546528141116674,
+          "span_s": 23.919999999998254,
+          "storage_irq_MiB": 16.545332237087973
+        }
+      ],
+      "parent_sha256": "64b4d4ee0208acbb3140aecacf90b36c80b67763c2b0fc75573862974b0dd871",
+      "profile_sha256": "01b7efd24afdbcd7363f7c00a70a148eb348d9e0a3398d47a8b101876e584c2c",
+      "sensitivity": [
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": 8,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 1280,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 64025642,
+              "rate_MiB_s": 7.9958,
+              "waits": 512
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 1408,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 63985214,
+              "rate_MiB_s": 8.0009,
+              "waits": 704
+            },
+            "drbd": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16001738,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99913
+            },
+            "drbd_dynamic": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16001738,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99913
+            },
+            "drbd_open_control": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16001738,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99913
+            },
+            "native": {
+              "consecutive_waits_same_issued": 37,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 63456822,
+              "rate_MiB_s": 8.0675,
+              "waits": 98
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": 16,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3200,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 31994306,
+              "rate_MiB_s": 16.0009,
+              "waits": 188
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 2304,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 31953450,
+              "rate_MiB_s": 16.0214,
+              "waits": 255
+            },
+            "drbd": {
+              "activations": 803,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 1,
+              "end_us": 8021738,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.95664
+            },
+            "drbd_dynamic": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8001738,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.99652
+            },
+            "drbd_open_control": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8001738,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.99652
+            },
+            "native": {
+              "consecutive_waits_same_issued": 4,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 31776238,
+              "rate_MiB_s": 16.1107,
+              "waits": 35
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": 24,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 21341206,
+              "rate_MiB_s": 23.9882,
+              "waits": 74
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 21335642,
+              "rate_MiB_s": 23.9945,
+              "waits": 96
+            },
+            "drbd": {
+              "activations": 538,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 3,
+              "end_us": 5371738,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.82841
+            },
+            "drbd_dynamic": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5335214,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.99154
+            },
+            "drbd_open_control": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5333476,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.99936
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 21234642,
+              "rate_MiB_s": 24.1086,
+              "waits": 14
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": 32,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 16043670,
+              "rate_MiB_s": 31.909,
+              "waits": 19
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 15961906,
+              "rate_MiB_s": 32.0725,
+              "waits": 23
+            },
+            "drbd": {
+              "activations": 519,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 5,
+              "end_us": 5181738,
+              "expired_sectors": 41984,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 24.70214
+            },
+            "drbd_dynamic": {
+              "activations": 514,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 1,
+              "end_us": 5133476,
+              "expired_sectors": 71552,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 24.93437
+            },
+            "drbd_open_control": {
+              "activations": 512,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5116952,
+              "expired_sectors": 72960,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 25.01489
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 16234498,
+              "rate_MiB_s": 31.5339,
+              "waits": 4
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": null,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 14235958,
+              "rate_MiB_s": 35.9609,
+              "waits": 0
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 14235958,
+              "rate_MiB_s": 35.9609,
+              "waits": 0
+            },
+            "drbd": {
+              "activations": 632,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 120,
+              "end_us": 6316952,
+              "expired_sectors": 964736,
+              "feedback_samples": 64,
+              "full_checks": 0,
+              "rate_MiB_s": 20.26294
+            },
+            "drbd_dynamic": {
+              "activations": 632,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 120,
+              "end_us": 6316952,
+              "expired_sectors": 1001984,
+              "feedback_samples": 64,
+              "full_checks": 0,
+              "rate_MiB_s": 20.26294
+            },
+            "drbd_open_control": {
+              "activations": 512,
+              "done100_KiB": 2560,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5116952,
+              "expired_sectors": 1778816,
+              "feedback_samples": 52,
+              "full_checks": 0,
+              "rate_MiB_s": 25.01489
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 14235958,
+              "rate_MiB_s": 35.9609,
+              "waits": 0
+            }
+          }
+        }
+      ],
+      "slot31_control": [
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": 8,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 359,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 63889974,
+              "rate_MiB_s": 8.0128,
+              "waits": 549
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 1408,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 63978690,
+              "rate_MiB_s": 8.0017,
+              "waits": 816
+            },
+            "drbd": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16001738,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99913
+            },
+            "drbd_dynamic": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16001738,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99913
+            },
+            "drbd_open_control": {
+              "activations": 1601,
+              "done100_KiB": 832,
+              "done10_KiB": 128,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 16001738,
+              "expired_sectors": 0,
+              "feedback_samples": 161,
+              "full_checks": 0,
+              "rate_MiB_s": 7.99913
+            },
+            "native": {
+              "consecutive_waits_same_issued": 41,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 63409494,
+              "rate_MiB_s": 8.0735,
+              "waits": 103
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": 16,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 112,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 32004306,
+              "rate_MiB_s": 15.9959,
+              "waits": 224
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 2176,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 31995642,
+              "rate_MiB_s": 16.0002,
+              "waits": 357
+            },
+            "drbd": {
+              "activations": 803,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 1,
+              "end_us": 8021738,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.95664
+            },
+            "drbd_dynamic": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8001738,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.99652
+            },
+            "drbd_open_control": {
+              "activations": 801,
+              "done100_KiB": 1664,
+              "done10_KiB": 192,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 8001738,
+              "expired_sectors": 0,
+              "feedback_samples": 81,
+              "full_checks": 0,
+              "rate_MiB_s": 15.99652
+            },
+            "native": {
+              "consecutive_waits_same_issued": 5,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 31487574,
+              "rate_MiB_s": 16.2584,
+              "waits": 36
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": 24,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 21311258,
+              "rate_MiB_s": 24.0219,
+              "waits": 143
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3456,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 21320402,
+              "rate_MiB_s": 24.0116,
+              "waits": 232
+            },
+            "drbd": {
+              "activations": 538,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 3,
+              "end_us": 5371738,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.82841
+            },
+            "drbd_dynamic": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5335214,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.99154
+            },
+            "drbd_open_control": {
+              "activations": 534,
+              "done100_KiB": 2496,
+              "done10_KiB": 256,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 5333476,
+              "expired_sectors": 0,
+              "feedback_samples": 54,
+              "full_checks": 0,
+              "rate_MiB_s": 23.99936
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 21525110,
+              "rate_MiB_s": 23.7833,
+              "waits": 16
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": 32,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 16005486,
+              "rate_MiB_s": 31.9851,
+              "waits": 36
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 15996874,
+              "rate_MiB_s": 32.0023,
+              "waits": 64
+            },
+            "drbd": {
+              "activations": 405,
+              "done100_KiB": 3328,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 4,
+              "end_us": 4049118,
+              "expired_sectors": 0,
+              "feedback_samples": 41,
+              "full_checks": 0,
+              "rate_MiB_s": 31.61182
+            },
+            "drbd_dynamic": {
+              "activations": 401,
+              "done100_KiB": 3328,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 4003476,
+              "expired_sectors": 0,
+              "feedback_samples": 41,
+              "full_checks": 0,
+              "rate_MiB_s": 31.97222
+            },
+            "drbd_open_control": {
+              "activations": 401,
+              "done100_KiB": 3328,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 4001738,
+              "expired_sectors": 0,
+              "feedback_samples": 41,
+              "full_checks": 0,
+              "rate_MiB_s": 31.9861
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 16234498,
+              "rate_MiB_s": 31.5339,
+              "waits": 4
+            }
+          }
+        },
+        {
+          "capacity_MiB_s": 35.9755859375,
+          "limit_MiB_s": null,
+          "models": {
+            "100ms": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 14235958,
+              "rate_MiB_s": 35.9609,
+              "waits": 0
+            },
+            "carry": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 14235958,
+              "rate_MiB_s": 35.9609,
+              "waits": 0
+            },
+            "drbd": {
+              "activations": 358,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 44,
+              "end_us": 3616494,
+              "expired_sectors": 67840,
+              "feedback_samples": 36,
+              "full_checks": 0,
+              "rate_MiB_s": 35.39339
+            },
+            "drbd_dynamic": {
+              "activations": 358,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 14,
+              "end_us": 3616234,
+              "expired_sectors": 120576,
+              "feedback_samples": 36,
+              "full_checks": 0,
+              "rate_MiB_s": 35.39594
+            },
+            "drbd_open_control": {
+              "activations": 352,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "dose_KiB": 131072,
+              "empty": 0,
+              "end_us": 3559424,
+              "expired_sectors": 1138944,
+              "feedback_samples": 36,
+              "full_checks": 0,
+              "rate_MiB_s": 35.96087
+            },
+            "native": {
+              "consecutive_waits_same_issued": 0,
+              "done100_KiB": 3712,
+              "done10_KiB": 384,
+              "done20_KiB": 768,
+              "dose_KiB": 524224,
+              "end_us": 14235958,
+              "rate_MiB_s": 35.9609,
+              "waits": 0
+            }
+          }
+        }
+      ],
+      "total": {
+        "busy_pct": 100.0,
+        "cpu_ms_MiB": 27.79023770640537,
+        "dose_MiB": 1722.1875,
+        "progress_KiB": [
+          1568320,
+          3331840
+        ],
+        "rate_MiB_s": 35.97634217673214,
+        "reads_MiB": 16.842533115587006,
+        "span_s": 47.86999999999534,
+        "storage_irq_MiB": 16.83788786064235
+      },
+      "volume_KiB": 1951945556
+    }
+  },
+  "schema": "raid1-opt-01-solo-sensitivity-v2",
+  "sim08_sha256": {
+    "governor.py": "1e136490736eb7220421cf45465b73bc27651d35545f0e0fd9d410aa0a32b95a",
+    "guest.py": "65b76df1524430d7925a2acd6ecb665d264ca32d4f2eef1a3f1e38a2b0162ce6",
+    "measure.py": "3a4b8f4aadd8ad9b165d89080cee63a0ad00ebf2ec94270e3d4754df3dc81e86",
+    "release/carry.py": "52be15769824a1d720c6ad6be0f44330ad56b06589c565e97a8436aa4b06af5e",
+    "release/drbd.py": "576c0382e3cbcf23cfbcd0c18eee29df86065cc4f7548aa7c5af74bc1c7667a1",
+    "release/pacing.py": "78a73287d6739bd1a3259024a958145561acb057cf593f62a58ddf4c0026cee1"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "C4-LDMIA": {
+    "common_MiB": 3471.75,
+    "identical_ranges": {},
+    "intersection_KiB": [
+      3273024,
+      6828096
+    ],
+    "matched_edges_KiB": [],
+    "within_common": {
+      "C4": {
+        "dose_MiB": 3471.75,
+        "duration_s": 49.429999999999836,
+        "irq": 27864,
+        "irq_MiB": 8.025923525599481,
+        "irq_s": 563.7062512644162,
+        "mean_KiB": 253.0392512721967,
+        "members": [
+          {
+            "mean_KiB": 252.83231403783245,
+            "mean_depth": 2.3744284847258825,
+            "merges": 41486,
+            "merges_MiB": 11.949593144667675,
+            "merges_s": 839.2878818531284,
+            "read_ms": 117367,
+            "reads": 14062,
+            "reads_MiB": 4.050406855332326,
+            "reads_s": 284.48310742464184,
+            "residue_sectors": 512,
+            "sectors": 7110656,
+            "units64_per_read": 3.950504906841132,
+            "weighted_ms": 117368
+          },
+          {
+            "mean_KiB": 253.2465275304509,
+            "mean_depth": 2.466659923123617,
+            "merges": 41509,
+            "merges_MiB": 11.956218045654209,
+            "merges_s": 839.7531863240974,
+            "read_ms": 121928,
+            "reads": 14039,
+            "reads_MiB": 4.043781954345791,
+            "reads_s": 284.0178029536728,
+            "residue_sectors": 512,
+            "sectors": 7110656,
+            "units64_per_read": 3.956976992663295,
+            "weighted_ms": 121927
+          }
+        ],
+        "merges": 82995,
+        "ops_plus_merges_MiB": 32.0,
+        "range_KiB": [
+          3273024,
+          6828096
+        ],
+        "reads": 28101,
+        "reads_MiB": 8.094188809678116,
+        "reads_s": 568.5009103783146
+      },
+      "LDMIA": {
+        "dose_MiB": 2864.9375,
+        "duration_s": 37.26999999999998,
+        "irq": 22738,
+        "irq_MiB": 7.936647832631602,
+        "irq_s": 610.088543064127,
+        "mean_KiB": 254.9590327911629,
+        "members": [
+          {
+            "mean_KiB": 255.00339277946932,
+            "mean_depth": 3.3958411591092044,
+            "merges": 34287,
+            "merges_MiB": 11.967800344684656,
+            "merges_s": 919.9624362758256,
+            "read_ms": 126563,
+            "reads": 11495,
+            "reads_MiB": 4.012303933331879,
+            "reads_s": 308.42500670780805,
+            "residue_sectors": 2432,
+            "sectors": 5862528,
+            "units64_per_read": 3.984428012179208,
+            "weighted_ms": 126563
+          },
+          {
+            "mean_KiB": 254.91468823375945,
+            "mean_depth": 3.4609068956265108,
+            "merges": 34283,
+            "merges_MiB": 11.966404153668273,
+            "merges_s": 919.8551113496114,
+            "read_ms": 128988,
+            "reads": 11499,
+            "reads_MiB": 4.013700124348262,
+            "reads_s": 308.53233163402217,
+            "residue_sectors": 2432,
+            "sectors": 5862528,
+            "units64_per_read": 3.9830420036524914,
+            "weighted_ms": 128988
+          }
+        ],
+        "merges": 68570,
+        "ops_plus_merges_MiB": 31.960208556033074,
+        "range_KiB": [
+          3741696,
+          6675392
+        ],
+        "reads": 22994,
+        "reads_MiB": 8.026004057680142,
+        "reads_s": 616.9573383418302
+      }
+    }
+  },
+  "REF-C4": {
+    "common_MiB": 57.4375,
+    "identical_ranges": {},
+    "intersection_KiB": [
+      3273024,
+      3331840
+    ],
+    "matched_edges_KiB": [],
+    "within_common": {
+      "C4": null,
+      "REF": null
+    }
+  },
+  "REF-LDMIA": {
+    "common_MiB": 98.3125,
+    "identical_ranges": {},
+    "intersection_KiB": [
+      3231168,
+      3331840
+    ],
+    "matched_edges_KiB": [],
+    "within_common": {
+      "LDMIA": null,
+      "REF": null
+    }
+  }
+}

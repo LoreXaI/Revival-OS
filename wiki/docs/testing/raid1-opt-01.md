@@ -309,6 +309,49 @@ Il secondo aggiornamento firmato ha sostituito C4 con LDMIA al riavvio. La rispo
 
 [C4-LDMIA.json](evidence/raid1-opt-01/v14/C4-LDMIA.json) · [setup-io.json](evidence/raid1-opt-01/v14/setup-io.json) · [manifest.json](evidence/raid1-opt-01/v14/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v14/SHA256SUMS.txt)
 
+## LDMIA supera C4 a parità di aggregazione media?
+
+**In questo ordine il check isolato raggiunge 78,04 MiB/s con LDMIA contro 70,24 con C4.** Il tempo CPU per MiB cala ancora del 10,14% rispetto a C4. Il guadagno incrementale equivale a 5,19 punti del costo REF, sopra i due punti fissati come primo criterio. Manca la verifica di ripetibilità e dispersione fra ordini.
+
+| Misura sul NAS | REF | C4 | LDMIA |
+|---|---:|---:|---:|
+| MiB/s logici | 35,976 | 70,236 | 78,037 |
+| ms CPU/MiB | 27,790 | 14,209 | 12,768 |
+| Risparmio globale su REF | — | 48,87% | 54,06% |
+| KiB per richiesta completata | 121,63 | 253,04 | 251,53 |
+| Letture/s · per MiB | 605,93 · 16,843 | 568,50 · 8,094 | 635,35 · 8,142 |
+| IRQ storage/s · per MiB | 605,77 · 16,838 | 563,71 · 8,026 | 628,41 · 8,053 |
+| Profondità media per disco | 0,61 / 0,64 | 2,37 / 2,47 | 3,49 / 3,57 |
+
+LDMIA ha completato 3.865,1875 MiB in 49,53 s, CPU 99,66%, iowait 0,02%. Il contatore condiviso registra 31.125 IRQ. Su 31.469 letture le fusioni sono 92.195. L’incremento di velocità su C4 (+11,11%) si accompagna a più richieste al secondo, con taglia media leggermente inferiore e più lavoro in coda. La media da sola non esclude un cambiamento della distribuzione. L’occupazione resta compatibile con il limite CPU. Non abbiamo una misura isolata del costo di confronto nel kernel, della banda DRAM o del margine SATA.
+
+| Disco LDMIA | Settori | Letture | Fusioni | ms pesati | Letture/s | Letture/MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 7.916.672 | 15.734 | 46.111 | 172.780 | 317,67 | 4,071 |
+| 2 | 7.913.984 | 15.735 | 46.084 | 177.002 | 317,69 | 4,071 |
+
+La prima ammissione LDMIA ha rilevato una connessione NFS, la successiva un ricambio di stato. La coppia seguente comprendeva il passaggio dall’attesa dell’orologio al calendario attivo. Due controlli sullo stesso calendario operativo hanno permesso la prova. Durante la misura il sesto campione ha richiesto una singola rilettura passiva (codice 74). Le due metà danno risparmi su REF del 53,86 e 54,28%. Nessuna scrittura ai membri durante la finestra. Fra l’ultimo campione e il primo riposo si aggiungono quattro settori per disco senza avanzamento delle scritture logiche, origine indeterminata. Annullamento verificato e file temporanei ritirati.
+
+**Regione comune.** Il progresso 3.231.168–7.189.120 KiB di LDMIA include tutto il tratto C4. Restringendo ciascun braccio ai campioni interi nella regione condivisa, C4 conserva 3.471,75 MiB a 70,24 MiB/s e 253,04 KiB/lettura. LDMIA conserva 2.864,9375 MiB (3.741.696–6.675.392 KiB) a 76,87 MiB/s e 254,96 KiB/lettura. Nessuna coppia di estremi identici. Il tratto interno LDMIA dura 37,27 s e serve solo da controllo descrittivo. Tra REF e LDMIA l’intersezione è di appena 98,3125 MiB.
+
+### Come cambiano le previsioni temporali?
+
+Il [riduttore](https://github.com/LoreXaI/Revival-OS/blob/993079e/tools/raid1-opt-01/profiles.py) usa come capacità di servizio l’avanzamento isolato misurato, arrotondato per difetto al KiB/s. Conserva separati profili, scenari e [sorgenti SIM-08](https://github.com/LoreXaI/Revival-OS/tree/295f13f/tools/kirkwood-sim/sim08). A velocità effettiva di 32 MiB/s e costo per MiB costante il margine teorico rispetto a REF sarebbe 43,46 punti di core per C4 e 48,07 per LDMIA. A saturazione il margine si è invece tradotto in altro lavoro RAID.
+
+Per un limite di 32 MiB/s, il modello da 8.191 blocchi produce i seguenti massimi di completamenti logici in 100 ms. Ogni cella indica KiB con quattro e con 31 posti di coda. Sono vincoli simulati distinti dalla soglia di contesa della 0009.
+
+| Profilo di servizio | Nativo | Attesa di 100 ms | Riporto frazionario |
+|---|---:|---:|---:|
+| REF | 3.712 / 3.712 | 3.712 / 3.712 | 3.712 / 3.712 |
+| C4 | 7.232 / 7.232 | 6.400 / 7.232 | 4.992 / 3.328 |
+| LDMIA | 8.000 / 8.000 | 5.760 / 6.528 | 4.608 / 3.328 |
+
+Nel modello a quattro posti su LDMIA si passa da 18 attese native a 94 con intervallo di 100 ms e 117 con riporto. Le attese consecutive senza nuove emissioni scendono da tre a zero in entrambi i casi. Il costo dei risvegli sul core resta da misurare. Nel modello separato ispirato a DRBD (128 MiB), quattro blocchi da 64 KiB ogni 10 ms limitano già a 25 MiB/s il regime stazionario. Si osservano circa 24,7–25,0 MiB/s anche senza retroazione. A 31 posti il controllo aperto e quello dinamico arrivano vicino a 32 MiB/s. I risultati a 8, 16, 24, 32 e limite di sistema sono nell’allegato. Nessun adattamento dei replay originali o inferenza di latenza SMB da queste simulazioni.
+
+**Decisione.** Approfondire LDMIA senza promozione. C4 resta il riferimento portabile. Le prove miste di entrambe le varianti sono state interrotte prima dei dati. Mancano confronto a pari dose e velocità sul NAS, ordine inverso, conferma del vantaggio applicativo e costo interno su DIAG. Le successive verifiche su regolatore, riuso, scritture e secondo lettore restano separate dal confronto delle pagine.
+
+[LDMIA.json](evidence/raid1-opt-01/v15/LDMIA.json) · [LDMIA-io.json](evidence/raid1-opt-01/v15/LDMIA-io.json) · [regions.json](evidence/raid1-opt-01/v15/regions.json) · [profiles.json](evidence/raid1-opt-01/v15/profiles.json) · [manifest.json](evidence/raid1-opt-01/v15/manifest.json) · [SHA256SUMS.txt](evidence/raid1-opt-01/v15/SHA256SUMS.txt)
+
 ## Come si decide sul Kirkwood?
 
 Il protocollo iniziale sulla 96 originale richiede due ammissioni di quiete a distanza di almeno 300 s, temperature fresche, custodia autonoma del solo check dedicato e prova di avanzamento. Il primo confronto usa un GET Direct120 cifrato di 49 MiB da RAM, QD1, READ da 1 MiB. I GET isolati della sequenza 1/8/8/1 hanno dato a 1 MiB 12,35 e 10,72 MiB/s, massimi di 101,56 e 299,08 ms, zero e 260 ritrasmissioni. La previsione congiunta richiede **SMB sotto 10,72 e MD sotto 34,958 MiB/s durante i dati**. Intervalli che includono l’allestimento del listener non bastano. Conservare tempi del primo dato, pause interne, progressi dei membri, IRQ, arresto e drenaggio. Su 49 consegne il p99 per rango superiore coincide col massimo.
