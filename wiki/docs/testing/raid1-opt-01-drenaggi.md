@@ -1,6 +1,6 @@
 # Chi ottiene il core quando RAID1 si svuota?
 
-**Dopo il confronto v8 resta finalista C4 con soglia 4 e una sola opportunità di cessione dopo contesa.** Nel guest ARM926 il lettore termina prima e il p95 migliora in entrambi gli ordini. La variante sposta parte del check oltre la fine della lettura. Una replica strumentata perde il 5,51% di velocità RAID rispetto a C4 libero. Il massimo peggiora in una replica senza cronologia. Conserviamo il riferimento ordinario.
+**Dopo i confronti v8 e v10 resta finalista C4 con soglia 4 e una sola opportunità di cessione dopo contesa.** Nel guest ARM926 il lettore termina prima e il p95 migliora in entrambi gli ordini. La variante sposta parte del check oltre la fine della lettura. Una replica strumentata perde il 5,51% di velocità RAID rispetto a C4 libero. Il massimo peggiora in una replica senza cronologia. Conserviamo il riferimento ordinario.
 
 Esperimento RAID1-OPT-01, Linux 6.12.119, singolo core PREEMPT_NONE a 100 Hz, RAID1 sintetico sano. [Qualificazione e prove precedenti](raid1-opt-01.md) · [Indice](index.md). Nessuna modifica alla 96, alla diagnostica di A o al banco. Il vantaggio superiore a cinque volte misurato nel microbenchmark riguarda il solo confronto delle pagine. I tempi seguenti appartengono a QEMU.
 
@@ -192,7 +192,7 @@ La [discussione EEVDF di agosto 2024](https://lkml.iu.edu/2408.2/02019.html) doc
 
 ### Quale limite resta prima del ferro?
 
-[Netlink](https://github.com/gregkh/linux/blob/v6.12.119/net/netlink/af_netlink.c#L1549-L1553) offre una cessione condizionata dopo consegna quando può bloccare. [JFS](https://github.com/gregkh/linux/blob/v6.12.119/fs/jfs/jfs_txnmgr.c#L2650-L2663) e [UBI](https://github.com/gregkh/linux/blob/v6.12.119/drivers/mtd/ubi/wl.c#L1389-L1400) riprovano in percorsi differenti. Il precedente non garantisce il destinatario. [yield_task_fair](https://github.com/gregkh/linux/blob/v6.12.119/kernel/sched/fair.c#L9103-L9140) può rinunciare al tempo virtuale residuo per un'entità eleggibile. Non esiste un trasferimento nominativo della quota. Nel guest R è confinata ad ACTION_CHECK RAID1 sano, due membri senza bitmap, fuori dalla sezione RCU, una sola volta per drenaggio. Il ritorno non verifica chi abbia eseguito. La configurazione H3 e6f1dd08 usa md-mod.ko e raid1.ko distinti. Prima della prova sul ferro occorre qualificare anche il componente comune MD, controllare la politica effettiva del produttore e verificare una cessione inefficace e un concorrente estraneo sempre pronto.
+[Netlink](https://github.com/gregkh/linux/blob/v6.12.119/net/netlink/af_netlink.c#L1549-L1553) offre una cessione condizionata dopo consegna quando può bloccare. [JFS](https://github.com/gregkh/linux/blob/v6.12.119/fs/jfs/jfs_txnmgr.c#L2650-L2663) e [UBI](https://github.com/gregkh/linux/blob/v6.12.119/drivers/mtd/ubi/wl.c#L1389-L1400) riprovano in percorsi differenti. Il precedente non garantisce il destinatario. [yield_task_fair](https://github.com/gregkh/linux/blob/v6.12.119/kernel/sched/fair.c#L9103-L9140) può rinunciare al tempo virtuale residuo per un'entità eleggibile. Non esiste un trasferimento nominativo della quota. Nel guest R è confinata ad ACTION_CHECK RAID1 sano, due membri senza bitmap, fuori dalla sezione RCU, una sola volta per drenaggio. Il ritorno non verifica chi abbia eseguito. La configurazione H3 e6f1dd08 usa md-mod.ko e raid1.ko distinti. Prima della prova sul ferro occorre qualificare anche il componente comune MD, controllare la politica effettiva del produttore e verificare i casi limite. La v10 qui sotto copre nel guest la cessione inefficace e il concorrente estraneo sempre pronto.
 
 La selezione delle alternative termina qui. Conservare C4 libero per isolare il beneficio computazionale e come possibile scelta finale. Le precedenti [prove di SMB e NFS](raid1-opt-01.md) verificano integrità con i moduli di confronto, senza dimostrare un beneficio di R. Sul Feroceon separare 96 originale, C4, C4 + R sullo stesso volume e a domanda verificata. Usare prima una lettura effettiva da storage e un secondo servizio, poi la sorgente RAM come controllo. Una richiesta servita dalla cache può non attivare il rilevatore. Misurare classe del produttore, decisioni e destinatari, tempo sul core e alle consegne, settori a pari tempo e durata a pari dose. Una perdita sistematica sul secondo servizio, stallo o regressione dei massimi impone riesame anche se migliora il p95. Nessuna promozione o accesso al banco.
 
@@ -206,6 +206,80 @@ Sei avvii nuovi, due per serie. Le 28 fasi di credito e le 24 adattive alternano
 E=wiki/docs/testing/evidence/raid1-opt-01/v8
 (cd "$E" && sha256sum -c SHA256SUMS.txt)
 python3 -B tools/raid1-opt-01/guest/pacing/resume/idle/report.py replay "$E/samples.json" | cmp - "$E/summary.json"
+```
+
+## Se il primo task è estraneo al lettore?
+
+**Qualifica v10, solo guest.** R resta finalista per il lettore continuo. Conservare C4 libero. La nuova discriminante con scrittore non giustifica l'adozione del filtro di lettura. Non si dimostra un aumento generale di capacità né l'assenza di regressioni sotto carico misto.
+
+Nel guest UP esteso un terzo processo ordinario esegue un ciclo di calcolo durante tutte le fasi. È un antagonista, senza volume utile attribuibile. Si verifica l'ordine degli ingressi sul core, non la capacità applicativa con questi soli dati. Su due ordini con cronologia, 30 decisioni di cessione in 83 drenaggi durante il lettore.
+
+| Primo esito dopo la decisione | Occasioni | Almeno una consegna verificata prima della successiva chiamata MD |
+|---|---:|---:|
+| Lettore | 13 | 13 |
+| Terzo task | 13 | 9 |
+| Nessun cambio | 4 | 0 |
+
+Il terzo può ricevere la CPU per primo e il lettore ottenere comunque servizio. Fra le 28 coppie successive di decisioni di cessione non si osserva una coppia senza avanzamento del lettore. Non è una garanzia contro starvation. Dalla decisione alla nuova ammissione passano in mediana 3,385 / 3,955 ms, massimo 10,779 / 12,105 ms. Comprendono lavoro altrui. Il controllo 18 esegue la rivalutazione e sopprime tutte le cessioni. Il check termina integro senza cambi nell'azione in 13 + 13 occasioni. Nelle sue due fasi strumentate le tracce coprono 63 e 62 submit su 64. Si esclude la ricostruzione per BIO in quelle due finestre. Nessuna interpolazione.
+
+Confronto senza cronologia. CPU in ms per MiB logico di RAID, inclusi lettore e terzo task. Le ultime due colonne includono il residuo del check.
+
+| Confronto | Lettore MiB/s | p95 ms | Massimo ms | CPU ms/MiB | RAID MiB/s | Totale ms |
+|---|---:|---:|---:|---:|---:|---:|
+| C4 | 31,59 / 30,22 | 11,88 / 11,69 | 17,49 / 19,79 | 8,92 / 9,07 | 112,62 / 111,70 | 568 / 572 |
+| R senza cessione | 29,12 / 27,11 | 13,06 / 12,71 | 21,77 / 22,81 | 8,60 / 8,76 | 117,55 / 115,25 | 544 / 555 |
+| R | 33,68 / 34,20 | 11,23 / 12,31 | 23,13 / 21,86 | 9,07 / 8,92 | 111,17 / 113,44 | 575 / 564 |
+
+La banda del lettore aumenta rispetto a C4 nei due versi. Il p95 cambia segno e i massimi peggiorano entrambi. Due precedenti avvii sono conservati come serie esclusa third. [La scrittura del nome](https://github.com/gregkh/linux/blob/v6.12.119/fs/proc/base.c#L1706-L1731) aveva conservato il fine riga di echo, impedendo di distinguere l'antagonista dagli altri task. I due avvii validi peer usano printf e verificano l'identità in traccia.
+
+## Perché il rendimento può invertirsi con uno scrittore?
+
+**L'inversione esiste nella prima coppia. Non è universale.** Sui campioni MIX v8 il lavoro utile di due lettori da 8 MiB, diviso per la durata fino all'ultimo dei due, passa da 52,68 / 57,80 a 60,94 / 59,63 MiB/s. Con lettore e scrittore passa da 67,89 / 71,79 a 65,09 / 69,41. Se si include il check fino all'ultimo riscontro, i due lettori passano da 31,89 / 33,77 a 32,34 / 31,79 e la coppia mista da 31,22 / 31,73 a 29,49 / 31,68 MiB/s. Il numeratore resta sempre 16 MiB applicativi, con 63,9375 MiB di manutenzione obbligatoria. Il secondo caso comprende letture e scritture, non ha lo stesso costo del primo.
+
+Tre controlli sui dati originali ridimensionano l'ipotesi di una produzione aggiuntiva di scritture.
+
+* Lo scrittore usa O_DIRECT su file già allocato, offset inversi e fsync ogni otto operazioni. I dati utente possono evitare la page cache. Restano possibili [ripieghi di ext4](https://github.com/gregkh/linux/blob/v6.12.119/fs/ext4/file.c#L520-L635), metadati e [attese del journal](https://github.com/gregkh/linux/blob/v6.12.119/fs/ext4/fsync.c#L105-L200). Sui due membri insieme le scritture completate passano da 214 a 212 e da 212 a 212, i flush da 54 a 52 e da 52 a 52. Il volume scritto non cresce.
+* All'andata finisce per ultimo lo scrittore. R riduce la somma degli otto intervalli inclusivi di fsync da 94,293 a 77,202 ms ma gli altri 56 salgono da 138,239 a 162,846 ms. Al ritorno avviene l'inverso e con R finisce per ultimo il lettore. Le due serie non localizzano il malus nella sola sincronizzazione. Gli intervalli includono preparazione, pwrite, attesa del core e controllo del passo precedente.
+* A 278.272 settori letti, le letture completate sui membri aumentano di 30 e 60. Le fusioni diminuiscono esattamente di 30 e 60. La somma rimane 2.110. È un indizio di diversa aggregazione, senza attribuzione a singoli BIO. La ripartizione tra membri cambia soltanto all'andata.
+
+### Prova del filtro locale
+
+La 0009 somma [settori READ, WRITE e DISCARD](https://github.com/gregkh/linux/blob/v6.12.119/include/linux/part_stat.h#L46-L54) e controlla i due versi pendenti. Il selettore 19 aggiunge una sola condizione a monte di R. Serve una lettura ancora pendente oppure un avanzamento dei settori di lettura dall'ultimo drenaggio, al primo controllo dall'avvio. Conta il volume, inclusi metadati e altri servizi. I riferimenti della 0009 restano separati. Si usa il profilo UP a due membri del guest. Nessuna attesa, timer o identificazione utente aggiuntiva.
+
+Due ordini speculari e tre selettori. Fsync ogni otto operazioni o solo dopo la sessantaquattresima. Due job verificati, con riscontro del check attivo a tutte le consegne. Le prime tre colonne misurano il rendimento fino all'ultimo job, le altre includono il residuo della manutenzione. Tutti i valori in MiB/s.
+
+| Carico | C4 | R | Filtro 19 | C4 incl. check | R incl. check | 19 incl. check |
+|---|---:|---:|---:|---:|---:|---:|
+| Due lettori | 56,40 / 54,61 | 54,41 / 59,31 | 52,57 / 57,58 | 33,02 / 31,05 | 31,31 / 31,66 | 30,78 / 31,77 |
+| Diretto, ogni 8 | 67,82 / 65,12 | 51,22 / 66,38 | 58,55 / 72,02 | 30,95 / 31,78 | 27,23 / 31,17 | 28,86 / 32,35 |
+| Buffered, ogni 8 | 38,27 / 43,43 | 42,19 / 43,14 | 38,23 / 40,64 | 24,50 / 27,56 | 26,89 / 26,36 | 25,89 / 26,85 |
+| Diretto, finale | 66,21 / 63,33 | 63,76 / 69,28 | 63,83 / 71,56 | 31,19 / 30,44 | 31,26 / 31,38 | 31,89 / 32,13 |
+| Buffered, finale | 38,54 / 35,71 | 44,66 / 36,78 | 39,68 / 46,96 | 29,94 / 29,14 | 29,53 / 28,14 | 29,37 / 30,01 |
+
+Con scrittore diretto e fsync ogni otto, il filtro migliora il rendimento applicativo rispetto a R del 14,3% e dell'8,5%. Il tempo totale passa da 587,51 / 513,38 a 554,48 / 494,60 ms. I tick occupati restano 43 all'andata e scendono da 46 a 44 al ritorno. Le cessioni passano da 13 / 3 a 4 / 3. Al ritorno il guadagno avviene a conteggio invariato. Il p95 dello scrittore passa da 12,35 / 8,57 a 13,76 / 8,60 ms. Con due lettori la perdita di banda rispetto a R è entro il 5% in entrambi gli ordini ma il p95 del secondo lettore peggiora da 6,96 / 5,67 a 7,15 / 6,28 ms. Con scrittore buffered ogni otto si perde il 9,38% e il 5,80% rispetto a R. Con sincronizzazione solo finale la scrittura diretta guadagna lo 0,11% e il 3,28% mentre la buffered oscilla fra −11,15% e +27,68%.
+
+Nella finestra peggiore di R la dodicesima lettura da 44,524 ms è interamente compresa nell'ottava operazione dello scrittore da 54,742 ms, inclusiva della prima fsync. Il ritardo è condiviso. Non sommare le due attese. R qui completa **meno** letture sui membri rispetto a C4, 582 contro 646 con 64 fusioni in più. La minore aggregazione del primo lotto non è necessaria alla regressione. Il residuo oltre i due job scende da 281,04 a 275,16 ms. Il ritardo precede la coda finale. Al ritorno il residuo cresce da 257,70 a 272,33 ms, invertendo il piccolo vantaggio dei due job. Nessuna misura separa esattamente tempi del journal, attese dei dispositivi, ritardi del guest e attese delle barriere.
+
+### Un limite del guest e una proposta più piccola
+
+Il volume da 130.944 settori è interamente entro una [regione di 131.072 settori](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.h#L9-L26). [Scritture e sincronizzazione](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L970-L1147) si incontrano quindi sempre sullo stesso indice di barriera. Le letture possono normalmente proseguire durante il check, salvo congelamento. È una dipendenza diversa dal flush del dispositivo o dall'attesa di commit. Il rilievo non quantifica il tempo perso. Sul Feroceon la coincidenza dipenderà dalla posizione degli extent, dall'avanzamento del check e dall'[hash dell'indice](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.h#L212-L216). Le precedenti [correzioni MD](https://lkml.iu.edu/2504.1/08311.html) non spiegano da sole l'esito.
+
+La controproposta indipendente è cedere **solo quando la domanda è apparentemente sparita**. Nella codifica attuale significa `bits == 0` dopo contesa e drenaggio. Senza progresso misurato, senza I/O ordinario pendente e senza progresso di altre partizioni, si offre una sola occasione. In presenza di lavoro pendente la prossima barriera potrebbe già far attendere MD. La presenza di I/O pendente sul volume non implica però una barriera contesa nella stessa regione. Il replay dei valori E31 di RAMP v6 dà 27 zeri e 31 valori uno in ciascun ordine. Si conservano le 54 scelte su 116, solo a traccia fissata. Nel misto non sono disponibili le maschere per ogni decisione. Nella finestra peggiore di R, su 30 drenaggi solo 4 rilevano WRITE in corso e 13 richiedono la cessione. Inibire la cessione per WRITE in corso eliminerebbe al massimo quattro occasioni su quella traccia. Non abbiamo misurato il rendimento di `bits == 0`.
+
+**Decisione.** Non cambiare R. Il controesempio sconsiglia una politica generale basata sulla direzione del traffico. L'eventuale discriminante successiva è ripetere su volume più grande, stessa dose, con scritture in una regione di barriera uguale o distinta verificata dagli extent. Servono tempi del gate, delle attese RAID1 e della sincronizzazione applicativa. La [finestra fisica con GET da RAM sulla 96](raid1-opt-01.md) resta descrittiva, senza prova del comportamento di R. Prima di ogni eventuale uso fisico servono perimetro del check sano, annullamenti e controlli degli altri percorsi del modulo comune. Il guest usa MD integrato, H3 usa moduli distinti. Nessun aggiornamento fisico è incluso.
+
+### Riprodurre la verifica v10
+
+Quattro avvii per il terzo processo, due dei quali esclusi per il nome, e due avvii per lo scrittore. Conservate 24 e 30 fasi rispettivamente. Le controverifiche separano ispezione documentale, riduzione dei due ordini dalle console e ipotesi alternativa. Le misure sono esplorative, a ordini speculari ma con storia di cache e journal e perturbazioni diverse. I dati già pubblicati v6 e v8 non sono repliche indipendenti.
+
+[Codice e dizionario](https://github.com/LoreXaI/Revival-OS/tree/8b26d129ca1df3380c9e3ac49813f2a33c34e1a5/tools/raid1-opt-01/guest/pacing/resume/idle/validate) · [Terzo task](evidence/raid1-opt-01/v10/samples.json) · [Cessioni](evidence/raid1-opt-01/v10/summary.json) · [Scrittore](evidence/raid1-opt-01/v10/writers.json) · [Bilanci](evidence/raid1-opt-01/v10/writer-results.json) · [Manifesto](evidence/raid1-opt-01/v10/manifest.json) · [Impronte](evidence/raid1-opt-01/v10/SHA256SUMS.txt)
+
+```sh
+E=wiki/docs/testing/evidence/raid1-opt-01/v10
+I=tools/raid1-opt-01/guest/pacing/resume/idle/validate
+(cd "$E" && sha256sum -c SHA256SUMS.txt)
+python3 -B "$I/review.py" replay "$E/samples.json" | cmp - "$E/summary.json"
+python3 -B "$I/write/analyze.py" replay "$E/writers.json" | cmp - "$E/writer-results.json"
 ```
 
 ## Riproduzione della v6

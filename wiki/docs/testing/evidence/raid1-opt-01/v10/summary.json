@@ -1,0 +1,636 @@
+{
+ "mix_v8": {
+  "return": [
+   {
+    "application_MiB_s": 69.4055845468466,
+    "both_ms": 230.529,
+    "busy": 41,
+    "fixed_bundle_MiB_s": 31.680094406681334,
+    "kind": 3,
+    "post": 4,
+    "total_ms": 505.049
+   },
+   {
+    "application_MiB_s": 59.62740326385498,
+    "both_ms": 268.333,
+    "busy": 44,
+    "fixed_bundle_MiB_s": 31.79429093763351,
+    "kind": 2,
+    "post": 4,
+    "total_ms": 503.235
+   },
+   {
+    "application_MiB_s": 71.79073002198591,
+    "both_ms": 222.87,
+    "busy": 44,
+    "fixed_bundle_MiB_s": 31.72714653975808,
+    "kind": 3,
+    "post": 0,
+    "total_ms": 504.3
+   },
+   {
+    "application_MiB_s": 57.80242408916024,
+    "both_ms": 276.805,
+    "busy": 44,
+    "fixed_bundle_MiB_s": 33.767527457220766,
+    "kind": 2,
+    "post": 0,
+    "total_ms": 473.828
+   }
+  ],
+  "start": [
+   {
+    "application_MiB_s": 52.67992664320215,
+    "both_ms": 303.721,
+    "busy": 45,
+    "fixed_bundle_MiB_s": 31.88972532980952,
+    "kind": 2,
+    "post": 0,
+    "total_ms": 501.729
+   },
+   {
+    "application_MiB_s": 67.88866259334691,
+    "both_ms": 235.68,
+    "busy": 46,
+    "fixed_bundle_MiB_s": 31.22225366129709,
+    "kind": 3,
+    "post": 0,
+    "total_ms": 512.455
+   },
+   {
+    "application_MiB_s": 60.9444871902306,
+    "both_ms": 262.534,
+    "busy": 49,
+    "fixed_bundle_MiB_s": 32.33989226773388,
+    "kind": 2,
+    "post": 4,
+    "total_ms": 494.745
+   },
+   {
+    "application_MiB_s": 65.09489615329848,
+    "both_ms": 245.795,
+    "busy": 48,
+    "fixed_bundle_MiB_s": 29.493087557603687,
+    "kind": 3,
+    "post": 4,
+    "total_ms": 542.5
+   }
+  ]
+ },
+ "results": [
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 54,
+    "cpu_ms_MiB_check": 8.44574780058651,
+    "max_ms": 22.813,
+    "p95_ms": 13.39,
+    "raid_MiB_s": 119.36632931385014,
+    "reader_MiB_s": 31.40925473690823,
+    "reader_ms": 254.702,
+    "wall_ms": 535.641
+   },
+   "order": "start",
+   "post": 0,
+   "probe": 0,
+   "series": "third"
+  },
+  {
+   "actions": {
+    "drains": 43
+   },
+   "metrics": {
+    "busy": 57,
+    "cpu_ms_MiB_check": 8.914956011730204,
+    "max_ms": 14.66,
+    "p95_ms": 10.881,
+    "raid_MiB_s": 112.2650007111214,
+    "reader_MiB_s": 32.19406582881611,
+    "reader_ms": 248.493,
+    "wall_ms": 569.523
+   },
+   "order": "start",
+   "post": 0,
+   "probe": 1,
+   "series": "third"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 57,
+    "cpu_ms_MiB_check": 8.914956011730204,
+    "max_ms": 22.808,
+    "p95_ms": 13.266,
+    "raid_MiB_s": 113.3091134641797,
+    "reader_MiB_s": 29.95413273425068,
+    "reader_ms": 267.075,
+    "wall_ms": 564.275
+   },
+   "order": "start",
+   "post": 18,
+   "probe": 0,
+   "series": "third"
+  },
+  {
+   "actions": {
+    "delivery": 0,
+    "delivery_by_first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "drains": 44,
+    "first": [
+     15,
+     0,
+     0,
+     0
+    ],
+    "longest": 1,
+    "max_ns": 3000,
+    "median_ns": 2000,
+    "no_delivery_between": 0,
+    "opportunities": 15,
+    "p95_ns": 3000,
+    "pairs": 14
+   },
+   "metrics": {
+    "busy": 57,
+    "cpu_ms_MiB_check": 8.914956011730204,
+    "max_ms": 18.822,
+    "p95_ms": 12.1,
+    "raid_MiB_s": 113.2302521127459,
+    "reader_MiB_s": 29.599591525636946,
+    "reader_ms": 270.274,
+    "wall_ms": 564.668
+   },
+   "order": "start",
+   "post": 18,
+   "probe": 1,
+   "series": "third"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 59,
+    "cpu_ms_MiB_check": 9.227761485826003,
+    "max_ms": 22.225,
+    "p95_ms": 12.098,
+    "raid_MiB_s": 110.02801573561958,
+    "reader_MiB_s": 38.41684194350803,
+    "reader_ms": 208.242,
+    "wall_ms": 581.102
+   },
+   "order": "start",
+   "post": 4,
+   "probe": 0,
+   "series": "third"
+  },
+  {
+   "actions": {
+    "delivery": 10,
+    "delivery_by_first": [
+     0,
+     8,
+     0,
+     2
+    ],
+    "drains": 37,
+    "first": [
+     1,
+     9,
+     0,
+     3
+    ],
+    "longest": 1,
+    "max_ns": 10929000,
+    "median_ns": 1862000,
+    "no_delivery_between": 0,
+    "opportunities": 13,
+    "p95_ns": 10929000,
+    "pairs": 12
+   },
+   "metrics": {
+    "busy": 57,
+    "cpu_ms_MiB_check": 8.914956011730204,
+    "max_ms": 13.909,
+    "p95_ms": 10.386,
+    "raid_MiB_s": 112.75758991949351,
+    "reader_MiB_s": 36.42804777538466,
+    "reader_ms": 219.611,
+    "wall_ms": 567.035
+   },
+   "order": "start",
+   "post": 4,
+   "probe": 1,
+   "series": "third"
+  },
+  {
+   "actions": {
+    "delivery": 7,
+    "delivery_by_first": [
+     0,
+     4,
+     0,
+     3
+    ],
+    "drains": 34,
+    "first": [
+     1,
+     5,
+     0,
+     4
+    ],
+    "longest": 1,
+    "max_ns": 10744000,
+    "median_ns": 4645500.0,
+    "no_delivery_between": 0,
+    "opportunities": 10,
+    "p95_ns": 10744000,
+    "pairs": 9
+   },
+   "metrics": {
+    "busy": 62,
+    "cpu_ms_MiB_check": 9.696969696969697,
+    "max_ms": 19.321,
+    "p95_ms": 12.087,
+    "raid_MiB_s": 103.98894687964037,
+    "reader_MiB_s": 33.70223235161539,
+    "reader_ms": 237.373,
+    "wall_ms": 614.849
+   },
+   "order": "return",
+   "post": 4,
+   "probe": 1,
+   "series": "third"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 60,
+    "cpu_ms_MiB_check": 9.3841642228739,
+    "max_ms": 15.058,
+    "p95_ms": 10.784,
+    "raid_MiB_s": 110.2332678183511,
+    "reader_MiB_s": 32.508299775286375,
+    "reader_ms": 246.091,
+    "wall_ms": 580.02
+   },
+   "order": "return",
+   "post": 4,
+   "probe": 0,
+   "series": "third"
+  },
+  {
+   "actions": {
+    "delivery": 0,
+    "delivery_by_first": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "drains": 43,
+    "first": [
+     17,
+     0,
+     0,
+     0
+    ],
+    "longest": 1,
+    "max_ns": 3000,
+    "median_ns": 2000,
+    "no_delivery_between": 0,
+    "opportunities": 17,
+    "p95_ns": 3000,
+    "pairs": 16
+   },
+   "metrics": {
+    "busy": 56,
+    "cpu_ms_MiB_check": 8.758553274682306,
+    "max_ms": 17.342,
+    "p95_ms": 12.214,
+    "raid_MiB_s": 114.3286549853999,
+    "reader_MiB_s": 29.865344627411158,
+    "reader_ms": 267.869,
+    "wall_ms": 559.243
+   },
+   "order": "return",
+   "post": 18,
+   "probe": 1,
+   "series": "third"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 53,
+    "cpu_ms_MiB_check": 8.289345063538612,
+    "max_ms": 22.86,
+    "p95_ms": 9.474,
+    "raid_MiB_s": 121.85975859617557,
+    "reader_MiB_s": 36.16865443563336,
+    "reader_ms": 221.186,
+    "wall_ms": 524.681
+   },
+   "order": "return",
+   "post": 18,
+   "probe": 0,
+   "series": "third"
+  },
+  {
+   "actions": {
+    "drains": 34
+   },
+   "metrics": {
+    "busy": 55,
+    "cpu_ms_MiB_check": 8.602150537634408,
+    "max_ms": 14.467,
+    "p95_ms": 12.715,
+    "raid_MiB_s": 116.48551252714579,
+    "reader_MiB_s": 30.56795255853763,
+    "reader_ms": 261.712,
+    "wall_ms": 548.888
+   },
+   "order": "return",
+   "post": 0,
+   "probe": 1,
+   "series": "third"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 56,
+    "cpu_ms_MiB_check": 8.758553274682306,
+    "max_ms": 15.203,
+    "p95_ms": 12.398,
+    "raid_MiB_s": 114.35748754252356,
+    "reader_MiB_s": 31.928097923476333,
+    "reader_ms": 250.563,
+    "wall_ms": 559.102
+   },
+   "order": "return",
+   "post": 0,
+   "probe": 0,
+   "series": "third"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 57,
+    "cpu_ms_MiB_check": 8.914956011730204,
+    "max_ms": 17.491,
+    "p95_ms": 11.877,
+    "raid_MiB_s": 112.62134041192769,
+    "reader_MiB_s": 31.586095800628563,
+    "reader_ms": 253.276,
+    "wall_ms": 567.721
+   },
+   "order": "start",
+   "post": 0,
+   "probe": 0,
+   "series": "peer"
+  },
+  {
+   "actions": {
+    "drains": 37
+   },
+   "metrics": {
+    "busy": 61,
+    "cpu_ms_MiB_check": 9.540566959921799,
+    "max_ms": 17.864,
+    "p95_ms": 12.348,
+    "raid_MiB_s": 105.52658073247619,
+    "reader_MiB_s": 28.688950809207718,
+    "reader_ms": 278.853,
+    "wall_ms": 605.89
+   },
+   "order": "start",
+   "post": 0,
+   "probe": 1,
+   "series": "peer"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 55,
+    "cpu_ms_MiB_check": 8.602150537634408,
+    "max_ms": 21.77,
+    "p95_ms": 13.061,
+    "raid_MiB_s": 117.5518331191431,
+    "reader_MiB_s": 29.118969188490727,
+    "reader_ms": 274.735,
+    "wall_ms": 543.909
+   },
+   "order": "start",
+   "post": 18,
+   "probe": 0,
+   "series": "peer"
+  },
+  {
+   "actions": {
+    "missing_submit": 1,
+    "suppressed": 13
+   },
+   "metrics": {
+    "busy": 60,
+    "cpu_ms_MiB_check": 9.3841642228739,
+    "max_ms": 18.803,
+    "p95_ms": 11.86,
+    "raid_MiB_s": 106.79852473967469,
+    "reader_MiB_s": 28.217998144666623,
+    "reader_ms": 283.507,
+    "wall_ms": 598.674
+   },
+   "order": "start",
+   "post": 18,
+   "probe": 1,
+   "series": "peer"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 58,
+    "cpu_ms_MiB_check": 9.071358748778104,
+    "max_ms": 23.127,
+    "p95_ms": 11.23,
+    "raid_MiB_s": 111.16703874481003,
+    "reader_MiB_s": 33.67570298029971,
+    "reader_ms": 237.56,
+    "wall_ms": 575.148
+   },
+   "order": "start",
+   "post": 4,
+   "probe": 0,
+   "series": "peer"
+  },
+  {
+   "actions": {
+    "delivery": 12,
+    "delivery_by_first": [
+     0,
+     6,
+     6,
+     0
+    ],
+    "drains": 43,
+    "first": [
+     3,
+     6,
+     7,
+     0
+    ],
+    "longest": 1,
+    "max_ns": 10779000,
+    "median_ns": 3385000.0,
+    "no_delivery_between": 0,
+    "opportunities": 16,
+    "p95_ns": 10779000,
+    "pairs": 15
+   },
+   "metrics": {
+    "busy": 59,
+    "cpu_ms_MiB_check": 9.227761485826003,
+    "max_ms": 18.337,
+    "p95_ms": 12.181,
+    "raid_MiB_s": 109.33991610218911,
+    "reader_MiB_s": 31.7003681205248,
+    "reader_ms": 252.363,
+    "wall_ms": 584.759
+   },
+   "order": "start",
+   "post": 4,
+   "probe": 1,
+   "series": "peer"
+  },
+  {
+   "actions": {
+    "delivery": 10,
+    "delivery_by_first": [
+     0,
+     7,
+     3,
+     0
+    ],
+    "drains": 40,
+    "first": [
+     1,
+     7,
+     6,
+     0
+    ],
+    "longest": 1,
+    "max_ns": 12105000,
+    "median_ns": 3955000.0,
+    "no_delivery_between": 0,
+    "opportunities": 14,
+    "p95_ns": 12105000,
+    "pairs": 13
+   },
+   "metrics": {
+    "busy": 60,
+    "cpu_ms_MiB_check": 9.3841642228739,
+    "max_ms": 14.01,
+    "p95_ms": 13.078,
+    "raid_MiB_s": 107.1527329707807,
+    "reader_MiB_s": 33.11039004039468,
+    "reader_ms": 241.616,
+    "wall_ms": 596.695
+   },
+   "order": "return",
+   "post": 4,
+   "probe": 1,
+   "series": "peer"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 57,
+    "cpu_ms_MiB_check": 8.914956011730204,
+    "max_ms": 21.86,
+    "p95_ms": 12.314,
+    "raid_MiB_s": 113.4375731855311,
+    "reader_MiB_s": 34.202796933719256,
+    "reader_ms": 233.899,
+    "wall_ms": 563.636
+   },
+   "order": "return",
+   "post": 4,
+   "probe": 0,
+   "series": "peer"
+  },
+  {
+   "actions": {
+    "missing_submit": 2,
+    "suppressed": 13
+   },
+   "metrics": {
+    "busy": 59,
+    "cpu_ms_MiB_check": 9.227761485826003,
+    "max_ms": 16.073,
+    "p95_ms": 11.297,
+    "raid_MiB_s": 112.12344934255984,
+    "reader_MiB_s": 29.59127057518032,
+    "reader_ms": 270.35,
+    "wall_ms": 570.242
+   },
+   "order": "return",
+   "post": 18,
+   "probe": 1,
+   "series": "peer"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 56,
+    "cpu_ms_MiB_check": 8.758553274682306,
+    "max_ms": 22.808,
+    "p95_ms": 12.71,
+    "raid_MiB_s": 115.25399592250965,
+    "reader_MiB_s": 27.11092434696561,
+    "reader_ms": 295.084,
+    "wall_ms": 554.753
+   },
+   "order": "return",
+   "post": 18,
+   "probe": 0,
+   "series": "peer"
+  },
+  {
+   "actions": {
+    "drains": 38
+   },
+   "metrics": {
+    "busy": 54,
+    "cpu_ms_MiB_check": 8.44574780058651,
+    "max_ms": 14.452,
+    "p95_ms": 11.764,
+    "raid_MiB_s": 118.70415443654166,
+    "reader_MiB_s": 32.419771197464776,
+    "reader_ms": 246.763,
+    "wall_ms": 538.629
+   },
+   "order": "return",
+   "post": 0,
+   "probe": 1,
+   "series": "peer"
+  },
+  {
+   "actions": null,
+   "metrics": {
+    "busy": 58,
+    "cpu_ms_MiB_check": 9.071358748778104,
+    "max_ms": 19.794,
+    "p95_ms": 11.686,
+    "raid_MiB_s": 111.70424646477353,
+    "reader_MiB_s": 30.220153820582947,
+    "reader_ms": 264.724,
+    "wall_ms": 572.382
+   },
+   "order": "return",
+   "post": 0,
+   "probe": 0,
+   "series": "peer"
+  }
+ ]
+}
