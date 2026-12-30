@@ -10,6 +10,7 @@
 #include <signal.h>
 #include <time.h>
 #include <sys/file.h>
+#include <sys/time.h>
 #include <sys/wait.h>
 
 #ifndef SN_ROOT
@@ -34,6 +35,8 @@ int healthy_rtorrent(void);
 int healthy_observer(void);
 
 static struct revival_ticket gate;
+static volatile sig_atomic_t expired;
+static bool deadline_available;
 
 #ifdef SN_MEASURE
 /* Only the measurement build accepts the keeper's private nonblocking pipe.
@@ -140,7 +143,7 @@ static bool no_boot_work(void)
     DIR *dir = opendir(SN_ROOT "/run");
     if (!dir) return false;
     bool ok = false;
-    for (;;) {
+    for (unsigned seen = 0; seen < 2048 && !expired; ++seen) {
         errno = 0;
         struct dirent *entry = readdir(dir);
         if (!entry) {
@@ -183,33 +186,123 @@ static int read_mode(unsigned i)
     return -1;
 }
 
-static const char *classify(unsigned *mask)
+static void overdue(int sig)
 {
-    *mask = 0;
+    (void)sig;
+    expired = 1;
+}
+
+/* The worker is single-threaded. Only interrupt the read-only fast path.
+ * The repeat covers expiry immediately before entering an interruptible
+ * kernel wait. There is no timer while asleep or performing a recovery.
+ * As with timeout(1), this cannot bound uninterruptible kernel sleeps. */
+static bool deadline_init(void)
+{
+    struct itimerval prior;
+    struct sigaction action = {.sa_handler = overdue};
+    sigset_t allow;
+    sigemptyset(&action.sa_mask);
+    sigemptyset(&allow);
+    sigaddset(&allow, SIGALRM);
+    return !getitimer(ITIMER_REAL, &prior) && !timerisset(&prior.it_value) &&
+           !sigaction(SIGALRM, &action, NULL) &&
+           !sigprocmask(SIG_UNBLOCK, &allow, NULL);
+}
+
+static const char *services(unsigned *mask, bool all)
+{
+    if (healthy_smb()) *mask |= 1;
+    else if (!all) return "service";
+    if (expired) return "deadline";
+    if (healthy_nfs()) *mask |= 2;
+    else if (!all) return "service";
+    if (expired || !sn_storage_same()) return "changed";
+    if (healthy_rtorrent()) *mask |= 4;
+    else if (!all) return "service";
+    if (expired) return "deadline";
+    if (healthy_observer()) *mask |= 8;
+    else if (!all) return "service";
+    if (expired) return "deadline";
+    if (!access(SN_ROOT "/usr/sbin/revival-discovery", X_OK) && healthy_discovery())
+        *mask |= 16;
+    return *mask == 31 ? "ok" : "service";
+}
+
+struct sample {
+    int wanted[4];
+    int lan;
+    struct stat identity;
+    struct timespec begin;
+    bool timed;
+};
+
+/* No service lock, no action and no positive decision before check.lock.
+ * A preempting quiesce can complete even if these reads are delayed. */
+static const char *preview(struct sample *p, bool observe)
+{
+    expired = 0;
     memset(&gate, 0, sizeof(gate));
+    if (!observe) {
+        const struct itimerval timer = {.it_value.tv_sec = 1, .it_interval.tv_sec = 1};
+        if (!deadline_available || clock_gettime(CLOCK_MONOTONIC, &p->begin) ||
+            setitimer(ITIMER_REAL, &timer, NULL))
+            return "deadline";
+        p->timed = true;
+    }
     if (!normal()) return "control";
     if (!healthy_md()) return "array";
     if (!equals(SUP "/snapshot", "mode=normal\nraid=healthy\n", 0644)) return "snapshot";
     if (!revival_permit(&gate) || !ordinary_gate()) return "storage";
     if (!no_boot_work()) return "boot";
-    int wanted[4];
     for (unsigned i = 0; i < 4; ++i) {
-        wanted[i] = read_mode(i);
-        if (wanted[i] < 0) return "intent";
+        p->wanted[i] = read_mode(i);
+        if (p->wanted[i] < 0) return "intent";
     }
-    if (healthy_smb()) *mask |= 1;
-    if (healthy_nfs()) *mask |= 2;
-    if (!sn_storage_same()) return "changed";
-    if (healthy_rtorrent()) *mask |= 4;
-    if (healthy_observer()) *mask |= 8;
-    if (!access(SN_ROOT "/usr/sbin/revival-discovery", X_OK) && healthy_discovery())
-        *mask |= 16;
+    p->lan = open(RUN "interface", INPUT);
+    if (p->lan == 9) {
+        p->lan = fcntl(9, F_DUPFD_CLOEXEC, 10);
+        close(9);
+    }
+    struct stat *s = &p->identity;
+    if (p->lan < 0 || fstat(p->lan, s) || !S_ISREG(s->st_mode) || !owned(s) ||
+        s->st_nlink != 1 || (s->st_mode & 0022)) return "changed";
+    return NULL;
+}
+
+static bool same_interface(const struct sample *p)
+{
+    struct stat now;
+    const struct stat *s = &p->identity;
+    return !lstat(RUN "interface", &now) && now.st_dev == s->st_dev &&
+           now.st_ino == s->st_ino && now.st_mode == s->st_mode && owned(&now) &&
+           now.st_nlink == 1 && now.st_size == s->st_size &&
+           now.st_ctim.tv_sec == s->st_ctim.tv_sec && now.st_ctim.tv_nsec == s->st_ctim.tv_nsec;
+}
+
+/* Once quiesce has returned, stop scripts must not find a service locked by
+ * this worker. Volatile facts (NFSD, listeners, process generation) cannot
+ * be certified by an earlier file snapshot. Check them under serialization. */
+static const char *decide(const struct sample *p, unsigned *mask, bool observe)
+{
+    if (expired || !normal() || !same_interface(p) || !ordinary_gate() ||
+        !sn_storage_same() || !healthy_md() || !no_boot_work()) return "changed";
+    const char *why = services(mask, observe);
+    if (strcmp(why, "ok")) return why;
     for (unsigned i = 0; i < 4; ++i)
-        if (read_mode(i) != wanted[i]) return "intent_changed";
-    if (!normal() || !healthy_md() || !no_boot_work() || !ordinary_gate() ||
-        !sn_storage_same() || !equals(SUP "/snapshot", "mode=normal\nraid=healthy\n", 0644))
-        return "changed";
-    return *mask == 31 ? "ok" : "service";
+        if (read_mode(i) != p->wanted[i]) return "intent_changed";
+    if (expired || !normal() || !healthy_md() || !no_boot_work() || !ordinary_gate() ||
+        !sn_storage_same() || !equals(SUP "/snapshot", "mode=normal\nraid=healthy\n", 0644) ||
+        !same_interface(p)) return "changed";
+    return "ok";
+}
+
+static bool late(const struct sample *p)
+{
+    const struct itimerval off = {0};
+    struct timespec end;
+    return p->timed && (setitimer(ITIMER_REAL, &off, NULL) || expired ||
+           clock_gettime(CLOCK_MONOTONIC, &end) || end.tv_sec > p->begin.tv_sec + 1 ||
+           (end.tv_sec == p->begin.tv_sec + 1 && end.tv_nsec >= p->begin.tv_nsec));
 }
 
 static int bind_lock(const char *path, int slot, bool create)
@@ -264,8 +357,16 @@ static int cycle(bool observe)
     unsigned long long start = monotonic_ns();
 #endif
     unsigned mask = 0;
+    struct sample p = {.lan = -1};
+    const char *why = preview(&p, observe);
     int locked = bind_lock(SUP "/check.lock", 9, !observe);
-    const char *why = locked == 1 ? classify(&mask) : locked == 0 ? "busy" : "lock";
+    if (locked == 1 && !why) why = decide(&p, &mask, observe);
+    if (p.lan >= 0 && close(p.lan)) why = "changed";
+    if (late(&p)) why = "deadline";
+    struct stat stopping;
+    if (locked != 1) why = locked ? "lock" : "busy";
+    else if (!observe && !lstat(SUP "/shutdown", &stopping))
+        why = "shutdown";
     if (locked == 1 && (!same_as(9, SUP "/check.lock", 0600) ||
         (!observe && !same_as(8, SUP "/worker.lock", 0600)))) {
         close(9);
@@ -279,12 +380,12 @@ static int cycle(bool observe)
         rc = fast ? 0 : 3;
     } else if (locked < 0) {
         rc = 1;
-    } else if (locked && !fast) {
+    } else if (locked && !fast && strcmp(why, "shutdown")) {
         rc = slow_path();
     }
     if (locked == 1 && close(9)) return 1;
 #ifdef SN_MEASURE
-    if (!observe) marker(start, why, mask, locked == 1 && !fast, rc);
+    if (!observe) marker(start, why, mask, locked == 1 && !fast && strcmp(why, "shutdown"), rc);
 #endif
     return rc;
 }
@@ -308,6 +409,7 @@ int main(int argc, char **argv)
     if (chdir(SN_ROOT "/") || !safe_run()) return 65;
     if (!strcmp(argv[1], "observe")) return cycle(true);
     if (strcmp(argv[1], "run")) return 64;
+    deadline_available = deadline_init();
 #ifdef SN_MEASURE
     prepare_trace();
 #endif

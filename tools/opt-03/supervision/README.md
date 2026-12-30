@@ -84,3 +84,25 @@ I numeri sono locali a ciascun profilo e cambiano quando spariscono
 processi. Confrontare i rami omologhi. Non attribuire il tempo di un
 figlio eliminato interamente al risparmio, perché parte del lavoro può
 spostarsi nel chiamante.
+
+## Cosa sposta la sola configurazione di BusyBox?
+
+Per separare la dispatch di ash dalle modifiche agli script, usare il tar
+1.37.0 e il pacchetto di Buildroot 2025.02.20 con le patch nel loro ordine
+originale. La directory di uscita deve essere nuova, con un nome breve e
+senza spazi. La build è solo per il PC.
+
+```sh
+d=tools/opt-03/supervision
+sh "$d/build-boxes.sh" "$BB_TAR" "$BUILDROOT" "$DEST"
+python3 -B "$d/nofork.py" "$DEST" > /tmp/opt03-nofork.json
+cmp /tmp/opt03-nofork.json wiki/docs/testing/evidence/opt-03/idle-v1/nofork.json
+```
+
+Le quattro varianti sono ref (entrambe disattivate), solo (NOFORK),
+stand (STANDALONE) e nf (entrambe). PREFER_APPLETS rimane disattivata.
+Il replay vincola l'albero ordinato ed esclude il preambolo del worker.
+Un comando in una sostituzione di comando può richiedere comunque un
+figlio. Gli identificativi omessi sono ordinali della fixture.
+Una modifica globale di ash avrebbe conseguenze sugli altri script del
+sistema. In questa campagna l'immagine installata mantiene BusyBox intatta.

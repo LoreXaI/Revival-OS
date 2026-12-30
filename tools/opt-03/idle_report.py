@@ -23,7 +23,7 @@ PUBLIC = Path(__file__).resolve().parents[2] / 'wiki/docs/testing/evidence/opt-0
 REF_SHA = '6d76bc1cae44c88cb3350be4a74991a4fde1b0b76f7f92c1c9a09530203903cf'
 NS = ('current_ns', 'vector_ns', 'residual_ns')
 REASONS = {'ok', 'service', 'lock', 'busy', 'control', 'array', 'snapshot', 'storage',
-           'boot', 'intent', 'intent_changed', 'changed', 'shutdown'}
+           'boot', 'intent', 'intent_changed', 'changed', 'shutdown', 'deadline'}
 # Focus sets overlap branches and each other. In particular id.web is also HTTPS.
 FOCUS = {
     'timer_setup': {'sleep 15'},
