@@ -1,0 +1,15 @@
+{
+  "attachments": {
+    "build.json": "f83147adbd340b7998a11c8e7e22d58882a5b9c441643b016075cc6595a3359b",
+    "consumers.json": "19b32188939546e98e9fb3d9eaf8354d2aa9414d3633e0143f3945930715ba0a",
+    "nas.json": "84488b6b4cac25cf7cef0f3d77ab5751c55de875238bbaddab68afc50970969e"
+  },
+  "code": "11f8fafa92813adcd843e825a467538242bcfadb",
+  "conditions": "TS-419P+ 6282 LCD, standalone H3-01B, Linux 6.12.119. Nessun dispositivo eSATA. Stato istantaneo, velocità Ethernet in Mbit/s, offset e taglie in byte.",
+  "inputs": "4734d020ddaf403c74d56a5a42178eb82eaf291a, e6555469d83530988a0ab3be951aa6ee86852347, 8b29e065118d6c5cbf47646b90be5228896f5d58",
+  "limits": "Immagini, personalizzazione, ricevute complete e console rimangono private. Nessun dispositivo eSATA, trasferimento esterno o impulso LED.",
+  "reproduce": "kernel/candidate-191/README.md, kernel/scripts/verify-patches.py --firstboot --sata-01b e tools/consolidation-191/sata/replay.py dalla radice. Verificare SHA256SUMS.txt nella cartella degli allegati.",
+  "sources": "build.json riporta i digest dei materiali del laboratorio e del riduttore di confronto dei tre profili. consumers.json fissa file e test del replay host. nas.json estrae driver, porte relative, collegamenti, stato cache e RAID dalla ricevuta privata dello stesso avvio OPT-01.",
+  "topic": "sata-01-r",
+  "version": "v1"
+}

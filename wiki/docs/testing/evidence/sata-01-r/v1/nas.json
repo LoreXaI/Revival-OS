@@ -1,0 +1,108 @@
+{
+  "cached_disk_power": [
+    "spinning",
+    "spinning"
+  ],
+  "ethernet": {
+    "ge0": {
+      "carrier": "1",
+      "driver": "mv643xx_eth_port",
+      "operstate": "up",
+      "speed": "1000"
+    },
+    "ge1": {
+      "carrier": "0",
+      "driver": "mv643xx_eth_port",
+      "operstate": "down",
+      "speed": "-1"
+    }
+  },
+  "ext4": {
+    "errors_count": 0,
+    "forced_shutdown": 0
+  },
+  "external_esata": "deferred",
+  "fdt_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "git": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+  "identity_sha256": "fb2745e6c418dea7634188fc0d57e85ce6bb6497ebbdde46a183190d98c2bcfb",
+  "logs": {
+    "native_probe_records_observed": false,
+    "storage_irq_rows_observed": false
+  },
+  "native": {
+    "ata_ports": [
+      1,
+      2
+    ],
+    "driver": "sata_mv",
+    "link_negotiated": false,
+    "phys": [
+      "phy-mvebu-sata",
+      "phy-mvebu-sata"
+    ]
+  },
+  "pcie": {
+    "ata_ports": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "controller": {
+      "current_speed": "2.5 GT/s PCIe",
+      "current_width": 1,
+      "device": "0x7042",
+      "max_speed": "2.5 GT/s PCIe",
+      "max_width": 4,
+      "mps_configured_B": 128,
+      "mps_supported_B": 256,
+      "mrrs_B": 512,
+      "registers": {
+        "devcap": "0x00000081",
+        "devctl": "0x2000",
+        "flags": "0x0011",
+        "lnkcap": "0x0003a441",
+        "lnksta": "0x1011"
+      },
+      "revision": "0x02",
+      "vendor": "0x11ab"
+    },
+    "raid_members_ata_ports": [
+      1,
+      2
+    ],
+    "root": {
+      "current_speed": "2.5 GT/s PCIe",
+      "current_width": 1,
+      "device": "0x6282",
+      "max_speed": "2.5 GT/s PCIe",
+      "max_width": 1,
+      "mps_configured_B": 128,
+      "mps_supported_B": 128,
+      "mrrs_B": 512,
+      "registers": {
+        "devcap": "0x00008000",
+        "devctl": "0x2000",
+        "flags": "0x0141",
+        "lnkcap": "0x0013ac11",
+        "lnksta": "0x3011"
+      },
+      "revision": "0x00",
+      "vendor": "0x11ab"
+    }
+  },
+  "profile": "H3-01B",
+  "raid": {
+    "array_state": "clean",
+    "degraded": "0",
+    "level": "raid1",
+    "mismatch_cnt": "0",
+    "raid_disks": "2",
+    "rd0": "in_sync",
+    "rd1": "in_sync",
+    "sync_action": "idle"
+  },
+  "sata02_led_mapping": "inconclusive",
+  "schema": "revival-sata01-r-live-v1",
+  "source_sha256": "02f6467c349f00ed4d50375a22e111de722df2e109b20d8d1b859f53b1b26d48"
+}

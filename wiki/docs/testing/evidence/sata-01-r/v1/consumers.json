@@ -1,0 +1,140 @@
+{
+  "candidate": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+  "dashboard": "8b29e065118d6c5cbf47646b90be5228896f5d58",
+  "files": {
+    "buildroot/full-system/direct-rootfs1/maintenance-state": {
+      "lines": "10-33",
+      "sha256": "651d0e5d6fed22374be2dec33cadf5359d76a5ae6b6b01c8aeb06f560d982c9f"
+    },
+    "buildroot/full-system/direct-rootfs1/usb-root": {
+      "lines": "4-41,44-72",
+      "sha256": "9fe00c76707bef3fb59c0b182241771099a094ad0aedcf3db787ec831dfc8850"
+    },
+    "buildroot/full-system/revival-raid-read-only": {
+      "lines": "29-83,181-190",
+      "sha256": "daf5b190a352c53c00b78522ce0dadd4196ce43dd4fdc9b79d00c70e94db588d"
+    },
+    "buildroot/full-system/revival-raid-startup": {
+      "lines": "175-239",
+      "sha256": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3"
+    },
+    "buildroot/full-system/revival-storage-health": {
+      "lines": "758-761,801-825",
+      "sha256": "56e0b907ef78abe43fe423ff81bdde8f52282ba5fd9435b199b4d094ca255675"
+    },
+    "buildroot/full-system/storage-health-native/health.c": {
+      "lines": "240-302,701-704",
+      "sha256": "b020a2fdc4065bdabdeefd021b519823db772fc21ce00ca2d6d01d5f742bc7ad"
+    },
+    "buildroot/full-system/storage-layout/S37revival-sata": {
+      "lines": "12-23",
+      "sha256": "377ca3f32ed65660209e24c75f3dc278d2f14544f61a183a36843a39b9e30eaa"
+    },
+    "buildroot/full-system/storage-layout/install-storage-layout.sh": {
+      "lines": "14-27,55-58",
+      "sha256": "5f11caa953d0783e8c795b64e996bea052c2d6a0a928becad0e4de1e89b0b0b2"
+    },
+    "buildroot/full-system/storage-layout/storage-identify.h": {
+      "lines": "9-74,142-150",
+      "sha256": "4cbe6ffed2dca169b2674984d32571b4974ae9d83fafbe8ebf5e1362840cc428"
+    },
+    "buildroot/full-system/storage-layout/storage-layout.c": {
+      "lines": "299-307,390-421,435-456,1121-1125,2046-2096",
+      "sha256": "c2fa729de44111a53ed417c9b5b926a031172d66cefe5ff6af09750fb9e72cc9"
+    },
+    "buildroot/full-system/storage-layout/storage-raid-boot": {
+      "lines": "362-389",
+      "sha256": "2935aff8c3c8801582a48aab73876e25519714a1be39e69df6c108af7517e242"
+    },
+    "buildroot/full-system/storage-layout/storage-raid-common.sh": {
+      "lines": "112-148",
+      "sha256": "bb7a9812e3003ae1629deac64abb731278b4f8ce9e64920c60ccbfa24c373f10"
+    },
+    "buildroot/full-system/storage-layout/storage-volumes": {
+      "lines": "151-178",
+      "sha256": "09587c7e1f9b3f4901cea2c32989730eea22f6812a9c6bab733280a48cf57230"
+    },
+    "buildroot/full-system/storage-layout/test-display-cache.c": {
+      "lines": "all",
+      "sha256": "842ab0000f274dc5a0c2a594715941a0ccb34e4556419493d755d7a6f224e5c1"
+    },
+    "buildroot/full-system/storage-layout/test-identify.c": {
+      "lines": "all",
+      "sha256": "2594053817d64427cc773a24c75ddff06720fbaa4b36b6dabee6b48d2b187d99"
+    },
+    "buildroot/full-system/storage-layout/test-identify.py": {
+      "lines": "all",
+      "sha256": "64c3b1e2e1ef4619a6deae449dc1ef477d3f75817d75d57f1f394ec6225bdf56"
+    },
+    "buildroot/full-system/storage-maintenance/revival-storage-maintenance": {
+      "lines": "333-363,768-781",
+      "sha256": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44"
+    },
+    "buildroot/full-system/storage-maintenance/test-scheduler.py": {
+      "lines": "44-57",
+      "sha256": "c22fa461be80dd4326d2d1d46c07d1570472a0d4f3cb547e0c1b308fb25c1107"
+    },
+    "buildroot/full-system/storage-policy/storage-topology.sh": {
+      "lines": "11-51,64-113",
+      "sha256": "70437b8831879d7c023b4252a6779f4a5fffd4db6a31c77c5784cbe220eb5cea"
+    },
+    "buildroot/full-system/usb-release-rescue.c": {
+      "lines": "291-301,386-418,834-861",
+      "sha256": "3dea4639546bf30a2839ceb0b5b254beb5de05d3f162aa03c6f06ac32dc4b042"
+    },
+    "recovery/firstboot-qualification/init": {
+      "lines": "13",
+      "sha256": "85c9a5198d6dcb440cd2c94763b9d355b65d923eb8e34c149cba6105f4799015"
+    },
+    "tools/dashboard-191/sata02/README.md": {
+      "lines": "all",
+      "sha256": "7ae502d20035050669b9734c1bb8370abd8be1362236aab79692879aa5de668c"
+    },
+    "tools/dashboard-191/sata02/led.py": {
+      "lines": "all",
+      "sha256": "1912fd9a178edc1373c25ae21919f7ca98d156b2f4e5b6a23a7e9e37c36624ad"
+    },
+    "tools/dashboard-191/sata02/pulse.c": {
+      "lines": "all",
+      "sha256": "04c395d7ba37d6564979c765aa7274cffed58cd287895568153d0d8839072bb0"
+    },
+    "tools/dashboard-191/sata02/test-pulse.c": {
+      "lines": "all",
+      "sha256": "ea31d40d39aa4e4f407e49909c3c69c54fe09a4841c02d466897d4c84a118505"
+    },
+    "tools/dashboard-191/sata02/test-pulse.py": {
+      "lines": "all",
+      "sha256": "cf0c4e01d2534d0f81f6bcdac56213986ec777539eab8f54262696b60b177949"
+    },
+    "tools/dashboard-191/sata02/test_led.py": {
+      "lines": "all",
+      "sha256": "cffbd8b99161b713061d57d72ced00e4d1526c8c58602e0125228894b20dcb06"
+    },
+    "ui/phase4/settings.js": {
+      "lines": "2104",
+      "sha256": "1bd6823cc540e8fb3695e32a276550937914d8a13e5f08896427ad25998e42a4"
+    },
+    "ui/phase4/storage-identify.js": {
+      "lines": "59",
+      "sha256": "5f99d99678fd35506774054f04475890d1d6c8ebfa25ec72bffb3f6e892e2a36"
+    },
+    "ui/phase4/view-storage-recovery.js": {
+      "lines": "359-365,458",
+      "sha256": "1cf0620d7b9a7344cb779905b7163e17a61393724176841bf173d4e80a39971b"
+    }
+  },
+  "filtered_literals": [
+    "buildroot/full-system/storage-layout/storage-layout.c:418:        strstr(disk->model,\"QEMU HARDDISK\") && !usb && !equals(disk->name,\"sda\"))"
+  ],
+  "sata02_tree": "e570a8a5c6257a81829f50ee47473bbbaba93841",
+  "scope": "host fixtures, synthetic only; no physical access",
+  "tests": {
+    "display": "PASS controller port, WWID, replacement, race and duplicate",
+    "identify": "PASS 54 in-memory checks, no block I/O",
+    "led": 6,
+    "pulse": "PASS synthetic only: 3 pulses, 11 refusals, 4 interrupted pulses",
+    "renumber": "PASS 18 PCI permutations, 5 exclusions",
+    "synthetic_bytes": 98304,
+    "topology": "PASS 10 synthetic checks. Primary role accepts an already associated native SATA p3. Registered role requires PCI 7042."
+  }
+}

@@ -1,6 +1,6 @@
 # Changelog 1.91 rispetto alla stabile 1.90
 
-**Candidata sperimentale · 29 dicembre 2026 · TS-419P+.** Il confronto parte dalla [stabile 1.90](testing/v1.90.md) e arriva alla composizione **LDMIA-U, CTR e MC-14** di [candidate/1.91](testing/opt-01.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
+**Candidata sperimentale · 30 dicembre 2026 · TS-419P+.** Il confronto parte dalla [stabile 1.90](testing/v1.90.md) e arriva alla composizione **LDMIA-U, CTR e MC-14** di [candidate/1.91](testing/opt-01.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
 
 [Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...85c4a56ea1b64bdcffd78e5ef6b3923533624447) · [Inventario dei file modificati](testing/evidence/opt-01/v1/changes.tsv) · [Verifiche e limiti](testing/index.md)
 
@@ -77,7 +77,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 - **Dischi ATA** — Per due membri sincronizzati il campionatore in C conserva la protezione standby di smartctl.
 - **Compatibilità termica** — Le configurazioni escluse dal percorso nativo continuano a usare il procedimento compatibile.
 - **Risveglio SATA** — Il supervisore gestisce per un massimo di 75 secondi una risposta ATA incerta se l'identità resta invariata.
-- **Controller SATA** — Il Device Tree SATA-01B configura i pin del controller integrato del Kirkwood.
+- **[Controller SATA](testing/sata-01-r.md)** — Il Kirkwood inizializza due porte con il profilo 01B e il 7042 conserva i due membri RAID1.
 
 ## Utenti, permessi e file
 
