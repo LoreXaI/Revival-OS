@@ -2,7 +2,7 @@
 
 [1.91 · H3 installata e ripresa delle prove](h3-191.md) · [LCD-EVENT sul Feroceon](h3-191.md#lcd-event) · [Qualifica eSATA](sata-01-r.md#scheda)
 
-[RAID1-BBL-01 · Integrità residua dopo il recupero](raid1-bbl-01.md)
+[RAID1-BBL-01 · Integrità residua dopo il recupero](raid1-bbl-01.md) · [RAID1-BBL-02 · Ispezione e attivazione assistita](raid1-bbl-02.md)
 
 [RAID1-READ · Distribuzione delle letture](raid1-read-phy.md) · [OPT-03 · Monitor LCD e supervisione](opt-03.md) · [HR-SOFTIRQ-01 · Periodicità RX e DIAG v2](hr-softirq-01.md) · [ASYM-01-PHY · Ricezione e copie](asym-01-phy.md) · [OPT-02-PHY · NFS e lettura anticipata](opt-02-phy.md) · [SCHED-00 e carico durante il check](sched-00.md) · [SATA-01-R e porte del 7042](sata-01-r.md) · [OPT-01 · Samba CTR e MC-14](opt-01.md) · [RAID1 LDMIA-U nella 1.91](raid1-191.md) · [Modifiche rispetto alla 1.90](../changelog.md)
 

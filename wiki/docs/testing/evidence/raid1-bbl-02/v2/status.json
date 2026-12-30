@@ -1,0 +1,78 @@
+{
+  "arm926": {
+    "before": {
+      "first": {
+        "console": "4cf1b42ab9b3b5fb3e943630e13b7c142d723d3c8e0219537a8e1e61d91a8813",
+        "start.json": "8ed6b653d37681e7e48314e0a4ef6102ccfebd95a1c84b28cb2d3fdb0fd07fb8"
+      },
+      "members_equal_to_seed_at_both_stops": 2,
+      "rejected": [
+        "REFUSED silent mount",
+        "REFUSED export bbl-mount",
+        "REFUSED export bbl-recover",
+        "REFUSED export mount",
+        "REFUSED final-health"
+      ],
+      "second": {
+        "console": "5304e37a1260389fc90024c7bd325e2d95c6227ca7400605eb33e9f49012f56a",
+        "start.json": "3cabebb9a498680aafecb809cf672e961dabece54eb473415fbb1a2d5534e1b5"
+      },
+      "verdict": "legacy"
+    },
+    "loopback": {
+      "deliveries": [
+        "DELIVERY SMB311 before",
+        "DELIVERY NFS3 before",
+        "DELIVERY SMB311 after",
+        "DELIVERY NFS3 after"
+      ],
+      "proof": {
+        "console": "a3ea7529027bc15c8bc3a3350b73723d225fca4c0ba1dd0881839bdeac9bf9f7",
+        "start.json": "5023a99a41ce5e1a1cc93cc822d8cea8c6d059681113ac80746999d7c99b2cf9"
+      }
+    },
+    "media": {
+      "ordinary_other_configured_root": true,
+      "proof": {
+        "console": "73e4ed1dea77be8fc70ac03eb47fc2c956cfc5d17cc748699ebd4dfadfe55e89",
+        "start.json": "ad87bdfbd232e31ef7d45ebd76bc7105bdeba1f581d36be121e970c4a53765cb"
+      },
+      "rejected": [
+        "MEDIA-REFUSED strict invalid",
+        "MEDIA-REFUSED ordinary invalid",
+        "MEDIA-REFUSED strict failed-output",
+        "MEDIA-REFUSED ordinary failed-output",
+        "MEDIA-REFUSED strict empty",
+        "MEDIA-REFUSED ordinary empty",
+        "MEDIA-REFUSED strict malformed",
+        "MEDIA-REFUSED ordinary malformed",
+        "MEDIA-REFUSED strict same",
+        "MEDIA-REFUSED ordinary same",
+        "MEDIA-REFUSED strict moved"
+      ]
+    },
+    "services": {
+      "first": {
+        "console": "ed10d38230c71486f1a70e874fd3c090ae91b17b7c2776958c3f2d8a1e63aed9",
+        "start.json": "04a92965c92bdf7478f11971f23517c081a7ee8409bcfb532d7e69c83e23c976"
+      },
+      "rejected": [
+        "REFUSED silent recover",
+        "REFUSED export bbl-mount",
+        "REFUSED export bbl-recover",
+        "REFUSED export recover",
+        "REFUSED final-health"
+      ],
+      "second": {
+        "console": "950e98fd1b66d6c29668316e2d798742e7498adb04a72232471dd8f694d1d94c",
+        "start.json": "1494863fac60f1b4681d3f55715d4536087af391d3115819b09c29f7509c68fb"
+      },
+      "verdict": "ready"
+    }
+  },
+  "overlay": {
+    "layout": "3010ccc593c6eebf5f6d7e0d68f1907e3fa3ea3c717e674fb2b3900993d62a9b",
+    "managed": "9be1d65d3c98af051b598d44c049f0659605c812db789ea8340fea80abf56ca5",
+    "storage-bbl-meta": "fa2a84563545dfaa8cb7f1fbf8094539b4329cbd490d3882c713c58ebc77c92b"
+  }
+}

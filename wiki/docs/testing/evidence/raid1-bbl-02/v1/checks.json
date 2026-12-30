@@ -1,0 +1,73 @@
+{
+  "active": {
+    "console": "22a9d3ab6d8813a8c12bc516d2524d117013077adac1f62c5a7d5d4d8f0b14d2",
+    "start.json": "6d3ad8672ebfd9dfedada45d2e3be795241eb904f1027dfd55c415b30a6ab2b0"
+  },
+  "active_stop_start_uptime_ms": {
+    "nfs": [
+      28790,
+      38180
+    ],
+    "smb": [
+      27670,
+      35970
+    ]
+  },
+  "archive": "PASS 26 archive cases",
+  "cold": [
+    {
+      "console": "1b623bfabd30262573085787998bb1bea8cf818c435adc429dcdf80940ff2601",
+      "start.json": "49290e95a4086633c8c3698c3c8006e905811407d16bedb4584624709cab9d61"
+    },
+    {
+      "console": "593781e055d1d2743983f6a3d682ccce53477aab86c95b9c3165b98aa90d31e8",
+      "start.json": "b3eeee04cc62af0d662397d19a39d80b87018101597d8819a5c6b2f3b1561c3e"
+    }
+  ],
+  "during": {
+    "nfs": {
+      "exit": 0,
+      "matched_bytes": 8388608,
+      "start_bytes": 65536
+    },
+    "smb": {
+      "exit": 1,
+      "matched_bytes": 8388608,
+      "start_bytes": 65536
+    }
+  },
+  "loopback": [
+    "DELIVERY SMB311 before",
+    "DELIVERY SMB311 after",
+    "DELIVERY NFS3 before",
+    "DELIVERY NFS3 after"
+  ],
+  "repeat_during_job": "refused",
+  "service": {
+    "console": "bfcfb643f0a48cfb2a7be949663795e7d29f74eafb262a1d99106ca1e57eee70",
+    "start.json": "667f0bb9b1239e1dbc73092a0faa04bacc0184605d11e67bd3cc65b07ed9e0af"
+  },
+  "stop_start_uptime_ms": {
+    "nfs": [
+      24830,
+      33090
+    ],
+    "smb": [
+      23760,
+      30840
+    ]
+  },
+  "suite": {
+    "check.log": "e57a74635f0231102629e021bc03ca3c13758a4bd2055a499d6c9a9f30aef676",
+    "scheduler-full.log": "56d2807f2778e8d90eae3dbb1bd950be7f73e49572a37027a11d9639340cf448",
+    "test-bbl.py.log": "ae17d0f6ef6d7df030eb19b70224b9f364daabad6c8ff243043d268e943227ac",
+    "test-observation.py.log": "af4c4615357ea34b7f2b782db5733e1d60cb73873196ed0e958565e43eb0b1dc",
+    "test-raid-bbl.py.log": "f3d4fabfa4477ef0b296737efa7312a3a94aec507386d947207044c990903ef0",
+    "test-raid-boot.py.log": "98d1c6c2d91539f8088fea501d5263e705f3ab50a6092adc5b03ebe00d760d14",
+    "test-storage-events.py.log": "7e984a0061a6f801088a3b30f5a976e6041b4ec714dfcfa886ec416828c1c8b5",
+    "test-storage-health.py.log": "3b8ede38ebe7ae9339c2be7677af36ae59bbd322699616ac8a4799afef3b4e98",
+    "test-thermal.py.log": "febf2419fce7708ce853d0f57b3f806312219e0f36c0b281f6aeb2b8afca9e14",
+    "ui.log": "9ec1c60fdb490ba0241ad128d9506575145b50033669d02a1fd2df695d482267",
+    "web.log": "81081ac6f861df590c29b2cde29e71d32356d1b24bd3babfe23d25026db4aa51"
+  }
+}

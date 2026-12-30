@@ -1,0 +1,113 @@
+{
+  "campaign": "RAID1-BBL-02-PHY",
+  "expiry": {
+    "new": {
+      "console": "9ffdd3def5b5befaaa603f3ed9b319924fef09b69893b2ad61a88a4b992cd0cc",
+      "result": "EXPIRED-REFUSED"
+    },
+    "old": {
+      "console": "708ad2c131b4fd429f6ef21438e0756f4fcf4a8e48a3a96b789467d5b981ea4a",
+      "result": "EXPIRED-ACCEPTED"
+    }
+  },
+  "files": {
+    "arm-boundary.json": "0807dc821516e26039b5f9ad7a545371917c1f2b6969eb08d3235b02d7d0df75",
+    "arm-new.json": "563ff95c6ca2e88458db96d1b45f0890fbfb959c093a65ea047dd49eb62e42df",
+    "forward.json": "8047e86d8ade7f4c53594ab4bc2f2f0675f18c97556bd8b1e78ee9a5de02804c",
+    "freeze-v2.json": "7e69700bc20f3968f649ebb34cacf73a27e397f386ea2276d1a397232e00381f",
+    "g13-v2.json": "23222d230f13e4026f7f1ac4154e6d31b4b29842cb27524f647400d1d9da1fb3",
+    "inverse.json": "df1d793ae03ab582aa22257fab718f3f610447361a3063885c3e0ea6db1246de",
+    "live2.json": "f2b302b58d0c499539dba24db34be0f5538b5e199cc62e2355c8dd8fc4857e1a",
+    "partial-v2.json": "5e4157baf17ee10917a48b9e98d274385958186bfeedb1cbb07d07c718d4f6ec",
+    "status.json": "b46fba612323a967a693e91473cae43ceecad811cd78dc9e6e9a8c3e454452a5"
+  },
+  "matrix": [
+    {
+      "bitmap_requested": false,
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "console": "2026f1d304acfbad9b765c8e155e455633b7b02d8f95e479c980ef208087c420",
+      "features": [
+        "0x0",
+        "0x0"
+      ],
+      "log": [
+        "512 entries available at offset -8 sectors",
+        "512 entries available at offset -8 sectors"
+      ],
+      "observations": 2,
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "reserve": "ready",
+      "status": "clear"
+    },
+    {
+      "bitmap_requested": false,
+      "case": [
+        "raid1",
+        2,
+        "1.2"
+      ],
+      "console": "41eeb3e086cc9d8fdebe74f1de11b95b79370673a27379bb3ab334237c6b3656",
+      "features": [
+        "0x0",
+        "0x0"
+      ],
+      "log": [
+        "512 entries available at offset 16 sectors",
+        "512 entries available at offset 16 sectors"
+      ],
+      "observations": 2,
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "reserve": "ready",
+      "status": "clear"
+    },
+    {
+      "bitmap_requested": true,
+      "case": [
+        "raid1",
+        2,
+        "1.0"
+      ],
+      "console": "dbb465be8d3178542bec839b2a0b3dd98d3e1afb61e592a3ce2aae4cbf160433",
+      "features": [
+        "0x1",
+        "0x1"
+      ],
+      "log": [
+        "512 entries available at offset -8 sectors",
+        "512 entries available at offset -8 sectors"
+      ],
+      "observations": 2,
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "reserve": "ready",
+      "status": "clear"
+    },
+    {
+      "bitmap_requested": true,
+      "case": [
+        "raid1",
+        2,
+        "1.2"
+      ],
+      "console": "c2aee947b3a5241b176c58719facc67abf041af7f053e0536ff15bcbec553a91",
+      "features": [
+        "0x1",
+        "0x1"
+      ],
+      "log": [
+        "512 entries available at offset 16 sectors",
+        "512 entries available at offset 16 sectors"
+      ],
+      "observations": 2,
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "reserve": "ready",
+      "status": "clear"
+    }
+  ],
+  "origin": "818fee736b27b6f822be6cc7f5a94b4e970e3d58",
+  "reference": "99874d49fbb2e98d4f2f0b18ff4c37d0e50122a015c544e013a01a0d5e20a772",
+  "scope": "offline"
+}

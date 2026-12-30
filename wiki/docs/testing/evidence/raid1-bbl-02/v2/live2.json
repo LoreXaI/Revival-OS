@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "boot": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+  "kit": {
+    "layout": "3010ccc593c6eebf5f6d7e0d68f1907e3fa3ea3c717e674fb2b3900993d62a9b",
+    "managed": "9be1d65d3c98af051b598d44c049f0659605c812db789ea8340fea80abf56ca5",
+    "storage-bbl-meta": "fa2a84563545dfaa8cb7f1fbf8094539b4329cbd490d3882c713c58ebc77c92b",
+    "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38"
+  },
+  "sources": {
+    "end.json": "bb3a906a02ee666b5d33a5210caa7d92d1316c636b63d7cc501d40e054e2001d",
+    "bridge.json": "f074ec966d009dbb74b11d2ac8c999b660afb699a65bc1b55d23c2e580f6581e",
+    "browser_log": "0bce3f13f0021dd9f663a0f0dff4b951806fd1205ea9a61c07149f2c8ea6d753"
+  },
+  "dropped_202": true,
+  "confirmed_fetch": 1,
+  "columns": [
+    "action",
+    "role",
+    "forwarded",
+    "http",
+    "json_bytes",
+    "phase"
+  ],
+  "rows": [
+    [
+      "status",
+      "absent",
+      false,
+      403,
+      46,
+      "None"
+    ],
+    [
+      "status",
+      "viewer",
+      false,
+      401,
+      48,
+      "None"
+    ],
+    [
+      "status",
+      "expired",
+      false,
+      401,
+      48,
+      "None"
+    ],
+    [
+      "commit",
+      "admin",
+      false,
+      403,
+      67,
+      "None"
+    ],
+    [
+      "commit",
+      "admin",
+      false,
+      403,
+      67,
+      "None"
+    ],
+    [
+      "commit",
+      "admin",
+      false,
+      403,
+      67,
+      "None"
+    ],
+    [
+      "status",
+      "admin",
+      true,
+      200,
+      4483,
+      "None"
+    ],
+    [
+      "plan",
+      "admin",
+      true,
+      200,
+      618,
+      "None"
+    ],
+    [
+      "commit",
+      "expired",
+      false,
+      401,
+      48,
+      "None"
+    ],
+    [
+      "status",
+      "admin",
+      true,
+      200,
+      4482,
+      "None"
+    ],
+    [
+      "plan",
+      "admin",
+      true,
+      200,
+      618,
+      "None"
+    ],
+    [
+      "commit",
+      "admin",
+      true,
+      202,
+      132,
+      "queued"
+    ],
+    [
+      "commit",
+      "admin",
+      true,
+      409,
+      56,
+      "None"
+    ],
+    [
+      "status",
+      "expired",
+      false,
+      401,
+      48,
+      "None"
+    ],
+    [
+      "status",
+      "admin",
+      true,
+      200,
+      4614,
+      "unmounting"
+    ],
+    [
+      "status",
+      "admin",
+      true,
+      200,
+      4637,
+      "prepared"
+    ]
+  ],
+  "commit_http": [
+    202,
+    409
+  ],
+  "jobs": 1,
+  "phases": [
+    "queued",
+    "unmounting",
+    "prepared"
+  ],
+  "managed": {
+    "same_array_fs_members": true,
+    "access": "read-only",
+    "payload_sha256_match": true,
+    "bbl": "ready",
+    "export_offered": true,
+    "integrity_pending": false
+  }
+}
