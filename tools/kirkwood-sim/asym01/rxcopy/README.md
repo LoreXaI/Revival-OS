@@ -27,6 +27,7 @@ set -eu
 e=../../../../wiki/docs/testing/evidence/asym01-rx/v2
 (cd "$e"; sha256sum -c SHA256SUMS.txt)
 python3 -B guest/reduce.py "$e/observations.json" | cmp - "$e/guest.json"
+python3 -B guest/opportunity.py "$e/guest.json" | cmp - "$e/opportunity.json"
 python3 -B ram/reduce.py --verify "$e/ram.json"
 python3 -B asm/test_geometry.py
 python3 -B asm/geometry.py | cmp - "$e/geometry.json"
@@ -61,3 +62,7 @@ python3 -B guest/stage.py count "$tmp/run" "$tmp/linux/arch/arm/boot/zImage"
 `d16` indica la posizione dell'immagine nel lanciatore OPT-02 riutilizzato. Nessun cambio di pipe o driver. `pair` richiede ALIGN e PAGE senza COUNT. `reset` usa tutti e tre i livelli e prova ENOSPC. `native` senza zImage seleziona il kernel intatto tramite `run:native:up:write`. `same` identifica la procedura esclusa di reset esterno sul kernel intatto. Il lanciatore esige gli ingressi privati fissati. Usare solo il guest senza NIC e con dischi sintetici. Il codice shell generato è interno al guest. Per il ritorno chiudere QEMU e ripartire con il kernel originale. Nessuno stato del NAS partecipa alla prova.
 
 Il primo tentativo di cessione respingeva anche F_SEAL_SEAL ordinario. La versione provata consente quel solo bit e vieta le restrizioni di scrittura. La revisione indipendente ha fatto ripristinare il tracepoint del prefisso nel percorso 1 prima dei lanci finali. I casi `original`, `off`, `same` e `separated` sono esclusi. I primi tre riusano lo stesso inode dopo ENOSPC e reset esterno. Il quarto separa gli inode e completa i controlli funzionali, ma scade all'arresto. Il controllo finale conserva lo stesso inode fra errore e ripresa, libera spazio, richiede O_TRUNC e fsync dal client e verifica dimensione zero dopo lo smontaggio. Restano da qualificare RPC interrotte reali, duplicati, autenticazione diversa, mmap e truncate concorrenti, memoria sotto pressione, guasti di writeback, lock e durabilità su disco. La prova di spazio esaurito riguarda il limite tmpfs, non esaurisce la RAM del kernel.
+
+## Cosa suggeriscono le controprove?
+
+In opportunity.json ogni scenario riguarda una RPC intera. I valori 0, 1, 2 mantengono tutti i tentativi o li interrompono dopo una o due posizioni occupate consecutive. Si omette soltanto il tentativo di cessione aggiuntivo. Restano le ricerche native di shmem e i controlli VFS. I casi misti sono sintetici. Il modello include le somme delle finestre prima scrittura e riscrittura, escludendo controlli e intervalli fra le due. Non è il tempo di un flusso continuo. Il conteggio CALGN riguarda solo le coppie di tratti indicate e l'ELF H3/96, senza simulazione delle linee residenti o del tempo di esecuzione.
