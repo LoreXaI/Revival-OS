@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+    "obj/System.map": "eec9d87e93af4268b3de9d99c5dd0d35a087eb15f113ac26f634cf2f3fafb2ae",
+    "obj/arch/arm/boot/compressed/vmlinux": "0759e30b36d2d12cbe9898b961bb1bb842c84ddf12d7564f265111bb1c51ba1b",
+    "obj/arch/arm/boot/zImage": "a94678e0d7991f0738a6539902b8519e9b1a46e7880d5a50ca7a2c4e23146530",
+    "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+    "obj/vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d"
+  },
+  "baseline": {
+    "before_rootfs_free_B": 5094800,
+    "image_B": 1665204,
+    "prefix_free_B": 169804,
+    "resident_B": 5358192,
+    "uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+  },
+  "catalog": 49,
+  "compiled": 50,
+  "diag": "358a069022cf33e40d695fef2eb0f2c09943e35892cd23bc3d47f8a85aa1c650",
+  "negative": [
+    "old-raid1",
+    "old_instead_of_diag",
+    "bad-initramfs-module",
+    "p1-missing-module",
+    "wrong-p1",
+    "missing-note",
+    "corrupt-header",
+    "corrupt-data",
+    "same-image",
+    "trailing",
+    "bad-dtb",
+    "six-blocks",
+    "too-large",
+    "entry",
+    "bad-return",
+    "short-ram"
+  ],
+  "notes": {
+    "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+    "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+  },
+  "offline": true,
+  "p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+  "physical": false,
+  "prefix_replay": true,
+  "runner": "0b619d7e1d331a3c779b540e3769ae8bb5955d6c66e6d2861e980e1f012aff21",
+  "schema": 1,
+  "usb_root": 12
+}

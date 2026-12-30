@@ -1,0 +1,526 @@
+{
+  "arm_code_txt_sha256": "75b624c768395f414549eacef3260d73633a0a501edf92e14ce1386d33d2419c",
+  "builds": {
+    "DIAGv2": {
+      "commit": "9e868aab4f80a7b63c16e85a4db74306327558c1",
+      "functions": {
+        "clocksource_mmio_readl_down": {
+          "literal_words": 0,
+          "selected_direct_bl": {},
+          "symbol_bytes": 40,
+          "symbol_sha256": "f1f8042c44672061b71d765533234410d1680d7c8b52850ff2592d5b1c532d37"
+        },
+        "handle_softirqs": {
+          "literal_words": 16,
+          "prologue_stack_bytes": 160,
+          "selected_direct_bl": {
+            "ktime_get": [
+              "0x80",
+              "0x14c"
+            ],
+            "phy01_put": [
+              "0x300",
+              "0x364",
+              "0x454",
+              "0x490"
+            ]
+          },
+          "symbol_bytes": 1404,
+          "symbol_sha256": "52aed0a161d7629e9464097f453ad2a263bb621d67c8a85ecb4e802573db73d8"
+        },
+        "ktime_get": {
+          "literal_words": 4,
+          "selected_direct_bl": {},
+          "symbol_bytes": 144,
+          "symbol_sha256": "ccc6056363683f4747a47645a3e2f178298a0462da2135bd07ca059ab9a5f56a"
+        },
+        "ktime_get_mono_fast_ns": {
+          "literal_words": 1,
+          "selected_direct_bl": {},
+          "symbol_bytes": 100,
+          "symbol_sha256": "44e7683ced859b5e4a52578e112b56b54aa8d8cbe4aee8cf8c41399050cd2acf"
+        },
+        "mv643xx_eth_collect_events": {
+          "literal_words": 3,
+          "selected_direct_bl": {
+            "phy01_put": [
+              "0xa0",
+              "0x1b0"
+            ]
+          },
+          "symbol_bytes": 460,
+          "symbol_sha256": "e0ea0d83ed54d010fe6906fd6ee4393ffdbced7376e9ea071063cf3f184cd685"
+        },
+        "mv643xx_eth_irq": {
+          "literal_words": 2,
+          "selected_direct_bl": {
+            "phy01_put": [
+              "0x64"
+            ]
+          },
+          "symbol_bytes": 212,
+          "symbol_sha256": "3177ad365925145a014b0f50dc52c3fe227dd93694608f0f1e210d97051c60d6"
+        },
+        "mv643xx_eth_poll": {
+          "literal_words": 12,
+          "prologue_stack_bytes": 176,
+          "selected_direct_bl": {
+            "ktime_get": [
+              "0x4c",
+              "0x43c"
+            ],
+            "napi_gro_receive": [
+              "0x788"
+            ],
+            "phy01_put": [
+              "0x100",
+              "0x50c",
+              "0x864",
+              "0xa60"
+            ]
+          },
+          "symbol_bytes": 2796,
+          "symbol_sha256": "b5ecf03f4c41c04ab54670e6bad6219853240825ec768386a8c1a822d8db9b49"
+        },
+        "net_rx_action": {
+          "literal_words": 4,
+          "selected_direct_bl": {},
+          "symbol_bytes": 568,
+          "symbol_sha256": "a33175d72b9e2cd406fffacdeddb53d0fd2cc73d5dee5eb9e13810cac0ae8af4"
+        },
+        "orion_read_sched_clock": {
+          "literal_words": 1,
+          "selected_direct_bl": {},
+          "symbol_bytes": 40,
+          "symbol_sha256": "45ac0b22c690519ef49e1c95eb19563d2662d72105d9b72dad6b4eaee0879103"
+        },
+        "phy01_put": {
+          "literal_words": 2,
+          "selected_direct_bl": {
+            "ktime_get": [
+              "0x48"
+            ]
+          },
+          "symbol_bytes": 232,
+          "symbol_sha256": "712307dc5e27edf3a47229b5159b42ad95b57e838edbc5324e311e41ebc6287c"
+        },
+        "sched_clock": {
+          "literal_words": 0,
+          "selected_direct_bl": {},
+          "symbol_bytes": 20,
+          "symbol_sha256": "fd9e299833032b95dc05a25b46761e78dd3eba78b1ecdc7ccfbffb59089e7795"
+        },
+        "sched_clock_noinstr": {
+          "literal_words": 1,
+          "selected_direct_bl": {},
+          "symbol_bytes": 172,
+          "symbol_sha256": "e4b5fb554dd4adcb70f07b69f53a0915344a1e9bea998f2a27be10fee5bdaccb"
+        },
+        "tick_handle_periodic": {
+          "literal_words": 4,
+          "selected_direct_bl": {
+            "phy01_put": [
+              "0x78",
+              "0xc8"
+            ]
+          },
+          "symbol_bytes": 332,
+          "symbol_sha256": "9680cec7674958141dc39f105c1b6d9b42f9f4f80053d9aa906a0f802124969c"
+        },
+        "timekeeping_cycles_to_ns": {
+          "literal_words": 0,
+          "selected_direct_bl": {},
+          "symbol_bytes": 188,
+          "symbol_sha256": "58c1d247a1f6f5d7573d31d19511b7f66055f28cd83b2774e51ebc8e5c7cbcc5"
+        },
+        "tk_clock_read": {
+          "literal_words": 0,
+          "selected_direct_bl": {},
+          "symbol_bytes": 28,
+          "symbol_sha256": "ab822eafcaace840eb1b25395144cd63d90584d1a38efde5ca72826cd0c764ec"
+        }
+      },
+      "notes_sha256": "ad72b9b94583268cc0c166bde4c6cb81d798a5d4b645123269433a77741b3848",
+      "source_sha256": {
+        "drivers/clocksource/timer-orion.c": "7f888676744067cd01c2d1bb2e45dad704ba526e2c5d1941913f527bf1a7fc73",
+        "drivers/net/ethernet/marvell/mv643xx_eth.c": "47b1b71cddfcdb1d1ac26b2e1b1eacb1b2d3254d95c574195e06c85c1e53c22e",
+        "include/linux/phy01.h": "41991aa3f265e078e6a9376dd71d4846047f324452cb1a5d624d9059e0432dfc",
+        "include/linux/sched/clock.h": "33c3259f1d764f5c9eca141f5e7350c14018540bfecd73c9aa8c66723f27a0fd",
+        "include/linux/timekeeping.h": "8434524eb356d8b0c0368ad0ecb2cb65d9194eeda71e0b729552219c35d7fec4",
+        "kernel/hr_decision.h": "ae954e91507e1c45df510f3139e2800aa2a1e4e9c5051965c03e0522a367afb1",
+        "kernel/phy01.c": "68f56b31ecec76e21fe82691b55cd1f0e853d523c6fc7988f7689bdb64062c9a",
+        "kernel/softirq.c": "5768d90a494620605c78398fe901a223b8a05c80fe3953382c1f58a53f3c6120",
+        "kernel/time/sched_clock.c": "109e2fde866313ccadf08baa74f4e9276b28fa64823c1af8744dbada467d47f0",
+        "kernel/time/timekeeping.c": "b19a6aa16b5b1192c31b8a1c7d394e862da6ebba5ca9b8e8a9fa32a06fa01818"
+      },
+      "vmlinux_sha256": "77418b0b9bb906767dde2c2ad07c23cb4483297d92efb7d070748aa2372154ca"
+    },
+    "H3": {
+      "commit": "95fa192b6d9fcc2b4d0f0b6b20bb76d902055bad",
+      "functions": {
+        "clocksource_mmio_readl_down": {
+          "literal_words": 0,
+          "selected_direct_bl": {},
+          "symbol_bytes": 40,
+          "symbol_sha256": "f1f8042c44672061b71d765533234410d1680d7c8b52850ff2592d5b1c532d37"
+        },
+        "handle_softirqs": {
+          "literal_words": 9,
+          "prologue_stack_bytes": 96,
+          "selected_direct_bl": {},
+          "symbol_bytes": 532,
+          "symbol_sha256": "5ca0f5f6d420a84383bd5554232cbb0d8103cd21a3321264ff8381ca04b03201"
+        },
+        "ktime_get": {
+          "literal_words": 4,
+          "selected_direct_bl": {},
+          "symbol_bytes": 144,
+          "symbol_sha256": "af8c9c17e40a1dba6dfc5d48fce0b04f24611c1c641846703c3e2c977b1338f8"
+        },
+        "ktime_get_mono_fast_ns": {
+          "literal_words": 1,
+          "selected_direct_bl": {},
+          "symbol_bytes": 100,
+          "symbol_sha256": "b6f2b6cc010ff993caaa21d167a0776fb21c9ff6d6aaa3c6c5ab837121bce9d0"
+        },
+        "mv643xx_eth_collect_events": {
+          "literal_words": 1,
+          "selected_direct_bl": {},
+          "symbol_bytes": 176,
+          "symbol_sha256": "98fef4eec6e5a919566876e6b6af2faf6d772bf96b31e51131ee7d0a5e414321"
+        },
+        "mv643xx_eth_irq": {
+          "literal_words": 0,
+          "selected_direct_bl": {},
+          "symbol_bytes": 80,
+          "symbol_sha256": "e81f8e72efd76527e78e2fc616e53456926335c21f158639840401e61f829866"
+        },
+        "mv643xx_eth_poll": {
+          "literal_words": 9,
+          "prologue_stack_bytes": 96,
+          "selected_direct_bl": {
+            "napi_gro_receive": [
+              "0x5bc"
+            ]
+          },
+          "symbol_bytes": 1736,
+          "symbol_sha256": "a93c86962b5945fa345c95334cba888260c2f49188e166e0be6c37c8e8298191"
+        },
+        "net_rx_action": {
+          "literal_words": 4,
+          "selected_direct_bl": {},
+          "symbol_bytes": 568,
+          "symbol_sha256": "1e3888f68cff4cf3d784935e74617a6f8b21827f763e14b2c700f63b30a804f0"
+        },
+        "orion_read_sched_clock": {
+          "literal_words": 1,
+          "selected_direct_bl": {},
+          "symbol_bytes": 40,
+          "symbol_sha256": "2604400d92f10b039aca1607adf7824cee59681f4cc867feed407d896ee7392c"
+        },
+        "sched_clock": {
+          "literal_words": 0,
+          "selected_direct_bl": {},
+          "symbol_bytes": 20,
+          "symbol_sha256": "875578c5daea98d839e7e9a32caf78c6c1ed3f6e53a1ce5398c5fcbab441bfa0"
+        },
+        "sched_clock_noinstr": {
+          "literal_words": 1,
+          "selected_direct_bl": {},
+          "symbol_bytes": 172,
+          "symbol_sha256": "bb55d6df33fc3973985f18da8daf4910ea73d8b970c6d241545ea51ebde09bde"
+        },
+        "tick_handle_periodic": {
+          "literal_words": 1,
+          "selected_direct_bl": {},
+          "symbol_bytes": 120,
+          "symbol_sha256": "244a365569fa7669d344b674d4b688fd4be569c33b60b433ea9d5c4df78e1241"
+        },
+        "timekeeping_cycles_to_ns": {
+          "literal_words": 0,
+          "selected_direct_bl": {},
+          "symbol_bytes": 188,
+          "symbol_sha256": "58c1d247a1f6f5d7573d31d19511b7f66055f28cd83b2774e51ebc8e5c7cbcc5"
+        },
+        "tk_clock_read": {
+          "literal_words": 0,
+          "selected_direct_bl": {},
+          "symbol_bytes": 28,
+          "symbol_sha256": "ab822eafcaace840eb1b25395144cd63d90584d1a38efde5ca72826cd0c764ec"
+        }
+      },
+      "notes_sha256": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+      "source_sha256": {
+        "drivers/clocksource/timer-orion.c": "7f888676744067cd01c2d1bb2e45dad704ba526e2c5d1941913f527bf1a7fc73",
+        "drivers/net/ethernet/marvell/mv643xx_eth.c": "8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a",
+        "include/linux/sched/clock.h": "33c3259f1d764f5c9eca141f5e7350c14018540bfecd73c9aa8c66723f27a0fd",
+        "include/linux/timekeeping.h": "8434524eb356d8b0c0368ad0ecb2cb65d9194eeda71e0b729552219c35d7fec4",
+        "kernel/softirq.c": "ba8d63269eff1da0be6e29f26dc05d7536a47666fa379673e99dddd4c7f83f64",
+        "kernel/time/sched_clock.c": "109e2fde866313ccadf08baa74f4e9276b28fa64823c1af8744dbada467d47f0",
+        "kernel/time/timekeeping.c": "b19a6aa16b5b1192c31b8a1c7d394e862da6ebba5ca9b8e8a9fa32a06fa01818"
+      },
+      "vmlinux_sha256": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d"
+    }
+  },
+  "clockevent_h3": "orion_event",
+  "clocksource_h3": "orion_clocksource",
+  "compiler": "arm-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0, GNU ld (GNU Binutils) 2.41",
+  "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "diag_sha256": "358a069022cf33e40d695fef2eb0f2c09943e35892cd23bc3d47f8a85aa1c650",
+  "flags_softirq": [
+    "-mlittle-endian",
+    "-mabi=aapcs-linux",
+    "-marm",
+    "-march=armv5te",
+    "-mtune=xscale",
+    "-msoft-float",
+    "-Os",
+    "-fstack-protector-strong"
+  ],
+  "kconfig": {
+    "CPU_32v5": "y",
+    "CPU_BIG_ENDIAN": "absent",
+    "CPU_FEROCEON": "y",
+    "GENERIC_SCHED_CLOCK": "y",
+    "HAVE_UNSTABLE_SCHED_CLOCK": "absent",
+    "HIGH_RES_TIMERS": "absent",
+    "HZ": "100",
+    "HZ_PERIODIC": "y",
+    "IRQ_TIME_ACCOUNTING": "absent",
+    "NO_HZ": "absent",
+    "PREEMPT_NONE": "y",
+    "SMP": "absent"
+  },
+  "kernel": "6.12.119",
+  "objdump": "GNU objdump (GNU Binutils) 2.41",
+  "paths": {
+    "H3_empty": {
+      "inclusive_ranges": [
+        [
+          "handle_softirqs",
+          "0xa4",
+          "0xac",
+          3
+        ]
+      ],
+      "words": 3
+    },
+    "H3_restart": {
+      "inclusive_ranges": [
+        [
+          "handle_softirqs",
+          "0xa4",
+          "0xe4",
+          17
+        ]
+      ],
+      "words": 17
+    },
+    "HR0_empty": {
+      "inclusive_ranges": [
+        [
+          "handle_softirqs",
+          "0x110",
+          "0x12c",
+          8
+        ]
+      ],
+      "words": 8
+    },
+    "HR0_restart": {
+      "inclusive_ranges": [
+        [
+          "handle_softirqs",
+          "0x110",
+          "0x2a0",
+          101
+        ],
+        [
+          "handle_softirqs",
+          "0x304",
+          "0x308",
+          2
+        ],
+        [
+          "handle_softirqs",
+          "0x520",
+          "0x530",
+          5
+        ]
+      ],
+      "words": 108
+    },
+    "OBS_restart": {
+      "inclusive_ranges": [
+        [
+          "handle_softirqs",
+          "0x110",
+          "0x308",
+          127
+        ],
+        [
+          "handle_softirqs",
+          "0x520",
+          "0x530",
+          5
+        ]
+      ],
+      "words": 132
+    },
+    "REF_empty": {
+      "inclusive_ranges": [
+        [
+          "handle_softirqs",
+          "0x110",
+          "0x120",
+          5
+        ],
+        [
+          "handle_softirqs",
+          "0x4d8",
+          "0x4dc",
+          2
+        ]
+      ],
+      "words": 7
+    },
+    "REF_restart": {
+      "inclusive_ranges": [
+        [
+          "handle_softirqs",
+          "0x110",
+          "0x120",
+          5
+        ],
+        [
+          "handle_softirqs",
+          "0x4d8",
+          "0x4fc",
+          10
+        ],
+        [
+          "handle_softirqs",
+          "0x508",
+          "0x530",
+          11
+        ]
+      ],
+      "words": 26
+    },
+    "ktime_get_mono_fast_ns": {
+      "inclusive_ranges": [
+        [
+          "ktime_get_mono_fast_ns",
+          "0x0",
+          "0x5c",
+          24
+        ],
+        [
+          "tk_clock_read",
+          "0x0",
+          "0x18",
+          7
+        ],
+        [
+          "clocksource_mmio_readl_down",
+          "0x0",
+          "0x24",
+          10
+        ],
+        [
+          "timekeeping_cycles_to_ns",
+          "0x0",
+          "0x40",
+          17
+        ],
+        [
+          "timekeeping_cycles_to_ns",
+          "0x88",
+          "0xb8",
+          13
+        ],
+        [
+          "timekeeping_cycles_to_ns",
+          "0x74",
+          "0x7c",
+          3
+        ]
+      ],
+      "words": 74
+    },
+    "ktime_get_ns": {
+      "inclusive_ranges": [
+        [
+          "ktime_get",
+          "0x0",
+          "0x18",
+          7
+        ],
+        [
+          "ktime_get",
+          "0x30",
+          "0x78",
+          19
+        ],
+        [
+          "tk_clock_read",
+          "0x0",
+          "0x18",
+          7
+        ],
+        [
+          "clocksource_mmio_readl_down",
+          "0x0",
+          "0x24",
+          10
+        ],
+        [
+          "timekeeping_cycles_to_ns",
+          "0x0",
+          "0x40",
+          17
+        ],
+        [
+          "timekeeping_cycles_to_ns",
+          "0x88",
+          "0xb8",
+          13
+        ],
+        [
+          "timekeeping_cycles_to_ns",
+          "0x74",
+          "0x7c",
+          3
+        ]
+      ],
+      "words": 76
+    },
+    "local_clock": {
+      "inclusive_ranges": [
+        [
+          "sched_clock",
+          "0x0",
+          "0x10",
+          5
+        ],
+        [
+          "sched_clock_noinstr",
+          "0x0",
+          "0xa4",
+          42
+        ],
+        [
+          "orion_read_sched_clock",
+          "0x0",
+          "0x20",
+          9
+        ]
+      ],
+      "words": 56
+    }
+  },
+  "preflight_h3_sha256": "1192dc5eaf9f01731d8c085dd0ef82b5c64946f30353a23202da9cbcf7f542bb",
+  "schema": "hr-softirq-01.arm.v2",
+  "units": "byte hex offsets inclusive, counts in A32 words. Clock paths include callees. Decision paths exclude callees. Read accompanying arm-code.txt.",
+  "verified2_sha256": "9cc88f018ee22c244c5f509de350a0c4ae27957096bce79ce077327e03ba25aa"
+}

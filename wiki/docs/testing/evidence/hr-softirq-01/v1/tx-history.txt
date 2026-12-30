@@ -1,0 +1,54 @@
+HR-SOFTIRQ-01 · TX_END, fine coda e restituzione dell’ultimo SKB
+
+Le cause esclusive TX_END sono rare negli ingressi IRQ delle tre finestre RX storiche, più numerose nella finestra TX. La serie distingue il lavoro per causa, senza dimostrare la possibilità di rinunciare al riavvio della coda. Nessuna nuova prova fisica. Riferimenti locali main cde24df, candidata 95fa192 e simulatore e0ba53ce.
+
+ETH-06 · Turno fisico 85, H3 con ETH-T0 v4, GE0
+
+Il dossier di riferimento è eb35ccf, wiki/docs/testing/evidence/eth06/t0-85-v1/observed.json, SHA256 59f4a832bb27a9042e57762107e0333028024cae797bb4a1f919b8b8b47d75d1. Quattro finestre complete con banca T0, ricontate dai file capture/t0.txt conservati, senza riconsumare la validazione. Contatori di porta comprensivi del traffico di controllo. Le letture MAIN ed EXT sono successive. E = TX_END, T = TX da EXT, R = RX. L'indice 0 è MAIN mascherata vuota. Gli indici da 1 a 15 sono le combinazioni dei bit E=1 T=2 R=4 LINK/PHY=8. Il 16 indica solo riepilogo EXT senza classe servita. Qui gli indici 8–16 sono tutti zero in entrambi i punti. Le righe seguenti conservano i conteggi esclusivi per gli indici 0–7.
+
+Caso              punto     0    E    T   ET    R   ER   TR  ETR
+02 TX singolo     IRQ       0  474  721  279 2036   51   14    0
+02                NAPI   3575  119  123  138   24    0    2    0
+06 RX singolo     IRQ       0    6    0 1164 2183    0    0   15
+06                NAPI   3368    0    6   51   53    0    0    5
+07 RX + F2.5      IRQ       0    8    0 1225 2275    0    0    5
+07                NAPI   3513    0    8   16   46    0    0    0
+11 RX doppio      IRQ       0    5    0 1100 1641    0    0   14
+11                NAPI   2760    0    5   43   76    0    0    6
+
+Caso    IRQ   E in IRQ  E e T in IRQ  poll  repoll  kick  SKB   IE normale
+02     3575        804           279  3652      77   991  1302       1302
+06     3368       1185          1179  3368       0  1241  1246       1246
+07     3513       1238          1230  3513       0  1254  1256       1256
+11     2760       1119          1114  2760       0  1168  1182       1182
+
+Ricalcolo da istogramma h. Ingressi IRQ = somma h IRQ. E marginale = h1+h3+h5+h7, E con T = h3+h7. In RX dei 3542 ingressi con E, 3523 hanno anche T. E esclusiva 19/9641 ingressi IRQ (0,197%). In TX E esclusiva 474/3575 (13,26%). Sono incidenze statiche, con sovrapposizioni e carichi diversi, senza stima delle IRQ evitabili. In RX le letture NAPI con E sono rispettivamente 56, 16, 49. In TX sono 257. I poll leggono anche in assenza di un nuovo IRQ dedicato. Le 77 ripetizioni del poll della finestra 02 non hanno causa unica attestata.
+
+Per verificare le pagine confrontare windows[index−1].bank.page_sha256 e totals del dossier. Le righe irq e napi di t0.txt hanno 17 colonne dopo il nome. Controllare totale IRQ con irq_entries e napi[0] con complete. SHA256 pagine in ordine
+02 ac114fb478d96877004fe94736832c90db4c28b6a19ad01b3aba8b0fbfd0a991
+06 a5a5450cbbc053552f03708d4e077bc76eda8b2cdb057bf0dd350db82072698f
+07 3bdcf4d4462bbf2eee927900b6a64eb9b5c2048592e385e34111bedef8b7f625
+11 5b1a7fe9bc5aa2bb15ffeb64ebbd3ad18146965261cb05df8616a347368e6504
+
+Quale evento conta un riavvio?
+
+- Simulatore, tools/kirkwood-sim/qk01/eth06/t0/t0-h3-v4.patch:654–659,755–759 e decode_h3.py:12–22,55–57,85. ETH-T0 v4 classifica E prima del filtro TXQ_COMMAND. Kicks conta chiamate a txq_kick, qualunque sia l'esito. Le quattro banche hanno ie_forced e ie_missing_skb a zero. Il saldo su finestra non identifica l'ultimo SKB. Le letture di causa sono complete per banca, i dettagli temporali dei poll sono campionati.
+- PHY-01 01728f3 kernel/phy01/s12.patch:177–188,239–264 e s12.md. S1.4 segue soltanto il comando txq_enable nel kick. S1.7 conserva MAIN grezza e maschera, S1.8 EXT se interrogato, S1.9 ingresso IRQ. La nuova diagnosi HR usa uno schema diverso. S1.7 aggrega causa mascherata, EXT, contesto e comando già letto. S1.16 distingue coda già attiva, puntatore uguale, abilitazione emessa. Non confondere emissione e progresso hardware. Confrontare solo finestre senza perdite e complete per interfaccia. Conservare separati MAIN vuota e solo riepilogo EXT.
+- Revival 95fa192, mv643xx_eth.c SHA256 8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a, righe 889–894,990–1001,1045–1068,2183–2208,2330–2335. La pubblicazione cancella il lavoro E pendente e avvia TX dopo la barriera. E genera lavoro solo sulle code viste inattive. Il poll porta il kick prima del recupero su quella coda. Sotto lock ricontrolla il comando e riabilita soltanto se la coda appare ferma e il puntatore hardware differisce dal prossimo slot software. Una nuova pubblicazione può modificare lo stato tra raccolta e poll. Il kernel pulito 3.4.6 in drivers/net/ethernet/marvell/mv643xx_eth.c:909–932,2049,2173 mostra già questo percorso.
+- Righe 776–781,923–929,977,1089–1135. LAST_DESC chiude il frame, anche intermedio nel TSO. TX_ENABLE_INTERRUPT sull'ultimo descrittore dell'intero SKB è anche il criterio per estrarre un solo SKB dalla FIFO. Prima del recupero normale serve ownership DMA restituita. Una modifica isolata al bit romperebbe l'associazione. Il watchdog a 2 secondi, configurato come 2*HZ jiffies (riga 3305) è un percorso di errore, senza garanzia di drenaggio della coda inattiva.
+
+Precedente Marvell nel GPL QNAP
+
+Nella selezione locale GPL_TS/src/linux-3.4.6, arch/arm, H=plat-feroceon/mv_hal/eth/gbe/mvEthGbe.h (ed5c53d2), N=plat-feroceon/mv_drivers_lsp/mv_network, D=N/mv_ethernet/mv_netdev.c (3524dab1), C=mach-feroceon-kw/config/mvSysHwConfig.h (3cb99e77). Famiglia mv88fx_eth. Nessun riscontro locale del sorgente Synology DSM 6.2-25556 Linux 2.6.32 6281 nel materiale identificato. Le osservazioni seguenti valgono per i sorgenti QNAP indicati. Non attestano parametri di esecuzione QTS o comportamento DSM.
+
+1. H:96–151,165 e D:729–785,835–848,2086–2089,2753–2766. mvEthPortTxEnable affronta esplicitamente una corsa HW/SW. Se il comando è inattivo lo riscrive. Altrimenti confronta i puntatori e, se entro max_deep, attende con fino a 10.000 riletture più la lettura diagnostica al timeout e riscrive il comando anche al timeout. Distanza iniziale 1. C:175–179 imposta la correzione a zero e lascia ETH_TX_DONE_ISR commentato. La compilazione di ETH_MV_TX_EN non ne prova l'attivazione. N/mv_ethernet/mv_eth_proc.c:216,311 consente modifiche della quota e della correzione.
+2. D:105,903–943,2360–2366,2719–2727,2753–2767 e H:539–576. In assenza di ETH_TX_DONE_ISR, soglia iniziale >=16 pacchetti HAL pendenti nel percorso xmit. Il contatore avanza a ogni invio SG riuscito, anche per i segmenti TSO. È una soglia di ingresso nel recupero, senza tetto a 16 recuperi. Il ciclo scarica finché il HAL restituisce pacchetti. Si arresta con descrittore ancora del DMA e distingue la fine pacchetto con LAST_DESC. Il percorso ausiliario NFP D:1405–1427,1515–1520 usa invece >16, condizionato all'abilitazione del fast path. Nel ramo ETH_TX_DONE_ISR il poll interviene già con >0, D:1465–1482.
+3. N/Kconfig:179–183 imposta il default nominale 10 ms. N/mv_ethernet/mv_ethernet.c:154–159 arma il timer. D:1885–1927 sotto lock richiama mvEthPortTxRestart (H:236–241, riscrittura del comando) a ogni callback, anche con la correzione opzionale disattivata. Senza ETH_TX_DONE_ISR tenta il recupero già con >0. Riarmo condizionato da timer_flag, passo intero (HZ*periodo_ms)/1000 in jiffies. Il servizio sotto soglia dispone quindi di una via periodica indipendente dal prossimo invio. Non è una latenza massima. A 100 Hz e 10 ms nominali si pianifica una scadenza per jiffy, circa 100 callback/s per porta attiva prima di ritardi. I 200 µs di coalescenza in C:254–256 sono un altro parametro.
+
+Decisione e costo
+
+Conservare il meccanismo corrente finché manca prova di un risparmio netto e di avanzamento a coda ferma. Misurare separatamente IRQ esclusive, cause miste, chiamate e tre esiti del kick. Preventivo di lavoro marginale su coda singola: ogni kick prende il lock con una lettura del comando, aggiunge una lettura del puntatore se inattiva e una scrittura soltanto se diverso. La lettura TXQ_COMMAND della raccolta può essere necessaria anche con RX, quindi non accreditarla per ogni E evitato. Il tempo attorno al kick include il lock, possibili interruzioni e costo della sonda. Il costo di un'alternativa periodica comprende riarmi, callback a vuoto, lock e registri anche senza traffico. Nessuna conversione automatica in CPU o throughput.
+
+ETH-06, wiki/docs/testing/eth06.md:2677–2683. In 54 confronti simulati con 250/1000/4000 ns ipotetici per descrittore spostati da invio a recupero, IRQ minori in 17 casi, invariate in 37, p95 del poll peggiore in 52. Questi costi non stimano il kick hardware.
+
+Prima di alterare la politica verificare il caso isolato di un ultimo SKB senza traffico successivo, raffica sotto soglia, frammenti, TSO, avvolgimento del ring, ownership trattenuta e stop/wake. Richiedere progressione senza altro invio, corrispondenza slot e ordinale, unmap corretto e rilascio FIFO una volta sola, drenaggio senza forzature né timeout. Controllare anche arresto e riapertura senza timer residuo. PHY-01 s12.md identifica il recupero come limite superiore del completamento DMA. La sola osservazione S1.16 non dimostra l'integrità della coda o il passaggio sul cavo.

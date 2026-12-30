@@ -1,0 +1,93 @@
+{
+  "pairs": {
+    "forward": "980b1aa371cdb1510995e1f0e3143a44df93c5e7f21af075df1847dd13e03e7c",
+    "return": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87"
+  },
+  "results": [
+    {
+      "direction": "forward",
+      "fault": null,
+      "reads": 5,
+      "writes_emulated": 1,
+      "closed": true
+    },
+    {
+      "direction": "forward",
+      "fault": "initial disagreement",
+      "reads": 2,
+      "writes_emulated": 0,
+      "closed": false
+    },
+    {
+      "direction": "forward",
+      "fault": "stale NOR",
+      "reads": 3,
+      "writes_emulated": 0,
+      "closed": false
+    },
+    {
+      "direction": "forward",
+      "fault": "stage mismatch",
+      "reads": 3,
+      "writes_emulated": 0,
+      "closed": false
+    },
+    {
+      "direction": "forward",
+      "fault": "missing close marker",
+      "reads": 3,
+      "writes_emulated": 1,
+      "closed": false
+    },
+    {
+      "direction": "forward",
+      "fault": "bad final readback",
+      "reads": 5,
+      "writes_emulated": 1,
+      "closed": false
+    },
+    {
+      "direction": "return",
+      "fault": null,
+      "reads": 5,
+      "writes_emulated": 1,
+      "closed": true
+    },
+    {
+      "direction": "return",
+      "fault": "initial disagreement",
+      "reads": 2,
+      "writes_emulated": 0,
+      "closed": false
+    },
+    {
+      "direction": "return",
+      "fault": "stale NOR",
+      "reads": 3,
+      "writes_emulated": 0,
+      "closed": false
+    },
+    {
+      "direction": "return",
+      "fault": "stage mismatch",
+      "reads": 3,
+      "writes_emulated": 0,
+      "closed": false
+    },
+    {
+      "direction": "return",
+      "fault": "missing close marker",
+      "reads": 3,
+      "writes_emulated": 1,
+      "closed": false
+    },
+    {
+      "direction": "return",
+      "fault": "bad final readback",
+      "reads": 5,
+      "writes_emulated": 1,
+      "closed": false
+    }
+  ],
+  "live_authorization": false
+}

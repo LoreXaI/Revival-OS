@@ -1,6 +1,6 @@
 # Collaudi
 
-[ASYM-01-PHY · Ricezione e copie](asym-01-phy.md) · [OPT-02-PHY · NFS e lettura anticipata](opt-02-phy.md) · [SCHED-00 e carico durante il check](sched-00.md) · [SATA-01-R e porte del 7042](sata-01-r.md) · [OPT-01 · Samba CTR e MC-14](opt-01.md) · [RAID1 LDMIA-U nella 1.91](raid1-191.md) · [Modifiche rispetto alla 1.90](../changelog.md)
+[HR-SOFTIRQ-01 · Periodicità RX e DIAG v2](hr-softirq-01.md) · [ASYM-01-PHY · Ricezione e copie](asym-01-phy.md) · [OPT-02-PHY · NFS e lettura anticipata](opt-02-phy.md) · [SCHED-00 e carico durante il check](sched-00.md) · [SATA-01-R e porte del 7042](sata-01-r.md) · [OPT-01 · Samba CTR e MC-14](opt-01.md) · [RAID1 LDMIA-U nella 1.91](raid1-191.md) · [Modifiche rispetto alla 1.90](../changelog.md)
 
 [Dashboard 1.91 · integrazione e limiti delle prove LED](console-191.md)
 

@@ -6,6 +6,8 @@ SATA-01B, RAID1 LDMIA-U, Samba CTR e MC-14. La stabile 1.90 resta invariata.
 Il [dossier del simulatore](https://github.com/LoreXaI/Revival-OS/blob/287551204b0400c9466209b3c3c659bc388af78f/wiki/docs/testing/asym01-selezione.md)
 fissa le ipotesi prima del banco. [Indice dei collaudi](index.md).
 
+La [qualificazione temporale HR-SOFTIRQ-01](hr-softirq-01.md) prosegue il confronto dei ring e delle pause con DIAG v2.
+
 ## Da dove vengono i 30 errori su GE1?
 
 **Il primo RX128 ha scartato 30 descrittori con `ERROR_SUMMARY`.**

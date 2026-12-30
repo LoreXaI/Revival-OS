@@ -1,0 +1,49 @@
+HR-SOFTIRQ-01 · Regressioni ARM926 sulla root 1.91 N256
+
+VersatilePB, Linux 6.12.119, configurazione da0aea5b, zImage 5368bec7 e
+root 809b8018, candidata 95fa192. Riferimento main cde24df dalla copia
+locale. OFF nel JSON è il profilo ereditato del catalogo MD senza DMA.
+Le 16 finestre delle 14 VM hanno HR attiva in modo 2 senza tracce, limite
+30 s e conclusione esplicita entro il limite. L'header <8I4Q riporta magic,
+ABI, mask, mode, capacity, count, lost, reason, start, deadline, end in ns
+e generazione. Reason 1 attesta la chiusura esplicita. Il numero di decisioni
+effettivamente cambiate non è misurato.
+
+Matrice 01728f3 (base 8c4df9b1 e fixture d07bb550) su 12 avvii con dischi
+temporanei, md e RAID1 LDMIA-U incorporati. Il wrapper adatta la release e
+avvia HR dopo la verifica del catalogo prima della creazione dei volumi.
+I/O diretto su 384 KiB, aggiornamento a 4 KiB, payload ext4 da 4 MiB
+modificato a pagina 17, rilettura e hash, 11 check totali, e2fsck e
+riassemblaggio in sola lettura ove applicabile. Due RAID5 e un RAID6
+subiscono rispettivamente 1, 1 e 2 perdite con verifica in degrado e
+ricostruzione su membri nuovi. I settori sono differenze dei contatori
+letture o scritture dei singoli membri, in unità da 512 B. I valori in
+check riguardano il controllo finale dopo eventuale ricostruzione.
+
+Il tredicesimo avvio aggiunge la sostituzione di un membro RAID1 metadata
+1.0, due check e repair senza mismatch. Tre finestre HR coprono la prova
+iniziale, NFS e il recupero MD. Il kit NFS di OPT-02-PHY usa NFSD e client
+v3 TCP sul loopback con nolock. Policy e data_ready sono sostituiti per
+la rete e il volume sintetici, con intento di recupero iniettato. Cinque
+cicli, stop senza thread o export residui, veto al cambio di limite durante
+il servizio, scrittura rifiutata in RO, fsync e cmp di 1.048.613 B in RW,
+uscita 74 iniettata, recover con rc 10 e ritorno esplicito da 256 a 64 KiB
+a servizio fermo. Lo stop da solo non ripristina il limite.
+
+Il quattordicesimo avvio riusa la fixture SMB di OPT-01 su copia
+temporanea con stato RAID simulato sopra un vero md0 sintetico. La root
+di ingresso, i sette digest di composizione e la root della VM dopo il
+test sono verificati. Launcher NFS originale osservato a 262144 B con
+due thread prima della prova SMB. Il launcher SMB originale seleziona
+smbd software nella VM, con 8139cp in rete privata e inoltro solo locale.
+HR copre GET cifrato di 49 MiB con profondità 2 e PUT cifrato di 1 MiB
+più 15 B, entrambi con verifica finale SHA-256. La DSO CTR è verificata
+su disco. La VM senza provider Marvell e senza API AF_ALG specifica non
+esercita né CTR accelerata né il MAC fisico. Nessuna deduzione su costi,
+pause reali o prestazioni del Kirkwood. Nessuna prova del writer USB.
+
+Riproduzione offline con python3 -B arm926-replay.py.txt accanto ad
+arm926.json. Il replay ricalcola hash sintetici, profondità e copertura
+SMB e verifica gli invarianti di header, contatori, geometrie e servizi.
+Le conferme dei launcher, i log di avvio e i confronti sui file originali
+richiedono l'archivio privato a/regress, incluse le fixture esterne.

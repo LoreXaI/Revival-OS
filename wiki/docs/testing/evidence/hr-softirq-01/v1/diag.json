@@ -1,0 +1,78 @@
+{
+  "artifacts": {
+    "notes": "ad72b9b94583268cc0c166bde4c6cb81d798a5d4b645123269433a77741b3848",
+    "obj/System.map": "2efcfb8e88ae6ee2032ad6b491adb882ff4bb48d821aefbd4be2951750eb9f78",
+    "obj/arch/arm/boot/compressed/vmlinux": "6c0c2f1f2672ce3cdde1f7280ab3e243b95128ab955201801bb5f2c57822dcb2",
+    "obj/arch/arm/boot/zImage": "8ca241148e6a87408c76019c015897fea5dc75c1164eae95009960d3e755173c",
+    "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "4cb87c1d118010c4f23a8d1a0e7afcf1b93803ca71cf054adb8055536040e28a",
+    "obj/vmlinux": "77418b0b9bb906767dde2c2ad07c23cb4483297d92efb7d070748aa2372154ca"
+  },
+  "baseline": {
+    "before_rootfs_free_B": 5094800,
+    "image_B": 1665204,
+    "prefix_free_B": 169804,
+    "resident_B": 5358192,
+    "uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+  },
+  "before_rootfs_free_B": 5078384,
+  "compared_modules": 50,
+  "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "cpio": {
+    "catalogued": 25,
+    "rescue_only_deltas": {
+      "drivers/crypto/marvell/cesa/marvell-cesa.ko": "01da445cada7adc181c48cdfb3e3b4083affcbe9f05d0de64abeaace95c3346c",
+      "drivers/md/md-mod.ko": "212c0b97a5dd1718cb6ec135deccc915ffec3f81f4b0984e01f4b6c5f502131c",
+      "drivers/md/raid1.ko": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073"
+    },
+    "usb_root": [
+      "drivers/scsi/scsi_common.ko",
+      "block/bsg.ko",
+      "drivers/scsi/scsi_mod.ko",
+      "drivers/scsi/sd_mod.ko",
+      "fs/jbd2/jbd2.ko",
+      "fs/mbcache.ko",
+      "fs/ext4/ext4.ko",
+      "drivers/usb/common/usb-common.ko",
+      "drivers/usb/core/usbcore.ko",
+      "drivers/usb/host/ehci-hcd.ko",
+      "drivers/usb/host/ehci-orion.ko",
+      "drivers/usb/storage/usb-storage.ko"
+    ]
+  },
+  "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "forward": "980b1aa371cdb1510995e1f0e3143a44df93c5e7f21af075df1847dd13e03e7c",
+  "forward_prefix": "b9deaf328ec2f55086593c3e09901374ea96589468d613f9a30c2bc657d1726b",
+  "image_B": 1667476,
+  "installed": false,
+  "module_notes": {
+    "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+    "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+  },
+  "modules_digest": "feb25f6a9d438df54959ee269281cd6dfedeb10ecaa60f70a02724cc4bbd0d5c",
+  "p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+  "p1_details": {
+    "catalogued": 49,
+    "files": {
+      "/usr/lib/libtorrent.so.21.0.0": "c7fb0ded80869adacf1cc2e5beb2d555aad811102635afaacec092d23258f8ec",
+      "/usr/lib/revival/samba-s1/tx.so": "03995260fc0fbe1f1ffc8035fd8397b122076142ef8dae6e198d2db9e44f4ec6",
+      "/usr/sbin/revival-nfs-read-only": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526",
+      "/usr/sbin/revival-raid-read-write": "09dae46812ea6f25d0f29dd8506108e27ed34a9812bfb6d8f35f33371598f24c",
+      "/usr/sbin/revival-raid-startup": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3",
+      "/usr/sbin/revival-storage-maintenance": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44",
+      "/usr/share/revival/samba-s1/SHA256SUMS": "c858616f6a6cf3022f40604c5be1729b82484768b159eae1b0f380e4da363c67"
+    },
+    "modules_digest": "460ca6e335b6368b3f8ab219679c6ab6f97fd8578d4c0184136766661d2ca99e"
+  },
+  "prefix_free_B": 167532,
+  "resident_B": 5374608,
+  "return_notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+  "return_p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+  "return_prefix": "14ecc302d29d981ea879c03fb5c6a5e3fdcb8db4d3e8495861af7a7b0fe6d539",
+  "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "rootfs_free_B": 3486965,
+  "schema": 2,
+  "signed_for_device": false,
+  "symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+  "uImage": "495247776bcb56e5204487a8f33c19daa0ef3b8f97b40f4a479e638ceb12028e"
+}

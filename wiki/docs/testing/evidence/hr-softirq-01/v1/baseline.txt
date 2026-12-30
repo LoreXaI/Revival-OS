@@ -1,0 +1,29 @@
+HR-SOFTIRQ-01 · TS-419P+ H3, p1 N256 · bordo passivo precedente alla transizione
+SHA256 privato di b/preflight-01.json 1192dc5eaf9f01731d8c085dd0ef82b5c64946f30353a23202da9cbcf7f542bb
+Tempo di avvio in secondi, coalescenza in µs, contatori cumulativi.
+Campi pubblicabili estratti da lines in ordine di acquisizione.
+
+uptime_begin 11553.30
+hr clocksource orion_clocksource
+hr available_clocksources orion_clocksource jiffies
+hr clockevent orion_event
+hr broadcast_clockevent unavailable
+hr netdev_budget 300
+hr netdev_budget_usecs 20000
+hr tcp_backlog_ack_defer 1
+hr softirq        TIMER:     173615
+hr softirq       NET_TX:      52290
+hr softirq       NET_RX:     769433
+hr softirq        SCHED:          0
+hr irq  17:    1155390  bridge-interrupt-ctrl   2 Edge      orion_event
+hr eth0_napi_defer_hard_irqs 0
+hr eth0_gro_flush_timeout 0
+hr-coalesce eth0
+rx-usecs: 250
+tx-usecs: 0
+hr eth1_napi_defer_hard_irqs 0
+hr eth1_gro_flush_timeout 0
+hr-coalesce eth1
+rx-usecs: 250
+tx-usecs: 0
+uptime_end 11553.94

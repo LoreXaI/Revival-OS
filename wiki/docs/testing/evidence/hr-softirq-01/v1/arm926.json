@@ -1,0 +1,1073 @@
+{
+  "inputs": {
+    "check.py": "cb4fe17794e5f7ee6e20bf49b12a609da5234559842fba9bf71e6f107884b644",
+    "extract.py": "01dee252860c3663a21bb36f8303fe8918b20c6fdaa03826f0404eab459456e0",
+    "image.sha256": "8ada9f065b540174bad738e1baec7f7810694968813f5c7cf58ee0a75151eed2",
+    "matrix.py": "b8c9dbffb9d252350615b2a67e960eb5d388a5fdca11fe7628c2f6a9265d4fe2",
+    "modules.sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+    "prepare.sh": "0ad4c74284026e7373a2411030535cde08a57cb5a13e0c91950da0ee677d8cf4",
+    "smb.py": "d42303db8a70403d9a5d6a51d30b21ccaa0a51c6b410d25e82167026e590dc4c"
+  },
+  "md": {
+    "nfs": {
+      "base": {
+        "case": "raid1-pair",
+        "checks": 2,
+        "clean_exit": true,
+        "disks": 2,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid1",
+        "log_sha256": "f1b47e1607834c903dd689029aaaea67e37932db56ee5679690490641184f60d",
+        "metadata": "1.0",
+        "modules": [],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "nfs",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 1,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 6
+      },
+      "check_read_sectors": [
+        62336,
+        62336
+      ],
+      "direct_read_sectors": [
+        8192,
+        0
+      ],
+      "hr": {
+        "active_ns": 7741987000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          33488082000,
+          63488082000,
+          41230069000,
+          3
+        ]
+      },
+      "hr_initial": {
+        "active_ns": 9036310000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7755121000,
+          37755121000,
+          16791431000,
+          1
+        ]
+      },
+      "hr_service": {
+        "active_ns": 16552072000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          16875413000,
+          46875413000,
+          33427485000,
+          2
+        ]
+      },
+      "repair": true,
+      "replacement_write_sectors": [
+        62356
+      ],
+      "services": {
+        "markers": [
+          "PASS-CYCLE read-write native 65536",
+          "PASS-CYCLE read-only candidate 262144",
+          "PASS-CYCLE read-write candidate 262144",
+          "PASS-CYCLE read-write candidate 262144",
+          "PASS-FAULT",
+          "PASS-RECOVER",
+          "PASS-CYCLE read-write native 65536",
+          "PASS-N256"
+        ],
+        "negotiated": [
+          [
+            "65536",
+            "65536"
+          ],
+          [
+            "262144",
+            "262144"
+          ],
+          [
+            "262144",
+            "262144"
+          ],
+          [
+            "262144",
+            "262144"
+          ],
+          [
+            "65536",
+            "65536"
+          ]
+        ]
+      }
+    },
+    "raid0-2": {
+      "base": {
+        "case": "raid0-2",
+        "checks": 0,
+        "clean_exit": true,
+        "disks": 2,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid0",
+        "log_sha256": "c9b739849f3a372d9c4c16a4f585e16088606c74106bcf35c03d6af104e8133d",
+        "metadata": "1.2",
+        "modules": [
+          "raid0"
+        ],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 0,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 5
+      },
+      "check_read_sectors": [],
+      "direct_read_sectors": [
+        4096,
+        4096
+      ],
+      "hr": {
+        "active_ns": 10248899000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7594278000,
+          37594278000,
+          17843177000,
+          1
+        ]
+      },
+      "replacement_write_sectors": []
+    },
+    "raid0-3": {
+      "base": {
+        "case": "raid0-3",
+        "checks": 0,
+        "clean_exit": true,
+        "disks": 3,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid0",
+        "log_sha256": "8e8a8956f9980656df79e2e8384c95b0374dbff6ef9c055fc917ae842e635f6e",
+        "metadata": "1.2",
+        "modules": [
+          "raid0"
+        ],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 0,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 5
+      },
+      "check_read_sectors": [],
+      "direct_read_sectors": [
+        2688,
+        2814,
+        2690
+      ],
+      "hr": {
+        "active_ns": 8134469000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7580601000,
+          37580601000,
+          15715070000,
+          1
+        ]
+      },
+      "replacement_write_sectors": []
+    },
+    "raid0-4": {
+      "base": {
+        "case": "raid0-4",
+        "checks": 0,
+        "clean_exit": true,
+        "disks": 4,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid0",
+        "log_sha256": "0817d02f8207596099440a61f6b20e528f52fe4afe63cde4f19c752250a7c1bf",
+        "metadata": "1.2",
+        "modules": [
+          "raid0"
+        ],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 0,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 5
+      },
+      "check_read_sectors": [],
+      "direct_read_sectors": [
+        2048,
+        2048,
+        2048,
+        2048
+      ],
+      "hr": {
+        "active_ns": 8752084000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7676305000,
+          37676305000,
+          16428389000,
+          1
+        ]
+      },
+      "replacement_write_sectors": []
+    },
+    "raid1-2": {
+      "base": {
+        "case": "raid1-2",
+        "checks": 1,
+        "clean_exit": true,
+        "disks": 2,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid1",
+        "log_sha256": "860cbc5850518566f231d3e151a556c5d13ae03fe6c59413654e51e18b7e5a4c",
+        "metadata": "1.2",
+        "modules": [],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 0,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 5
+      },
+      "check_read_sectors": [
+        60416,
+        60416
+      ],
+      "direct_read_sectors": [
+        8192,
+        0
+      ],
+      "hr": {
+        "active_ns": 10924821000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7688355000,
+          37688355000,
+          18613176000,
+          1
+        ]
+      },
+      "replacement_write_sectors": []
+    },
+    "raid1-3": {
+      "base": {
+        "case": "raid1-3",
+        "checks": 1,
+        "clean_exit": true,
+        "disks": 3,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid1",
+        "log_sha256": "2bad5778b444287e276bbda9207e368d3f65ab8c0d56b7a0e275eb52a7abfe78",
+        "metadata": "1.2",
+        "modules": [],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 0,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 5
+      },
+      "check_read_sectors": [
+        60416,
+        60416,
+        60416
+      ],
+      "direct_read_sectors": [
+        8192,
+        0,
+        0
+      ],
+      "hr": {
+        "active_ns": 10191795000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7601200000,
+          37601200000,
+          17792995000,
+          1
+        ]
+      },
+      "replacement_write_sectors": []
+    },
+    "raid1-4": {
+      "base": {
+        "case": "raid1-4",
+        "checks": 1,
+        "clean_exit": true,
+        "disks": 4,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid1",
+        "log_sha256": "8b9d66ff9c024552007b34b949efc506e387d12f28c158d52837392bffc8d6b0",
+        "metadata": "1.2",
+        "modules": [],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 0,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 5
+      },
+      "check_read_sectors": [
+        60416,
+        60416,
+        60416,
+        60416
+      ],
+      "direct_read_sectors": [
+        8192,
+        0,
+        0,
+        0
+      ],
+      "hr": {
+        "active_ns": 8561431000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7688237000,
+          37688237000,
+          16249668000,
+          1
+        ]
+      },
+      "replacement_write_sectors": []
+    },
+    "raid1-pair": {
+      "base": {
+        "case": "raid1-pair",
+        "checks": 1,
+        "clean_exit": true,
+        "disks": 2,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid1",
+        "log_sha256": "0d3279fb3164e6a60a944631bc1e552cd113ddf8b666c071500ea4bf4f18e6bc",
+        "metadata": "1.0",
+        "modules": [],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 0,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 5
+      },
+      "check_read_sectors": [
+        62336,
+        62336
+      ],
+      "direct_read_sectors": [
+        8192,
+        0
+      ],
+      "hr": {
+        "active_ns": 10938971000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7638149000,
+          37638149000,
+          18577120000,
+          1
+        ]
+      },
+      "replacement_write_sectors": []
+    },
+    "raid10-4": {
+      "base": {
+        "case": "raid10-4",
+        "checks": 1,
+        "clean_exit": true,
+        "disks": 4,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid10",
+        "log_sha256": "d0fd6ae9b4bd08d4c725c0f5677c5130fc8236cdc2c3a70df1795ebd7bb8e869",
+        "metadata": "1.2",
+        "modules": [
+          "raid10"
+        ],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 0,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 5
+      },
+      "check_read_sectors": [
+        60416,
+        60416,
+        60416,
+        60416
+      ],
+      "direct_read_sectors": [
+        4096,
+        0,
+        4096,
+        0
+      ],
+      "hr": {
+        "active_ns": 9339305000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7714306000,
+          37714306000,
+          17053611000,
+          1
+        ]
+      },
+      "replacement_write_sectors": []
+    },
+    "raid5-3": {
+      "base": {
+        "case": "raid5-3",
+        "checks": 2,
+        "clean_exit": true,
+        "disks": 3,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid5",
+        "log_sha256": "28955d2e2a677b55400d913e6d888723a265d14e4abe1d6a3bb59ed5cc3752e0",
+        "metadata": "1.2",
+        "modules": [
+          "libcrc32c",
+          "raid6_pq",
+          "xor",
+          "async_tx",
+          "async_memcpy",
+          "async_xor",
+          "async_pq",
+          "async_raid6_recov",
+          "raid456"
+        ],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 1,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 6
+      },
+      "check_read_sectors": [
+        60416,
+        60416,
+        60416
+      ],
+      "direct_read_sectors": [
+        2688,
+        2814,
+        2690
+      ],
+      "hr": {
+        "active_ns": 14760838000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7825354000,
+          37825354000,
+          22586192000,
+          1
+        ]
+      },
+      "replacement_write_sectors": [
+        60436
+      ]
+    },
+    "raid5-4": {
+      "base": {
+        "case": "raid5-4",
+        "checks": 2,
+        "clean_exit": true,
+        "disks": 4,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid5",
+        "log_sha256": "b2c45652411adf47d39fb83469b45f500b9be984752225425427c14473452edb",
+        "metadata": "1.2",
+        "modules": [
+          "libcrc32c",
+          "raid6_pq",
+          "xor",
+          "async_tx",
+          "async_memcpy",
+          "async_xor",
+          "async_pq",
+          "async_raid6_recov",
+          "raid456"
+        ],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 1,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 6
+      },
+      "check_read_sectors": [
+        60416,
+        60416,
+        60416,
+        60416
+      ],
+      "direct_read_sectors": [
+        2048,
+        2048,
+        2048,
+        2048
+      ],
+      "hr": {
+        "active_ns": 13159799000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7883214000,
+          37883214000,
+          21043013000,
+          1
+        ]
+      },
+      "replacement_write_sectors": [
+        60436
+      ]
+    },
+    "raid6-4": {
+      "base": {
+        "case": "raid6-4",
+        "checks": 2,
+        "clean_exit": true,
+        "disks": 4,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "raid6",
+        "log_sha256": "9c74a5887131cd9477baa6f2a28f7da79d44fa32bd358c7549ef94174b1a6fff",
+        "metadata": "1.2",
+        "modules": [
+          "libcrc32c",
+          "raid6_pq",
+          "xor",
+          "async_tx",
+          "async_memcpy",
+          "async_xor",
+          "async_pq",
+          "async_raid6_recov",
+          "raid456"
+        ],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": true,
+        "recovery_new_members": 2,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 6
+      },
+      "check_read_sectors": [
+        60416,
+        60416,
+        60416,
+        60416
+      ],
+      "direct_read_sectors": [
+        2048,
+        2096,
+        2048,
+        2064
+      ],
+      "hr": {
+        "active_ns": 14572664000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7702359000,
+          37702359000,
+          22275023000,
+          1
+        ]
+      },
+      "replacement_write_sectors": [
+        60437,
+        60436
+      ]
+    },
+    "single-ext4": {
+      "base": {
+        "case": "single-ext4",
+        "checks": 0,
+        "clean_exit": true,
+        "disks": 1,
+        "dma_channels": 0,
+        "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "e2fsck": true,
+        "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+        "kernel_sha256": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+        "level": "single",
+        "log_sha256": "3e67bce1ba0df88ad3e2df0a478b5805f206bc5cc89c8efed3cd7b9cfb5127d5",
+        "metadata": null,
+        "modules": [],
+        "modules_manifest_sha256": "7b4e1948cc16d8869a569432971af9f1b106f4964f57de8153d2d16c30b43ab1",
+        "profile": "OFF",
+        "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+        "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+        "reassembled_ro": false,
+        "recovery_new_members": 0,
+        "root_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "runner_sha256": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+        "sha_checks": 5
+      },
+      "check_read_sectors": [],
+      "direct_read_sectors": [
+        8192
+      ],
+      "hr": {
+        "active_ns": 6514761000,
+        "header": [
+          825252176,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          7699807000,
+          37699807000,
+          14214568000,
+          1
+        ]
+      },
+      "replacement_write_sectors": []
+    }
+  },
+  "smb": {
+    "cap": 8192,
+    "digest": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+    "files": {
+      "events.jsonl": "191b61906bafbb39864b47bb57aa425bf9c7a03fc6b115e910804f8552878470",
+      "read-tree.csv": "8eddfd8bb6e4b533ef4c2d5c5958bc00bfceb80410a854550d1dc05d4b817084",
+      "trace.csv": "92933f987cb366a87e719ed946249241a110c4e7eaacf048b3d6f631d7dfd8fc"
+    },
+    "guest": "1cfeb6e4cfee3b7b4ac56faa6ad93ca490cbada53df3ec3acd0707c88851c3fe",
+    "hr": {
+      "active_ns": 5647807000,
+      "header": [
+        825252176,
+        2,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        24152359000,
+        54152359000,
+        29800166000,
+        1
+      ]
+    },
+    "io": [
+      [
+        "submit",
+        1,
+        0,
+        8388608,
+        -1,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "submit",
+        2,
+        8388608,
+        8388608,
+        -1,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "recv",
+        1,
+        0,
+        8388608,
+        8388608,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "sink",
+        0,
+        0,
+        8388608,
+        8388608,
+        0,
+        0,
+        0
+      ],
+      [
+        "submit",
+        3,
+        16777216,
+        8388608,
+        -1,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "recv",
+        2,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "sink",
+        0,
+        8388608,
+        8388608,
+        8388608,
+        0,
+        0,
+        0
+      ],
+      [
+        "submit",
+        4,
+        25165824,
+        8388608,
+        -1,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "recv",
+        3,
+        16777216,
+        8388608,
+        8388608,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "sink",
+        0,
+        16777216,
+        8388608,
+        8388608,
+        0,
+        0,
+        0
+      ],
+      [
+        "submit",
+        5,
+        33554432,
+        8388608,
+        -1,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "recv",
+        4,
+        25165824,
+        8388608,
+        8388608,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "sink",
+        0,
+        25165824,
+        8388608,
+        8388608,
+        0,
+        0,
+        0
+      ],
+      [
+        "submit",
+        6,
+        41943040,
+        8388608,
+        -1,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "recv",
+        5,
+        33554432,
+        8388608,
+        8388608,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "sink",
+        0,
+        33554432,
+        8388608,
+        8388608,
+        0,
+        0,
+        0
+      ],
+      [
+        "submit",
+        7,
+        50331648,
+        1048576,
+        -1,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "recv",
+        6,
+        41943040,
+        8388608,
+        8388608,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "sink",
+        0,
+        41943040,
+        8388608,
+        8388608,
+        0,
+        0,
+        0
+      ],
+      [
+        "recv",
+        7,
+        50331648,
+        1048576,
+        1048576,
+        8388608,
+        1,
+        0
+      ],
+      [
+        "sink",
+        0,
+        50331648,
+        1048576,
+        1048576,
+        0,
+        0,
+        0
+      ]
+    ],
+    "io_fields": [
+      "event",
+      "seq",
+      "offset",
+      "length",
+      "result",
+      "max_read",
+      "cipher_id",
+      "status"
+    ],
+    "kernel": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+    "label": "stock",
+    "one_tree": true,
+    "primary": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+    "put_bytes": 1048591,
+    "put_sha256": "9ccf6c5fcefd621f83024407c95dcc079ab71010ab17a48470cdbd55120e20ef",
+    "qemu": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441",
+    "root_intact": true,
+    "submit": 7
+  }
+}

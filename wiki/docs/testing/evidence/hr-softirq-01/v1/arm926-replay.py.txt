@@ -1,0 +1,99 @@
+"""Offline check of the guest evidence extract. No guest or network required."""
+from pathlib import Path
+import hashlib
+import json
+
+CASES = ('raid5-3 raid5-4 raid6-4 single-ext4 raid1-pair raid0-2 raid0-3 '
+         'raid0-4 raid1-2 raid1-3 raid1-4 raid10-4').split()
+KERNEL = '5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a'
+ROOT = '809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90'
+
+
+def require(valid, label):
+    if not valid:
+        raise ValueError(label)
+
+
+def window(rec, generation):
+    h = rec['header']
+    require(h[:8] == [0x31305950, 2, 0, 2, 1, 0, 0, 1], 'HR2 header')
+    require(h[9] - h[8] == 30000000000 and h[11] == generation, 'TTL')
+    require(0 < rec['active_ns'] == h[10] - h[8] < 30000000000, 'stop')
+
+
+def sha(buf):
+    return hashlib.sha256(buf).hexdigest()
+
+
+def verify(data):
+    md = data['md']
+    require(set(md) == set(CASES + ['nfs']), 'matrix')
+    src = b''.join(f'{i:08d}'.encode() * 512 for i in range(1024))
+    change = b'00004097' * 512
+    raw = src[:384*1024]
+    for key, x in md.items():
+        name = 'raid1-pair' if key == 'nfs' else key
+        level, n = name.split('-')
+        count = {'pair': 2, 'ext4': 1}.get(n) or int(n)
+        losses = 1 if key == 'nfs' else {'raid5': 1, 'raid6': 2}.get(level, 0)
+        b = x['base']
+        require(b['case'] == name and b['disks'] == count and b['level'] == level, name)
+        meta = None if level == 'single' else '1.0' if n == 'pair' else '1.2'
+        require(b['metadata'] == meta and b['reassembled_ro'] == bool(meta), name)
+        require(b['root_sha256'] == ROOT and b['kernel_sha256'] == KERNEL, 'images')
+        require(b['modules_manifest_sha256'] == data['inputs']['modules.sha256'], 'modules')
+        require(b['raw_full_sha256'] == sha(raw), 'raw')
+        require(b['raw_partial_sha256'] == sha(raw[:4096]+change+raw[8192:]), 'partial')
+        require(b['file_sha256'] == sha(src[:17*4096]+change+src[18*4096:]), 'file')
+        require(b['sha_checks'] == 5 + bool(losses), 'SHA checks')
+        require(sum(x['direct_read_sectors']) >= 8192, 'direct')
+        require(len(x['replacement_write_sectors']) == b['recovery_new_members'] == losses
+                and all(v >= 8192 for v in x['replacement_write_sectors']), 'recovery')
+        checks = int(level not in ('single', 'raid0')) + bool(losses)
+        require(b['checks'] == checks and len(x['check_read_sectors']) == (count if checks else 0)
+                and all(v > 0 for v in x['check_read_sectors']), 'check')
+        require(b['clean_exit'] and b['e2fsck'] and not b['dma_channels'], 'closure')
+        window(x['hr'], 3 if key == 'nfs' else 1)
+    nfs = md['nfs']
+    window(nfs['hr_initial'], 1)
+    window(nfs['hr_service'], 2)
+    require(nfs['repair'], 'repair')
+    require(nfs['services']['negotiated'] == [[k, k] for k in
+            ['65536', '262144', '262144', '262144', '65536']], 'NFS sizes')
+    require(nfs['services']['markers'] == [
+        'PASS-CYCLE read-write native 65536', 'PASS-CYCLE read-only candidate 262144',
+        'PASS-CYCLE read-write candidate 262144', 'PASS-CYCLE read-write candidate 262144',
+        'PASS-FAULT', 'PASS-RECOVER', 'PASS-CYCLE read-write native 65536', 'PASS-N256'], 'NFS')
+    s = data['smb']
+    window(s['hr'], 1)
+    require(s['root_intact'] and s['primary'] == ROOT and s['kernel'] == KERNEL, 'SMB boot')
+    require(s['label'] == 'stock' and s['one_tree'] and s['submit'] == 7, 'SMB')
+    payload = bytes(1 << 20) + b'revival-screen\n'
+    require(s['put_bytes'] == len(payload) and s['put_sha256'] == sha(payload), 'PUT')
+    h = hashlib.sha256()
+    for _ in range(49):
+        h.update(bytes(1 << 20))
+    require(s['digest'] == h.hexdigest(), 'GET')
+    pending, done = set(), set()
+    sizes = [8 << 20] * 6 + [1 << 20]
+    depth = sinks = 0
+    for action, seq, off, size, result, cap, cipher, status in s['io']:
+        require(status == 0, 'SMB status')
+        if action == 'sink':
+            require(sinks+1 in done and off == sum(sizes[:sinks]) and result == sizes[sinks], 'sink')
+            sinks += 1
+        elif action == 'submit':
+            require(1 <= seq <= 7 and seq not in pending | done and off == sum(sizes[:seq-1])
+                    and size == sizes[seq-1] and cap == sizes[0] and cipher == 1, 'READ')
+            pending.add(seq)
+            depth = max(depth, len(pending))
+        else:
+            require(action == 'recv' and seq in pending and result == sizes[seq-1], 'recv')
+            pending.remove(seq)
+            done.add(seq)
+    require(sinks == len(done) == 7 and not pending and depth == 2, 'QD2')
+    return 'PASS ARM926 MD 12/12 + NFSv3 recovery + SMB encrypted stock QD2, HR2 16/16'
+
+
+if __name__ == '__main__':
+    print(verify(json.loads(Path(__file__).with_name('arm926.json').read_text())))
