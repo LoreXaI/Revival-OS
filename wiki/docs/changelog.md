@@ -185,7 +185,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 
 ## Sviluppo e verifica
 
-- **[OPT-03](testing/opt-03.md)** — La controprova a 500 ms sposta parte delle pause del monitor. LCD-EVENT riduce il lavoro a riposo nelle due finestre in RAM. La selezione resta aperta.
+- **[OPT-03](testing/opt-03.md)** — In RAM con DIAG v2, LCD-EVENT elimina i 125 intervalli di circa 310 ms delle finestre di controllo. Nel ciclo sano il supervisore C passa da 70 creazioni a una, il timer. BusyBox invariata. Verificato il rientro dei due originali.
 - **[HR-SOFTIRQ-01](testing/hr-softirq-01.md)** — Le misure sul TS-419P+ conservano la scadenza a jiffies e RX128. Il confronto a 2 ms non dà un beneficio ripetibile. La prova RX256 è incompleta.
 - **[ASYM-01-PHY](testing/asym-01-phy.md)** — Il replay offline confronta i contatori MAC di GE1 con le ricezioni su RX128, RX160 e RX256. La candidata mantiene RX128.
 - **Controllo dei lanci** — La build verifica punti di avvio, configurazioni shell, hook facoltativi e incarichi cron della root assemblata.

@@ -1,0 +1,26 @@
+OPT-03 / DIAG v2 / TS-419P+ / RX128 TX512 REF / p1 N256
+Modalità originale delle softirq. S7 maschera 64. Due finestre nominali
+di 20 s per variante in assenza di traffico di prova. ABI 2 anonimizzata
+indipendentemente, tempi monotoni in ns. Il file sources.json contiene
+le impronte dei grezzi privati. Il campo code individua la revisione del
+supervisore e dei riduttori già disponibili. lcd_idle.py è distribuito
+con questo estratto. Identità e rientro richiedono gli archivi privati.
+
+lcd.json contiene le prime quattro finestre. Prima il controllo originale
+riaperto con lo stesso custode, poi la variante a eventi. Nessun input
+sul pannello. Retroilluminazione non documentata. I risvegli sono S7.2.
+Le distanze tra risvegli sono misurate solo entro una stessa finestra.
+Banda da 308 a 312 ms e da 988 a 1012 ms, estremi inclusi.
+La seconda è descrittiva. Il residuo sottrae i vettori visibili dal
+tempo fra cambi di contesto. Include IRQ non separabili e costo sonda.
+Si attribuiscono al monitor solo i discendenti nati nella traccia.
+
+native.json contiene le due tracce successive, esclusivamente col
+supervisore sn-v4 e monitor originale. session.json deriva dalle quattro
+righe SN_CYCLE del descrittore privato legato al medesimo processo.
+L'avvio è riconoscibile dal tempo di nascita e dal primo marker prima
+di READY. windows.json include solo gli estremi entrambi nella traccia.
+I tempi FD7 sono trascorsi prima della creazione del timer. La contabilità
+S7 include il timer fino alla sospensione del padre e del figlio. I
+marker esterni sono osservazioni di esito, senza stima S7 del costo.
+Il ritorno avviene al confine del sonno originale. Nessun riavvio del NAS.

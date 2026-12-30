@@ -1,0 +1,27 @@
+OPT-03 / TS-419P+ / H3 RX128 / DIAG v2 / HR disattivata / p1 N256
+Codice e sorgenti private indicati in sources.json. Una sola macchina.
+Due finestre a riposo di 20 s nominali, famiglia S7, maschera 64.
+Nessuna variazione del monitor LCD. Stato luminoso non documentato.
+Ogni traccia ha nuova numerazione dei task e payload compresso ABI2.
+Le attribuzioni di eseguibile sono ipotesi per posizione e discendenza.
+I tempi sono in ns. Il tempo corrente include interruzioni. Il residuo
+sottrae le softirq osservabili e conserva i tick senza S8. Le code dei
+watchdog sono esposte a parte. Non sono intervalli di parete da sommare.
+Risvegli e periodi richiedono estremi effettivi. Gli archi censurati restano
+separati. Il ruolo termico viene dall'inventario sullo stesso avvio,
+senza nuova attestazione del processo ai bordi di ogni dose.
+Il replay termico riusa anche i dati pubblici HR v2 e LCD v1.
+
+fork.txt è l'output del microbenchmark fisico a scopo singolo.
+Ogni riga SN_FORK contiene giro, metodo, tre tempi monotoni in ns,
+uso utente e sistema del figlio in microsecondi e cambi di contesto
+volontari e involontari. Alternanza avanti e indietro. Giro 0 escluso.
+Statistiche per metodo su 20 giri. La fine della chiamata che crea il
+figlio non ha semantica uniforme, soprattutto per vfork e posix_spawn.
+Le prove BusyBox sono riproduzioni della sola geometria su host.
+Il file arm926.json è una verifica funzionale della build di misura
+native.json su radice originale in sola lettura, senza rete o md0.
+Le tre observe fisiche usano invece sn-v1, col solo ultimo ingresso
+al classificatore. Nessun avvio del worker né tempo di servizio da
+queste tre osservazioni. I pin attestano i grezzi privati. Senza
+l'archivio non si ricostruiscono identità, custodia e console integrali.

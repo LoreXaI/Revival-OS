@@ -1,0 +1,226 @@
+{
+  "after_startup": {
+    "attempt_first_service": {},
+    "attempt_rc": {},
+    "attempt_reasons": {},
+    "attempts": 0,
+    "fraction": 0.0,
+    "rc": {
+      "0": 3
+    },
+    "reasons": {
+      "ok": 3
+    },
+    "records": 3
+  },
+  "cycles": [
+    {
+      "elapsed_ns": 6888605,
+      "fallback": 0,
+      "first_service": null,
+      "mask": 31,
+      "ordinal": 0,
+      "rc": 0,
+      "reason": "ok",
+      "s7": {
+        "status": "outside"
+      },
+      "start_ns": 7304441245935,
+      "startup": true,
+      "stop_ns": 7304448134540
+    },
+    {
+      "elapsed_ns": 6939485,
+      "fallback": 0,
+      "first_service": null,
+      "mask": 31,
+      "ordinal": 1,
+      "rc": 0,
+      "reason": "ok",
+      "s7": {
+        "current_ns": 6233305,
+        "descendants": 0,
+        "direct_forks": 0,
+        "opening": {
+          "kind": "prior_child_unverified",
+          "start_ns": 7319459056690,
+          "wake_ns": 7319459046495
+        },
+        "residual_ns": 6233305,
+        "status": "matched",
+        "timer": {
+          "birth_ns": 7319466303515,
+          "end_ns": 7319471070630,
+          "status": "both_wait"
+        },
+        "trace": 0,
+        "unclosed_at_stop": 0,
+        "vector_ns": 0
+      },
+      "start_ns": 7319459165030,
+      "startup": false,
+      "stop_ns": 7319466104515
+    },
+    {
+      "elapsed_ns": 6920825,
+      "fallback": 0,
+      "first_service": null,
+      "mask": 31,
+      "ordinal": 2,
+      "rc": 0,
+      "reason": "ok",
+      "s7": {
+        "current_ns": 6227380,
+        "descendants": 0,
+        "direct_forks": 0,
+        "opening": {
+          "kind": "prior_child_unverified",
+          "start_ns": 7334478982835,
+          "wake_ns": 7334478960800
+        },
+        "residual_ns": 6227380,
+        "status": "matched",
+        "timer": {
+          "birth_ns": 7334486199680,
+          "end_ns": 7334491096360,
+          "status": "both_wait"
+        },
+        "trace": 1,
+        "unclosed_at_stop": 0,
+        "vector_ns": 0
+      },
+      "start_ns": 7334479072080,
+      "startup": false,
+      "stop_ns": 7334485992905
+    },
+    {
+      "elapsed_ns": 7311970,
+      "fallback": 0,
+      "first_service": null,
+      "mask": 31,
+      "ordinal": 3,
+      "rc": 0,
+      "reason": "ok",
+      "s7": {
+        "status": "outside"
+      },
+      "start_ns": 7349499150875,
+      "startup": false,
+      "stop_ns": 7349506462845
+    }
+  ],
+  "limits": [
+    "Rates use observed FD7 records. Missing evidence is not a negative result.",
+    "Fallback counts attempts, rc is the cycle result, not a recovery verdict.",
+    "Service is the first rejected path, not a diagnosis. Other masks are partial.",
+    "Simple markerless shapes are hints only. Unassigned forks may include fallback.",
+    "S7 matches the marker interval, not necessarily the timer or delayed exits.",
+    "Residual includes hard IRQ and probe cost. No lock duration inferred."
+  ],
+  "matched": {
+    "attempt_first_service": {},
+    "attempt_rc": {},
+    "attempt_reasons": {},
+    "attempts": 0,
+    "fraction": 0.0,
+    "rc": {
+      "0": 2
+    },
+    "reasons": {
+      "ok": 2
+    },
+    "records": 2
+  },
+  "matched_by_opening": {
+    "prior_child_unverified": {
+      "attempt_first_service": {},
+      "attempt_rc": {},
+      "attempt_reasons": {},
+      "attempts": 0,
+      "fraction": 0.0,
+      "rc": {
+        "0": 2
+      },
+      "reasons": {
+        "ok": 2
+      },
+      "records": 2
+    }
+  },
+  "profile": "native",
+  "s7_by_status": {
+    "matched": 2,
+    "outside": 2
+  },
+  "s7_openings": {
+    "prior_child_unverified": 2
+  },
+  "session": {
+    "attempt_first_service": {},
+    "attempt_rc": {},
+    "attempt_reasons": {},
+    "attempts": 0,
+    "fraction": 0.0,
+    "rc": {
+      "0": 4
+    },
+    "reasons": {
+      "ok": 4
+    },
+    "records": 4
+  },
+  "startup": {
+    "attempt_first_service": {},
+    "attempt_rc": {},
+    "attempt_reasons": {},
+    "attempts": 0,
+    "fraction": 0.0,
+    "rc": {
+      "0": 1
+    },
+    "reasons": {
+      "ok": 1
+    },
+    "records": 1
+  },
+  "traces": [
+    {
+      "births": [
+        {
+          "at_ns": 7319466303515,
+          "role": "sleep_setup"
+        }
+      ],
+      "end_ns": 7325583062130,
+      "matched": 1,
+      "role_present": true,
+      "sha256": "1f2705432f43a6b32a13a3fcb4b42326c92a042512eb795333930d3c6798df6f",
+      "simple_shapes_without_marker": [],
+      "start_ns": 7305538006925,
+      "unassigned_child_exit_wakes_ns": [],
+      "unassigned_forks": 0,
+      "wakeups_ns": [
+        7319459046495
+      ]
+    },
+    {
+      "births": [
+        {
+          "at_ns": 7334486199680,
+          "role": "sleep_setup"
+        }
+      ],
+      "end_ns": 7345662778745,
+      "matched": 1,
+      "role_present": true,
+      "sha256": "72a2b3ccac3ade9c58dd2198f3e135ed84be581bd66963bfe72ae691c39c06d5",
+      "simple_shapes_without_marker": [],
+      "start_ns": 7325615725330,
+      "unassigned_child_exit_wakes_ns": [],
+      "unassigned_forks": 0,
+      "wakeups_ns": [
+        7334478960800
+      ]
+    }
+  ]
+}

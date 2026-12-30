@@ -3,7 +3,8 @@
 **Il monitor LCD spiega una parte delle pause a 310 ms.** La prova
 temporanea su TS-419P+ ne sposta una parte a 510 ms e il controllo la
 riporta a 310 ms. La variante a eventi riduce il lavoro a riposo.
-Resta una seconda sorgente di contesa nel ciclo di recupero dei servizi.
+Nel percorso sano il supervisore C porta da 70 a una le creazioni per giro.
+La prova in RAM a riposo comprende il timer e il ripristino degli originali.
 
 Questa è una qualifica in RAM della candidata 1.91 con
 [DIAG v2](hr-softirq-01.md), non una funzione della stabile 1.90.
@@ -59,8 +60,7 @@ di una stessa dose non sono repliche indipendenti.
 
 Da 68 a 33 cambi volontari e da 13 a 6 tick complessivi, con
 granularità di 10 ms. I cambi di contesto includono anche attese diverse
-dalla cadenza. La soglia sui soli risvegli periodici a riposo richiede
-una misura distinta. Il timeout effettivo del pannello è di 300 s,
+dalla cadenza. La misura S7 dei risvegli periodici è riportata più avanti. Il timeout effettivo del pannello è di 300 s,
 oltre la durata del prestito. Lo stato luminoso non si deduce dalla
 sola durata. Nessuna attribuzione alle condizioni di display spento
 in assenza di una verifica specifica.
@@ -116,4 +116,104 @@ p=wiki/docs/testing/evidence
 (cd "$p/opt-03/lcd-v1" && sha256sum -c SHA256SUMS.txt)
 python3 -B tools/opt-03/lcd_replay.py "$p/opt-03/lcd-v1/runs.json" "$p/hr-softirq-01/v2/ge0.json"
 python3 -B -m unittest discover -s tools/opt-03
+```
+
+## Quanto costa il giro ordinario del supervisore?
+
+Su DIAG v2, con il supervisore originale e senza traffico di prova, S7 vede un ciclo completo per ciascuna delle due finestre da 20 s. In entrambi nascono **70 processi**, compreso il timer del sonno successivo. La famiglia occupa **423,43 e 427,21 ms** fino all’avvio del timer. L’intervallo trascorso è di 434,29 e 571,02 ms. I primi due valori sottraggono le regioni vettoriali coperte da S7 e possono includere IRQ non separabili. I cinque discendenti di `timeout` ancora presenti alla partenza del timer aggiungono 4,28 e 4,32 ms. La geometria si ripete sotto RX, dove la quota residua osservata era di 440,87 e 441,45 ms.
+
+| Ramo attribuito dalla sequenza della fixture | Creazioni | Prima finestra, ms | Seconda, ms |
+| --- | ---: | ---: | ---: |
+| Controllo e timer | 9 | 62,06 | 61,31 |
+| SMB | 7 | 47,46 | 47,60 |
+| NFS | 10 | 56,44 | 57,54 |
+| rTorrent | 10 | 67,27 | 67,96 |
+| Observer | 7 | 39,86 | 40,85 |
+| Discovery | 27 | 150,34 | 151,94 |
+
+S7 identifica relazioni e intervalli. I nomi delle operazioni derivano dall’abbinamento della topologia con il percorso sano riprodotto nella fixture. Le 16 creazioni legate a identità, directory e lock costano insieme circa 93–94 ms nelle finestre a riposo. Anche un eseguibile C separato ha un costo di avvio. Il prototipo esegue quindi i controlli nello stesso processo.
+
+### Quanto si guadagna con le sole opzioni di BusyBox?
+
+La BusyBox 1.37.0 della p1 N256 resta invariata. Il file di configurazione finale non è conservato accanto al binario. La configurazione ricostruita dal pacchetto di Buildroot 2025.02.20 e dal frammento di release, dopo `oldconfig`, disattiva `SH_STANDALONE`, `SH_NOFORK` e `PREFER_APPLETS`. Il simbolo `ASH_SLEEP` rimasto nel modello sparisce alla rigenerazione. Nel sorgente di ash è commentato. Sulla p1 originale eseguita con qemu-arm un PATH vuoto di applet non risolve `sleep`, `mkdir` o `readlink`. Il tentativo di `env` di eseguire `true` con quel PATH fallisce con 127.
+
+Dei 40 nomi dichiarati `APPLET_NOFORK` dal sorgente, la p1 ne espone 36.
+
+```text
+[ [[ arch basename clear dirname echo false free hostid kill killall killall5
+link logname mesg mkdir nproc pivot_root printenv printf pwd readlink realpath
+rmdir sync test touch true truncate tty uname unlink usleep which whoami
+```
+
+Mancano `adjtimex`, `fsync`, `pwdx` e `ttysize`. Il censimento dei nomi sovrastima l’effetto sul lavoro di ash. Alcuni comandi sono già interni, altri sono in una sostituzione di comando che richiede ancora una subshell. `id` e `stat` sono NOEXEC. La normale creazione di ash passa da `fork()` in `shell/ash.c`, mentre `coreutils/timeout.c` usa anche `xvfork()`.
+
+Nella fixture host con quattro ricompilazioni isolate, il percorso originale genera 70 processi con entrambe le opzioni spente e 70 con ciascuna da sola. Abilitandole insieme ne genera 65. Si risparmiano cinque `mkdir -p`, il **7,14% delle creazioni**. Il sesto risparmio è limitato all’avvio. Il percorso shell alleggerito ne genera 54 in tutti e quattro i casi. La frazione di CPU recuperabile richiede una misura distinta.
+
+### Quanto pesa la creazione sul Feroceon?
+
+Le configurazioni H3 e DIAG selezionano MMU, CPU_FEROCEON e CPU_CACHE_VIVT. In Linux 6.12.119 `arch/arm/include/asm/cacheflush.h` collega `flush_cache_dup_mm()` alla manutenzione della cache dello spazio di indirizzamento con la condizione sulla maschera delle CPU. Nel disassemblato DIAG, `cpu_feroceon_switch_mm` chiama `__flush_whole_cache`. La prova misura l’intero percorso, senza isolare il costo di quel richiamo.
+
+| Operazione | Ritorno al chiamante, µs | Fino a wait, µs |
+| --- | ---: | ---: |
+| fork | 148,438 | 476,310 |
+| vfork | 68,860 | 103,198 |
+| fork + exec | 148,020 | 1.307,450 |
+| vfork + exec | 253,525 | 945,235 |
+| posix_spawn | 346,828 | 1.064,605 |
+
+Mediane fisiche di 20 misure per metodo dopo un riscaldamento ciascuno, in ordine alternato. 105 esiti regolari e ritiro della prova RAM verificato. Il figlio termina subito oppure esegue lo stesso ELF in modalità minima. Il ritorno al chiamante ha semantica diversa per `vfork`. Per confrontare i metodi usare la seconda colonna temporale. Moltiplicare questi tempi per 70 lascerebbe fuori il lavoro degli script, le verifiche di stato, i dati letti e la concorrenza.
+
+### Quali osservazioni si possono anticipare?
+
+Il prototipo sperimentale `sn-v4` anticipa solo le letture prive di lock dei servizi. Controlla di nuovo sotto `check.lock` arresto, stato storage, pubblicazioni e identità. Per la rete mantiene aperto il descrittore della configurazione e verifica anche una sostituzione atomica con contenuto identico. Il numero di thread NFSD e i listener vanno osservati al momento della decisione. Un PID vivo o un descrittore invariato non bastano. Prendere i lock dei servizi prima di `check.lock` permetterebbe a `quiesce` di passare mentre l’arresto del singolo servizio trova il proprio lock occupato.
+
+Il controllo avviene nel residente per SMB, NFS, rTorrent, Observer e Discovery. Un risultato incerto passa una sola volta al percorso originale, conservando lo stesso lock del controllo. La shell mantiene contatori dei tentativi, recuperi e pubblicazioni. Il limite di un secondo invalida un esito tardivo. Un’attesa kernel non interrompibile può durare di più. Nel prototipo RAM il timer `sleep 15` resta un figlio distinto per consentire al custode di riconoscere senza ambiguità il sonno naturale. La versione di misura registra su FD7 motivo, maschera, ripiego, esito e tempi monotoni. Una consegna diagnostica mancante lascia una lacuna.
+
+Nel guest ARM926 sulla root N256 le prove comprendono arresto durante la prelettura e durante un recupero già avviato, sostituzione della configurazione, scadenza, indisponibilità del canale diagnostico e rientro. Il primo riscontro fisico `observe` su `sn-v1` ha riconosciuto i cinque rami sani con maschera 31, senza sostituire il supervisore. Due tentativi precedenti si erano fermati prima del classificatore. Il secondo veto si riproduce con CONFIG_NAMESPACES disabilitato. La verifica corretta richiede l’identità del kernel previsto, radice e namespace di mount uguali e assenza coerente delle due voci PID. I 6 ms osservati riguardano il controllo del custode sul timer.
+
+### Che cosa si vede nella famiglia termica?
+
+La riduzione riusa le sole tracce esistenti. La radice identificata in precedenza come `thermal-checkpoint` ha 125 e 147 discendenti creati nelle due finestre. La famiglia totalizza 1.060,75 e 1.182,23 ms residui, di cui 39,73 e 50,09 nella radice. Dei sette cicli interamente visibili, tre da 12 nascite occupano circa 61–63 ms, tre da 22 circa 119–126 ms e uno da 79 circa 818 ms. Due rami asincroni più pesanti iniziano a distanza di 32,639 s. Il secondo attraversa il bordo di acquisizione. Il profilo è compatibile con il percorso periodico di pubblicazione dello stato storage. Mancano gli argomenti dei discendenti e un’identificazione contestuale della radice a ogni bordo.
+
+Nella traccia LCD-EVENT sotto carico la famiglia si sovrappone a 50 intervalli oltre 2 ms, il ramo asincrono a 46. Con il ricevitore eseguibile i residui sono rispettivamente 482,07 e 357,29 ms. Il secondo è incluso nel primo. La sovrapposizione non assegna causalmente le pause. Restano invariati termica, SMART, allarmi e protezioni.
+
+### Come si verifica la riduzione del riferimento?
+
+Il deposito conserva il [metodo](evidence/opt-03/idle-v1/method.txt), le [fonti e le revisioni](evidence/opt-03/idle-v1/sources.json) e le [impronte](evidence/opt-03/idle-v1/SHA256SUMS.txt). Le [tracce anonime a riposo](evidence/opt-03/idle-v1/idle.json) alimentano la [riduzione per discendente](evidence/opt-03/idle-v1/report.json) e quella [della famiglia termica](evidence/opt-03/idle-v1/thermal.json). Per le creazioni di processo sono disponibili la [fixture BusyBox](evidence/opt-03/idle-v1/nofork.json), i [105 campioni sul Feroceon](evidence/opt-03/idle-v1/fork.txt) e le [statistiche](evidence/opt-03/idle-v1/fork.json). Il [manifesto del supervisore](evidence/opt-03/idle-v1/native.json) identifica la variante di misura della [regressione ARM926](evidence/opt-03/idle-v1/arm926.json).
+
+```sh
+d=wiki/docs/testing/evidence/opt-03/idle-v1
+(cd "$d" && sha256sum -c SHA256SUMS.txt)
+python3 -B tools/opt-03/idle_report.py
+python3 -B tools/opt-03/thermal_idle.py
+python3 -B tools/opt-03/native/bench.py "$d/fork.txt"
+```
+
+
+## Il vantaggio resta includendo i figli e il rientro?
+
+Su GE0 a riposo, a parità di DIAG v2, H3, HR disattivata e RX128, B ha sostituito in RAM un solo componente per volta. Le sei finestre da 20 s usano la maschera S7 e non hanno perso eventi. Per il monitor sono stati verificati UART, identità, timeout a 300 s e numero di watch. Per il supervisore sono stati verificati processo, lock e canale diagnostico. Ogni sessione si chiude con il rientro dell'originale e il ritiro del materiale di prova.
+
+| Monitor | Risvegli | Distanze da 308 a 312 ms | Residuo monitor, ms | Residuo con figli, ms |
+| --- | ---: | ---: | ---: | ---: |
+| 300 ms riaperto | 80 · 80 | 63 · 62 | 102,75 · 102,96 | 140,68 · 141,23 |
+| LCD-EVENT | 64 · 46 | 0 · 0 | 30,35 · 29,13 | 68,33 · 66,61 |
+
+I risvegli totali scendono del **31,25%**. I 125 intervalli nella fascia dei 310 ms scompaiono, mentre si osservano 13 e 15 distanze fra 988 e 1.012 ms. La riconciliazione rimane attiva. Le quattro creazioni per finestra restano incluse nei tempi della famiglia. Lo stato luminoso non era attestato. Il criterio sui risvegli periodici è soddisfatto nelle due finestre senza ricavare una stima del risparmio a display spento.
+
+| Supervisore | Creazioni per giro | Trascorso con avvio timer, ms | Residuo con avvio timer, ms |
+| --- | ---: | ---: | ---: |
+| Originale | 70 · 70 | 434,29 · 571,02 | 423,43 · 427,21 |
+| C in RAM | 1 · 1 | 12,01 · 12,11 | 10,59 · 10,72 |
+
+Il controllo in C dura 6,939 e 6,921 ms di orologio prima di creare il timer. Il tempo di esecuzione residuo con il timer scende di circa **97,5%**. Il custode conferma la stessa generazione del supervisore durante le acquisizioni e il ritorno alla shell alla scadenza del sonno. Tutte le quattro decisioni registrate riportano cinque rami sani e zero ripieghi. Due decisioni cadono interamente in S7. L'avvio e un altro controllo sono fuori dalle tracce. Il campione sano documenta il percorso breve. Le prove di anomalia e la precedenza dell'arresto restano prove funzionali offline.
+
+Il [metodo](evidence/opt-03/ram-v1/method.txt), le [fonti](evidence/opt-03/ram-v1/sources.json) e le [impronte](evidence/opt-03/ram-v1/SHA256SUMS.txt) accompagnano le [tracce LCD](evidence/opt-03/ram-v1/lcd.json) e il [confronto dei risvegli](evidence/opt-03/ram-v1/lcd-report.json). Per il supervisore si possono riesaminare le [tracce S7](evidence/opt-03/ram-v1/native.json), la [sessione FD7](evidence/opt-03/ram-v1/session.json), le [decisioni entro finestra](evidence/opt-03/ram-v1/windows.json), i [ripieghi](evidence/opt-03/ram-v1/fallback.json) e il [tempo della famiglia](evidence/opt-03/ram-v1/native-report.json).
+
+```sh
+d=wiki/docs/testing/evidence/opt-03/ram-v1
+(cd "$d" && sha256sum -c SHA256SUMS.txt)
+python3 -B tools/opt-03/lcd_idle.py "$d/lcd.json"
+python3 -B tools/opt-03/idle_report.py "$d/native.json" --markers "$d/windows.json"
+python3 -B tools/opt-03/fallback.py "$d/native.json" --session "$d/session.json"
 ```

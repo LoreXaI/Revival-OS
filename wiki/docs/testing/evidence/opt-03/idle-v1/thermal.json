@@ -1,0 +1,2969 @@
+{
+  "limitations": [
+    "historical_role_not_rebound_at_each_edge",
+    "exec_unobserved",
+    "scheduled_time_includes_untraced_irq_and_instrumentation",
+    "cohorts_overlap_neighbouring_intervals"
+  ],
+  "pins": {
+    "hr-softirq-01/v2/ge0.json": "ece8c64f2c0ff3cda5cebbf42f52ce28c7c17684c2a57b9f856d57ad441bb415",
+    "opt-03/idle-v1/idle.json": "6d76bc1cae44c88cb3350be4a74991a4fde1b0b76f7f92c1c9a09530203903cf",
+    "opt-03/lcd-v1/runs.json": "85e81ef29f1d1bb62fef32838b7ed8408a8ba15c692f60f83fd987da793cd964"
+  },
+  "schema": "opt03-thermal-1",
+  "task_receipt_sha256": "f8a95b4dd9ae8d9aaca36b8e21233b78612afcaf8425422b0153aa3980534406",
+  "thermal_checkpoint_sha256": "7ca4d7ccfa417e5e47ddcc97ba4b842d3b15bb67b076480aa786d54cb2777d9c",
+  "windows": {
+    "cadence01": {
+      "role": "unobserved"
+    },
+    "cadence04": {
+      "capture_ns": 3148682590,
+      "closed_intervals": 0,
+      "cycles": [
+        {
+          "births": 22,
+          "branches": [
+            {
+              "birth_ns": 884893765,
+              "current_ns": 13477840,
+              "extra_tick_ns": 0,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 1,
+              "residual_ns": 12669155,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 808685
+            },
+            {
+              "birth_ns": 917167595,
+              "current_ns": 6243310,
+              "extra_tick_ns": 17865,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 4,
+              "residual_ns": 5650900,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 574545
+            },
+            {
+              "birth_ns": 935462670,
+              "current_ns": 5483200,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 5,
+              "residual_ns": 5423345,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 59855
+            },
+            {
+              "birth_ns": 941735030,
+              "current_ns": 6119100,
+              "extra_tick_ns": 15785,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 6,
+              "residual_ns": 5615590,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 487725
+            },
+            {
+              "birth_ns": 955477810,
+              "current_ns": 5612260,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 7,
+              "residual_ns": 5612260,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 981688570,
+              "current_ns": 5648145,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 8,
+              "residual_ns": 5648145,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 991423050,
+              "current_ns": 28869290,
+              "extra_tick_ns": 43395,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 9,
+              "residual_ns": 28424970,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 400925
+            },
+            {
+              "birth_ns": 1087877345,
+              "current_ns": 29999750,
+              "extra_tick_ns": 32735,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 14,
+              "residual_ns": 28894325,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 1072690
+            },
+            {
+              "birth_ns": 1191412010,
+              "current_ns": 3531720,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 19,
+              "residual_ns": 3222360,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 309360
+            },
+            {
+              "birth_ns": 1205303870,
+              "current_ns": 9357425,
+              "extra_tick_ns": 0,
+              "hypothesis": "pic_poll",
+              "open_tasks": 2,
+              "ordinal": 20,
+              "residual_ns": 9235330,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 122095
+            }
+          ],
+          "cohort": {
+            "current_ns": 114342040,
+            "extra_tick_ns": 109780,
+            "residual_ns": 110396380,
+            "vector_ns": 3835880
+          },
+          "direct": 10,
+          "interval": null,
+          "open_tasks": 2,
+          "start_ns": 884893765
+        }
+      ],
+      "descendants": 22,
+      "direct": 10,
+      "edges": [
+        {
+          "current_ns": 572185,
+          "duration_ns": 884893765,
+          "extra_tick_ns": 0,
+          "residual_ns": 572185,
+          "start_ns": 0,
+          "vector_ns": 0
+        },
+        {
+          "current_ns": 125515760,
+          "duration_ns": 2263788825,
+          "extra_tick_ns": 109780,
+          "residual_ns": 120821125,
+          "start_ns": 884893765,
+          "vector_ns": 4584855
+        }
+      ],
+      "hypotheses": {
+        "cached": {
+          "current_ns": 58869040,
+          "extra_tick_ns": 76130,
+          "residual_ns": 57319295,
+          "tasks": 10,
+          "vector_ns": 1473615
+        },
+        "pic_parse": {
+          "current_ns": 13477840,
+          "extra_tick_ns": 0,
+          "residual_ns": 12669155,
+          "tasks": 3,
+          "vector_ns": 808685
+        },
+        "pic_poll": {
+          "current_ns": 9357425,
+          "extra_tick_ns": 0,
+          "residual_ns": 9235330,
+          "tasks": 3,
+          "vector_ns": 122095
+        },
+        "root": {
+          "current_ns": 11745905,
+          "extra_tick_ns": 0,
+          "residual_ns": 10996930,
+          "tasks": 1,
+          "vector_ns": 748975
+        },
+        "single": {
+          "current_ns": 32637735,
+          "extra_tick_ns": 33650,
+          "residual_ns": 31172600,
+          "tasks": 6,
+          "vector_ns": 1431485
+        }
+      },
+      "mask": 704,
+      "role": "mapped_thermal",
+      "root_wakes": 18,
+      "rx": {
+        "current_ns": 126087945,
+        "residual_ns": 121393310,
+        "rx_ready_ns": 126087945,
+        "rx_ready_residual_ns": 121393310,
+        "slow_gaps": 18,
+        "slow_ready_ns": 125729095,
+        "vector_tick_ns": 4694635
+      },
+      "switch_coverage_ns": 3148566995,
+      "total": {
+        "current_ns": 126087945,
+        "extra_tick_ns": 109780,
+        "residual_ns": 121393310,
+        "vector_ns": 4584855
+      }
+    },
+    "event01": {
+      "capture_ns": 3614911395,
+      "closed_intervals": 0,
+      "cycles": [
+        {
+          "births": 76,
+          "branches": [
+            {
+              "birth_ns": 2522983550,
+              "current_ns": 14051400,
+              "extra_tick_ns": 19065,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 1,
+              "residual_ns": 12877515,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 1154820
+            },
+            {
+              "birth_ns": 2548345190,
+              "current_ns": 6196725,
+              "extra_tick_ns": 17055,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 4,
+              "residual_ns": 5652620,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 527050
+            },
+            {
+              "birth_ns": 2563478735,
+              "current_ns": 5647735,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 5,
+              "residual_ns": 5590715,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 57020
+            },
+            {
+              "birth_ns": 2573975095,
+              "current_ns": 6154200,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 6,
+              "residual_ns": 5833590,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 320610
+            },
+            {
+              "birth_ns": 2588397005,
+              "current_ns": 6142460,
+              "extra_tick_ns": 27600,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 7,
+              "residual_ns": 5865480,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 249380
+            },
+            {
+              "birth_ns": 2602298550,
+              "children": [
+                {
+                  "current_ns": 3445930,
+                  "extra_tick_ns": 0,
+                  "hypothesis": "lock",
+                  "open_tasks": 0,
+                  "residual_ns": 3386925,
+                  "tasks": 1,
+                  "vector_ns": 59005
+                },
+                {
+                  "current_ns": 3614885,
+                  "extra_tick_ns": 0,
+                  "hypothesis": "lock",
+                  "open_tasks": 0,
+                  "residual_ns": 3614885,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 5826200,
+                  "extra_tick_ns": 0,
+                  "hypothesis": "fingerprint",
+                  "open_tasks": 0,
+                  "residual_ns": 5826200,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 6314895,
+                  "extra_tick_ns": 18365,
+                  "hypothesis": "fingerprint",
+                  "open_tasks": 0,
+                  "residual_ns": 5879220,
+                  "tasks": 1,
+                  "vector_ns": 417310
+                },
+                {
+                  "current_ns": 320272245,
+                  "extra_tick_ns": 431265,
+                  "hypothesis": "policy",
+                  "open_tasks": 0,
+                  "residual_ns": 303479840,
+                  "tasks": 46,
+                  "vector_ns": 16361140
+                },
+                {
+                  "current_ns": 121881435,
+                  "extra_tick_ns": 381060,
+                  "hypothesis": "probe",
+                  "open_tasks": 2,
+                  "residual_ns": 119795460,
+                  "tasks": 3,
+                  "vector_ns": 1704915
+                }
+              ],
+              "current_ns": 475076135,
+              "extra_tick_ns": 830690,
+              "hypothesis": "async",
+              "open_tasks": 3,
+              "ordinal": 8,
+              "residual_ns": 455437080,
+              "self": {
+                "current_ns": 13720545,
+                "extra_tick_ns": 0,
+                "residual_ns": 13454550,
+                "vector_ns": 265995
+              },
+              "shape": [
+                6,
+                0,
+                0,
+                0,
+                0,
+                10,
+                0,
+                2,
+                3,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "tasks": 54,
+              "vector_ns": 18808365
+            },
+            {
+              "birth_ns": 2604147740,
+              "current_ns": 6295605,
+              "extra_tick_ns": 18135,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 9,
+              "residual_ns": 5963720,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 313750
+            },
+            {
+              "birth_ns": 2631368785,
+              "current_ns": 29758490,
+              "extra_tick_ns": 45105,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 11,
+              "residual_ns": 28724190,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 989195
+            },
+            {
+              "birth_ns": 2741980840,
+              "current_ns": 29929975,
+              "extra_tick_ns": 45270,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 21,
+              "residual_ns": 28991495,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 893210
+            },
+            {
+              "birth_ns": 2850857720,
+              "current_ns": 3268575,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 34,
+              "residual_ns": 3268575,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 2864838590,
+              "current_ns": 10548625,
+              "extra_tick_ns": 19395,
+              "hypothesis": "pic_poll",
+              "open_tasks": 2,
+              "ordinal": 35,
+              "residual_ns": 9836335,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 692895
+            }
+          ],
+          "cohort": {
+            "current_ns": 593069925,
+            "extra_tick_ns": 1022315,
+            "residual_ns": 568041315,
+            "vector_ns": 24006295
+          },
+          "direct": 11,
+          "interval": null,
+          "open_tasks": 5,
+          "start_ns": 2522983550
+        }
+      ],
+      "descendants": 76,
+      "direct": 11,
+      "edges": [
+        {
+          "current_ns": 591405,
+          "duration_ns": 2522983550,
+          "extra_tick_ns": 0,
+          "residual_ns": 587785,
+          "start_ns": 0,
+          "vector_ns": 3620
+        },
+        {
+          "current_ns": 605252210,
+          "duration_ns": 1091927845,
+          "extra_tick_ns": 1037930,
+          "residual_ns": 579636255,
+          "start_ns": 2522983550,
+          "vector_ns": 24578025
+        }
+      ],
+      "hypotheses": {
+        "async": {
+          "current_ns": 475076135,
+          "extra_tick_ns": 830690,
+          "residual_ns": 455437080,
+          "tasks": 54,
+          "vector_ns": 18808365
+        },
+        "cached": {
+          "current_ns": 59688465,
+          "extra_tick_ns": 90375,
+          "residual_ns": 57715685,
+          "tasks": 10,
+          "vector_ns": 1882405
+        },
+        "pic_parse": {
+          "current_ns": 14051400,
+          "extra_tick_ns": 19065,
+          "residual_ns": 12877515,
+          "tasks": 3,
+          "vector_ns": 1154820
+        },
+        "pic_poll": {
+          "current_ns": 10548625,
+          "extra_tick_ns": 19395,
+          "residual_ns": 9836335,
+          "tasks": 3,
+          "vector_ns": 692895
+        },
+        "root": {
+          "current_ns": 12773690,
+          "extra_tick_ns": 15615,
+          "residual_ns": 12182725,
+          "tasks": 1,
+          "vector_ns": 575350
+        },
+        "single": {
+          "current_ns": 33705300,
+          "extra_tick_ns": 62790,
+          "residual_ns": 32174700,
+          "tasks": 6,
+          "vector_ns": 1467810
+        }
+      },
+      "mask": 704,
+      "role": "mapped_thermal",
+      "root_wakes": 18,
+      "rx": {
+        "current_ns": 506948125,
+        "residual_ns": 482071550,
+        "rx_ready_ns": 506948125,
+        "rx_ready_residual_ns": 482071550,
+        "slow_gaps": 50,
+        "slow_ready_ns": 505547165,
+        "vector_tick_ns": 24876575
+      },
+      "rx_async": {
+        "current_ns": 376180645,
+        "residual_ns": 357284590,
+        "rx_ready_ns": 376180645,
+        "rx_ready_residual_ns": 357284590,
+        "slow_gaps": 46,
+        "slow_ready_ns": 375777945,
+        "vector_tick_ns": 18896055
+      },
+      "switch_coverage_ns": 3614803525,
+      "total": {
+        "current_ns": 605843615,
+        "extra_tick_ns": 1037930,
+        "residual_ns": 580224040,
+        "vector_ns": 24581645
+      }
+    },
+    "idle0": {
+      "capture_ns": 20066006660,
+      "closed_intervals": 3,
+      "cycles": [
+        {
+          "births": 12,
+          "branches": [
+            {
+              "birth_ns": 1852519740,
+              "current_ns": 12086800,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 1,
+              "residual_ns": 12086800,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 1865731155,
+              "current_ns": 5354370,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 4,
+              "residual_ns": 5354370,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 1872681925,
+              "current_ns": 5419645,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 5,
+              "residual_ns": 5419645,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 1878791855,
+              "current_ns": 5789455,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 6,
+              "residual_ns": 5703575,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 85880
+            },
+            {
+              "birth_ns": 1886251545,
+              "current_ns": 5523740,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 7,
+              "residual_ns": 5523740,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 1893590735,
+              "current_ns": 5474570,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 8,
+              "residual_ns": 5474570,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 1899627800,
+              "current_ns": 3182370,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 9,
+              "residual_ns": 3162740,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 19630
+            },
+            {
+              "birth_ns": 1903947925,
+              "current_ns": 10921310,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_poll",
+              "open_tasks": 0,
+              "ordinal": 10,
+              "residual_ns": 10921310,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 0
+            }
+          ],
+          "cohort": {
+            "current_ns": 53752260,
+            "extra_tick_ns": null,
+            "residual_ns": 53646750,
+            "vector_ns": 105510
+          },
+          "direct": 8,
+          "interval": {
+            "current_ns": 61557750,
+            "duration_ns": 4590028725,
+            "extra_tick_ns": null,
+            "residual_ns": 61431695,
+            "start_ns": 1852519740,
+            "vector_ns": 126055
+          },
+          "open_tasks": 0,
+          "start_ns": 1852519740
+        },
+        {
+          "births": 79,
+          "branches": [
+            {
+              "birth_ns": 6442548465,
+              "current_ns": 12212410,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 13,
+              "residual_ns": 12212410,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 6455896900,
+              "current_ns": 5551005,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 16,
+              "residual_ns": 5551005,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 6463030915,
+              "current_ns": 5562285,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 17,
+              "residual_ns": 5562285,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 6469291900,
+              "current_ns": 5626725,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 18,
+              "residual_ns": 5604350,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 22375
+            },
+            {
+              "birth_ns": 6476293010,
+              "current_ns": 5791825,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 19,
+              "residual_ns": 5791825,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 6482911115,
+              "children": [
+                {
+                  "current_ns": 3505885,
+                  "extra_tick_ns": null,
+                  "hypothesis": "lock",
+                  "open_tasks": 0,
+                  "residual_ns": 3505885,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 3418695,
+                  "extra_tick_ns": null,
+                  "hypothesis": "lock",
+                  "open_tasks": 0,
+                  "residual_ns": 3418695,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 5691745,
+                  "extra_tick_ns": null,
+                  "hypothesis": "fingerprint",
+                  "open_tasks": 0,
+                  "residual_ns": 5691745,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 5643060,
+                  "extra_tick_ns": null,
+                  "hypothesis": "fingerprint",
+                  "open_tasks": 0,
+                  "residual_ns": 5643060,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 294052340,
+                  "extra_tick_ns": null,
+                  "hypothesis": "policy",
+                  "open_tasks": 0,
+                  "residual_ns": 293792760,
+                  "tasks": 46,
+                  "vector_ns": 259580
+                },
+                {
+                  "current_ns": 173910850,
+                  "extra_tick_ns": null,
+                  "hypothesis": "probe",
+                  "open_tasks": 0,
+                  "residual_ns": 173865305,
+                  "tasks": 3,
+                  "vector_ns": 45545
+                },
+                {
+                  "current_ns": 173493415,
+                  "extra_tick_ns": null,
+                  "hypothesis": "probe",
+                  "open_tasks": 0,
+                  "residual_ns": 173443990,
+                  "tasks": 3,
+                  "vector_ns": 49425
+                }
+              ],
+              "current_ns": 695163350,
+              "extra_tick_ns": null,
+              "hypothesis": "async",
+              "open_tasks": 0,
+              "ordinal": 20,
+              "residual_ns": 694776725,
+              "self": {
+                "current_ns": 35447360,
+                "extra_tick_ns": null,
+                "residual_ns": 35415285,
+                "vector_ns": 32075
+              },
+              "shape": [
+                7,
+                0,
+                0,
+                0,
+                0,
+                10,
+                0,
+                2,
+                3,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                0
+              ],
+              "tasks": 57,
+              "vector_ns": 386625
+            },
+            {
+              "birth_ns": 6484726105,
+              "current_ns": 5706520,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 21,
+              "residual_ns": 5706520,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 6502695760,
+              "current_ns": 27922120,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 24,
+              "residual_ns": 27899330,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 22790
+            },
+            {
+              "birth_ns": 6559167855,
+              "current_ns": 28136165,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 32,
+              "residual_ns": 28120380,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 15785
+            },
+            {
+              "birth_ns": 6631782160,
+              "current_ns": 3395905,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 46,
+              "residual_ns": 3374835,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 21070
+            },
+            {
+              "birth_ns": 6650649035,
+              "current_ns": 11310210,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_poll",
+              "open_tasks": 0,
+              "ordinal": 48,
+              "residual_ns": 11304790,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 5420
+            }
+          ],
+          "cohort": {
+            "current_ns": 806378520,
+            "extra_tick_ns": null,
+            "residual_ns": 805904455,
+            "vector_ns": 474065
+          },
+          "direct": 11,
+          "interval": {
+            "current_ns": 818084430,
+            "duration_ns": 4739941510,
+            "extra_tick_ns": null,
+            "residual_ns": 817592390,
+            "start_ns": 6442548465,
+            "vector_ns": 492040
+          },
+          "open_tasks": 0,
+          "start_ns": 6442548465
+        },
+        {
+          "births": 12,
+          "branches": [
+            {
+              "birth_ns": 11182489975,
+              "current_ns": 12407860,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 92,
+              "residual_ns": 12389085,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 18775
+            },
+            {
+              "birth_ns": 11196159605,
+              "current_ns": 5493990,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 95,
+              "residual_ns": 5493990,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 11203232080,
+              "current_ns": 5418400,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 96,
+              "residual_ns": 5418400,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 11209344715,
+              "current_ns": 5483820,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 97,
+              "residual_ns": 5463705,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 20115
+            },
+            {
+              "birth_ns": 11216198620,
+              "current_ns": 5780300,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 98,
+              "residual_ns": 5780300,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 11223838900,
+              "current_ns": 5537915,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 99,
+              "residual_ns": 5537915,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 11229932360,
+              "current_ns": 3208085,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 100,
+              "residual_ns": 3202190,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 5895
+            },
+            {
+              "birth_ns": 11234342235,
+              "current_ns": 10682785,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_poll",
+              "open_tasks": 0,
+              "ordinal": 101,
+              "residual_ns": 10682785,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 0
+            }
+          ],
+          "cohort": {
+            "current_ns": 54013155,
+            "extra_tick_ns": null,
+            "residual_ns": 53968370,
+            "vector_ns": 44785
+          },
+          "direct": 8,
+          "interval": {
+            "current_ns": 62673185,
+            "duration_ns": 4590044290,
+            "extra_tick_ns": null,
+            "residual_ns": 62628400,
+            "start_ns": 11182489975,
+            "vector_ns": 44785
+          },
+          "open_tasks": 0,
+          "start_ns": 11182489975
+        },
+        {
+          "births": 22,
+          "branches": [
+            {
+              "birth_ns": 15772534265,
+              "current_ns": 12198445,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 104,
+              "residual_ns": 12188405,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 10040
+            },
+            {
+              "birth_ns": 15794022305,
+              "current_ns": 5354790,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 107,
+              "residual_ns": 5354790,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 15800919970,
+              "current_ns": 5525755,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 108,
+              "residual_ns": 5525755,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 15807160585,
+              "current_ns": 5640405,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 109,
+              "residual_ns": 5617355,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 23050
+            },
+            {
+              "birth_ns": 15814213810,
+              "current_ns": 5678730,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 110,
+              "residual_ns": 5678730,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 15821760020,
+              "current_ns": 5576310,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 111,
+              "residual_ns": 5576310,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 15828830055,
+              "current_ns": 27852275,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 112,
+              "residual_ns": 27771050,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 81225
+            },
+            {
+              "birth_ns": 15857632405,
+              "current_ns": 27573750,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 117,
+              "residual_ns": 27563860,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 9890
+            },
+            {
+              "birth_ns": 15885997585,
+              "current_ns": 3094330,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 122,
+              "residual_ns": 3094330,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 15890218360,
+              "current_ns": 9190765,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_poll",
+              "open_tasks": 2,
+              "ordinal": 123,
+              "residual_ns": 9185210,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 5555
+            }
+          ],
+          "cohort": {
+            "current_ns": 107685555,
+            "extra_tick_ns": null,
+            "residual_ns": 107555795,
+            "vector_ns": 129760
+          },
+          "direct": 10,
+          "interval": null,
+          "open_tasks": 2,
+          "start_ns": 15772534265
+        }
+      ],
+      "descendants": 125,
+      "direct": 37,
+      "edges": [
+        {
+          "current_ns": 533975,
+          "duration_ns": 1852519740,
+          "extra_tick_ns": null,
+          "residual_ns": 533975,
+          "start_ns": 0,
+          "vector_ns": 0
+        },
+        {
+          "current_ns": 118713605,
+          "duration_ns": 4293472395,
+          "extra_tick_ns": null,
+          "residual_ns": 118564865,
+          "start_ns": 15772534265,
+          "vector_ns": 148740
+        }
+      ],
+      "hypotheses": {
+        "async": {
+          "current_ns": 695163350,
+          "extra_tick_ns": null,
+          "residual_ns": 694776725,
+          "tasks": 57,
+          "vector_ns": 386625
+        },
+        "cached": {
+          "current_ns": 111484310,
+          "extra_tick_ns": null,
+          "residual_ns": 111354620,
+          "tasks": 20,
+          "vector_ns": 129690
+        },
+        "pic_parse": {
+          "current_ns": 48905515,
+          "extra_tick_ns": null,
+          "residual_ns": 48876700,
+          "tasks": 12,
+          "vector_ns": 28815
+        },
+        "pic_poll": {
+          "current_ns": 42105070,
+          "extra_tick_ns": null,
+          "residual_ns": 42094095,
+          "tasks": 12,
+          "vector_ns": 10975
+        },
+        "root": {
+          "current_ns": 39733455,
+          "extra_tick_ns": null,
+          "residual_ns": 39675955,
+          "tasks": 1,
+          "vector_ns": 57500
+        },
+        "single": {
+          "current_ns": 124171245,
+          "extra_tick_ns": null,
+          "residual_ns": 123973230,
+          "tasks": 24,
+          "vector_ns": 198015
+        }
+      },
+      "mask": 64,
+      "role": "mapped_thermal",
+      "root_wakes": 69,
+      "switch_coverage_ns": 20065897235,
+      "total": {
+        "current_ns": 1061562945,
+        "extra_tick_ns": null,
+        "residual_ns": 1060751325,
+        "vector_ns": 811620
+      }
+    },
+    "idle1": {
+      "capture_ns": 20065025000,
+      "closed_intervals": 4,
+      "cycles": [
+        {
+          "births": 22,
+          "branches": [
+            {
+              "birth_ns": 321823810,
+              "current_ns": 12133105,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 1,
+              "residual_ns": 12121625,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 11480
+            },
+            {
+              "birth_ns": 335059100,
+              "current_ns": 5447345,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 4,
+              "residual_ns": 5447345,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 342093355,
+              "current_ns": 5384405,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 5,
+              "residual_ns": 5384405,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 348225375,
+              "current_ns": 5551750,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 6,
+              "residual_ns": 5544345,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 7405
+            },
+            {
+              "birth_ns": 355172535,
+              "current_ns": 5656240,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 7,
+              "residual_ns": 5656240,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 362618270,
+              "current_ns": 5566540,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 8,
+              "residual_ns": 5566540,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 369588760,
+              "current_ns": 27745435,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 9,
+              "residual_ns": 27696340,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 49095
+            },
+            {
+              "birth_ns": 398139620,
+              "current_ns": 27700965,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 14,
+              "residual_ns": 27665090,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 35875
+            },
+            {
+              "birth_ns": 427006280,
+              "current_ns": 3099340,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 19,
+              "residual_ns": 3099340,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 431344875,
+              "current_ns": 10856850,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_poll",
+              "open_tasks": 0,
+              "ordinal": 20,
+              "residual_ns": 10856850,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 0
+            }
+          ],
+          "cohort": {
+            "current_ns": 109141975,
+            "extra_tick_ns": null,
+            "residual_ns": 109038120,
+            "vector_ns": 103855
+          },
+          "direct": 10,
+          "interval": {
+            "current_ns": 119029900,
+            "duration_ns": 4640006490,
+            "extra_tick_ns": null,
+            "residual_ns": 118893390,
+            "start_ns": 321823810,
+            "vector_ns": 136510
+          },
+          "open_tasks": 0,
+          "start_ns": 321823810
+        },
+        {
+          "births": 12,
+          "branches": [
+            {
+              "birth_ns": 4961830300,
+              "current_ns": 12125850,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 23,
+              "residual_ns": 12113680,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 12170
+            },
+            {
+              "birth_ns": 4975041645,
+              "current_ns": 5488915,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 26,
+              "residual_ns": 5488915,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 4982098730,
+              "current_ns": 5289685,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 27,
+              "residual_ns": 5289685,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 4988101745,
+              "current_ns": 5464125,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 28,
+              "residual_ns": 5464125,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 4994976370,
+              "current_ns": 5633545,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 29,
+              "residual_ns": 5633545,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 5002392630,
+              "current_ns": 5472685,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 30,
+              "residual_ns": 5472685,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 5008416720,
+              "current_ns": 3179900,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 31,
+              "residual_ns": 3160575,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 19325
+            },
+            {
+              "birth_ns": 5012731750,
+              "current_ns": 10786740,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_poll",
+              "open_tasks": 0,
+              "ordinal": 32,
+              "residual_ns": 10762880,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 23860
+            }
+          ],
+          "cohort": {
+            "current_ns": 53441445,
+            "extra_tick_ns": null,
+            "residual_ns": 53386090,
+            "vector_ns": 55355
+          },
+          "direct": 8,
+          "interval": {
+            "current_ns": 62057730,
+            "duration_ns": 4590160375,
+            "extra_tick_ns": null,
+            "residual_ns": 61987450,
+            "start_ns": 4961830300,
+            "vector_ns": 70280
+          },
+          "open_tasks": 0,
+          "start_ns": 4961830300
+        },
+        {
+          "births": 22,
+          "branches": [
+            {
+              "birth_ns": 9551990675,
+              "current_ns": 12851580,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 35,
+              "residual_ns": 12851580,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 9586989060,
+              "current_ns": 5819940,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 38,
+              "residual_ns": 5808660,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 11280
+            },
+            {
+              "birth_ns": 9602156220,
+              "current_ns": 5710125,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 39,
+              "residual_ns": 5710125,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 9608632385,
+              "current_ns": 5825235,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 40,
+              "residual_ns": 5825235,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 9622412780,
+              "current_ns": 5864360,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 41,
+              "residual_ns": 5864360,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 9630097870,
+              "current_ns": 5704630,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 42,
+              "residual_ns": 5704630,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 9639793835,
+              "current_ns": 29148040,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 43,
+              "residual_ns": 29075445,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 72595
+            },
+            {
+              "birth_ns": 9708828810,
+              "current_ns": 29606545,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 48,
+              "residual_ns": 29477305,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 129240
+            },
+            {
+              "birth_ns": 9803646980,
+              "current_ns": 3348465,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 53,
+              "residual_ns": 3348465,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 9812239760,
+              "current_ns": 11352860,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_poll",
+              "open_tasks": 0,
+              "ordinal": 54,
+              "residual_ns": 11352860,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 0
+            }
+          ],
+          "cohort": {
+            "current_ns": 115231780,
+            "extra_tick_ns": null,
+            "residual_ns": 115018665,
+            "vector_ns": 213115
+          },
+          "direct": 10,
+          "interval": {
+            "current_ns": 126008680,
+            "duration_ns": 4789830880,
+            "extra_tick_ns": null,
+            "residual_ns": 125795565,
+            "start_ns": 9551990675,
+            "vector_ns": 213115
+          },
+          "open_tasks": 0,
+          "start_ns": 9551990675
+        },
+        {
+          "births": 22,
+          "branches": [
+            {
+              "birth_ns": 14341821555,
+              "current_ns": 12065865,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 57,
+              "residual_ns": 12065865,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 14354997845,
+              "current_ns": 5419610,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 60,
+              "residual_ns": 5419610,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 14362018260,
+              "current_ns": 5446575,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 61,
+              "residual_ns": 5446575,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 14368235785,
+              "current_ns": 5637550,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 62,
+              "residual_ns": 5630280,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 7270
+            },
+            {
+              "birth_ns": 14375270990,
+              "current_ns": 5600480,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 63,
+              "residual_ns": 5584135,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 16345
+            },
+            {
+              "birth_ns": 14382785890,
+              "current_ns": 5561620,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 64,
+              "residual_ns": 5561620,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 14389736535,
+              "current_ns": 27525040,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 65,
+              "residual_ns": 27484170,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 40870
+            },
+            {
+              "birth_ns": 14417887270,
+              "current_ns": 27640125,
+              "extra_tick_ns": null,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 70,
+              "residual_ns": 27615230,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 24895
+            },
+            {
+              "birth_ns": 14446301665,
+              "current_ns": 3105805,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 75,
+              "residual_ns": 3105805,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 14450518180,
+              "current_ns": 10644565,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_poll",
+              "open_tasks": 0,
+              "ordinal": 76,
+              "residual_ns": 10644565,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 0
+            }
+          ],
+          "cohort": {
+            "current_ns": 108647235,
+            "extra_tick_ns": null,
+            "residual_ns": 108557855,
+            "vector_ns": 89380
+          },
+          "direct": 10,
+          "interval": {
+            "current_ns": 119374045,
+            "duration_ns": 4640004840,
+            "extra_tick_ns": null,
+            "residual_ns": 119266750,
+            "start_ns": 14341821555,
+            "vector_ns": 107295
+          },
+          "open_tasks": 0,
+          "start_ns": 14341821555
+        },
+        {
+          "births": 69,
+          "branches": [
+            {
+              "birth_ns": 18981826395,
+              "current_ns": 12099355,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 79,
+              "residual_ns": 12087565,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 11790
+            },
+            {
+              "birth_ns": 18995012500,
+              "current_ns": 5412815,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 82,
+              "residual_ns": 5412815,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 19002025395,
+              "current_ns": 5311135,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 83,
+              "residual_ns": 5311135,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 19008035650,
+              "current_ns": 5519865,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 84,
+              "residual_ns": 5519865,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 19014949635,
+              "current_ns": 5771625,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 85,
+              "residual_ns": 5771625,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 19021488720,
+              "children": [
+                {
+                  "current_ns": 3297305,
+                  "extra_tick_ns": null,
+                  "hypothesis": "lock",
+                  "open_tasks": 0,
+                  "residual_ns": 3297305,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 3459130,
+                  "extra_tick_ns": null,
+                  "hypothesis": "lock",
+                  "open_tasks": 0,
+                  "residual_ns": 3459130,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 5541305,
+                  "extra_tick_ns": null,
+                  "hypothesis": "fingerprint",
+                  "open_tasks": 0,
+                  "residual_ns": 5541305,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 5482150,
+                  "extra_tick_ns": null,
+                  "hypothesis": "fingerprint",
+                  "open_tasks": 0,
+                  "residual_ns": 5482150,
+                  "tasks": 1,
+                  "vector_ns": 0
+                },
+                {
+                  "current_ns": 294032735,
+                  "extra_tick_ns": null,
+                  "hypothesis": "policy",
+                  "open_tasks": 0,
+                  "residual_ns": 293681860,
+                  "tasks": 46,
+                  "vector_ns": 350875
+                },
+                {
+                  "current_ns": 173820050,
+                  "extra_tick_ns": null,
+                  "hypothesis": "probe",
+                  "open_tasks": 1,
+                  "residual_ns": 173808755,
+                  "tasks": 3,
+                  "vector_ns": 11295
+                },
+                {
+                  "current_ns": 173810480,
+                  "extra_tick_ns": null,
+                  "hypothesis": "probe",
+                  "open_tasks": 1,
+                  "residual_ns": 173638080,
+                  "tasks": 3,
+                  "vector_ns": 172400
+                }
+              ],
+              "current_ns": 694886315,
+              "extra_tick_ns": null,
+              "hypothesis": "async",
+              "open_tasks": 2,
+              "ordinal": 86,
+              "residual_ns": 694287555,
+              "self": {
+                "current_ns": 35443160,
+                "extra_tick_ns": null,
+                "residual_ns": 35378970,
+                "vector_ns": 64190
+              },
+              "shape": [
+                7,
+                0,
+                0,
+                0,
+                0,
+                10,
+                0,
+                2,
+                3,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                14,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                0
+              ],
+              "tasks": 57,
+              "vector_ns": 598760
+            },
+            {
+              "birth_ns": 19027068995,
+              "current_ns": 5666025,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 87,
+              "residual_ns": 5655135,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 10890
+            },
+            {
+              "birth_ns": 19041081360,
+              "current_ns": 3160910,
+              "extra_tick_ns": null,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 90,
+              "residual_ns": 3160910,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 19050347355,
+              "current_ns": 9109605,
+              "extra_tick_ns": null,
+              "hypothesis": "pic_poll",
+              "open_tasks": 2,
+              "ordinal": 92,
+              "residual_ns": 9024090,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 85515
+            }
+          ],
+          "cohort": {
+            "current_ns": 746937650,
+            "extra_tick_ns": null,
+            "residual_ns": 746230695,
+            "vector_ns": 706955
+          },
+          "direct": 9,
+          "interval": null,
+          "open_tasks": 4,
+          "start_ns": 18981826395
+        }
+      ],
+      "descendants": 147,
+      "direct": 47,
+      "edges": [
+        {
+          "current_ns": 535725,
+          "duration_ns": 321823810,
+          "extra_tick_ns": null,
+          "residual_ns": 535725,
+          "start_ns": 0,
+          "vector_ns": 0
+        },
+        {
+          "current_ns": 756483565,
+          "duration_ns": 1083198605,
+          "extra_tick_ns": null,
+          "residual_ns": 755754350,
+          "start_ns": 18981826395,
+          "vector_ns": 729215
+        }
+      ],
+      "hypotheses": {
+        "async": {
+          "current_ns": 694886315,
+          "extra_tick_ns": null,
+          "residual_ns": 694287555,
+          "tasks": 57,
+          "vector_ns": 598760
+        },
+        "cached": {
+          "current_ns": 169366150,
+          "extra_tick_ns": null,
+          "residual_ns": 169013580,
+          "tasks": 30,
+          "vector_ns": 352570
+        },
+        "pic_parse": {
+          "current_ns": 61275755,
+          "extra_tick_ns": null,
+          "residual_ns": 61240315,
+          "tasks": 15,
+          "vector_ns": 35440
+        },
+        "pic_poll": {
+          "current_ns": 52750620,
+          "extra_tick_ns": null,
+          "residual_ns": 52641245,
+          "tasks": 15,
+          "vector_ns": 109375
+        },
+        "root": {
+          "current_ns": 50089560,
+          "extra_tick_ns": null,
+          "residual_ns": 50001805,
+          "tasks": 1,
+          "vector_ns": 87755
+        },
+        "single": {
+          "current_ns": 155121245,
+          "extra_tick_ns": null,
+          "residual_ns": 155048730,
+          "tasks": 30,
+          "vector_ns": 72515
+        }
+      },
+      "mask": 64,
+      "role": "mapped_thermal",
+      "root_wakes": 85,
+      "switch_coverage_ns": 20064922185,
+      "total": {
+        "current_ns": 1183489645,
+        "extra_tick_ns": null,
+        "residual_ns": 1182233230,
+        "vector_ns": 1256415
+      }
+    },
+    "pulse50001": {
+      "capture_ns": 2719425320,
+      "closed_intervals": 0,
+      "cycles": [
+        {
+          "births": 22,
+          "branches": [
+            {
+              "birth_ns": 485527080,
+              "current_ns": 15239650,
+              "extra_tick_ns": 0,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 1,
+              "residual_ns": 12990745,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 2248905
+            },
+            {
+              "birth_ns": 512635500,
+              "current_ns": 5475620,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 4,
+              "residual_ns": 5411685,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 63935
+            },
+            {
+              "birth_ns": 526290810,
+              "current_ns": 6902560,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 5,
+              "residual_ns": 5652465,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 1250095
+            },
+            {
+              "birth_ns": 539733930,
+              "current_ns": 6551220,
+              "extra_tick_ns": 17790,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 6,
+              "residual_ns": 5723315,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 810115
+            },
+            {
+              "birth_ns": 554605380,
+              "current_ns": 6300050,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 7,
+              "residual_ns": 5786860,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 513190
+            },
+            {
+              "birth_ns": 574848855,
+              "current_ns": 6959290,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 8,
+              "residual_ns": 5865740,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 1093550
+            },
+            {
+              "birth_ns": 594297665,
+              "current_ns": 29884135,
+              "extra_tick_ns": 64930,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 9,
+              "residual_ns": 28401695,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 1417510
+            },
+            {
+              "birth_ns": 649750665,
+              "current_ns": 31576635,
+              "extra_tick_ns": 16825,
+              "hypothesis": "cached",
+              "open_tasks": 0,
+              "ordinal": 14,
+              "residual_ns": 28824180,
+              "shape": [
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "tasks": 5,
+              "vector_ns": 2735630
+            },
+            {
+              "birth_ns": 727406100,
+              "current_ns": 3637940,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 19,
+              "residual_ns": 3179530,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 458410
+            },
+            {
+              "birth_ns": 743992690,
+              "current_ns": 11322355,
+              "extra_tick_ns": 0,
+              "hypothesis": "pic_poll",
+              "open_tasks": 2,
+              "ordinal": 20,
+              "residual_ns": 9717030,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 1605325
+            }
+          ],
+          "cohort": {
+            "current_ns": 123849455,
+            "extra_tick_ns": 99545,
+            "residual_ns": 111553245,
+            "vector_ns": 12196665
+          },
+          "direct": 10,
+          "interval": null,
+          "open_tasks": 2,
+          "start_ns": 485527080
+        }
+      ],
+      "descendants": 22,
+      "direct": 10,
+      "edges": [
+        {
+          "current_ns": 1341630,
+          "duration_ns": 485527080,
+          "extra_tick_ns": 0,
+          "residual_ns": 673025,
+          "start_ns": 0,
+          "vector_ns": 668605
+        },
+        {
+          "current_ns": 139046365,
+          "duration_ns": 2233898240,
+          "extra_tick_ns": 114805,
+          "residual_ns": 122918510,
+          "start_ns": 485527080,
+          "vector_ns": 16013050
+        }
+      ],
+      "hypotheses": {
+        "cached": {
+          "current_ns": 61460770,
+          "extra_tick_ns": 81755,
+          "residual_ns": 57225875,
+          "tasks": 10,
+          "vector_ns": 4153140
+        },
+        "pic_parse": {
+          "current_ns": 15239650,
+          "extra_tick_ns": 0,
+          "residual_ns": 12990745,
+          "tasks": 3,
+          "vector_ns": 2248905
+        },
+        "pic_poll": {
+          "current_ns": 11322355,
+          "extra_tick_ns": 0,
+          "residual_ns": 9717030,
+          "tasks": 3,
+          "vector_ns": 1605325
+        },
+        "root": {
+          "current_ns": 16538540,
+          "extra_tick_ns": 15260,
+          "residual_ns": 12038290,
+          "tasks": 1,
+          "vector_ns": 4484990
+        },
+        "single": {
+          "current_ns": 35826680,
+          "extra_tick_ns": 17790,
+          "residual_ns": 31619595,
+          "tasks": 6,
+          "vector_ns": 4189295
+        }
+      },
+      "mask": 704,
+      "role": "mapped_thermal",
+      "root_wakes": 19,
+      "rx": {
+        "current_ns": 140387995,
+        "residual_ns": 123591535,
+        "rx_ready_ns": 140387995,
+        "rx_ready_residual_ns": 123591535,
+        "slow_gaps": 18,
+        "slow_ready_ns": 138659065,
+        "vector_tick_ns": 16796460
+      },
+      "switch_coverage_ns": 2719315940,
+      "total": {
+        "current_ns": 140387995,
+        "extra_tick_ns": 114805,
+        "residual_ns": 123591535,
+        "vector_ns": 16681655
+      }
+    },
+    "reopen30001": {
+      "capture_ns": 2624476935,
+      "closed_intervals": 0,
+      "cycles": [
+        {
+          "births": 12,
+          "branches": [
+            {
+              "birth_ns": 125269670,
+              "current_ns": 18008480,
+              "extra_tick_ns": 19830,
+              "hypothesis": "pic_parse",
+              "open_tasks": 0,
+              "ordinal": 1,
+              "residual_ns": 13320380,
+              "shape": [
+                2,
+                0,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 4668270
+            },
+            {
+              "birth_ns": 157644555,
+              "current_ns": 6294550,
+              "extra_tick_ns": 18060,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 4,
+              "residual_ns": 5683970,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 592520
+            },
+            {
+              "birth_ns": 176165700,
+              "current_ns": 5712980,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 5,
+              "residual_ns": 5624170,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 88810
+            },
+            {
+              "birth_ns": 183074700,
+              "current_ns": 5610600,
+              "extra_tick_ns": 14070,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 6,
+              "residual_ns": 5596530,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 0
+            },
+            {
+              "birth_ns": 195044735,
+              "current_ns": 6480275,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 7,
+              "residual_ns": 5885315,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 594960
+            },
+            {
+              "birth_ns": 216825420,
+              "current_ns": 6392000,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 8,
+              "residual_ns": 5735555,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 656445
+            },
+            {
+              "birth_ns": 235115520,
+              "current_ns": 3229890,
+              "extra_tick_ns": 0,
+              "hypothesis": "single",
+              "open_tasks": 0,
+              "ordinal": 9,
+              "residual_ns": 3091930,
+              "shape": [
+                0
+              ],
+              "tasks": 1,
+              "vector_ns": 137960
+            },
+            {
+              "birth_ns": 245452660,
+              "current_ns": 10588150,
+              "extra_tick_ns": 0,
+              "hypothesis": "pic_poll",
+              "open_tasks": 2,
+              "ordinal": 10,
+              "residual_ns": 9491420,
+              "shape": [
+                1,
+                1,
+                0
+              ],
+              "tasks": 3,
+              "vector_ns": 1096730
+            }
+          ],
+          "cohort": {
+            "current_ns": 62316925,
+            "extra_tick_ns": 51960,
+            "residual_ns": 54429270,
+            "vector_ns": 7835695
+          },
+          "direct": 8,
+          "interval": null,
+          "open_tasks": 2,
+          "start_ns": 125269670
+        }
+      ],
+      "descendants": 12,
+      "direct": 8,
+      "edges": [
+        {
+          "current_ns": 538510,
+          "duration_ns": 125269670,
+          "extra_tick_ns": 0,
+          "residual_ns": 538510,
+          "start_ns": 0,
+          "vector_ns": 0
+        },
+        {
+          "current_ns": 72692685,
+          "duration_ns": 2499207265,
+          "extra_tick_ns": 51960,
+          "residual_ns": 63266310,
+          "start_ns": 125269670,
+          "vector_ns": 9374415
+        }
+      ],
+      "hypotheses": {
+        "pic_parse": {
+          "current_ns": 18008480,
+          "extra_tick_ns": 19830,
+          "residual_ns": 13320380,
+          "tasks": 3,
+          "vector_ns": 4668270
+        },
+        "pic_poll": {
+          "current_ns": 10588150,
+          "extra_tick_ns": 0,
+          "residual_ns": 9491420,
+          "tasks": 3,
+          "vector_ns": 1096730
+        },
+        "root": {
+          "current_ns": 10914270,
+          "extra_tick_ns": 0,
+          "residual_ns": 9375550,
+          "tasks": 1,
+          "vector_ns": 1538720
+        },
+        "single": {
+          "current_ns": 33720295,
+          "extra_tick_ns": 32130,
+          "residual_ns": 31617470,
+          "tasks": 6,
+          "vector_ns": 2070695
+        }
+      },
+      "mask": 704,
+      "role": "mapped_thermal",
+      "root_wakes": 13,
+      "rx": {
+        "current_ns": 73231195,
+        "residual_ns": 63804820,
+        "rx_ready_ns": 73053560,
+        "rx_ready_residual_ns": 63787590,
+        "slow_gaps": 9,
+        "slow_ready_ns": 70818590,
+        "vector_tick_ns": 9426375
+      },
+      "switch_coverage_ns": 2624370355,
+      "total": {
+        "current_ns": 73231195,
+        "extra_tick_ns": 51960,
+        "residual_ns": 63804820,
+        "vector_ns": 9374415
+      }
+    }
+  }
+}

@@ -1,0 +1,4218 @@
+{
+  "limits": [
+    "Ordered fixture hypotheses only. S7 does not record exec or status.",
+    "Residual is scheduled time minus softirq vectors. Hard IRQ and probe cost remain.",
+    "Branches partition the family. Focus sets overlap. Missing tails have no total.",
+    "Timer is sleep setup only. Tails exclude root and sleep and require observed exits.",
+    "No matched cycle is missing evidence, not zero cost. Native success needs FD7."
+  ],
+  "profile": "ref",
+  "traces": [
+    {
+      "confirmed_noops": 0,
+      "cycles": [
+        {
+          "branches": {
+            "control": {
+              "body": {
+                "current_ns": 62173070,
+                "residual_ns": 62060285,
+                "vector_ns": 112785
+              },
+              "children": 9,
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                23,
+                68,
+                69,
+                70
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 62173070,
+                "residual_ns": 62060285,
+                "vector_ns": 112785
+              }
+            },
+            "discovery": {
+              "body": {
+                "current_ns": 150452440,
+                "residual_ns": 150337895,
+                "vector_ns": 114545
+              },
+              "children": 27,
+              "ids": [
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 743115,
+                "residual_ns": 743115,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 151195555,
+                "residual_ns": 151081010,
+                "vector_ns": 114545
+              }
+            },
+            "nfs": {
+              "body": {
+                "current_ns": 56479260,
+                "residual_ns": 56441370,
+                "vector_ns": 37890
+              },
+              "children": 10,
+              "ids": [
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 779795,
+                "residual_ns": 779795,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 57259055,
+                "residual_ns": 57221165,
+                "vector_ns": 37890
+              }
+            },
+            "observer": {
+              "body": {
+                "current_ns": 39898955,
+                "residual_ns": 39858620,
+                "vector_ns": 40335
+              },
+              "children": 7,
+              "ids": [
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 758395,
+                "residual_ns": 758395,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 40657350,
+                "residual_ns": 40617015,
+                "vector_ns": 40335
+              }
+            },
+            "rtorrent": {
+              "body": {
+                "current_ns": 67350930,
+                "residual_ns": 67273685,
+                "vector_ns": 77245
+              },
+              "children": 10,
+              "ids": [
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 1034550,
+                "residual_ns": 1034550,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 68385480,
+                "residual_ns": 68308235,
+                "vector_ns": 77245
+              }
+            },
+            "smb": {
+              "body": {
+                "current_ns": 47488480,
+                "residual_ns": 47461320,
+                "vector_ns": 27160
+              },
+              "children": 7,
+              "ids": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 968535,
+                "residual_ns": 968535,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 48457015,
+                "residual_ns": 48429855,
+                "vector_ns": 27160
+              }
+            }
+          },
+          "children": 70,
+          "elapsed_ns": 434294235,
+          "end_ns": 4182223293280,
+          "focus": {
+            "address": {
+              "body": {
+                "current_ns": 24708630,
+                "residual_ns": 24699695,
+                "vector_ns": 8935
+              },
+              "ids": [
+                48,
+                49,
+                53,
+                54,
+                55
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 24708630,
+                "residual_ns": 24699695,
+                "vector_ns": 8935
+              }
+            },
+            "flock": {
+              "body": {
+                "current_ns": 32008985,
+                "residual_ns": 31937365,
+                "vector_ns": 71620
+              },
+              "ids": [
+                2,
+                11,
+                18,
+                31,
+                39,
+                46
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 32008985,
+                "residual_ns": 31937365,
+                "vector_ns": 71620
+              }
+            },
+            "https_match": {
+              "body": {
+                "current_ns": 5691985,
+                "residual_ns": 5691985,
+                "vector_ns": 0
+              },
+              "ids": [
+                66
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 5691985,
+                "residual_ns": 5691985,
+                "vector_ns": 0
+              }
+            },
+            "https_port": {
+              "body": {
+                "current_ns": 35193085,
+                "residual_ns": 35112500,
+                "vector_ns": 80585
+              },
+              "ids": [
+                60,
+                61,
+                62,
+                63,
+                64,
+                65
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 35193085,
+                "residual_ns": 35112500,
+                "vector_ns": 80585
+              }
+            },
+            "id": {
+              "body": {
+                "current_ns": 40825570,
+                "residual_ns": 40795970,
+                "vector_ns": 29600
+              },
+              "ids": [
+                9,
+                16,
+                27,
+                37,
+                44,
+                63
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 40825570,
+                "residual_ns": 40795970,
+                "vector_ns": 29600
+              }
+            },
+            "id_u": {
+              "body": {
+                "current_ns": 33613335,
+                "residual_ns": 33613335,
+                "vector_ns": 0
+              },
+              "ids": [
+                9,
+                16,
+                27,
+                37,
+                44
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 33613335,
+                "residual_ns": 33613335,
+                "vector_ns": 0
+              }
+            },
+            "id_u_mkdir_flock": {
+              "body": {
+                "current_ns": 93254065,
+                "residual_ns": 93137245,
+                "vector_ns": 116820
+              },
+              "ids": [
+                2,
+                9,
+                10,
+                11,
+                16,
+                17,
+                18,
+                27,
+                28,
+                31,
+                37,
+                38,
+                39,
+                44,
+                45,
+                46
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 93254065,
+                "residual_ns": 93137245,
+                "vector_ns": 116820
+              }
+            },
+            "mkdir": {
+              "body": {
+                "current_ns": 27631745,
+                "residual_ns": 27586545,
+                "vector_ns": 45200
+              },
+              "ids": [
+                10,
+                17,
+                28,
+                38,
+                45
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 27631745,
+                "residual_ns": 27586545,
+                "vector_ns": 45200
+              }
+            },
+            "timeout_fork": {
+              "body": {
+                "current_ns": 1739110,
+                "residual_ns": 1739110,
+                "vector_ns": 0
+              },
+              "ids": [
+                7,
+                14,
+                25,
+                35,
+                42
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 1739110,
+                "residual_ns": 1739110,
+                "vector_ns": 0
+              }
+            },
+            "timer_setup": {
+              "body": {
+                "current_ns": 4874865,
+                "residual_ns": 4842695,
+                "vector_ns": 32170
+              },
+              "ids": [
+                70
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 4874865,
+                "residual_ns": 4842695,
+                "vector_ns": 32170
+              }
+            },
+            "watchdog": {
+              "body": {
+                "current_ns": 3439000,
+                "residual_ns": 3439000,
+                "vector_ns": 0
+              },
+              "ids": [
+                8,
+                15,
+                26,
+                36,
+                43
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 4284390,
+                "residual_ns": 4284390,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 7723390,
+                "residual_ns": 7723390,
+                "vector_ns": 0
+              }
+            },
+            "worker_lock": {
+              "body": {
+                "current_ns": 6022405,
+                "residual_ns": 6022405,
+                "vector_ns": 0
+              },
+              "ids": [
+                40
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 6022405,
+                "residual_ns": 6022405,
+                "vector_ns": 0
+              }
+            }
+          },
+          "marker": null,
+          "members": [
+            {
+              "birth_ns": null,
+              "branch": "control",
+              "creator": null,
+              "current_ns": 955880,
+              "hypothesis": "supervise",
+              "id": 0,
+              "residual_ns": 955880,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 955880,
+                "residual_ns": 955880,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181789447215,
+              "branch": "control",
+              "creator": 0,
+              "current_ns": 19643425,
+              "hypothesis": "check",
+              "id": 1,
+              "residual_ns": 19582605,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 60820,
+              "with_tail": {
+                "current_ns": 19643425,
+                "residual_ns": 19582605,
+                "vector_ns": 60820
+              }
+            },
+            {
+              "birth_ns": 4181790988775,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5066900,
+              "hypothesis": "flock -n 9",
+              "id": 2,
+              "residual_ns": 5066900,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5066900,
+                "residual_ns": 5066900,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181796820290,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 2973980,
+              "hypothesis": "raid_health",
+              "id": 3,
+              "residual_ns": 2954185,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 19795,
+              "with_tail": {
+                "current_ns": 2973980,
+                "residual_ns": 2954185,
+                "vector_ns": 19795
+              }
+            },
+            {
+              "birth_ns": 4181800306875,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5826300,
+              "hypothesis": "mktemp",
+              "id": 4,
+              "residual_ns": 5826300,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5826300,
+                "residual_ns": 5826300,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181810076375,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5964395,
+              "hypothesis": "stat.proof",
+              "id": 5,
+              "residual_ns": 5964395,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5964395,
+                "residual_ns": 5964395,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181819433065,
+              "branch": "smb",
+              "creator": 1,
+              "current_ns": 22895130,
+              "hypothesis": "smb.recover",
+              "id": 6,
+              "residual_ns": 22895130,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 22895130,
+                "residual_ns": 22895130,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181824153115,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 386805,
+              "hypothesis": "timeout.fork",
+              "id": 7,
+              "residual_ns": 386805,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 386805,
+                "residual_ns": 386805,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181824560120,
+              "branch": "smb",
+              "creator": 7,
+              "current_ns": 636950,
+              "hypothesis": "timeout.watchdog",
+              "id": 8,
+              "residual_ns": 636950,
+              "tail": {
+                "current_ns": 968535,
+                "residual_ns": 968535,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4182829485635,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1605485,
+                "residual_ns": 1605485,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181831276370,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 6590590,
+              "hypothesis": "id -u",
+              "id": 9,
+              "residual_ns": 6590590,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6590590,
+                "residual_ns": 6590590,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181838454375,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 5543960,
+              "hypothesis": "mkdir -p",
+              "id": 10,
+              "residual_ns": 5524675,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 19285,
+              "with_tail": {
+                "current_ns": 5543960,
+                "residual_ns": 5524675,
+                "vector_ns": 19285
+              }
+            },
+            {
+              "birth_ns": 4181844740660,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 5388875,
+              "hypothesis": "flock -n 9",
+              "id": 11,
+              "residual_ns": 5381000,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 7875,
+              "with_tail": {
+                "current_ns": 5388875,
+                "residual_ns": 5381000,
+                "vector_ns": 7875
+              }
+            },
+            {
+              "birth_ns": 4181860098125,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 6046170,
+              "hypothesis": "readlink.exe",
+              "id": 12,
+              "residual_ns": 6046170,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6046170,
+                "residual_ns": 6046170,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181867998620,
+              "branch": "nfs",
+              "creator": 1,
+              "current_ns": 19686490,
+              "hypothesis": "nfs.recover",
+              "id": 13,
+              "residual_ns": 19664840,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 21650,
+              "with_tail": {
+                "current_ns": 19686490,
+                "residual_ns": 19664840,
+                "vector_ns": 21650
+              }
+            },
+            {
+              "birth_ns": 4181872953815,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 306125,
+              "hypothesis": "timeout.fork",
+              "id": 14,
+              "residual_ns": 306125,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 306125,
+                "residual_ns": 306125,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181873234800,
+              "branch": "nfs",
+              "creator": 14,
+              "current_ns": 634855,
+              "hypothesis": "timeout.watchdog",
+              "id": 15,
+              "residual_ns": 634855,
+              "tail": {
+                "current_ns": 779795,
+                "residual_ns": 779795,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4182879282330,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1414650,
+                "residual_ns": 1414650,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181879508445,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 6659595,
+              "hypothesis": "id -u",
+              "id": 16,
+              "residual_ns": 6659595,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6659595,
+                "residual_ns": 6659595,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181886857825,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 5269830,
+              "hypothesis": "mkdir -p",
+              "id": 17,
+              "residual_ns": 5265085,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 4745,
+              "with_tail": {
+                "current_ns": 5269830,
+                "residual_ns": 5265085,
+                "vector_ns": 4745
+              }
+            },
+            {
+              "birth_ns": 4181894343640,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 5185435,
+              "hypothesis": "flock -n 9",
+              "id": 18,
+              "residual_ns": 5173940,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 11495,
+              "with_tail": {
+                "current_ns": 5185435,
+                "residual_ns": 5173940,
+                "vector_ns": 11495
+              }
+            },
+            {
+              "birth_ns": 4181905942500,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 2133155,
+              "hypothesis": "threads",
+              "id": 19,
+              "residual_ns": 2133155,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2133155,
+                "residual_ns": 2133155,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181907670955,
+              "branch": "nfs",
+              "creator": 19,
+              "current_ns": 5312540,
+              "hypothesis": "cat.threads",
+              "id": 20,
+              "residual_ns": 5312540,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5312540,
+                "residual_ns": 5312540,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181914032820,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 5601370,
+              "hypothesis": "rpcbind.test",
+              "id": 21,
+              "residual_ns": 5601370,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5601370,
+                "residual_ns": 5601370,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181920137985,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 5689865,
+              "hypothesis": "mountd.test",
+              "id": 22,
+              "residual_ns": 5689865,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5689865,
+                "residual_ns": 5689865,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181929974080,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 6017450,
+              "hypothesis": "stat.proof_same",
+              "id": 23,
+              "residual_ns": 6017450,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6017450,
+                "residual_ns": 6017450,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181938070770,
+              "branch": "rtorrent",
+              "creator": 1,
+              "current_ns": 26176990,
+              "hypothesis": "rtorrent.recover",
+              "id": 24,
+              "residual_ns": 26151935,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 25055,
+              "with_tail": {
+                "current_ns": 26176990,
+                "residual_ns": 26151935,
+                "vector_ns": 25055
+              }
+            },
+            {
+              "birth_ns": 4181942893740,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 398155,
+              "hypothesis": "timeout.fork",
+              "id": 25,
+              "residual_ns": 398155,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 398155,
+                "residual_ns": 398155,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181943266595,
+              "branch": "rtorrent",
+              "creator": 25,
+              "current_ns": 739540,
+              "hypothesis": "timeout.watchdog",
+              "id": 26,
+              "residual_ns": 739540,
+              "tail": {
+                "current_ns": 1034550,
+                "residual_ns": 1034550,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4182949536925,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1774090,
+                "residual_ns": 1774090,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181954024120,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 6781350,
+              "hypothesis": "id -u",
+              "id": 27,
+              "residual_ns": 6781350,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6781350,
+                "residual_ns": 6781350,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181963629195,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 5509085,
+              "hypothesis": "mkdir -p",
+              "id": 28,
+              "residual_ns": 5509085,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5509085,
+                "residual_ns": 5509085,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181969642480,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 6002550,
+              "hypothesis": "ls.runtime",
+              "id": 29,
+              "residual_ns": 6002550,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6002550,
+                "residual_ns": 6002550,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4181970086810,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 6083045,
+              "hypothesis": "awk.runtime",
+              "id": 30,
+              "residual_ns": 6067930,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 15115,
+              "with_tail": {
+                "current_ns": 6083045,
+                "residual_ns": 6067930,
+                "vector_ns": 15115
+              }
+            },
+            {
+              "birth_ns": 4181984465010,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 5388955,
+              "hypothesis": "flock -n 8",
+              "id": 31,
+              "residual_ns": 5374890,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 14065,
+              "with_tail": {
+                "current_ns": 5388955,
+                "residual_ns": 5374890,
+                "vector_ns": 14065
+              }
+            },
+            {
+              "birth_ns": 4181992994145,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 6367580,
+              "hypothesis": "stat.proof",
+              "id": 32,
+              "residual_ns": 6344570,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 23010,
+              "with_tail": {
+                "current_ns": 6367580,
+                "residual_ns": 6344570,
+                "vector_ns": 23010
+              }
+            },
+            {
+              "birth_ns": 4182003053700,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 3903680,
+              "hypothesis": "proc_start",
+              "id": 33,
+              "residual_ns": 3903680,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 3903680,
+                "residual_ns": 3903680,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182008688465,
+              "branch": "observer",
+              "creator": 1,
+              "current_ns": 15013125,
+              "hypothesis": "observer.recover",
+              "id": 34,
+              "residual_ns": 15013125,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 15013125,
+                "residual_ns": 15013125,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182013689715,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 323930,
+              "hypothesis": "timeout.fork",
+              "id": 35,
+              "residual_ns": 323930,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 323930,
+                "residual_ns": 323930,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182014015330,
+              "branch": "observer",
+              "creator": 35,
+              "current_ns": 687835,
+              "hypothesis": "timeout.watchdog",
+              "id": 36,
+              "residual_ns": 687835,
+              "tail": {
+                "current_ns": 758395,
+                "residual_ns": 758395,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4183019255130,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1446230,
+                "residual_ns": 1446230,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182020300080,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 6687410,
+              "hypothesis": "id -u",
+              "id": 37,
+              "residual_ns": 6687410,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6687410,
+                "residual_ns": 6687410,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182027695095,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 5634450,
+              "hypothesis": "mkdir -p",
+              "id": 38,
+              "residual_ns": 5613280,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 21170,
+              "with_tail": {
+                "current_ns": 5634450,
+                "residual_ns": 5613280,
+                "vector_ns": 21170
+              }
+            },
+            {
+              "birth_ns": 4182033939630,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 5529800,
+              "hypothesis": "flock 8",
+              "id": 39,
+              "residual_ns": 5510635,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 19165,
+              "with_tail": {
+                "current_ns": 5529800,
+                "residual_ns": 5510635,
+                "vector_ns": 19165
+              }
+            },
+            {
+              "birth_ns": 4182042863430,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 6022405,
+              "hypothesis": "worker_lock",
+              "id": 40,
+              "residual_ns": 6022405,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6022405,
+                "residual_ns": 6022405,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182051485775,
+              "branch": "discovery",
+              "creator": 1,
+              "current_ns": 21866105,
+              "hypothesis": "discovery.refresh",
+              "id": 41,
+              "residual_ns": 21866105,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 21866105,
+                "residual_ns": 21866105,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182056531010,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 324095,
+              "hypothesis": "timeout.fork",
+              "id": 42,
+              "residual_ns": 324095,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 324095,
+                "residual_ns": 324095,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182057502970,
+              "branch": "discovery",
+              "creator": 42,
+              "current_ns": 739820,
+              "hypothesis": "timeout.watchdog",
+              "id": 43,
+              "residual_ns": 739820,
+              "tail": {
+                "current_ns": 743115,
+                "residual_ns": 743115,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4183059239525,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1482935,
+                "residual_ns": 1482935,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182063749630,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 6894390,
+              "hypothesis": "id -u",
+              "id": 44,
+              "residual_ns": 6894390,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6894390,
+                "residual_ns": 6894390,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182071437630,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5674420,
+              "hypothesis": "mkdir -p",
+              "id": 45,
+              "residual_ns": 5674420,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5674420,
+                "residual_ns": 5674420,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182077686555,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5449020,
+              "hypothesis": "flock -n 9",
+              "id": 46,
+              "residual_ns": 5430000,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 19020,
+              "with_tail": {
+                "current_ns": 5449020,
+                "residual_ns": 5430000,
+                "vector_ns": 19020
+              }
+            },
+            {
+              "birth_ns": 4182085430240,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5888180,
+              "hypothesis": "cat.carrier",
+              "id": 47,
+              "residual_ns": 5888180,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5888180,
+                "residual_ns": 5888180,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182091947170,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 6903075,
+              "hypothesis": "ip",
+              "id": 48,
+              "residual_ns": 6894140,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 8935,
+              "with_tail": {
+                "current_ns": 6903075,
+                "residual_ns": 6894140,
+                "vector_ns": 8935
+              }
+            },
+            {
+              "birth_ns": 4182092348000,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 6799355,
+              "hypothesis": "awk.interface",
+              "id": 49,
+              "residual_ns": 6799355,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6799355,
+                "residual_ns": 6799355,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182106562750,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5762235,
+              "hypothesis": "hostname",
+              "id": 50,
+              "residual_ns": 5756230,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 6005,
+              "with_tail": {
+                "current_ns": 5762235,
+                "residual_ns": 5756230,
+                "vector_ns": 6005
+              }
+            },
+            {
+              "birth_ns": 4182112883500,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 2273535,
+              "hypothesis": "printf.host",
+              "id": 51,
+              "residual_ns": 2273535,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2273535,
+                "residual_ns": 2273535,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182113291155,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 8212070,
+              "hypothesis": "grep.host",
+              "id": 52,
+              "residual_ns": 8212070,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 8212070,
+                "residual_ns": 8212070,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182124353530,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 2400440,
+              "hypothesis": "address_hex",
+              "id": 53,
+              "residual_ns": 2400440,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2400440,
+                "residual_ns": 2400440,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182125784530,
+              "branch": "discovery",
+              "creator": 53,
+              "current_ns": 2336470,
+              "hypothesis": "printf.address",
+              "id": 54,
+              "residual_ns": 2336470,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2336470,
+                "residual_ns": 2336470,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182128422285,
+              "branch": "discovery",
+              "creator": 53,
+              "current_ns": 6269290,
+              "hypothesis": "awk.address",
+              "id": 55,
+              "residual_ns": 6269290,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6269290,
+                "residual_ns": 6269290,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182136139545,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 2235570,
+              "hypothesis": "current",
+              "id": 56,
+              "residual_ns": 2235570,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2235570,
+                "residual_ns": 2235570,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182137823355,
+              "branch": "discovery",
+              "creator": 56,
+              "current_ns": 5551930,
+              "hypothesis": "cat.current",
+              "id": 57,
+              "residual_ns": 5551930,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5551930,
+                "residual_ns": 5551930,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182144713265,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5656920,
+              "hypothesis": "smb_listening",
+              "id": 58,
+              "residual_ns": 5656920,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5656920,
+                "residual_ns": 5656920,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182151060355,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5649760,
+              "hypothesis": "grep.smb",
+              "id": 59,
+              "residual_ns": 5649760,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5649760,
+                "residual_ns": 5649760,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182157791425,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5769395,
+              "hypothesis": "https_port",
+              "id": 60,
+              "residual_ns": 5750465,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 18930,
+              "with_tail": {
+                "current_ns": 5769395,
+                "residual_ns": 5750465,
+                "vector_ns": 18930
+              }
+            },
+            {
+              "birth_ns": 4182160116990,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 6448075,
+              "hypothesis": "ls.endpoint",
+              "id": 61,
+              "residual_ns": 6448075,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6448075,
+                "residual_ns": 6448075,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182166884385,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 6222000,
+              "hypothesis": "awk.endpoint",
+              "id": 62,
+              "residual_ns": 6203135,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 18865,
+              "with_tail": {
+                "current_ns": 6222000,
+                "residual_ns": 6203135,
+                "vector_ns": 18865
+              }
+            },
+            {
+              "birth_ns": 4182174616705,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 7212235,
+              "hypothesis": "id.web",
+              "id": 63,
+              "residual_ns": 7182635,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 29600,
+              "with_tail": {
+                "current_ns": 7212235,
+                "residual_ns": 7182635,
+                "vector_ns": 29600
+              }
+            },
+            {
+              "birth_ns": 4182182403130,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 2353445,
+              "hypothesis": "printf.hex",
+              "id": 64,
+              "residual_ns": 2353445,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2353445,
+                "residual_ns": 2353445,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182185270870,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 7187935,
+              "hypothesis": "awk.tcp",
+              "id": 65,
+              "residual_ns": 7174745,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 13190,
+              "with_tail": {
+                "current_ns": 7187935,
+                "residual_ns": 7174745,
+                "vector_ns": 13190
+              }
+            },
+            {
+              "birth_ns": 4182193841050,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5691985,
+              "hypothesis": "grep.https",
+              "id": 66,
+              "residual_ns": 5691985,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5691985,
+                "residual_ns": 5691985,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182202166110,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 2680690,
+              "hypothesis": "process_pid.avahi",
+              "id": 67,
+              "residual_ns": 2680690,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2680690,
+                "residual_ns": 2680690,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182206024635,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5592825,
+              "hypothesis": "cmp",
+              "id": 68,
+              "residual_ns": 5592825,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5592825,
+                "residual_ns": 5592825,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182212195420,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5257050,
+              "hypothesis": "rm.EXIT",
+              "id": 69,
+              "residual_ns": 5257050,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5257050,
+                "residual_ns": 5257050,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4182218336255,
+              "branch": "control",
+              "creator": 0,
+              "current_ns": 4874865,
+              "hypothesis": "sleep 15",
+              "id": 70,
+              "residual_ns": 4842695,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 32170,
+              "with_tail": {
+                "current_ns": 4874865,
+                "residual_ns": 4842695,
+                "vector_ns": 32170
+              }
+            }
+          ],
+          "outcome": "shape_only",
+          "outside_family_ns": 10451100,
+          "start_ns": 4181788999045,
+          "total": {
+            "body": {
+              "current_ns": 423843135,
+              "residual_ns": 423433175,
+              "vector_ns": 409960
+            },
+            "ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70
+            ],
+            "missing": [],
+            "tail": {
+              "current_ns": 4284390,
+              "residual_ns": 4284390,
+              "vector_ns": 0
+            },
+            "with_tail": {
+              "current_ns": 428127525,
+              "residual_ns": 427717565,
+              "vector_ns": 409960
+            }
+          }
+        }
+      ],
+      "sha256": "a4f359fb37eea03fddfb0029ffda241c8d48c69ad255516205fae2a65283576d",
+      "unmatched_markers": 0
+    },
+    {
+      "confirmed_noops": 0,
+      "cycles": [
+        {
+          "branches": {
+            "control": {
+              "body": {
+                "current_ns": 61405370,
+                "residual_ns": 61311440,
+                "vector_ns": 93930
+              },
+              "children": 9,
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                23,
+                68,
+                69,
+                70
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 61405370,
+                "residual_ns": 61311440,
+                "vector_ns": 93930
+              }
+            },
+            "discovery": {
+              "body": {
+                "current_ns": 152066845,
+                "residual_ns": 151944460,
+                "vector_ns": 122385
+              },
+              "children": 27,
+              "ids": [
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 770720,
+                "residual_ns": 770720,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 152837565,
+                "residual_ns": 152715180,
+                "vector_ns": 122385
+              }
+            },
+            "nfs": {
+              "body": {
+                "current_ns": 57583750,
+                "residual_ns": 57541030,
+                "vector_ns": 42720
+              },
+              "children": 10,
+              "ids": [
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 819025,
+                "residual_ns": 819025,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 58402775,
+                "residual_ns": 58360055,
+                "vector_ns": 42720
+              }
+            },
+            "observer": {
+              "body": {
+                "current_ns": 40855940,
+                "residual_ns": 40849855,
+                "vector_ns": 6085
+              },
+              "children": 7,
+              "ids": [
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 774160,
+                "residual_ns": 774160,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 41630100,
+                "residual_ns": 41624015,
+                "vector_ns": 6085
+              }
+            },
+            "rtorrent": {
+              "body": {
+                "current_ns": 68065975,
+                "residual_ns": 67963950,
+                "vector_ns": 102025
+              },
+              "children": 10,
+              "ids": [
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 922515,
+                "residual_ns": 922515,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 68988490,
+                "residual_ns": 68886465,
+                "vector_ns": 102025
+              }
+            },
+            "smb": {
+              "body": {
+                "current_ns": 47636960,
+                "residual_ns": 47603050,
+                "vector_ns": 33910
+              },
+              "children": 7,
+              "ids": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 1038125,
+                "residual_ns": 1038125,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 48675085,
+                "residual_ns": 48641175,
+                "vector_ns": 33910
+              }
+            }
+          },
+          "children": 70,
+          "elapsed_ns": 571024350,
+          "end_ns": 4197800110690,
+          "focus": {
+            "address": {
+              "body": {
+                "current_ns": 24800715,
+                "residual_ns": 24780515,
+                "vector_ns": 20200
+              },
+              "ids": [
+                48,
+                49,
+                53,
+                54,
+                55
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 24800715,
+                "residual_ns": 24780515,
+                "vector_ns": 20200
+              }
+            },
+            "flock": {
+              "body": {
+                "current_ns": 32583510,
+                "residual_ns": 32564385,
+                "vector_ns": 19125
+              },
+              "ids": [
+                2,
+                11,
+                18,
+                31,
+                39,
+                46
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 32583510,
+                "residual_ns": 32564385,
+                "vector_ns": 19125
+              }
+            },
+            "https_match": {
+              "body": {
+                "current_ns": 5682335,
+                "residual_ns": 5682335,
+                "vector_ns": 0
+              },
+              "ids": [
+                66
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 5682335,
+                "residual_ns": 5682335,
+                "vector_ns": 0
+              }
+            },
+            "https_port": {
+              "body": {
+                "current_ns": 35339740,
+                "residual_ns": 35304855,
+                "vector_ns": 34885
+              },
+              "ids": [
+                60,
+                61,
+                62,
+                63,
+                64,
+                65
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 35339740,
+                "residual_ns": 35304855,
+                "vector_ns": 34885
+              }
+            },
+            "id": {
+              "body": {
+                "current_ns": 41106910,
+                "residual_ns": 41091175,
+                "vector_ns": 15735
+              },
+              "ids": [
+                9,
+                16,
+                27,
+                37,
+                44,
+                63
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 41106910,
+                "residual_ns": 41091175,
+                "vector_ns": 15735
+              }
+            },
+            "id_u": {
+              "body": {
+                "current_ns": 34028250,
+                "residual_ns": 34012515,
+                "vector_ns": 15735
+              },
+              "ids": [
+                9,
+                16,
+                27,
+                37,
+                44
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 34028250,
+                "residual_ns": 34012515,
+                "vector_ns": 15735
+              }
+            },
+            "id_u_mkdir_flock": {
+              "body": {
+                "current_ns": 94475770,
+                "residual_ns": 94399050,
+                "vector_ns": 76720
+              },
+              "ids": [
+                2,
+                9,
+                10,
+                11,
+                16,
+                17,
+                18,
+                27,
+                28,
+                31,
+                37,
+                38,
+                39,
+                44,
+                45,
+                46
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 94475770,
+                "residual_ns": 94399050,
+                "vector_ns": 76720
+              }
+            },
+            "mkdir": {
+              "body": {
+                "current_ns": 27864010,
+                "residual_ns": 27822150,
+                "vector_ns": 41860
+              },
+              "ids": [
+                10,
+                17,
+                28,
+                38,
+                45
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 27864010,
+                "residual_ns": 27822150,
+                "vector_ns": 41860
+              }
+            },
+            "timeout_fork": {
+              "body": {
+                "current_ns": 1829275,
+                "residual_ns": 1829275,
+                "vector_ns": 0
+              },
+              "ids": [
+                7,
+                14,
+                25,
+                35,
+                42
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 1829275,
+                "residual_ns": 1829275,
+                "vector_ns": 0
+              }
+            },
+            "timer_setup": {
+              "body": {
+                "current_ns": 4850775,
+                "residual_ns": 4837470,
+                "vector_ns": 13305
+              },
+              "ids": [
+                70
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 4850775,
+                "residual_ns": 4837470,
+                "vector_ns": 13305
+              }
+            },
+            "watchdog": {
+              "body": {
+                "current_ns": 3517525,
+                "residual_ns": 3517525,
+                "vector_ns": 0
+              },
+              "ids": [
+                8,
+                15,
+                26,
+                36,
+                43
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 4324545,
+                "residual_ns": 4324545,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 7842070,
+                "residual_ns": 7842070,
+                "vector_ns": 0
+              }
+            },
+            "worker_lock": {
+              "body": {
+                "current_ns": 6246735,
+                "residual_ns": 6246735,
+                "vector_ns": 0
+              },
+              "ids": [
+                40
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 6246735,
+                "residual_ns": 6246735,
+                "vector_ns": 0
+              }
+            }
+          },
+          "marker": null,
+          "members": [
+            {
+              "birth_ns": null,
+              "branch": "control",
+              "creator": null,
+              "current_ns": 927265,
+              "hypothesis": "supervise",
+              "id": 0,
+              "residual_ns": 927265,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 927265,
+                "residual_ns": 927265,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197229511610,
+              "branch": "control",
+              "creator": 0,
+              "current_ns": 19591005,
+              "hypothesis": "check",
+              "id": 1,
+              "residual_ns": 19528740,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 62265,
+              "with_tail": {
+                "current_ns": 19591005,
+                "residual_ns": 19528740,
+                "vector_ns": 62265
+              }
+            },
+            {
+              "birth_ns": 4197231035760,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5050665,
+              "hypothesis": "flock -n 9",
+              "id": 2,
+              "residual_ns": 5050665,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5050665,
+                "residual_ns": 5050665,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197236850085,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 2975550,
+              "hypothesis": "raid_health",
+              "id": 3,
+              "residual_ns": 2957190,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 18360,
+              "with_tail": {
+                "current_ns": 2975550,
+                "residual_ns": 2957190,
+                "vector_ns": 18360
+              }
+            },
+            {
+              "birth_ns": 4197240329265,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5692315,
+              "hypothesis": "mktemp",
+              "id": 4,
+              "residual_ns": 5692315,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5692315,
+                "residual_ns": 5692315,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197249975565,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5761250,
+              "hypothesis": "stat.proof",
+              "id": 5,
+              "residual_ns": 5761250,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5761250,
+                "residual_ns": 5761250,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197259131065,
+              "branch": "smb",
+              "creator": 1,
+              "current_ns": 23239540,
+              "hypothesis": "smb.recover",
+              "id": 6,
+              "residual_ns": 23231795,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 7745,
+              "with_tail": {
+                "current_ns": 23239540,
+                "residual_ns": 23231795,
+                "vector_ns": 7745
+              }
+            },
+            {
+              "birth_ns": 4197263890780,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 298340,
+              "hypothesis": "timeout.fork",
+              "id": 7,
+              "residual_ns": 298340,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 298340,
+                "residual_ns": 298340,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197264143450,
+              "branch": "smb",
+              "creator": 7,
+              "current_ns": 640860,
+              "hypothesis": "timeout.watchdog",
+              "id": 8,
+              "residual_ns": 640860,
+              "tail": {
+                "current_ns": 1038125,
+                "residual_ns": 1038125,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4198269535365,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1678985,
+                "residual_ns": 1678985,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197271064190,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 6613495,
+              "hypothesis": "id -u",
+              "id": 9,
+              "residual_ns": 6613495,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6613495,
+                "residual_ns": 6613495,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197278308595,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 5521955,
+              "hypothesis": "mkdir -p",
+              "id": 10,
+              "residual_ns": 5501190,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 20765,
+              "with_tail": {
+                "current_ns": 5521955,
+                "residual_ns": 5501190,
+                "vector_ns": 20765
+              }
+            },
+            {
+              "birth_ns": 4197284607390,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 5372770,
+              "hypothesis": "flock -n 9",
+              "id": 11,
+              "residual_ns": 5367370,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 5400,
+              "with_tail": {
+                "current_ns": 5372770,
+                "residual_ns": 5367370,
+                "vector_ns": 5400
+              }
+            },
+            {
+              "birth_ns": 4197299982015,
+              "branch": "smb",
+              "creator": 6,
+              "current_ns": 5950000,
+              "hypothesis": "readlink.exe",
+              "id": 12,
+              "residual_ns": 5950000,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5950000,
+                "residual_ns": 5950000,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197307868490,
+              "branch": "nfs",
+              "creator": 1,
+              "current_ns": 19757095,
+              "hypothesis": "nfs.recover",
+              "id": 13,
+              "residual_ns": 19735470,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 21625,
+              "with_tail": {
+                "current_ns": 19757095,
+                "residual_ns": 19735470,
+                "vector_ns": 21625
+              }
+            },
+            {
+              "birth_ns": 4197312838655,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 407365,
+              "hypothesis": "timeout.fork",
+              "id": 14,
+              "residual_ns": 407365,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 407365,
+                "residual_ns": 407365,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197313222505,
+              "branch": "nfs",
+              "creator": 14,
+              "current_ns": 721200,
+              "hypothesis": "timeout.watchdog",
+              "id": 15,
+              "residual_ns": 721200,
+              "tail": {
+                "current_ns": 819025,
+                "residual_ns": 819025,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4198320864830,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1540225,
+                "residual_ns": 1540225,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197319686385,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 6556285,
+              "hypothesis": "id -u",
+              "id": 16,
+              "residual_ns": 6556285,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6556285,
+                "residual_ns": 6556285,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197326746830,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 5500860,
+              "hypothesis": "mkdir -p",
+              "id": 17,
+              "residual_ns": 5479765,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 21095,
+              "with_tail": {
+                "current_ns": 5500860,
+                "residual_ns": 5479765,
+                "vector_ns": 21095
+              }
+            },
+            {
+              "birth_ns": 4197332891075,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 5271180,
+              "hypothesis": "flock -n 9",
+              "id": 18,
+              "residual_ns": 5271180,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5271180,
+                "residual_ns": 5271180,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197344631140,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 2292745,
+              "hypothesis": "threads",
+              "id": 19,
+              "residual_ns": 2292745,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2292745,
+                "residual_ns": 2292745,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197346532585,
+              "branch": "nfs",
+              "creator": 19,
+              "current_ns": 5521845,
+              "hypothesis": "cat.threads",
+              "id": 20,
+              "residual_ns": 5521845,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5521845,
+                "residual_ns": 5521845,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197353554600,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 5796120,
+              "hypothesis": "rpcbind.test",
+              "id": 21,
+              "residual_ns": 5796120,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5796120,
+                "residual_ns": 5796120,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197359841655,
+              "branch": "nfs",
+              "creator": 13,
+              "current_ns": 5759055,
+              "hypothesis": "mountd.test",
+              "id": 22,
+              "residual_ns": 5759055,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5759055,
+                "residual_ns": 5759055,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197369759835,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5880775,
+              "hypothesis": "stat.proof_same",
+              "id": 23,
+              "residual_ns": 5880775,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5880775,
+                "residual_ns": 5880775,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197377704370,
+              "branch": "rtorrent",
+              "creator": 1,
+              "current_ns": 26522695,
+              "hypothesis": "rtorrent.recover",
+              "id": 24,
+              "residual_ns": 26481285,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 41410,
+              "with_tail": {
+                "current_ns": 26522695,
+                "residual_ns": 26481285,
+                "vector_ns": 41410
+              }
+            },
+            {
+              "birth_ns": 4197382609075,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 390075,
+              "hypothesis": "timeout.fork",
+              "id": 25,
+              "residual_ns": 390075,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 390075,
+                "residual_ns": 390075,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197382975605,
+              "branch": "rtorrent",
+              "creator": 25,
+              "current_ns": 673270,
+              "hypothesis": "timeout.watchdog",
+              "id": 26,
+              "residual_ns": 673270,
+              "tail": {
+                "current_ns": 922515,
+                "residual_ns": 922515,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4198389424735,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1595785,
+                "residual_ns": 1595785,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197395049625,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 6861775,
+              "hypothesis": "id -u",
+              "id": 27,
+              "residual_ns": 6846040,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 15735,
+              "with_tail": {
+                "current_ns": 6861775,
+                "residual_ns": 6846040,
+                "vector_ns": 15735
+              }
+            },
+            {
+              "birth_ns": 4197404721525,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 5436115,
+              "hypothesis": "mkdir -p",
+              "id": 28,
+              "residual_ns": 5436115,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5436115,
+                "residual_ns": 5436115,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197420639460,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 6128520,
+              "hypothesis": "ls.runtime",
+              "id": 29,
+              "residual_ns": 6128520,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6128520,
+                "residual_ns": 6128520,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197421089595,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 6049185,
+              "hypothesis": "awk.runtime",
+              "id": 30,
+              "residual_ns": 6033825,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 15360,
+              "with_tail": {
+                "current_ns": 6049185,
+                "residual_ns": 6033825,
+                "vector_ns": 15360
+              }
+            },
+            {
+              "birth_ns": 4197437042025,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 5450985,
+              "hypothesis": "flock -n 8",
+              "id": 31,
+              "residual_ns": 5450985,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5450985,
+                "residual_ns": 5450985,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197451588175,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 6407530,
+              "hypothesis": "stat.proof",
+              "id": 32,
+              "residual_ns": 6398265,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 9265,
+              "with_tail": {
+                "current_ns": 6407530,
+                "residual_ns": 6398265,
+                "vector_ns": 9265
+              }
+            },
+            {
+              "birth_ns": 4197477343170,
+              "branch": "rtorrent",
+              "creator": 24,
+              "current_ns": 4145825,
+              "hypothesis": "proc_start",
+              "id": 33,
+              "residual_ns": 4125570,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 20255,
+              "with_tail": {
+                "current_ns": 4145825,
+                "residual_ns": 4125570,
+                "vector_ns": 20255
+              }
+            },
+            {
+              "birth_ns": 4197500573215,
+              "branch": "observer",
+              "creator": 1,
+              "current_ns": 15215435,
+              "hypothesis": "observer.recover",
+              "id": 34,
+              "residual_ns": 15209350,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 6085,
+              "with_tail": {
+                "current_ns": 15215435,
+                "residual_ns": 15209350,
+                "vector_ns": 6085
+              }
+            },
+            {
+              "birth_ns": 4197505677555,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 304510,
+              "hypothesis": "timeout.fork",
+              "id": 35,
+              "residual_ns": 304510,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 304510,
+                "residual_ns": 304510,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197507473120,
+              "branch": "observer",
+              "creator": 35,
+              "current_ns": 696590,
+              "hypothesis": "timeout.watchdog",
+              "id": 36,
+              "residual_ns": 696590,
+              "tail": {
+                "current_ns": 774160,
+                "residual_ns": 774160,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4198519280400,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1470750,
+                "residual_ns": 1470750,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197520784285,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 7038585,
+              "hypothesis": "id -u",
+              "id": 37,
+              "residual_ns": 7038585,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 7038585,
+                "residual_ns": 7038585,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197536902110,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 5648690,
+              "hypothesis": "mkdir -p",
+              "id": 38,
+              "residual_ns": 5648690,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5648690,
+                "residual_ns": 5648690,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197543175940,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 5705395,
+              "hypothesis": "flock 8",
+              "id": 39,
+              "residual_ns": 5705395,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5705395,
+                "residual_ns": 5705395,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197560620040,
+              "branch": "observer",
+              "creator": 34,
+              "current_ns": 6246735,
+              "hypothesis": "worker_lock",
+              "id": 40,
+              "residual_ns": 6246735,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6246735,
+                "residual_ns": 6246735,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197579702730,
+              "branch": "discovery",
+              "creator": 1,
+              "current_ns": 22260390,
+              "hypothesis": "discovery.refresh",
+              "id": 41,
+              "residual_ns": 22230880,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 29510,
+              "with_tail": {
+                "current_ns": 22260390,
+                "residual_ns": 22230880,
+                "vector_ns": 29510
+              }
+            },
+            {
+              "birth_ns": 4197584801920,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 428985,
+              "hypothesis": "timeout.fork",
+              "id": 42,
+              "residual_ns": 428985,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 428985,
+                "residual_ns": 428985,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197588978385,
+              "branch": "discovery",
+              "creator": 42,
+              "current_ns": 785605,
+              "hypothesis": "timeout.watchdog",
+              "id": 43,
+              "residual_ns": 785605,
+              "tail": {
+                "current_ns": 770720,
+                "residual_ns": 770720,
+                "vector_ns": 0
+              },
+              "tail_end_ns": 4198599266645,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 1556325,
+                "residual_ns": 1556325,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197596930880,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 6958110,
+              "hypothesis": "id -u",
+              "id": 44,
+              "residual_ns": 6958110,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6958110,
+                "residual_ns": 6958110,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197609292895,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5756390,
+              "hypothesis": "mkdir -p",
+              "id": 45,
+              "residual_ns": 5756390,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5756390,
+                "residual_ns": 5756390,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197615612225,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5732515,
+              "hypothesis": "flock -n 9",
+              "id": 46,
+              "residual_ns": 5718790,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 13725,
+              "with_tail": {
+                "current_ns": 5732515,
+                "residual_ns": 5718790,
+                "vector_ns": 13725
+              }
+            },
+            {
+              "birth_ns": 4197630747805,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 6003025,
+              "hypothesis": "cat.carrier",
+              "id": 47,
+              "residual_ns": 6003025,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6003025,
+                "residual_ns": 6003025,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197639123510,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 6934845,
+              "hypothesis": "ip",
+              "id": 48,
+              "residual_ns": 6934845,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6934845,
+                "residual_ns": 6934845,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197639533530,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 6998860,
+              "hypothesis": "awk.interface",
+              "id": 49,
+              "residual_ns": 6978660,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 20200,
+              "with_tail": {
+                "current_ns": 6998860,
+                "residual_ns": 6978660,
+                "vector_ns": 20200
+              }
+            },
+            {
+              "birth_ns": 4197657608760,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 6111770,
+              "hypothesis": "hostname",
+              "id": 50,
+              "residual_ns": 6093285,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 18485,
+              "with_tail": {
+                "current_ns": 6111770,
+                "residual_ns": 6093285,
+                "vector_ns": 18485
+              }
+            },
+            {
+              "birth_ns": 4197678026600,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 2216595,
+              "hypothesis": "printf.host",
+              "id": 51,
+              "residual_ns": 2216595,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2216595,
+                "residual_ns": 2216595,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197678457575,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 8324620,
+              "hypothesis": "grep.host",
+              "id": 52,
+              "residual_ns": 8324620,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 8324620,
+                "residual_ns": 8324620,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197703249080,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 2412655,
+              "hypothesis": "address_hex",
+              "id": 53,
+              "residual_ns": 2412655,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2412655,
+                "residual_ns": 2412655,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197704654805,
+              "branch": "discovery",
+              "creator": 53,
+              "current_ns": 2250460,
+              "hypothesis": "printf.address",
+              "id": 54,
+              "residual_ns": 2250460,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2250460,
+                "residual_ns": 2250460,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197707202245,
+              "branch": "discovery",
+              "creator": 53,
+              "current_ns": 6203895,
+              "hypothesis": "awk.address",
+              "id": 55,
+              "residual_ns": 6203895,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6203895,
+                "residual_ns": 6203895,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197714904830,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 2218200,
+              "hypothesis": "current",
+              "id": 56,
+              "residual_ns": 2218200,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2218200,
+                "residual_ns": 2218200,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197716489135,
+              "branch": "discovery",
+              "creator": 56,
+              "current_ns": 5387185,
+              "hypothesis": "cat.current",
+              "id": 57,
+              "residual_ns": 5387185,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5387185,
+                "residual_ns": 5387185,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197723305480,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5642870,
+              "hypothesis": "smb_listening",
+              "id": 58,
+              "residual_ns": 5637290,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 5580,
+              "with_tail": {
+                "current_ns": 5642870,
+                "residual_ns": 5637290,
+                "vector_ns": 5580
+              }
+            },
+            {
+              "birth_ns": 4197729638585,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5673285,
+              "hypothesis": "grep.smb",
+              "id": 59,
+              "residual_ns": 5673285,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5673285,
+                "residual_ns": 5673285,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197736407440,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 6013145,
+              "hypothesis": "https_port",
+              "id": 60,
+              "residual_ns": 5992965,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 20180,
+              "with_tail": {
+                "current_ns": 6013145,
+                "residual_ns": 5992965,
+                "vector_ns": 20180
+              }
+            },
+            {
+              "birth_ns": 4197738636700,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 6461445,
+              "hypothesis": "ls.endpoint",
+              "id": 61,
+              "residual_ns": 6461445,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6461445,
+                "residual_ns": 6461445,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197739005490,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 6322235,
+              "hypothesis": "awk.endpoint",
+              "id": 62,
+              "residual_ns": 6307530,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 14705,
+              "with_tail": {
+                "current_ns": 6322235,
+                "residual_ns": 6307530,
+                "vector_ns": 14705
+              }
+            },
+            {
+              "birth_ns": 4197753439155,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 7078660,
+              "hypothesis": "id.web",
+              "id": 63,
+              "residual_ns": 7078660,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 7078660,
+                "residual_ns": 7078660,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197761136810,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 2409060,
+              "hypothesis": "printf.hex",
+              "id": 64,
+              "residual_ns": 2409060,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2409060,
+                "residual_ns": 2409060,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197764054980,
+              "branch": "discovery",
+              "creator": 60,
+              "current_ns": 7055195,
+              "hypothesis": "awk.tcp",
+              "id": 65,
+              "residual_ns": 7055195,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 7055195,
+                "residual_ns": 7055195,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197772606285,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 5682335,
+              "hypothesis": "grep.https",
+              "id": 66,
+              "residual_ns": 5682335,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5682335,
+                "residual_ns": 5682335,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197779030195,
+              "branch": "discovery",
+              "creator": 41,
+              "current_ns": 2744510,
+              "hypothesis": "process_pid.avahi",
+              "id": 67,
+              "residual_ns": 2744510,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 2744510,
+                "residual_ns": 2744510,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197782945030,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5489715,
+              "hypothesis": "cmp",
+              "id": 68,
+              "residual_ns": 5489715,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5489715,
+                "residual_ns": 5489715,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197788978055,
+              "branch": "control",
+              "creator": 1,
+              "current_ns": 5186055,
+              "hypothesis": "rm.EXIT",
+              "id": 69,
+              "residual_ns": 5186055,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 5186055,
+                "residual_ns": 5186055,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 4197795155825,
+              "branch": "control",
+              "creator": 0,
+              "current_ns": 4850775,
+              "hypothesis": "sleep 15",
+              "id": 70,
+              "residual_ns": 4837470,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 13305,
+              "with_tail": {
+                "current_ns": 4850775,
+                "residual_ns": 4837470,
+                "vector_ns": 13305
+              }
+            }
+          ],
+          "outcome": "shape_only",
+          "outside_family_ns": 143409510,
+          "start_ns": 4197229086340,
+          "total": {
+            "body": {
+              "current_ns": 427614840,
+              "residual_ns": 427213785,
+              "vector_ns": 401055
+            },
+            "ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70
+            ],
+            "missing": [],
+            "tail": {
+              "current_ns": 4324545,
+              "residual_ns": 4324545,
+              "vector_ns": 0
+            },
+            "with_tail": {
+              "current_ns": 431939385,
+              "residual_ns": 431538330,
+              "vector_ns": 401055
+            }
+          }
+        }
+      ],
+      "sha256": "f62b26481964b638e0480bf1ffe73ca7efb9cc1ad7395f812ef24e0e5f9288f4",
+      "unmatched_markers": 0
+    }
+  ]
+}

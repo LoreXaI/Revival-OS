@@ -1,0 +1,55 @@
+{
+  "console": "82c027fb6999b32e50ad29741ba57f15249ac3b2e96f13dbc75c2801302a9d5b",
+  "events": [
+    "RESULT /mnt/sn observe 65",
+    "RESULT /mnt/sn check 64",
+    "SN_OBSERVE reason=lock mask=0",
+    "RESULT /mnt/sn observe 3",
+    "SN_OBSERVE reason=array mask=0",
+    "RESULT /mnt/sn observe 3",
+    "SN_OBSERVE reason=busy mask=0",
+    "RESULT /mnt/sn observe 3",
+    "RESULT /mnt/sn run 0",
+    "PRESTOP_OK",
+    "SN_OBSERVE reason=busy mask=0",
+    "RESULT /mnt/sn observe 3",
+    "RESULT /mnt/sn run 0",
+    "SERIAL_STOP_WAIT",
+    "SNAP shutdown",
+    "SN_OBSERVE reason=control mask=0",
+    "RESULT /mnt/sn observe 3",
+    "FALLBACK_OK",
+    "SNAP maintenance",
+    "SN_OBSERVE reason=control mask=0",
+    "RESULT /mnt/sn observe 3",
+    "RESULT /mnt/sn run 0",
+    "SNAP shutdown",
+    "S58_RESTORED",
+    "GUEST_OK",
+    "DONE=0"
+  ],
+  "fd7_only": [
+    "fallback",
+    "delay"
+  ],
+  "markers": [
+    "SN_CYCLE start_ns=5204983000 stop_ns=5801426000 reason=control mask=0 fallback=1 rc=0"
+  ],
+  "pins": {
+    "S58revival-supervise": "290187591f594c5e717211ca069ef89bf4bf7d22ac4ccbe0b3ee503aa25c508a",
+    "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+    "candidate.ext4": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+    "guest.sh": "5cfa5eb37b148785747a5f56db2a556d2a2d1ace7856574d44744804ca75db3f",
+    "pipe": "55564ffc80a781dd10578381f73c4fbbb6623111f0bfd6758d920aaeb9d663fb",
+    "pipe.c": "4f0bd58083da5cb0154a7b39098e5489994bc6456a1ce53205e65b16607989a1",
+    "qemu-system-arm": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "revival-supervise": "313dfe956fca8536f8ebf1ee65e8ee9730d61bdf25a43e0c443898bc3979d2d9",
+    "run.sh": "2017b118f4a6dc3992699152148dde69f48fb4bcf6e9f5a87f0207f6d35aa2a1",
+    "single-pid-zImage": "125d8e0c2cd2768d89a77f665804e795ee2054fbb42d8f9ecc86a4269f917dfd",
+    "sn": "de551829ca093dfb15ed59c5f23360ac81b7e16a609e6aaec1db99baaa415491",
+    "sn-v4": "de551829ca093dfb15ed59c5f23360ac81b7e16a609e6aaec1db99baaa415491",
+    "tools.raw": "45dcc1acfb0a587ce9687c4e2785daa2f70f3a6f8971706407f2dc39616133f6",
+    "versatile-pb.dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216"
+  },
+  "profile": "ARM926 VersatilePB -nic none, maintenance, no array, synthetic FIFO"
+}

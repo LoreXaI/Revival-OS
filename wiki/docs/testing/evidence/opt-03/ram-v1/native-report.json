@@ -1,0 +1,704 @@
+{
+  "limits": [
+    "Ordered fixture hypotheses only. S7 does not record exec or status.",
+    "Residual is scheduled time minus softirq vectors. Hard IRQ and probe cost remain.",
+    "Branches partition the family. Focus sets overlap. Missing tails have no total.",
+    "Timer is sleep setup only. Tails exclude root and sleep and require observed exits.",
+    "No matched cycle is missing evidence, not zero cost. Native success needs FD7."
+  ],
+  "profile": "native",
+  "traces": [
+    {
+      "confirmed_noops": 1,
+      "cycles": [
+        {
+          "branches": {
+            "control": {
+              "body": {
+                "current_ns": 10588835,
+                "residual_ns": 10588835,
+                "vector_ns": 0
+              },
+              "children": 1,
+              "ids": [
+                0,
+                1
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 10588835,
+                "residual_ns": 10588835,
+                "vector_ns": 0
+              }
+            }
+          },
+          "children": 1,
+          "elapsed_ns": 12013940,
+          "end_ns": 7319471070630,
+          "focus": {
+            "address": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "flock": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "https_match": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "https_port": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "id": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "id_u": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "id_u_mkdir_flock": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "mkdir": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "timeout_fork": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "timer_setup": {
+              "body": {
+                "current_ns": 3969485,
+                "residual_ns": 3969485,
+                "vector_ns": 0
+              },
+              "ids": [
+                1
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 3969485,
+                "residual_ns": 3969485,
+                "vector_ns": 0
+              }
+            },
+            "watchdog": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "worker_lock": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            }
+          },
+          "marker": {
+            "fallback": 0,
+            "mask": 31,
+            "rc": 0,
+            "reason": "ok",
+            "start_ns": 7319459165030,
+            "stop_ns": 7319466104515
+          },
+          "members": [
+            {
+              "birth_ns": null,
+              "branch": "control",
+              "creator": null,
+              "current_ns": 6619350,
+              "hypothesis": "supervise",
+              "id": 0,
+              "residual_ns": 6619350,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6619350,
+                "residual_ns": 6619350,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 7319466303515,
+              "branch": "control",
+              "creator": 0,
+              "current_ns": 3969485,
+              "hypothesis": "sleep 15",
+              "id": 1,
+              "residual_ns": 3969485,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 3969485,
+                "residual_ns": 3969485,
+                "vector_ns": 0
+              }
+            }
+          ],
+          "outcome": "confirmed_noop",
+          "outside_family_ns": 1425105,
+          "start_ns": 7319459056690,
+          "total": {
+            "body": {
+              "current_ns": 10588835,
+              "residual_ns": 10588835,
+              "vector_ns": 0
+            },
+            "ids": [
+              0,
+              1
+            ],
+            "missing": [],
+            "tail": {
+              "current_ns": 0,
+              "residual_ns": 0,
+              "vector_ns": 0
+            },
+            "with_tail": {
+              "current_ns": 10588835,
+              "residual_ns": 10588835,
+              "vector_ns": 0
+            }
+          }
+        }
+      ],
+      "sha256": "1f2705432f43a6b32a13a3fcb4b42326c92a042512eb795333930d3c6798df6f",
+      "unmatched_markers": 0
+    },
+    {
+      "confirmed_noops": 1,
+      "cycles": [
+        {
+          "branches": {
+            "control": {
+              "body": {
+                "current_ns": 10725615,
+                "residual_ns": 10719970,
+                "vector_ns": 5645
+              },
+              "children": 1,
+              "ids": [
+                0,
+                1
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 10725615,
+                "residual_ns": 10719970,
+                "vector_ns": 5645
+              }
+            }
+          },
+          "children": 1,
+          "elapsed_ns": 12113525,
+          "end_ns": 7334491096360,
+          "focus": {
+            "address": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "flock": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "https_match": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "https_port": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "id": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "id_u": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "id_u_mkdir_flock": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "mkdir": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "timeout_fork": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "timer_setup": {
+              "body": {
+                "current_ns": 4125640,
+                "residual_ns": 4119995,
+                "vector_ns": 5645
+              },
+              "ids": [
+                1
+              ],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 4125640,
+                "residual_ns": 4119995,
+                "vector_ns": 5645
+              }
+            },
+            "watchdog": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            },
+            "worker_lock": {
+              "body": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "ids": [],
+              "missing": [],
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "with_tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              }
+            }
+          },
+          "marker": {
+            "fallback": 0,
+            "mask": 31,
+            "rc": 0,
+            "reason": "ok",
+            "start_ns": 7334479072080,
+            "stop_ns": 7334485992905
+          },
+          "members": [
+            {
+              "birth_ns": null,
+              "branch": "control",
+              "creator": null,
+              "current_ns": 6599975,
+              "hypothesis": "supervise",
+              "id": 0,
+              "residual_ns": 6599975,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 0,
+              "with_tail": {
+                "current_ns": 6599975,
+                "residual_ns": 6599975,
+                "vector_ns": 0
+              }
+            },
+            {
+              "birth_ns": 7334486199680,
+              "branch": "control",
+              "creator": 0,
+              "current_ns": 4125640,
+              "hypothesis": "sleep 15",
+              "id": 1,
+              "residual_ns": 4119995,
+              "tail": {
+                "current_ns": 0,
+                "residual_ns": 0,
+                "vector_ns": 0
+              },
+              "tail_end_ns": null,
+              "vector_ns": 5645,
+              "with_tail": {
+                "current_ns": 4125640,
+                "residual_ns": 4119995,
+                "vector_ns": 5645
+              }
+            }
+          ],
+          "outcome": "confirmed_noop",
+          "outside_family_ns": 1387910,
+          "start_ns": 7334478982835,
+          "total": {
+            "body": {
+              "current_ns": 10725615,
+              "residual_ns": 10719970,
+              "vector_ns": 5645
+            },
+            "ids": [
+              0,
+              1
+            ],
+            "missing": [],
+            "tail": {
+              "current_ns": 0,
+              "residual_ns": 0,
+              "vector_ns": 0
+            },
+            "with_tail": {
+              "current_ns": 10725615,
+              "residual_ns": 10719970,
+              "vector_ns": 5645
+            }
+          }
+        }
+      ],
+      "sha256": "72a2b3ccac3ade9c58dd2198f3e135ed84be581bd66963bfe72ae691c39c06d5",
+      "unmatched_markers": 0
+    }
+  ]
+}
