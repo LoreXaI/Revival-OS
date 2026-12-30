@@ -1,0 +1,184 @@
+{
+  "copy_cpu_ms_MiB": {
+    "continuous": [
+      1.286517,
+      1.275846
+    ],
+    "half": [
+      1.549568,
+      1.533279
+    ],
+    "m0": [
+      1.297921,
+      1.281353
+    ],
+    "m12": [
+      1.312539,
+      1.290108
+    ],
+    "m16": [
+      1.287358,
+      1.312331
+    ],
+    "m20": [
+      1.303431,
+      1.318902
+    ],
+    "m24": [
+      1.292901,
+      1.319758
+    ],
+    "m28": [
+      1.339678,
+      1.335754
+    ],
+    "m8": [
+      1.289887,
+      1.289594
+    ],
+    "matched": [
+      1.292764,
+      1.292735
+    ],
+    "packed": [
+      0.890985,
+      0.885107
+    ],
+    "pages": [
+      0.791044,
+      0.784826
+    ],
+    "pages112": [
+      0.826899,
+      0.823981
+    ],
+    "rpc": [
+      1.317487,
+      1.283186
+    ],
+    "rpc112": [
+      1.286633,
+      1.2861
+    ],
+    "xdr112": [
+      1.279322,
+      1.29206
+    ],
+    "xdr128": [
+      1.289197,
+      1.279524
+    ],
+    "xdrpages": [
+      0.802659,
+      0.811438
+    ]
+  },
+  "difference_ms_MiB": {
+    "copy-trunc": [
+      6.19425,
+      5.588552
+    ],
+    "full-copy": [
+      4.442503,
+      4.139599
+    ],
+    "scan-base": [
+      2.034418,
+      2.028955
+    ],
+    "splice-trunc": [
+      2.028276,
+      1.913874
+    ]
+  },
+  "rx": [
+    {
+      "MiB_s": 72.203,
+      "busy_ms_MiB": 14.1796875,
+      "drained": true,
+      "max_ms": 11.201245,
+      "mode": "full",
+      "p99_ms": 1.664945,
+      "retrans_per_GiB": 24,
+      "steady_MiB_s": 72.232,
+      "verified": true
+    },
+    {
+      "MiB_s": 103.646,
+      "busy_ms_MiB": 9.9609375,
+      "drained": true,
+      "max_ms": 15.46781,
+      "mode": "copy",
+      "p99_ms": 1.006515,
+      "retrans_per_GiB": 12,
+      "steady_MiB_s": 103.689,
+      "verified": false
+    },
+    {
+      "MiB_s": 110.548,
+      "busy_ms_MiB": 8.125,
+      "drained": true,
+      "max_ms": 21.608035,
+      "mode": "trunc",
+      "p99_ms": 6.527255,
+      "retrans_per_GiB": 0,
+      "steady_MiB_s": 110.595,
+      "verified": false
+    },
+    {
+      "MiB_s": 111.563,
+      "busy_ms_MiB": 8.0859375,
+      "drained": true,
+      "max_ms": 10.41844,
+      "mode": "splice",
+      "p99_ms": 0.821625,
+      "retrans_per_GiB": 0,
+      "steady_MiB_s": 111.617,
+      "verified": false
+    },
+    {
+      "MiB_s": 111.633,
+      "busy_ms_MiB": 7.3828125,
+      "drained": true,
+      "max_ms": 8.54837,
+      "mode": "splice",
+      "p99_ms": 0.841625,
+      "retrans_per_GiB": 0,
+      "steady_MiB_s": 111.679,
+      "verified": false
+    },
+    {
+      "MiB_s": 111.262,
+      "busy_ms_MiB": 6.4453125,
+      "drained": true,
+      "max_ms": 10.48566,
+      "mode": "trunc",
+      "p99_ms": 3.94391,
+      "retrans_per_GiB": 0,
+      "steady_MiB_s": 111.301,
+      "verified": false
+    },
+    {
+      "MiB_s": 90.029,
+      "busy_ms_MiB": 11.3671875,
+      "drained": true,
+      "max_ms": 32.45785,
+      "mode": "copy",
+      "p99_ms": 7.405295,
+      "retrans_per_GiB": 56,
+      "steady_MiB_s": 90.062,
+      "verified": false
+    },
+    {
+      "MiB_s": 74.704,
+      "busy_ms_MiB": 13.7109375,
+      "drained": true,
+      "max_ms": 10.854455,
+      "mode": "full",
+      "p99_ms": 1.625405,
+      "retrans_per_GiB": 60,
+      "steady_MiB_s": 74.734,
+      "verified": true
+    }
+  ]
+}

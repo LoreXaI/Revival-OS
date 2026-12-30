@@ -107,3 +107,192 @@ la firma corta. Via R8000 il confronto PHY-01 con i3 a 4 MiB/s riguarda TX
 con zero eventi. Serve lo stesso verso, peer, porta e domanda per isolare
 l'effetto del router. La maggiore pressione con due porte da sola non
 dimostra retroazione CPU–TCP.
+
+## Perché due ricezioni su GE0 differiscono di 374 ms?
+
+**Quasi tutto lo scarto si concentra in pochi intervalli lunghi.**
+Il NAS ha ricevuto due dosi da 256 MiB in modalità `copy`, senza confrontare
+il contenuto. A parità di H3 e RX128 il primo blocco richiede 1,625 e 1,744 ms.
+La velocità a regime resta diversa, 103,69 e 90,06 MiB/s. Ciascun passaggio
+comprende 4096 blocchi da 64 KiB. I due controlli `full` verificano l'intero
+contenuto nelle proprie dosi. Il primo tentativo si ferma prima dei carichi
+per ammissione non attestata. Nel successivo il controllo storage si ferma
+prima della seconda `copy`. Il recupero dei soli due passaggi mancanti avviene
+dopo il rientro e un'altra finestra di laboratorio. Il confronto non isola
+l'effetto dell'ordine. Al rientro di entrambi i lotti sono assenti i processi
+di prova e il RAID è sano.
+
+| Percorso a domanda libera | Primo passaggio MiB/s | Secondo MiB/s | Ritrasmissioni per GiB trattato |
+|---|---:|---:|---:|
+| full | 72,20 | 74,70 | 24 e 60 |
+| copy | 103,65 | 90,03 | 12 e 56 |
+| MSG_TRUNC | 110,55 | 111,26 | 0 e 0 |
+| splice | 111,56 | 111,63 | 0 e 0 |
+
+Il costo CPU del processo in più con verifica è 4,44 e 4,14 ms/MiB.
+Nelle due `copy` il processo passa da 8,76 a 8,39 ms/MiB. Le finestre globali
+includono i controlli ai bordi e durano 2550 e 2930 ms. Il core è occupato
+per 255/255 e 291/292 tick, 9,96 e 11,37 ms/MiB. La quota softirq cresce
+da 4,38 a 5,39 ms/MiB, 260 ms dei 360 ms occupati in più. Non sommare
+tempo del processo e tempo in softirq. Per MiB entrano 724,76 e 724,74
+segmenti dati, con 50,55 e 51,63 IRQ di porta e 49,41 e 49,89 attivazioni
+NET_RX. Scarti, errori e mancata ricezione nei contatori disponibili, drop
+softnet, time_squeeze e drop del backlog TCP sono zero. Il riempimento
+istantaneo del ring resta ignoto.
+
+### Quali intervalli pesano di più?
+
+Un intervallo è il tempo tra due completamenti consecutivi osservati dal
+processo. Comprende lavoro e attese. Il primo blocco resta a parte.
+Per ogni soglia s sui 4095 intervalli g si sommano sia i tempi interi quando
+g > s, sia gli eccessi max(g − s, 0). L'ultima colonna divide la differenza
+degli eccessi per il divario totale di 373,601 ms. Le righe sono alternative.
+
+| Soglia superata | Numero primo / secondo | Somma ms primo / secondo | Eccesso in più ms | Quota |
+|---|---:|---:|---:|---:|
+| 1 ms | 41 / 85 | 222,73 / 692,66 | 425,93 | 114,0% |
+| 2 ms | 28 / 70 | 206,46 / 672,10 | 381,64 | 102,2% |
+| 4 ms | 18 / 57 | 177,91 / 636,45 | 302,54 | 81,0% |
+| 6 ms | 17 / 47 | 172,82 / 590,61 | 237,79 | 63,6% |
+| 8 ms | 15 / 37 | 157,11 / 520,67 | 187,56 | 50,2% |
+| 10 ms | 8 / 26 | 92,15 / 420,03 | 147,88 | 39,6% |
+| 16 ms | 0 / 10 | 0 / 238,35 | 78,35 | 21,0% |
+| 32 ms | 0 / 1 | 0 / 32,46 | 0,46 | 0,1% |
+
+A 2 ms il resto del tempo, primo blocco incluso, cala di 8,035 ms.
+Questo spiega la quota sopra il 100%. La mediana scende da 0,531 a 0,519 ms,
+il p95 sale da 0,701 a 0,714, il p99 da 1,007 a 7,405 e il massimo da 15,47
+a 32,46 ms. Sul PC il p99 dell'accodamento sale da 1,307 a 7,540 ms.
+Nel primo passaggio 17 dei 28 intervalli oltre 2 ms terminano fra 16 e
+32 MiB e il PC ne registra 14 nella stessa fascia. Nel secondo sono 49 su
+70 fra 96 e 144 MiB, con 49 anche sul PC. Le fasce di byte consentono un
+confronto aggregato. I buffer separano accodamento, emissione e ricezione.
+
+### Esiste una periodicità?
+
+**Gli inizi degli intervalli lunghi si concentrano su un ciclo di 10 ms.**
+L'inizio osservabile è l'ultimo completamento prima del vuoto. Il blocco
+successivo può aver fatto progresso anche durante il vuoto. A partire
+dallo zero locale di ciascuna dose, 28/28 e 69/70 inizi oltre 2 ms cadono
+tra 6,57 e 7,57 ms modulo 10 ms. La fascia è scelta dopo aver visto i dati.
+Fra inizi consecutivi, 27/27 e 65/69 distanze sono entro 0,5 ms da un
+multiplo positivo di 10 ms. Di queste 10 e 26 sono vicine a 20 ms.
+Le durate e gli istanti finali risultano molto più dispersi.
+
+La concentrazione circolare R è il modulo della media dei vettori di fase
+unitari. Vale 1 a fase unica. Non dipende dall'origine scelta per il tempo.
+Questo controllo descrittivo non assume l'indipendenza dei blocchi.
+
+| Periodo o controllo | Prima copy | Seconda copy |
+|---|---:|---:|
+| Inizi oltre 2 ms, periodo 9 ms | 0,032 | 0,092 |
+| Inizi oltre 2 ms, periodo 10 ms | 0,993 | 0,970 |
+| Inizi oltre 2 ms, periodo 11 ms | 0,049 | 0,046 |
+| Fini oltre 2 ms, periodo 10 ms | 0,364 | 0,122 |
+| Inizi degli altri intervalli, periodo 10 ms | 0,021 | 0,050 |
+| Inizi oltre 2 ms sul mittente, periodo 10 ms | 0,979 | 0,956 |
+
+Anche a 5 ms, armonica della stessa griglia, R supera 0,96. A 10 ms
+sul NAS la concentrazione rimane alta con verifica (0,970 e 0,987)
+e si attenua con MSG_TRUNC (0,319 e 0,234). Le due `copy` mostrano 4 e 10
+distanze di 19 blocchi fra pause consecutive, 1,1875 MiB. Il secondo
+passaggio ne ha anche 7 da 20 blocchi. Un blocco equivale a 45 MSS da
+1448 byte più 376 byte. La griglia dei blocchi si riallinea a quella degli
+MSS ogni 181 blocchi. Nessuna distanza fra pause consecutive è un multiplo
+esatto di 181. Questa risoluzione non identifica il segmento coinvolto.
+
+Il tick di 10 ms è compatibile con i dati. Mancano la fase assoluta del
+tick, le tracce di scheduling e la cronologia dei lavori concorrenti.
+Il controllo del ricevitore ogni MiB precede solo 1 e 2 intervalli lunghi
+nelle due prove. Le fotografie TCP_INFO del NAS e i contatori di sistema
+circondano il ciclo. Non emerge una lettura diagnostica interna a 100 Hz.
+La concentrazione sul PC può riflettere la propagazione delle attese
+attraverso il flusso TCP. Non localizza l'origine del fenomeno.
+
+### Le consegne riprendono su una scadenza comune?
+
+La fase media iniziale è 6,880 e 7,261 ms sul tempo relativo di ciascuna
+ricezione. Per correlare fase e durata abbiamo centrato la fase sulla sua
+media circolare e riportato le differenze entro mezzo giro. Il coefficiente
+di Pearson è +0,341 e −0,086. Limitandosi a ±0,5 ms dalla media resta +0,341
+su 28 punti e diventa −0,011 su 69. Non si ripete un'anticorrelazione.
+Le fasi finali sono disperse anche a 2, 2,5, 5, 20, 30 e 40 ms.
+Il tempo assoluto CLOCK_MONOTONIC non è nel JSON del NAS. Il programma sottrae
+l'origine presa prima di ARMED. Il primo ritorno può essere parziale,
+quindi si ricava il primo completamento da durata totale meno somma
+degli intervalli. I centesimi di secondo di uptime ai bordi non bastano
+a localizzare la fase assoluta del tick. Sul PC il clock monotono è disponibile.
+Le fasi medie degli inizi oltre 2 ms sul PC sono 1,219 e 1,006 ms modulo
+10 ms. Si conserva soltanto il resto dell'origine PC modulo 10 ms.
+Questa vicinanza è compatibile anche con attività del mittente. I due
+clock non sono sincronizzati per questo confronto.
+
+L'indice i del sorgente parte da zero. Ogni intervallo termina sul blocco
+i e comprende il controllo che eventualmente lo precede. Le posizioni da
+0 a 15 modulo 16 hanno questi conteggi oltre 2 ms.
+
+| Passaggio | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Primo | 1 | 0 | 1 | 0 | 3 | 1 | 3 | 0 | 3 | 2 | 0 | 3 | 2 | 3 | 3 | 3 |
+| Secondo | 2 | 5 | 2 | 6 | 3 | 4 | 1 | 6 | 5 | 3 | 5 | 6 | 3 | 5 | 7 | 7 |
+
+Il poll è all'indice 0 modulo 16. In ognuna delle due serie questa classe
+ha 255 opportunità, le altre 256. A modulo 32 le classi occupate sono
+17 e 30, a 64 sono 21 e 45, a 128 sono 25 e 55. Le distribuzioni complete
+sono in `block_zero_based` con denominatori in `eligible_zero_based`.
+Il PC prepara il numero di sequenza e il suo complemento per blocco e
+controlla la scadenza per ogni send anche parziale. Il custode PC separato
+attende fino a un secondo per ciclo. Non si vede un vincolo fisso a ogni MiB.
+A 100 MiB/s un MiB richiede 10 ms in media, ma il ritmo fra pause varia.
+
+### Le repliche precedono la pausa?
+
+I contatori del mittente passano da 3 a 14 segmenti ritrasmessi, da
+1896 a 15792 byte e da 3 a 14 DSACK. I totali sono già presenti alla
+chiusura in scrittura, invariati a drenaggio completato. Mancano gli
+abbinamenti individuali. Si contano zero RTO e zero arrivi fuori ordine
+sul NAS. I Loss Probe globali del PC passano da 15 a 36. Il tempo limitato
+dalla finestra del ricevitore diminuisce da 2201 a 1308 ms, quello limitato
+dal buffer del mittente resta nullo. Con MSG_TRUNC si osservano intervalli
+fino a 21,61 ms anche senza repliche. Il rallentamento del verificatore
+non dimostra un effetto protettivo.
+
+Per entrambe le `copy` il volume ripetuto è incompatibile con una miscela
+dei soli tagli da 376 e 1448 byte, assumendo una taglia per segmento.
+Le firme di fine dati e fine credito restano possibili. Mancano sequenze
+e credito istantaneo per attribuire gli eventi. Le sole copie di chiusura
+non spiegano i byte e manca la firma storica di B2. Si conserva quindi
+la classificazione **indeterminata**.
+
+Alla prossima finestra adatta sul PC multicore confrontare osservatore
+spento, acceso e spento a domanda libera. Campionare TCP_INFO sul socket
+già aperto attorno a scadenze monotone di 1 ms senza recuperi, misurare
+la durata della lettura e i campioni mancanti. Conservare il prefisso
+restituito in RAM fino al drenaggio e i tempi di ogni send, inclusi i
+ritorni parziali. Un incremento è delimitato dall'inizio della lettura
+precedente e dalla fine della successiva. Confrontare prima con le pause
+locali sullo stesso clock. Se gli intervalli si sovrappongono o manca un
+limite all'errore fra clock, lasciare aperto l'ordine. La lettura dello
+stato del socket può modificare i tempi. Nessun campionamento interno al
+NAS e nessun cambio dei crediti H3 per il confronto dei ring.
+
+### Come riprodurre le due finestre?
+
+Le [serie temporali](evidence/asym-01-phy/v2/traces.json) conservano il
+tempo del primo blocco e tutti gli intervalli in ns sui due clock.
+Nelle [pause](evidence/asym-01-phy/v2/pauses.json) ogni terna riporta
+blocco finale numerato da 1, inizio e fine in ns. Nei
+[contatori](evidence/asym-01-phy/v2/samples.json) le righe includono
+le prove in RAM. Il [bilancio](evidence/asym-01-phy/v2/summary.json)
+separa processo, sistema e riscontri di integrità. Scaricare anche
+[i calcoli temporali](evidence/asym-01-phy/v2/pauses.py.txt),
+[il calcolo dei costi](evidence/asym-01-phy/v2/report.py.txt),
+[il manifesto dei grezzi privati](evidence/asym-01-phy/v2/manifest.json)
+e [le impronte](evidence/asym-01-phy/v2/SHA256SUMS.txt).
+La trasformazione dai due registri è in `tools/asym-01-phy` a `1363c1c`.
+
+```sh
+sha256sum -c SHA256SUMS.txt
+python3 -B pauses.py.txt traces.json | cmp - pauses.json
+python3 -B report.py.txt samples.json | cmp - summary.json
+```
