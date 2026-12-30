@@ -1,0 +1,45 @@
+{
+  "attachments": {
+    "guest.json": "ed300a4362a645841745ae1e34011a81e154300bb48ea63f61c8e56fa4b08a75",
+    "installation.json": "8b5b58c29fff753c8e1006c3c043b3da348771e89d9770b519be24d20c760a21",
+    "replay.py.txt": "33b3ae132219cc5edc7617148f86e93aa0621726bc3a5624552209b115760593",
+    "results.json": "107e72b0f2bce3a9cfa99a230a57e7f959d77d490f8c8aa80307703d9e3327d8"
+  },
+  "campaign": "OPT-02-PHY",
+  "code": "db7732f14d93c5af056107148564c28b5e3ce757",
+  "conditions": "ARM926, Linux 6.12.119, RAID1 sintetico, NFS su loopback. Sul TS-419P+ aggiornamento della sola p1 USB, poi fotografia passiva sul nuovo avvio.",
+  "limits": "Le immagini, i pacchetti di ritorno, le console integrali e i dati identificativi restano privati. Il replay verifica la concordanza degli estratti. Le misure di banda in v6 precedono la distribuzione. Ritorno esercitato in ARM926.",
+  "private": {
+    "adapter": "e30257746a9cbe18d1e4cded7db082e1ae50bdf1d926ff38a34c1f78a276a386",
+    "complete": "16258a68497ec4b040a3b7e722fa2f23371f191388162de3aa90ec5a6f442ac2",
+    "composition": "29b3c0b2cabe64eba0b82e295f0786d81fd93e0d8f13ddc85d94497d34f053ef",
+    "extractor": "2772b3fb8ea241f24d64ff5c9f024f2fa795d6b91de2b363363f8807d75068c9",
+    "files": "93152e1832f00891508c276447637f70723361b78572f7ca931c022c1bf7edac",
+    "old": "fb2745e6c418dea7634188fc0d57e85ce6bb6497ebbdde46a183190d98c2bcfb",
+    "pair": "ee87f9b228e0445dbd1ab9f59a499d9d790fab5c1c26c9a3b7e55ccac9127062",
+    "passive": "07984d596731cfd95fac7def780911141ccc2731e313a5963059e3be85cd1a22",
+    "verifier": "d76ceeb3a1d1089f98a5addf7723821944642373d6052b865e37ca77c32b8006"
+  },
+  "reproduce": "sha256sum -c SHA256SUMS.txt && python3 -B replay.py.txt | cmp - results.json",
+  "sources": [
+    {
+      "commit": "db7732f14d93c5af056107148564c28b5e3ce757",
+      "path": "buildroot/full-system/revival-nfs-read-only",
+      "sha256": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526"
+    },
+    {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "buildroot/full-system/storage-protection/storage-protection.sh",
+      "sha256": "acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91"
+    },
+    {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "buildroot/full-system/revival-nfs-read-only",
+      "sha256": "0e8988b5dba315aa4ff07189bc49d3ee2b340132f7f3237bf07683da0eeefd44"
+    }
+  ],
+  "topic": "opt-02-phy",
+  "transformation": "Proiezione dei contatori di console, dei digest di distribuzione e delle righe di stato attese e presenti. Confronti privati di avvio, GPT ed export espressi come booleani. Replay con python3 -B replay.py.txt.",
+  "units": "Massimo NFS in byte, anticipo in KiB, uptime del NAS in secondi. Le impronte sono SHA-256.",
+  "version": "v7"
+}

@@ -1,0 +1,62 @@
+"""Offline cross-check of N256 guest receipts and physical observations."""
+from pathlib import Path
+import json
+
+root = Path(__file__).resolve().parent
+def check(ok, name):
+    if not ok:
+        raise ValueError(name)
+def load(name):
+    return json.loads((root/name).read_text())
+
+def verify(g,live):
+    a = g['candidate']
+    old, new = a['source'], a['p1']
+    check(old!=new and a['build']['p1_sha256']==new,'image pair')
+    check(a['build']['launcher_sha256']==a['files']['/usr/sbin/revival-nfs-read-only'],'launcher')
+    check(a['build']['alias_rw']=='verified' and a['build']['e2fsck']=='clean','composition')
+    for test in ('test2','test3'):
+        d = g['guest_nfs'][test]
+        want = ['65536'] + ['262144'] * 3 + ['65536']
+        check(d['caps']==[[n,n] for n in want],test)
+        check(d['PASS-RECOVER']==int(test=='test3') and d['recover']==(test=='test3'),'recovery')
+        check(all(d[mark]==1 for mark in ('FINISH rc=0','PASS-N256','PASS-FAULT','Read-only file system')),test)
+        check(d['Device or resource busy']==5,'live setter refused')
+    for edge,left,right in [('forward',old,new),('reverse',new,old)]:
+        w = g['guest_writer'][edge]
+        check((w['initial_final_p1'],w['variant_p1'])==(left,right),edge)
+        check(w['verified_writes']==2 and w['signed_for_device'] is False,edge)
+        check(w['rejected_ed25519']==1 and w['rejected_mounted_p2']==2,edge)
+        check(w['verdict'].endswith('rolled back by ARM926 rescue, with identical p2 and GPT'),edge)
+    check(live['installed_p1']==new and live['previous_p1']==old and live['new_boot'],'boot')
+    check(live['phase']=='installed' and live['p2_mounted'] and live['gpt_same'],'geometry')
+    check(live['fdt']==a['fdt'] and live['kernel']==a['kernel'] and live['modules']==a['modules'],'baseline')
+    check(live['files']==a['files'],'files')
+    check(live['export_matches_baseline'] is True,'export')
+    check(live['verified_signatures']==['N256-REF','REF-N256'],'signed directions')
+    check(live['new_boot'] is True and float(live['uptime_end_s'])>0,'different boot')
+    check(a['build']['unchanged_files']==6 and len(a['files'])==7,'services')
+    check(live['services']==dict(samba='s1',web='running',tls_marker='present',
+          ge0='gigabit',ge1='down',media=True,amule=False,rtorrent='running',storage_mode='normal'),
+          'service profile')
+    rows=live['observed']
+    check(len(set(rows))==len(rows),'duplicated row')
+    for row in ['nfs max_block_size 262144','nfs threads 2','nfs versions +3',
+                'nfs owner read-write','nfs exports managed=1 total=1 guarded=1',
+                'nfs listeners tcp=1 tcp6=0 udp=0 udp6=0 rdma=0 unknown=0',
+                'nfs recovery-intent read-write','nfs recovery-attempts absent',
+                'management pending absent','management maintenance absent','management shutdown absent',
+                'service smbd present','service nfsd present','service rpcbind present',
+                'service rpc.mountd present','service rtorrent present',
+                'module_notes raid1 '+a['modules']['raid1'],'module_notes md_mod '+a['modules']['md-mod'],
+                'kernel_notes '+a['kernel'],
+                'md level raid1','md raid_disks 2','md sync_action idle','md degraded 0',
+                'md mismatch_cnt 0','md sync_min 0','md read_ahead_kb 128','md rd0 in_sync','md rd1 in_sync',
+                'md rd0 controller 7042','md rd1 controller 7042','ext4 errors_count 0','ext4 forced_shutdown 0',
+                'protection 1 0 0 0 0 0','nfs launcher '+a['build']['launcher_sha256']]:
+        check(rows.count(row)==1,row)
+    return dict(guest_mounts=10,guest_rollback_routes=2,physical_max_block_bytes=262144,
+                workers=2,raid1_members=2,md_readahead_KiB=128,installed_p1=new)
+
+if __name__=='__main__':
+    print(json.dumps(verify(load('guest.json'), load('installation.json')),indent=2,sort_keys=True))

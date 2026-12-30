@@ -1,0 +1,126 @@
+{
+  "candidate": {
+    "build": {
+      "alias_rw": "verified",
+      "e2fsck": "clean",
+      "launcher_sha256": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526",
+      "modified_blocks": [
+        117,
+        24430,
+        24431,
+        25715
+      ],
+      "p1_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+      "size": 11749,
+      "unchanged_files": 6
+    },
+    "commit": "db7732f14d93c5af056107148564c28b5e3ce757",
+    "fdt": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+    "files": {
+      "/usr/lib/libtorrent.so.21.0.0": "c7fb0ded80869adacf1cc2e5beb2d555aad811102635afaacec092d23258f8ec",
+      "/usr/lib/revival/samba-s1/tx.so": "03995260fc0fbe1f1ffc8035fd8397b122076142ef8dae6e198d2db9e44f4ec6",
+      "/usr/sbin/revival-nfs-read-only": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526",
+      "/usr/sbin/revival-raid-read-write": "09dae46812ea6f25d0f29dd8506108e27ed34a9812bfb6d8f35f33371598f24c",
+      "/usr/sbin/revival-raid-startup": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3",
+      "/usr/sbin/revival-storage-maintenance": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44",
+      "/usr/share/revival/samba-s1/SHA256SUMS": "c858616f6a6cf3022f40604c5be1729b82484768b159eae1b0f380e4da363c67"
+    },
+    "kernel": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+    "modules": {
+      "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+      "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+    },
+    "p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+    "source": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e"
+  },
+  "guest_nfs": {
+    "test2": {
+      "Device or resource busy": 5,
+      "FINISH rc=0": 1,
+      "PASS-FAULT": 1,
+      "PASS-N256": 1,
+      "PASS-RECOVER": 0,
+      "Read-only file system": 1,
+      "caps": [
+        [
+          "65536",
+          "65536"
+        ],
+        [
+          "262144",
+          "262144"
+        ],
+        [
+          "262144",
+          "262144"
+        ],
+        [
+          "262144",
+          "262144"
+        ],
+        [
+          "65536",
+          "65536"
+        ]
+      ],
+      "console": "9649d5f09f7b3e5afa51dbb7a6e5cf6d776b617d91d5ec7c5df131d9abb5e3a8",
+      "recover": false
+    },
+    "test3": {
+      "Device or resource busy": 5,
+      "FINISH rc=0": 1,
+      "PASS-FAULT": 1,
+      "PASS-N256": 1,
+      "PASS-RECOVER": 1,
+      "Read-only file system": 1,
+      "caps": [
+        [
+          "65536",
+          "65536"
+        ],
+        [
+          "262144",
+          "262144"
+        ],
+        [
+          "262144",
+          "262144"
+        ],
+        [
+          "262144",
+          "262144"
+        ],
+        [
+          "65536",
+          "65536"
+        ]
+      ],
+      "console": "5d575ebf6acf0a724e58c4c6d2a9820cd9d0451c1874290af42d3eaee4ddbf3a",
+      "recover": true
+    }
+  },
+  "guest_writer": {
+    "forward": {
+      "console": "d7a160b646f343c5b5e362b04f7ade6dd2587e28d382323cb9cc953f6ab232df",
+      "initial_final_p1": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+      "rejected_ed25519": 1,
+      "rejected_mounted_p2": 2,
+      "sha256": "9680d762b7c9c438b0000751084aaa56b98aa5f2d94dc19ade22077ed0808843",
+      "signed_for_device": false,
+      "variant_p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+      "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "verified_writes": 2
+    },
+    "reverse": {
+      "console": "d3c3d946dd8bc6a33f11628e5575a523ded58b5291b20bb7508f82301b5215bc",
+      "initial_final_p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+      "rejected_ed25519": 1,
+      "rejected_mounted_p2": 2,
+      "sha256": "3f02b1033fc1b3f7ce2333d0d03befaf74b5fb447c996ed0762fa1f4095849c8",
+      "signed_for_device": false,
+      "variant_p1": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+      "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "verified_writes": 2
+    }
+  }
+}

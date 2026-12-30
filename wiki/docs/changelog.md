@@ -113,7 +113,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 - **Ripiego Samba** — Restano disponibili la scelta esplicita di S0 e il recupero limitato se il primo avvio di S1 non riesce.
 - **Compatibilità Samba** — I kit LCD Net precedenti conservano S0 con la loro libreria privata.
 - **Modifica delle regole SMB** — Il servizio controlla i requisiti di riavvio prima di disconnettere i client e segnala i blocchi.
-- **[NFSv3](testing/opt-02-phy.md)** — Il server imposta e verifica un massimo di 256 KiB per richiesta in lettura e scrittura, con due worker e gli stessi permessi.
+- **[NFSv3](testing/opt-02-phy.md)** — Il server imposta e verifica un massimo di 256 KiB per richiesta in lettura e scrittura, con due worker e gli stessi permessi. [Verifica sul TS-419P+ dopo il riavvio](testing/opt-02-phy.md#installazione-n256).
 - **NFS e rTorrent** — La configurazione verifica i prerequisiti del riavvio prima di cambiare il servizio.
 
 ## Download Station e applicazioni
