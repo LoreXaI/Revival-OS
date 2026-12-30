@@ -27,6 +27,9 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
     fixture = Path(temporary)
     runtime = fixture / "runtime"
     runtime.mkdir(mode=0o755)
+    # Match the boot-time directory even when the test runner uses umask 077.
+    # TemporaryDirectory keeps its enclosing directory private.
+    runtime.chmod(0o755)
     service = fixture / "smb"
     service.mkdir(mode=0o700)
     helper = fixture / "recovery"

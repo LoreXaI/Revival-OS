@@ -9,6 +9,11 @@ confermano la scelta di RX128.
 Il riferimento ordinario della 1.91 resta H3 a 100 Hz, RX128, TX512 e N256.
 Il kit è sperimentale. La stabile 1.90 resta invariata.
 
+La selezione Ethernet è chiusa. Le due modifiche selezionate riguardano
+il monitor A125 e il supervisore dei servizi. Le prove in RAM e le
+regressioni ARM926 sono raccolte in [OPT-03](opt-03.md). Rimangono da
+verificare SMB cifrato sul banco e la composizione ordinaria sul NAS.
+
 [Indice dei collaudi](index.md) · [Origine delle pause e bilancio MAC](asym-01-phy.md) ·
 [Composizione N256](opt-02-phy.md) · [Piano e criteri iniziali](evidence/hr-softirq-01/v1/plan.txt)
 
@@ -454,6 +459,19 @@ disponibili i [tempi di consegna](evidence/hr-softirq-01/http-v1/window.json),
 il [metodo](evidence/hr-softirq-01/http-v1/METHOD.txt) e le
 [impronte](evidence/hr-softirq-01/http-v1/SHA256SUMS.txt).
 
+### SMB cifrato con CTR
+
+Il controllo ha fermato la prova prima dell’apertura del servizio isolato.
+Entrambi i dischi erano in rotazione, mentre il protocollo richiede lo
+standby naturale. Gli attributi di salute dei due membri avevano 63 s
+di età ed erano validi. Il replay della fotografia iniziale riproduce il
+rifiuto. Il controllo indipendente ha confermato il rientro.
+Il GET da 49 MiB in RAM non è partito. Mancano quindi una misura di banda
+e una verifica del lavoro CESA in questa finestra. Sono disponibili
+l’[estratto](evidence/hr-softirq-01/ctr-v1/admission.json), il
+[metodo](evidence/hr-softirq-01/ctr-v1/METHOD.txt) e le
+[impronte](evidence/hr-softirq-01/ctr-v1/SHA256SUMS.txt).
+
 ## Quando ha senso variare la moderazione TX?
 
 Il profilo fisico di riferimento conserva RX250/TX0. Il programma
@@ -465,15 +483,16 @@ sulla porta di gestione. Il ritardo di TxBuffer potrebbe separare due
 cause prima concomitanti se TxEnd rimane immediato. Le 349 coincidenze
 osservate durante la ricezione non quantificano gli interrupt evitabili.
 
-Per questi motivi T1 a 64 µs resta una controprova distinta nel turno TX,
-subordinata alla verifica del rientro. Nessun setter in questo confronto
-su DIAG v2. Il conteggio CPU globale del singolo TX libero è di 125 tick
+La controprova T1 a 64 µs è rinviata. La si potrà valutare separatamente
+se emergerà un costo attribuibile ai completamenti TX e il ripristino
+sarà verificato. Su DIAG v2 la moderazione è rimasta invariata.
+Il conteggio CPU globale del singolo TX libero è di 125 tick
 sull'intervallo del mittente. Per risolvere differenze di pochi tick serve
 prima un confronto fra riferimenti identici.
 
 ### Quale immagine identifica la prossima finestra?
 
-La prima [diagnostica TX](https://github.com/LoreXaI/Revival-OS/tree/9c1265ca98530c5c1c0bb889e5b6b7a90fb13e59/tools/kirkwood-sim/diagv3)
+La prima [diagnostica TX](https://github.com/LoreXaI/Revival-OS/tree/630b6d76ffa7f538d97336d71824d37b39fa08ee/tools/kirkwood-sim/diagv3)
 mantiene il percorso di riferimento con la modalità 8. La modalità 4
 evita la lettura del comando della coda quando manca TX_END. La sua
 sicurezza operativa e il beneficio sul Kirkwood restano da qualificare.

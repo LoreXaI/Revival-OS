@@ -6,8 +6,10 @@ riporta a 310 ms. La variante a eventi riduce il lavoro a riposo.
 Nel percorso sano il supervisore C porta da 70 a una le creazioni per giro.
 La prova in RAM a riposo comprende il timer e il ripristino degli originali.
 
-Questa è una qualifica in RAM della candidata 1.91 con
-[DIAG v2](hr-softirq-01.md), non una funzione della stabile 1.90.
+Entrambe le modifiche sono integrate nella candidata 1.91. La prova
+fisica dei due componenti è avvenuta in RAM su [DIAG v2](hr-softirq-01.md).
+L’avvio della composizione ordinaria sul NAS resta da qualificare.
+La stabile 1.90 è invariata.
 Il riferimento è H3 RX128/TX512, GE0, 100 Hz, regolazione originale
 delle softirq, [NFS N256](opt-02-phy.md). Al termine di ciascun passaggio
 B ha riattivato il monitor normale e verificato identità, seriale e
@@ -334,3 +336,15 @@ Sono disponibili il [metodo](evidence/opt-03/service-v1/METHOD.txt),
 il [confronto dei consumatori](evidence/opt-03/service-v1/consumers.json),
 il [riscontro ARM926](evidence/opt-03/service-v1/report.json) e
 le [impronte](evidence/opt-03/service-v1/SHA256SUMS.txt).
+
+La regressione locale del recupero usa una directory di esecuzione
+simulata con modo `0755`, come al boot, dentro una directory temporanea
+privata. Con `umask 077` il test in precedenza creava la directory interna
+con modo `0700` e il supervisore la respingeva correttamente. Il test
+imposta ora il modo esplicito, lasciando intatte le verifiche di produzione.
+Dalla radice del progetto si possono ripetere entrambi i casi.
+
+```sh
+(umask 077 && python3 -B buildroot/full-system/test-service-supervision.py)
+(umask 022 && python3 -B buildroot/full-system/test-service-supervision.py)
+```

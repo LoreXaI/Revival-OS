@@ -1,0 +1,28 @@
+HR-SOFTIRQ-01 · SMB CTR, ammissione 01 · 1.91 su DIAG v2
+
+Finestra prevista con un GET da RAM. Il controller si è arrestato in
+ammissione. Il rientro è attestato separatamente. Le età in secondi
+provengono dalla prima fotografia, precedente al trasferimento previsto.
+La chiave throughput_MiB_s rimane nulla. Nessun byte del GET è stato
+misurato e non esiste alcun campione di velocità o costo CESA.
+
+Riproduzione pubblica dalla directory dell'estratto
+
+    sha256sum -c SHA256SUMS.txt
+    python3 - <<'PY'
+    import json
+    a = json.load(open('admission.json'))
+    assert a['planned'] == dict(bytes=49*2**20, qd=1, gets=1)
+    assert a['phase'] == 'admission' and a['required_power'] == 'standby'
+    assert a['storage']['power'] == 'spinning'
+    assert a['storage']['attributes_current_for_protection'] == [True, True]
+    assert not a['listener_verified'] and a['gets_started'] == 0
+    assert a['throughput_MiB_s'] is None and a['independent_post']
+    PY
+
+Il replay integrale richiede il deposito privato di B, final-services/ctr.
+Il comando python3 -B retry.py dry verifica le sei fonti contro le impronte,
+la fase del tentativo, il rientro e l'assenza degli artefatti di avvio.
+Riesegue il predicato originale sulla fotografia archiviata e richiede
+unexpected-spinning. La macchina fisica resta esclusa dal replay.
+Le impronte del controller, del replay e delle ricevute sono in admission.json.
