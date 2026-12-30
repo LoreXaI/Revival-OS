@@ -8,6 +8,8 @@
 #include <limits.h>
 #include <linux/fs.h>
 #include <openssl/sha.h>
+#include <openssl/evp.h>
+#include <sys/statvfs.h>
 #include <pwd.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -68,7 +70,7 @@
 
 enum rc { OK=0, INVALID=2, CONFLICT, UNAVAILABLE };
 enum mode { PARTITION_ONLY, FORMAT_PARTITION, SINGLE_EXT4, RAID1_PAIR, CREATE_PRIMARY_RAID1,
-    UNMOUNT_MANAGED, MOUNT_MANAGED, FORMAT_MANAGED, RECREATE_MANAGED, CREATE_ARRAY,
+    UNMOUNT_MANAGED, ENABLE_BBL, MOUNT_MANAGED, FORMAT_MANAGED, RECREATE_MANAGED, CREATE_ARRAY,
     REJOIN_MEMBER, ASSEMBLE_DEGRADED, PREPARE_REPLACEMENT, REPLACE_MEMBER, RECONCILE_REPLACEMENT,
     MOUNT_VOLUME, UNMOUNT_VOLUME, FORMAT_VOLUME, RECREATE_VOLUME };
 enum managed_state { MANAGED_NONE, MANAGED_UNAVAILABLE, MANAGED_MOUNTED, MANAGED_UNMOUNTED };
@@ -82,6 +84,7 @@ static const struct {
     { PARTITION_ONLY, "partition-only", 1, NULL }, { FORMAT_PARTITION, "format-partition", 1, NULL },
     { SINGLE_EXT4, "single-ext4", 1, NULL }, { RAID1_PAIR, "raid1-pair", 2, "raid1" },
     { CREATE_PRIMARY_RAID1, "create-primary-raid1", 2, "raid1" },
+    { ENABLE_BBL, "enable-bbl", 0, "raid1" },
     { UNMOUNT_MANAGED, "unmount-managed", 0, NULL }, { MOUNT_MANAGED, "mount-managed", 0, NULL },
     { FORMAT_MANAGED, "format-managed", 0, NULL }, { RECREATE_MANAGED, "recreate-managed", 2, "raid1" },
     { CREATE_ARRAY, "create-raid1-2", 2, "raid1" }, { CREATE_ARRAY, "create-raid1-3", 3, "raid1" },
@@ -1269,7 +1272,7 @@ static json_t *current_job(const struct inventory *inv)
         "mode",field(record,"mode"),"message",message);
     if (!job)
         return json_null();
-    static const char *const ids[]={"filesystem_uuid","array_uuid","failed_stage",NULL};
+    static const char *const ids[]={"filesystem_uuid","array_uuid","failed_stage","bbl",NULL};
     for (size_t i=0;ids[i];i++)
         if (field(record,ids[i]))
             json_object_set(job,ids[i],json_object_get(record,ids[i]));
@@ -1430,7 +1433,7 @@ static const char *managed_capability(const struct inventory *inv,enum mode mode
         return "managed_tools_unavailable";
     if (inv->integrity_pending || replacement_pending("primary") || boot_owned("primary"))
         return "managed_recovery_required";
-    if (mode==UNMOUNT_MANAGED)
+    if (mode==UNMOUNT_MANAGED || mode==ENABLE_BBL)
         return inv->managed==MANAGED_MOUNTED && inv->members[0] && inv->members[1] ? NULL : "managed_not_mounted";
     if (inv->managed!=MANAGED_UNMOUNTED)
         return "managed_unmount_required";
@@ -2158,6 +2161,11 @@ static void identify_capabilities(const struct inventory *inv,json_t *disks,json
 static void identify_response(json_t *body);
 #endif
 
+#ifdef STORAGE_FDISK
+static int open_lock_at(int dir,const char *name);
+#include "storage-bbl-plan.h"
+#endif
+
 static void status_response(const struct inventory *inv,json_t *job)
 {
     /* Share any cold resync sample with the corresponding inventory generation. */
@@ -2181,7 +2189,7 @@ static void status_response(const struct inventory *inv,json_t *job)
         thermal=thermal_ready();
 #endif
     for (size_t i=0;i<sizeof(choices)/sizeof(*choices);i++) {
-        if (volume_mode(choices[i].mode))
+        if (volume_mode(choices[i].mode) || choices[i].mode==ENABLE_BBL)
             continue;
         if (!managed_mode(choices[i].mode)) {
             json_t *option=choice_json(inv,i,thermal);
@@ -2235,6 +2243,7 @@ static void status_response(const struct inventory *inv,json_t *job)
             "access",access,"array_uuid",inv->md_uuid,"filesystem_uuid",inv->fs_uuid,"members",members,
             "integrity_pending",inv->integrity_pending));
     }
+    if (inv->managed!=MANAGED_NONE) bbl_attach(inv,json_object_get(result,"managed"));
     attach_boot_status(result,inv,boot);
 #endif
     attach_arrays(result,inv);
@@ -2411,6 +2420,8 @@ struct operation {
     const struct disk *original[2];
     const char *recovery_target;
     char recovery_fingerprint[65], recovery_member[32], recovery_device[32];
+    char bbl_token[65];
+    bool bbl_rw;
     char primary_serials[2][65], primary_fingerprint[65];
     const char *primary_boot;
     uid_t primary_uid;
@@ -2674,6 +2685,8 @@ static bool primary_serial(const struct disk *disk,char serial[65])
     }
     return matches==1;
 }
+
+#include "storage-bbl-check.h"
 
 static bool primary_identities(struct operation *op)
 {
@@ -2960,6 +2973,7 @@ static void plan_response(const struct inventory *inv,json_t *body,int runtime)
         reject(CONFLICT,"Operazione storage in corso.");
     struct operation op={0};
     parse_operation(inv,body,&op);
+    if (op.mode==ENABLE_BBL) bbl_plan(inv,&op,runtime,false);
     char id[33], confirmation[13];
     hex_random(id,16);
     hex_random(confirmation,6);
@@ -2971,13 +2985,14 @@ static void plan_response(const struct inventory *inv,json_t *body,int runtime)
             "size_bytes",(json_int_t)op.size,"role",op.mode==CREATE_ARRAY || recovery_mode(op.mode) ? "raid-member" :
                 op.mode==RAID1_PAIR || op.mode==CREATE_PRIMARY_RAID1 || managed_mode(op.mode) ? "raid1-member" : "data"));
     }
-    bool creates_filesystem=op.mode!=PARTITION_ONLY && !recovery_mode(op.mode) && op.mode!=UNMOUNT_MANAGED && op.mode!=MOUNT_MANAGED &&
+    bool creates_filesystem=op.mode!=PARTITION_ONLY && !recovery_mode(op.mode) && op.mode!=UNMOUNT_MANAGED && op.mode!=ENABLE_BBL && op.mode!=MOUNT_MANAGED &&
         op.mode!=UNMOUNT_VOLUME && op.mode!=MOUNT_VOLUME;
     json_t *public=json_pack("{s:i,s:s,s:s,s:i,s:s,s:o,s:s,s:o}","schema",1,
         "plan_id",id,"confirmation",confirmation,"expires_in",120,"mode",op.name,"layout",layout,
         "partition_table",op.mode==FORMAT_PARTITION || (recovery_mode(op.mode) && op.mode!=PREPARE_REPLACEMENT) || volume_mode(op.mode) ||
             (managed_mode(op.mode) && !op.replacement) ? "unchanged" : "gpt",
         "filesystem",creates_filesystem ? json_string("ext4") : json_null());
+    if (op.mode==ENABLE_BBL) json_object_set_new(public,"bbl",json_string("legacy"));
     if (managed_mode(op.mode)) {
         json_object_set_new(public,"array_uuid",json_string(op.md_uuid));
         json_object_set_new(public,"filesystem_uuid",json_string(op.fs_uuid));
@@ -3038,6 +3053,7 @@ static void plan_response(const struct inventory *inv,json_t *body,int runtime)
         json_object_set_new(record,"recovery_fingerprint",json_string(op.recovery_fingerprint));
     if (op.mode==CREATE_PRIMARY_RAID1)
         json_object_set_new(record,"primary_fingerprint",json_string(op.primary_fingerprint));
+    if (op.mode==ENABLE_BBL) json_object_set_new(record,"bbl_token",json_string(op.bbl_token));
     if (!save_record(runtime,PLAN,record))
         reject(UNAVAILABLE,"Piano temporaneo non salvato.");
     finish(OK,public);
@@ -3444,6 +3460,15 @@ static bool array_prepare(const struct operation *op,struct disk *members,int *f
         if (array>=0)
             close(array);
     }
+    if (okay && op->count==2 && equals(op->level,"raid1")) {
+        struct operation created=*op;
+        char status[16],token[65];
+        created.md_uuid=uuid;
+        created.disks[0]=&members[0];
+        created.disks[1]=&members[1];
+        const char *value=bbl_meta(&created,"plan","-",status,token) ? status : "unknown";
+        json_object_set_new(job,"bbl",json_string(value));
+    }
     if (okay && new_volume)
         okay=register_array(op,members,uuid,state,job);
     if (okay && op->mode==CREATE_PRIMARY_RAID1)
@@ -3742,9 +3767,12 @@ static const char *recovery_completed(enum mode mode)
     }
 }
 
+#include "storage-bbl-work.h"
+
 static void commit_response(const struct inventory *inv,json_t *body,int runtime)
 {
-    if (json_object_size(body)!=2 || !strict_string(body,"plan_id") ||
+    bool backup=json_is_true(json_object_get(body,"backup"));
+    if (json_object_size(body)!=(backup ? 3U : 2U) || !strict_string(body,"plan_id") ||
         !strict_string(body,"confirmation") || !lower_hex(field(body,"plan_id"),32) ||
         !lower_hex(field(body,"confirmation"),12))
         reject(INVALID,"Conferma del piano non valida.");
@@ -3768,6 +3796,7 @@ static void commit_response(const struct inventory *inv,json_t *body,int runtime
     if (!recovering && mode>=sizeof(choices)/sizeof(*choices))
         reject(CONFLICT,"Operazione confermata non valida.");
     enum mode selected=recovering ? recovery : choices[mode].mode;
+    if (backup!=(selected==ENABLE_BBL)) reject(INVALID,"Conferma del backup obbligatoria.");
     bool managed=managed_mode(selected), secondary=volume_mode(selected);
     if ((!managed || managed_destructive(selected)) && open_lock_at(AT_FDCWD,RAIDLK)<0)
         reject(CONFLICT,"Altra operazione storage in corso.");
@@ -3780,6 +3809,12 @@ static void commit_response(const struct inventory *inv,json_t *body,int runtime
     require_revision(request,&checked);
     struct operation op={0};
     parse_operation(&checked,request,&op);
+    if (op.mode==ENABLE_BBL) {
+        bbl_plan(&checked,&op,runtime,true);
+        op.bbl_rw=checked.managed_mount_rw;
+        if (!equals(field(plan,"bbl_token"),op.bbl_token))
+            reject(CONFLICT,"Identità dei membri cambiata.");
+    }
     if (recovering && !equals(field(plan,"recovery_fingerprint"),op.recovery_fingerprint))
         reject(CONFLICT,"Membro o stato del RAID cambiati. Rileggi lo stato e prepara un nuovo piano.");
     if (op.mode==CREATE_PRIMARY_RAID1 && !equals(field(plan,"primary_fingerprint"),op.primary_fingerprint))
@@ -3809,7 +3844,8 @@ static void commit_response(const struct inventory *inv,json_t *body,int runtime
         close(ready_pipe[1]);
         /* Release the p2 configuration lock before a possibly long resync. */
         flock(state,LOCK_UN);
-        bool okay=recovering ? recovery_work(&op,state,job) : secondary ? volume_work(&op,state,job) :
+        bool okay=op.mode==ENABLE_BBL ? bbl_work(&op,state,runtime,power,job) :
+            recovering ? recovery_work(&op,state,job) : secondary ? volume_work(&op,state,job) :
             managed ? managed_work(&op,state,job) : media_work(&op,state,job);
         if (!okay && (op.mode==UNMOUNT_MANAGED || op.mode==UNMOUNT_VOLUME) &&
             flock(power,LOCK_SH|LOCK_NB)==0) {
@@ -3819,12 +3855,16 @@ static void commit_response(const struct inventory *inv,json_t *body,int runtime
         }
         if (!okay)
             json_object_set(job,"failed_stage",json_object_get(job,"phase"));
-        const char *completed=recovering ? recovery_completed(op.mode) :
+        const char *completed=op.mode==ENABLE_BBL ? "Registro attivo su entrambi i membri. Volume e servizi ripristinati." :
+            recovering ? recovery_completed(op.mode) :
             op.mode==UNMOUNT_MANAGED || op.mode==UNMOUNT_VOLUME ? "Volume smontato." :
             op.mode==MOUNT_MANAGED || op.mode==MOUNT_VOLUME ? "Volume montato." :
             op.mode==CREATE_PRIMARY_RAID1 ? "Volume dati registrato. Usa Monta volume per renderlo disponibile." :
             "Supporto preparato e verificato. Nessun montaggio o attivazione automatica.";
-        const char *failed=recovering ? "Esito del recupero da verificare. Rileggi lo stato del RAID." :
+        if (okay && field(job,"bbl") && !equals(field(job,"bbl"),"ready"))
+            completed="Creazione completata. Verifica la disponibilità del registro BBL in SMART.";
+        const char *failed=op.mode==ENABLE_BBL ? "Verifica BBL incompleta. Controlla volume e servizi prima di riprendere." :
+            recovering ? "Esito del recupero da verificare. Rileggi lo stato del RAID." :
             "Operazione incompleta. Verificare le firme e lo stato prima di intervenire.";
         phase(state,job,okay ? "prepared" : "partial",okay ? completed : failed);
         _exit(okay ? 0 : 1);
@@ -3843,6 +3883,7 @@ int main(int argc,char **argv)
     if (geteuid()!=0)
         reject(INVALID,"Operazione storage non valida.");
 #ifdef STORAGE_FDISK
+    if (argc==2 && equals(argv[1],"bbl-reconcile")) return bbl_reconcile();
     if (argc==3 && equals(argv[1],"ensure-personality"))
         return personality_available(argv[2],true) ? OK : UNAVAILABLE;
     if (argc==3 && begins(argv[2],"/dev/sd") &&
@@ -3866,8 +3907,7 @@ int main(int argc,char **argv)
     bool status=equals(argv[1],"status");
     json_t *job=NULL;
     bool identify=equals(argv[1],"identify");
-    if (!identify)
-        inventory_read(&inv,status ? &job : NULL);
+    if (status) inventory_read(&inv,&job);
     if (status)
         status_response(&inv,job);
     if (!identify && !equals(argv[1],"inspect") && !equals(argv[1],"plan") && !equals(argv[1],"commit"))
@@ -3884,8 +3924,12 @@ int main(int argc,char **argv)
         identify_response(body);
         return UNAVAILABLE;
     }
-    if (equals(argv[1],"inspect"))
+    if (equals(argv[1],"inspect") && json_object_get(body,"bbl_export"))
+        bbl_export(body,directory(RUNTIME,true));
+    inventory_read(&inv,NULL);
+    if (equals(argv[1],"inspect")) {
         inspect_response(&inv,body);
+    }
     int runtime=directory(RUNTIME,true);
     if (runtime<0)
         reject(UNAVAILABLE,"Stato temporaneo storage non disponibile.");

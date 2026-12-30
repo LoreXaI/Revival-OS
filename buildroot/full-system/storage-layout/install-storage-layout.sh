@@ -57,3 +57,8 @@ if [ "$mask" != 0 ]; then
     printf 'v1 qu43-v1.3-a125-uart0 0000:01:00.0 %s\n' "$ports" |
         install -m 0600 /dev/stdin "$stage/etc/revival/storage-identify"
 fi
+if [ "$util" != inventory ]; then
+    "$cc" -std=c11 -Wall -Wextra -Werror -O2 -s "$source_dir/storage-bbl-meta.c" -lcrypto \
+        -o "$stage/usr/libexec/revival/storage-bbl-meta"
+    chmod 0755 "$stage/usr/libexec/revival/storage-bbl-meta"
+fi

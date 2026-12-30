@@ -226,6 +226,10 @@ resume_services() {
         failed="$failed manutenzione"
     fi
     [ -z "$failed" ] || fail "Volume montato. Servizi da riavviare:$failed."
+    if [ "${verify_bbl:-}" = yes ]; then
+        active=$(snapshot_services) && [ "$active" = "$services" ] && expected_mount "$resume" ||
+            fail 'Ripristino dei servizi o della modalità di accesso non confermato.'
+    fi
     rm -- "$resume" && sync || fail 'Impossibile completare il ripristino dei servizi.'
 }
 
@@ -298,6 +302,7 @@ adopt_volume() {
 [ "$(id -u)" = 0 ] && /usr/sbin/revival-state require >/dev/null || fail 'Partizione di stato non verificabile.'
 case "$#:${1:-}" in
     1:unmount|3:unmount) shift; policy "$@"; unmount_volume ;;
+    3:bbl-mount) shift; policy "$@"; verify_bbl=yes; mount_volume ;;
     1:mount|3:mount) shift; policy "$@"; mount_volume ;;
     1:recover|3:recover) shift; policy "$@"; recover_volume ;;
     5:adopt|7:adopt) policy "$2" "$3"; shift 3; adopt_volume "$@" ;;
