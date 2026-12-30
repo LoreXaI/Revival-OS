@@ -1,0 +1,7035 @@
+{
+  "clock_hz": 100,
+  "fit": false,
+  "grant": "logical page, pages, member",
+  "latency": "64 KiB pread only, us p50/p95/p99/max",
+  "rows": [
+    {
+      "MiB_s": 122.683,
+      "after_16_us": [
+        170,
+        1348,
+        1454,
+        2404
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.125,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          138,
+          49152
+        ],
+        [
+          9,
+          16896
+        ]
+      ],
+      "cpu_ms_MiB": 8.145,
+      "cpu_ns": 260630290,
+      "duration_ns": 260834000,
+      "first": {
+        "delta": 4096,
+        "extent": [
+          2,
+          3
+        ],
+        "flags": 2,
+        "head": [
+          80386,
+          9000
+        ],
+        "i": 138,
+        "lba": 86018,
+        "logical": [
+          47616,
+          49152
+        ],
+        "n": 512,
+        "next": [
+          81922,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            256,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 1,
+      "grants_md": 17,
+      "grants_scsi": 17,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 0,
+      "label": "direct",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 423000,
+        "by_member": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12151000,
+            0
+          ],
+          [
+            16384,
+            0,
+            19116000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7911000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4772000,
+            423000
+          ]
+        ],
+        "union_ns": 43950000,
+        "useful_both_ns": 423000,
+        "useful_union_ns": 43950000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        176,
+        839,
+        1388,
+        2404
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 143
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 287000,
+        "by_member": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            8649000,
+            0
+          ],
+          [
+            16384,
+            0,
+            15559000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7446000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4211000,
+            287000
+          ]
+        ],
+        "union_ns": 35865000,
+        "useful_both_ns": 287000,
+        "useful_union_ns": 35865000
+      },
+      "switches": 1,
+      "ticks": 26,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 120.544,
+      "after_16_us": [
+        170,
+        2080,
+        2439,
+        2992
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.438,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          194,
+          66048
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cpu_ms_MiB": 8.269,
+      "cpu_ns": 264622332,
+      "duration_ns": 265464000,
+      "first": null,
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 0,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 1,
+      "label": "direct",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            194,
+            66048
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12089000,
+            0
+          ],
+          [
+            16384,
+            0,
+            12995000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7921000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7237000,
+            0
+          ]
+        ],
+        "union_ns": 40456000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 40242000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 1,
+      "policy_name": "linear",
+      "pread_us": [
+        173,
+        600,
+        2185,
+        2992
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 190
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            194,
+            66048
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            8645000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9608000,
+            0
+          ],
+          [
+            16384,
+            0,
+            6050000,
+            0
+          ],
+          [
+            16384,
+            0,
+            5626000,
+            0
+          ]
+        ],
+        "union_ns": 30094000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 29929000
+      },
+      "switches": 0,
+      "ticks": 27,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 121.998,
+      "after_16_us": [
+        170,
+        2106,
+        2524,
+        3087
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.125,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          194,
+          66048
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cpu_ms_MiB": 8.19,
+      "cpu_ns": 262088623,
+      "duration_ns": 262300000,
+      "first": null,
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 0,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 2,
+      "label": "direct",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            194,
+            66048
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12339000,
+            0
+          ],
+          [
+            16384,
+            0,
+            13059000,
+            0
+          ],
+          [
+            16384,
+            0,
+            8338000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7875000,
+            0
+          ]
+        ],
+        "union_ns": 41837000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 41611000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 2,
+      "policy_name": "interleaved",
+      "pread_us": [
+        173,
+        585,
+        2167,
+        3087
+      ],
+      "reasons": {
+        "idle": 51,
+        "sequential": 143
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            194,
+            66048
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            8910000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9628000,
+            0
+          ],
+          [
+            16384,
+            0,
+            6598000,
+            0
+          ],
+          [
+            16384,
+            0,
+            6135000,
+            0
+          ]
+        ],
+        "union_ns": 31447000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 31271000
+      },
+      "switches": 0,
+      "ticks": 26,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 121.912,
+      "after_16_us": [
+        170,
+        2066,
+        2240,
+        2399
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.438,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          162,
+          49664
+        ],
+        [
+          32,
+          16384
+        ]
+      ],
+      "cpu_ms_MiB": 8.192,
+      "cpu_ns": 262128499,
+      "duration_ns": 262485000,
+      "first": {
+        "delta": 512,
+        "extent": [
+          2,
+          2
+        ],
+        "flags": 2,
+        "head": [
+          66050,
+          9000
+        ],
+        "i": 131,
+        "lba": 67074,
+        "logical": [
+          33280,
+          34304
+        ],
+        "n": 512,
+        "next": [
+          66562,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            1
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            1
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            1
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            1
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 16,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 3,
+      "label": "direct",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 12346000,
+        "by_member": [
+          [
+            162,
+            49664
+          ],
+          [
+            32,
+            16384
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12959000,
+            0
+          ],
+          [
+            16384,
+            0,
+            13274000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            13589000,
+            5840000
+          ],
+          [
+            8192,
+            8192,
+            13682000,
+            6238000
+          ]
+        ],
+        "union_ns": 53577000,
+        "useful_both_ns": 12078000,
+        "useful_union_ns": 53504000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 3,
+      "policy_name": "interleaved_plug",
+      "pread_us": [
+        173,
+        616,
+        2190,
+        2399
+      ],
+      "reasons": {
+        "idle": 20,
+        "sequential": 174
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 2247000,
+        "by_member": [
+          [
+            162,
+            49664
+          ],
+          [
+            32,
+            16384
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9519000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9905000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            5845000,
+            858000
+          ],
+          [
+            8192,
+            8192,
+            5824000,
+            1230000
+          ]
+        ],
+        "union_ns": 31174000,
+        "useful_both_ns": 2088000,
+        "useful_union_ns": 31093000
+      },
+      "switches": 48,
+      "ticks": 27,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 126.33,
+      "after_16_us": [
+        171,
+        1413,
+        1519,
+        1664
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.125,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          138,
+          49152
+        ],
+        [
+          9,
+          16896
+        ]
+      ],
+      "cpu_ms_MiB": 7.903,
+      "cpu_ns": 252897125,
+      "duration_ns": 253304000,
+      "first": {
+        "delta": 4096,
+        "extent": [
+          2,
+          3
+        ],
+        "flags": 2,
+        "head": [
+          80386,
+          9000
+        ],
+        "i": 161,
+        "lba": 86018,
+        "logical": [
+          48640,
+          49152
+        ],
+        "n": 512,
+        "next": [
+          81922,
+          9000
+        ],
+        "pending": [
+          3,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 1,
+      "grants_md": 64,
+      "grants_scsi": 17,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 4,
+      "label": "direct",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 549000,
+        "by_member": [
+          [
+            161,
+            49152
+          ],
+          [
+            33,
+            16896
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12200000,
+            0
+          ],
+          [
+            16384,
+            0,
+            12399000,
+            0
+          ],
+          [
+            16384,
+            0,
+            11981000,
+            0
+          ],
+          [
+            0,
+            16384,
+            11923000,
+            549000
+          ]
+        ],
+        "union_ns": 48514000,
+        "useful_both_ns": 549000,
+        "useful_union_ns": 48503000
+      },
+      "md_to_scsi_count_delta": 47,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 4,
+      "policy_name": "linear_plug",
+      "pread_us": [
+        175,
+        587,
+        1461,
+        1664
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 190
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 309000,
+        "by_member": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            8703000,
+            0
+          ],
+          [
+            16384,
+            0,
+            8990000,
+            0
+          ],
+          [
+            16384,
+            0,
+            4787000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4484000,
+            309000
+          ]
+        ],
+        "union_ns": 26964000,
+        "useful_both_ns": 309000,
+        "useful_union_ns": 26964000
+      },
+      "switches": 1,
+      "ticks": 26,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 124.577,
+      "after_16_us": [
+        170,
+        1352,
+        1437,
+        1571
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.125,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          43,
+          25600
+        ],
+        [
+          104,
+          40448
+        ]
+      ],
+      "cpu_ms_MiB": 8.02,
+      "cpu_ns": 256650124,
+      "duration_ns": 256869000,
+      "first": {
+        "delta": 0,
+        "extent": [
+          0,
+          0
+        ],
+        "flags": 2,
+        "head": [
+          24578,
+          9000
+        ],
+        "i": 16,
+        "lba": 24578,
+        "logical": [
+          3840,
+          4096
+        ],
+        "n": 256,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          0,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            256,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 1,
+      "grants_md": 17,
+      "grants_scsi": 17,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 5,
+      "label": "direct",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 445000,
+        "by_member": [
+          [
+            43,
+            25600
+          ],
+          [
+            104,
+            40448
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            12402000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            13144000,
+            0
+          ],
+          [
+            8704,
+            7680,
+            4826000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            4851000,
+            445000
+          ]
+        ],
+        "union_ns": 35223000,
+        "useful_both_ns": 445000,
+        "useful_union_ns": 35223000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        174,
+        612,
+        1413,
+        1571
+      ],
+      "reasons": {
+        "RR": 147
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 286000,
+        "by_member": [
+          [
+            43,
+            25600
+          ],
+          [
+            104,
+            40448
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            8928000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            9720000,
+            0
+          ],
+          [
+            8704,
+            7680,
+            4356000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            4298000,
+            286000
+          ]
+        ],
+        "union_ns": 27302000,
+        "useful_both_ns": 286000,
+        "useful_union_ns": 27302000
+      },
+      "switches": 8,
+      "ticks": 26,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 130.771,
+      "after_16_us": [
+        171,
+        867,
+        1039,
+        1194
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.812,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          58,
+          40960
+        ],
+        [
+          34,
+          26368
+        ]
+      ],
+      "cpu_ms_MiB": 7.642,
+      "cpu_ns": 244545542,
+      "duration_ns": 244703000,
+      "first": {
+        "delta": 8192,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          32514,
+          9000
+        ],
+        "i": 25,
+        "lba": 40962,
+        "logical": [
+          12032,
+          12288
+        ],
+        "n": 768,
+        "next": [
+          32770,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "future": 224,
+      "growth": null,
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 6,
+      "label": "direct",
+      "md": 512,
+      "md_bio": {
+        "both_ns": 678000,
+        "by_member": [
+          [
+            58,
+            40960
+          ],
+          [
+            34,
+            26368
+          ]
+        ],
+        "phase": [
+          [
+            12288,
+            4608,
+            9683000,
+            246000
+          ],
+          [
+            13056,
+            3584,
+            7546000,
+            232000
+          ],
+          [
+            15616,
+            0,
+            5764000,
+            0
+          ],
+          [
+            0,
+            16384,
+            5731000,
+            200000
+          ]
+        ],
+        "union_ns": 29057000,
+        "useful_both_ns": 678000,
+        "useful_union_ns": 28724000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "single",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        171,
+        1026,
+        1163,
+        3199
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 88
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 371000,
+        "by_member": [
+          [
+            58,
+            40960
+          ],
+          [
+            34,
+            26368
+          ]
+        ],
+        "phase": [
+          [
+            12288,
+            4608,
+            8410000,
+            138000
+          ],
+          [
+            13056,
+            3584,
+            6381000,
+            126000
+          ],
+          [
+            15616,
+            0,
+            4956000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4839000,
+            107000
+          ]
+        ],
+        "union_ns": 24867000,
+        "useful_both_ns": 371000,
+        "useful_union_ns": 24586000
+      },
+      "switches": 3,
+      "ticks": 25,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 137.665,
+      "after_16_us": [
+        170,
+        1341,
+        1425,
+        1752
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.188,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          42,
+          40960
+        ],
+        [
+          23,
+          28416
+        ]
+      ],
+      "cpu_ms_MiB": 7.261,
+      "cpu_ns": 232347458,
+      "duration_ns": 232449000,
+      "first": {
+        "delta": 8192,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          32514,
+          9000
+        ],
+        "i": 20,
+        "lba": 40962,
+        "logical": [
+          12032,
+          12288
+        ],
+        "n": 768,
+        "next": [
+          32770,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "future": 480,
+      "growth": null,
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 7,
+      "label": "direct",
+      "md": 1024,
+      "md_bio": {
+        "both_ns": 613000,
+        "by_member": [
+          [
+            42,
+            40960
+          ],
+          [
+            23,
+            28416
+          ]
+        ],
+        "phase": [
+          [
+            12288,
+            4608,
+            5600000,
+            179000
+          ],
+          [
+            14080,
+            3584,
+            6786000,
+            187000
+          ],
+          [
+            14592,
+            0,
+            4318000,
+            0
+          ],
+          [
+            0,
+            16384,
+            5083000,
+            247000
+          ]
+        ],
+        "union_ns": 22359000,
+        "useful_both_ns": 613000,
+        "useful_union_ns": 21787000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "single",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        171,
+        1362,
+        1803,
+        2054
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 61
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 184000,
+        "by_member": [
+          [
+            42,
+            40960
+          ],
+          [
+            23,
+            28416
+          ]
+        ],
+        "phase": [
+          [
+            12288,
+            4608,
+            4659000,
+            0
+          ],
+          [
+            14080,
+            3584,
+            5888000,
+            38000
+          ],
+          [
+            14592,
+            0,
+            3825000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4563000,
+            146000
+          ]
+        ],
+        "union_ns": 19455000,
+        "useful_both_ns": 184000,
+        "useful_union_ns": 18935000
+      },
+      "switches": 3,
+      "ticks": 23,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 136.387,
+      "after_16_us": [
+        171,
+        1342,
+        1448,
+        1936
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.188,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          25,
+          29440
+        ],
+        [
+          40,
+          39936
+        ]
+      ],
+      "cpu_ms_MiB": 7.328,
+      "cpu_ns": 234495667,
+      "duration_ns": 234627000,
+      "first": {
+        "delta": 0,
+        "extent": [
+          0,
+          0
+        ],
+        "flags": 2,
+        "head": [
+          24322,
+          9000
+        ],
+        "i": 8,
+        "lba": 25090,
+        "logical": [
+          3840,
+          4608
+        ],
+        "n": 768,
+        "next": [
+          25090,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "future": 480,
+      "growth": null,
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 8,
+      "label": "direct",
+      "md": 1024,
+      "md_bio": {
+        "both_ns": 1197000,
+        "by_member": [
+          [
+            25,
+            29440
+          ],
+          [
+            40,
+            39936
+          ]
+        ],
+        "phase": [
+          [
+            4608,
+            12288,
+            5339000,
+            404000
+          ],
+          [
+            4608,
+            13056,
+            6086000,
+            555000
+          ],
+          [
+            8192,
+            6400,
+            5211000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            5295000,
+            238000
+          ]
+        ],
+        "union_ns": 22488000,
+        "useful_both_ns": 1197000,
+        "useful_union_ns": 21931000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "single",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        171,
+        1350,
+        1781,
+        2121
+      ],
+      "reasons": {
+        "RR": 65
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 592000,
+        "by_member": [
+          [
+            25,
+            29440
+          ],
+          [
+            40,
+            39936
+          ]
+        ],
+        "phase": [
+          [
+            4608,
+            12288,
+            4516000,
+            215000
+          ],
+          [
+            4608,
+            13056,
+            5177000,
+            235000
+          ],
+          [
+            8192,
+            6400,
+            4717000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            4775000,
+            142000
+          ]
+        ],
+        "union_ns": 19687000,
+        "useful_both_ns": 592000,
+        "useful_union_ns": 19185000
+      },
+      "switches": 8,
+      "ticks": 23,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 123.095,
+      "after_16_us": [
+        170,
+        2080,
+        2203,
+        2711
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.125,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          66,
+          25088
+        ],
+        [
+          128,
+          40960
+        ]
+      ],
+      "cpu_ms_MiB": 8.118,
+      "cpu_ns": 259771457,
+      "duration_ns": 259962000,
+      "first": {
+        "delta": 0,
+        "extent": [
+          0,
+          0
+        ],
+        "flags": 2,
+        "head": [
+          24578,
+          9000
+        ],
+        "i": 16,
+        "lba": 24578,
+        "logical": [
+          3840,
+          4096
+        ],
+        "n": 256,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          0,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 4,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 9,
+      "label": "direct",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            66,
+            25088
+          ],
+          [
+            128,
+            40960
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            12080000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            12697000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            9089000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            7376000,
+            0
+          ]
+        ],
+        "union_ns": 41482000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 41242000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 2,
+      "policy_name": "interleaved",
+      "pread_us": [
+        177,
+        580,
+        2153,
+        2711
+      ],
+      "reasons": {
+        "RR": 194
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            66,
+            25088
+          ],
+          [
+            128,
+            40960
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            8749000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            9396000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            7384000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            5775000,
+            0
+          ]
+        ],
+        "union_ns": 31496000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 31304000
+      },
+      "switches": 8,
+      "ticks": 26,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 112.17,
+      "after_16_us": [
+        172,
+        2162,
+        2860,
+        4812
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.75,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          66,
+          25088
+        ],
+        [
+          128,
+          40960
+        ]
+      ],
+      "cpu_ms_MiB": 8.911,
+      "cpu_ns": 285166166,
+      "duration_ns": 285280000,
+      "first": {
+        "delta": 0,
+        "extent": [
+          0,
+          0
+        ],
+        "flags": 2,
+        "head": [
+          24578,
+          9000
+        ],
+        "i": 16,
+        "lba": 24578,
+        "logical": [
+          3840,
+          4096
+        ],
+        "n": 256,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          0,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 4,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 9,
+      "label": "reverse",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            66,
+            25088
+          ],
+          [
+            128,
+            40960
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            12774000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            19699000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            13164000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            7868000,
+            0
+          ]
+        ],
+        "union_ns": 53724000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 53505000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 2,
+      "policy_name": "interleaved",
+      "pread_us": [
+        178,
+        920,
+        2583,
+        4812
+      ],
+      "reasons": {
+        "RR": 194
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            66,
+            25088
+          ],
+          [
+            128,
+            40960
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            9184000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            16212000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            11201000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            6165000,
+            0
+          ]
+        ],
+        "union_ns": 42933000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 42762000
+      },
+      "switches": 8,
+      "ticks": 28,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 127.992,
+      "after_16_us": [
+        171,
+        1334,
+        1500,
+        1681
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.125,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          25,
+          29440
+        ],
+        [
+          40,
+          39936
+        ]
+      ],
+      "cpu_ms_MiB": 7.809,
+      "cpu_ns": 249893666,
+      "duration_ns": 250015000,
+      "first": {
+        "delta": 0,
+        "extent": [
+          0,
+          0
+        ],
+        "flags": 2,
+        "head": [
+          24322,
+          9000
+        ],
+        "i": 8,
+        "lba": 25090,
+        "logical": [
+          3840,
+          4608
+        ],
+        "n": 768,
+        "next": [
+          25090,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "future": 480,
+      "growth": null,
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 8,
+      "label": "reverse",
+      "md": 1024,
+      "md_bio": {
+        "both_ns": 1348000,
+        "by_member": [
+          [
+            25,
+            29440
+          ],
+          [
+            40,
+            39936
+          ]
+        ],
+        "phase": [
+          [
+            4608,
+            12288,
+            7072000,
+            430000
+          ],
+          [
+            4608,
+            13056,
+            7939000,
+            678000
+          ],
+          [
+            8192,
+            6400,
+            4598000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            5035000,
+            240000
+          ]
+        ],
+        "union_ns": 25164000,
+        "useful_both_ns": 1348000,
+        "useful_union_ns": 24644000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "single",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        172,
+        1365,
+        2264,
+        2800
+      ],
+      "reasons": {
+        "RR": 65
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 597000,
+        "by_member": [
+          [
+            25,
+            29440
+          ],
+          [
+            40,
+            39936
+          ]
+        ],
+        "phase": [
+          [
+            4608,
+            12288,
+            5897000,
+            180000
+          ],
+          [
+            4608,
+            13056,
+            6866000,
+            272000
+          ],
+          [
+            8192,
+            6400,
+            4114000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            4522000,
+            145000
+          ]
+        ],
+        "union_ns": 21867000,
+        "useful_both_ns": 597000,
+        "useful_union_ns": 21399000
+      },
+      "switches": 8,
+      "ticks": 26,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 131.914,
+      "after_16_us": [
+        171,
+        1348,
+        1492,
+        1660
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.812,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          42,
+          40960
+        ],
+        [
+          23,
+          28416
+        ]
+      ],
+      "cpu_ms_MiB": 7.576,
+      "cpu_ns": 242427457,
+      "duration_ns": 242583000,
+      "first": {
+        "delta": 8192,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          32514,
+          9000
+        ],
+        "i": 20,
+        "lba": 40962,
+        "logical": [
+          12032,
+          12288
+        ],
+        "n": 768,
+        "next": [
+          32770,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "future": 480,
+      "growth": null,
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 7,
+      "label": "reverse",
+      "md": 1024,
+      "md_bio": {
+        "both_ns": 616000,
+        "by_member": [
+          [
+            42,
+            40960
+          ],
+          [
+            23,
+            28416
+          ]
+        ],
+        "phase": [
+          [
+            12288,
+            4608,
+            8673000,
+            187000
+          ],
+          [
+            14080,
+            3584,
+            7416000,
+            187000
+          ],
+          [
+            14592,
+            0,
+            5056000,
+            0
+          ],
+          [
+            0,
+            16384,
+            5038000,
+            242000
+          ]
+        ],
+        "union_ns": 26725000,
+        "useful_both_ns": 616000,
+        "useful_union_ns": 26183000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "single",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        171,
+        1366,
+        1866,
+        2400
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 61
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 197000,
+        "by_member": [
+          [
+            42,
+            40960
+          ],
+          [
+            23,
+            28416
+          ]
+        ],
+        "phase": [
+          [
+            12288,
+            4608,
+            7786000,
+            37000
+          ],
+          [
+            14080,
+            3584,
+            6457000,
+            37000
+          ],
+          [
+            14592,
+            0,
+            4555000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4499000,
+            123000
+          ]
+        ],
+        "union_ns": 23785000,
+        "useful_both_ns": 197000,
+        "useful_union_ns": 23297000
+      },
+      "switches": 3,
+      "ticks": 25,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 134.712,
+      "after_16_us": [
+        171,
+        969,
+        1040,
+        1736
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.5,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          60,
+          40960
+        ],
+        [
+          34,
+          26368
+        ]
+      ],
+      "cpu_ms_MiB": 7.415,
+      "cpu_ns": 237272416,
+      "duration_ns": 237543000,
+      "first": {
+        "delta": 8192,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          32514,
+          9000
+        ],
+        "i": 25,
+        "lba": 40962,
+        "logical": [
+          12032,
+          12288
+        ],
+        "n": 768,
+        "next": [
+          32770,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "future": 224,
+      "growth": null,
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 6,
+      "label": "reverse",
+      "md": 512,
+      "md_bio": {
+        "both_ns": 680000,
+        "by_member": [
+          [
+            60,
+            40960
+          ],
+          [
+            34,
+            26368
+          ]
+        ],
+        "phase": [
+          [
+            12288,
+            4608,
+            7167000,
+            233000
+          ],
+          [
+            13056,
+            3584,
+            7048000,
+            251000
+          ],
+          [
+            15616,
+            0,
+            6711000,
+            0
+          ],
+          [
+            0,
+            16384,
+            5617000,
+            196000
+          ]
+        ],
+        "union_ns": 26904000,
+        "useful_both_ns": 680000,
+        "useful_union_ns": 26543000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "single",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        171,
+        1032,
+        1150,
+        1736
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 90
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 357000,
+        "by_member": [
+          [
+            60,
+            40960
+          ],
+          [
+            34,
+            26368
+          ]
+        ],
+        "phase": [
+          [
+            12288,
+            4608,
+            5934000,
+            124000
+          ],
+          [
+            13056,
+            3584,
+            5841000,
+            130000
+          ],
+          [
+            15616,
+            0,
+            5913000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4699000,
+            103000
+          ]
+        ],
+        "union_ns": 22685000,
+        "useful_both_ns": 357000,
+        "useful_union_ns": 22387000
+      },
+      "switches": 3,
+      "ticks": 24,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 117.444,
+      "after_16_us": [
+        171,
+        1355,
+        1612,
+        2271
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.75,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          43,
+          25600
+        ],
+        [
+          104,
+          40448
+        ]
+      ],
+      "cpu_ms_MiB": 8.51,
+      "cpu_ns": 272327584,
+      "duration_ns": 272471000,
+      "first": {
+        "delta": 0,
+        "extent": [
+          0,
+          0
+        ],
+        "flags": 2,
+        "head": [
+          24578,
+          9000
+        ],
+        "i": 16,
+        "lba": 24578,
+        "logical": [
+          3840,
+          4096
+        ],
+        "n": 256,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          0,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            256,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 1,
+      "grants_md": 17,
+      "grants_scsi": 17,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 5,
+      "label": "reverse",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 457000,
+        "by_member": [
+          [
+            43,
+            25600
+          ],
+          [
+            104,
+            40448
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            12944000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            14190000,
+            0
+          ],
+          [
+            8704,
+            7680,
+            6005000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            5166000,
+            457000
+          ]
+        ],
+        "union_ns": 38305000,
+        "useful_both_ns": 457000,
+        "useful_union_ns": 38305000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        175,
+        928,
+        1455,
+        2271
+      ],
+      "reasons": {
+        "RR": 147
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 309000,
+        "by_member": [
+          [
+            43,
+            25600
+          ],
+          [
+            104,
+            40448
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            9217000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            10266000,
+            0
+          ],
+          [
+            8704,
+            7680,
+            5514000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            4557000,
+            309000
+          ]
+        ],
+        "union_ns": 29554000,
+        "useful_both_ns": 309000,
+        "useful_union_ns": 29554000
+      },
+      "switches": 8,
+      "ticks": 28,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 117.141,
+      "after_16_us": [
+        173,
+        1402,
+        1515,
+        1647
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.438,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          138,
+          49152
+        ],
+        [
+          9,
+          16896
+        ]
+      ],
+      "cpu_ms_MiB": 8.52,
+      "cpu_ns": 272627956,
+      "duration_ns": 273174000,
+      "first": {
+        "delta": 4096,
+        "extent": [
+          2,
+          3
+        ],
+        "flags": 2,
+        "head": [
+          80386,
+          9000
+        ],
+        "i": 161,
+        "lba": 86018,
+        "logical": [
+          48640,
+          49152
+        ],
+        "n": 512,
+        "next": [
+          81922,
+          9000
+        ],
+        "pending": [
+          3,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 1,
+      "grants_md": 64,
+      "grants_scsi": 17,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 4,
+      "label": "reverse",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 561000,
+        "by_member": [
+          [
+            161,
+            49152
+          ],
+          [
+            33,
+            16896
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            15783000,
+            0
+          ],
+          [
+            16384,
+            0,
+            12876000,
+            0
+          ],
+          [
+            16384,
+            0,
+            12354000,
+            0
+          ],
+          [
+            0,
+            16384,
+            12197000,
+            561000
+          ]
+        ],
+        "union_ns": 53222000,
+        "useful_both_ns": 561000,
+        "useful_union_ns": 53210000
+      },
+      "md_to_scsi_count_delta": 47,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 4,
+      "policy_name": "linear_plug",
+      "pread_us": [
+        185,
+        902,
+        1481,
+        1647
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 190
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 378000,
+        "by_member": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            11806000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9435000,
+            0
+          ],
+          [
+            16384,
+            0,
+            5223000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4845000,
+            378000
+          ]
+        ],
+        "union_ns": 31309000,
+        "useful_both_ns": 378000,
+        "useful_union_ns": 31309000
+      },
+      "switches": 1,
+      "ticks": 27,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 124.302,
+      "after_16_us": [
+        171,
+        1985,
+        2137,
+        2301
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.125,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          162,
+          49664
+        ],
+        [
+          32,
+          16384
+        ]
+      ],
+      "cpu_ms_MiB": 8.032,
+      "cpu_ns": 257036998,
+      "duration_ns": 257437000,
+      "first": {
+        "delta": 512,
+        "extent": [
+          2,
+          2
+        ],
+        "flags": 2,
+        "head": [
+          66050,
+          9000
+        ],
+        "i": 131,
+        "lba": 67074,
+        "logical": [
+          33280,
+          34304
+        ],
+        "n": 512,
+        "next": [
+          66562,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            1
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            1
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            1
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            1
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 16,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 3,
+      "label": "reverse",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 11990000,
+        "by_member": [
+          [
+            162,
+            49664
+          ],
+          [
+            32,
+            16384
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12406000,
+            0
+          ],
+          [
+            16384,
+            0,
+            12615000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            13085000,
+            6182000
+          ],
+          [
+            8192,
+            8192,
+            12574000,
+            5584000
+          ]
+        ],
+        "union_ns": 50738000,
+        "useful_both_ns": 11766000,
+        "useful_union_ns": 50680000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 3,
+      "policy_name": "interleaved_plug",
+      "pread_us": [
+        173,
+        582,
+        2043,
+        2301
+      ],
+      "reasons": {
+        "idle": 20,
+        "sequential": 174
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 2087000,
+        "by_member": [
+          [
+            162,
+            49664
+          ],
+          [
+            32,
+            16384
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9047000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9332000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            6287000,
+            934000
+          ],
+          [
+            8192,
+            8192,
+            5095000,
+            1035000
+          ]
+        ],
+        "union_ns": 29826000,
+        "useful_both_ns": 1969000,
+        "useful_union_ns": 29761000
+      },
+      "switches": 48,
+      "ticks": 26,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 121.759,
+      "after_16_us": [
+        171,
+        2085,
+        2210,
+        2602
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.438,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          190,
+          64000
+        ],
+        [
+          4,
+          2048
+        ]
+      ],
+      "cpu_ms_MiB": 8.204,
+      "cpu_ns": 262525166,
+      "duration_ns": 262815000,
+      "first": {
+        "delta": 512,
+        "extent": [
+          2,
+          2
+        ],
+        "flags": 2,
+        "head": [
+          68098,
+          9000
+        ],
+        "i": 135,
+        "lba": 69122,
+        "logical": [
+          35328,
+          36352
+        ],
+        "n": 512,
+        "next": [
+          68610,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 2,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 2,
+      "label": "reverse",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            190,
+            64000
+          ],
+          [
+            4,
+            2048
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12615000,
+            0
+          ],
+          [
+            16384,
+            0,
+            12555000,
+            0
+          ],
+          [
+            14336,
+            2048,
+            9017000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7532000,
+            0
+          ]
+        ],
+        "union_ns": 41950000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 41719000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 2,
+      "policy_name": "interleaved",
+      "pread_us": [
+        173,
+        591,
+        2164,
+        2602
+      ],
+      "reasons": {
+        "idle": 47,
+        "sequential": 147
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            190,
+            64000
+          ],
+          [
+            4,
+            2048
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9204000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9122000,
+            0
+          ],
+          [
+            14336,
+            2048,
+            7347000,
+            0
+          ],
+          [
+            16384,
+            0,
+            5882000,
+            0
+          ]
+        ],
+        "union_ns": 31730000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 31555000
+      },
+      "switches": 6,
+      "ticks": 27,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 122.446,
+      "after_16_us": [
+        171,
+        2092,
+        2235,
+        2622
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.125,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          194,
+          66048
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cpu_ms_MiB": 8.162,
+      "cpu_ns": 261179624,
+      "duration_ns": 261339000,
+      "first": null,
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 0,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 1,
+      "label": "reverse",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            194,
+            66048
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12703000,
+            0
+          ],
+          [
+            16384,
+            0,
+            12438000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9117000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7643000,
+            0
+          ]
+        ],
+        "union_ns": 42109000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 41901000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 1,
+      "policy_name": "linear",
+      "pread_us": [
+        174,
+        561,
+        2143,
+        2622
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 190
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            194,
+            66048
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9266000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9105000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7524000,
+            0
+          ],
+          [
+            16384,
+            0,
+            5950000,
+            0
+          ]
+        ],
+        "union_ns": 32005000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 31845000
+      },
+      "switches": 0,
+      "ticks": 26,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 126.702,
+      "after_16_us": [
+        171,
+        1341,
+        1468,
+        1654
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.812,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          138,
+          49152
+        ],
+        [
+          9,
+          16896
+        ]
+      ],
+      "cpu_ms_MiB": 7.889,
+      "cpu_ns": 252460375,
+      "duration_ns": 252562000,
+      "first": {
+        "delta": 4096,
+        "extent": [
+          2,
+          3
+        ],
+        "flags": 2,
+        "head": [
+          80386,
+          9000
+        ],
+        "i": 138,
+        "lba": 86018,
+        "logical": [
+          47616,
+          49152
+        ],
+        "n": 512,
+        "next": [
+          81922,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            256,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 1,
+      "grants_md": 17,
+      "grants_scsi": 17,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 0,
+      "label": "reverse",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 437000,
+        "by_member": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12746000,
+            0
+          ],
+          [
+            16384,
+            0,
+            13348000,
+            0
+          ],
+          [
+            16384,
+            0,
+            5492000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4851000,
+            437000
+          ]
+        ],
+        "union_ns": 36437000,
+        "useful_both_ns": 437000,
+        "useful_union_ns": 36437000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        173,
+        599,
+        1420,
+        1654
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 143
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 300000,
+        "by_member": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9355000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9997000,
+            0
+          ],
+          [
+            16384,
+            0,
+            5013000,
+            0
+          ],
+          [
+            0,
+            16384,
+            4290000,
+            300000
+          ]
+        ],
+        "union_ns": 28655000,
+        "useful_both_ns": 300000,
+        "useful_union_ns": 28655000
+      },
+      "switches": 1,
+      "ticks": 25,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 107.162,
+      "after_16_us": [
+        178,
+        1483,
+        1483,
+        1483
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 9.231,
+      "clean": true,
+      "consumed_resident": 4160,
+      "counts": [
+        [
+          131,
+          35328
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cpu_ms_MiB": 9.319,
+      "cpu_ns": 151435373,
+      "duration_ns": 151639000,
+      "first": null,
+      "first_grant": {
+        "md": [
+          [
+            0,
+            256,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 256,
+      "grants_both": 0,
+      "grants_md": 1,
+      "grants_scsi": 1,
+      "growth": [
+        1,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 0,
+      "label": "cut",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            131,
+            35328
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            11838000,
+            0
+          ],
+          [
+            16384,
+            0,
+            24292000,
+            0
+          ],
+          [
+            512,
+            0,
+            344000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 37054000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 36474000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        497,
+        838,
+        1813,
+        2229
+      ],
+      "reasons": {
+        "idle": 3,
+        "sequential": 128
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            131,
+            35328
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            8437000,
+            0
+          ],
+          [
+            16384,
+            0,
+            20937000,
+            0
+          ],
+          [
+            512,
+            0,
+            247000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 30148000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 29621000
+      },
+      "switches": 0,
+      "ticks": 15,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 113.28,
+      "after_16_us": [
+        173,
+        2175,
+        2175,
+        2175
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.615,
+      "clean": true,
+      "consumed_resident": 4160,
+      "counts": [
+        [
+          134,
+          35328
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cpu_ms_MiB": 8.813,
+      "cpu_ns": 143208166,
+      "duration_ns": 143450000,
+      "first": null,
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 256,
+      "grants_both": 0,
+      "grants_md": 4,
+      "grants_scsi": 4,
+      "growth": [
+        1,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 1,
+      "label": "cut",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            134,
+            35328
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            11942000,
+            0
+          ],
+          [
+            16384,
+            0,
+            12914000,
+            0
+          ],
+          [
+            512,
+            0,
+            331000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 26109000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 25187000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 1,
+      "policy_name": "linear",
+      "pread_us": [
+        489,
+        632,
+        896,
+        2175
+      ],
+      "reasons": {
+        "idle": 3,
+        "sequential": 131
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            134,
+            35328
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            8505000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9623000,
+            0
+          ],
+          [
+            512,
+            0,
+            235000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 19075000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 18363000
+      },
+      "switches": 0,
+      "ticks": 14,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 111.45,
+      "after_16_us": [
+        173,
+        2302,
+        2302,
+        2302
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 9.231,
+      "clean": true,
+      "consumed_resident": 4160,
+      "counts": [
+        [
+          134,
+          35328
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cpu_ms_MiB": 8.965,
+      "cpu_ns": 145679915,
+      "duration_ns": 145805000,
+      "first": null,
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 256,
+      "grants_both": 0,
+      "grants_md": 4,
+      "grants_scsi": 4,
+      "growth": [
+        1,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 2,
+      "label": "cut",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            134,
+            35328
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            13316000,
+            0
+          ],
+          [
+            16384,
+            0,
+            14370000,
+            0
+          ],
+          [
+            512,
+            0,
+            374000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 29069000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 28060000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 2,
+      "policy_name": "interleaved",
+      "pread_us": [
+        522,
+        607,
+        949,
+        2302
+      ],
+      "reasons": {
+        "idle": 6,
+        "sequential": 128
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            134,
+            35328
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9753000,
+            0
+          ],
+          [
+            16384,
+            0,
+            11023000,
+            0
+          ],
+          [
+            512,
+            0,
+            271000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 21845000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 21047000
+      },
+      "switches": 0,
+      "ticks": 15,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 111.167,
+      "after_16_us": [
+        231,
+        2234,
+        2234,
+        2234
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.615,
+      "clean": true,
+      "consumed_resident": 4160,
+      "counts": [
+        [
+          132,
+          34304
+        ],
+        [
+          2,
+          1024
+        ]
+      ],
+      "cpu_ms_MiB": 8.942,
+      "cpu_ns": 145301999,
+      "duration_ns": 146176000,
+      "first": {
+        "delta": 512,
+        "extent": [
+          2,
+          2
+        ],
+        "flags": 2,
+        "head": [
+          66050,
+          9000
+        ],
+        "i": 131,
+        "lba": 67074,
+        "logical": [
+          33280,
+          34304
+        ],
+        "n": 512,
+        "next": [
+          66562,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            1
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            1
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            1
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            1
+          ]
+        ]
+      },
+      "future": 256,
+      "grants_both": 1,
+      "grants_md": 4,
+      "grants_scsi": 4,
+      "growth": [
+        1,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 3,
+      "label": "cut",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 848000,
+        "by_member": [
+          [
+            132,
+            34304
+          ],
+          [
+            2,
+            1024
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            13169000,
+            0
+          ],
+          [
+            16384,
+            0,
+            13737000,
+            0
+          ],
+          [
+            512,
+            0,
+            331000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 28954000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 27237000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 3,
+      "policy_name": "interleaved_plug",
+      "pread_us": [
+        497,
+        623,
+        1078,
+        2234
+      ],
+      "reasons": {
+        "idle": 4,
+        "sequential": 130
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 108000,
+        "by_member": [
+          [
+            132,
+            34304
+          ],
+          [
+            2,
+            1024
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9754000,
+            0
+          ],
+          [
+            16384,
+            0,
+            10474000,
+            0
+          ],
+          [
+            512,
+            0,
+            227000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 21224000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 20455000
+      },
+      "switches": 3,
+      "ticks": 14,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 112.963,
+      "after_16_us": [
+        173,
+        1399,
+        1399,
+        1399
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.615,
+      "clean": true,
+      "consumed_resident": 4160,
+      "counts": [
+        [
+          131,
+          35328
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cpu_ms_MiB": 8.836,
+      "cpu_ns": 143582875,
+      "duration_ns": 143853000,
+      "first": null,
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 256,
+      "grants_both": 0,
+      "grants_md": 4,
+      "grants_scsi": 1,
+      "growth": [
+        1,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 4,
+      "label": "cut",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            134,
+            35328
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            12035000,
+            0
+          ],
+          [
+            16384,
+            0,
+            13044000,
+            0
+          ],
+          [
+            512,
+            0,
+            348000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 26818000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 25427000
+      },
+      "md_to_scsi_count_delta": 3,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 4,
+      "policy_name": "linear_plug",
+      "pread_us": [
+        496,
+        588,
+        959,
+        1399
+      ],
+      "reasons": {
+        "idle": 3,
+        "sequential": 131
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            131,
+            35328
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            8541000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9659000,
+            0
+          ],
+          [
+            512,
+            0,
+            244000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 18949000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 18444000
+      },
+      "switches": 0,
+      "ticks": 14,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 109.613,
+      "after_16_us": [
+        173,
+        1372,
+        1372,
+        1372
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 9.231,
+      "clean": true,
+      "consumed_resident": 4160,
+      "counts": [
+        [
+          35,
+          10752
+        ],
+        [
+          96,
+          24576
+        ]
+      ],
+      "cpu_ms_MiB": 9.105,
+      "cpu_ns": 147959250,
+      "duration_ns": 148249000,
+      "first": {
+        "delta": 0,
+        "extent": [
+          0,
+          0
+        ],
+        "flags": 2,
+        "head": [
+          24578,
+          9000
+        ],
+        "i": 16,
+        "lba": 24578,
+        "logical": [
+          3840,
+          4096
+        ],
+        "n": 256,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          0,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            256,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 256,
+      "grants_both": 0,
+      "grants_md": 1,
+      "grants_scsi": 1,
+      "growth": [
+        1,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 5,
+      "label": "cut",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            35,
+            10752
+          ],
+          [
+            96,
+            24576
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            12878000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            13998000,
+            0
+          ],
+          [
+            512,
+            0,
+            352000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 27812000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 27228000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        499,
+        713,
+        1132,
+        1372
+      ],
+      "reasons": {
+        "RR": 131
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            35,
+            10752
+          ],
+          [
+            96,
+            24576
+          ]
+        ],
+        "phase": [
+          [
+            4096,
+            12288,
+            9242000,
+            0
+          ],
+          [
+            4096,
+            12288,
+            10657000,
+            0
+          ],
+          [
+            512,
+            0,
+            254000,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "union_ns": 20684000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 20153000
+      },
+      "switches": 4,
+      "ticks": 15,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 127.251,
+      "after_16_us": [
+        173,
+        2124,
+        2520,
+        2668
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 8.125,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          89,
+          30720
+        ],
+        [
+          105,
+          35328
+        ]
+      ],
+      "cpu_ms_MiB": 7.856,
+      "cpu_ns": 251379791,
+      "duration_ns": 251472000,
+      "first": {
+        "delta": 2048,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          24578,
+          9000
+        ],
+        "i": 24,
+        "lba": 26626,
+        "logical": [
+          5888,
+          6144
+        ],
+        "n": 256,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          0,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 5,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 9,
+      "label": "frag",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            89,
+            30720
+          ],
+          [
+            105,
+            35328
+          ]
+        ],
+        "phase": [
+          [
+            6144,
+            10240,
+            13006000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            25094000,
+            0
+          ],
+          [
+            10240,
+            6144,
+            7664000,
+            0
+          ],
+          [
+            6144,
+            10240,
+            8097000,
+            0
+          ]
+        ],
+        "union_ns": 54135000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 53861000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 2,
+      "policy_name": "interleaved",
+      "pread_us": [
+        180,
+        1018,
+        2219,
+        2668
+      ],
+      "reasons": {
+        "RR": 194
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            89,
+            30720
+          ],
+          [
+            105,
+            35328
+          ]
+        ],
+        "phase": [
+          [
+            6144,
+            10240,
+            9352000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            21508000,
+            0
+          ],
+          [
+            10240,
+            6144,
+            5949000,
+            0
+          ],
+          [
+            6144,
+            10240,
+            6349000,
+            0
+          ]
+        ],
+        "union_ns": 43381000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 43158000
+      },
+      "switches": 9,
+      "ticks": 26,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 146.478,
+      "after_16_us": [
+        174,
+        1419,
+        1845,
+        2012
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 6.875,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          33,
+          32512
+        ],
+        [
+          37,
+          36864
+        ]
+      ],
+      "cpu_ms_MiB": 6.819,
+      "cpu_ns": 218217791,
+      "duration_ns": 218463000,
+      "first": {
+        "delta": 2048,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          24322,
+          9000
+        ],
+        "i": 11,
+        "lba": 26626,
+        "logical": [
+          5888,
+          6144
+        ],
+        "n": 768,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "future": 480,
+      "growth": null,
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 8,
+      "label": "frag",
+      "md": 1024,
+      "md_bio": {
+        "both_ns": 1513000,
+        "by_member": [
+          [
+            33,
+            32512
+          ],
+          [
+            37,
+            36864
+          ]
+        ],
+        "phase": [
+          [
+            6144,
+            10752,
+            7716000,
+            221000
+          ],
+          [
+            6400,
+            9472,
+            7595000,
+            587000
+          ],
+          [
+            12032,
+            4352,
+            5002000,
+            233000
+          ],
+          [
+            6144,
+            10240,
+            5465000,
+            229000
+          ]
+        ],
+        "union_ns": 26788000,
+        "useful_both_ns": 1270000,
+        "useful_union_ns": 25778000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "single",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        173,
+        1480,
+        2059,
+        2238
+      ],
+      "reasons": {
+        "RR": 70
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 648000,
+        "by_member": [
+          [
+            33,
+            32512
+          ],
+          [
+            37,
+            36864
+          ]
+        ],
+        "phase": [
+          [
+            6144,
+            10752,
+            6316000,
+            40000
+          ],
+          [
+            6400,
+            9472,
+            6317000,
+            272000
+          ],
+          [
+            12032,
+            4352,
+            4082000,
+            138000
+          ],
+          [
+            6144,
+            10240,
+            4512000,
+            55000
+          ]
+        ],
+        "union_ns": 22038000,
+        "useful_both_ns": 505000,
+        "useful_union_ns": 21227000
+      },
+      "switches": 10,
+      "ticks": 22,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 146.792,
+      "after_16_us": [
+        172,
+        1366,
+        1741,
+        2206
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 6.875,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          39,
+          38656
+        ],
+        [
+          31,
+          30720
+        ]
+      ],
+      "cpu_ms_MiB": 6.803,
+      "cpu_ns": 217697249,
+      "duration_ns": 217996000,
+      "first": {
+        "delta": 2048,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          24322,
+          9000
+        ],
+        "i": 11,
+        "lba": 26626,
+        "logical": [
+          5888,
+          6144
+        ],
+        "n": 768,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "future": 480,
+      "growth": null,
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 7,
+      "label": "frag",
+      "md": 1024,
+      "md_bio": {
+        "both_ns": 2930000,
+        "by_member": [
+          [
+            39,
+            38656
+          ],
+          [
+            31,
+            30720
+          ]
+        ],
+        "phase": [
+          [
+            8192,
+            8704,
+            7292000,
+            605000
+          ],
+          [
+            6144,
+            9728,
+            7907000,
+            553000
+          ],
+          [
+            14336,
+            2048,
+            5301000,
+            838000
+          ],
+          [
+            8192,
+            8192,
+            4956000,
+            467000
+          ]
+        ],
+        "union_ns": 26443000,
+        "useful_both_ns": 2463000,
+        "useful_union_ns": 25456000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "single",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        174,
+        1434,
+        2125,
+        2481
+      ],
+      "reasons": {
+        "idle": 13,
+        "sequential": 57
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 1242000,
+        "by_member": [
+          [
+            39,
+            38656
+          ],
+          [
+            31,
+            30720
+          ]
+        ],
+        "phase": [
+          [
+            8192,
+            8704,
+            5818000,
+            37000
+          ],
+          [
+            6144,
+            9728,
+            6415000,
+            244000
+          ],
+          [
+            14336,
+            2048,
+            4273000,
+            401000
+          ],
+          [
+            8192,
+            8192,
+            4088000,
+            280000
+          ]
+        ],
+        "union_ns": 21376000,
+        "useful_both_ns": 962000,
+        "useful_union_ns": 20594000
+      },
+      "switches": 12,
+      "ticks": 22,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 139.975,
+      "after_16_us": [
+        174,
+        994,
+        1387,
+        1865
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.188,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          53,
+          36864
+        ],
+        [
+          43,
+          30464
+        ]
+      ],
+      "cpu_ms_MiB": 7.129,
+      "cpu_ns": 228119042,
+      "duration_ns": 228613000,
+      "first": {
+        "delta": 2048,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          24322,
+          9000
+        ],
+        "i": 13,
+        "lba": 26626,
+        "logical": [
+          5888,
+          6144
+        ],
+        "n": 768,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "future": 224,
+      "growth": null,
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 6,
+      "label": "frag",
+      "md": 512,
+      "md_bio": {
+        "both_ns": 2638000,
+        "by_member": [
+          [
+            53,
+            36864
+          ],
+          [
+            43,
+            30464
+          ]
+        ],
+        "phase": [
+          [
+            8192,
+            8704,
+            8085000,
+            808000
+          ],
+          [
+            6144,
+            9728,
+            7182000,
+            479000
+          ],
+          [
+            14336,
+            2048,
+            7265000,
+            669000
+          ],
+          [
+            8192,
+            8192,
+            6195000,
+            482000
+          ]
+        ],
+        "union_ns": 29246000,
+        "useful_both_ns": 2438000,
+        "useful_union_ns": 28727000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "single",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        175,
+        1112,
+        1430,
+        1865
+      ],
+      "reasons": {
+        "idle": 12,
+        "sequential": 84
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 1291000,
+        "by_member": [
+          [
+            53,
+            36864
+          ],
+          [
+            43,
+            30464
+          ]
+        ],
+        "phase": [
+          [
+            8192,
+            8704,
+            6528000,
+            316000
+          ],
+          [
+            6144,
+            9728,
+            5858000,
+            265000
+          ],
+          [
+            14336,
+            2048,
+            6102000,
+            362000
+          ],
+          [
+            8192,
+            8192,
+            4973000,
+            242000
+          ]
+        ],
+        "union_ns": 23922000,
+        "useful_both_ns": 1185000,
+        "useful_union_ns": 23461000
+      },
+      "switches": 11,
+      "ticks": 23,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 139.012,
+      "after_16_us": [
+        175,
+        1371,
+        1679,
+        1755
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.188,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          68,
+          31232
+        ],
+        [
+          83,
+          34816
+        ]
+      ],
+      "cpu_ms_MiB": 7.189,
+      "cpu_ns": 230058958,
+      "duration_ns": 230196000,
+      "first": {
+        "delta": 2048,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          24578,
+          9000
+        ],
+        "i": 24,
+        "lba": 26626,
+        "logical": [
+          5888,
+          6144
+        ],
+        "n": 256,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          0,
+          0
+        ],
+        "to": 1,
+        "why": "RR"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            256,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 2,
+      "grants_md": 21,
+      "grants_scsi": 21,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 5,
+      "label": "frag",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 930000,
+        "by_member": [
+          [
+            68,
+            31232
+          ],
+          [
+            83,
+            34816
+          ]
+        ],
+        "phase": [
+          [
+            6144,
+            10240,
+            12725000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            13306000,
+            0
+          ],
+          [
+            10752,
+            5632,
+            4922000,
+            473000
+          ],
+          [
+            6144,
+            10240,
+            5173000,
+            457000
+          ]
+        ],
+        "union_ns": 36188000,
+        "useful_both_ns": 930000,
+        "useful_union_ns": 36126000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        178,
+        616,
+        1498,
+        1755
+      ],
+      "reasons": {
+        "RR": 151
+      },
+      "region": 4096,
+      "scsi": {
+        "both_ns": 614000,
+        "by_member": [
+          [
+            68,
+            31232
+          ],
+          [
+            83,
+            34816
+          ]
+        ],
+        "phase": [
+          [
+            6144,
+            10240,
+            9230000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            9853000,
+            0
+          ],
+          [
+            10752,
+            5632,
+            4374000,
+            310000
+          ],
+          [
+            6144,
+            10240,
+            4477000,
+            304000
+          ]
+        ],
+        "union_ns": 28005000,
+        "useful_both_ns": 614000,
+        "useful_union_ns": 27934000
+      },
+      "switches": 9,
+      "ticks": 23,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 135.666,
+      "after_16_us": [
+        174,
+        1407,
+        1597,
+        2012
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.5,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          143,
+          55296
+        ],
+        [
+          8,
+          10752
+        ]
+      ],
+      "cpu_ms_MiB": 7.36,
+      "cpu_ns": 235525540,
+      "duration_ns": 235873000,
+      "first": {
+        "delta": 2048,
+        "extent": [
+          6,
+          7
+        ],
+        "flags": 2,
+        "head": [
+          76290,
+          9000
+        ],
+        "i": 145,
+        "lba": 79874,
+        "logical": [
+          40448,
+          40960
+        ],
+        "n": 512,
+        "next": [
+          77826,
+          9000
+        ],
+        "pending": [
+          3,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 5,
+      "grants_md": 64,
+      "grants_scsi": 21,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 4,
+      "label": "frag",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 2959000,
+        "by_member": [
+          [
+            173,
+            55296
+          ],
+          [
+            21,
+            10752
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            13199000,
+            0
+          ],
+          [
+            16384,
+            0,
+            13893000,
+            0
+          ],
+          [
+            14336,
+            2048,
+            12292000,
+            1390000
+          ],
+          [
+            8192,
+            8192,
+            11713000,
+            1097000
+          ]
+        ],
+        "union_ns": 51137000,
+        "useful_both_ns": 2487000,
+        "useful_union_ns": 51097000
+      },
+      "md_to_scsi_count_delta": 43,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 4,
+      "policy_name": "linear_plug",
+      "pread_us": [
+        180,
+        699,
+        1502,
+        2012
+      ],
+      "reasons": {
+        "idle": 12,
+        "sequential": 182
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 1999000,
+        "by_member": [
+          [
+            143,
+            55296
+          ],
+          [
+            8,
+            10752
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9595000,
+            0
+          ],
+          [
+            16384,
+            0,
+            10220000,
+            0
+          ],
+          [
+            14336,
+            2048,
+            4881000,
+            973000
+          ],
+          [
+            8192,
+            8192,
+            4498000,
+            722000
+          ]
+        ],
+        "union_ns": 29273000,
+        "useful_both_ns": 1695000,
+        "useful_union_ns": 29194000
+      },
+      "switches": 5,
+      "ticks": 24,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 132.888,
+      "after_16_us": [
+        174,
+        2080,
+        2256,
+        2856
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.5,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          162,
+          49664
+        ],
+        [
+          32,
+          16384
+        ]
+      ],
+      "cpu_ms_MiB": 7.516,
+      "cpu_ns": 240528000,
+      "duration_ns": 240804000,
+      "first": {
+        "delta": 512,
+        "extent": [
+          6,
+          6
+        ],
+        "flags": 2,
+        "head": [
+          70146,
+          9000
+        ],
+        "i": 131,
+        "lba": 71170,
+        "logical": [
+          33280,
+          34304
+        ],
+        "n": 512,
+        "next": [
+          70658,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            1
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            1
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            1
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            1
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 16,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 3,
+      "label": "frag",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 13364000,
+        "by_member": [
+          [
+            162,
+            49664
+          ],
+          [
+            32,
+            16384
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            13513000,
+            0
+          ],
+          [
+            16384,
+            0,
+            13372000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            13496000,
+            6719000
+          ],
+          [
+            8192,
+            8192,
+            13974000,
+            6380000
+          ]
+        ],
+        "union_ns": 54429000,
+        "useful_both_ns": 13099000,
+        "useful_union_ns": 54355000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 3,
+      "policy_name": "interleaved_plug",
+      "pread_us": [
+        177,
+        660,
+        2202,
+        2856
+      ],
+      "reasons": {
+        "idle": 28,
+        "sequential": 166
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 2379000,
+        "by_member": [
+          [
+            162,
+            49664
+          ],
+          [
+            32,
+            16384
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9919000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9933000,
+            0
+          ],
+          [
+            8192,
+            8192,
+            6336000,
+            912000
+          ],
+          [
+            8192,
+            8192,
+            5857000,
+            1315000
+          ]
+        ],
+        "union_ns": 32127000,
+        "useful_both_ns": 2227000,
+        "useful_union_ns": 32045000
+      },
+      "switches": 48,
+      "ticks": 24,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 127.12,
+      "after_16_us": [
+        174,
+        2174,
+        2483,
+        2795
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.812,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          194,
+          66048
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cpu_ms_MiB": 7.857,
+      "cpu_ns": 251412706,
+      "duration_ns": 251730000,
+      "first": null,
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 0,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 2,
+      "label": "frag",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            194,
+            66048
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            13912000,
+            0
+          ],
+          [
+            16384,
+            0,
+            13114000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9256000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7989000,
+            0
+          ]
+        ],
+        "union_ns": 44494000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 44271000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 2,
+      "policy_name": "interleaved",
+      "pread_us": [
+        182,
+        792,
+        2258,
+        2795
+      ],
+      "reasons": {
+        "idle": 55,
+        "sequential": 139
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 0,
+        "by_member": [
+          [
+            194,
+            66048
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            10019000,
+            0
+          ],
+          [
+            16384,
+            0,
+            9550000,
+            0
+          ],
+          [
+            16384,
+            0,
+            7341000,
+            0
+          ],
+          [
+            16384,
+            0,
+            6256000,
+            0
+          ]
+        ],
+        "union_ns": 33338000,
+        "useful_both_ns": 0,
+        "useful_union_ns": 33166000
+      },
+      "switches": 0,
+      "ticks": 25,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 125.209,
+      "after_16_us": [
+        175,
+        2161,
+        2820,
+        3312
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.812,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          170,
+          59904
+        ],
+        [
+          24,
+          6144
+        ]
+      ],
+      "cpu_ms_MiB": 7.968,
+      "cpu_ns": 254986332,
+      "duration_ns": 255573000,
+      "first": {
+        "delta": 2048,
+        "extent": [
+          3,
+          4
+        ],
+        "flags": 2,
+        "head": [
+          48898,
+          9000
+        ],
+        "i": 72,
+        "lba": 51202,
+        "logical": [
+          18176,
+          18432
+        ],
+        "n": 256,
+        "next": [
+          49154,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            128,
+            64,
+            0
+          ],
+          [
+            192,
+            64,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 0,
+      "grants_md": 64,
+      "grants_scsi": 64,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 1,
+      "label": "frag",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 223000,
+        "by_member": [
+          [
+            170,
+            59904
+          ],
+          [
+            24,
+            6144
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            14049000,
+            0
+          ],
+          [
+            10240,
+            6144,
+            15973000,
+            223000
+          ],
+          [
+            16384,
+            0,
+            9677000,
+            0
+          ],
+          [
+            16384,
+            0,
+            8197000,
+            0
+          ]
+        ],
+        "union_ns": 48237000,
+        "useful_both_ns": 223000,
+        "useful_union_ns": 47896000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 1,
+      "policy_name": "linear",
+      "pread_us": [
+        180,
+        906,
+        2329,
+        3312
+      ],
+      "reasons": {
+        "idle": 12,
+        "sequential": 182
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 167000,
+        "by_member": [
+          [
+            170,
+            59904
+          ],
+          [
+            24,
+            6144
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            10261000,
+            0
+          ],
+          [
+            10240,
+            6144,
+            12309000,
+            167000
+          ],
+          [
+            16384,
+            0,
+            7784000,
+            0
+          ],
+          [
+            16384,
+            0,
+            6469000,
+            0
+          ]
+        ],
+        "union_ns": 37064000,
+        "useful_both_ns": 167000,
+        "useful_union_ns": 36823000
+      },
+      "switches": 2,
+      "ticks": 25,
+      "writes": [
+        0,
+        0
+      ]
+    },
+    {
+      "MiB_s": 135.47,
+      "after_16_us": [
+        174,
+        1485,
+        1711,
+        1903
+      ],
+      "after_choice_mismatch": 0,
+      "busy_ms_MiB": 7.5,
+      "clean": true,
+      "consumed_resident": 8192,
+      "counts": [
+        [
+          143,
+          55296
+        ],
+        [
+          8,
+          10752
+        ]
+      ],
+      "cpu_ms_MiB": 7.374,
+      "cpu_ns": 235976958,
+      "duration_ns": 236215000,
+      "first": {
+        "delta": 2048,
+        "extent": [
+          6,
+          7
+        ],
+        "flags": 2,
+        "head": [
+          76290,
+          9000
+        ],
+        "i": 134,
+        "lba": 79874,
+        "logical": [
+          39424,
+          40960
+        ],
+        "n": 512,
+        "next": [
+          77826,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "first_grant": {
+        "md": [
+          [
+            0,
+            256,
+            0
+          ]
+        ],
+        "scsi": [
+          [
+            0,
+            256,
+            0
+          ]
+        ]
+      },
+      "future": 64,
+      "grants_both": 5,
+      "grants_md": 21,
+      "grants_scsi": 21,
+      "growth": [
+        16,
+        4128
+      ],
+      "head0": [
+        808,
+        9000
+      ],
+      "id": 0,
+      "label": "frag",
+      "md": 128,
+      "md_bio": {
+        "both_ns": 2602000,
+        "by_member": [
+          [
+            143,
+            55296
+          ],
+          [
+            8,
+            10752
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            13347000,
+            0
+          ],
+          [
+            16384,
+            0,
+            13502000,
+            0
+          ],
+          [
+            14336,
+            2048,
+            5733000,
+            1024000
+          ],
+          [
+            8192,
+            8192,
+            5523000,
+            1032000
+          ]
+        ],
+        "union_ns": 38172000,
+        "useful_both_ns": 2056000,
+        "useful_union_ns": 38105000
+      },
+      "md_to_scsi_count_delta": 0,
+      "meta": 0,
+      "mode": "stream",
+      "outside_sectors": 0,
+      "policy": 0,
+      "policy_name": "whole",
+      "pread_us": [
+        181,
+        677,
+        1601,
+        1903
+      ],
+      "reasons": {
+        "idle": 12,
+        "sequential": 139
+      },
+      "region": 0,
+      "scsi": {
+        "both_ns": 1841000,
+        "by_member": [
+          [
+            143,
+            55296
+          ],
+          [
+            8,
+            10752
+          ]
+        ],
+        "phase": [
+          [
+            16384,
+            0,
+            9606000,
+            0
+          ],
+          [
+            16384,
+            0,
+            10090000,
+            0
+          ],
+          [
+            14336,
+            2048,
+            5161000,
+            724000
+          ],
+          [
+            8192,
+            8192,
+            4808000,
+            727000
+          ]
+        ],
+        "union_ns": 29739000,
+        "useful_both_ns": 1451000,
+        "useful_union_ns": 29665000
+      },
+      "switches": 5,
+      "ticks": 24,
+      "writes": [
+        0,
+        0
+      ]
+    }
+  ],
+  "scope": "ARM926 UP, timestamps with instrumentation, CPU includes verifier"
+}

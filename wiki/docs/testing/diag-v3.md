@@ -11,6 +11,17 @@ RootFS1 e p1 N256. [Piano](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07
 [protocollo al banco](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/BANK.md). Seguire sempre le protezioni della
 qualifica corrente. Il passaggio da v2 a v3 richiede il kernel appropriato.
 
+## Cosa completa la seconda consegna?
+
+**[Fronti nativi e integrità del ricambio](diag-v3-storage.md)**. Il plug comune
+rende ripetibile la scelta di entrambi i membri nel guest. Le verifiche
+Virtio-SCSI completano il guasto combinato e distinguono disponibilità,
+integrità e ridondanza. La V3-TX-RA è confezionata separatamente.
+Le prove della prima consegna qui sotto conservano il loro perimetro originale.
+
+[Manifesto v2](evidence/diag-v3/v2/manifest.json) ·
+[Impronte v2](evidence/diag-v3/v2/SHA256SUMS.txt) · [events](evidence/diag-v3/v2/events.json) · [fronts](evidence/diag-v3/v2/fronts.json) · [hdd](evidence/diag-v3/v2/hdd.json) · [health](evidence/diag-v3/v2/health.json) · [interleaved](evidence/diag-v3/v2/interleaved.json) · [packra](evidence/diag-v3/v2/packra.json) · [plug](evidence/diag-v3/v2/plug.json) · [ra](evidence/diag-v3/v2/ra.json) · [residual](evidence/diag-v3/v2/residual.json) · [sequence](evidence/diag-v3/v2/sequence.json) · [service](evidence/diag-v3/v2/service.json) · [unroll](evidence/diag-v3/v2/unroll.json) · [virtio](evidence/diag-v3/v2/virtio.json) · [wide](evidence/diag-v3/v2/wide.json) · [wide-events](evidence/diag-v3/v2/wide-events.json)
+
 ## Cosa isola la prima prova?
 
 [TX-RECLAIM-01](tx-reclaim-01.md) identifica la lettura del comando TX sul
@@ -87,9 +98,8 @@ concessione ai primi 16 MiB, venti entro 36 MiB, prima all'indice di pagina
 tra RPC. Le 320 READ valgono 128 KiB utili **in media**, anche con N256
 negoziato. Una concessione misura una decisione, le pagine residenti
 misurano disponibilità, i settori misurano il lavoro verso i membri.
-Prima del banco restano da confrontare errore di lettura, consigli del
-file, pressione, lettori concorrenti sostenuti e tetto sulle aperture
-mantenute da NFSD in questa composizione.
+Il [secondo lotto](diag-v3-storage.md) estende il confronto a errore, consigli
+del file, pressione, lettori e tetto sulle aperture mantenute da NFSD.
 
 ## È utile alternare i membri ogni 4 MiB?
 

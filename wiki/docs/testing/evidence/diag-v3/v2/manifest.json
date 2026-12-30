@@ -1,0 +1,34 @@
+{
+  "topic": "diag-v3",
+  "version": "v2",
+  "code": "93b0d882ce35dea002680ccca0845412b309ce4e",
+  "sources": [
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "candidate/1.91 9a8e73e16184e16a1b5879b95654eea0cff85bab and 32ac9874ee041d58bc73e54ec7714f5bf17f6b01",
+    "simulator 630b6d76ffa7f538d97336d71824d37b39fa08ee",
+    "candidate/1.91 2d720e8f43df65148a85bc1719ab9c9977767f2a classifier replay, guest tools 11f62d77d875f4bd9d5f309120771cd2bef9480f",
+    "candidate/1.91 945201bcf34f338502726c65f19698ecd184e0ab, ARM926 synthetic guests, UP, private raw diag-v3/c/{rr-final,ra-final,tx-ra-final}, DIAG-V3/C private receipts and firmware withheld."
+  ],
+  "reproduce": [
+    "tools/kirkwood-sim/diagv3/README.md",
+    "python3 -B tools/kirkwood-sim/diagv3/fronts/test_fronts.py",
+    "Python 3.11+, private archives needed for guest and assembly replay"
+  ],
+  "attachments": {
+    "events.json": "f188d100b868dc79ba6aa2d977ea89f7d72bc8758a247f509b4223df4a823b7c",
+    "fronts.json": "0d2f8484ec8dc5e26dfcd75cc12d9d747ab62e87fb05c6b76edff4e85252c686",
+    "hdd.json": "40db82cccab7a064668b512c9677d81603bed4c8db62f0dd1d7733effaf2178f",
+    "health.json": "b30f05261ffc9933d7ca0bd4e781fe69a8d319cc8829ee63e96c60083ff14719",
+    "interleaved.json": "cb45e8d5053f32c3d2b1ff65bd66b6efe60c3e457a41f68c35c72b386d5c5938",
+    "packra.json": "a21e64a94d3234f4035cfb2c4de26d7aa4cc5ed02728227668cbbcdbe4ac7382",
+    "plug.json": "1e78666a691989b3b4399a7bb3693354f6b41215e36b5412221049629d6db25c",
+    "ra.json": "63ad05528d5e5d73e29b97a51edd4d8f6bfe13fd011c784065de9d5fcb72a057",
+    "residual.json": "096af4e6331a1d0760281631707cd4c2a5eeb13778ee20e2bfee2746cfe5b8fe",
+    "sequence.json": "fe282225a2eb2a6f43d1640af033b3076c6f008f22ac9613296f8e60e211fea1",
+    "service.json": "5faff98b50ad4b33eecee53744e2cc36d93d73c5193d7bb5fbcba7344d63e705",
+    "unroll.json": "419d54caca2238d098ce8739c18a3e2e4afa254f79d18c2b6b074c711e72ea69",
+    "virtio.json": "1a547ded091cc141d3b291ae103f53f4c27b895401db67ac6517b1dc310633a5",
+    "wide-events.json": "1a2883c40fbfd2e409a79f215aeba91e3e09051963170d4d12cd25bab5aa86e4",
+    "wide.json": "64844c5077c76a7dc8336adafa17d75a77eaec3d7239df83319df509bb48469d"
+  }
+}

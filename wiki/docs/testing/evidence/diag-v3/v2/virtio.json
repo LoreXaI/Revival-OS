@@ -1,0 +1,488 @@
+{
+  "builds": {
+    "plain": {
+      "config": "b175c4f0e830bfe350fb0fac3115cc7fc7cb715912529d20807cd982645c24e7",
+      "kernel": "03e78606c82ef0664ca3a6cfbf29c0ad7e21e1be2439061bb07d8a556b95e1de",
+      "observer": false,
+      "ra": "8b0358db18d6f50b49508ae51900ece0209ec4834842ac15f45cc01185883665",
+      "raid1": "bd6052a0c627fc7e290baddbfcca8cac64d2e9bc4a7ad6e972d994b88048710a",
+      "vmlinux": "8c5376aae0ec3ee83a94f95a7b4a7c4be4e2058153337ecec1e4a5aaa037b31d"
+    },
+    "trace": {
+      "config": "b175c4f0e830bfe350fb0fac3115cc7fc7cb715912529d20807cd982645c24e7",
+      "kernel": "0617104b59e22ef2e085a6d7f631ed4fceb9ba8482be71a6f1a545481d435b52",
+      "observer": true,
+      "ra": "8b0358db18d6f50b49508ae51900ece0209ec4834842ac15f45cc01185883665",
+      "raid1": "dbc43c656c94bbcead9063c6d157e3bc1d24de281dcc7f98139e16622b797a59",
+      "vmlinux": "2d45d33fdd41aa88d0360b430964e6be27e4447457b067ae9d0e558624d71554"
+    }
+  },
+  "data_sectors512": 130944,
+  "excluded": {
+    "g01": {
+      "console_sha256": "d241bc8da97071b7a777b3486b45c18fc8eee8ba1f5d2eb95cf760e6582bd946",
+      "reason": "RO initial rr=-1 recovery=1"
+    },
+    "g02": {
+      "console_sha256": "3cab432e5cec1ec364a69c59dc784557866b32fc19a06ece06d1b1e13bee8154",
+      "reason": "RO initial rr=-1 recovery=1"
+    },
+    "g03": {
+      "console_sha256": "c7e78b18acb0b1faa98abc6868bff6dc94d316fda3e3b1f8a7dc249608e7c099",
+      "reason": "RW rejected by peer-only redirect expectation"
+    },
+    "g07": {
+      "console_sha256": "8a27411571d239cdcfbd43698b15581bfaf79cec4398b7defc4be78c486604eb",
+      "reason": "WRITE EIO with [UU], rejected by degraded=1 expectation"
+    }
+  },
+  "fixture_commit": "11f62d77d875f4bd9d5f309120771cd2bef9480f",
+  "fixture_sha256": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+  "md_read_ahead_kb_during_fault": 0,
+  "member_hash_stage": "before mkfs, after check",
+  "not_run": [
+    "g04",
+    "g12"
+  ],
+  "platform": "ARM926 VersatilePB Virtio-SCSI, RAID1 built-in, MD 1.0",
+  "probe_columns": [
+    "kb",
+    "retry",
+    "rr",
+    "degraded",
+    "recovery_nonzero"
+  ],
+  "read_region_kb": [
+    0,
+    4096,
+    0
+  ],
+  "rejected_mutations": [
+    "rotation",
+    "delivered_read",
+    "delivered_write",
+    "initial_selector",
+    "retry_selector",
+    "recovery_selector",
+    "uu_selector",
+    "bad_range",
+    "stale",
+    "bad_read",
+    "replacement",
+    "return",
+    "mismatch",
+    "partial_member",
+    "data",
+    "reassembly",
+    "oops",
+    "closed"
+  ],
+  "rotation": "sysfs rotational=1 on sdb,sdc,sdd,sde before creation; no HDD mechanics",
+  "runs": {
+    "g05": {
+      "ext4_reassembled_ro": true,
+      "final_degraded": 0,
+      "md_lba512": 32768,
+      "md_read_before_spare_removal": false,
+      "member_sha256": "79991f8a22f6055ffebff01b06dfcd701484f82bc3e98b0a1dff85953837d0c1",
+      "members": [
+        "sdc",
+        "sdd"
+      ],
+      "mismatch_cnt": 0,
+      "private_sha256": {
+        "console": "292b4c1cf976800172243ed4ba9ab57c17be4679566f2ec26ede51d1cc23a692",
+        "end": "6ea95d8513f866e306b876e991cac71d1a80c60b60239533223cd5eba4e3a897",
+        "host.log": "6d9402d748ec66c4b4cc58d0fd2a1deb25aeda6f33ebe9e9a7c81b0444471467",
+        "options.json": "d0e4f38c98bbd5354e2f53153369c7829622761f626f8428fb2f4f05261eb3e2",
+        "recipe/read.c": "61b138b6a01d2a6ce33ee8c6804d247a121d251bafa6c87c8b4dba9f23b91f39",
+        "recipe/retry.py": "94f641b6824758214dc3b9639667c65c7c5721bc3a89156c85fcf734130d1927",
+        "recipe/retry.sh": "072c2f204920ccefde33597abee8081f93457bd5b2b899b55135956dd66742fe",
+        "start.json": "160a0a357199e51325763ca91bb52cd516aa2b4a7fd32be238d805a0ad0bb653"
+      },
+      "probes": [
+        [
+          4096,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4096,
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          1
+        ],
+        [
+          4096,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "profile": "trace",
+      "read_eio": "sdb",
+      "read_sha256": "470d1b89fc75293c6793ec18ae42d29a06e47c26fde262729975d35de66bc5b1",
+      "readbacks_4KiB": 5,
+      "redirect": "sdb3",
+      "write_eio": null
+    },
+    "g06": {
+      "ext4_reassembled_ro": true,
+      "final_degraded": 0,
+      "md_lba512": 130816,
+      "md_read_before_spare_removal": false,
+      "member_sha256": "7c695d8d408a616c0e7ec3f032cb7a9afe4eaaa384b2e0ca9426ae7fcb78dee5",
+      "members": [
+        "sdb",
+        "sdd"
+      ],
+      "mismatch_cnt": 0,
+      "private_sha256": {
+        "console": "12e67da9cc820c34872a71f3b5cfce60859243f02c2be1abf38f08dac6897254",
+        "end": "95bf01a8e62aaddd873ccbfda40d0deb3820deae404c88096fe29032e43f9581",
+        "host.log": "4b9174f5a180769f21617efee94af10bea55cf41734b87c000e3722bb067ba8f",
+        "options.json": "3cc39de80fff1f572883fa9a19a84c3444add3ec6eefbc30cae8a3009339e5df",
+        "recipe/read.c": "61b138b6a01d2a6ce33ee8c6804d247a121d251bafa6c87c8b4dba9f23b91f39",
+        "recipe/retry.py": "c9c11b007b5628f4b8cfe2367ce2e823962c12c2fa4ef9b944b351663b74c685",
+        "recipe/retry.sh": "46fe0061e4bbfb5f47cdf925a117e4eade809bb453e572ac336059ab16e62c83",
+        "start.json": "006dfbd99071d9977166594e8948aeba50779df15b3c12a7970c86f1bdf55cc6"
+      },
+      "probes": [
+        [
+          4096,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          4096,
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          1
+        ],
+        [
+          4096,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "profile": "trace",
+      "read_eio": "sdc",
+      "read_sha256": "e6038c2138cdb1c6ae4e14bd295b0924ae41ff0d79657ac77f6c8d09858876b2",
+      "readbacks_4KiB": 5,
+      "redirect": "sdb3",
+      "write_eio": null
+    },
+    "g08": {
+      "ext4_reassembled_ro": true,
+      "final_degraded": 0,
+      "md_lba512": 130816,
+      "md_read_before_spare_removal": false,
+      "member_sha256": "7c695d8d408a616c0e7ec3f032cb7a9afe4eaaa384b2e0ca9426ae7fcb78dee5",
+      "members": [
+        "sdb",
+        "sdd"
+      ],
+      "mismatch_cnt": 0,
+      "private_sha256": {
+        "console": "6431c80a8fb848607e7f21e2ec98e853e2d5dda297cccf04e385eeaf89d35a00",
+        "end": "38ca49f908300071f1169d59f6c6b8291cb10372e1c9051af9dcce86b0f184a4",
+        "host.log": "0a7c2ee549a7f00694f236c802e9d963e8d07d8f9becb00a7f705fb0da96ad03",
+        "options.json": "de77d6e4bbff3a1450f90fc427a507a13f84558ae3ef84217f9fdd4c81a76ec3",
+        "recipe/read.c": "61b138b6a01d2a6ce33ee8c6804d247a121d251bafa6c87c8b4dba9f23b91f39",
+        "recipe/retry.py": "c9c11b007b5628f4b8cfe2367ce2e823962c12c2fa4ef9b944b351663b74c685",
+        "recipe/retry.sh": "46fe0061e4bbfb5f47cdf925a117e4eade809bb453e572ac336059ab16e62c83",
+        "start.json": "4d2b95dc7936cdfec25546600c042c4567a16dd0341fd09598405209457f26ba"
+      },
+      "probes": null,
+      "profile": "plain",
+      "read_eio": "sdc",
+      "read_sha256": "e6038c2138cdb1c6ae4e14bd295b0924ae41ff0d79657ac77f6c8d09858876b2",
+      "readbacks_4KiB": 5,
+      "redirect": "sdb3",
+      "write_eio": null
+    },
+    "g09": {
+      "ext4_reassembled_ro": true,
+      "final_degraded": 0,
+      "md_lba512": 32768,
+      "md_read_before_spare_removal": false,
+      "member_sha256": "79991f8a22f6055ffebff01b06dfcd701484f82bc3e98b0a1dff85953837d0c1",
+      "members": [
+        "sdc",
+        "sdd"
+      ],
+      "mismatch_cnt": 0,
+      "private_sha256": {
+        "console": "ddaa6415bd02afc3e3e452b77fa93026cdf201a15c7e63f9fc64db8ef9abdcc7",
+        "end": "d22713ab27131792841320622d6661a62aff0b4f7e3f7f390e623ebedf3d4656",
+        "host.log": "88cd5f25d31f86d76f674b3ff0663dae5df9cc46b4af6d72ab09a1164e2e6444",
+        "options.json": "dcaa2b3fae194ea051170945265921fc60a961a7a2e38c4b4e7a127e4d8ec3c7",
+        "recipe/read.c": "61b138b6a01d2a6ce33ee8c6804d247a121d251bafa6c87c8b4dba9f23b91f39",
+        "recipe/retry.py": "94f641b6824758214dc3b9639667c65c7c5721bc3a89156c85fcf734130d1927",
+        "recipe/retry.sh": "072c2f204920ccefde33597abee8081f93457bd5b2b899b55135956dd66742fe",
+        "start.json": "b37987daa1de30d6bcc042236dd474393ee1f15b8c7dbcfb5a35c605dff61858"
+      },
+      "probes": null,
+      "profile": "plain",
+      "read_eio": "sdb",
+      "read_sha256": "470d1b89fc75293c6793ec18ae42d29a06e47c26fde262729975d35de66bc5b1",
+      "readbacks_4KiB": 5,
+      "redirect": "sdb3",
+      "write_eio": null
+    },
+    "g10": {
+      "ext4_reassembled_ro": true,
+      "final_degraded": 0,
+      "md_lba512": 32768,
+      "md_read_before_spare_removal": false,
+      "member_sha256": "79991f8a22f6055ffebff01b06dfcd701484f82bc3e98b0a1dff85953837d0c1",
+      "members": [
+        "sdc",
+        "sde"
+      ],
+      "mismatch_cnt": 0,
+      "private_sha256": {
+        "console": "78f25d71de5c43cb693ede32e6678f9ef9b6238e26b11e202164bbd7ef4bf527",
+        "end": "1c8147c5be79479aa82691766a7361d56361a7c932da63b6a07441431ccce128",
+        "host.log": "f5c24b0561c137a48a08f8c912d1ae8bbeedf1445ddd197928f465bf9031f1fb",
+        "options.json": "a91dca22263faf0a23d8186b2db722811b22c9bbf40c082fdbd5d53b71753b3c",
+        "recipe/read.c": "61b138b6a01d2a6ce33ee8c6804d247a121d251bafa6c87c8b4dba9f23b91f39",
+        "recipe/retry.py": "f57f4b14db5c8575bdc6fd7b7b00b123796d97ee9b96f620c87735079b35de6f",
+        "recipe/retry.sh": "2da6dc43d11d1b1c979444650352829e8e7944ce3405cc7e4fc746472d7e45b8",
+        "start.json": "3070e1aa22adea302d01df5b1446996fe924e7cdc87ffa923fae52ffb0b5c313",
+        "trace": "caed38e8c595224eaf88aa119097b59d0277552f2aa7bf99bbba87d6a26b8ded"
+      },
+      "probes": [
+        [
+          4096,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4096,
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          1
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          1
+        ],
+        [
+          4096,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "profile": "trace",
+      "read_eio": "sdb",
+      "read_sha256": "470d1b89fc75293c6793ec18ae42d29a06e47c26fde262729975d35de66bc5b1",
+      "readbacks_4KiB": 7,
+      "redirect": "sdb3",
+      "write_eio": "sdd"
+    },
+    "g11": {
+      "ext4_reassembled_ro": true,
+      "final_degraded": 0,
+      "md_lba512": 32768,
+      "md_read_before_spare_removal": true,
+      "member_sha256": "79991f8a22f6055ffebff01b06dfcd701484f82bc3e98b0a1dff85953837d0c1",
+      "members": [
+        "sdc",
+        "sde"
+      ],
+      "mismatch_cnt": 0,
+      "private_sha256": {
+        "console": "ff5bcff42dcc221f6773eae5357382539b8f347257832a12b5a15183880b5606",
+        "end": "06a046d6a81334b8e53af463b46bd6301bd8969d55e9b1ed7d427a4497938d17",
+        "host.log": "2015b7dd9b169137019950b0bd6c93409f24a8f9a33f4a0c62d893f68dcfa60e",
+        "options.json": "a91dca22263faf0a23d8186b2db722811b22c9bbf40c082fdbd5d53b71753b3c",
+        "recipe/read.c": "61b138b6a01d2a6ce33ee8c6804d247a121d251bafa6c87c8b4dba9f23b91f39",
+        "recipe/retry.py": "f57f4b14db5c8575bdc6fd7b7b00b123796d97ee9b96f620c87735079b35de6f",
+        "recipe/retry.sh": "58126ecf9b1417cd6105dde7dfa80562bb6ff14e6c36da998585a53f701ad949",
+        "start.json": "502a72d386015b40d6300546d07c169765a9acb448649f011f0484cada0f9b78",
+        "trace": "55a7149e7042071f288ab39518c788815c924de3b3bf031f5ff68695f87bfdb6"
+      },
+      "probes": [
+        [
+          4096,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4096,
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          1
+        ],
+        [
+          4096,
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          0
+        ],
+        [
+          4096,
+          0,
+          -1,
+          1,
+          1
+        ],
+        [
+          4096,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "profile": "trace",
+      "read_eio": "sdb",
+      "read_sha256": "470d1b89fc75293c6793ec18ae42d29a06e47c26fde262729975d35de66bc5b1",
+      "readbacks_4KiB": 8,
+      "redirect": "sdb3",
+      "write_eio": "sdd"
+    }
+  },
+  "schema": "diag-v3/virtio-1",
+  "scope": "functional only; no physical admission, no performance calibration, no RR module insertion",
+  "source_sha256": {
+    "build.py": "33a31bf4d6d5f919f2f843104befd2bf8f1ebc224c740fd0c25858abaaef1e21",
+    "recipe.py": "8eb7bb7971e20cb8b0a1ed7371507c70e72e08f18471f8e336b60a95b92446be",
+    "reduce.py": "82e68a87afb67b7a69239a983747400a042eaed5cb569f4b1fb20af0322e270c",
+    "rotation.sh": "ec650bfcefd8e34768e92634eb38ce67718019177786fb173a350e6154e184cd",
+    "spare.sh": "7b7ce66fdeb6af6dccab4f41eaee44106ccdc39a2fc55e1e11a63905c4718ef5"
+  },
+  "write_case": {
+    "bad_blocks_md_sector512": [
+      32768,
+      34688
+    ],
+    "interval": "[start,end)",
+    "replacement": "sde3",
+    "replacement_mode": "explicit fail/remove/add",
+    "spare": "sdd3",
+    "spare_sector512": 34816,
+    "spare_state": "in_sync,write_error,want_replacement",
+    "stale_4096_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+  }
+}

@@ -1,6 +1,6 @@
 # Collaudi
 
-**[DIAG v3 · Quale immagine sottoporre ad A e B?](diag-v3.md)** Guard, anticipo selettivo e anomalie del recupero RAID1 nel guest.
+**[DIAG v3 · Quale immagine sottoporre ad A e B?](diag-v3.md)** Guard, anticipo selettivo e recupero RAID1. [Parallelismo nativo e blocchi residui](diag-v3-storage.md).
 
 **[TX-RECLAIM-01 · Quando recuperare i descrittori TX?](tx-reclaim-01.md)** Patch ARM, credito TCP, TLP e prove per il Feroceon.
 

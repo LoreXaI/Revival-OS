@@ -1,0 +1,366 @@
+{
+  "build_sha256": "2e0afbcf183b37917837760a0361fa99a619726668e870c57cba4b1137c08753",
+  "file_mib": 40,
+  "fit_allowed": false,
+  "guest_build": {
+    "config": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+    "kernel": "5af02769a0c4d269db175a84bf239f98f48fe49e50760e72be360af667b2b0c4",
+    "ra": "7127aa072a54db09cefa44fffd8fa77274ff3a05d9135931254da0e6c39ce169",
+    "raid1": "97fcf4e967f7543af76214c14d35ec1096c99778ff7c67a6a0a1b8f3c73611c7",
+    "scsi": "a230ea8a54afe1b70282574a9216107ee84f77b5bf96900605ab4539a440d6dc",
+    "vmlinux": "b5751257ee0f4d17d613f40ef60a73a1d2a050a10b5420039ad7a9dfea18f084"
+  },
+  "md_metadata": "1.0",
+  "members": 2,
+  "order": 2,
+  "page_bytes": 4096,
+  "physical": false,
+  "pins": {
+    "arm-linux-gcc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "launcher": "c839f6f906a4e3f338f12376a06f96f08de34578df9ca02f828034e772ddb5b3",
+    "qemu-system-arm": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "rootfs.ext4": "53d0f3c3965a621775a082bafcff5872c04f40272eb51cee35f3010e702d2f66",
+    "versatile-pb.dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "zImage": "5af02769a0c4d269db175a84bf239f98f48fe49e50760e72be360af667b2b0c4"
+  },
+  "ram_mib": 128,
+  "reference_sha256": "63ad05528d5e5d73e29b97a51edd4d8f6bfe13fd011c784065de9d5fcb72a057",
+  "runs": {
+    "eio": {
+      "console_sha256": "a0d16965b1d6e2ab77a8d07e2834d0affc2a9338e69e7ddef3be2033647c1822",
+      "eio": {
+        "acknowledged": 2,
+        "before_pages": 16,
+        "errno": 5,
+        "reset_grants": 4,
+        "sector": 65536
+      },
+      "fixture_sha256": "629da44dca60b250ab11caa74f93b262f2898d573d01e6ae2df0f9736de47028",
+      "log_sha256": "4e48718225c2ade6897d20dd046cf0467c4b4d7b1882a969685ba9cc21fcb2ad",
+      "order_readback": [
+        0,
+        2,
+        0
+      ],
+      "sources": {
+        "fixture.c": "d2932808865fdc43e4b82f429e8be6f63fd2000bccf2f61690fbdb0329890789",
+        "guest.py": "4fbde710b096152988b1f18136bd5675ccd7de6d2f88fb3a6384998ba66e609a",
+        "guest.sh": "74285fbe7cd6d662e6e09fce6ee68b7a45cd9ece0eada9080b8095355809c0cb"
+      },
+      "states": [
+        {
+          "breaks": 0,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 0,
+          "mode": 0,
+          "other": 0
+        },
+        {
+          "breaks": 1,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 1,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 322,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 322,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 325,
+          "conflicts": 0,
+          "first": 7216,
+          "grant": 4,
+          "hits": 457,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 325,
+          "conflicts": 0,
+          "first": 7216,
+          "grant": 4,
+          "hits": 457,
+          "mode": 0,
+          "other": 0
+        }
+      ]
+    },
+    "local": {
+      "advice": {
+        "grants": 2,
+        "normal_mib": 20,
+        "random_mib": 2,
+        "sequential_mib": 18,
+        "willneed_mib": 1
+      },
+      "conflict": {
+        "frozen": 2,
+        "latched": 1
+      },
+      "console_sha256": "8108128181b958f35bbcc22689ed19a3ddba69ecde707244c73ecc64f3e246af",
+      "dual": {
+        "first_mib": 20,
+        "grants": 4,
+        "other": 145,
+        "rounds": 18,
+        "second_mib": 18
+      },
+      "fixture_sha256": "56e1e2192a1f8ee9b06cc1c0acd107a0da27317dc3e0905a1ae4fa3fbbf0ec07",
+      "interrupt": {
+        "pages_after_ref": 32,
+        "rearm_mib": 4,
+        "ref_mib": 4,
+        "sigkill": 1
+      },
+      "log_sha256": "d58d686e186033dba5d60bbe4851172594d3c5081633cd623ca1add1077f5154",
+      "order_readback": [
+        0,
+        2,
+        0
+      ],
+      "pressure": {
+        "anon_mib": 76,
+        "avail_kib": 33000,
+        "grants": 23
+      },
+      "sources": {
+        "fixture.c": "6d6c28ca7328c46be5abdfd550187e27dd63c7be34a937a178c044d641938046",
+        "guest.py": "4fbde710b096152988b1f18136bd5675ccd7de6d2f88fb3a6384998ba66e609a",
+        "guest.sh": "2cfdcc3d1b495f31652619d27cb4b89bf3eefa44a78ad461324e289f1edb5914"
+      },
+      "states": [
+        {
+          "breaks": 0,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 0,
+          "mode": 0,
+          "other": 0
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 4128,
+          "grant": 2,
+          "hits": 132,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 0,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 0,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 0,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 0,
+          "mode": 0,
+          "other": 0
+        },
+        {
+          "breaks": 74,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 74,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 82,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 82,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 85,
+          "conflicts": 0,
+          "first": 9504,
+          "grant": 2,
+          "hits": 222,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 85,
+          "conflicts": 0,
+          "first": 9504,
+          "grant": 2,
+          "hits": 222,
+          "mode": 0,
+          "other": 0
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 4128,
+          "grant": 4,
+          "hits": 279,
+          "mode": 1,
+          "other": 145
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 4128,
+          "grant": 4,
+          "hits": 279,
+          "mode": 0,
+          "other": 145
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 129,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 4128,
+          "grant": 23,
+          "hits": 160,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 4128,
+          "grant": 23,
+          "hits": 160,
+          "mode": 0,
+          "other": 0
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 4128,
+          "grant": 4,
+          "hits": 134,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 4128,
+          "grant": 4,
+          "hits": 134,
+          "mode": 0,
+          "other": 0
+        },
+        {
+          "breaks": 0,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 32,
+          "mode": 1,
+          "other": 0
+        }
+      ]
+    },
+    "pressure": {
+      "console_sha256": "566e4b3a33b6ece0816b1824ef7f0c9f49b72cc8c2499c833bcd8b24fd7d6c4f",
+      "fixture_sha256": "07bea7aeaec0e8a6a2458f5d7df9c25a8d0a82cd9a53d551bbca2bdf5d22bdb5",
+      "log_sha256": "3cb4a390edeea5bea80aa7a2b6e708ce7ce24749403ed391f4be2ac708995996",
+      "order_readback": [
+        0,
+        2,
+        0
+      ],
+      "pressure": {
+        "anon_mib": 92,
+        "avail_kib": 17536,
+        "grants": 23
+      },
+      "sources": {
+        "fixture.c": "6029810aafb99bb35b432878265894341f5a06d617ae5fdffa6b0b4db6b2878d",
+        "guest.py": "4fbde710b096152988b1f18136bd5675ccd7de6d2f88fb3a6384998ba66e609a",
+        "guest.sh": "1c6ebb9ec9b52bc17f516cd6b89bdd03bbebda6ed849c85796bfdd5b9df3ccca"
+      },
+      "states": [
+        {
+          "breaks": 0,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 0,
+          "mode": 0,
+          "other": 0
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 0,
+          "grant": 0,
+          "hits": 129,
+          "mode": 1,
+          "other": 0
+        },
+        {
+          "breaks": 2,
+          "conflicts": 0,
+          "first": 4128,
+          "grant": 23,
+          "hits": 160,
+          "mode": 1,
+          "other": 0
+        }
+      ],
+      "vmstat": {
+        "oom_kill": [
+          0,
+          0
+        ],
+        "pgscan_direct": [
+          0,
+          251
+        ],
+        "pgscan_kswapd": [
+          0,
+          7935
+        ],
+        "pgsteal_direct": [
+          0,
+          251
+        ],
+        "pgsteal_kswapd": [
+          0,
+          7721
+        ],
+        "workingset_refault_file": [
+          0,
+          28
+        ]
+      }
+    }
+  },
+  "schema": 1,
+  "source": "ARM926 VersatilePB QEMU, isolated"
+}

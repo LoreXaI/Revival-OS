@@ -1,0 +1,314 @@
+{
+  "candidate": "2d720e8f43df65148a85bc1719ab9c9977767f2a",
+  "g11_console": "ff5bcff42dcc221f6773eae5357382539b8f347257832a12b5a15183880b5606",
+  "g13_console1": "7f3fbd308fdb04530dec46904a342e5361f4cfe2770f54ff69e89ee06f8bc65c",
+  "g13_console2": "b82b2defa7db4daaad490c825fc65f3229238124918927784428e86966b4b95a",
+  "observations": {
+    "control": {
+      "bad_rows": 0,
+      "checks": {
+        "boot_metadata": true,
+        "cold_metadata": true,
+        "maintenance_topology": true,
+        "rw_metadata": true,
+        "verify_active_members_complete": true
+      },
+      "dashboard": {
+        "bay": "Sincronizzato",
+        "detail": "Sincronizzato",
+        "grade": "good",
+        "summary": "RAID Regolare"
+      },
+      "fallback_full": false,
+      "proposed": {
+        "integrity": "unverified",
+        "members": [
+          {
+            "clear": true,
+            "ranges": [],
+            "signal": false
+          },
+          {
+            "clear": true,
+            "ranges": [],
+            "signal": false
+          }
+        ],
+        "no_member_veto": true,
+        "redundancy": "nominal"
+      },
+      "protection": {
+        "missing": 0,
+        "tolerance_remaining": 1
+      },
+      "shell": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "state": "in_sync",
+      "thermal": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "thermal_disks": [
+        "sdb",
+        "sdc"
+      ]
+    },
+    "latent": {
+      "bad_rows": 15,
+      "checks": {
+        "boot_metadata": false,
+        "cold_metadata": true,
+        "maintenance_topology": false,
+        "rw_metadata": false,
+        "verify_active_members_complete": false
+      },
+      "dashboard": {
+        "bay": "Sincronizzato",
+        "detail": "Sincronizzato · Errore di scrittura · Da sostituire",
+        "grade": "good",
+        "summary": "RAID Regolare"
+      },
+      "fallback_full": true,
+      "proposed": {
+        "integrity": "unverified",
+        "members": [
+          {
+            "clear": false,
+            "ranges": [
+              [
+                32768,
+                34688
+              ]
+            ],
+            "signal": true
+          },
+          {
+            "clear": true,
+            "ranges": [],
+            "signal": false
+          }
+        ],
+        "no_member_veto": false,
+        "redundancy": "at_risk"
+      },
+      "protection": {
+        "missing": 0,
+        "tolerance_remaining": 1
+      },
+      "shell": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "state": "in_sync,write_error,want_replacement",
+      "thermal": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "thermal_disks": [
+        "sdc",
+        "sdb"
+      ]
+    },
+    "reopened_ro": {
+      "bad_rows": 4,
+      "checks": {
+        "boot_metadata": false,
+        "cold_metadata": true,
+        "maintenance_topology": true,
+        "rw_metadata": false,
+        "verify_active_members_complete": true
+      },
+      "dashboard": {
+        "bay": "Sincronizzato",
+        "detail": "Sincronizzato",
+        "grade": "attention",
+        "summary": "RAID Regolare"
+      },
+      "fallback_full": false,
+      "proposed": {
+        "integrity": "unverified",
+        "members": [
+          {
+            "clear": false,
+            "ranges": [
+              [
+                32768,
+                34688
+              ]
+            ],
+            "signal": true
+          },
+          {
+            "clear": true,
+            "ranges": [],
+            "signal": false
+          }
+        ],
+        "no_member_veto": false,
+        "redundancy": "at_risk"
+      },
+      "protection": {
+        "missing": 0,
+        "tolerance_remaining": 1
+      },
+      "shell": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "state": "in_sync",
+      "thermal": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "thermal_disks": [
+        "sdb",
+        "sdc"
+      ]
+    },
+    "reopened_rw": {
+      "bad_rows": 4,
+      "checks": {
+        "boot_metadata": false,
+        "cold_metadata": true,
+        "maintenance_topology": true,
+        "rw_metadata": false,
+        "verify_active_members_complete": true
+      },
+      "dashboard": {
+        "bay": "Sincronizzato",
+        "detail": "Sincronizzato",
+        "grade": "good",
+        "summary": "RAID Regolare"
+      },
+      "fallback_full": false,
+      "proposed": {
+        "integrity": "unverified",
+        "members": [
+          {
+            "clear": false,
+            "ranges": [
+              [
+                32768,
+                34688
+              ]
+            ],
+            "signal": true
+          },
+          {
+            "clear": true,
+            "ranges": [],
+            "signal": false
+          }
+        ],
+        "no_member_veto": false,
+        "redundancy": "at_risk"
+      },
+      "protection": {
+        "missing": 0,
+        "tolerance_remaining": 1
+      },
+      "shell": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "state": "in_sync",
+      "thermal": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "thermal_disks": [
+        "sdb",
+        "sdc"
+      ]
+    },
+    "restored": {
+      "bad_rows": 0,
+      "checks": {
+        "boot_metadata": true,
+        "cold_metadata": true,
+        "maintenance_topology": true,
+        "rw_metadata": true,
+        "verify_active_members_complete": true
+      },
+      "dashboard": {
+        "bay": "Sincronizzato",
+        "detail": "Sincronizzato",
+        "grade": "good",
+        "summary": "RAID Regolare"
+      },
+      "fallback_full": false,
+      "proposed": {
+        "integrity": "unverified",
+        "members": [
+          {
+            "clear": true,
+            "ranges": [],
+            "signal": false
+          },
+          {
+            "clear": true,
+            "ranges": [],
+            "signal": false
+          }
+        ],
+        "no_member_veto": true,
+        "redundancy": "nominal"
+      },
+      "protection": {
+        "missing": 0,
+        "tolerance_remaining": 1
+      },
+      "shell": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "state": "in_sync",
+      "thermal": {
+        "degraded": 0,
+        "state": "healthy",
+        "sync_action": "idle"
+      },
+      "thermal_disks": [
+        "sdb",
+        "sdc"
+      ]
+    }
+  },
+  "schema": "diag-v3-health-1",
+  "sources": {
+    "buildroot/full-system/revival-raid-read-write": "09dae46812ea6f25d0f29dd8506108e27ed34a9812bfb6d8f35f33371598f24c",
+    "buildroot/full-system/revival-storage-health": "56e0b907ef78abe43fe423ff81bdde8f52282ba5fd9435b199b4d094ca255675",
+    "buildroot/full-system/storage-health-native/generate.py": "f22c4005debffede4c2ba99e262c07ad78db9bb02ffaf4d43dec720417c0fa14",
+    "buildroot/full-system/storage-health-native/health.c": "b020a2fdc4065bdabdeefd021b519823db772fc21ce00ca2d6d01d5f742bc7ad",
+    "buildroot/full-system/storage-health-native/test-thermal.py": "db2eba7865ecfa1b9ab7ad9a913cccc9dd7ccc0c840a53209e55368e54c3949a",
+    "buildroot/full-system/storage-layout/storage-layout.c": "c2fa729de44111a53ed417c9b5b926a031172d66cefe5ff6af09750fb9e72cc9",
+    "buildroot/full-system/storage-layout/storage-raid-boot": "2935aff8c3c8801582a48aab73876e25519714a1be39e69df6c108af7517e242",
+    "buildroot/full-system/storage-layout/storage-raid-common.sh": "bb7a9812e3003ae1629deac64abb731278b4f8ce9e64920c60ccbfa24c373f10",
+    "buildroot/full-system/storage-layout/storage-raid-replace": "0da640d980e4a0732bae9222a390ea84f44ef54ddc979a37014a22b635b1a01b",
+    "buildroot/full-system/storage-maintenance/revival-storage-maintenance": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44",
+    "buildroot/full-system/storage-policy/defaults.tsv": "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4",
+    "buildroot/full-system/storage-policy/storage-smart-decode.awk": "45e8ece56e965cfa8a79a473b2f2d943a627b49f92343c754e7a77e7222493f2",
+    "buildroot/full-system/storage-policy/storage-smart-history.awk": "d14684329ffd33e2ad2893741f93b4f855c5f1139b77a44e729bab73130b85fc",
+    "buildroot/full-system/storage-policy/storage-smart.sh": "ee251e3382e44386acc26b2757afba1db06acdc44a2119024721f43e7e70ca2e",
+    "buildroot/full-system/storage-policy/storage-topology.sh": "70437b8831879d7c023b4252a6779f4a5fffd4db6a31c77c5784cbe220eb5cea",
+    "buildroot/full-system/storage-protection/storage-protection.c": "df45eaa01d9f1bbf9f1d7eb4d2677fedb7c21802e401a07e115cdde25edc7f77",
+    "buildroot/full-system/test-storage-health.py": "c0b513deae894094761d2f8992ac4b748ee8e5329556483e72d954b91284a7fd",
+    "ui/phase4/observer.js": "60eda9019d323047ada97473d88b732ba3f911f7108fe612a12b6b6f76b52ec0",
+    "ui/phase4/settings.js": "1bd6823cc540e8fb3695e32a276550937914d8a13e5f08896427ad25998e42a4",
+    "ui/phase4/storage-smart.js": "fd6f379e41ab3c38af1c053fe622e9bfba170168395f9a04feafff5ce3483bef",
+    "ui/phase4/view-storage-recovery.js": "1cf0620d7b9a7344cb779905b7163e17a61393724176841bf173d4e80a39971b"
+  },
+  "synthetic": true,
+  "units": "MD sectors of 512 B, half-open intervals"
+}

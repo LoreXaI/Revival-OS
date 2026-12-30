@@ -1,0 +1,633 @@
+{
+  "block_sha256": "470d1b89fc75293c6793ec18ae42d29a06e47c26fde262729975d35de66bc5b1",
+  "data_sha256": "79991f8a22f6055ffebff01b06dfcd701484f82bc3e98b0a1dff85953837d0c1",
+  "device_bad_blocks_units": "start, count in 512-byte sectors",
+  "examine_equal_on_restart": true,
+  "kernel": "0617104b59e22ef2e085a6d7f631ed4fceb9ba8482be71a6f1a545481d435b52",
+  "media_continuity": true,
+  "member_data_sectors": 130944,
+  "metadata_before_restarts": [
+    {
+      "sdc": {
+        "bad_blocks_present": false,
+        "checksum_correct": true,
+        "events": 39,
+        "feature": "0x0"
+      },
+      "sdd": {
+        "bad_blocks_present": true,
+        "checksum_correct": true,
+        "events": 39,
+        "feature": "0x8"
+      }
+    },
+    {
+      "sdc": {
+        "bad_blocks_present": false,
+        "checksum_correct": true,
+        "events": 65,
+        "feature": "0x0"
+      },
+      "sde": {
+        "bad_blocks_present": false,
+        "checksum_correct": true,
+        "events": 65,
+        "feature": "0x0"
+      }
+    }
+  ],
+  "negatives": [
+    "rotational",
+    "EIO",
+    "stale",
+    "gap",
+    "overlap",
+    "unacked",
+    "feature",
+    "flags",
+    "RR_bad",
+    "RR_clean",
+    "mismatch",
+    "member",
+    "reboot",
+    "changed_disk"
+  ],
+  "platform": "ARM926 Virtio-SCSI guest, trace",
+  "private_sha256": {
+    "console1": "7f3fbd308fdb04530dec46904a342e5361f4cfe2770f54ff69e89ee06f8bc65c",
+    "console2": "b82b2defa7db4daaad490c825fc65f3229238124918927784428e86966b4b95a",
+    "fault0/console": "38df95252d9fb24ecf5aaaae7839a90f32473723679819c86d82d041ad3c5a69",
+    "fault0/end.json": "396c6ec4511f31b16946628a05b8ac4e0e6d5552bede66bf8baf43b9b134e182",
+    "fault0/start.json": "e8a0174c6f5b5dab3efa81b94a4266ca4ce0bdf88ea93151a532e124182f3ca1",
+    "host.log": "1c69b174ecd857ae92555141ab60f5813418713ead1c9c5cddce15cdd73a812d",
+    "media1.json": "d498d5d2e22ec28ef7b7ca8b6123c10af848edd15bc7d76f959550b3cd0049ac",
+    "media2.json": "bdf73326d84e19eb8dcf70cdca4c650459ba28fc1b4f7ffad805d0935bed23ae",
+    "media3.json": "c8e93698168c89d578ec6811f36c8cee863e9f978a25ab33491c0348d2fa2150",
+    "options.json": "a91dca22263faf0a23d8186b2db722811b22c9bbf40c082fdbd5d53b71753b3c",
+    "recipe/read.c": "61b138b6a01d2a6ce33ee8c6804d247a121d251bafa6c87c8b4dba9f23b91f39",
+    "recipe/reboot.sh": "c909a5dbbbd4032b097806b735b3c44f687bac46db21907c59b801ef5e63637d",
+    "recipe/retry.py": "407d7b509d4f67c2d69ef5d62bd38001a81947393ddd6ce2e1827427a00b18ba",
+    "recipe/retry.sh": "aa37f82678905453c84dc86ce242761a0b7784c09e0ca7a5c78db0f0d0f139b9",
+    "trace": "d13e76c9c9587f60d94a2cc7f3d88dcd03a5eff3c17ec0cc2a6394b45bd8b3a5",
+    "trace1": "f129d94f72002ea3fc3e7391c2a869c34481b7d04ca53c522aa9fb629c985215",
+    "trace2": "14fdfc08a0d646e6c8e11a7b38201a92d203ee9509df6adc8ecc293f61404037"
+  },
+  "probe_columns": [
+    "kb",
+    "retry",
+    "rr",
+    "degraded",
+    "recovery_nonzero"
+  ],
+  "probes": [
+    [
+      [
+        4096,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4096,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        4096,
+        0,
+        -1,
+        1,
+        0
+      ],
+      [
+        4096,
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        4096,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        4096,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        4096,
+        0,
+        -1,
+        1,
+        0
+      ],
+      [
+        4096,
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        4096,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        4096,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ]
+  ],
+  "readbacks_4KiB": [
+    5,
+    6,
+    3
+  ],
+  "retained_interval_half_open": [
+    32768,
+    34688
+  ],
+  "schema": "diag-v3/residual-g13-1",
+  "scope": "3 clean shutdowns, 2 fresh QEMU starts on the same four synthetic disks; no power cut",
+  "spare_block_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "states": {
+    "1.baseline": {
+      "devices": {
+        "sdb": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "clean",
+        "degraded": "0",
+        "last_sync_action": "idle",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "idle"
+      },
+      "status": "[UU]"
+    },
+    "1.latent": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sdd": {
+          "bad_blocks": [
+            [
+              32768,
+              128
+            ],
+            [
+              32896,
+              128
+            ],
+            [
+              33024,
+              128
+            ],
+            [
+              33152,
+              128
+            ],
+            [
+              33280,
+              128
+            ],
+            [
+              33408,
+              128
+            ],
+            [
+              33536,
+              128
+            ],
+            [
+              33664,
+              128
+            ],
+            [
+              33792,
+              128
+            ],
+            [
+              33920,
+              128
+            ],
+            [
+              34048,
+              128
+            ],
+            [
+              34176,
+              128
+            ],
+            [
+              34304,
+              128
+            ],
+            [
+              34432,
+              128
+            ],
+            [
+              34560,
+              128
+            ]
+          ],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "in_sync,write_error,want_replacement",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "clean",
+        "degraded": "0",
+        "last_sync_action": "recover",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "idle"
+      },
+      "status": "[UU]"
+    },
+    "1.reassembled": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sdd": {
+          "bad_blocks": [
+            [
+              32768,
+              512
+            ],
+            [
+              33280,
+              512
+            ],
+            [
+              33792,
+              512
+            ],
+            [
+              34304,
+              384
+            ]
+          ],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "readonly",
+        "degraded": "0",
+        "last_sync_action": "idle",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "idle"
+      },
+      "status": "[UU]"
+    },
+    "1.recovering": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sdd": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "spare",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "clean",
+        "degraded": "1",
+        "last_sync_action": "recover",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "recover"
+      },
+      "status": "[_U]"
+    },
+    "2.reboot-ro": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sdd": {
+          "bad_blocks": [
+            [
+              32768,
+              512
+            ],
+            [
+              33280,
+              512
+            ],
+            [
+              33792,
+              512
+            ],
+            [
+              34304,
+              384
+            ]
+          ],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "readonly",
+        "degraded": "0",
+        "last_sync_action": "idle",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "idle"
+      },
+      "status": "[UU]"
+    },
+    "2.reboot-rw": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sdd": {
+          "bad_blocks": [
+            [
+              32768,
+              512
+            ],
+            [
+              33280,
+              512
+            ],
+            [
+              33792,
+              512
+            ],
+            [
+              34304,
+              384
+            ]
+          ],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "clean",
+        "degraded": "0",
+        "last_sync_action": "idle",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "idle"
+      },
+      "status": "[UU]"
+    },
+    "2.restored": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sde": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "clean",
+        "degraded": "0",
+        "last_sync_action": "check",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "idle"
+      },
+      "status": "[UU]"
+    },
+    "2.second-recovery": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sde": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "spare",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "clean",
+        "degraded": "1",
+        "last_sync_action": "recover",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "recover"
+      },
+      "status": "[_U]"
+    },
+    "3.reboot-ro": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sde": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "readonly",
+        "degraded": "0",
+        "last_sync_action": "idle",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "idle"
+      },
+      "status": "[UU]"
+    },
+    "3.reboot-rw": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sde": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "clean",
+        "degraded": "0",
+        "last_sync_action": "idle",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "idle"
+      },
+      "status": "[UU]"
+    },
+    "3.verified": {
+      "devices": {
+        "sdc": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "1",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        },
+        "sde": {
+          "bad_blocks": [],
+          "errors": "0",
+          "offset": "0",
+          "slot": "0",
+          "state": "in_sync",
+          "unacknowledged_bad_blocks": []
+        }
+      },
+      "md": {
+        "array_state": "clean",
+        "degraded": "0",
+        "last_sync_action": "check",
+        "metadata_version": "1.0",
+        "mismatch_cnt": "0",
+        "sync_action": "idle"
+      },
+      "status": "[UU]"
+    }
+  }
+}

@@ -1,0 +1,3587 @@
+{
+  "cases": {
+    "alias": {
+      "break_even_ns": 1000,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 1000,
+      "options": {
+        "extent": 4096,
+        "gap": 4096
+      },
+      "rr": {
+        "MiB_s": 65.7616,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 4014502809,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 4013366445
+        },
+        "jumps": [
+          65,
+          0
+        ],
+        "last_useful_done_ns": 4013366445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          65,
+          0
+        ],
+        "stall_ns": 1614502041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 4013366445
+        },
+        "tail_ns": [
+          12740000,
+          22740000,
+          22740000,
+          22740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": -1000,
+      "single": {
+        "MiB_s": 65.7616,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 4014501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 4013365445
+        },
+        "jumps": [
+          65,
+          0
+        ],
+        "last_useful_done_ns": 4013365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          65,
+          0
+        ],
+        "stall_ns": 1614501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 4013365445
+        },
+        "tail_ns": [
+          12740000,
+          22740000,
+          22740000,
+          22740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "base": {
+      "break_even_ns": 27446326,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 27446326,
+      "options": {},
+      "rr": {
+        "MiB_s": 109.2833,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 976208206,
+          "ppm_of_delivery": 404103,
+          "ppm_of_union": 420092,
+          "union_ns": 2323791794
+        },
+        "drain_ns": 0,
+        "end_ns": 2415739929,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 1659258667,
+          "ppm_of_delivery": 686853,
+          "ppm_of_union": 700814,
+          "union_ns": 2367615430
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2367615430,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 79872,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 15739161,
+        "tags": {
+          "both_ns": 1659258667,
+          "ppm_of_delivery": 686853,
+          "ppm_of_union": 700814,
+          "union_ns": 2367615430
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 948761880,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost0": {
+      "break_even_ns": 18859135,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 18859135,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 0
+      },
+      "rr": {
+        "MiB_s": 109.2833,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 967621015,
+          "ppm_of_delivery": 400548,
+          "ppm_of_union": 414864,
+          "union_ns": 2332378985
+        },
+        "drain_ns": 0,
+        "end_ns": 2415739929,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 1047390892,
+          "ppm_of_delivery": 433569,
+          "ppm_of_union": 444258,
+          "union_ns": 2357615430
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2357615430,
+        "max_prefix_delay_ns": 48863652,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 79232,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 15739161,
+        "tags": {
+          "both_ns": 1047390892,
+          "ppm_of_delivery": 433569,
+          "ppm_of_union": 444258,
+          "union_ns": 2357615430
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 948761880,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost15": {
+      "break_even_ns": 39378820,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 39378820,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 15
+      },
+      "rr": {
+        "MiB_s": 109.2833,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 988140700,
+          "ppm_of_delivery": 409042,
+          "ppm_of_union": 427422,
+          "union_ns": 2311859300
+        },
+        "drain_ns": 0,
+        "end_ns": 2415739929,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 1978104260,
+          "ppm_of_delivery": 818839,
+          "ppm_of_union": 833565,
+          "union_ns": 2373064542
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2373064542,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 81024,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 15739161,
+        "tags": {
+          "both_ns": 1978104260,
+          "ppm_of_delivery": 818839,
+          "ppm_of_union": 833565,
+          "union_ns": 2373064542
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 948761880,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost2": {
+      "break_even_ns": 19686326,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 19686326,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 2
+      },
+      "rr": {
+        "MiB_s": 109.2833,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 968448206,
+          "ppm_of_delivery": 400890,
+          "ppm_of_union": 415366,
+          "union_ns": 2331551794
+        },
+        "drain_ns": 0,
+        "end_ns": 2415739929,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 1156307789,
+          "ppm_of_delivery": 478655,
+          "ppm_of_union": 490040,
+          "union_ns": 2359615430
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2359615430,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 79360,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 15739161,
+        "tags": {
+          "both_ns": 1156307789,
+          "ppm_of_delivery": 478655,
+          "ppm_of_union": 490040,
+          "union_ns": 2359615430
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 948761880,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost20": {
+      "break_even_ns": 125636956,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 125636956,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 20
+      },
+      "rr": {
+        "MiB_s": 109.2833,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1074398836,
+          "ppm_of_delivery": 444749,
+          "ppm_of_union": 482745,
+          "union_ns": 2225601164
+        },
+        "drain_ns": 0,
+        "end_ns": 2415739929,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 2277151884,
+          "ppm_of_delivery": 942631,
+          "ppm_of_union": 957746,
+          "union_ns": 2377615430
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2377615430,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 87296,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 15739161,
+        "tags": {
+          "both_ns": 2277151884,
+          "ppm_of_delivery": 942631,
+          "ppm_of_union": 957746,
+          "union_ns": 2377615430
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 948761880,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost25": {
+      "break_even_ns": 721973170,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 721973170,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 25
+      },
+      "rr": {
+        "MiB_s": 104.7957,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1567288522,
+          "ppm_of_delivery": 622140,
+          "ppm_of_union": 904529,
+          "union_ns": 1732711478
+        },
+        "drain_ns": 0,
+        "end_ns": 2519186457,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 2480616405,
+          "ppm_of_delivery": 984689,
+          "ppm_of_union": 998865,
+          "union_ns": 2483433307
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2483433307,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 127232,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 119185689,
+        "tags": {
+          "both_ns": 2480616405,
+          "ppm_of_delivery": 984689,
+          "ppm_of_union": 998865,
+          "union_ns": 2483433307
+        },
+        "tail_ns": [
+          9090912,
+          12323616,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 845315352,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost30": {
+      "break_even_ns": 881973170,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 881973170,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 30
+      },
+      "rr": {
+        "MiB_s": 98.5374,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1567288522,
+          "ppm_of_delivery": 584986,
+          "ppm_of_union": 904529,
+          "union_ns": 1732711478
+        },
+        "drain_ns": 0,
+        "end_ns": 2679186457,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 2640616405,
+          "ppm_of_delivery": 985603,
+          "ppm_of_union": 998934,
+          "union_ns": 2643433307
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2643433307,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 127232,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 279185689,
+        "tags": {
+          "both_ns": 2640616405,
+          "ppm_of_delivery": 985603,
+          "ppm_of_union": 998934,
+          "union_ns": 2643433307
+        },
+        "tail_ns": [
+          9090912,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 685315352,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost40": {
+      "break_even_ns": 1201973170,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 1201973170,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 40
+      },
+      "rr": {
+        "MiB_s": 88.0239,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1567288522,
+          "ppm_of_delivery": 522571,
+          "ppm_of_union": 904529,
+          "union_ns": 1732711478
+        },
+        "drain_ns": 0,
+        "end_ns": 2999186457,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 2960616405,
+          "ppm_of_delivery": 987139,
+          "ppm_of_union": 999049,
+          "union_ns": 2963433307
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2963433307,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 127232,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 599185689,
+        "tags": {
+          "both_ns": 2960616405,
+          "ppm_of_delivery": 987139,
+          "ppm_of_union": 999049,
+          "union_ns": 2963433307
+        },
+        "tail_ns": [
+          9090912,
+          16376352,
+          16577703,
+          16577703
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 365315352,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost5": {
+      "break_even_ns": 22566326,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 22566326,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 5
+      },
+      "rr": {
+        "MiB_s": 109.2833,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 971328206,
+          "ppm_of_delivery": 402083,
+          "ppm_of_union": 417116,
+          "union_ns": 2328671794
+        },
+        "drain_ns": 0,
+        "end_ns": 2415739929,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 1345254883,
+          "ppm_of_delivery": 556870,
+          "ppm_of_union": 569338,
+          "union_ns": 2362837266
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2362837266,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 79616,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 15739161,
+        "tags": {
+          "both_ns": 1345254883,
+          "ppm_of_delivery": 556870,
+          "ppm_of_union": 569338,
+          "union_ns": 2362837266
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 948761880,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost50": {
+      "break_even_ns": 1521973170,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 1521973170,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 50
+      },
+      "rr": {
+        "MiB_s": 79.5376,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1567288522,
+          "ppm_of_delivery": 472190,
+          "ppm_of_union": 904529,
+          "union_ns": 1732711478
+        },
+        "drain_ns": 0,
+        "end_ns": 3319186457,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 3280616405,
+          "ppm_of_delivery": 988379,
+          "ppm_of_union": 999142,
+          "union_ns": 3283433307
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 3283433307,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 127232,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 919185689,
+        "tags": {
+          "both_ns": 3280616405,
+          "ppm_of_delivery": 988379,
+          "ppm_of_union": 999142,
+          "union_ns": 3283433307
+        },
+        "tail_ns": [
+          9090912,
+          26376352,
+          26577703,
+          26577703
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 45315352,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost52": {
+      "break_even_ns": 1585973170,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 1585973170,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 52
+      },
+      "rr": {
+        "MiB_s": 78.0329,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1567288522,
+          "ppm_of_delivery": 463258,
+          "ppm_of_union": 904529,
+          "union_ns": 1732711478
+        },
+        "drain_ns": 0,
+        "end_ns": 3383186457,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 3344616405,
+          "ppm_of_delivery": 988599,
+          "ppm_of_union": 999158,
+          "union_ns": 3347433307
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 3347433307,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 127232,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 983185689,
+        "tags": {
+          "both_ns": 3344616405,
+          "ppm_of_delivery": 988599,
+          "ppm_of_union": 999158,
+          "union_ns": 3347433307
+        },
+        "tail_ns": [
+          9090912,
+          28376352,
+          28577703,
+          28577703
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": -18684648,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "cost60": {
+      "break_even_ns": 1841973170,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 1841973170,
+      "options": {
+        "rotation_ms": 0,
+        "seek_ms": 60
+      },
+      "rr": {
+        "MiB_s": 72.5437,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1567288522,
+          "ppm_of_delivery": 430670,
+          "ppm_of_union": 904529,
+          "union_ns": 1732711478
+        },
+        "drain_ns": 0,
+        "end_ns": 3639186457,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 3600616405,
+          "ppm_of_delivery": 989401,
+          "ppm_of_union": 999218,
+          "union_ns": 3603433307
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 3603433307,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 127232,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 1239185689,
+        "tags": {
+          "both_ns": 3600616405,
+          "ppm_of_delivery": 989401,
+          "ppm_of_union": 999218,
+          "union_ns": 3603433307
+        },
+        "tail_ns": [
+          9090912,
+          36376352,
+          36577703,
+          36577703
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": -274684648,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "four": {
+      "break_even_ns": -16863999,
+      "delta_data_ns": 0,
+      "delta_outside_ns": -16863999,
+      "options": {
+        "window": 4096
+      },
+      "rr": {
+        "MiB_s": 109.2833,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 931897881,
+          "ppm_of_delivery": 385760,
+          "ppm_of_union": 393520,
+          "union_ns": 2368102119
+        },
+        "drain_ns": 0,
+        "end_ns": 2415739929,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 1624243126,
+          "ppm_of_delivery": 672358,
+          "ppm_of_union": 675647,
+          "union_ns": 2403979078
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2403979078,
+        "max_prefix_delay_ns": 47123958,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 76416,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 15739161,
+        "tags": {
+          "both_ns": 1624243126,
+          "ppm_of_delivery": 672358,
+          "ppm_of_union": 675647,
+          "union_ns": 2403979078
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 948761880,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "fragmented": {
+      "break_even_ns": -1342588088,
+      "delta_data_ns": 0,
+      "delta_outside_ns": -1342588088,
+      "options": {
+        "extent": 1024,
+        "gap": 3072
+      },
+      "rr": {
+        "MiB_s": 87.9439,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1650000000,
+          "ppm_of_delivery": 549649,
+          "ppm_of_union": 1000000,
+          "union_ns": 1650000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3001913721,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 2991686445,
+          "ppm_of_delivery": 996593,
+          "ppm_of_union": 999782,
+          "union_ns": 2992337487
+        },
+        "jumps": [
+          131,
+          131
+        ],
+        "last_useful_done_ns": 2992337487,
+        "max_prefix_delay_ns": 10496458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 118272,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          131,
+          131
+        ],
+        "stall_ns": 601912953,
+        "tags": {
+          "both_ns": 2991686445,
+          "ppm_of_delivery": 996593,
+          "ppm_of_union": 999782,
+          "union_ns": 2992337487
+        },
+        "tail_ns": [
+          9090912,
+          13649088,
+          13649088,
+          13649088
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 2992588088,
+      "single": {
+        "MiB_s": 44.0404,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 5994501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 5993365445
+        },
+        "jumps": [
+          263,
+          0
+        ],
+        "last_useful_done_ns": 5993365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          263,
+          0
+        ],
+        "stall_ns": 3594501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 5993365445
+        },
+        "tail_ns": [
+          22740000,
+          22740000,
+          22740000,
+          22740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "half": {
+      "break_even_ns": 334550590,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 334550590,
+      "options": {
+        "window": 512
+      },
+      "rr": {
+        "MiB_s": 71.4598,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 4668165,
+          "ppm_of_delivery": 1263,
+          "ppm_of_union": 1416,
+          "union_ns": 3295331835
+        },
+        "drain_ns": 0,
+        "end_ns": 3694384234,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 310537500,
+          "ppm_of_delivery": 84056,
+          "ppm_of_union": 84082,
+          "union_ns": 3693247870
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 3693247870,
+        "max_prefix_delay_ns": 2533958,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 256,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 1294383466,
+        "tags": {
+          "both_ns": 310537500,
+          "ppm_of_delivery": 84056,
+          "ppm_of_union": 84082,
+          "union_ns": 3693247870
+        },
+        "tail_ns": [
+          12740000,
+          17968945,
+          17968945,
+          17968945
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": -329882425,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "jump": {
+      "break_even_ns": 17446326,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 17446326,
+      "options": {
+        "seek_after": 134144,
+        "seek_jump": 65536
+      },
+      "rr": {
+        "MiB_s": 109.2833,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 976208206,
+          "ppm_of_delivery": 404103,
+          "ppm_of_union": 420092,
+          "union_ns": 2323791794
+        },
+        "drain_ns": 0,
+        "end_ns": 2415739929,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 1668871477,
+          "ppm_of_delivery": 690832,
+          "ppm_of_union": 704874,
+          "union_ns": 2367615430
+        },
+        "jumps": [
+          33,
+          32
+        ],
+        "last_useful_done_ns": 2367615430,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 80640,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          33,
+          32
+        ],
+        "stall_ns": 15739161,
+        "tags": {
+          "both_ns": 1668871477,
+          "ppm_of_delivery": 690832,
+          "ppm_of_union": 704874,
+          "union_ns": 2367615430
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 958761880,
+      "single": {
+        "MiB_s": 78.2338,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3374501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3373365445
+        },
+        "jumps": [
+          1,
+          0
+        ],
+        "last_useful_done_ns": 3373365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          1,
+          0
+        ],
+        "stall_ns": 974501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3373365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          22740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "one": {
+      "break_even_ns": -2167670,
+      "delta_data_ns": 0,
+      "delta_outside_ns": -2167670,
+      "options": {
+        "window": 1024
+      },
+      "rr": {
+        "MiB_s": 80.4796,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 81999905,
+          "ppm_of_delivery": 24997,
+          "ppm_of_union": 25481,
+          "union_ns": 3218000095
+        },
+        "drain_ns": 0,
+        "end_ns": 3280334234,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 724587500,
+          "ppm_of_delivery": 220888,
+          "ppm_of_union": 220964,
+          "union_ns": 3279197870
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 3279197870,
+        "max_prefix_delay_ns": 8903958,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 768,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 880333466,
+        "tags": {
+          "both_ns": 724587500,
+          "ppm_of_delivery": 220888,
+          "ppm_of_union": 220964,
+          "union_ns": 3279197870
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 84167575,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "pause_second": {
+      "break_even_ns": 230927165,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 230927165,
+      "options": {
+        "outage_ms": 250
+      },
+      "rr": {
+        "MiB_s": 100.8114,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 976677180,
+          "ppm_of_delivery": 372955,
+          "ppm_of_union": 420379,
+          "union_ns": 2323322820
+        },
+        "drain_ns": 0,
+        "end_ns": 2618751794,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 1703129947,
+          "ppm_of_delivery": 650359,
+          "ppm_of_union": 662534,
+          "union_ns": 2570627295
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2570627295,
+        "max_prefix_delay_ns": 262732712,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 83840,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 218751026,
+        "tags": {
+          "both_ns": 1703129947,
+          "ppm_of_delivery": 650359,
+          "ppm_of_union": 662534,
+          "union_ns": 2570627295
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          201155513
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 745750015,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "probe": {
+      "break_even_ns": -82186701,
+      "delta_data_ns": 0,
+      "delta_outside_ns": -82186701,
+      "options": {
+        "background": "probe"
+      },
+      "rr": {
+        "MiB_s": 108.7665,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1176357607,
+          "ppm_of_delivery": 484652,
+          "ppm_of_union": 553933,
+          "union_ns": 2123642393
+        },
+        "drain_ns": 0,
+        "end_ns": 2427218765,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 1876006287,
+          "ppm_of_delivery": 772903,
+          "ppm_of_union": 788538,
+          "union_ns": 2379094266
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 2379094266,
+        "max_prefix_delay_ns": 68032380,
+        "probe_max_ns": 70790094,
+        "ready_out_of_order_KiB": 104960,
+        "rival_n": 16,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          56,
+          32
+        ],
+        "stall_ns": 27217997,
+        "tags": {
+          "both_ns": 1759843702,
+          "ppm_of_delivery": 725045,
+          "ppm_of_union": 752997,
+          "union_ns": 2337118555
+        },
+        "tail_ns": [
+          9090912,
+          9090912,
+          12740000,
+          17402445
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 1258544308,
+      "single": {
+        "MiB_s": 71.627,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3685763073,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3684626709
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3684626709,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": 132001393,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 16,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          32,
+          0
+        ],
+        "stall_ns": 1285762305,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3523452565
+        },
+        "tail_ns": [
+          12740000,
+          32818829,
+          32818829,
+          32818829
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "probe_one": {
+      "break_even_ns": -323428934,
+      "delta_data_ns": 0,
+      "delta_outside_ns": -323428934,
+      "options": {
+        "background": "probe",
+        "window": 1024
+      },
+      "rr": {
+        "MiB_s": 80.4796,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 81999905,
+          "ppm_of_delivery": 24997,
+          "ppm_of_union": 25481,
+          "union_ns": 3218000095
+        },
+        "drain_ns": 0,
+        "end_ns": 3280334234,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 724587500,
+          "ppm_of_delivery": 220888,
+          "ppm_of_union": 220964,
+          "union_ns": 3279197870
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 3279197870,
+        "max_prefix_delay_ns": 8903958,
+        "probe_max_ns": 11177395,
+        "ready_out_of_order_KiB": 768,
+        "rival_n": 16,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          48,
+          32
+        ],
+        "stall_ns": 880333466,
+        "tags": {
+          "both_ns": 724587500,
+          "ppm_of_delivery": 220888,
+          "ppm_of_union": 220964,
+          "union_ns": 3279197870
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 405428839,
+      "single": {
+        "MiB_s": 71.627,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3685763073,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3684626709
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3684626709,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": 22711235,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 16,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          32,
+          0
+        ],
+        "stall_ns": 1285762305,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3523452565
+        },
+        "tail_ns": [
+          12740000,
+          32818829,
+          32818829,
+          32818829
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "reader": {
+      "break_even_ns": 50001000,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 50001000,
+      "options": {
+        "reader": 30
+      },
+      "rr": {
+        "MiB_s": 29.9945,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 50000000,
+          "ppm_of_delivery": 5680,
+          "ppm_of_union": 15384,
+          "union_ns": 3250000000
+        },
+        "drain_ns": 0,
+        "end_ns": 8801599649,
+        "first_ns": 34932281,
+        "issue": {
+          "both_ns": 52105394,
+          "ppm_of_delivery": 5919,
+          "ppm_of_union": 13143,
+          "union_ns": 3964233020
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 8532365239,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 3968,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 1598945,
+        "tags": {
+          "both_ns": 52105394,
+          "ppm_of_delivery": 5919,
+          "ppm_of_union": 13143,
+          "union_ns": 3964233020
+        },
+        "tail_ns": [
+          33333336,
+          33333336,
+          33333336,
+          33333336
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": -1000,
+      "single": {
+        "MiB_s": 29.9946,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 8801598649,
+        "first_ns": 34931281,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3374304450
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 8532363239,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 1597945,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3374304450
+        },
+        "tail_ns": [
+          33333336,
+          33333336,
+          33333336,
+          33333336
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "skip": {
+      "break_even_ns": 1521973170,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 1521973170,
+      "options": {
+        "cache": 4096
+      },
+      "rr": {
+        "MiB_s": 79.5376,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1567288522,
+          "ppm_of_delivery": 472190,
+          "ppm_of_union": 904529,
+          "union_ns": 1732711478
+        },
+        "drain_ns": 0,
+        "end_ns": 3319186457,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 3280616405,
+          "ppm_of_delivery": 988379,
+          "ppm_of_union": 999142,
+          "union_ns": 3283433307
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 3283433307,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 127232,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 919185689,
+        "tags": {
+          "both_ns": 3280616405,
+          "ppm_of_delivery": 988379,
+          "ppm_of_union": 999142,
+          "union_ns": 3283433307
+        },
+        "tail_ns": [
+          9090912,
+          26376352,
+          26577703,
+          26577703
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 45315352,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "slow_first": {
+      "break_even_ns": -1340195352,
+      "delta_data_ns": -1650000000,
+      "delta_outside_ns": 309804648,
+      "options": {
+        "rates": [
+          40,
+          80
+        ]
+      },
+      "rr": {
+        "MiB_s": 71.5605,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1635120000,
+          "ppm_of_delivery": 443219,
+          "ppm_of_union": 493266,
+          "union_ns": 3314880000
+        },
+        "drain_ns": 0,
+        "end_ns": 3689186457,
+        "first_ns": 26382809,
+        "issue": {
+          "both_ns": 2002063727,
+          "ppm_of_delivery": 542684,
+          "ppm_of_union": 548257,
+          "union_ns": 3651686445
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 3651686445,
+        "max_prefix_delay_ns": 99367500,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 135168,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 1289185689,
+        "tags": {
+          "both_ns": 2002063727,
+          "ppm_of_delivery": 542684,
+          "ppm_of_union": 548257,
+          "union_ns": 3651686445
+        },
+        "tail_ns": [
+          9090912,
+          25240000,
+          25240000,
+          25240000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": 2975315352,
+      "single": {
+        "MiB_s": 39.6129,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 6600000000
+        },
+        "drain_ns": 0,
+        "end_ns": 6664501809,
+        "first_ns": 26381809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 6663365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 6663365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 4264501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 6663365445
+        },
+        "tail_ns": [
+          25240000,
+          25240000,
+          25240000,
+          25240000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "slow_second": {
+      "break_even_ns": 1913681000,
+      "delta_data_ns": 1650000000,
+      "delta_outside_ns": 263681000,
+      "options": {
+        "rates": [
+          80,
+          40
+        ]
+      },
+      "rr": {
+        "MiB_s": 72.2729,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1625360000,
+          "ppm_of_delivery": 444959,
+          "ppm_of_union": 488883,
+          "union_ns": 3324640000
+        },
+        "drain_ns": 0,
+        "end_ns": 3652822809,
+        "first_ns": 14413851,
+        "issue": {
+          "both_ns": 2001879795,
+          "ppm_of_delivery": 548036,
+          "ppm_of_union": 548206,
+          "union_ns": 3651686445
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 3651686445,
+        "max_prefix_delay_ns": 97953551,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 132224,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 1252822041,
+        "tags": {
+          "both_ns": 2001879795,
+          "ppm_of_delivery": 548036,
+          "ppm_of_union": 548206,
+          "union_ns": 3651686445
+        },
+        "tail_ns": [
+          9090912,
+          25240000,
+          25240000,
+          25240000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": -288321000,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "small": {
+      "break_even_ns": 642112000,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 642112000,
+      "options": {
+        "window": 128
+      },
+      "rr": {
+        "MiB_s": 65.7026,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 4018108204,
+        "first_ns": 13927924,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 4016971840
+        },
+        "jumps": [
+          32,
+          32
+        ],
+        "last_useful_done_ns": 4016971840,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          32,
+          32
+        ],
+        "stall_ns": 1618107436,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 4016971840
+        },
+        "tail_ns": [
+          12791560,
+          22791560,
+          22791560,
+          22791560
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": -642112000,
+      "single": {
+        "MiB_s": 78.1991,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3375996204,
+        "first_ns": 13919924,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3374859840
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3374859840,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 975995436,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3374859840
+        },
+        "tail_ns": [
+          12783560,
+          12783560,
+          12783560,
+          12783560
+        ],
+        "waste_KiB": 0
+      }
+    },
+    "stop1": {
+      "break_even_ns": 1000,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 1000,
+      "options": {
+        "stop": 1024
+      },
+      "rr": {
+        "MiB_s": 72.0315,
+        "commands": [
+          39,
+          32
+        ],
+        "cpu_us_MiB": 4457,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 12500000
+        },
+        "drain_ns": 58231136,
+        "end_ns": 13882809,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 12746445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 12746445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          9984,
+          8192
+        ],
+        "seek": [
+          1,
+          0
+        ],
+        "stall_ns": 4791897,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 12746445
+        },
+        "tail_ns": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "waste_KiB": 8064
+      },
+      "saved_ns": -1000,
+      "single": {
+        "MiB_s": 72.0367,
+        "commands": [
+          71,
+          0
+        ],
+        "cpu_us_MiB": 4386,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 12500000
+        },
+        "drain_ns": 99191136,
+        "end_ns": 13881809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 12745445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 12745445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          18176,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 4790897,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 12745445
+        },
+        "tail_ns": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "waste_KiB": 8064
+      }
+    },
+    "stop16": {
+      "break_even_ns": 54139135,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 54139135,
+      "options": {
+        "stop": 16384
+      },
+      "rr": {
+        "MiB_s": 99.2594,
+        "commands": [
+          96,
+          95
+        ],
+        "cpu_us_MiB": 4076,
+        "data": {
+          "both_ns": 97927191,
+          "ppm_of_delivery": 607512,
+          "ppm_of_union": 959385,
+          "union_ns": 102072809
+        },
+        "drain_ns": 23010297,
+        "end_ns": 161193753,
+        "first_ns": 13882809,
+        "issue": {
+          "both_ns": 111642474,
+          "ppm_of_delivery": 692598,
+          "ppm_of_union": 987381,
+          "union_ns": 113069254
+        },
+        "jumps": [
+          1,
+          1
+        ],
+        "last_useful_done_ns": 113069254,
+        "max_prefix_delay_ns": 48716458,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 7936,
+        "rival_n": 0,
+        "sectors": [
+          24576,
+          24320
+        ],
+        "seek": [
+          2,
+          2
+        ],
+        "stall_ns": 15739161,
+        "tags": {
+          "both_ns": 111642474,
+          "ppm_of_delivery": 692598,
+          "ppm_of_union": 987381,
+          "union_ns": 113069254
+        },
+        "tail_ns": [
+          9090912,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 8064
+      },
+      "saved_ns": 43788056,
+      "single": {
+        "MiB_s": 78.0557,
+        "commands": [
+          191,
+          0
+        ],
+        "cpu_us_MiB": 4064,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 200000000
+        },
+        "drain_ns": 99191136,
+        "end_ns": 204981809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 203845445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 203845445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          48896,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 59527217,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 203845445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 8064
+      }
+    },
+    "stop16_cmd64": {
+      "break_even_ns": 50867317,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 50867317,
+      "options": {
+        "request": 64,
+        "stop": 16384
+      },
+      "rr": {
+        "MiB_s": 99.0187,
+        "commands": [
+          192,
+          191
+        ],
+        "cpu_us_MiB": 4154,
+        "data": {
+          "both_ns": 97535373,
+          "ppm_of_delivery": 603614,
+          "ppm_of_union": 951893,
+          "union_ns": 102464627
+        },
+        "drain_ns": 24751547,
+        "end_ns": 161585571,
+        "first_ns": 13554627,
+        "issue": {
+          "both_ns": 113872067,
+          "ppm_of_delivery": 704716,
+          "ppm_of_union": 995201,
+          "union_ns": 114421072
+        },
+        "jumps": [
+          1,
+          1
+        ],
+        "last_useful_done_ns": 114421072,
+        "max_prefix_delay_ns": 50783229,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 8064,
+        "rival_n": 0,
+        "sectors": [
+          24576,
+          24448
+        ],
+        "seek": [
+          2,
+          2
+        ],
+        "stall_ns": 16130979,
+        "tags": {
+          "both_ns": 113872067,
+          "ppm_of_delivery": 704716,
+          "ppm_of_union": 995201,
+          "union_ns": 114421072
+        },
+        "tail_ns": [
+          9090912,
+          12980000,
+          12980000,
+          12980000
+        ],
+        "waste_KiB": 8128
+      },
+      "saved_ns": 46668056,
+      "single": {
+        "MiB_s": 76.8294,
+        "commands": [
+          383,
+          0
+        ],
+        "cpu_us_MiB": 4130,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 200000000
+        },
+        "drain_ns": 102460568,
+        "end_ns": 208253627,
+        "first_ns": 13553627,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 207685445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 207685445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          49024,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 62799035,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 207685445
+        },
+        "tail_ns": [
+          12980000,
+          12980000,
+          12980000,
+          12980000
+        ],
+        "waste_KiB": 8128
+      }
+    },
+    "tiny": {
+      "break_even_ns": 10519457364,
+      "delta_data_ns": 0,
+      "delta_outside_ns": 10519457364,
+      "options": {
+        "region": 128
+      },
+      "rr": {
+        "MiB_s": 21.5793,
+        "commands": [
+          1056,
+          1056
+        ],
+        "cpu_us_MiB": 4051,
+        "data": {
+          "both_ns": 1650000000,
+          "ppm_of_delivery": 134870,
+          "ppm_of_union": 1000000,
+          "union_ns": 1650000000
+        },
+        "drain_ns": 0,
+        "end_ns": 12233959173,
+        "first_ns": 38649173,
+        "issue": {
+          "both_ns": 12231686445,
+          "ppm_of_delivery": 999814,
+          "ppm_of_union": 999946,
+          "union_ns": 12232337487
+        },
+        "jumps": [
+          1055,
+          1055
+        ],
+        "last_useful_done_ns": 12232337487,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          270336,
+          270336
+        ],
+        "seek": [
+          1055,
+          1055
+        ],
+        "stall_ns": 9833958405,
+        "tags": {
+          "both_ns": 12231686445,
+          "ppm_of_delivery": 999814,
+          "ppm_of_union": 999946,
+          "union_ns": 12232337487
+        },
+        "tail_ns": [
+          46370000,
+          46370000,
+          46370000,
+          46370000
+        ],
+        "waste_KiB": 0
+      },
+      "saved_ns": -8869457364,
+      "single": {
+        "MiB_s": 78.4663,
+        "commands": [
+          2112,
+          0
+        ],
+        "cpu_us_MiB": 4043,
+        "data": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3300000000
+        },
+        "drain_ns": 0,
+        "end_ns": 3364501809,
+        "first_ns": 13881809,
+        "issue": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "jumps": [
+          0,
+          0
+        ],
+        "last_useful_done_ns": 3363365445,
+        "max_prefix_delay_ns": 0,
+        "probe_max_ns": null,
+        "ready_out_of_order_KiB": 0,
+        "rival_n": 0,
+        "sectors": [
+          540672,
+          0
+        ],
+        "seek": [
+          0,
+          0
+        ],
+        "stall_ns": 964501041,
+        "tags": {
+          "both_ns": 0,
+          "ppm_of_delivery": 0,
+          "ppm_of_union": 0,
+          "union_ns": 3363365445
+        },
+        "tail_ns": [
+          12740000,
+          12740000,
+          12740000,
+          12740000
+        ],
+        "waste_KiB": 0
+      }
+    }
+  },
+  "defaults": {
+    "background": "",
+    "blocked": false,
+    "bus": 192,
+    "cache": 0,
+    "cpu_us_MiB": 4000,
+    "demand": 32768,
+    "dma_after": false,
+    "extent": 0,
+    "extra_cpu_us": 1,
+    "gap": 0,
+    "grow": false,
+    "memory": 32768,
+    "network": 111,
+    "origin": 0,
+    "outage_ms": 0,
+    "pause_ms": 0,
+    "policy": "region",
+    "pressure_after": 0,
+    "pressure_to": 256,
+    "priority": false,
+    "publication": 256,
+    "publication_us": 0,
+    "qd": 4,
+    "rates": [
+      80,
+      80
+    ],
+    "reader": 110,
+    "region": 4096,
+    "request": 128,
+    "rotation_ms": 4,
+    "seek_after": 0,
+    "seek_jump": 0,
+    "seek_ms": 6,
+    "setup_us": 30,
+    "size": 270336,
+    "stop": 0,
+    "warm": false,
+    "window": 8192,
+    "zone_pct": 100
+  },
+  "fit_allowed": false,
+  "schema": "diag-v3-hdd-1",
+  "sources": {
+    "core/lab.py": "d06cad41bf6934e6cec64ee1cd0c52b79d6070876357816c7616429f40a62bc8",
+    "diagv3/hdd/__init__.py": "9c1ed4d4ef10f76d02cc199ece8f5379702548a318a4541e2c1ece3ea95d375f",
+    "profiles/costs.json": "1dd4a77a0fe3a12afa0e263f1f1e03d9096efed6abbe622da8593e8d64e9215c",
+    "raid1read/md/RR-LBA.patch": "a739f33542e5c62194d48df776120ed30c1e446a128287f685a10e468bb01d1b",
+    "raid1read/mech/model.py": "f7dcd25e5f8d192e90e3240fc4a63111258189ac9e23f139353879e4099f104c"
+  },
+  "synthetic": true,
+  "units": "KiB, MiB/s, 512 B sectors, ns unless suffixed"
+}
