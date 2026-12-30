@@ -6,13 +6,15 @@ sim,kernel,out=map(Path,sys.argv[1:4])
 case=sys.argv[4]
 base=sim/'tools/kirkwood-sim/asym01/convergence/nfs'
 make=runpy.run_path(str(base/'prepare.py'))
-orders={'pair':'0 20 23 23 20 0','short':'20 23','mixed':'23','errors':'23','extra':'23','drain':'23'}
+orders={'pair':'0 20 23 23 20 0','short':'20 23','mixed':'23','errors':'23','extra':'23','drain':'23','refill':'20 23','retry':'23'}
 make['setup'](out,kernel,'mixed','guest1' if case=='short' else 'guest12345678901234567')
 f=out/'services.sh'
 s=f.read_text()
 a=s.index('rx=/sys/module')
 b=s.index('\nrestore_n\n',a)
 fixture=(here/'fixture.in').read_text()
+if case in ('refill','retry'):
+    fixture=fixture.replace('if test -r /proc/rxcopy; then echo 8 >/proc/sys/kernel/printk; fi','echo 8 >/proc/sys/kernel/printk')
 if case in ('errors','extra','drain'):
     fixture=fixture[:fixture.index('for spec in')]+(here/(case+'.in')).read_text()
 f.write_text(s[:a]+fixture.replace('@ORDER@',orders[case]).replace('@PROFILE@',case)+s[b:])

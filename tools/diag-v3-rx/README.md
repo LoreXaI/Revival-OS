@@ -52,3 +52,26 @@ I prototipi sotto ext4 e dma non sono inclusi nella composizione. Eseguire i
 riduttori indipendenti dai rispettivi percorsi. Conservare il rigetto delle
 vecchie modalità 24 e 25 nel controllore. Il protocollo di B usa il riduttore
 [exposure.py](exposure.py) solo su finestre complete e validate dal custode.
+
+## Perdita della risposta e reintegro parziale
+
+Solo guest, dopo la replica precedente. Scegliere una directory temporanea
+privata nuova F con quota e memoria sufficienti, anche separata da J.
+Le due compilazioni verificano che la zImage resti identica. Solo i moduli
+della fixture ricevono i punti di interruzione, mai le copie per il NAS.
+
+```bash
+bash guest/refill.sh "$F/refill"
+RX_KERNEL="$F/refill" bash guest/run.sh "$P/refill2" refill
+bash guest/retry.sh "$F/retry"
+RX_KERNEL="$F/retry" bash guest/run.sh "$P/retry" retry
+python3 -B guest/faults.py "$P"
+```
+
+Il primo guest limita una chiamata bulk dopo 64 cessioni, restituisce
+un avanzamento nullo al giro successivo e lascia al kernel il percorso
+di attesa e ripresa. Il secondo chiude il flusso dopo salvataggio del
+record incompleto, poi forza il percorso EPIPE su una risposta con slot
+ceduto. Distinguere il reinvio osservato da un effettivo hit nella cache
+delle risposte. Il client è quello NFS del kernel su loopback. Non usare
+i tempi di queste esposizioni come misure di rendimento.
