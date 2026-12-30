@@ -359,22 +359,22 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
                 uptime(426)
                 screen("Dischi standby", "192.168.50.50")
                 publish_text(events / "lcd-alert", "v1 900 error ext4-errors\n")
-                uptime(426)
+                uptime(427)
                 assert not select.select([master], [], [], 1.15)[0], "Future alert accepted"
                 publish_text(events / "active-alert", f"v2 90 warning disk-degrading 2 {alert_id}\n")
                 assert not select.select([master], [], [], 1.15)[0], "Expired advisory accepted"
                 # The producer selects a single RAID-wide v2 alert. Old v1
                 # history must not replay it after removal of active-alert.
                 active = events / "active-alert"
-                publish_text(events / "lcd-alert", "v1 426 error raid-bbl-overlap\n")
+                publish_text(events / "lcd-alert", "v1 427 error raid-bbl-overlap\n")
                 for level, code, label in (
                     ("warning", "raid-bbl-unknown", "Verifica copie"),
                     ("error", "raid-bbl", "Copia a rischio"),
                     ("error", "raid-bbl-overlap", "Rischio 2 copie"),
                 ):
-                    publish_text(active, f"v2 426 {level} {code} - {alert_id}\n")
+                    publish_text(active, f"v2 427 {level} {code} - {alert_id}\n")
                     screen(label, "Due tasti: OK")
-                publish_text(thermal / "chassis", "fan=fault power=0 fan_last=fault uptime_s=426\n")
+                publish_text(thermal / "chassis", "fan=fault power=0 fan_last=fault uptime_s=427\n")
                 screen("Errore ventola", "192.168.50.50")
                 (thermal / "chassis").unlink()
                 screen("Rischio 2 copie", "Due tasti: OK")
