@@ -1,0 +1,281 @@
+{
+  "confirmed_prefix_bytes": 16777253,
+  "fit_allowed": false,
+  "physical_power_loss": false,
+  "runs": [
+    {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "e67262690f8a45eb222f84c2600a158170cb49f14ee7afc6d79a71a1da324b2d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "counters": {
+        "adopted": 3966,
+        "cache": 0,
+        "eligible": 4096,
+        "error": 0,
+        "noslot": 0
+      },
+      "cut_signal": 9,
+      "guest_recovered_bytes": [
+        16777253,
+        16777253
+      ],
+      "guest_resync_seen": true,
+      "kit": {
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "7c6dc8c6ef3533c7cd3554b3e7e12e1413a2979408f65cdd0235e6e50c30b8bb",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "71c8a133d7f063461b7c21b1c9f03179d8787efa03a39aa0edcda9d2cdd28ddc",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "probe": "fd9d0db5c53e275af702f9880ab1a70ade8c9d591143899601fac2d82496e8ab",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "replay.sh": "97ec28a66dc30035cd6eff26772ffa1848d97b28027d78a368fde6d55c9d2212",
+        "services.sh": "8e9124965f701e585c12f8f948f2cd681aa22ffada62c5a8b3506a88116cd9e2",
+        "sunrpc.ko": "16d71ae89c9d638659b26f3a4d8bfa20e35a1e78657f01d303f2315c0c3a80c8"
+      },
+      "member_views": {
+        "0": {
+          "before": {
+            "image_sha256": "b1f1affcd3ddba273936e4dd6de404a5d49375aa532755e111c4f8c304891583",
+            "journal_start": 9,
+            "needs_recovery": true,
+            "size": 0
+          },
+          "journal_only": {
+            "data_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "fsck_discrepancies": [
+              "Free blocks count wrong",
+              "Free inodes count wrong"
+            ],
+            "fsck_rc": 0,
+            "image_sha256": "72f5ca42990f12f49ea5a8bf0bf9bc52b8b47ae28078c29b0f3a2a75ed6b82c9",
+            "journal_start": 0,
+            "member_sha256": "a4b1f6024f5966b9873dd7fd6773a35116e6242ada00c0398bf0363806b668fb",
+            "needs_recovery": false,
+            "payload_match": true,
+            "prefix_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "size": 16777253
+          },
+          "kernel": {
+            "data_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "fsck_discrepancies": [],
+            "fsck_rc": 0,
+            "image_sha256": "a78c752312de22fdd91f482d77e78fcc822b34f4d9eae1d12f176927417849cb",
+            "journal_start": 0,
+            "member_sha256": "9c63a7d21c879904c14502ce685df7feb7b0420a124206f1774ba64e9ddef988",
+            "needs_recovery": false,
+            "payload_match": true,
+            "prefix_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "size": 16777253
+          }
+        },
+        "1": {
+          "before": {
+            "image_sha256": "b1f1affcd3ddba273936e4dd6de404a5d49375aa532755e111c4f8c304891583",
+            "journal_start": 9,
+            "needs_recovery": true,
+            "size": 0
+          },
+          "journal_only": {
+            "data_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "fsck_discrepancies": [
+              "Free blocks count wrong",
+              "Free inodes count wrong"
+            ],
+            "fsck_rc": 0,
+            "image_sha256": "72f5ca42990f12f49ea5a8bf0bf9bc52b8b47ae28078c29b0f3a2a75ed6b82c9",
+            "journal_start": 0,
+            "member_sha256": "66928e46848faac4ed41729c8337ea1888ce3911b74be1c268b1d28e53150f97",
+            "needs_recovery": false,
+            "payload_match": true,
+            "prefix_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "size": 16777253
+          },
+          "kernel": {
+            "data_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "fsck_discrepancies": [],
+            "fsck_rc": 0,
+            "image_sha256": "a78c752312de22fdd91f482d77e78fcc822b34f4d9eae1d12f176927417849cb",
+            "journal_start": 0,
+            "member_sha256": "7a7306c6eabb07dd89924e61af62f937663511a5f83de0ac76dff490abecb554",
+            "needs_recovery": false,
+            "payload_match": true,
+            "prefix_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "size": 16777253
+          }
+        }
+      },
+      "profile": 25,
+      "receipts": {
+        "audit/manifest.json": "668ab10d402e04104e2fe9a0eeb5e15005ebe7108df8fd859ca6dec2fc21afb1",
+        "console": "e385cbf6f579261aedac1b4f4665d70b1dc56e86c554bd6eb1f0af3483ab5dc4",
+        "end.json": "50d8a21ab9baef3cdda0657f7d8c1ce4427b23828eef76d2254d65bdec5674cc",
+        "images.tar.zst": "33f8ffcf682c5c44f8fc9fbb6106dfaff4f9b16bf2a530849fcaa1be370c45b2",
+        "replay/console": "e19e264cf6d18ef69b7d671e7bbdf844d28ab17399e665fd9a8491c6bd55e686",
+        "replay/end.json": "e96bda0ff9535d95fc9fbd298285b342c24d23d47db14f1198b9717a1085ae30",
+        "start.json": "75fabdda384ecdcbbbeee4f3775802bddac131660714a2d9af8f6d5900e74cab"
+      },
+      "write_commit_calls_transmissions_timeouts": {
+        "COMMIT": [
+          1,
+          1,
+          0
+        ],
+        "WRITE": [
+          65,
+          65,
+          0
+        ]
+      }
+    },
+    {
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "e67262690f8a45eb222f84c2600a158170cb49f14ee7afc6d79a71a1da324b2d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "counters": {
+        "adopted": 0,
+        "cache": 0,
+        "eligible": 0,
+        "error": 0,
+        "noslot": 0
+      },
+      "cut_signal": 9,
+      "guest_recovered_bytes": [
+        16777253,
+        16777253
+      ],
+      "guest_resync_seen": false,
+      "kit": {
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "7c6dc8c6ef3533c7cd3554b3e7e12e1413a2979408f65cdd0235e6e50c30b8bb",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "71c8a133d7f063461b7c21b1c9f03179d8787efa03a39aa0edcda9d2cdd28ddc",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "probe": "fd9d0db5c53e275af702f9880ab1a70ade8c9d591143899601fac2d82496e8ab",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "replay.sh": "97ec28a66dc30035cd6eff26772ffa1848d97b28027d78a368fde6d55c9d2212",
+        "services.sh": "fe1fa1b302f4b6a185c620eb644f24810b4b88910aafc1e779087c679c25989e",
+        "sunrpc.ko": "16d71ae89c9d638659b26f3a4d8bfa20e35a1e78657f01d303f2315c0c3a80c8"
+      },
+      "member_views": {
+        "0": {
+          "before": {
+            "image_sha256": "45c8ec032bbe610383d2f6fa2d3f5db6c1fbcfe4904627f9fb19e6d51ea2a622",
+            "journal_start": 9,
+            "needs_recovery": true,
+            "size": 0
+          },
+          "journal_only": {
+            "data_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "fsck_discrepancies": [
+              "Free blocks count wrong",
+              "Free inodes count wrong"
+            ],
+            "fsck_rc": 0,
+            "image_sha256": "2e6def4c56dd8a4457ae6141f0c455d3d69c9a8cb73bfc598c9ba4b0cce2b049",
+            "journal_start": 0,
+            "member_sha256": "1512e791ebd0ed55fd0090a6f546d40860e4d79c67168a774ccd57a605e49f8f",
+            "needs_recovery": false,
+            "payload_match": true,
+            "prefix_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "size": 16777253
+          },
+          "kernel": {
+            "data_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "fsck_discrepancies": [],
+            "fsck_rc": 0,
+            "image_sha256": "ad29b374751e0ca160182fcaa19a1e93f9a1e8a3ba44f12b1158918eeeffbaf1",
+            "journal_start": 0,
+            "member_sha256": "419369cb082b9a932f73ac46faf133c0ed78f645f4bde8dea72517dd4dfc5681",
+            "needs_recovery": false,
+            "payload_match": true,
+            "prefix_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "size": 16777253
+          }
+        },
+        "1": {
+          "before": {
+            "image_sha256": "45c8ec032bbe610383d2f6fa2d3f5db6c1fbcfe4904627f9fb19e6d51ea2a622",
+            "journal_start": 9,
+            "needs_recovery": true,
+            "size": 0
+          },
+          "journal_only": {
+            "data_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "fsck_discrepancies": [
+              "Free blocks count wrong",
+              "Free inodes count wrong"
+            ],
+            "fsck_rc": 0,
+            "image_sha256": "2e6def4c56dd8a4457ae6141f0c455d3d69c9a8cb73bfc598c9ba4b0cce2b049",
+            "journal_start": 0,
+            "member_sha256": "25aee2a6f00fce2c8e771e5ef48e50cd26caa92066262a091377dd883c2b3103",
+            "needs_recovery": false,
+            "payload_match": true,
+            "prefix_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "size": 16777253
+          },
+          "kernel": {
+            "data_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "fsck_discrepancies": [],
+            "fsck_rc": 0,
+            "image_sha256": "ad29b374751e0ca160182fcaa19a1e93f9a1e8a3ba44f12b1158918eeeffbaf1",
+            "journal_start": 0,
+            "member_sha256": "9dfca61b055e4338b4e5da1a52bff478e6c2d94cc29d0b20cca261472baaa677",
+            "needs_recovery": false,
+            "payload_match": true,
+            "prefix_sha256": "73f1fffb063e4a2213832bc3540eeb2916560287c1e1a32839863a7474905d5c",
+            "size": 16777253
+          }
+        }
+      },
+      "profile": 20,
+      "receipts": {
+        "audit/manifest.json": "c3ee758013a8081fdf55102a6818ee3382241ff2464de4e44a02e200205fd36d",
+        "console": "8ca9cfb40981d8fef799c6039e3ae70b2352269ef07c82e982898683e443b6e8",
+        "end.json": "5277c4ab6ca20cd2d15dd9836ef2e599f38b1a64644fddfa7e79d4a590dda908",
+        "images.tar.zst": "f4a67e7ffcfcd8ec696c0a1df7d49947b16aa62b3c03f41cfd5623dc321d4a14",
+        "replay/console": "db24955c91546f32d5e595e7ca2879f267a547354fda181161aad2d886fbf6e7",
+        "replay/end.json": "830e02720bd53364526c5a3198560b1979e2e9e8b04acf31a2ac195d2d9443b3",
+        "start.json": "9088172765146eb0868b6ad3f4c0d9e53752efb5d5ac5557013e24ad8506e7f6"
+      },
+      "write_commit_calls_transmissions_timeouts": {
+        "COMMIT": [
+          1,
+          1,
+          0
+        ],
+        "WRITE": [
+          65,
+          65,
+          0
+        ]
+      }
+    }
+  ],
+  "scope": "QEMU ARM926 256 MiB, Linux 6.12.119-opt01, loopback only, RAID1 1.0, ext4 ordered 4096 B",
+  "scripts": {
+    "audit.py": "9a0532120fc1ed8eb531c369f667def05c4e36febaacc51229d1bc98d87bf191",
+    "cut.inc": "3c3311c4441eb0fae47b6a643fb1b875ea327854494e3b72996d5f4c2fb0707f",
+    "probe.c": "d5bad264b348f5bbfed629e3d65328438aa23e32d1a8e83731c459fb1693e446",
+    "recover.sh": "97ec28a66dc30035cd6eff26772ffa1848d97b28027d78a368fde6d55c9d2212",
+    "reduce.py": "2fb1c8327f72942a1f6c4039924afc4f3a71490d3cba5d1271d312a5611331c3",
+    "run.py": "fc63b081a02cabcfb9e7f2f5a585674e3a39f90305db8e058cf503cc096cf3b3"
+  },
+  "unconfirmed_tail_bytes": 262161
+}

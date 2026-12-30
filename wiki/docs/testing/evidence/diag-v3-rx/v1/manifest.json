@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "arm.txt": "6b20dfb6151033596320a6efc0eea8df069db43b326a986a27384fcf210618da",
+    "dma.json": "3abcd89304a6b58477315eead3045fc69f810099436b78309f8666cfa75b7726",
+    "ext4.json": "4fdcce221d76982b575ebb28c69e9ec2bce5f856553c1deba1cdd4393422fc61",
+    "guest.json": "057537a1022d56052bfe83a92e4e7a3f110b8ce75a2df68d7e6a8d8dbf28d68b",
+    "receipt.json": "f804625a544e8ee98fad9903ba55ded0b48e09694929e2d26ab8d795e09e013a"
+  },
+  "code": "08b48232634e6bf36dd48619dfdaa4d9fb53154a",
+  "limitations": "No hardware qualification. No fit. No private images.",
+  "reproduce": "tools/diag-v3-rx/README.md + pack/REVIEW.md. Verify SHA256SUMS.txt. Private guest/reduce.py on lab-results/diag-v3-rx/c. Separate DMA and ext4 replays.",
+  "sources": [
+    "candidate/1.91 1fb35a120c25b855d1a21fdc19e540585aff7cc5",
+    "experimental/kirkwood-sim 4375b8206a488d9dcd664ae8567a089a6b4fb52a",
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "experimental/kirkwood-sim ed5657d4cabb05bca1d1e76bd13b06fa9e379d13",
+    "lab-results/diag-v3-rx/c, SHA256 per run in guest.json"
+  ],
+  "topic": "diag-v3-rx",
+  "version": "v1"
+}

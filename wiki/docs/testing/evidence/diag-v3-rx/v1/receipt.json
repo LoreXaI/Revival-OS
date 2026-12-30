@@ -1,0 +1,77 @@
+{
+  "before_rootfs_free_B": 5078416,
+  "builds": 2,
+  "changed_modules": {
+    "fs/nfsd/nfsd.ko": "f354a6573d35211f4c053befd1d162872ded137ea02c6eb7e837bae6ae72a662",
+    "net/sunrpc/sunrpc.ko": "f40c588ce4001e929ceaf089ad7c36733777a152d1778f7580b5f3500c72b14a"
+  },
+  "checked_files": 14,
+  "compared_modules": 50,
+  "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "cpio_modules": 25,
+  "data_crc32": "7823912a",
+  "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "exports": [
+    "revival_rx_vector",
+    "shmem_rx_register",
+    "shmem_rx_withdraw"
+  ],
+  "forward": "40f183e855c911516fc1033901f1270443c37aa311affc1321eef84e7614f8a2",
+  "forward_prefix": "926a2ecd5541470deabcc7145eb496378b41a22fadbcba5bba185d9e9a289161",
+  "forward_prefix_00": "edca0a76d6ca85377b2cb8a746132ffe039aeaba01cc176ee8aa16b1bd97a55e",
+  "header_crc32": "db3a4811",
+  "image_B": 1666292,
+  "installed": false,
+  "label": "Revival 1.91 DIAG v3-RX",
+  "mac": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+  "module_notes": {
+    "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+    "nfsd": "8b29ce4dc0ff548041a7a86ad1769fffbbe951280d46617fa4fb1537ae661f55",
+    "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566",
+    "sunrpc": "6078c1506872eb3a5185d82af61b74c853f2e5159f169e804fe6ea515bfb014c"
+  },
+  "modules_digest": "21bad3709d81e80495a5f31758b9989ce499bbb545ba87c3e045cc564e6c0091",
+  "notes": "f3f7358b1c4199340ff1a28f315dedf6bfd6ebe97e46435d4e49fb6327d41e93",
+  "p1": "c95d20dfbe0a3e7de27b939de1ac92c32725fbaff4c9efe676ddc1ac37395c5f",
+  "p1_build": {
+    "allocated_block": 29798,
+    "changed_blocks": 92,
+    "e2fsck": true,
+    "free_blocks": 2969,
+    "module_bytes": {
+      "fs/nfsd/nfsd.ko": 131628,
+      "net/sunrpc/sunrpc.ko": 296624
+    },
+    "p1": "c95d20dfbe0a3e7de27b939de1ac92c32725fbaff4c9efe676ddc1ac37395c5f",
+    "size": 134217728
+  },
+  "p1_catalogued": 49,
+  "p1_manifest": "24e2923c35f66e83135c6c7c3d10efba171004e45801c9835eb4c82da14ae59a",
+  "p1_replicas": 2,
+  "physical_authorization": false,
+  "pre_switch_modules": 12,
+  "prefix_free_B": 168716,
+  "profile": "v3-rx",
+  "receipt": "a31364480e4c4f93dc1c14f4a245751ecb44f921dc2d77b8bd3b81d73ebbc070",
+  "rescue_only_deltas": [
+    "drivers/crypto/marvell/cesa/marvell-cesa.ko",
+    "drivers/md/md-mod.ko",
+    "drivers/md/raid1.ko",
+    "fs/nfsd/nfsd.ko",
+    "net/sunrpc/sunrpc.ko"
+  ],
+  "resident_B": 5374576,
+  "return_modules_digest": "feb25f6a9d438df54959ee269281cd6dfedeb10ecaa60f70a02724cc4bbd0d5c",
+  "return_notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+  "return_p1": "15f48fd49a89dfb23cb63842d48baa8e7992582166728f0e5dec9fc5e81bdbfa",
+  "return_prefix": "14ecc302d29d981ea879c03fb5c6a5e3fdcb8db4d3e8495861af7a7b0fe6d539",
+  "return_symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+  "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "schema": 3,
+  "signed_for_device": false,
+  "symvers": "979193a4bf34feb3e12be1c0af20f7ae49c62c9f7a17dbb1dc5dc3b5207a1042",
+  "uImage": "928d0ddd665b7b9fe817b46544cd32da5a78d1b8b2b68bd74dfcd1711a0350df",
+  "vmlinux": "079d2d1ef5a8256d9d6a68553db2b092e71a6f616123081b5e2df23c8f920966",
+  "zImage": "b4bea20e17588d51f72632111b8cdb0f8f650a437fc407dd90a7bf01a0a954e0"
+}

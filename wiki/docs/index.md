@@ -1,5 +1,7 @@
 # Revival OS
 
+[Laboratorio DIAG-V3-RX](testing/diag-v3-rx.md) · ramo sperimentale indipendente dalla candidata e dalla stabile.
+
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
 
 **1.91 sperimentale · RAID1 LDMIA-U sul TS-419P+.** [CTR e MC-14](testing/opt-01.md) · [Composizione e verifica](testing/raid1-191.md) · [Avvio, servizi e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas) · [Changelog della candidata 1.91](changelog.md) · [Componenti e verifiche P4](testing/p4.md)
