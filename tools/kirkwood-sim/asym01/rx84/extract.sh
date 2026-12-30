@@ -12,6 +12,6 @@ sha256sum endpoint.c reused.h strip orig
 echo 'endpoint.c'
 nl -ba endpoint.c | sed -n '159,169p;196p;214,244p'
 echo 'reused.h'
-nl -ba reused.h | sed -n '58,68p'
+nl -ba reused.h | sed -n '58,68p' | sed 's/[[:space:]]*$//'
 "${CC%gcc}nm" -n orig | grep -E ' (memcmp|__memcmpeq|expected|received)$'
 "${CC%gcc}objdump" -d orig | sed -n '/^ *10c48:/,/^ *10c68:/p;/^ *29100:/,/^ *2916c:/p;/^ *29330:/,/^ *29340:/p;/^ *29378:/,/^ *29384:/p;/^ *29408:/,/^ *29414:/p;/^ *29450:/,/^ *29464:/p'
