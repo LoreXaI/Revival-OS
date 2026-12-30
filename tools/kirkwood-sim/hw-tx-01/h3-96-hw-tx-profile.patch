@@ -1,0 +1,49 @@
+--- a/driver.c
++++ b/driver.c
+@@ -52,6 +52,7 @@
+ #include <linux/of_irq.h>
+ #include <linux/of_net.h>
+ #include <linux/of_mdio.h>
++#include <linux/sysfs.h>
+ 
+ static char mv643xx_eth_driver_name[] = "mv643xx_eth";
+ static char mv643xx_eth_driver_version[] = "1.4";
+@@ -1754,6 +1755,30 @@
+ 	return -EOPNOTSUPP;
+ }
+ 
++static ssize_t hw_tx_profile_show(struct device *d,
++				  struct device_attribute *attr, char *buf)
++{
++	const struct net_device *dev = to_net_dev(d);
++	const struct mv643xx_eth_private *mp = netdev_priv(dev);
++
++	return sysfs_emit(buf,
++			  "hw-tx-v1 port=%d carrier=%d tx_bw_control=%d t_clk_hz=%u txq_count=%d\n",
++			  mp->port_num, netif_carrier_ok(dev),
++			  READ_ONCE(mp->shared->tx_bw_control),
++			  READ_ONCE(mp->t_clk), READ_ONCE(mp->txq_count));
++}
++
++static DEVICE_ATTR(hw_tx_profile, 0400, hw_tx_profile_show, NULL);
++
++static struct attribute *mv643xx_eth_hw_tx_attrs[] = {
++	&dev_attr_hw_tx_profile.attr,
++	NULL,
++};
++
++static const struct attribute_group mv643xx_eth_hw_tx_group = {
++	.attrs = mv643xx_eth_hw_tx_attrs,
++};
++
+ static const struct ethtool_ops mv643xx_eth_ethtool_ops = {
+ 	.supported_coalesce_params = ETHTOOL_COALESCE_USECS,
+ 	.get_drvinfo		= mv643xx_eth_get_drvinfo,
+@@ -3328,6 +3353,7 @@
+ 	set_rx_coal(mp, 250);
+ 	set_tx_coal(mp, 0);
+ 
++	dev->sysfs_groups[0] = &mv643xx_eth_hw_tx_group;
+ 	err = register_netdev(dev);
+ 	if (err)
+ 		goto out;

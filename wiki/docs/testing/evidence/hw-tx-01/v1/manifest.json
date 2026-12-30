@@ -1,0 +1,130 @@
+{
+  "attachments": {
+    "clocks.json": "fc8313753ef044387832ca51674e3d7fcd6375e289d004bec27cb81ce02272d5",
+    "result.json": "1b75e2109ef7cfe2303f886438d131eff45da156e4113e5ec5b0e30af645dd7b"
+  },
+  "conditions": "TS-419P+ 6282. ETH-06 F6 94, 91 R4, one boot, 25 paired positions. H3/96 object and DTB audited separately. No new hardware run.",
+  "limits": "No 6282 layout, register or credit readback. 6281 assumptions. No calibration, deployment, link change or MMIO. Private inputs required only for raw extraction and ARM rebuild.",
+  "reproduce": [
+    "cd wiki/docs/testing/evidence/hw-tx-01/v1 && sha256sum -c SHA256SUMS.txt",
+    "python3 -B tools/kirkwood-sim/hw-tx-01/test_hwtx.py",
+    "python3 -B tools/kirkwood-sim/hw-tx-01/replay.py wiki/docs/testing/evidence | cmp - wiki/docs/testing/evidence/hw-tx-01/v1/result.json",
+    "python3 -B tools/kirkwood-sim/hw-tx-01/replay.py wiki/docs/testing/evidence --archive \"$LAB/eth-06/b/f6-94-characterize\" | cmp - wiki/docs/testing/evidence/hw-tx-01/v1/clocks.json"
+  ],
+  "sources": {
+    "README.md": {
+      "commit": "73f57418624e48b51efdaf6a2a362b4ecf8a1b81",
+      "path": "tools/kirkwood-sim/hw-tx-01/README.md",
+      "sha256": "39aaf8c1437856cd2de6e4a9db58a8c3ab40ab201cf04478deabc768e1cc3383"
+    },
+    "cache91": {
+      "commit": "85f1bc9286501d331cbb47062c060379d205419e",
+      "path": "tools/kirkwood-sim/qk01/eth06/f6_driver/cache91/controls.inc",
+      "sha256": "920ab5e86d93a8e39d406cb408b20c41c91d222ba55c7ae72cea35eecad83a1e"
+    },
+    "candidate": {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "kernel/candidate-191/0002-napi-rearm.patch",
+      "sha256": "beb18691c1f3b434c3530e971a3ae8d11ef4c186cc22b3defeef97f0fe996b04"
+    },
+    "eth-06/a/f6-91/r4/arm/mv643xx_eth.c": {
+      "path": "eth-06/a/f6-91/r4/arm/mv643xx_eth.c",
+      "private": true,
+      "sha256": "19e0928c34dbf095e3eea8c0912e9772c77e61853ff0921025a676dd7b5bd224"
+    },
+    "eth-06/a/napi96/a/driver.c": {
+      "path": "eth-06/a/napi96/a/driver.c",
+      "private": true,
+      "sha256": "8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a"
+    },
+    "eth-06/a/napi96/a/notes": {
+      "path": "eth-06/a/napi96/a/notes",
+      "private": true,
+      "sha256": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be"
+    },
+    "eth-06/a/napi96/a/obj/.config": {
+      "path": "eth-06/a/napi96/a/obj/.config",
+      "private": true,
+      "sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06"
+    },
+    "eth-06/a/napi96/a/obj/drivers/net/ethernet/marvell/mv643xx_eth.o": {
+      "path": "eth-06/a/napi96/a/obj/drivers/net/ethernet/marvell/mv643xx_eth.o",
+      "private": true,
+      "sha256": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292"
+    },
+    "eth-06/a/napi96/dtb-a/H3-01B.dtb": {
+      "path": "eth-06/a/napi96/dtb-a/H3-01B.dtb",
+      "private": true,
+      "sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a"
+    },
+    "eth-06/b/inventory/f5-r1-passive/manifest.json": {
+      "path": "eth-06/b/inventory/f5-r1-passive/manifest.json",
+      "private": true,
+      "sha256": "728d0bbd4a17f8da55948045d62f4a4302ac6480d3908feab074100d84ea5446"
+    },
+    "eth-06/b/inventory/f5-r1-passive/rings.txt": {
+      "path": "eth-06/b/inventory/f5-r1-passive/rings.txt",
+      "private": true,
+      "sha256": "a3178598477c1d7625f692f6b74d419da24f50f7f56fbd5882a3f64ffe476d49"
+    },
+    "frames": {
+      "commit": "76a75921218feeb6009d4961df27042656a24422",
+      "path": "tools/kirkwood-sim/opt02/tx/frames.json",
+      "sha256": "f76d5f94fd12424599cbb8491f5f4f029c039870267b1e2d15080512db1472f9"
+    },
+    "h3-96-hw-tx-profile.patch": {
+      "commit": "73f57418624e48b51efdaf6a2a362b4ecf8a1b81",
+      "path": "tools/kirkwood-sim/hw-tx-01/h3-96-hw-tx-profile.patch",
+      "sha256": "105857108f866ab7caf1dfcbf8f48119a36285b4f5e2c6f00ce9f916320d7c60"
+    },
+    "hw-tx-01/a/profile/drivers/net/ethernet/marvell/mv643xx_eth.c": {
+      "path": "hw-tx-01/a/profile/drivers/net/ethernet/marvell/mv643xx_eth.c",
+      "private": true,
+      "sha256": "196e3909498409d25c1193a71f065a7322a1f97c67f454c5ce71ebd8338e2d7c"
+    },
+    "hw-tx-01/a/profile/mv643xx_eth.o": {
+      "path": "hw-tx-01/a/profile/mv643xx_eth.o",
+      "private": true,
+      "sha256": "f0505d9886082b882a931f9726b9741703f232bc44c7899b7b42dff8771ca65c"
+    },
+    "manual": {
+      "doc": "Marvell MV-S104860-U0 Rev. C, 2008-12-02, 88F6281/6192/6180, §§8.8.4–8.9, tables 451–459",
+      "url": "https://lafibre.info/images/free/201101_Marvell_Kirkwood_88F6281_3_Functional_Spec.pdf#page=146"
+    },
+    "mvEth.c": {
+      "commit": "7250729a77289e375195264ae9fac3d8ebe3a3e3",
+      "path": "board/mv_ebu/common/mv_hal/eth/gbe/mvEth.c",
+      "repository": "MarvellEmbeddedProcessors/u-boot-marvell",
+      "sha256": "191b217e7ff3f0a7be072e32fa198f77b8df9e3e3fce0416875456fa97378429"
+    },
+    "mvEthRegs.h": {
+      "commit": "7250729a77289e375195264ae9fac3d8ebe3a3e3",
+      "path": "board/mv_ebu/common/mv_hal/eth/gbe/mvEthRegs.h",
+      "repository": "MarvellEmbeddedProcessors/u-boot-marvell",
+      "sha256": "0bc0bb37697ff8dc335f6ae4682c6e3506cbca6817d9e58735d7bdcbf58e2a29"
+    },
+    "opt-01/b/p1-only-ref-ctrmc14/complete.json": {
+      "path": "opt-01/b/p1-only-ref-ctrmc14/complete.json",
+      "private": true,
+      "sha256": "fb2745e6c418dea7634188fc0d57e85ce6bb6497ebbdde46a183190d98c2bcfb"
+    },
+    "receipts": {
+      "commit": "a2d2830e3b07235398482388a6e8d6e8dd0abca0",
+      "path": "wiki/docs/testing/evidence/eth06/char-94-v1/receipts.json",
+      "sha256": "13c29e0e3b6ecaa78385ac545103e32f141f06aa66acac0fbf3aeb48743c3c5d"
+    },
+    "replay.py": {
+      "commit": "73f57418624e48b51efdaf6a2a362b4ecf8a1b81",
+      "path": "tools/kirkwood-sim/hw-tx-01/replay.py",
+      "sha256": "3497ee948f0ea005ade8f6ae81d5c32aaf4cb2b1b565ee631d665a0fc626bf67"
+    },
+    "test_hwtx.py": {
+      "commit": "73f57418624e48b51efdaf6a2a362b4ecf8a1b81",
+      "path": "tools/kirkwood-sim/hw-tx-01/test_hwtx.py",
+      "sha256": "6b9350344b246227ed40a69e3afaf53c8613edb06acef01e48b584254d8d8f76"
+    }
+  },
+  "topic": "hw-tx-01",
+  "units": "Hz, ticks/jiffy, bytes, 256 B blocks, Mbit/s, offered MiB/s (null = saturated), duration ns, min/max over 40 phases",
+  "version": "v1"
+}
