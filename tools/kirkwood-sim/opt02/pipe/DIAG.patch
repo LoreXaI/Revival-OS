@@ -1,0 +1,160 @@
+diff -r -U2 a/fs/splice.c d/fs/splice.c
+--- a/fs/splice.c	2026-12-30 02:27:23.009489294 +0100
++++ d/fs/splice.c	2026-12-30 02:29:05.002626320 +0100
+@@ -39,4 +39,52 @@
+ 
+ #include "internal.h"
++#include <linux/proc_fs.h>
++#include <linux/seq_file.h>
++#include <linux/init.h>
++
++/* OPT-02 private guest, read deltas across quiescent boundaries only. */
++enum opt02_event {
++	O_DIRECTS, O_LARGE, O_REQB, O_FRESH, O_WIDE, O_READS, O_FULL,
++	O_SHORT, O_READB, O_ACTSHORT, O_CALLS, O_BVEC, O_MORE, O_SENT,
++	O_SOCKSHORT, O_RA, O_PAGES, O_GT32, O_SLOTS, O_ERRORS, O_EOF, O_MAX
++};
++static atomic_t opt02_counts[3][O_MAX];
++
++static bool opt02_nfs(void)
++{
++	return (current->flags & PF_KTHREAD) && !strcmp(current->comm, "nfsd");
++}
++
++void opt02_sync_ra(unsigned int nr)
++{
++	atomic_t *v = opt02_counts[opt02_nfs() ? 0 : 1];
++
++	atomic_inc(&v[O_RA]);
++	atomic_add(nr, &v[O_PAGES]);
++	if (nr > 32)
++		atomic_inc(&v[O_GT32]);
++}
++
++static int opt02_show(struct seq_file *m, void *unused)
++{
++	static const char * const keys[] = { "nfs", "sendfile", "other" };
++	int i, j;
++
++	seq_puts(m, "class direct large requested_B fresh wide reads fullslot shortread read_B actor_short socket_calls bvec msg_more socket_B socket_short sync_ra ra_pages ra_gt32 slots errors eof\n");
++	for (i = 0; i < ARRAY_SIZE(keys); i++) {
++		seq_puts(m, keys[i]);
++		for (j = 0; j < O_MAX; j++)
++			seq_printf(m, " %u", (u32)atomic_read(&opt02_counts[i][j]));
++		seq_putc(m, '\n');
++	}
++	return 0;
++}
++
++static int __init opt02_init(void)
++{
++	return proc_create_single("opt02_pipe", 0400, NULL, opt02_show) ? 0 : -ENOMEM;
++}
++late_initcall(opt02_init);
++static int direct_splice_actor(struct pipe_inode_info *, struct splice_desc *);
+ 
+ /*
+@@ -891,4 +939,16 @@
+ 			      len - remain);
+ 		ret = sock_sendmsg(sock, &msg);
++		if (pipe == current->splice_pipe) {
++			atomic_t *v = opt02_counts[1];
++
++			atomic_inc(&v[O_CALLS]);
++			atomic_add(bc, &v[O_BVEC]);
++			if (msg.msg_flags & MSG_MORE)
++				atomic_inc(&v[O_MORE]);
++			if (ret > 0)
++				atomic_add(ret, &v[O_SENT]);
++			if (ret <= 0 || ret < len - remain)
++				atomic_inc(&v[O_SOCKSHORT]);
++		}
+ 		if (ret <= 0)
+ 			break;
+@@ -1035,4 +1095,6 @@
+ {
+ 	struct pipe_inode_info *pipe;
++	atomic_t *stats = opt02_counts[opt02_nfs() ? 0 :
++		(actor == direct_splice_actor && S_ISSOCK(file_inode(sd->u.file)->i_mode) ? 1 : 2)];
+ 	ssize_t ret, bytes;
+ 	size_t len;
+@@ -1052,4 +1114,6 @@
+ 	 */
+ 	pipe = current->splice_pipe;
++	if (unlikely(!pipe))
++		atomic_inc(&stats[O_FRESH]);
+ 	if (unlikely(!pipe)) {
+ 		pipe = alloc_pipe_info();
+@@ -1072,4 +1136,11 @@
+ 	bytes = 0;
+ 	len = sd->total_len;
++	atomic_inc(&stats[O_DIRECTS]);
++	if (len > 65536)
++		atomic_inc(&stats[O_LARGE]);
++	atomic_add(len, &stats[O_REQB]);
++	atomic_add(pipe->max_usage, &stats[O_SLOTS]);
++	if (pipe->max_usage > 16)
++		atomic_inc(&stats[O_WIDE]);
+ 
+ 	/* Don't block on output, we have to drain the direct pipe. */
+@@ -1091,4 +1162,14 @@
+ 
+ 		ret = do_splice_read(in, &pos, pipe, len, flags);
++		atomic_inc(&stats[O_READS]);
++		if (ret <= 0) {
++			atomic_inc(&stats[ret ? O_ERRORS : O_EOF]);
++		} else {
++			atomic_add(ret, &stats[O_READB]);
++			if (pipe_full(pipe->head, pipe->tail, pipe->max_usage))
++				atomic_inc(&stats[O_FULL]);
++			if (ret < min_t(size_t, len, pipe->max_usage * PAGE_SIZE))
++				atomic_inc(&stats[O_SHORT]);
++		}
+ 		if (unlikely(ret <= 0))
+ 			goto read_failure;
+@@ -1110,4 +1191,6 @@
+ 		 */
+ 		ret = actor(pipe, sd);
++		if (ret <= 0 || ret < read_len)
++			atomic_inc(&stats[O_ACTSHORT]);
+ 		if (unlikely(ret <= 0)) {
+ 			sd->pos = prev_pos;
+diff -r -U2 a/include/linux/splice.h d/include/linux/splice.h
+--- a/include/linux/splice.h	2026-12-30 02:27:23.015682197 +0100
++++ d/include/linux/splice.h	2026-12-30 02:28:54.497303503 +0100
+@@ -109,3 +109,4 @@
+ extern const struct pipe_buf_operations page_cache_pipe_buf_ops;
+ extern const struct pipe_buf_operations default_pipe_buf_ops;
++void opt02_sync_ra(unsigned int nr);
+ #endif
+diff -r -U2 a/mm/filemap.c d/mm/filemap.c
+--- a/mm/filemap.c	2026-12-30 02:28:54.475806769 +0100
++++ d/mm/filemap.c	2026-12-30 02:28:54.498879385 +0100
+@@ -2535,5 +2535,5 @@
+ 
+ static int filemap_get_pages(struct kiocb *iocb, size_t count,
+-		struct folio_batch *fbatch, bool need_uptodate)
++		struct folio_batch *fbatch, bool need_uptodate, bool direct)
+ {
+ 	struct file *filp = iocb->ki_filp;
+@@ -2558,4 +2558,6 @@
+ 		if (iocb->ki_flags & IOCB_NOWAIT)
+ 			flags = memalloc_noio_save();
++		if (direct)
++			opt02_sync_ra(last_index - index);
+ 		page_cache_sync_readahead(mapping, ra, filp, index,
+ 				last_index - index);
+@@ -2656,5 +2658,5 @@
+ 			break;
+ 
+-		error = filemap_get_pages(iocb, iter->count, &fbatch, false);
++		error = filemap_get_pages(iocb, iter->count, &fbatch, false, false);
+ 		if (error < 0)
+ 			break;
+@@ -2932,5 +2934,5 @@
+ 
+ 		iocb.ki_pos = *ppos;
+-		error = filemap_get_pages(&iocb, len, &fbatch, true);
++		error = filemap_get_pages(&iocb, len, &fbatch, true, pipe == current->splice_pipe);
+ 		if (error < 0)
+ 			break;

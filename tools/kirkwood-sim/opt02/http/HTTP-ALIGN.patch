@@ -1,0 +1,25 @@
+--- a/src/network_write.c
++++ b/src/network_write.c
+@@ -580,6 +580,22 @@
+ 
+ #if defined(NETWORK_WRITE_USE_SENDFILE)
+ static int network_write_chunkqueue_sendfile(const int fd, chunkqueue * const cq, off_t max_bytes, log_error_st * const errh) {
++  #ifdef NETWORK_WRITE_USE_LINUX_SENDFILE
++    /* Kirkwood 4 KiB pages. Keep the next file offset aligned by
++     * shortening only the initial unthrottled header + file turn. */
++    const chunk * const h = cq->first;
++    if (max_bytes == MAX_WRITE_LIMIT && h && h->type == MEM_CHUNK
++        && h->offset == 0 && h->next && h->next == cq->last
++        && h->next->type == FILE_CHUNK && h->next->offset == 0
++        && !h->next->file.is_temp && h->next->file.length >= 4*MAX_WRITE_LIMIT) {
++        const off_t hdr = buffer_clen(h->mem);
++        const off_t tail = h->next->file.length & (MAX_WRITE_LIMIT - 1);
++        /* Skip if this would add a turn with a fully draining peer. */
++        if (hdr > 0 && hdr < 4096
++            && (tail <= MAX_WRITE_LIMIT-4096 || tail > MAX_WRITE_LIMIT-hdr))
++            max_bytes -= 4096 - hdr;
++    }
++  #endif
+     while (NULL != cq->first) {
+       #if defined(NETWORK_WRITE_USE_FREEBSD_SENDFILE) \
+        || defined(NETWORK_WRITE_USE_DARWIN_SENDFILE) \

@@ -1,0 +1,468 @@
+{
+  "aligned": {
+    "page_refs": 1024,
+    "passes": {
+      "128": 17,
+      "16": 65,
+      "32": 33,
+      "64": 17
+    },
+    "payload_B": 4194304,
+    "positive": 17,
+    "socket_min": 65
+  },
+  "arm_user": {
+    "alt/abort": {
+      "epoll_between_sends": 6,
+      "geometry": null
+    },
+    "alt/eagain": {
+      "epoll_between_sends": 15,
+      "geometry": {
+        "page_refs": 1024,
+        "passes": {
+          "128": 16,
+          "16": 64,
+          "32": 32,
+          "64": 16
+        },
+        "payload_B": 4194304,
+        "positive": 16,
+        "socket_min": 64
+      }
+    },
+    "alt/edge": {
+      "epoll_between_sends": 15,
+      "geometry": {
+        "page_refs": 1039,
+        "passes": {
+          "128": 16,
+          "16": 79,
+          "32": 47,
+          "64": 31
+        },
+        "payload_B": 4193280,
+        "positive": 16,
+        "socket_min": 79
+      }
+    },
+    "alt/fallback": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1020,
+        "passes": {
+          "128": 17,
+          "16": 65,
+          "32": 33,
+          "64": 17
+        },
+        "payload_B": 4177920,
+        "positive": 17,
+        "socket_min": 65
+      }
+    },
+    "alt/intr": {
+      "epoll_between_sends": 15,
+      "geometry": {
+        "page_refs": 1024,
+        "passes": {
+          "128": 16,
+          "16": 64,
+          "32": 32,
+          "64": 16
+        },
+        "payload_B": 4194304,
+        "positive": 16,
+        "socket_min": 64
+      }
+    },
+    "alt/keep": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1024,
+        "passes": {
+          "128": 17,
+          "16": 65,
+          "32": 33,
+          "64": 17
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 65
+      }
+    },
+    "alt/odd": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1025,
+        "passes": {
+          "128": 17,
+          "16": 65,
+          "32": 33,
+          "64": 17
+        },
+        "payload_B": 4194497,
+        "positive": 17,
+        "socket_min": 65
+      }
+    },
+    "alt/range": {
+      "epoll_between_sends": 14,
+      "geometry": {
+        "page_refs": 942,
+        "passes": {
+          "128": 15,
+          "16": 72,
+          "32": 43,
+          "64": 28
+        },
+        "payload_B": 3800001,
+        "positive": 15,
+        "socket_min": 72
+      }
+    },
+    "alt/short": {
+      "epoll_between_sends": 0,
+      "geometry": null
+    },
+    "alt/shortsend": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1040,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "alt/slow": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1024,
+        "passes": {
+          "128": 17,
+          "16": 65,
+          "32": 33,
+          "64": 17
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 65
+      }
+    },
+    "alt/standard": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1024,
+        "passes": {
+          "128": 17,
+          "16": 65,
+          "32": 33,
+          "64": 17
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 65
+      }
+    },
+    "p1/abort": {
+      "epoll_between_sends": 6,
+      "geometry": null
+    },
+    "p1/edge": {
+      "epoll_between_sends": 15,
+      "geometry": {
+        "page_refs": 1039,
+        "passes": {
+          "128": 16,
+          "16": 79,
+          "32": 47,
+          "64": 31
+        },
+        "payload_B": 4193280,
+        "positive": 16,
+        "socket_min": 79
+      }
+    },
+    "p1/keep": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1040,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "p1/odd": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1041,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194497,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "p1/range": {
+      "epoll_between_sends": 14,
+      "geometry": {
+        "page_refs": 942,
+        "passes": {
+          "128": 15,
+          "16": 72,
+          "32": 43,
+          "64": 28
+        },
+        "payload_B": 3800001,
+        "positive": 15,
+        "socket_min": 72
+      }
+    },
+    "p1/short": {
+      "epoll_between_sends": 0,
+      "geometry": null
+    },
+    "p1/slow": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1040,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "p1/standard": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1040,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "ref/abort": {
+      "epoll_between_sends": 6,
+      "geometry": null
+    },
+    "ref/eagain": {
+      "epoll_between_sends": 15,
+      "geometry": {
+        "page_refs": 1024,
+        "passes": {
+          "128": 16,
+          "16": 64,
+          "32": 32,
+          "64": 16
+        },
+        "payload_B": 4194304,
+        "positive": 16,
+        "socket_min": 64
+      }
+    },
+    "ref/edge": {
+      "epoll_between_sends": 15,
+      "geometry": {
+        "page_refs": 1039,
+        "passes": {
+          "128": 16,
+          "16": 79,
+          "32": 47,
+          "64": 31
+        },
+        "payload_B": 4193280,
+        "positive": 16,
+        "socket_min": 79
+      }
+    },
+    "ref/fallback": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1036,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4177920,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "ref/intr": {
+      "epoll_between_sends": 15,
+      "geometry": {
+        "page_refs": 1024,
+        "passes": {
+          "128": 16,
+          "16": 64,
+          "32": 32,
+          "64": 16
+        },
+        "payload_B": 4194304,
+        "positive": 16,
+        "socket_min": 64
+      }
+    },
+    "ref/keep": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1040,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "ref/odd": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1041,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194497,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "ref/range": {
+      "epoll_between_sends": 14,
+      "geometry": {
+        "page_refs": 942,
+        "passes": {
+          "128": 15,
+          "16": 72,
+          "32": 43,
+          "64": 28
+        },
+        "payload_B": 3800001,
+        "positive": 15,
+        "socket_min": 72
+      }
+    },
+    "ref/short": {
+      "epoll_between_sends": 0,
+      "geometry": null
+    },
+    "ref/shortsend": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1040,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "ref/slow": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1040,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 80
+      }
+    },
+    "ref/standard": {
+      "epoll_between_sends": 16,
+      "geometry": {
+        "page_refs": 1040,
+        "passes": {
+          "128": 17,
+          "16": 80,
+          "32": 48,
+          "64": 32
+        },
+        "payload_B": 4194304,
+        "positive": 17,
+        "socket_min": 80
+      }
+    }
+  },
+  "historical": {
+    "page_refs": 1040,
+    "passes": {
+      "128": 17,
+      "16": 80,
+      "32": 48,
+      "64": 32
+    },
+    "payload_B": 4194304,
+    "positive": 17,
+    "socket_min": 80
+  },
+  "media_unmodified": {
+    "seek": {
+      "page_refs": 769,
+      "passes": {
+        "128": 7,
+        "16": 49,
+        "32": 25,
+        "64": 13
+      },
+      "payload_B": 3145728,
+      "positive": 1,
+      "socket_min": 49
+    },
+    "video": {
+      "page_refs": 1024,
+      "passes": {
+        "128": 8,
+        "16": 64,
+        "32": 32,
+        "64": 16
+      },
+      "payload_B": 4194304,
+      "positive": 1,
+      "socket_min": 64
+    }
+  }
+}

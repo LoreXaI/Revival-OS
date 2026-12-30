@@ -1,0 +1,114 @@
+diff -ur a/fs/internal.h b/fs/internal.h
+--- a/fs/internal.h	2026-12-30 02:27:23.012860234 +0100
++++ b/fs/internal.h	2026-12-30 02:28:04.910954899 +0100
+@@ -15,6 +15,7 @@
+ struct shrink_control;
+ struct fs_context;
+ struct pipe_inode_info;
++void pipe_try_grow_direct(struct pipe_inode_info *pipe, unsigned int slots);
+ struct iov_iter;
+ struct mnt_idmap;
+ struct ns_common;
+diff -ur a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
+--- a/fs/nfsd/vfs.c	2026-12-30 02:27:23.014163452 +0100
++++ b/fs/nfsd/vfs.c	2026-12-30 02:28:04.911406651 +0100
+@@ -1060,6 +1060,7 @@
+ 		.total_len	= *count,
+ 		.pos		= offset,
+ 		.u.data		= rqstp,
++		.network_read	= true,
+ 	};
+ 	ssize_t host_err;
+ 
+diff -ur a/fs/pipe.c b/fs/pipe.c
+--- a/fs/pipe.c	2026-12-30 02:27:23.010908596 +0100
++++ b/fs/pipe.c	2026-12-30 02:28:04.911129264 +0100
+@@ -1381,6 +1381,21 @@
+ 	return ret;
+ }
+ 
++/* Only for the empty, task-private direct splice ring.  Account a
++ * successful expansion until free_pipe_info(), even when the caller
++ * restores the smaller working limit between transfers.
++ */
++void pipe_try_grow_direct(struct pipe_inode_info *pipe, unsigned int slots)
++{
++	mutex_lock(&pipe->mutex);
++	if (pipe == current->splice_pipe && !pipe->files &&
++	    pipe_empty(pipe->head, pipe->tail) &&
++	    pipe->ring_size == PIPE_DEF_BUFFERS &&
++	    pipe->max_usage == pipe->ring_size && pipe->user == current_user())
++		pipe_set_size(pipe, slots << PAGE_SHIFT);
++	mutex_unlock(&pipe->mutex);
++}
++
+ /*
+  * Note that i_pipe and i_cdev share the same location, so checking ->i_pipe is
+  * not enough to verify that this is a pipe.
+diff -ur a/fs/splice.c b/fs/splice.c
+--- a/fs/splice.c	2026-12-30 02:27:23.009489294 +0100
++++ b/fs/splice.c	2026-12-30 02:28:04.925704065 +0100
+@@ -1017,6 +1017,8 @@
+ }
+ EXPORT_SYMBOL_GPL(vfs_splice_read);
+ 
++#define REVIVAL_PIPE_SLOTS 64U
++
+ /**
+  * splice_direct_to_actor - splices data directly between two non-pipes
+  * @in:		file to splice from
+@@ -1037,6 +1039,7 @@
+ 	ssize_t ret, bytes;
+ 	size_t len;
+ 	int i, flags, more;
++	unsigned int saved_usage;
+ 
+ 	/*
+ 	 * We require the input to be seekable, as we don't want to randomly
+@@ -1066,6 +1069,19 @@
+ 		current->splice_pipe = pipe;
+ 	}
+ 
++	/* Keep the original working limit for unrelated operations.  Failure
++	 * to enlarge the ring leaves the original working pipe intact.
++	 */
++	saved_usage = pipe->max_usage;
++	if (sd->network_read && sd->total_len > PIPE_DEF_BUFFERS * PAGE_SIZE &&
++	    saved_usage == PIPE_DEF_BUFFERS && S_ISREG(file_inode(in)->i_mode) &&
++	    !(in->f_flags & O_DIRECT) && !IS_DAX(in->f_mapping->host) &&
++	    pipe->user == current_user() && pipe_empty(pipe->head, pipe->tail)) {
++		if (pipe->ring_size == PIPE_DEF_BUFFERS)
++			pipe_try_grow_direct(pipe, REVIVAL_PIPE_SLOTS);
++		pipe->max_usage = pipe->ring_size;
++	}
++
+ 	/*
+ 	 * Do the splice.
+ 	 */
+@@ -1126,6 +1142,7 @@
+ 
+ done:
+ 	pipe->tail = pipe->head = 0;
++	pipe->max_usage = saved_usage;
+ 	file_accessed(in);
+ 	return bytes;
+ 
+@@ -1197,6 +1214,7 @@
+ 		.pos		= *ppos,
+ 		.u.file		= out,
+ 		.splice_eof	= direct_file_splice_eof,
++		.network_read	= actor == direct_splice_actor && S_ISSOCK(file_inode(out)->i_mode),
+ 		.opos		= opos,
+ 	};
+ 	ssize_t ret;
+diff -ur a/include/linux/splice.h b/include/linux/splice.h
+--- a/include/linux/splice.h	2026-12-30 02:27:23.015682197 +0100
++++ b/include/linux/splice.h	2026-12-30 02:28:09.882244963 +0100
+@@ -43,6 +43,7 @@
+ 	loff_t *opos;			/* sendfile: output position */
+ 	size_t num_spliced;		/* number of bytes already spliced */
+ 	bool need_wakeup;		/* need to wake up writer */
++	bool network_read;             /* buffered source to NFSD or socket */
+ };
+ 
+ struct partial_page {

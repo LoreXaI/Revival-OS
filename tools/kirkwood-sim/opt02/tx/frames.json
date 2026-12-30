@@ -1,0 +1,1287 @@
+{
+  "observed_and_checks": {
+    "ack16": [
+      1469,
+      1501
+    ],
+    "ctrl64": {
+      "actor_short": 0,
+      "bvec": 2048,
+      "direct": 33,
+      "eof": 0,
+      "errors": 0,
+      "fresh": 0,
+      "fullslot": 31,
+      "large": 32,
+      "msg_more": 96,
+      "ra_gt32": 0,
+      "ra_pages": 0,
+      "read_B": 8388608,
+      "reads": 33,
+      "requested_B": 8388608,
+      "shortread": 0,
+      "slots": 2064,
+      "socket_B": 8388608,
+      "socket_calls": 129,
+      "socket_short": 0,
+      "sync_ra": 0,
+      "wide": 32
+    },
+    "gap94_closure_ns": 2681479,
+    "gap94_mss": [
+      9,
+      9,
+      12
+    ],
+    "gap94_spacing_ns": [
+      567446,
+      1150813
+    ],
+    "line16_ns": 196864,
+    "phy01_full16_ns": 192471.0
+  },
+  "simulated": [
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 64,
+      "duration_ns": 71348224,
+      "frames": 5888,
+      "max_group_spacing_ns": 270688,
+      "max_train_B": 8388608,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 0,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 64,
+      "duration_ns": 71348224,
+      "frames": 5888,
+      "max_group_spacing_ns": 270688,
+      "max_train_B": 8388608,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 0,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7795185,
+      "batch_KiB": 64,
+      "duration_ns": 79143409,
+      "frames": 5888,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 139760,
+      "median_stride16_ns": 218737.0,
+      "more_if_full": 0,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7795185,
+      "batch_KiB": 64,
+      "duration_ns": 79143409,
+      "frames": 5888,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 139760,
+      "median_stride16_ns": 218737.0,
+      "more_if_full": 0,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7795185,
+      "batch_KiB": 64,
+      "duration_ns": 79143409,
+      "frames": 5888,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 139760,
+      "median_stride16_ns": 218737.0,
+      "more_if_full": 0,
+      "offer_MiB_s": null,
+      "port": [
+        950,
+        32
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7795185,
+      "batch_KiB": 64,
+      "duration_ns": 79143409,
+      "frames": 5888,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 139760,
+      "median_stride16_ns": 218737.0,
+      "more_if_full": 0,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        950,
+        32
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 64,
+      "duration_ns": 88751852,
+      "frames": 5888,
+      "max_group_spacing_ns": 407725,
+      "max_train_B": 65536,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 0,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 64,
+      "duration_ns": 88751852,
+      "frames": 5888,
+      "max_group_spacing_ns": 407725,
+      "max_train_B": 65536,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 0,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 64,
+      "duration_ns": 88751852,
+      "frames": 5888,
+      "max_group_spacing_ns": 407725,
+      "max_train_B": 65536,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 0,
+      "offer_MiB_s": 90,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 64,
+      "duration_ns": 88751852,
+      "frames": 5888,
+      "max_group_spacing_ns": 407725,
+      "max_train_B": 65536,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 0,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 64,
+      "duration_ns": 88751852,
+      "frames": 5888,
+      "max_group_spacing_ns": 407725,
+      "max_train_B": 65536,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 0,
+      "offer_MiB_s": 90,
+      "port": [
+        950,
+        32
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 64,
+      "duration_ns": 88751852,
+      "frames": 5888,
+      "max_group_spacing_ns": 407725,
+      "max_train_B": 65536,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 0,
+      "offer_MiB_s": 90,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        950,
+        32
+      ],
+      "simulated_groups": 384,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 128,
+      "duration_ns": 71302144,
+      "frames": 5824,
+      "max_group_spacing_ns": 270688,
+      "max_train_B": 8388608,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 64,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 128,
+      "duration_ns": 71302144,
+      "frames": 5824,
+      "max_group_spacing_ns": 270688,
+      "max_train_B": 8388608,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 64,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789730,
+      "batch_KiB": 128,
+      "duration_ns": 79091874,
+      "frames": 5824,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 139760,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 64,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789730,
+      "batch_KiB": 128,
+      "duration_ns": 79091874,
+      "frames": 5824,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 139760,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 64,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789730,
+      "batch_KiB": 128,
+      "duration_ns": 79091874,
+      "frames": 5824,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 139760,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 64,
+      "offer_MiB_s": null,
+      "port": [
+        950,
+        32
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789730,
+      "batch_KiB": 128,
+      "duration_ns": 79091874,
+      "frames": 5824,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 139760,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 64,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        950,
+        32
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 128,
+      "duration_ns": 88614096,
+      "frames": 5824,
+      "max_group_spacing_ns": 545481,
+      "max_train_B": 131072,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 64,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 128,
+      "duration_ns": 88614096,
+      "frames": 5824,
+      "max_group_spacing_ns": 545481,
+      "max_train_B": 131072,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 64,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 128,
+      "duration_ns": 88614096,
+      "frames": 5824,
+      "max_group_spacing_ns": 545481,
+      "max_train_B": 131072,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 64,
+      "offer_MiB_s": 90,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 128,
+      "duration_ns": 88614096,
+      "frames": 5824,
+      "max_group_spacing_ns": 545481,
+      "max_train_B": 131072,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 64,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 128,
+      "duration_ns": 88614096,
+      "frames": 5824,
+      "max_group_spacing_ns": 545481,
+      "max_train_B": 131072,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 64,
+      "offer_MiB_s": 90,
+      "port": [
+        950,
+        32
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 128,
+      "duration_ns": 88614096,
+      "frames": 5824,
+      "max_group_spacing_ns": 545481,
+      "max_train_B": 131072,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 64,
+      "offer_MiB_s": 90,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        950,
+        32
+      ],
+      "simulated_groups": 320,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 256,
+      "duration_ns": 71302144,
+      "frames": 5824,
+      "max_group_spacing_ns": 270688,
+      "max_train_B": 8388608,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 256,
+      "duration_ns": 71302144,
+      "frames": 5824,
+      "max_group_spacing_ns": 270688,
+      "max_train_B": 8388608,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789332,
+      "batch_KiB": 256,
+      "duration_ns": 79091476,
+      "frames": 5824,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789332,
+      "batch_KiB": 256,
+      "duration_ns": 79091476,
+      "frames": 5824,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789332,
+      "batch_KiB": 256,
+      "duration_ns": 79091476,
+      "frames": 5824,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        950,
+        32
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789332,
+      "batch_KiB": 256,
+      "duration_ns": 79091476,
+      "frames": 5824,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        950,
+        32
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 256,
+      "duration_ns": 88880414,
+      "frames": 5824,
+      "max_group_spacing_ns": 820274,
+      "max_train_B": 262144,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 96,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 256,
+      "duration_ns": 88880414,
+      "frames": 5824,
+      "max_group_spacing_ns": 820274,
+      "max_train_B": 262144,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 96,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 3690779,
+      "batch_KiB": 256,
+      "duration_ns": 88880414,
+      "frames": 5824,
+      "max_group_spacing_ns": 704809,
+      "max_train_B": 140456,
+      "median_stride16_ns": 209796.0,
+      "more_if_full": 96,
+      "offer_MiB_s": 90,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 3690779,
+      "batch_KiB": 256,
+      "duration_ns": 88880414,
+      "frames": 5824,
+      "max_group_spacing_ns": 704809,
+      "max_train_B": 140456,
+      "median_stride16_ns": 209796.0,
+      "more_if_full": 96,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 3690779,
+      "batch_KiB": 256,
+      "duration_ns": 88880414,
+      "frames": 5824,
+      "max_group_spacing_ns": 704809,
+      "max_train_B": 140456,
+      "median_stride16_ns": 209796.0,
+      "more_if_full": 96,
+      "offer_MiB_s": 90,
+      "port": [
+        950,
+        32
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 3690779,
+      "batch_KiB": 256,
+      "duration_ns": 88880414,
+      "frames": 5824,
+      "max_group_spacing_ns": 704809,
+      "max_train_B": 140456,
+      "median_stride16_ns": 209796.0,
+      "more_if_full": 96,
+      "offer_MiB_s": 90,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        950,
+        32
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 512,
+      "duration_ns": 71290624,
+      "frames": 5808,
+      "max_group_spacing_ns": 270688,
+      "max_train_B": 8388608,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 112,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 512,
+      "duration_ns": 71290624,
+      "frames": 5808,
+      "max_group_spacing_ns": 270688,
+      "max_train_B": 8388608,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 112,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789019,
+      "batch_KiB": 512,
+      "duration_ns": 79079643,
+      "frames": 5808,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 112,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789019,
+      "batch_KiB": 512,
+      "duration_ns": 79079643,
+      "frames": 5808,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 112,
+      "offer_MiB_s": null,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789019,
+      "batch_KiB": 512,
+      "duration_ns": 79079643,
+      "frames": 5808,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 112,
+      "offer_MiB_s": null,
+      "port": [
+        950,
+        32
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789019,
+      "batch_KiB": 512,
+      "duration_ns": 79079643,
+      "frames": 5808,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 112,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        950,
+        32
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 512,
+      "duration_ns": 87788997,
+      "frames": 5808,
+      "max_group_spacing_ns": 1370580,
+      "max_train_B": 524288,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 112,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 0,
+      "batch_KiB": 512,
+      "duration_ns": 87788997,
+      "frames": 5808,
+      "max_group_spacing_ns": 1370580,
+      "max_train_B": 524288,
+      "median_stride16_ns": 196864.0,
+      "more_if_full": 112,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 5806608,
+      "batch_KiB": 512,
+      "duration_ns": 88151910,
+      "frames": 5808,
+      "max_group_spacing_ns": 1007667,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 112,
+      "offer_MiB_s": 90,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 5806608,
+      "batch_KiB": 512,
+      "duration_ns": 88151910,
+      "frames": 5808,
+      "max_group_spacing_ns": 1007667,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 112,
+      "offer_MiB_s": 90,
+      "port": [
+        1000,
+        16384
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 5806608,
+      "batch_KiB": 512,
+      "duration_ns": 88151910,
+      "frames": 5808,
+      "max_group_spacing_ns": 1007667,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 112,
+      "offer_MiB_s": 90,
+      "port": [
+        950,
+        32
+      ],
+      "queue": [
+        900,
+        16
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 5806608,
+      "batch_KiB": 512,
+      "duration_ns": 88151910,
+      "frames": 5808,
+      "max_group_spacing_ns": 1007667,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 112,
+      "offer_MiB_s": 90,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        950,
+        32
+      ],
+      "simulated_groups": 272,
+      "socket_calls": 128,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 1,
+      "additional_gate_ns": 7926864,
+      "batch_KiB": 256,
+      "duration_ns": 79229008,
+      "frames": 5824,
+      "max_group_spacing_ns": 13695,
+      "max_train_B": 139008,
+      "median_stride16_ns": 219118.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 5824,
+      "socket_calls": 129,
+      "tclk_Hz": 166666667
+    },
+    {
+      "TSO_max": 16,
+      "additional_gate_ns": 7926864,
+      "batch_KiB": 256,
+      "duration_ns": 79229008,
+      "frames": 5824,
+      "max_group_spacing_ns": 219119,
+      "max_train_B": 139008,
+      "median_stride16_ns": 219118.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 385,
+      "socket_calls": 129,
+      "tclk_Hz": 166666667
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7926864,
+      "batch_KiB": 256,
+      "duration_ns": 79229008,
+      "frames": 5824,
+      "max_group_spacing_ns": 301288,
+      "max_train_B": 139008,
+      "median_stride16_ns": 219118.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 166666667
+    },
+    {
+      "TSO_max": 1,
+      "additional_gate_ns": 7789332,
+      "batch_KiB": 256,
+      "duration_ns": 79091476,
+      "frames": 5824,
+      "max_group_spacing_ns": 13672,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 5824,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 16,
+      "additional_gate_ns": 7789332,
+      "batch_KiB": 256,
+      "duration_ns": 79091476,
+      "frames": 5824,
+      "max_group_spacing_ns": 218738,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 385,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    },
+    {
+      "TSO_max": 22,
+      "additional_gate_ns": 7789332,
+      "batch_KiB": 256,
+      "duration_ns": 79091476,
+      "frames": 5824,
+      "max_group_spacing_ns": 300765,
+      "max_train_B": 140456,
+      "median_stride16_ns": 218738.0,
+      "more_if_full": 96,
+      "offer_MiB_s": null,
+      "port": [
+        900,
+        16
+      ],
+      "queue": [
+        1000,
+        16384
+      ],
+      "simulated_groups": 289,
+      "socket_calls": 129,
+      "tclk_Hz": 200000000
+    }
+  ]
+}

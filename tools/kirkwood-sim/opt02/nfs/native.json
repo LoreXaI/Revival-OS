@@ -1,0 +1,32 @@
+{
+  "base": "8c18797d74b81813ff5fdf2dbec0e931226179e3",
+  "original": "0e8988b5dba315aa4ff07189bc49d3ee2b340132f7f3237bf07683da0eeefd44",
+  "patch": "12825375281d414bbdb43371aec50dcedb0259c7f0bb0ee0b72ca454750dbe75",
+  "patched": "e45da8df3435224a8c71fa897307259e832d09de4507aa84868f6532d0180d2b",
+  "reverse": true,
+  "source": "buildroot/full-system/revival-nfs-read-only",
+  "synthetic_cases": {
+    "/bin/sh": [
+      "ro",
+      "rw",
+      "zero",
+      "active",
+      "incompatible",
+      "missing",
+      "refused",
+      "mismatch",
+      "later_failure"
+    ],
+    "busybox ash": [
+      "ro",
+      "rw",
+      "zero",
+      "active",
+      "incompatible",
+      "missing",
+      "refused",
+      "mismatch",
+      "later_failure"
+    ]
+  }
+}
