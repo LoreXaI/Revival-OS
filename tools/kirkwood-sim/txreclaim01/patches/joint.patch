@@ -1,0 +1,32 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -1129,6 +1129,11 @@
+ 
+ 	}
+ 
++	/* No published work can need a restart on a drained ring. */
++	if (!force && !txq->tx_desc_count &&
++	    txq->tx_used_desc == txq->tx_curr_desc)
++		mp->work_tx_end &= ~(1 << txq->index);
++
+ 	__netif_tx_unlock_bh(nq);
+ 
+ 	if (reclaimed < budget)
+@@ -2327,12 +2332,14 @@
+ 		if (work_tbd > 16)
+ 			work_tbd = 16;
+ 
+-		if (mp->work_tx_end & queue_mask) {
+-			txq_kick(mp->txq + queue);
+-		} else if (tx_left && (mp->work_tx & queue_mask)) {
++		if (tx_left && (mp->work_tx & queue_mask)) {
+ 			tx_left -= txq_reclaim(mp->txq + queue,
+ 					       min(tx_left, TX_QUANTUM), 0);
++			if (mp->work_tx_end & queue_mask)
++				txq_kick(mp->txq + queue);
+ 			txq_maybe_wake(mp->txq + queue);
++		} else if (mp->work_tx_end & queue_mask) {
++			txq_kick(mp->txq + queue);
+ 		} else if (mp->work_rx & queue_mask) {
+ 			work_done += rxq_process(mp->rxq + queue, work_tbd);
+ 		} else if (refill_left && !mp->oom &&

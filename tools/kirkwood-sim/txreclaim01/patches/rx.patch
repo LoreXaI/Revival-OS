@@ -1,0 +1,18 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2281,2 +2281,3 @@
+ 	int tx_left = TX_CREDIT;
++	bool probed = false;
+ 	int work_done;
+@@ -2336,2 +2337,11 @@
+ 		} else if (mp->work_rx & queue_mask) {
++			/* One chance before RX, normal DMA checks and credit. */
++			if (!IS_ENABLED(CONFIG_SMP) && !probed && tx_left &&
++			    mp->txq_count == 1 && !queue) {
++				probed = true;
++				if (READ_ONCE(mp->txq[0].tx_desc_count)) {
++					mp->work_tx |= 1;
++					continue;
++				}
++			}
+ 			work_done += rxq_process(mp->rxq + queue, work_tbd);

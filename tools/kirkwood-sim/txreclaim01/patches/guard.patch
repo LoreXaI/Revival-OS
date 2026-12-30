@@ -1,0 +1,14 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2192,8 +2192,9 @@
+ 
+ 	if (int_cause) {
+ 		wrlp(mp, INT_CAUSE, ~int_cause);
+-		mp->work_tx_end |= ((int_cause & INT_TX_END) >> 19) &
+-				~(rdlp(mp, TXQ_COMMAND) & 0xff);
++		if (int_cause & INT_TX_END)
++			mp->work_tx_end |= ((int_cause & INT_TX_END) >> 19) &
++					~(rdlp(mp, TXQ_COMMAND) & 0xff);
+ 		mp->work_rx |= (int_cause & INT_RX) >> 2;
+ 	}
+ 
