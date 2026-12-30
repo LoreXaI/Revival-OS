@@ -25,9 +25,10 @@ La ricevuta di avvio di [OPT-01](opt-01.md) vincola la radice `f831bdda`, il ker
 | Verifica | Risultato e limite |
 | --- | --- |
 | Controller nativo | Driver `sata_mv`, due `phy-mvebu-sata`, ata5 e ata6 senza collegamenti negoziati. Il registro disponibile non conserva il dettaglio del probe iniziale. |
+| Interrupt | Il primo filtro ha omesso le due righe. Le [letture successive](evidence/sata-01-r/v1/ge1-before.json) mostrano IRQ 35 del 7042 a 89.970 e IRQ 36 del Kirkwood a zero. Sono contatori cumulativi. Senza link SATA esterno lo zero lascia aperta la verifica di un completamento. |
 | PCIe | Root 6282 rev. 00, 7042 rev. 02, Gen1 ×1. Capacità payload 128 e 256 B, configurazione 128 B e MRRS 512 B su entrambi. |
 | RAID e volume | Porte relative 1 e 2 del 7042, entrambi i membri sincronizzati, array pulito e inattivo, degrado, mismatch ed errori ext4 a zero. |
-| Ethernet | Entrambi i driver associati. GE0 a 1 Gbit/s, GE1 senza portante al primo riscontro. |
+| Ethernet | Entrambe abilitate. GE1 senza portante al primo riscontro. Con il notebook collegato direttamente, GE0 e GE1 simultaneamente a **1 Gbit/s full duplex**. Sei frame ricevuti su GE1 senza errori, nessun indirizzo assegnato. Su questo avvio resta fuori prova il traffico IP bidirezionale di GE1. |
 | Servizi e salute | Sul medesimo avvio protezione normale, due stati disco buoni, Samba S1, dashboard TLS, rTorrent e Media operativi. Cache di alimentazione con entrambi i dischi in rotazione. SMART attivo, passaggio al sonno e verifica visiva della dashboard non sono stati ripetuti in questo campione. |
 
 ## Che cosa accade se cambia la numerazione?
@@ -59,4 +60,4 @@ python3 -B tools/consolidation-191/sata/replay.py | cmp - wiki/docs/testing/evid
 
 Le prove offline comprendono applicazione e inversione, confronto delle varianti e rifiuto delle alterazioni. La personalizzazione richiede il deposito privato. Riutilizzando zImage e moduli della 96, il confronto riproduce il DTB e la coppia NOR storica, con 169.804 byte di margine nel prefisso. Il ritorno USB firmato a `2e6dee83` mantiene questa NOR. Il ritorno storico da 96 a H3 richiede invece la corrispondente root P4. Nessuno dei due è stato eseguito per questa verifica.
 
-[Confronto dei DTB](evidence/sata-01-r/v1/build.json) · [Consumatori e prove](evidence/sata-01-r/v1/consumers.json) · [Inventario fisico](evidence/sata-01-r/v1/nas.json) · [Manifesto](evidence/sata-01-r/v1/manifest.json) · [Impronte](evidence/sata-01-r/v1/SHA256SUMS.txt)
+[Confronto dei DTB](evidence/sata-01-r/v1/build.json) · [Consumatori e prove](evidence/sata-01-r/v1/consumers.json) · [Inventario fisico](evidence/sata-01-r/v1/nas.json) · [Doppia portante](evidence/sata-01-r/v1/ge1.json) · [Manifesto](evidence/sata-01-r/v1/manifest.json) · [Impronte](evidence/sata-01-r/v1/SHA256SUMS.txt)

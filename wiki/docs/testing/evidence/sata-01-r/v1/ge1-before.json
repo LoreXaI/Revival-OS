@@ -1,0 +1,49 @@
+{
+  "fdt_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "ge1_address_counts": {
+    "ipv4": 0,
+    "ipv6": 0
+  },
+  "network": {
+    "GE0": {
+      "administratively_up": true,
+      "carrier": true,
+      "carrier_changes": "7",
+      "device/power/control": "auto",
+      "device/power/runtime_status": "unsupported",
+      "duplex": "full",
+      "flags": "0x1003",
+      "operstate": "up",
+      "rx_dropped": "4",
+      "rx_errors": "0",
+      "rx_packets": "1899873",
+      "speed": "1000",
+      "tx_dropped": "0",
+      "tx_errors": "0",
+      "tx_packets": "835151"
+    },
+    "GE1": {
+      "administratively_up": true,
+      "carrier": false,
+      "carrier_changes": "2",
+      "device/power/control": "auto",
+      "device/power/runtime_status": "unsupported",
+      "duplex": "unknown",
+      "flags": "0x1003",
+      "operstate": "down",
+      "rx_dropped": "0",
+      "rx_errors": "0",
+      "rx_packets": "0",
+      "speed": "-1",
+      "tx_dropped": "0",
+      "tx_errors": "0",
+      "tx_packets": "0"
+    }
+  },
+  "sata_irq_rows": [
+    "35:      89970  mvebu-INTx   0 Level     sata_mv[0000:01:00.0]",
+    "36:          0  interrupt-controller@20200  21 Edge      sata_mv[f1080000.sata]"
+  ],
+  "scope": "Passive local link state while the laptop was testing its port on the router. No GE1 traffic test.",
+  "source_sha256": "fd4bc24e2f0649c89186fe02c4cf57f33f53bbf425c293c4aa06f57fec2359b5"
+}
