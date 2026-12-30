@@ -1,0 +1,81 @@
+"""OPT-02-PHY. Recompute the passive boundary and NFSD overlap on guest records."""
+
+import json
+from pathlib import Path
+
+
+def require(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def boundary(records):
+    require(len(records)==3, "attempts")
+    for item in records[:2]:
+        require(item["rc"] == 255 and not item["lines"] and not item["complete"], "unexpected sample")
+    ok = records[2]
+    require(ok["complete"] and ok["rc"] == 0, "missing boundary")
+
+    def get(label):
+        values = [s[len(label)+1:] for s in ok["lines"] if s.startswith(label+" ")]
+        require(len(values)==1, label)
+        return values[0]
+
+    for key, value in (("md level","raid1"),("md sync_action","idle"),("md degraded","0"),
+                       ("md mismatch_cnt","0"),("ext4 errors_count","0"),("ext4 forced_shutdown","0"),
+                       ("nfs versions","+3"),("nfs exports","managed=1 total=1 guarded=1"),
+                       ("nfs recovery-intent","read-write"),("nfs owner","read-write"),
+                       ("protection","1 0 0 0 0 0")):
+        require(get(key)==value,key)
+    for i in ("0","1"):
+        require("md rd"+i+" in_sync" in ok["lines"] and get("md rd"+i+" controller")=="7042","member")
+    networks={}
+    for i in ("eth0","eth1"):
+        prefix="net "+i+" "
+        queues=get(prefix+"queues").split()
+        require(queues==["tx-0"] and get(prefix+"hw_tx_profile")=="unavailable","TX source changed")
+        networks[i]={"queues":queues,"carrier":int(get(prefix+"carrier")),"driver":get(prefix+"driver"),
+                     "MTU":int(get(prefix+"mtu")),"tx_bw_control":None}
+    values=[int(get(s)) for s in ("nfs threads","nfs max_block_size","md read_ahead_kb")]
+    require(values==[2,65536,128],"baseline")
+    return dict(nfs_threads=values[0],nfs_max_bytes=values[1],md_ra_KiB=values[2],interfaces=networks,
+                irq_cumulative={s:int(get("irq "+s)) for s in ("sata-7042","sata-kirkwood")},
+                elapsed_pc_ms=[r["elapsed_ns"]/1e6 for r in records],
+                uptime_s=[float(get("uptime_"+s)) for s in ("begin","end")])
+
+
+def pairs(sample):
+    lines=sample["records"]
+    require(lines[-1]=="FINISH rc=0","guest exit")
+    out=[]
+    for pos,line in enumerate(lines):
+        if not line.startswith("TEST ") or " rw " not in line:
+            continue
+        name=line.split()[1]
+        window=lines[pos:lines.index("WRITE-OK "+name,pos)]
+        def run(role):
+            start,=[i for i,s in enumerate(window) if s.startswith("RUN "+role+" ")]
+            return window[start:window.index("END-RUN",start)]
+        rd,wr=run("RD"),run("WR")
+        t0,t1 = map(int,rd[0].split()[3:5])
+        u0,u1,end=map(int,wr[0].split()[3:6])
+        intervals,=[list(map(int,s.split()[1:])) for s in rd if s.startswith("GAPS ")]
+        require(len(intervals)==128 and sum(intervals)==t1-t0 and min(intervals)>0,"reader")
+        a,b=[list(map(int,s.split()[2:])) for s in rd if s.startswith("RPC proc3 ")]
+        require(len(a)==len(b)==23 and a[0]==b[0]==22,"NFSv3")
+        calls=[b[i]-a[i] for i in (7,8,22)]
+        require(min(calls)>=0 and u0<u1<=end,"counter or clock")
+        out.append(dict(profile=name,read_write_commit_during_rd=calls,
+                        reader_p95_ms=sorted(intervals)[121]/1e6,
+                        app_overlap_ms=max(0,min(t1,u1)-max(t0,u0))/1e6,
+                        writer_end_buffered_minus_reader_ms=(u1-t1)/1e6))
+    require(len(out)==6 and len({r["profile"] for r in out})==6,"suite")
+    return out
+
+
+if __name__=="__main__":
+    here=Path(__file__).resolve().parent
+    sample=json.loads((here/"samples.json").read_bytes())
+    print(json.dumps({"physical":boundary(sample["receipts"]),
+                      "guest":{key:pairs(value) for key,value in sample["guest"].items()}},
+                     sort_keys=True,indent=2))

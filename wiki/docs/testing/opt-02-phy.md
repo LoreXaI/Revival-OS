@@ -1,0 +1,44 @@
+# Quale limite NFS conviene alla 1.91?
+
+**OPT-02-PHY · candidata 1.91 standalone · 30 dicembre 2026.** Il riferimento fisico usa NFSv3 TCP a due worker, massimo di 64 KiB e lettura anticipata di 128 KiB sul volume RAID1. La scelta fra 256 e 512 KiB richiede il confronto sul Feroceon. La geometria delle richieste al disco si valuta separatamente.
+
+[Configurazione SATA](sata-01-r.md) · [RAID1 LDMIA-U](raid1-191.md) · [CTR e MC-14](opt-01.md) · [Manutenzione](sched-00.md)
+
+## Cosa è stato osservato sul NAS?
+
+Il riscontro passivo è legato allo stesso avvio H3 con immagine USB `f831bdda` di OPT-01. La revisione sorgente di riferimento è `b91e2f8`. Due tentativi di trasporto non hanno restituito campioni. Dopo il ripristino del collegamento, il controllo in sola lettura ha verificato quanto segue.
+
+| Componente | Dato iniziale | Uso nel confronto |
+| --- | --- | --- |
+| NFSD | 65.536 byte, due worker, un solo export in lettura e scrittura | Riacquisire questi valori prima di una modifica temporanea |
+| RAID1 | Inattivo, due membri sincronizzati sul 7042, dischi in standby, nessun errore ext4 | Fissare identità e generazione del volume, conservare le code dei membri |
+| Interruzioni | 203.478 sul 7042 e 0 sul SATA integrato | I valori sono cumulativi. Servono due campioni per calcolare IRQ/MiB |
+| Ethernet | GE0 con portante, GE1 senza, una coda esportata `tx-0` e MTU 1500 su ciascuna porta | Stesse condizioni durante i confronti |
+
+**HW-TX-01.** Il driver integrato nella NOR non espone `hw_tx_profile`. Il campo mancante resta nullo. Non equivale al valore zero dell'enumerazione che indica un regolatore assente. I 200 MHz di TCLK provengono dal firmware diagnostico storico 91 R4. La patch per leggere il risultato del probe richiede un avvio diagnostico separato e un ritorno qualificato. Il conteggio delle code non distingue i layout. Nessun accesso sperimentale ai registri. Per ASYM-01 resta da verificare la codifica della coda sul 6282. La specifica 6281 colloca la capacità nei bit 31–16 e il rate nei bit 14–0. Linux 6.12.119 usa uno spostamento di 10 e limita il rate a 10 bit.
+
+## Perché servono due prove fisiche?
+
+L'export ordinario comprende la radice dati. Samba espone la stessa radice forzando l'identità di servizio usata da NFS con `all_squash`. Una directory 0700 accessibile a quell'identità sarebbe raggiungibile anche attraverso Samba. Il controllo si è fermato prima della creazione. La verifica riguarda la configurazione, senza aprire dati personali.
+
+- **Costo RPC.** Il confronto separato in RAM richiede la sospensione dell'export ordinario, un solo PC autorizzato, un solo export temporaneo protetto e lo stesso contenuto per ogni limite. Verificare anche la negoziazione libera, le RPC effettive e l'integrità a entrambe le estremità. Un `fsync` su tmpfs non dimostra persistenza su disco.
+- **Costo storage.** Un file anonimo sul volume consente di ripetere le letture senza creare un percorso condiviso. Ogni cambio di readahead richiede una nuova apertura. Confrontare i settori oltre alle richieste completate, alle fusioni e agli IRQ. Un vantaggio locale non dimostra da solo un guadagno end-to-end con NFS, HTTP o ReadyMedia.
+
+## Quali verifiche precedono la scelta?
+
+I [controlli offline](evidence/opt-02-phy/v1/checks.json) includono le alternative [N256](evidence/opt-02-phy/v1/N256.patch) e [N512](evidence/opt-02-phy/v1/N512.patch). Ciascuna agisce sul launcher condiviso in lettura e scrittura prima di creare il listener. Le due patch sono alternative da valutare singolarmente. Le impostazioni di autorizzazione e il numero di worker restano invariati. A servizio fermo il massimo sopravvive. Occorre ripristinare il valore positivo rilevato e verificarlo prima e dopo l'avvio. Scrivere zero non ripristina il calcolo automatico.
+
+Per ciascuna proposta sono passati 61 casi su tre interpreti, compresa BusyBox ARM con comandi esterni simulati. Due ricostruzioni private dell'immagine per profilo sono identiche tra loro. Cambiano i tre blocchi del launcher e il blocco del suo inode. La verifica del filesystem e del collegamento per la modalità scrivibile è positiva. I 50 scenari sul readahead usano chiamate di sistema simulate. Restano da verificare sul sistema integrato il passaggio a lettura e scrittura e la persistenza della configurazione scelta.
+
+## I due servizi lavoravano davvero insieme nel guest?
+
+Nel primo confronto ARM926 i processi lettore e scrittore si sovrappongono in tutte le dodici coppie. Durante ciascuna lettura i contatori del server riportano **zero WRITE e zero COMMIT**. Con richieste applicative da 64 KiB e readahead di 256 KiB sia N256 sia N512 usano 64 READ per 8 MiB. Il p95 del lettore sale da 5,41 a 7,00 ms e da 6,38 a 8,07 ms nei due ordini. Non si può attribuire questo aumento a WRITE simultanee sul server. L'ultimo tratto di scrittura in memoria termina fra 99 e 175 ms dopo l'ultima lettura.
+
+## Come ripetere la riduzione?
+
+Nella cartella del [manifesto](evidence/opt-02-phy/v1/manifest.json) verificare le [impronte](evidence/opt-02-phy/v1/SHA256SUMS.txt) ed eseguire il [riduttore](evidence/opt-02-phy/v1/replay.py.txt) sui [campioni](evidence/opt-02-phy/v1/samples.json). Confrontare l'uscita con i [risultati](evidence/opt-02-phy/v1/results.json). Il replay è locale e non avvia servizi. La riproduzione delle immagini richiede l'archivio privato.
+
+```sh
+sha256sum -c SHA256SUMS.txt
+python3 -B replay.py.txt | cmp - results.json
+```

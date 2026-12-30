@@ -1,0 +1,178 @@
+{
+  "guest": {
+    "fw": [
+      {
+        "app_overlap_ms": 207.544,
+        "profile": "64",
+        "read_write_commit_during_rd": [
+          128,
+          0,
+          0
+        ],
+        "reader_p95_ms": 9.737,
+        "writer_end_buffered_minus_reader_ms": 130.823
+      },
+      {
+        "app_overlap_ms": 188.36,
+        "profile": "256",
+        "read_write_commit_during_rd": [
+          64,
+          0,
+          0
+        ],
+        "reader_p95_ms": 5.845,
+        "writer_end_buffered_minus_reader_ms": 138.753
+      },
+      {
+        "app_overlap_ms": 146.297,
+        "profile": "512",
+        "read_write_commit_during_rd": [
+          64,
+          0,
+          0
+        ],
+        "reader_p95_ms": 7.137,
+        "writer_end_buffered_minus_reader_ms": 174.083
+      },
+      {
+        "app_overlap_ms": 173.005,
+        "profile": "256ra",
+        "read_write_commit_during_rd": [
+          64,
+          0,
+          0
+        ],
+        "reader_p95_ms": 5.414,
+        "writer_end_buffered_minus_reader_ms": 148.183
+      },
+      {
+        "app_overlap_ms": 165.654,
+        "profile": "512ra",
+        "read_write_commit_during_rd": [
+          64,
+          0,
+          0
+        ],
+        "reader_p95_ms": 6.997,
+        "writer_end_buffered_minus_reader_ms": 143.523
+      },
+      {
+        "app_overlap_ms": 201.03,
+        "profile": "locked",
+        "read_write_commit_during_rd": [
+          128,
+          0,
+          0
+        ],
+        "reader_p95_ms": 9.315,
+        "writer_end_buffered_minus_reader_ms": 112.189
+      }
+    ],
+    "rv": [
+      {
+        "app_overlap_ms": 165.719,
+        "profile": "locked",
+        "read_write_commit_during_rd": [
+          128,
+          0,
+          0
+        ],
+        "reader_p95_ms": 6.523,
+        "writer_end_buffered_minus_reader_ms": 153.006
+      },
+      {
+        "app_overlap_ms": 190.613,
+        "profile": "512ra",
+        "read_write_commit_during_rd": [
+          64,
+          0,
+          0
+        ],
+        "reader_p95_ms": 8.074,
+        "writer_end_buffered_minus_reader_ms": 99.508
+      },
+      {
+        "app_overlap_ms": 180.059,
+        "profile": "256ra",
+        "read_write_commit_during_rd": [
+          64,
+          0,
+          0
+        ],
+        "reader_p95_ms": 6.38,
+        "writer_end_buffered_minus_reader_ms": 111.834
+      },
+      {
+        "app_overlap_ms": 176.716,
+        "profile": "512",
+        "read_write_commit_during_rd": [
+          64,
+          0,
+          0
+        ],
+        "reader_p95_ms": 8.028,
+        "writer_end_buffered_minus_reader_ms": 133.27
+      },
+      {
+        "app_overlap_ms": 168.211,
+        "profile": "256",
+        "read_write_commit_during_rd": [
+          64,
+          0,
+          0
+        ],
+        "reader_p95_ms": 8.773,
+        "writer_end_buffered_minus_reader_ms": 153.091
+      },
+      {
+        "app_overlap_ms": 189.074,
+        "profile": "64",
+        "read_write_commit_during_rd": [
+          128,
+          0,
+          0
+        ],
+        "reader_p95_ms": 7.877,
+        "writer_end_buffered_minus_reader_ms": 133.117
+      }
+    ]
+  },
+  "physical": {
+    "elapsed_pc_ms": [
+      8012.383255,
+      3095.410567,
+      518.375254
+    ],
+    "interfaces": {
+      "eth0": {
+        "MTU": 1500,
+        "carrier": 1,
+        "driver": "mv643xx_eth_port",
+        "queues": [
+          "tx-0"
+        ],
+        "tx_bw_control": null
+      },
+      "eth1": {
+        "MTU": 1500,
+        "carrier": 0,
+        "driver": "mv643xx_eth_port",
+        "queues": [
+          "tx-0"
+        ],
+        "tx_bw_control": null
+      }
+    },
+    "irq_cumulative": {
+      "sata-7042": 203478,
+      "sata-kirkwood": 0
+    },
+    "md_ra_KiB": 128,
+    "nfs_max_bytes": 65536,
+    "nfs_threads": 2,
+    "uptime_s": [
+      64527.71,
+      64528.02
+    ]
+  }
+}

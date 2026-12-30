@@ -1,0 +1,59 @@
+{
+  "attachments": {
+    "N256.patch": "4d80bfe69bdb674ca38b16ba658b923e35e11117bbd58587da09fad6bfa5a147",
+    "N512.patch": "d36e6e67b5b75bb9262a85c7e945649a5c35af0a0a99169e882f480775b988cf",
+    "checks.json": "9f1d3bc8dc2dc9b357e8ba1bc4c8bd072e1ee53e28f87adfa2b04203b076824f",
+    "replay.py.txt": "840ec7e69d0a511bbd7485de958f10762a52bc212e872178ad71b0cf2f322cc8",
+    "results.json": "a5be572973dcf935df1eacbbad73df3d95457c7c6fd2ce20920a9b553eb1549c",
+    "samples.json": "460f0fb77b1f5201829fe24b85e6ac7b0b6deaae1e17f11f28692c52544c6261"
+  },
+  "campaign": "OPT-02-PHY",
+  "code": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+  "conditions": "Kirkwood 6282 H3, USB CTR MC-14, Linux 6.12.119. Controllo passivo in standby. ARM926 separato con due membri sintetici e client NFSv3 TCP loopback.",
+  "limits": "Nessun trasferimento fisico in questo lotto. Verifiche di immagine e di errore offline. Solo il deposito privato contiene immagini e verbali originali.",
+  "private": {
+    "a/FREEZE.md": "6a8be70f5b7ff195786fa7aeb93973461c056065e8ef863845d3dc19ff5ce7c9",
+    "a/SCOPES.md": "01918ccd07f0ef5ef903b4eafdbbea27919e5a92c94c330ca6d952a92f5c6a16",
+    "a/collect.py": "905464e5c7dcc427b19e3711502b205d7248494181dbad01ac6de95212fb14ec",
+    "a/md/SHA256SUMS": "9b2f88100cfdda1289cf0c2dade502245ca47a0d64f45eb89fc9e065454b2602",
+    "a/nfs/SHA256SUMS": "a778a6e15a8d8ac4708bc547ec679c37f76620f04f7dda95ca1b2781a6d609ed",
+    "a/p1/baseline.py": "2bcbb2b75fbc12036071e1fefba5d9753d872c597b4e034233eac5a275ac7658",
+    "a/p1/nfs_image.py": "54d2217d6b941603f830b35fb2169ce89ae01cd0b4dde4f582c34a7ce79d7e29",
+    "b/fixture-scope.py": "597217cab4c4d2bf34f2384506660d109de80aa405de94bf68da9db2942f44a7",
+    "b/preflight.py": "132b608fae8d2925ba07caaf36d297fe494651c2c76aae95f8850055adf5b463",
+    "c/FORECAST.md": "a36f4eb3ae8f174231dce1d3c749a21c3896e816d80023c45e6d5defe9e2df4a",
+    "c/nfs/public/records.json": "7e5b68c4e29bbb9e357d40d55a42906c42a5fd976fdf693da8c97447cd69ae7c"
+  },
+  "reproduce": "Dalla directory degli allegati eseguire sha256sum -c SHA256SUMS.txt e python3 -B replay.py.txt | cmp - results.json. In un checkout isolato alla revisione code verificare ogni alternativa con git apply --check separatamente.",
+  "sources": [
+    {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "buildroot/full-system/revival-nfs-read-only",
+      "sha256": "0e8988b5dba315aa4ff07189bc49d3ee2b340132f7f3237bf07683da0eeefd44"
+    },
+    {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "buildroot/full-system/revival-raid-startup",
+      "sha256": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3"
+    },
+    {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "wiki/docs/testing/evidence/opt-01/v1/install.json",
+      "sha256": "d879461840b30ce5c0e89c9109356e574a3634fd4fe8c913fa110f064c2f388f"
+    },
+    {
+      "commit": "ba616bf2e97c6f21c811730357ea5429ffc26e71",
+      "path": "tools/kirkwood-sim/opt02/nfs/N256.patch",
+      "sha256": "12825375281d414bbdb43371aec50dcedb0259c7f0bb0ee0b72ca454750dbe75"
+    },
+    {
+      "commit": "ba616bf2e97c6f21c811730357ea5429ffc26e71",
+      "path": "wiki/docs/testing/hw-tx-01.md",
+      "sha256": "a7b5e497892f89213ed9e39db3c36300fea667389bc4dddc6c208e8c01597495"
+    }
+  ],
+  "topic": "opt-02-phy",
+  "transformation": "Proiezione dei campi pubblici dei tre tentativi e delle coppie RD e WR dei due avvii. Controllo dei due campioni proc3 per ciascuna lettura e p95 al rango superiore.",
+  "units": "Orologio NAS in secondi dal boot, tempi client in ms, unit\u00e0 di blocco NFSD in byte, readahead MD in KiB. I contatori IRQ sono cumulativi.",
+  "version": "v1"
+}

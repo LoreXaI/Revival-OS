@@ -1,0 +1,156 @@
+{
+  "archive": {
+    "alias_rw": "revival-nfs-read-only",
+    "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+    "files": {
+      "/usr/lib/libtorrent.so.21.0.0": "c7fb0ded80869adacf1cc2e5beb2d555aad811102635afaacec092d23258f8ec",
+      "/usr/lib/revival/samba-s1/tx.so": "03995260fc0fbe1f1ffc8035fd8397b122076142ef8dae6e198d2db9e44f4ec6",
+      "/usr/sbin/revival-nfs-read-only": "0e8988b5dba315aa4ff07189bc49d3ee2b340132f7f3237bf07683da0eeefd44",
+      "/usr/sbin/revival-raid-read-write": "09dae46812ea6f25d0f29dd8506108e27ed34a9812bfb6d8f35f33371598f24c",
+      "/usr/sbin/revival-raid-startup": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3",
+      "/usr/sbin/revival-storage-maintenance": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44",
+      "/usr/share/revival/samba-s1/SHA256SUMS": "c858616f6a6cf3022f40604c5be1729b82484768b159eae1b0f380e4da363c67"
+    },
+    "install_sha256": "fb2745e6c418dea7634188fc0d57e85ce6bb6497ebbdde46a183190d98c2bcfb",
+    "last_raid_receipt_sha256": "b1f9646af991e4a171a4a43bcf361663454675aa529de2535520bf50184f3104",
+    "module_notes": {
+      "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+      "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+    },
+    "notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+    "p1": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+    "ref": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+    "status": "archive only"
+  },
+  "experimental_images": {
+    "builds": {
+      "256": {
+        "alias_rw": "verified",
+        "e2fsck": "clean",
+        "launcher_sha256": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526",
+        "modified_blocks": [
+          117,
+          24430,
+          24431,
+          25715
+        ],
+        "p1_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "size": 11749,
+        "unchanged_files": 6
+      },
+      "512": {
+        "alias_rw": "verified",
+        "e2fsck": "clean",
+        "launcher_sha256": "fabd4fbc8cf4c879c8d178c2dbad6cbe0a8cf61b84c8fe717f8c36c99cb6e273",
+        "modified_blocks": [
+          117,
+          24430,
+          24431,
+          25715
+        ],
+        "p1_sha256": "62affba963cb8ad411dcc4ba494352a316db61f3feffcd800b88da335a3407cd",
+        "size": 11749,
+        "unchanged_files": 6
+      }
+    },
+    "original": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+    "tamper_rejected": 10,
+    "use": "offline only"
+  },
+  "launcher_cases": {
+    "base": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+    "profiles": {
+      "N256": {
+        "cases": {
+          "ARM_ash": 61,
+          "ash": 61,
+          "sh": 61
+        },
+        "patch": "4d80bfe69bdb674ca38b16ba658b923e35e11117bbd58587da09fad6bfa5a147",
+        "script": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526"
+      },
+      "N512": {
+        "cases": {
+          "ARM_ash": 61,
+          "ash": 61,
+          "sh": 61
+        },
+        "patch": "d36e6e67b5b75bb9262a85c7e945649a5c35af0a0a99169e882f480775b988cf",
+        "script": "fabd4fbc8cf4c879c8d178c2dbad6cbe0a8cf61b84c8fe717f8c36c99cb6e273"
+      }
+    },
+    "sim": "ba616bf2e97c6f21c811730357ea5429ffc26e71"
+  },
+  "recovery": [
+    "N256",
+    "PASS 78 service recovery cases",
+    "PASS restart budget, intentional stop, RAID check and recovery holds, maintenance, shutdown and outcomes",
+    "PASS watchdog policy distinguishes live init, unavailable init, maintenance and orderly shutdown",
+    "PASS data adapters validate native policies, retain external content and roll back failed startup",
+    "N512",
+    "PASS 78 service recovery cases",
+    "PASS restart budget, intentional stop, RAID check and recovery holds, maintenance, shutdown and outcomes",
+    "PASS watchdog policy distinguishes live init, unavailable init, maintenance and orderly shutdown",
+    "PASS data adapters validate native policies, retain external content and roll back failed startup"
+  ],
+  "scope": {
+    "projection": {
+      "force_revival": 1,
+      "root_force_revival": 1,
+      "root_scope": 1
+    },
+    "sha256": "0fb75645544af32a285825d561cbb4acdfec6f34f80252d87d9857ba4d3a22b2"
+  },
+  "simulated_md": [
+    "PASS nominal rc=0 setters=1",
+    "PASS unchanged rc=0 setters=0",
+    "PASS zero rc=4 setters=0",
+    "PASS larger rc=4 setters=0",
+    "PASS smaller rc=4 setters=0",
+    "PASS lock rc=4 setters=0",
+    "PASS uid rc=4 setters=0",
+    "PASS lock-id rc=4 setters=0",
+    "PASS hardlink rc=4 setters=0",
+    "PASS generation rc=4 setters=0",
+    "PASS bad-number rc=4 setters=0",
+    "PASS mount-id rc=4 setters=0",
+    "PASS no-p2 rc=4 setters=0",
+    "PASS partial rc=4 setters=0",
+    "PASS pending rc=4 setters=0",
+    "PASS partition rc=4 setters=0",
+    "PASS prior-drift rc=4 setters=0",
+    "PASS post-drift rc=4 setters=1",
+    "PASS recovery rc=4 setters=0",
+    "PASS member rc=4 setters=0",
+    "PASS secondary rc=4 setters=0",
+    "PASS alias rc=4 setters=0",
+    "PASS mount-rw rc=4 setters=0",
+    "PASS owner-rw rc=4 setters=0",
+    "PASS truncated rc=4 setters=0",
+    "PASS regular rc=4 setters=0",
+    "PASS other-md rc=4 setters=0",
+    "PASS fdseq rc=4 setters=0",
+    "PASS sequence rc=4 setters=0",
+    "PASS owner rc=4 setters=0",
+    "PASS rw rc=4 setters=0",
+    "PASS uuid rc=4 setters=0",
+    "PASS no-uuid rc=4 setters=0",
+    "PASS md/level rc=4 setters=0",
+    "PASS md/metadata_version rc=4 setters=0",
+    "PASS md/raid_disks rc=4 setters=0",
+    "PASS md/degraded rc=4 setters=0",
+    "PASS md/rd0/state rc=4 setters=0",
+    "PASS md/rd1/state rc=4 setters=0",
+    "PASS md/sync_action rc=4 setters=0",
+    "PASS md/array_state rc=4 setters=0",
+    "PASS open rc=4 setters=0",
+    "PASS incoherent rc=4 setters=0",
+    "PASS no-queue rc=4 setters=0",
+    "PASS get rc=4 setters=0",
+    "PASS set rc=4 setters=1",
+    "PASS restore rc=4 setters=2",
+    "PASS undo-ok rc=4 setters=2",
+    "PASS undo-error rc=4 setters=2",
+    "PASS drift rc=4 setters=1"
+  ]
+}

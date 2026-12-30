@@ -1,0 +1,15 @@
+--- a/buildroot/full-system/revival-nfs-read-only
++++ b/buildroot/full-system/revival-nfs-read-only
+@@ -273,4 +273,12 @@
+ } END {exit !(found && !other)}' /proc/fs/nfsd/versions || fail 'expected the NFSv3-only kernel profile'
+ 
++# Set the server-wide RPC limit before rpc.nfsd creates listeners.
++# Even an unchanged limit must pass the kernel's running-service check.
++# The kernel retains the setting across service stops until module unload.
++nfs_block=/proc/fs/nfsd/max_block_size
++[ -r "$nfs_block" ] && printf '%s\n' 262144 > "$nfs_block" &&
++    IFS= read -r nfs_actual < "$nfs_block" && [ "$nfs_actual" = 262144 ] ||
++    fail 'could not set NFS RPC limit'
++
+ printf '%s %s %s\n' "$client" "$address" "$access" > "$runtime/owner"
+ trap 'stop_owned || printf "Revival NFS: startup cleanup incomplete\\n" >&2' EXIT
