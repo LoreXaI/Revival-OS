@@ -1,8 +1,18 @@
 # Quando il check lascia spazio al lettore?
 
-**SCHED-00 · 1.91 a `4734d02`, TS-419P+, Linux 6.12.119.** Nel guest la stessa velocità media di manutenzione nasconde finestre molto diverse. A limite nominale 32 MiB/s, il lettore può incontrare oltre 20 MiB di attività del check oppure nessuna nel proprio intervallo. Sul Kirkwood manca ancora il confronto misto con LDMIA-U e CTR. Conservare il regolatore distribuito e la soglia 4 della 0009.
+**SCHED-00 · 1.91 a `4734d02`, TS-419P+, Linux 6.12.119.** Nel guest la stessa velocità media di manutenzione nasconde finestre molto diverse. A limite nominale 32 MiB/s, il lettore può incontrare oltre 20 MiB di attività del check oppure nessuna nel proprio intervallo. Nessuno dei tre tentativi fisici ha prodotto un GET valutabile con LDMIA-U e CTR. Conservare il regolatore distribuito e la soglia 4 della 0009.
 
 [Collaudi](index.md) · [SIM-08](sim08.md) · [PCIe e costi specifici](mem04c-pcie.md) · [Politica e alternative](https://github.com/LoreXaI/Revival-OS/tree/b2cde847a108671964de316f56300ab40dcc5170/tools/sched00)
+
+## Cosa resta dei tre tentativi con CTR?
+
+Il turno 01 si ferma sul controllo di identità prima della prima READ registrata. La riproduzione della collisione fra variabili nella shell del laboratorio spiega un possibile falso veto. La ricevuta originale non identifica il campo discordante. Il turno 02 trova il lock occupato prima di avviare il check. Nel turno 03 passano due rinnovi della protezione dopo la correzione, uno prima di READY e uno durante il controllo attivo. Due letture IRQ ricadono nello stesso centesimo di uptime. I tempi delle risposte sul PC non permettono di ricostruire il tasso IRQ sul NAS. Nessun GET utile. Nei turni con check, annullamento confermato e due controlli finali in idle.
+
+Il progresso fra primo e ultimo marcatore misura **53,42 e 57,50 MiB/s di check** durante la preparazione, rispettivamente nei turni 01 e 03. Restano indeterminati banda e pause SMB, avanzamento RAID durante la lettura e recupero dopo il servizio. Mantenere la politica attuale senza dichiararla sufficiente sotto carico.
+
+Per U-02 isolata il numeratore è 4.862 tick occupati, esclusi idle e iowait. La quota sui 4.939 tick di sistema è **98,44%**. Rapportare 48,62 s CPU ai 49,40 s trascorsi dà **98,42%**. Lo scarto fra i denominatori vale un tick nominale. Entrambe le letture conservano 12,852 ms CPU/MiB.
+
+[Marcatori e impronte originali](evidence/sched00/mixed-v1/progress.json) · [Metodo di riduzione](evidence/sched00/mixed-v1/manifest.json) · [Impronte](evidence/sched00/mixed-v1/SHA256SUMS.txt)
 
 ## Che cosa cambia se il lettore arriva dopo l'avvio?
 
@@ -24,7 +34,7 @@ La dose centrale deriva dal delta dei settori di entrambi i membri, sottratti gl
 
 ## Quanto è trasferibile il costo per MiB?
 
-**Fisico.** U-02 isolata, 3.783,0625 MiB in 49,40 s, 98,42% CPU globale, 76,58 MiB/s. La riduzione a 12,852 ms/MiB comprende confronto, allocazioni, completamenti e altro lavoro presente. Il confronto LDMIA in RAM su due sorgenti da 64 KiB costa 1,637 ms/MiB di processo, circa 6,39 µs per pagina da 4 KiB. Il dato è già rappresentato nel costo complessivo e non si somma. U richiede fino a 8 MiB di pagine aggiuntive per questo array, oltre ai metadati.
+**Fisico.** U-02 isolata, 3.783,0625 MiB in 49,40 s, 98,44% dei tick CPU globali occupati, 76,58 MiB/s. La riduzione a 12,852 ms/MiB comprende confronto, allocazioni, completamenti e altro lavoro presente. Il confronto LDMIA in RAM su due sorgenti da 64 KiB costa 1,637 ms/MiB di processo, circa 6,39 µs per pagina da 4 KiB. Il dato è già rappresentato nel costo complessivo e non si somma. U richiede fino a 8 MiB di pagine aggiuntive per questo array, oltre ai metadati.
 
 LDMIA → U porta le letture da 7,52 a 9,43 per MiB logico, la media da 272,48 a 217,04 KiB e la CPU da 14,076 a 12,852 ms/MiB. U completa circa 722 letture/s sui due membri, 31,987 letture più fusioni per MiB e 9,327 IRQ storage/MiB aggregati. I contatori fisici non identificano i singoli drenaggi. Restano distinti il limite PCIe Gen1 ×1, MPS 128 B, MRRS 512 B e il modello SCSI del guest.
 

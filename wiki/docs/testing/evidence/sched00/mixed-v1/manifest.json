@@ -1,0 +1,20 @@
+{
+  "attachments": {
+    "progress.json": "e0fceaacd0c37037d3dd3672e7d57073e0b739c92af01497281fca8425391cd6"
+  },
+  "conditions": "TS-419P+, LDMIA-U, CTR, attempted 49 MiB GET, QD1",
+  "limits": "No concurrent service measurement. Parent and child manifests in private archive only.",
+  "reproduce": [
+    "100 * (last_KiB - first_KiB) / (1024 * (last_cs - first_cs)) for nonempty clock_cs_progress_KiB"
+  ],
+  "sources": [
+    {
+      "commit": "8e61ed1618b9891e8da4d6809d1475f5d3bf1a5e",
+      "path": "tools/kirkwood-sim/sched00/FORECAST.md",
+      "sha256": "2443010c24ec44a4281bc7cc849699038bda772f7910c666e8dd47c69784305e"
+    }
+  ],
+  "topic": "sched00",
+  "units": "uptime cs, mdstat KiB, logical MiB/s",
+  "version": "mixed-v1"
+}
