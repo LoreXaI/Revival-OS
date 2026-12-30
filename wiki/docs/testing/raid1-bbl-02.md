@@ -124,6 +124,14 @@ L’audit legge separatamente `array_state`, `sync_action` e `degraded`. Ha otte
 
 Per verificare le [impronte](evidence/raid1-bbl-02/phy-v1/SHA256SUMS.txt) usare `sha256sum -c SHA256SUMS.txt` nella cartella dell’estratto. La riduzione confronta gli identificativi di boot, le identità comuni, l’intero dizionario dei file e le righe di stato del controllo finale. Omette identità del dispositivo, chiavi, impostazioni private e pacchetti.
 
+### Ispezione del RAID QNAP legacy
+
+Con entrambi i dischi già attivi, l’operatore ha ottenuto dalla pagina SMART il piano per abilitare la BBL. Ha scelto **Annulla**. La schermata contiene informazioni riservate e resta fuori dall’archivio pubblico.
+
+Le [letture indipendenti](evidence/raid1-bbl-02/phy-v1/regions.json) coprono ciascuna 256 settori da 512 byte per ruolo, dal settore 3 903 891 112 incluso al 3 903 891 368 escluso. Su entrambi i membri i 128 KiB sono interamente a zero. Gli ultimi otto settori iniziano a 3 903 891 360. Non si sovrappongono ai dati né al superblocco. Non sono emerse firme o informazioni residue. Il contenuto da solo non esclude una riserva proprietaria storica non documentata. Le copie originali sono conservate separatamente nel deposito privato. Per riprodurre le impronte del contenuto osservato calcolare SHA-256 su 131072 e 4096 byte nulli. La prova della provenienza richiede anche le ricevute private.
+
+Il primo controllo si era fermato prima della lettura. Il percorso dell’immagine era duplicato e debugfs restituiva successo con uscita vuota. Lo strumento locale ora controlla il percorso, la diagnostica, il contenuto e l’impronta della politica di protezione. Sei regressioni e una ricomposizione identica di p1 verificano la correzione.
+
 ## Decisione per A e B
 
 **La revisione offline ammette la p1 alla qualifica di installazione e ispezione. L'aggiornamento dei metadati fisici resta sospeso.** La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/tree/818fee736b27b6f822be6cc7f5a94b4e970e3d58/tools/raid1-bbl-02) separa test dei metadati, gestore, browser e composizione. Il [manifesto](evidence/raid1-bbl-02/v1/manifest.json) fissa la revisione del Metodo 1.1, le fonti della candidata, i commit, gli ingressi privati e le due schermate. I file binari di sistema, i dettagli dei dischi e le console complete restano in laboratorio. Confrontare le [impronte](evidence/raid1-bbl-02/v1/SHA256SUMS.txt) e rieseguire la verifica pubblica dalla radice.
