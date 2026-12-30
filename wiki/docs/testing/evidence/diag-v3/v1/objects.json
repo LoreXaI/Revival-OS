@@ -1,0 +1,106 @@
+{
+  "combined": {
+    "modules": {
+      "fs/ext4/ext4.ko": {
+        "depends": [
+          "jbd2",
+          "mbcache"
+        ],
+        "hooks": [
+          "rxext_get_folio"
+        ],
+        "required": 459,
+        "sha256": "cd9fcb1ae2149350b512e3e3b3ef9e339e0fe2819799ee3ee15375c6c068b587",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "fs/nfsd/nfsd.ko": {
+        "depends": [
+          "lockd",
+          "sunrpc"
+        ],
+        "hooks": [
+          "shmem_rx_register",
+          "shmem_rx_withdraw"
+        ],
+        "required": 322,
+        "sha256": "fbc061dfd4050eaf7218aa2c178f5d67a084e9351d34d41049157d46b751711d",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "net/sunrpc/sunrpc.ko": {
+        "depends": [],
+        "hooks": [],
+        "required": 294,
+        "sha256": "247a0348170e76e0679cea924147f55f2232ed4e409c86e6e85b0f812c83d3aa",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      }
+    },
+    "vmlinux": "e334fc7abf905389143c9e9e26129b17467b3884d423e8bd65db9986489b2223"
+  },
+  "kit2": {
+    "modules": {
+      "fs/ext4/ext4.ko": {
+        "depends": [
+          "jbd2",
+          "mbcache"
+        ],
+        "hooks": [],
+        "required": 457,
+        "sha256": "58b5ba675fbb32f0ad66dc187839a8aee196d17f4353940983fc2438e0832d0c",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "fs/nfsd/nfsd.ko": {
+        "depends": [
+          "lockd",
+          "sunrpc"
+        ],
+        "hooks": [],
+        "required": 315,
+        "sha256": "ec7b2616fa7339af733e4b7040497bb364ad5d7678a062ad538c00c2b3c940d8",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "net/sunrpc/sunrpc.ko": {
+        "depends": [],
+        "hooks": [],
+        "required": 294,
+        "sha256": "5e44e0709c5342f629aedcf2bdcda261437f566ee3f5a7190bc58bdfe8a3cfac",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      }
+    },
+    "vmlinux": "77418b0b9bb906767dde2c2ad07c23cb4483297d92efb7d070748aa2372154ca"
+  },
+  "tmpfs": {
+    "modules": {
+      "fs/ext4/ext4.ko": {
+        "depends": [
+          "jbd2",
+          "mbcache"
+        ],
+        "hooks": [],
+        "required": 457,
+        "sha256": "58b5ba675fbb32f0ad66dc187839a8aee196d17f4353940983fc2438e0832d0c",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "fs/nfsd/nfsd.ko": {
+        "depends": [
+          "lockd",
+          "sunrpc"
+        ],
+        "hooks": [
+          "shmem_rx_register",
+          "shmem_rx_withdraw"
+        ],
+        "required": 321,
+        "sha256": "32d91a11119d2ec42c6e75d478b62547bb0a95ee8a673859102da77833c00bea",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "net/sunrpc/sunrpc.ko": {
+        "depends": [],
+        "hooks": [],
+        "required": 294,
+        "sha256": "247a0348170e76e0679cea924147f55f2232ed4e409c86e6e85b0f812c83d3aa",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      }
+    },
+    "vmlinux": "43dee7baada614cf5cead4061cdb5cca9039a8696cd8e074fc58ec843a43fbe7"
+  }
+}

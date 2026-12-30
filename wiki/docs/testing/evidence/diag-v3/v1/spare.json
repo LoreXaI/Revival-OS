@@ -1,0 +1,158 @@
+{
+  "ref_disk": {
+    "admissible": false,
+    "elf": {
+      ".config": "124afb7a79075f7d2e7591b308c956a0bde3a5638bf9ab8f500967be4b8493a9",
+      "System.map": "c783cc9cee583454ad8897c6531b34c5a60e669b0dcedcade6c54ff7d16ba411",
+      "sym_hipd.o": "f5d944e444f02d04ddf7362a7d49f251b3db556cd3776986312c8ed7f9278480",
+      "vmlinux": "d36a9ce5fe1550bb8c9c62e145360337729a22d32d6b11bda23755f19fbac2ca",
+      "zImage": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e"
+    },
+    "exception": {
+      "address": "00a30614",
+      "assembly": [
+        "c03437c0: e5d01214 ldrb r1, [r0, #532] @ 0x214",
+        "c03462b4: ebfff539 bl c03437a0 <sym_prepare_nego.constprop.0>"
+      ],
+      "lr": "c03462b8",
+      "pc": "c03437c0",
+      "trace": "sym_prepare_nego.constprop.0 from 0x0"
+    },
+    "module": "80152a2a11efe3d8533e129d53fa7cc530615572b16331b442b06cfe0fab04f8",
+    "options": {
+      "bus_disks": 5,
+      "cmdline": "root=/dev/sda rootwait ro rootflags=noload console=ttyAMA0,115200 init=/bin/sh panic=-1 loglevel=4 opt01.synthetic=1",
+      "controller": "lsi53c895a,id=fixture",
+      "inject": "fault",
+      "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+      "nic": "none",
+      "profile": "module",
+      "rule": "[inject-error]\nevent = \"none\"\nerrno = \"5\"\niotype = \"read\"\nsector = \"34816\"\nonce = \"on\"\nimmediately = \"on\"\n",
+      "spare_rule": "[inject-error]\nevent = \"none\"\nerrno = \"122\"\niotype = \"write\"\nsector = \"34816\"\nonce = \"on\"\nimmediately = \"off\"\n",
+      "trace": [
+        "scsi_disk_check_condition",
+        "scsi_disk_dma_command_WRITE"
+      ]
+    },
+    "options_sha256": "dd13b672854b5426e586f52f5708a5e7536bbc86b31ffd66d6e2ad0dcb4c2502",
+    "pins": {
+      "console": "bac0922932bde209753bf0e3aa334a10c4497119d9734f0abe02eb430e99bb21",
+      "start.json": "3b53ec52f6cb957af4d8be3d3ef1ebd620cebc0556216dabb6da8a60ea7c1d03"
+    },
+    "second_error_observed_by_guest": null,
+    "sectors_at_34816": [
+      8,
+      8,
+      768
+    ],
+    "trace": "cb0c47e6db4b1e38fc2237197b7ec9183c35b97d35918d66bab5fc79552bc9af"
+  },
+  "ref_virtio": {
+    "admissible": false,
+    "options": {
+      "bus_disks": 5,
+      "cmdline": "root=/dev/sda rootwait ro rootflags=noload console=ttyAMA0,115200 init=/bin/sh panic=-1 loglevel=4 opt01.synthetic=1",
+      "controller": "virtio-scsi-pci,id=fixture",
+      "inject": "fault",
+      "kernel": "ca9f5acb711ad4a3d2116ba0e0125985f76e6ecb0e3d199562d16c6230b0b193",
+      "nic": "none",
+      "profile": "rr-on",
+      "rule": "[inject-error]\nevent = \"none\"\nerrno = \"5\"\niotype = \"read\"\nsector = \"34816\"\nonce = \"on\"\nimmediately = \"on\"\n",
+      "spare_rule": "[inject-error]\nevent = \"none\"\nerrno = \"122\"\niotype = \"write\"\nsector = \"34816\"\nonce = \"on\"\nimmediately = \"off\"\n",
+      "trace": [
+        "scsi_disk_check_condition",
+        "scsi_disk_dma_command_WRITE"
+      ]
+    },
+    "options_sha256": "7f51529353b662905bcdfc38f22dda3175b65a613800df0dc1999bc441d1551b",
+    "pins": {
+      "console": "d0c3b575de296e55216c085e599721c3f854bfa93c724dc10a3e35cb8a8c57de",
+      "start.json": "87f589f47ff556a35df8653966b58070216bb8585dc0c1a86502b04eeddffa2e"
+    },
+    "return": {
+      "aborted": false,
+      "age_s": 0,
+      "bad_dsa": false,
+      "blocks": 5,
+      "depth": [],
+      "hostbyte": "0x00",
+      "sense_key_b": true
+    },
+    "second_error_observed_by_guest": null,
+    "sectors_at_34816": [
+      8,
+      8,
+      1920,
+      1920,
+      8,
+      8
+    ],
+    "trace": "55f739758c82c04627843476c43c7401fe96ad68cb3e5b2a49ded2e16090cf5a"
+  },
+  "spare_lsi": {
+    "admissible": false,
+    "elf": {
+      ".config": "b175c4f0e830bfe350fb0fac3115cc7fc7cb715912529d20807cd982645c24e7",
+      "System.map": "14139ac9058617787665c039aed20d71746016c9eec65968a17c865486c8a4fe",
+      "sym_hipd.o": "f5d944e444f02d04ddf7362a7d49f251b3db556cd3776986312c8ed7f9278480",
+      "vmlinux": "25758124f73fd0e2114d61cc4815709d421208ed7f4a197b0b6c66ab1db95501",
+      "zImage": "ca9f5acb711ad4a3d2116ba0e0125985f76e6ecb0e3d199562d16c6230b0b193"
+    },
+    "exception": {
+      "address": "00a30614",
+      "assembly": [
+        "c034c8f8: e5d01214 ldrb r1, [r0, #532] @ 0x214",
+        "c034f3ec: ebfff539 bl c034c8d8 <sym_prepare_nego.constprop.0>"
+      ],
+      "lr": "c034f3f0",
+      "pc": "c034c8f8",
+      "trace": "sym_prepare_nego.constprop.0 from 0xffffffff"
+    },
+    "options": {
+      "bus_disks": 5,
+      "cmdline": "root=/dev/sda rootwait ro rootflags=noload console=ttyAMA0,115200 init=/bin/sh panic=-1 loglevel=4 opt01.synthetic=1",
+      "controller": "lsi53c895a,id=fixture",
+      "inject": "fault",
+      "kernel": "ca9f5acb711ad4a3d2116ba0e0125985f76e6ecb0e3d199562d16c6230b0b193",
+      "nic": "none",
+      "profile": "rr-on",
+      "rule": "[inject-error]\nevent = \"none\"\nerrno = \"5\"\niotype = \"read\"\nsector = \"34816\"\nonce = \"on\"\nimmediately = \"on\"\n",
+      "spare_rule": "[inject-error]\nevent = \"none\"\nerrno = \"122\"\niotype = \"write\"\nsector = \"34816\"\nonce = \"on\"\nimmediately = \"off\"\n"
+    },
+    "options_sha256": "d2f4eafce7b12fdcee28f0fa58d501a1346f54aff64271e20f5ebeb646905f6d",
+    "pins": {
+      "console": "455741ec6cf179035ef4762462ac8095243b1debde0f11c3114e12c21b693e17",
+      "start.json": "87f589f47ff556a35df8653966b58070216bb8585dc0c1a86502b04eeddffa2e"
+    },
+    "second_error_observed_by_guest": null
+  },
+  "spare_virtio": {
+    "admissible": false,
+    "options": {
+      "bus_disks": 5,
+      "cmdline": "root=/dev/sda rootwait ro rootflags=noload console=ttyAMA0,115200 init=/bin/sh panic=-1 loglevel=4 opt01.synthetic=1",
+      "controller": "virtio-scsi-pci,id=fixture",
+      "inject": "fault",
+      "kernel": "ca9f5acb711ad4a3d2116ba0e0125985f76e6ecb0e3d199562d16c6230b0b193",
+      "nic": "none",
+      "profile": "rr-on",
+      "rule": "[inject-error]\nevent = \"none\"\nerrno = \"5\"\niotype = \"read\"\nsector = \"34816\"\nonce = \"on\"\nimmediately = \"on\"\n",
+      "spare_rule": "[inject-error]\nevent = \"none\"\nerrno = \"122\"\niotype = \"write\"\nsector = \"34816\"\nonce = \"on\"\nimmediately = \"off\"\n"
+    },
+    "options_sha256": "895c9e0aa3b7312060862a4642b1eaf1a3f4dc9ded56ba950c3dc7187dcb0646",
+    "pins": {
+      "console": "abaa68353b1a106856ffa45ac762d73c3a068f02f2b72e08922beda4f8fed488",
+      "start.json": "87f589f47ff556a35df8653966b58070216bb8585dc0c1a86502b04eeddffa2e"
+    },
+    "return": {
+      "aborted": false,
+      "age_s": 0,
+      "bad_dsa": false,
+      "blocks": 5,
+      "depth": [],
+      "hostbyte": "0x00",
+      "sense_key_b": true
+    },
+    "second_error_observed_by_guest": null
+  }
+}

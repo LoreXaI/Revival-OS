@@ -1,5 +1,7 @@
 # Collaudi
 
+**[DIAG v3 · Quale immagine sottoporre ad A e B?](diag-v3.md)** Guard, anticipo selettivo e anomalie del recupero RAID1 nel guest.
+
 **[TX-RECLAIM-01 · Quando recuperare i descrittori TX?](tx-reclaim-01.md)** Patch ARM, credito TCP, TLP e prove per il Feroceon.
 
 **[RAID1-READ-02 · Come limitare l’anticipo durante la lettura?](raid1-read-02.md)** Confronti NFS, riduzioni dopo errore e pressione della memoria.

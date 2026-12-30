@@ -1,0 +1,138 @@
+{
+  "bidi_rx_segment_delta": 18,
+  "fit_allowed": false,
+  "free": [
+    {
+      "directions": {
+        "ge0": {
+          "data_in": 185386,
+          "data_out": 185394,
+          "dsack": 0,
+          "ooo": 184,
+          "receiver": {
+            "body_mib_s": 112.1469,
+            "busy_ticks": 146,
+            "drain_ms": 0.0028,
+            "hz": 100,
+            "max_gap64k_ms": 2.8815,
+            "process_ms_mib": 0.5753,
+            "softirq_ticks": 7,
+            "span_ms": 2291.7969
+          },
+          "retrans": 8,
+          "retrans_bytes": 11584,
+          "return_no_payload": 14140,
+          "rto": 0,
+          "sender": {
+            "body_mib_s": 112.5555,
+            "busy_ticks": 125,
+            "drain_ms": 12.9951,
+            "hz": 100,
+            "max_gap64k_ms": 10.2101,
+            "process_ms_mib": 2.304,
+            "softirq_ticks": 97,
+            "span_ms": 2291.6166
+          }
+        }
+      },
+      "name": "hr-softirq-01-ge0-free-diag-single-tx-02"
+    },
+    {
+      "directions": {
+        "ge0": {
+          "data_in": 185475,
+          "data_out": 185475,
+          "dsack": 0,
+          "ooo": 0,
+          "receiver": {
+            "body_mib_s": 101.9281,
+            "busy_ticks": 268,
+            "drain_ms": 0.0022,
+            "hz": 100,
+            "max_gap64k_ms": 21.163,
+            "process_ms_mib": 0.6055,
+            "softirq_ticks": 8,
+            "span_ms": 2538.9975
+          },
+          "retrans": 0,
+          "retrans_bytes": 0,
+          "return_no_payload": 13711,
+          "rto": 0,
+          "sender": {
+            "body_mib_s": 102.4804,
+            "busy_ticks": 254,
+            "drain_ms": 21.9855,
+            "hz": 100,
+            "max_gap64k_ms": 30.7308,
+            "process_ms_mib": 2.6337,
+            "softirq_ticks": 119,
+            "span_ms": 2541.943
+          }
+        },
+        "ryzen": {
+          "data_in": 186218,
+          "data_out": 186236,
+          "dsack": 40,
+          "ooo": 93,
+          "receiver": {
+            "body_mib_s": 46.948,
+            "busy_ticks": 548,
+            "drain_ms": 0.0234,
+            "hz": 100,
+            "max_gap64k_ms": 45.4763,
+            "process_ms_mib": 13.8507,
+            "softirq_ticks": 232,
+            "span_ms": 5500.6343
+          },
+          "retrans": 58,
+          "retrans_bytes": 66344,
+          "return_no_payload": 2852,
+          "rto": 0,
+          "sender": {
+            "body_mib_s": 47.1894,
+            "busy_ticks": 495,
+            "drain_ms": 20.238,
+            "hz": 100,
+            "max_gap64k_ms": 73.8694,
+            "process_ms_mib": 0.108,
+            "softirq_ticks": 9,
+            "span_ms": 5449.7106
+          }
+        }
+      },
+      "ge0": {
+        "aggregate_mib_s": 93.8889,
+        "all_body_80pct": false,
+        "common_ns": 2497427975,
+        "complete_mib": {
+          "rx": 41,
+          "tx": 255
+        },
+        "lower_mib_s": 118.5219,
+        "min_overlap_pct": 45.8116,
+        "span_ns": 5453251870
+      },
+      "name": "hr-softirq-01-ge0-free-diag-bi-02",
+      "ryzen": {
+        "aggregate_mib_s": 94.4019,
+        "all_body_80pct": false,
+        "common_ns": 2510961622,
+        "complete_mib": {
+          "rx": 255,
+          "tx": 44
+        },
+        "lower_mib_s": 119.0779,
+        "min_overlap_pct": 46.2968,
+        "span_ns": 5423618928
+      }
+    }
+  ],
+  "pins": {
+    "tools/hr-softirq-01/ge0_flows.py": "4f66858150da24bb0bb62b74622bf4b6e9b2759b7d1529a63d9844412842a49a",
+    "wiki/docs/testing/evidence/hr-softirq-01/ge0-v1/report.json": "b1000b406a5d6de3fd5a69eb92191ffed5d7770e099a99c8f97a440f6ef0ae26",
+    "wiki/docs/testing/evidence/hr-softirq-01/ge0-v1/samples.json": "26632c50b4e4cb0a242bbc6977926a33570417f79451ff56fde662dcf09dc1d7",
+    "wiki/docs/testing/evidence/hr-softirq-01/ge0-v1/sources.json": "63c623748e5b4a55bc9b3e9e4062d3422380cece96e775cef513b4d732f45b6f"
+  },
+  "single_data_per_reverse": 13.11131541725601,
+  "single_reverse_controls_per_s": 6170.31662277189
+}

@@ -1,0 +1,38 @@
+{
+  "topic": "diag-v3",
+  "version": "v1",
+  "code": "6ade8eef07c2b1a1a574615a1a8935b2a467af2a",
+  "sources": [
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "candidate/1.91 9a8e73e16184e16a1b5879b95654eea0cff85bab and 32ac9874ee041d58bc73e54ec7714f5bf17f6b01",
+    "simulator 9c279ea23a8aca876a2f6b2d6824b059c1317ab6",
+    "candidate/1.91 945201bcf34f338502726c65f19698ecd184e0ab, ARM926 synthetic guests, GE0 v2, DIAG-V3/C private receipts and firmware withheld."
+  ],
+  "reproduce": [
+    "tools/kirkwood-sim/diagv3/README.md",
+    "Python 3.11+, private archives needed for guest and assembly replay"
+  ],
+  "attachments": {
+    "check.json": "8993eaf85a2b68867c44b9661ea927ba7da2491bd5bd81923afaf01ce9972439",
+    "dma-source.json": "4286f407daa204e576acdd026daf5602dd8cf5ecc685886202f5fe9c26d1a75c",
+    "dma.json": "52b72c48f09d0db4844edaad1e2a44e6e1e7a832eb83531af6d5d4b4b9ce55ab",
+    "evidence.json": "806009a9cc9a191b43fe13fe6687fa44528bd06010eb70c9b36dd04a6c3f17af",
+    "free.json": "5222a4086f7d6bf9c3c1dc461135d2604702d35e97f0352409b3c99645438aeb",
+    "guest.json": "02fafbeb603ca508fecf6fabdc2cb7b2ce4ec79010ed702cb4b02c7efc8d6db0",
+    "layout.json": "b5c00e5356e8b9d779d8fcc360ad0f73b4d518206bac4a9ee0b00015eb249e5d",
+    "matrix.json": "a19b4afa49a7cfe88fe5a487a86ac140b9823cdd8cb8273e82798873ec0de550",
+    "nfs.json": "02396b7f4b6b4841f5a3b9ef44587ab9062083e62603eebcf89f7c63545b5826",
+    "objects.json": "3581458023bffc83859efd3018e51af8e5530da3462dc2660bf6e83deac24818",
+    "package.json": "ac4a6bc56378a868c58d73b80f36ad9759881db77d78daf79ea3f36c52b237d3",
+    "page-v3.json": "1a3b33221bcdb0f385f0c8e1bcacf12e116b02c3e3dc1ffbd90b5a2e1c21fbc5",
+    "page.json": "c56da747dc697f3df0176e30cec0730dfe3ce5b82ec374c15cf490d77992cab5",
+    "rca.json": "e97604c040cab6a20ffb43ffef8dedd516b94a8bfb88d864b90727980b7a5bf5",
+    "result.json": "9f41490cb7c543b568135b2b3bfb1803985ec329612c0f172f5c7bfc8385ddeb",
+    "retry.json": "4bd55937874b5df9fafbb9512b6e76d0a6d3e6257aa5427e52a36514ea7845d6",
+    "spare.json": "285865199d6a6dfa2e424a3b4dee7c4614f757cf35b6a87ead84413e17d9d2f5",
+    "storage-arm.json": "306da3b4487919ef6cbe90bd91d47825062340de83e87fb0c2a3d4f37431f0a8",
+    "sync.json": "ddcb5f52230a1277779a1e07137f254176e11ee7a385355cefa375d60ffde469",
+    "tx.json": "45eee7fbcb928143be890ed3e8e0148e986cd361d82c838dc7aed92b43ad0c5b",
+    "variants.json": "7e1a19366e590d4cd780b27e0db016e8a3e6b8d8ab3aeb3e2033dd538ac07833"
+  }
+}

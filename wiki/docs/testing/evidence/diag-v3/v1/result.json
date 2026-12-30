@@ -1,0 +1,151 @@
+{
+  "addresses": {
+    "cluster_residue": {
+      "cp": "0x800",
+      "np": "0x0",
+      "r0": "0x400",
+      "starget_slot": "0x11c",
+      "tp": "0xec"
+    },
+    "cp": "d084b800",
+    "dma_mapping_of_r0": null,
+    "loaded_starget": "00a30400",
+    "np": "d0846000",
+    "slot_starget": "d084611c",
+    "tp": "d08460ec",
+    "wide_offset": 532
+  },
+  "arm": {
+    "callee": "c0344668",
+    "ccb_target": 2,
+    "hf_sense": false,
+    "inferred_path": [
+      "sym_interrupt",
+      "sym_int_sir",
+      "sym_sir_bad_scsi_status",
+      "sym_prepare_nego.constprop.0",
+      "sym_check_goals",
+      "spi_support_wide"
+    ],
+    "lr_minus_4": "ebfff539",
+    "pc": "e5d01214",
+    "possible_status": [
+      2,
+      34
+    ],
+    "request_sense_submitted_by_this_path": false,
+    "sdid_low4": 2,
+    "sir": 1,
+    "symbols": [
+      "c0346424 000017d0 T sym_interrupt",
+      "c0344668 0000036c t sym_prepare_nego.constprop.0"
+    ]
+  },
+  "configs": {
+    "grr": {
+      "settings": [
+        "CONFIG_ARCH_VERSATILE=y",
+        "CONFIG_VMSPLIT_3G=y",
+        "CONFIG_PAGE_OFFSET=0xC0000000",
+        "CONFIG_SCSI_SYM53C8XX_2=y",
+        "CONFIG_SCSI_SYM53C8XX_DMA_ADDRESSING_MODE=1",
+        "CONFIG_MD_RAID1=y"
+      ],
+      "sha256": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019"
+    },
+    "napi96": {
+      "settings": [
+        "CONFIG_MACH_KIRKWOOD=y",
+        "# CONFIG_ARCH_VERSATILE is not set",
+        "CONFIG_VMSPLIT_3G=y",
+        "CONFIG_PAGE_OFFSET=0xC0000000",
+        "# CONFIG_SCSI_SYM53C8XX_2 is not set",
+        "CONFIG_SATA_MV=m",
+        "CONFIG_MD_RAID1=m"
+      ],
+      "sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06"
+    },
+    "target": {
+      "settings": [
+        "CONFIG_MACH_KIRKWOOD=y",
+        "# CONFIG_ARCH_VERSATILE is not set",
+        "CONFIG_VMSPLIT_3G=y",
+        "CONFIG_PAGE_OFFSET=0xC0000000",
+        "# CONFIG_SCSI_SYM53C8XX_2 is not set",
+        "CONFIG_SATA_MV=m",
+        "CONFIG_MD_RAID1=m"
+      ],
+      "sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06"
+    }
+  },
+  "console": {
+    "bytes": 4096,
+    "call_trace": null,
+    "context": "CPU: 0 UID: 0 PID: 96 Comm: md0_resync Not tainted 6.12.119 #1",
+    "last_partial": "Register r7",
+    "pgd": "00000000",
+    "read_fault": "00a30614",
+    "registers": {
+      "fp": "d0b05d40",
+      "ip": "d084bb00",
+      "lr": "c0347180",
+      "pc": "c0344688",
+      "psr": "60000193",
+      "r0": "00a30400",
+      "r1": "d084b800",
+      "r10": "c0a20800",
+      "r2": "d084bba9",
+      "r3": "d0846068",
+      "r4": "00000002",
+      "r5": "d0846000",
+      "r6": "00000000",
+      "r7": "d084b800",
+      "r8": "00000001",
+      "r9": "00000002",
+      "sp": "d0801ef8"
+    },
+    "truncated": true
+  },
+  "md": {
+    "block_bytes": 4096,
+    "earlier_dsa": "008c50ff",
+    "readback_sha256": "470d1b89fc75293c6793ec18ae42d29a06e47c26fde262729975d35de66bc5b1",
+    "readbacks": 3,
+    "rr_return": false,
+    "stages": [
+      "md0 : active raid1 sdc3[1] sdb3[0]",
+      "65472 blocks super 1.0 [2/2] [UU]",
+      "RETRY-BEGIN sdb 32768",
+      "I/O error, dev sdb, sector 34816 op 0x0:(READ)",
+      "md/raid1:md0: sdb3: rescheduling sector 32768",
+      "md/raid1:md0: redirecting sector 32768 to other mirror: sdc3",
+      "REDIRECT-OK",
+      "mdadm: hot removed /dev/sdb3 from /dev/md0",
+      "DEGRADED-OK",
+      "mdadm: added /dev/sdd3",
+      "RECOVER-READ",
+      "8<--- cut here ---"
+    ],
+    "sync_completed": null
+  },
+  "scope": {
+    "cause_of_pointer_value": null,
+    "disposition": "excluded",
+    "md_fault_attributed": false,
+    "target_driver_enabled": false
+  },
+  "sha256": {
+    "driver": "f5d944e444f02d04ddf7362a7d49f251b3db556cd3776986312c8ed7f9278480",
+    "evidence.json": "806009a9cc9a191b43fe13fe6687fa44528bd06010eb70c9b36dd04a6c3f17af",
+    "fault0/console": "80dcae250445040346650b0bccc35dd87c8b14ce8e29d42b2c8046cd9a790f2e",
+    "fault0/start.json": "2797d19027da6b942d70bdc7e4333bcd4a0c4affd4180ab27f0b1c22a30d2620",
+    "grr.log": "36fa99fa296a40eceb0f22d00e0a5b83150e45d58a9a44582b2d213034c5ff19",
+    "guest_base_driver": "f5d944e444f02d04ddf7362a7d49f251b3db556cd3776986312c8ed7f9278480",
+    "layout.json": "b5c00e5356e8b9d779d8fcc360ad0f73b4d518206bac4a9ee0b00015eb249e5d",
+    "nm": "1c69195d431de2696cd54e86fe4282ead4a6440cb7539bafd61decb2e864173d",
+    "objdump": "63e6626b690afed3937c2b62d40cf5d70fdc7085a782c467fa6b918f49e096b5",
+    "retry.sh": "c0ea06b15f1b644d32d91fbb0457cd960cea520438a1d00352b10530eb7dc945",
+    "vmlinux": "6de6dada0dcbd5e44c794300861caa6f8d6dded30de0911593edcfdf2e682d15",
+    "zImage": "db3efcd93f32ef85451dc847063d382654fa87fb12d2613f7c8a4f1030b76ea5"
+  }
+}

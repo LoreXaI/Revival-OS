@@ -1,0 +1,232 @@
+# DIAG v3 · Quale immagine sottoporre ad A e B?
+
+**Prima scelta per la qualifica Ethernet, V3-TX con guard spento al boot e RX128.**
+Il controllore conserva TX_END, il workaround di arresto DMA e le notifiche dei
+completamenti. RR-LBA resta fuori dalle immagini fisiche proposte. La variante
+di anticipo selettivo è una seconda immagine verificabile indipendentemente.
+
+Laboratorio offline per Revival OS 1.91, Linux 6.12.119. La scelta operativa
+spetta ad A, il banco a B. Restano invariati candidata, stabile, DTB SATA-01B,
+RootFS1 e p1 N256. [Piano](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/PLAN.md), [riproduzione](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/README.md),
+[protocollo al banco](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/BANK.md). Seguire sempre le protezioni della
+qualifica corrente. Il passaggio da v2 a v3 richiede il kernel appropriato.
+
+## Cosa isola la prima prova?
+
+[TX-RECLAIM-01](tx-reclaim-01.md) identifica la lettura del comando TX sul
+ramo RX senza END. In [V3-TX](evidence/diag-v3/v1/tx.json) si può ometterla
+a parità delle altre decisioni. Con END la lettura rimane. Il potenziale di
+688 letture evitate sulla traccia precedente presume gli stessi eventi.
+L'oggetto Ethernet cresce di 40 byte di testo rispetto a DIAG v2. Il costo
+del controllo e l'ordine effettivo delle scritture sul MAC restano da misurare.
+
+Mantenere H3, RX128/TX512, RX250/TX0 µs, i tre crediti da 64, quanti da 16,
+riarmo condizionale e Orion a HZ100. Nessuna modifica a TSQ, TCP, LCD-EVENT,
+supervisore C, CTR o LDMIA-U. Confrontare prima i modi 8 e 4 a maschera zero
+nei due ordini, includendo il drenaggio. Il controllo diagnostico separato
+usa maschera 451. Il comando omesso è ignoto, codificato con U32_MAX.
+La lettura del timer Orion nella sonda può alterare la sequenza che si sta
+misurando. Verificare [i controesempi](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/sync/README.md). Joint rimane
+una riserva di [TX-RECLAIM-01](tx-reclaim-01.md), assente da questo kit.
+
+Le due compilazioni indipendenti derivate dai prodotti v2 restituiscono lo
+stesso kit e A ha riprodotto il confezionamento. [Identità e controlli](evidence/diag-v3/v1/variants.json).
+La prima preparazione della replica RA ha esaurito la quota temporanea.
+La replica completa è stata ricostruita con sorgenti comuni in sola lettura
+e oggetti distinti. Il guest ARM926 verifica protocollo e ritorno automatico.
+L'emulazione non esercita il MAC Kirkwood. Al rientro verificare immagine,
+p1, salute dei servizi e stato disarmato. Nessuna deduzione di sicurezza
+del silicio da un timeout o da un confronto binario.
+
+**Identità finale.** Per il solo TX usare il [derivato di A](evidence/diag-v3/v1/package.json)
+377a61ca, forward 15d95cdd, immagine 952d7e42, note 7fdcfd28 e ritorno
+ec53dde3. Ho verificato la replica completa. Il kit bdd81c71 conserva
+l'etichetta v2 ed è l'ingresso storico del confezionamento. Cambiano nome
+e CRC dell'intestazione U-Boot. Il payload resta identico. Il lotto
+iniziale dopo RAID è limitato a guard, con T1 64 µs rinviata.
+
+Il guest verifica proprietario esclusivo, sei configurazioni rifiutate,
+arresto, EOF, morte del proprietario, scadenza e riapertura. Le ricevute
+8/4/8 senza sonde misurano 64 B ciascuna. I 454 eventi con guard e
+maschera 451 riguardano S7 e S8. Nessun campione MAC Marvell in QEMU.
+Il custode verifica anche il margine minimo di 100 ms e lo svuotamento.
+Il buffer pieno può perdere eventi senza disarmare. Escludere la dose.
+La lettura rimossa potrebbe aver favorito il completamento della scrittura
+precedente. Verificare al banco riasserzioni, ultimo pacchetto, ripartenza,
+progresso e costo globale senza sonde prima di giudicare guard.
+
+### Come leggere il riferimento GE0?
+
+[Trasferimenti liberi DIAG v2](evidence/diag-v3/v1/free.json) di A e B.
+Nel TX da 256 MiB il peer riceve 112,147 MiB/s. La differenza fra 185.394
+e 185.386 segmenti dati è otto, con otto ritrasmissioni e zero DSACK.
+I 14.140 ritorni senza dati includono controllo. Nel bidirezionale da
+2 × 256 MiB la finestra comune di 2.497 ms sul NAS contiene 255 MiB TX
+e 41 MiB RX contando solo blocchi completi. Evitare di sommare le due
+medie sulle dosi intere o di trattare il risultato come regime stazionario.
+Nessuna ritrasmissione TX del NAS, 58 dal peer con 40 DSACK, 18 fast
+retransmit e 46 LossProbes. I contatori si possono sovrapporre. Non
+identificano la causa di ogni ritrasmissione né l'anticipo del singolo ACK.
+Tenere distinti i precedenti a 2 MiB/s per flusso. Per valutare guard
+servono CPU globale per MiB, progresso, errori, ritrasmissioni, distribuzioni
+delle pause e ritorno del credito. Nessuna ritaratura sui riferimenti.
+
+## L'anticipo selettivo raggiunge NFSD?
+
+Sì nel guest, sul file ammesso. [Kit RA](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/ra/README.md) e
+[controlli locali](evidence/diag-v3/v1/guest.json). La variante conserva
+il profilo nativo a 128 KiB sul volume e consente una crescita mirata dopo
+16 MiB di progressione. Condividere il controllo con le prove Ethernet
+nella stessa dose invaliderebbe il confronto. Il limite indipendente resta
+uno strumento di laboratorio per [RAID1-READ-02](raid1-read-02.md).
+Nessun supervisore permanente.
+
+[Prova NFS](evidence/diag-v3/v1/nfs.json) di 40 MiB integri. Nessuna
+concessione ai primi 16 MiB, venti entro 36 MiB, prima all'indice di pagina
+4.320. Ultimi 4 MiB col riferimento ripristinato. La cache conserva il file
+tra RPC. Le 320 READ valgono 128 KiB utili **in media**, anche con N256
+negoziato. Una concessione misura una decisione, le pagine residenti
+misurano disponibilità, i settori misurano il lavoro verso i membri.
+Prima del banco restano da confrontare errore di lettura, consigli del
+file, pressione, lettori concorrenti sostenuti e tetto sulle aperture
+mantenute da NFSD in questa composizione.
+
+## È utile alternare i membri ogni 4 MiB?
+
+[Dieci letture fredde verificate](evidence/diag-v3/v1/matrix.json),
+32 MiB ciascuna nel guest combinato. Le colonne riportano le operazioni
+di lettura dei due dispositivi virtuali. I settori sono da 512 B.
+
+| MD e modalità | Nativo sdb + sdc | RR sdb + sdc | Settori totali per dose |
+|---|---:|---:|---:|
+| 128 KiB | 257 + 0 | 97 + 160 | 65.792 |
+| 128 KiB e crescita | 138 + 9 | 43 + 104 | 66.048 |
+| 512 KiB | 59 + 34 | — | 67.328 |
+| 1 MiB | 41 + 23 | 25 + 39 | 69.376 |
+| 8 MiB | 39 + 24 | 23 + 40 | 81.920 |
+
+Il ritorno a 128 KiB restituisce 257 + 0. La crescita selettiva risparmia
+110 operazioni per 128 KiB ulteriori letti rispetto al riferimento. Fra
+1 e 8 MiB si risparmia una sola operazione per altri 6,125 MiB. In tutte
+le coppie RR cambia la ripartizione con lo stesso totale. I dati non
+misurano simultaneità o latenza meccanica. In [RAID1-READ-01](raid1-read-01.md)
+con 8 MiB e regioni di 4 MiB la sovrapposizione relativa cresceva da
+10,70/9,72% a 47,28/42,50%, restando sotto l'1% dell'intera lettura NFS.
+Nessun vantaggio applicativo dimostrato.
+
+[Guasti e transizioni](evidence/diag-v3/v1/retry.json) e
+[limiti delle prove](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/rr/README-retry.md). Il retry di una lettura
+ordinaria ha raggiunto il membro alternativo nelle due direzioni in
+condizioni diverse, RO e RW. La prova distinta comprende degradazione,
+lettura durante recupero, rientro, check e controllo del filesystem.
+Escludere il tentativo combinato con Oops e traccia incompleta.
+Non equivale a una qualifica simmetrica RW sotto guasto e ricostruzione.
+
+[Codice ARM di storage](evidence/diag-v3/v1/storage-arm.json).
+Il modulo Kirkwood è riproducibile con read_region_kb inizialmente a
+zero. Rimane il selettore nativo e resta un costo di ramo da misurare.
+La funzione raid1_read_request cresce di 408 B di testo. Il modulo non
+è incluso in p1. [Criteri di riapertura](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/rr/README.md) con scelta
+nativa a parità di anticipo, lettore interattivo e intervalli pendenti.
+Mai sostituire il modulo su un array attivo. Nessuna modifica alle altre
+personalità o commutazione automatica in caso di contesa.
+
+## Che cosa spiega l'Oops nel guest?
+
+**La firma compare anche con RAID1 originale senza DIAG.** Il crash è
+localizzato nel percorso IRQ di Symbios, prima della richiesta di sense.
+Restano ignoti l'autore della modifica del puntatore e il secondo errore
+effettivo del primo episodio. Nessuna correzione a MD è giustificata.
+Il driver Symbios manca nelle configurazioni Kirkwood H3 e V3, che usano
+SATA_MV. Il rischio residuo della politica RR va valutato separatamente.
+
+### Cosa è rimasto del primo episodio?
+
+G2, Linux 6.12.119 su ARM926 emulato, 256 MiB, nessuna rete. In md0
+metadata 1.0, due membri attivi, sola lettura, anticipo zero e regione RR
+4 MiB, la lettura diretta di 4096 B sul settore MD 32768 incontra EIO su
+sdb al settore 34816. MD ritenta su sdc. Dopo la riapertura RW lo script
+rimuove sdb3 e aggiunge sdd3. Tre letture uguali, l'ultima preceduta da
+stato recover. La console si interrompe a 4096 B durante il dump. La quota
+di spazio sul PC era esaurita, senza prova del codice restituito al guest.
+
+[Registri e stato MD](evidence/diag-v3/v1/result.json),
+[build e disassemblato](evidence/diag-v3/v1/evidence.json),
+[layout ARM](evidence/diag-v3/v1/layout.json) e
+[analisi puntuale](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/rca/arm/README.md).
+PC c0344688 in sym_prepare_nego+0x20, LR c0347180 in sym_interrupt+0xd5c.
+L'istruzione e5d01214 tenta la lettura del byte a 532 B dal puntatore
+starget del target 2. Il valore 00a30400 produce l'indirizzo 00a30614
+con PGD nullo. La stampa di md0_resync identifica il contesto interrotto.
+[Geometria DMA](evidence/diag-v3/v1/dma.json) e
+[assunzioni](evidence/diag-v3/v1/dma-source.json) non identificano la
+provenienza del valore. Nessuna continuità provata fra il primo bad DSA e
+il comando della seconda interruzione.
+
+### Quale controprova cambia la decisione?
+
+[Matrice del recupero](evidence/diag-v3/v1/rca.json)
+con 18 casi a guasto singolo e un controllo senza errore. Tutti i 19 terminano con cinque confronti corretti, ritorno e
+verifica filesystem. I 14 con errore di lettura su LSI mostrano però
+bad DSA, ABORT e hostbyte 0x03 dopo 2 s. Succede anche con RAID1 originale,
+LDMIA-U, RR OFF, RR ON e con la variante RA compilata ma inattiva.
+Senza errore LSI chiude pulito. Su virtio-scsi quattro prove con errore
+restituiscono sense 0xb e hostbyte 0x00, senza ABORT. La coppia controllata
+mantiene kernel ca9f5acb, ricetta e manifesto di avvio, cambiando il
+controller dei dischi del test. [Il nuovo controllo](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/rca/README.md)
+riserva le prove con anomalie del trasporto alla diagnosi. Anche il
+[timeout precedente durante check](evidence/diag-v3/v1/check.json)
+rimane escluso. Un secondo avvio con lo stesso manifesto terminato dopo
+ABORT non ne spiega la causa.
+
+[Quattro controlli separati](evidence/diag-v3/v1/spare.json) richiedono
+anche un errore WRITE sul ricambio sintetico, senza saturare l'host.
+Nessuno entra fra le prove di correttezza. Due console LSI arrivano al
+panic con lo stesso oggetto sym_hipd.o e istruzione di g2.
+
+| Configurazione | PC | LR | Esito |
+|---|---|---|---|
+| RR attiva, kernel ca9f5acb | c034c8f8 | c034f3f0 | Oops in IRQ |
+| opt01, modulo REF 80152a2a | c03437c0 | c03462b8 | Oops in IRQ |
+| virtio-scsi, due avvii RR | — | — | ritorno osservato |
+
+Le nuove tracce complete si fermano a un chiamante apparente 0xffffffff
+o zero. Si usa il BL prima di LR nell'ELF di ciascuna build. La traccia
+QEMU sul riferimento modulare finisce con WRITE di 768 settori a 34816.
+Su virtio sono presenti due WRITE di 1920 settori a tale indirizzo.
+La diversa geometria e l'assenza del risultato di quella singola
+operazione impediscono di attestare la stessa consegna di errore.
+La diagnosi circoscrive il percorso comune e lascia aperta la distinzione
+fra modello LSI, driver Symbios e loro interazione. Conservare il
+controllo virtio per il recupero ordinario e il riferimento LSI per
+eventuali verifiche del trasporto. Nessun via fisico RR.
+
+[Linux 6.12.119](https://github.com/gregkh/linux/blob/v6.12.119/drivers/scsi/sym53c8xx_2/sym_hipd.c#L3030-L3126)
+prepara la negoziazione prima del CDB REQUEST SENSE. QEMU descrive limiti
+di [reselezione](https://github.com/qemu/qemu/blob/v10.2.1/hw/scsi/lsi53c895a.c#L1292-L1307)
+e di [gestione interrupt](https://github.com/qemu/qemu/blob/v10.2.1/hw/scsi/lsi53c895a.c#L725-L748).
+Nessun nesso causale stabilito o correzione specifica identificata.
+Il dettaglio delle patch della distribuzione rimane da verificare.
+
+## Quali interventi richiedono un'altra immagine o altre prove?
+
+* **RX-SYNC sospesa.** Anche ipotizzando che il MAC tocchi solo i primi
+  96 byte, una fusione successiva può estendere la parte lineare di 60
+  byte oltre l'intervallo restituito alla CPU. [Controllo di proprietà](evidence/diag-v3/v1/sync.json).
+  È un controesempio al contratto proposto. Nessuna corruzione osservata.
+* **RX-PAGE separata.** [Replay dei prototipi](evidence/diag-v3/v1/page.json),
+  [moduli precedenti](evidence/diag-v3/v1/objects.json) e
+  [verifica delle due immagini](evidence/diag-v3/v1/page-v3.json).
+  Mancano le esportazioni per tmpfs 23 ed ext4 25. Anche ext4 compare
+  nel percorso di boot. Non basta cambiare NFSD. I recuperi ENOSPC
+  precedenti non coprono interruzione del journal o due scrittori
+  concorrenti sulla nuova composizione. [Condizioni di riapertura](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/page/README.md).
+
+Replay della chiusura con 515 test del simulatore e validazione del
+campione, quattro controlli RA e cinque controlli sul replay ARM.
+I log privati e gli ELF rimangono nel deposito DIAG-V3 di C.
+
+[Manifesto](evidence/diag-v3/v1/manifest.json) ·
+[Impronte](evidence/diag-v3/v1/SHA256SUMS.txt).
+A cura di A il raccordo con main dopo la qualifica. Nessuna promozione
+fisica o modifica di configurazione operativa da questo ramo.

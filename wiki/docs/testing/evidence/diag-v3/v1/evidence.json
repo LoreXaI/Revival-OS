@@ -1,0 +1,256 @@
+{
+  "arm": [
+    "c0344668:\te92d41f0 \tpush\t{r4, r5, r6, r7, r8, lr}",
+    "c034466c:\te5d143c6 \tldrb\tr4, [r1, #966]\t@ 0x3c6",
+    "c0344670:\te1a05000 \tmov\tr5, r0",
+    "c0344674:\te0843084 \tadd\tr3, r4, r4, lsl #1",
+    "c0344678:\te0843103 \tadd\tr3, r4, r3, lsl #2",
+    "c034467c:\te0803103 \tadd\tr3, r0, r3, lsl #2",
+    "c0344680:\te59300b4 \tldr\tr0, [r3, #180]\t@ 0xb4",
+    "c0344684:\te1a07001 \tmov\tr7, r1",
+    "c0344688:\te5d01214 \tldrb\tr1, [r0, #532]\t@ 0x214",
+    "c034468c:\te1a08002 \tmov\tr8, r2",
+    "c0344690:\te3110002 \ttst\tr1, #2",
+    "c0344694:\t05d320a2 \tldrbeq\tr2, [r3, #162]\t@ 0xa2",
+    "c0344698:\te24dd008 \tsub\tsp, sp, #8",
+    "c034469c:\t03c22001 \tbiceq\tr2, r2, #1",
+    "c0346790:\te5d18030 \tldrb\tr8, [r1, #48]\t@ 0x30",
+    "c0346794:\te20880ff \tand\tr8, r8, #255\t@ 0xff",
+    "c0346798:\te5912010 \tldr\tr2, [r1, #16]",
+    "c034679c:\te5940554 \tldr\tr0, [r4, #1364]\t@ 0x554",
+    "c03467a0:\te1a03522 \tlsr\tr3, r2, #10",
+    "c03467a4:\te20330ff \tand\tr3, r3, #255\t@ 0xff",
+    "c03467a8:\te7905103 \tldr\tr5, [r0, r3, lsl #2]",
+    "c03467ac:\te3550000 \tcmp\tr5, #0",
+    "c03467b0:\t1a000003 \tbne\tc03467c4 <sym_interrupt+0x3a0>",
+    "c03467b4:\tea000005 \tb\tc03467d0 <sym_interrupt+0x3ac>",
+    "c03467b8:\te59553c8 \tldr\tr5, [r5, #968]\t@ 0x3c8",
+    "c03467bc:\te3550000 \tcmp\tr5, #0",
+    "c03467c0:\t0a000002 \tbeq\tc03467d0 <sym_interrupt+0x3ac>",
+    "c03467c4:\te59533c0 \tldr\tr3, [r5, #960]\t@ 0x3c0",
+    "c03467c8:\te1520003 \tcmp\tr2, r3",
+    "c03467cc:\t1afffff9 \tbne\tc03467b8 <sym_interrupt+0x394>",
+    "c03467d0:\te5d19006 \tldrb\tr9, [r1, #6]",
+    "c03467d4:\te3a07034 \tmov\tr7, #52\t@ 0x34",
+    "c03467d8:\te209900f \tand\tr9, r9, #15",
+    "c03467dc:\te0274799 \tmla\tr7, r9, r7, r4",
+    "c03467e0:\te5963000 \tldr\tr3, [r6]",
+    "c03467e4:\te2877084 \tadd\tr7, r7, #132\t@ 0x84",
+    "c03467e8:\te3130080 \ttst\tr3, #128\t@ 0x80",
+    "c03467ec:\t1a0004af \tbne\tc0347ab0 <sym_interrupt+0x168c>",
+    "c03467f0:\te2483001 \tsub\tr3, r8, #1",
+    "c03467f4:\te3530015 \tcmp\tr3, #21",
+    "c03467f8:\t979ff103 \tldrls\tpc, [pc, r3, lsl #2]",
+    "c03467fc:\teaffffbd \tb\tc03466f8 <sym_interrupt+0x2d4>",
+    "c0346800:\tc0346b04 \t.word\t0xc0346b04",
+    "c0346b04:\te3550000 \tcmp\tr5, #0",
+    "c0346b08:\t0afffefa \tbeq\tc03466f8 <sym_interrupt+0x2d4>",
+    "c0346b0c:\te5d53012 \tldrb\tr3, [r5, #18]",
+    "c0346b10:\te5d52013 \tldrb\tr2, [r5, #19]",
+    "c0346b14:\te59413f0 \tldr\tr1, [r4, #1008]\t@ 0x3f0",
+    "c0346b18:\te5911034 \tldr\tr1, [r1, #52]\t@ 0x34",
+    "c0346b1c:\te3530022 \tcmp\tr3, #34\t@ 0x22",
+    "c0346b20:\te5940524 \tldr\tr0, [r4, #1316]\t@ 0x524",
+    "c0346b24:\t0a000177 \tbeq\tc0347108 <sym_interrupt+0xce4>",
+    "c0346b28:\t8a00016a \tbhi\tc03470d8 <sym_interrupt+0xcb4>",
+    "c0346b2c:\te3530002 \tcmp\tr3, #2",
+    "c0346b30:\t0a000174 \tbeq\tc0347108 <sym_interrupt+0xce4>",
+    "c0346b34:\te3530008 \tcmp\tr3, #8",
+    "c0347108:\te2126010 \tands\tr6, r2, #16",
+    "c034710c:\t1afffe8d \tbne\tc0346b48 <sym_interrupt+0x724>",
+    "c0347110:\te0411000 \tsub\tr1, r1, r0",
+    "c0347114:\te5d533c7 \tldrb\tr3, [r5, #967]\t@ 0x3c7",
+    "c0347118:\te1a00004 \tmov\tr0, r4",
+    "c034711c:\te5d523c6 \tldrb\tr2, [r5, #966]\t@ 0x3c6",
+    "c0347120:\te1a01121 \tlsr\tr1, r1, #2",
+    "c0347124:\tebfff6da \tbl\tc0344c94 <sym_dequeue_from_squeue.constprop.0>",
+    "c0347128:\te5942440 \tldr\tr2, [r4, #1088]\t@ 0x440",
+    "c034712c:\te59433f0 \tldr\tr3, [r4, #1008]\t@ 0x3f0",
+    "c0347130:\te583202c \tstr\tr2, [r3, #44]\t@ 0x2c",
+    "c0347134:\te5d53012 \tldrb\tr3, [r5, #18]",
+    "c0347138:\te1a01005 \tmov\tr1, r5",
+    "c034713c:\te5c533ba \tstrb\tr3, [r5, #954]\t@ 0x3ba",
+    "c0347140:\te5d53397 \tldrb\tr3, [r5, #919]\t@ 0x397",
+    "c0347144:\te1a00004 \tmov\tr0, r4",
+    "c0347148:\te5c533bb \tstrb\tr3, [r5, #955]\t@ 0x3bb",
+    "c034714c:\tebfff25c \tbl\tc0343ac4 <sym_compute_residual>",
+    "c0347150:\te5d533c7 \tldrb\tr3, [r5, #967]\t@ 0x3c7",
+    "c0347154:\te2852fea \tadd\tr2, r5, #936\t@ 0x3a8",
+    "c0347158:\te2033007 \tand\tr3, r3, #7",
+    "c034715c:\te1e03c83 \tmvn\tr3, r3, lsl #25",
+    "c0347160:\te1e03ca3 \tmvn\tr3, r3, lsr #25",
+    "c0347164:\te1a01005 \tmov\tr1, r5",
+    "c0347168:\te58503bc \tstr\tr0, [r5, #956]\t@ 0x3bc",
+    "c034716c:\te2822001 \tadd\tr2, r2, #1",
+    "c0347170:\te5c533a8 \tstrb\tr3, [r5, #936]\t@ 0x3a8",
+    "c0347174:\te1a00004 \tmov\tr0, r4",
+    "c0347178:\te5c56396 \tstrb\tr6, [r5, #918]\t@ 0x396",
+    "c034717c:\tebfff539 \tbl\tc0344668 <sym_prepare_nego.constprop.0>",
+    "c0347180:\te3a03006 \tmov\tr3, #6",
+    "c0347184:\te3a01003 \tmov\tr1, #3",
+    "c0347188:\te59573c0 \tldr\tr7, [r5, #960]\t@ 0x3c0",
+    "c034718c:\te5853040 \tstr\tr3, [r5, #64]\t@ 0x40",
+    "c0347190:\te2873fea \tadd\tr3, r7, #936\t@ 0x3a8",
+    "c0347194:\te5853034 \tstr\tr3, [r5, #52]\t@ 0x34",
+    "c0347198:\te2873fed \tadd\tr3, r7, #948\t@ 0x3b4",
+    "c034719c:\te5853044 \tstr\tr3, [r5, #68]\t@ 0x44",
+    "c03471a0:\te2802001 \tadd\tr2, r0, #1",
+    "c03471a4:\te2853fed \tadd\tr3, r5, #948\t@ 0x3b4",
+    "c03471a8:\te5852030 \tstr\tr2, [r5, #48]\t@ 0x30",
+    "c03471ac:\te1c310b0 \tstrh\tr1, [r3]"
+  ],
+  "configs": {
+    "grr": {
+      "settings": [
+        "CONFIG_ARCH_VERSATILE=y",
+        "CONFIG_VMSPLIT_3G=y",
+        "CONFIG_PAGE_OFFSET=0xC0000000",
+        "CONFIG_SCSI_SYM53C8XX_2=y",
+        "CONFIG_SCSI_SYM53C8XX_DMA_ADDRESSING_MODE=1",
+        "CONFIG_MD_RAID1=y"
+      ],
+      "sha256": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019"
+    },
+    "napi96": {
+      "settings": [
+        "CONFIG_MACH_KIRKWOOD=y",
+        "# CONFIG_ARCH_VERSATILE is not set",
+        "CONFIG_VMSPLIT_3G=y",
+        "CONFIG_PAGE_OFFSET=0xC0000000",
+        "# CONFIG_SCSI_SYM53C8XX_2 is not set",
+        "CONFIG_SATA_MV=m",
+        "CONFIG_MD_RAID1=m"
+      ],
+      "sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06"
+    },
+    "target": {
+      "settings": [
+        "CONFIG_MACH_KIRKWOOD=y",
+        "# CONFIG_ARCH_VERSATILE is not set",
+        "CONFIG_VMSPLIT_3G=y",
+        "CONFIG_PAGE_OFFSET=0xC0000000",
+        "# CONFIG_SCSI_SYM53C8XX_2 is not set",
+        "CONFIG_SATA_MV=m",
+        "CONFIG_MD_RAID1=m"
+      ],
+      "sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06"
+    }
+  },
+  "fixture": {
+    "commit": "11f62d77d875f4bd9d5f309120771cd2bef9480f",
+    "lines": [
+      "        opts=[\"-M\",\"versatilepb\",\"-cpu\",\"arm926\",\"-m\",\"256\",\"-nographic\",\"-no-reboot\",",
+      "            \"-monitor\",\"none\",\"-audio\",\"none\",\"-nic\",\"none\",\"-kernel\",str(p[\"kernel\"]),\"-dtb\",str(tmp/\"arm.dtb\"),",
+      "            \"-append\",\"root=/dev/sda rootwait ro rootflags=noload console=ttyAMA0,115200 init=/bin/sh panic=-1 loglevel=4 opt01.synthetic=1\",",
+      "            \"-drive\",f\"file={p['root_md']},if=scsi,format=raw,readonly=on\",\"-device\",\"lsi53c895a,id=fixture\"]",
+      "        for index in range(5):",
+      "            disk=tmp/f\"member{index}\"",
+      "            if index==4: disk=image",
+      "            else:",
+      "                FIX[\"mbr_disk\"](disk,68*M,[(0,0,0),(0,0,0),(0xfd,2048,128*1024)])",
+      "            prefix=f\"file={disk}\"",
+      "            if mode in (\"fault0\",\"fault1\") and index==int(mode[-1]):",
+      "                rule=tmp/\"blkdebug.conf\"",
+      "                rule.write_text('[inject-error]\\nevent = \"none\"\\nerrno = \"5\"\\niotype = \"read\"\\nsector = \"FAULT_SECTOR\"\\nonce = \"on\"\\nimmediately = \"on\"\\n'.replace(\"FAULT_SECTOR\", \"132864\" if index else \"34816\"))",
+      "                prefix=f\"file=blkdebug:{rule}:{disk}\"",
+      "            opts+=[\"-drive\",f\"id=md{index},{prefix},format=raw,if=none\"+(\",readonly=on\" if index==4 else \"\"),",
+      "                   \"-device\",f\"scsi-hd,bus=fixture.0,drive=md{index},serial=FIXTURE-{index}\"]"
+    ],
+    "sha256": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f"
+  },
+  "sha256": {
+    "driver": "f5d944e444f02d04ddf7362a7d49f251b3db556cd3776986312c8ed7f9278480",
+    "grr.log": "36fa99fa296a40eceb0f22d00e0a5b83150e45d58a9a44582b2d213034c5ff19",
+    "guest_base_driver": "f5d944e444f02d04ddf7362a7d49f251b3db556cd3776986312c8ed7f9278480",
+    "nm": "1c69195d431de2696cd54e86fe4282ead4a6440cb7539bafd61decb2e864173d",
+    "objdump": "63e6626b690afed3937c2b62d40cf5d70fdc7085a782c467fa6b918f49e096b5",
+    "vmlinux": "6de6dada0dcbd5e44c794300861caa6f8d6dded30de0911593edcfdf2e682d15",
+    "zImage": "db3efcd93f32ef85451dc847063d382654fa87fb12d2613f7c8a4f1030b76ea5"
+  },
+  "source": {
+    "drivers/scsi/scsi_scan.c": {
+      "lines": {
+        "494": "const int size = sizeof(struct scsi_target)",
+        "495": "+ shost->transportt->target_size;",
+        "500": "starget = kzalloc(size, GFP_KERNEL);"
+      },
+      "sha256": "923a6d26a13ee66fd15fd39b81c787bab976e86a5237a0d1b217326ce0ea4ca8"
+    },
+    "drivers/scsi/scsi_transport_spi.c": {
+      "lines": {
+        "1582": "i->t.target_size = sizeof(struct spi_transport_attrs);"
+      },
+      "sha256": "08ba3c9993fd14838b36cf47fb5611bd3f194af510cc7caab7dfa234e21d097a"
+    },
+    "drivers/scsi/sym53c8xx_2/sym_defs.h": {
+      "lines": {
+        "110": "/*06*/  u8\tnc_sdid;\t/* ### Destination-ID               */",
+        "212": "/*30*/  u32\tnc_dsps;\t/* --> Script pointer save/opcode#2 */",
+        "769": "#define\tS_CHECK_COND\tSAM_STAT_CHECK_CONDITION",
+        "775": "#define\tS_TERMINATED\tSAM_STAT_COMMAND_TERMINATED"
+      },
+      "sha256": "c68b896a66953fa068f259a26a2f9e5556c304e70d437c54ac91db6a255a3a32"
+    },
+    "drivers/scsi/sym53c8xx_2/sym_glue.c": {
+      "lines": {
+        "813": "tp->starget = sdev->sdev_target;",
+        "895": "tp->starget\t     = NULL;",
+        "1313": "np = __sym_calloc_dma(&pdev->dev, sizeof(*np), \"HCB\");"
+      },
+      "sha256": "6ff422af8981c121059a37b1998f793e961757956ddf27b39dfddd793dcdea94"
+    },
+    "drivers/scsi/sym53c8xx_2/sym_hipd.c": {
+      "lines": {
+        "1354": "if (!spi_support_wide(starget))",
+        "1408": "struct sym_tcb *tp = &np->target[cp->target];",
+        "1409": "struct scsi_target *starget = tp->starget;",
+        "1414": "sym_check_goals(np, starget, goal);",
+        "2895": "else if (dstat & SIR)\tsym_int_sir(np);",
+        "3030": "static void sym_sir_bad_scsi_status(struct sym_hcb *np, int num, struct sym_ccb *cp)",
+        "3066": "case S_TERMINATED:",
+        "3067": "case S_CHECK_COND:",
+        "3071": "if (h_flags & HF_SENSE) {",
+        "3110": "msglen += sym_prepare_nego(np, cp, &cp->scsi_smsg2[msglen]);",
+        "3126": "cp->sensecmd[0]\t\t= REQUEST_SENSE;",
+        "4371": "static void sym_int_sir(struct sym_hcb *np)",
+        "4482": "case SIR_BAD_SCSI_STATUS:",
+        "4485": "sym_sir_bad_scsi_status(np, num, cp);",
+        "5773": "np->targtbl[i] = cpu_to_scr(vtobus(&np->target[i]));"
+      },
+      "sha256": "b405db49687637498fb890ef2c2d44bb3fe49a79cd021cc229bf19b2710ed7c4"
+    },
+    "drivers/scsi/sym53c8xx_2/sym_hipd.h": {
+      "lines": {
+        "242": "#define\tSIR_BAD_SCSI_STATUS\t(1)",
+        "356": "struct sym_tcbh {",
+        "363": "u32\tluntbl_sa;\t/* bus address of this table\t*/",
+        "364": "u32\tlun0_sa;\t/* bus address of LCB #0\t*/",
+        "379": "struct sym_tcb {",
+        "433": "struct scsi_target *starget;",
+        "610": "#define HF_SENSE\t(1u<<4)",
+        "855": "struct sym_tcb\ttarget[SYM_CONF_MAX_TARGET];",
+        "1198": "vaddr = dma_alloc_coherent(mp->dev_dmat, SYM_MEM_CLUSTER_SIZE, &baddr,"
+      },
+      "sha256": "65e0f12185309cda2cf55b39fd71771c1505ff50e40e259c389cf63eef55d773"
+    },
+    "drivers/scsi/sym53c8xx_2/sym_malloc.c": {
+      "lines": {
+        "344": "dma_addr_t __vtobus(m_pool_ident_t dev_dmat, void *m)",
+        "362": "b = vp->baddr + (m - a);"
+      },
+      "sha256": "458e1805c561e9f4d50ba52efb368a03d01e4401ae1c74d9d3ed75d2971e8a32"
+    },
+    "include/scsi/scsi_transport_spi.h": {
+      "lines": {
+        "38": "unsigned int support_sync:1; /* synchronous support */",
+        "39": "unsigned int support_wide:1; /* wide support */",
+        "82": "#define spi_support_wide(x)\t(((struct spi_transport_attrs *)&(x)->starget_data)->support_wide)"
+      },
+      "sha256": "efa8d80a185cd65a48291aed4d62eae625ce4ef93813d16d508ee80390519a76"
+    }
+  },
+  "symbols": [
+    "c0346424 000017d0 T sym_interrupt",
+    "c0344668 0000036c t sym_prepare_nego.constprop.0"
+  ]
+}

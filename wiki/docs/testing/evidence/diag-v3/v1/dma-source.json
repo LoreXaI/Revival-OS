@@ -1,0 +1,62 @@
+{
+  ".config": {
+    "lines": [
+      "CONFIG_CMDLINE=\"\"",
+      "CONFIG_PAGE_SIZE_4KB=y",
+      "# CONFIG_CMA is not set"
+    ],
+    "sha256": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019"
+  },
+  "arch/arm/mm/dma-mapping.c": {
+    "lines": {
+      "144": "unsigned long order = get_order(size);",
+      "147": "page = alloc_pages(gfp, order);",
+      "185": "#define DEFAULT_DMA_COHERENT_POOL_SIZE\tSZ_256K",
+      "188": "static size_t atomic_pool_size __initdata = DEFAULT_DMA_COHERENT_POOL_SIZE;",
+      "195": "early_param(\"coherent_pool\", early_coherent_pool);",
+      "219": "ptr = __alloc_remap_buffer(NULL, atomic_pool_size, gfp, prot,",
+      "224": "ret = gen_pool_add_virt(atomic_pool, (unsigned long)ptr,",
+      "225": "page_to_phys(page),",
+      "344": "ptr = dma_common_contiguous_remap(page, size, prot, caller);",
+      "572": "allowblock = gfpflags_allow_blocking(gfp);",
+      "577": "else if (is_coherent)",
+      "578": "buf->allocator = &simple_allocator;",
+      "579": "else if (allowblock)",
+      "580": "buf->allocator = &remap_allocator;",
+      "582": "buf->allocator = &pool_allocator;",
+      "589": "*handle = phys_to_dma(dev, page_to_phys(page));"
+    },
+    "sha256": "c11d1426e65294c4b6fb050f2ca18346052d51cc1a09bc961b38e6ba066434fc"
+  },
+  "drivers/scsi/sym53c8xx_2/sym_hipd.c": {
+    "lines": {
+      "1592": "dsa = scr_to_cpu(np->dqueue[i]);",
+      "1599": "cp = sym_ccb_from_dsa(np, dsa);",
+      "1606": "printf (\"%s: bad DSA (%x) in done queue.\\n\",",
+      "4878": "cp = sym_calloc_dma(sizeof(struct sym_ccb), \"CCB\");",
+      "4890": "cp->ccb_ba = vtobus(cp);",
+      "5773": "np->targtbl[i] = cpu_to_scr(vtobus(&np->target[i]));"
+    },
+    "sha256": "b405db49687637498fb890ef2c2d44bb3fe49a79cd021cc229bf19b2710ed7c4"
+  },
+  "drivers/scsi/sym53c8xx_2/sym_hipd.h": {
+    "lines": {
+      "1198": "vaddr = dma_alloc_coherent(mp->dev_dmat, SYM_MEM_CLUSTER_SIZE, &baddr,",
+      "1199": "GFP_ATOMIC);"
+    },
+    "sha256": "65e0f12185309cda2cf55b39fd71771c1505ff50e40e259c389cf63eef55d773"
+  },
+  "drivers/scsi/sym53c8xx_2/sym_malloc.c": {
+    "lines": {
+      "58": "while (size > s) {",
+      "59": "s <<= 1;",
+      "65": "if (s == SYM_MEM_CLUSTER_SIZE) {",
+      "66": "h[j].next = (m_link_p) M_GET_MEM_CLUSTER();",
+      "79": "s >>= 1;",
+      "80": "h[j].next = (m_link_p) (a+s);",
+      "350": "void *a = (void *)((unsigned long)m & ~SYM_MEM_CLUSTER_MASK);",
+      "362": "b = vp->baddr + (m - a);"
+    },
+    "sha256": "458e1805c561e9f4d50ba52efb368a03d01e4401ae1c74d9d3ed75d2971e8a32"
+  }
+}

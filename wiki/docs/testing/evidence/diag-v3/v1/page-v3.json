@@ -1,0 +1,66 @@
+{
+  "target": {
+    "modules": {
+      "fs/ext4/ext4.ko": {
+        "depends": [
+          "jbd2",
+          "mbcache"
+        ],
+        "hooks": [],
+        "required": 457,
+        "sha256": "58b5ba675fbb32f0ad66dc187839a8aee196d17f4353940983fc2438e0832d0c",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "fs/nfsd/nfsd.ko": {
+        "depends": [
+          "lockd",
+          "sunrpc"
+        ],
+        "hooks": [],
+        "required": 315,
+        "sha256": "ec7b2616fa7339af733e4b7040497bb364ad5d7678a062ad538c00c2b3c940d8",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "net/sunrpc/sunrpc.ko": {
+        "depends": [],
+        "hooks": [],
+        "required": 294,
+        "sha256": "5e44e0709c5342f629aedcf2bdcda261437f566ee3f5a7190bc58bdfe8a3cfac",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      }
+    },
+    "vmlinux": "7bcef4dd385a338338de1237a6385d41a7ae9ff635accdf676eb305705ea63e1"
+  },
+  "tra": {
+    "modules": {
+      "fs/ext4/ext4.ko": {
+        "depends": [
+          "jbd2",
+          "mbcache"
+        ],
+        "hooks": [],
+        "required": 457,
+        "sha256": "58b5ba675fbb32f0ad66dc187839a8aee196d17f4353940983fc2438e0832d0c",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "fs/nfsd/nfsd.ko": {
+        "depends": [
+          "lockd",
+          "sunrpc"
+        ],
+        "hooks": [],
+        "required": 315,
+        "sha256": "ec7b2616fa7339af733e4b7040497bb364ad5d7678a062ad538c00c2b3c940d8",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "net/sunrpc/sunrpc.ko": {
+        "depends": [],
+        "hooks": [],
+        "required": 294,
+        "sha256": "5e44e0709c5342f629aedcf2bdcda261437f566ee3f5a7190bc58bdfe8a3cfac",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      }
+    },
+    "vmlinux": "f62ae8a61cd6dcf4f84fedb3f45d6b890b911e7061edb39bb8a895ad8b281288"
+  }
+}

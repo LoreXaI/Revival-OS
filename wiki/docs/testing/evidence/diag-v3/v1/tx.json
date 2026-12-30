@@ -1,0 +1,173 @@
+{
+  "artifacts": {
+    "notes": "7fdcfd28242f9e858227f75bd106c5b85840036ea6fc3314fe2d58d68cd251bd",
+    "obj/System.map": "264f7f3a119f86dc6651d338543ecb0219118d6ae4b06f17baa41ac58da9d42e",
+    "obj/arch/arm/boot/compressed/vmlinux": "cc42389f08c328cfacf23f9fbe00e37b4d50ba8891edbd558a344d4b4077a0c1",
+    "obj/arch/arm/boot/zImage": "23a025e152304201a24caac5123e453c2b8d2a473cd96c15742b944e78cc395c",
+    "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "1c1763c3d147613dd83f34ca759d606a958b8366c6a7f2989cf04012d38a43a0",
+    "obj/vmlinux": "7bcef4dd385a338338de1237a6385d41a7ae9ff635accdf676eb305705ea63e1"
+  },
+  "before_rootfs_free_B": 5078384,
+  "code": {
+    "v2": {
+      "command": [
+        "d78: R_ARM_CALL __stack_chk_fail",
+        "d7c:    e2158002        ands    r8, r5, #2",
+        "d80:    0a000021        beq     e0c <mv643xx_eth_collect_events+0x154>",
+        "d84:    e3c56002        bic     r6, r5, #2",
+        "d88:    e5928064        ldr     r8, [r2, #100]  @ 0x64",
+        "d8c:    e3560000        cmp     r6, #0",
+        "d90:    0a00000b        beq     dc4 <mv643xx_eth_collect_events+0x10c>",
+        "d94:    e1e01006        mvn     r1, r6",
+        "d98:    e5831000        str     r1, [r3]",
+        "d9c:    e5921048        ldr     r1, [r2, #72]   @ 0x48",
+        "da0:    e1e03001        mvn     r3, r1",
+        "da4:    e5d401a7        ldrb    r0, [r4, #423]  @ 0x1a7",
+        "da8:    e00339a6        and     r3, r3, r6, lsr #19",
+        "dac:    e1833000        orr     r3, r3, r0"
+      ],
+      "driver": "4cb87c1d118010c4f23a8d1a0e7afcf1b93803ca71cf054adb8055536040e28a",
+      "text_data_bss": [
+        22920,
+        270,
+        16
+      ]
+    },
+    "v3": {
+      "command": [
+        "d9c:    e5831000        str     r1, [r3]",
+        "da0:    e59f30fc        ldr     r3, [pc, #252]  @ ea4 <mv643xx_eth_collect_events+0x1ec>",
+        "da4:    e0033006        and     r3, r3, r6",
+        "da8:    e3530000        cmp     r3, #0",
+        "dac:    1a000003        bne     dc0 <mv643xx_eth_collect_events+0x108>",
+        "db0:    e5903000        ldr     r3, [r0]",
+        "db4:    e3130701        tst     r3, #262144     @ 0x40000",
+        "db8:    13e03000        mvnne   r3, #0",
+        "dbc:    1a000001        bne     dc8 <mv643xx_eth_collect_events+0x110>",
+        "dc0:    e5923048        ldr     r3, [r2, #72]   @ 0x48",
+        "dc4:    e20330ff        and     r3, r3, #255    @ 0xff",
+        "dc8:    e1e01003        mvn     r1, r3",
+        "dcc:    e5d4c1a7        ldrb    ip, [r4, #423]  @ 0x1a7",
+        "dd0:    e00119a6        and     r1, r1, r6, lsr #19"
+      ],
+      "driver": "1c1763c3d147613dd83f34ca759d606a958b8366c6a7f2989cf04012d38a43a0",
+      "text_data_bss": [
+        22960,
+        270,
+        16
+      ]
+    }
+  },
+  "compared_modules": 50,
+  "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "fit_allowed": false,
+  "forward": "a7b90bae5bf2838372fd1682d673d7234e9e6642c56ac0fae0684406df48231f",
+  "forward_prefix": "cfebcb53b59b9059b8dfd7c088fb6674201e20e6cfbb118c0d2a5bdd291f4d87",
+  "guest": {
+    "console": "bde82055a9f8612a0d1c80f6f6629fd1a4e81832f44d1d60470a6fd9984d8957",
+    "kernel": "be9291f469d47ee4acfad37120b092524573cfbb598728651a685c9398b8db1d",
+    "v2": {
+      "hr": {
+        "events": 0,
+        "mode": 2,
+        "sha256": "5237cee489722f7dad2302b188e69d74b9ba6601d6613d2713e0e3c46235ba13"
+      },
+      "hrlog": {
+        "events": 589,
+        "mode": 2,
+        "sha256": "1d076bb9c8304e9390d66f1c5543cd88ba1e5f40a3423e66194988209298f5f3"
+      },
+      "obs": {
+        "events": 550,
+        "mode": 1,
+        "sha256": "5cb64117abf5838631756c7e12941edfe0f3d052e7c830120c25686ffb2f8f41"
+      },
+      "ref": {
+        "events": 455,
+        "mode": 0,
+        "sha256": "634b090f41ed192a577b33ab7d0f1acaf077c608bde27c5387b76c580624474e"
+      },
+      "ref2": {
+        "events": 449,
+        "mode": 0,
+        "sha256": "44277a02e54632aefa224b0e848be9c4b4fb1ca52ff7454819bbac446c240872"
+      }
+    },
+    "v3": {
+      "guard": {
+        "counters": {},
+        "elapsed_ns": 111384000,
+        "events": 0,
+        "generation": 12,
+        "margin_ns": 4888616000,
+        "mask": 0,
+        "mode": 4,
+        "sha256": "9953fd46d30d55fe95aa25e26a6ab1ca5855002c4fd499c3b2b0bf8ef8acf1cb"
+      },
+      "guardlog": {
+        "counters": {
+          "S7.1": 67,
+          "S7.2": 38,
+          "S7.3": 7,
+          "S7.8": 160,
+          "S7.9": 160,
+          "S8.1": 11,
+          "S8.2": 11
+        },
+        "elapsed_ns": 110087000,
+        "events": 454,
+        "generation": 13,
+        "margin_ns": 4889913000,
+        "mask": 451,
+        "mode": 4,
+        "sha256": "f56b87443c543a1b13c326d7d80cc0a8122f04fb338db127ee3229785cb25022"
+      },
+      "ref3": {
+        "counters": {},
+        "elapsed_ns": 108840000,
+        "events": 0,
+        "generation": 11,
+        "margin_ns": 4891160000,
+        "mask": 0,
+        "mode": 8,
+        "sha256": "7151163f06e74411bb5f8624d5efd25de2f8effcf342fe05572b380fc7b998b0"
+      },
+      "ref3b": {
+        "counters": {},
+        "elapsed_ns": 109461000,
+        "events": 0,
+        "generation": 17,
+        "margin_ns": 4890539000,
+        "mask": 0,
+        "mode": 8,
+        "sha256": "bc884fda2f2827b32b42b884a8263397d5422729ce633a6fc015a31e4105830b"
+      }
+    }
+  },
+  "image_B": 1667204,
+  "installed_by_C": false,
+  "kit2_notes": "ad72b9b94583268cc0c166bde4c6cb81d798a5d4b645123269433a77741b3848",
+  "manifest_sha256": "bdd81c717287266fc8c6c30c7bb8c2d60c318fdb435aed14a3873d8ee0437201",
+  "module_notes": {
+    "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+    "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+  },
+  "modules_digest": "feb25f6a9d438df54959ee269281cd6dfedeb10ecaa60f70a02724cc4bbd0d5c",
+  "original_source": "47b1b71cddfcdb1d1ac26b2e1b1eacb1b2d3254d95c574195e06c85c1e53c22e",
+  "p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+  "prefix_free_B": 167804,
+  "profiles": {
+    "closed": 0,
+    "guard": 4,
+    "off": 8
+  },
+  "resident_B": 5374608,
+  "return_notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+  "return_prefix": "14ecc302d29d981ea879c03fb5c6a5e3fdcb8db4d3e8495861af7a7b0fe6d539",
+  "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+  "trial_source": "f1e0304cfe3be7463049ca901b867360c875047bee15fd75a01394f548fd4aaf",
+  "uImage": "68d0b7776c4f3924db63777c9dac88255d971ece9d3ed97612ac1c0c70c88289"
+}

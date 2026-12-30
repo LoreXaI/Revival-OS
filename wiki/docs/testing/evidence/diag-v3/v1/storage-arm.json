@@ -1,0 +1,83 @@
+{
+  "target/drivers/md/raid1.o": {
+    "sha256": "80bcf0622ca5aaed6ef6c07d79e04da8c43244ccc71f80335c53a179d0b62232",
+    "symbols": {
+      "raid1_read_request": {
+        "bytes": 2396,
+        "section": "t"
+      }
+    }
+  },
+  "target/mm/readahead.o": {
+    "sha256": "56139cce6517fdd6f5fd02f78ae05da04a8c3afb7ae0518223963d14cbe696d4",
+    "symbols": {
+      "page_cache_async_ra": {
+        "bytes": 312,
+        "section": "T"
+      },
+      "page_cache_sync_ra": {
+        "bytes": 384,
+        "section": "T"
+      }
+    }
+  },
+  "tra/mm/readahead.o": {
+    "calls": [
+      "d64: ebffff2f bl a28 <do_page_cache_ra>",
+      "d8c: ebffff25 bl a28 <do_page_cache_ra>",
+      "e10: ebffff18 bl a78 <v3_select>",
+      "e2c: ebfffc7f bl 30 <ractl_max_pages>",
+      "ef8: ebfffeca bl a28 <do_page_cache_ra>",
+      "fc0: ebfffeac bl a78 <v3_select>",
+      "ff4: ebfffe8b bl a28 <do_page_cache_ra>",
+      "100c: ebfffc07 bl 30 <ractl_max_pages>"
+    ],
+    "sha256": "163ead6e0d1324244b0a2eabae634b88f45f282efdab4307ad8309e49abcbf9b",
+    "symbols": {
+      "page_cache_async_ra": {
+        "bytes": 464,
+        "section": "T"
+      },
+      "page_cache_sync_ra": {
+        "bytes": 396,
+        "section": "T"
+      },
+      "ractl_max_pages": {
+        "bytes": 108,
+        "section": "t"
+      },
+      "v3_mode": {
+        "bytes": 4,
+        "section": "b"
+      },
+      "v3_select": {
+        "bytes": 632,
+        "section": "t"
+      }
+    }
+  },
+  "trr/drivers/md/raid1.o": {
+    "off_branch": [
+      "1e28: e59f37fc ldr r3, [pc, #2044] @ 262c <raid1_read_request+0xacc>",
+      "1e2c: e2255001 eor r5, r5, #1",
+      "1e30: e5961008 ldr r1, [r6, #8]",
+      "1e34: e5937000 ldr r7, [r3]",
+      "1e38: e3570000 cmp r7, #0",
+      "1e3c: 03a05000 moveq r5, #0",
+      "1e40: 12055001 andne r5, r5, #1",
+      "1e44: e3550000 cmp r5, #0",
+      "1e48: 0a000036 beq 1f28 <raid1_read_request+0x3c8>"
+    ],
+    "sha256": "39bd4b461443742950fef0eb8bd33796425a3167cf18ea8204b1990610dbd98f",
+    "symbols": {
+      "raid1_read_request": {
+        "bytes": 2804,
+        "section": "t"
+      },
+      "read_region_kb": {
+        "bytes": 4,
+        "section": "b"
+      }
+    }
+  }
+}

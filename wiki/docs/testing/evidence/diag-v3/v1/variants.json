@@ -1,0 +1,54 @@
+{
+  "RR": {
+    "included_in_p1": false,
+    "native": "a1f1d8e79d10b2f72c02a39f02f72c5a0141f0923e0d7a7553c18832bd94e705",
+    "stripped": "7f35b8d4b4c2f149cdc16ae8fd60f0d07eb71fab336b2a7f11623cf19bc0e101",
+    "trial": "1ce3cce6a546c15c1767ff5abd7296963881562bd778f650d9bf71bd3a893bb6"
+  },
+  "common": {
+    "compared_modules": 50,
+    "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+    "modules_digest": "feb25f6a9d438df54959ee269281cd6dfedeb10ecaa60f70a02724cc4bbd0d5c",
+    "p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+    "return_prefix": "14ecc302d29d981ea879c03fb5c6a5e3fdcb8db4d3e8495861af7a7b0fe6d539",
+    "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+    "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+    "symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb"
+  },
+  "guests": {
+    "RA": "b79282fc5c88b59222dbad7ea0eb7b2e0cffd8f333bfb148c8eaeb7ce38b9649",
+    "RA+RR": "69dd0561bd2d84d801de4731c9b13f60e640b4fdfddf0194cfdde7cd9daef383",
+    "RR": "db3efcd93f32ef85451dc847063d382654fa87fb12d2613f7c8a4f1030b76ea5",
+    "TX": "be9291f469d47ee4acfad37120b092524573cfbb598728651a685c9398b8db1d"
+  },
+  "kernels": {
+    "TX": {
+      "artifacts": {
+        "notes": "7fdcfd28242f9e858227f75bd106c5b85840036ea6fc3314fe2d58d68cd251bd",
+        "obj/System.map": "264f7f3a119f86dc6651d338543ecb0219118d6ae4b06f17baa41ac58da9d42e",
+        "obj/arch/arm/boot/compressed/vmlinux": "cc42389f08c328cfacf23f9fbe00e37b4d50ba8891edbd558a344d4b4077a0c1",
+        "obj/arch/arm/boot/zImage": "23a025e152304201a24caac5123e453c2b8d2a473cd96c15742b944e78cc395c",
+        "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "1c1763c3d147613dd83f34ca759d606a958b8366c6a7f2989cf04012d38a43a0",
+        "obj/vmlinux": "7bcef4dd385a338338de1237a6385d41a7ae9ff635accdf676eb305705ea63e1"
+      },
+      "forward": "a7b90bae5bf2838372fd1682d673d7234e9e6642c56ac0fae0684406df48231f",
+      "receipt": "bdd81c717287266fc8c6c30c7bb8c2d60c318fdb435aed14a3873d8ee0437201",
+      "uImage": "68d0b7776c4f3924db63777c9dac88255d971ece9d3ed97612ac1c0c70c88289"
+    },
+    "TX-RA": {
+      "artifacts": {
+        "notes": "97e94d94e631728f71a1dd82d360ce63c26d84d3db1a975d0444291b11f91446",
+        "obj/System.map": "f24dc319973e47e7aad1f57b2a7d619a57a7418b297223dc8a2247943be5dc37",
+        "obj/arch/arm/boot/compressed/vmlinux": "72394401d305ca5a530aa417bfe88aa05b3173a16e2068a60539edc4f6ffd852",
+        "obj/arch/arm/boot/zImage": "14d70e5d8dd12c493185d51c2ddd744c6fae7051aa2e4e091d5705f76257b4e8",
+        "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "1c1763c3d147613dd83f34ca759d606a958b8366c6a7f2989cf04012d38a43a0",
+        "obj/vmlinux": "f62ae8a61cd6dcf4f84fedb3f45d6b890b911e7061edb39bb8a895ad8b281288"
+      },
+      "forward": "794001a1f5401485f3b6616dac0049e3a170a4d67ec47963cb68d609d8601d77",
+      "receipt": "fe802db15776bf40fefceef58d24a8b8a7d40762e306219981c9b1675fbf07f0",
+      "uImage": "5d034c6aa7fd217676eb8514e323e51b15fef3f92c4d562c7a3610de2867fb34"
+    }
+  },
+  "modules_identical": 50
+}
