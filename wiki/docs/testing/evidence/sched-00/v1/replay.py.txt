@@ -1,0 +1,126 @@
+"""Recompute the application indicators and the separate, enclosing MD rates."""
+from pathlib import Path
+import json
+from statistics import median
+
+MIB = 1 << 20
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def service(row):
+    require(row["depth"] == 1 and row["read_B"] == [8*MIB]*6+[MIB], "geometry")
+    gaps = row["gaps_ns"]
+    duration = row["duration_ns"]
+    require(len(gaps) == 7 and min(gaps) > 0 and sum(gaps) + row["tail_ns"] == duration
+            and row["tail_ns"] >= 0, "client clock")
+    out = dict(MiB_s=49e9/duration, first_ms=gaps[0]/1e6,
+               median_full_ms=median(gaps[:6])/1e6, last_ms=gaps[-1]/1e6,
+               p50_ms=median(gaps)/1e6, p95_p99_max_ms=max(gaps)/1e6,
+               at_least_500_ms=sum(x >= 500000000 for x in gaps))
+    if "worker" in row:
+        w = row["worker"]
+        require(min(w.values()) >= 0 and w["hz"] == 100, "worker")
+        out["worker_ms_MiB"] = (w["user_ticks"]+w["system_ticks"])*1000/w["hz"]/49
+    if "tcp" in row:
+        out["nas_retrans"] = row["tcp"]["nas"]["total_retrans"]
+    if "rpc" in row:
+        a, b = row["rpc"]
+        require(a["pc_reply_ns"] < 0 and b["pc_send_ns"] > duration, "system edges")
+        diff = [y-x for x,y in zip(a["ticks"], b["ticks"], strict=True)]
+        require(len(diff) == 8 and min(diff) >= 0 and sum(diff) > 0, "ticks")
+        out["busy_wide_pct"] = 100*(1-(diff[3]+diff[4])/sum(diff))
+        out["busy_wide_ms"] = 10*(sum(diff)-diff[3]-diff[4])
+    return out
+
+
+def raid(edges):
+    out = []
+    for a,b in zip(edges, edges[1:]):
+        dt = (b["uptime"] + b["uptime_end"] - a["uptime"] - a["uptime_end"])/2
+        mib = (b["done_kib"] - a["done_kib"])/1024
+        require(b["uptime"] > a["uptime_end"] and mib >= 0, "MD order")
+        results = []
+        for left,right in zip(a["members"], b["members"], strict=True):
+            diff = [y-x for x,y in zip(left,right,strict=True)]
+            reads, merges, sectors = diff[:3]
+            require(min(reads, merges, sectors, diff[6], diff[15]) >= 0, "member counters")
+            results.append(dict(reads=reads, merges=merges, sectors=sectors,
+                                write_sectors=diff[6], flushes=diff[15],
+                                request_KiB=sectors/2/reads if reads else None))
+        require(len(results) == 2, "members")
+        cpu = [y-x for x,y in zip(a["cpu"][:8], b["cpu"][:8], strict=True)]
+        require(len(cpu) == 8 and min(cpu) >= 0 and sum(cpu) > 0, "CPU clocks")
+        busy = sum(cpu)-cpu[3]-cpu[4]
+        out.append(dict(busy_pct=busy*100/sum(cpu), first=a["side"], last=b["side"], duration_s=dt, MiB=mib,
+                        MiB_s=mib/dt, members=results,
+                        cesa_irqs=b["irq"]["cesa"]-a["irq"]["cesa"],
+                        storage_irqs=b["irq"]["storage"]-a["irq"]["storage"]))
+    return out
+
+
+def check_turn(record):
+    events = record["events_nas_ms"]
+    require(events["READY"] - events["ACK"] >= 35000, "settling")
+    require(events["READY"] < events["CANCEL"] <= events["RELEASE"] <= events["FINAL"], "stop")
+    require(all(record["verdict"][k] for k in ("native_release_verified", "remote_cleanup_verified"))
+            and record["listener"]["verified"] and record["listener"]["listener_reaped"]
+            and record["listener"]["auth_absent"] and not record["listener"]["uncertain_residue"],
+            "cleanup")
+    post = record["post"]
+    require(len(post) == 2 and events["FINAL"] < post[0]["uptime"]*1000
+            and post[0]["uptime_end"] < post[1]["uptime"]
+            and all(row["smb_nfs_connections"] == [0, 0] and
+                    all(row[k] == 0 for k in ("sync_min", "degraded", "ext4_errors",
+                                              "mismatch_cnt", "forced_shutdown")) for row in post),
+            "idle")
+    edges = record["progress_cs_KiB"]
+    require(len(edges) >= 2 and all(u < v and x <= y for (u,x),(v,y)
+                                    in zip(edges, edges[1:])), "clock")
+    dt = (edges[-1][0] - edges[0][0])/100
+    size = edges[-1][1] - edges[0][1]
+    result = dict(whole_markers_s=dt, whole_markers_KiB=size,
+                  whole_markers_MiB_s=size/1024/dt,
+                  duplex_s=[r["elapsed_ns"]/1e9 for r in record["ssh"]])
+    if "GUARD" in events:
+        require(not record["verdict"]["timing_eligible"] and
+                events["READY"] < events["GUARD"] <= events["CANCEL"], "veto")
+        result["before_guard"] = raid(record["before_active"])
+        result["to_guard_s"] = (events["GUARD"]-events["READY"])/1000
+    return result
+
+
+def replay(sample):
+    x = [service(row) for row in sample["controls"]]
+    require(len(x) == 2, "CTR controls")
+    out = dict(controls=x, turns=[check_turn(t) for t in sample["turns"]])
+    require(len(sample["turns"]) == 2, "turns")
+    first, last = sample["turns"]
+    prestart = sample["prestart"]
+    require(set(prestart["events_nas_ms"]) == {"ARMED", "GO", "START_ERROR", "FINAL"}
+            and "scope released" in prestart["verified_return"]
+            and prestart["idle_hook_count"] == 2, "prestart")
+    require(first["prefix_rows"] == 0 and min(first["fault_after_guard_ns"].values()) > 0
+            and first["application_margin_ns"] > 0, "client order")
+    require(all(not r["verdict"]["functional_eligible"] and
+                not r["verdict"]["timing_eligible"] for r in (first,last)), "qualification")
+    require("mixed" not in sample and last["no_launch"], "no service data")
+    require(last["reacquire"] == [phase + " passive-" + event + " storage-gate-replaced"
+                                 for phase in ("settling","owned") for event in ("reacquire","discarded")],
+            "passive continuity")
+    a,b = last["irq_edges"]
+    require(0 == a["send_ns"] < a["reply_ns"] <= b["send_ns"] < b["reply_ns"]
+            and b["irq"] >= a["irq"] and a["uptime_cs"] == b["uptime_cs"]
+            and last["failures"] == [["irq","nonadvancing-uptime"]], "IRQ clock")
+    out.update(irq_delta=b["irq"]-a["irq"], irq_rate=None,
+               pc_reply_gap_ms=(b["reply_ns"]-a["reply_ns"])/1e6,
+               mixed=None, before_stop=raid(last["before_stop"]))
+    return out
+
+
+if __name__ == "__main__":
+    raw = Path(__file__).with_name("samples.json").read_bytes()
+    print(json.dumps(replay(json.loads(raw)), sort_keys=True, indent=2))

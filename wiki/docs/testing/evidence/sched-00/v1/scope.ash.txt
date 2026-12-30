@@ -1,0 +1,31 @@
+# BusyBox ash. Synthetic values only. No device or network access.
+set -u
+expected=volume_A
+protect_token=proof_B
+same_topology() {
+    [ "$expected" = "$generation" ]
+}
+snapshot() {
+    [ "$1" = "$observed" ]
+}
+prior() {
+    local expected
+    expected=$protect_token
+    same_topology && snapshot "$expected"
+}
+revised() {
+    local passive_successor
+    passive_successor=$protect_token
+    same_topology && snapshot "$passive_successor"
+}
+generation=volume_A
+observed=proof_B
+if prior; then exit 1; fi
+revised || exit 2
+generation=volume_B
+if revised; then exit 3; fi
+generation=volume_A
+observed=proof_C
+if revised; then exit 4; fi
+[ "$expected" = volume_A ] || exit 5
+echo 'PASS'

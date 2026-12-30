@@ -1,0 +1,933 @@
+{
+  "controls": [
+    {
+      "active": [],
+      "depth": 1,
+      "digest": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+      "duration_ns": 3939826769,
+      "gaps_ns": [
+        605406665,
+        619405346,
+        619615199,
+        768065968,
+        630363706,
+        616794070,
+        80163345
+      ],
+      "proxy": {
+        "drain_to_recv_ns": [
+          15886140,
+          13859599,
+          14754968,
+          13112391,
+          14119502,
+          13104232,
+          1788378
+        ],
+        "header_to_drain_ns": [
+          77555678,
+          86620939,
+          81401607,
+          80971273,
+          100349637,
+          80516648,
+          10340763
+        ],
+        "submit_to_header_ns": [
+          509370982,
+          514433963,
+          519577304,
+          669829762,
+          511570454,
+          518980078,
+          66470777
+        ]
+      },
+      "read_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "rpc": [
+        {
+          "nas_begin_ns": 6051950000000,
+          "nas_end_ns": 6051950000000,
+          "pc_reply_ns": -322057222,
+          "pc_send_ns": -324207504,
+          "ticks": [
+            36661,
+            0,
+            42117,
+            523344,
+            2630,
+            0,
+            443,
+            0
+          ]
+        },
+        {
+          "nas_begin_ns": 6058280000000,
+          "nas_end_ns": 6058280000000,
+          "pc_reply_ns": 6008378239,
+          "pc_send_ns": 6006190437,
+          "ticks": [
+            36815,
+            0,
+            42443,
+            523483,
+            2630,
+            0,
+            457,
+            0
+          ]
+        }
+      ],
+      "tail_ns": 12470,
+      "tcp": {
+        "nas": {
+          "bytes_acked": 51382715,
+          "bytes_received": 1684,
+          "bytes_retrans": 654496,
+          "rwnd_limited": 0,
+          "sndbuf_limited": 0,
+          "total_retrans": 452
+        },
+        "pc": {
+          "bytes_acked": 1684,
+          "bytes_received": 51382715,
+          "bytes_retrans": 0,
+          "rwnd_limited": 0,
+          "sndbuf_limited": 0,
+          "total_retrans": 0
+        }
+      },
+      "trace": "042c31d036d54243d93628d88bde417a7037f4141f05b3c2d62d200e20c9a976",
+      "tree": "3dab0705788606f280fba196337353780d3760c5f37c872b1837685da2090efc",
+      "worker": {
+        "hz": 100,
+        "post_ns": 1979440,
+        "pre_ns": 5087941,
+        "system_ticks": 128,
+        "user_ticks": 38
+      }
+    },
+    {
+      "active": [],
+      "depth": 1,
+      "digest": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+      "duration_ns": 3691818074,
+      "gaps_ns": [
+        589039725,
+        590636711,
+        587809722,
+        600077716,
+        653272061,
+        595263727,
+        75707872
+      ],
+      "proxy": {
+        "drain_to_recv_ns": [
+          14387714,
+          12855049,
+          12320994,
+          13278733,
+          13165023,
+          12861330,
+          1701027
+        ],
+        "header_to_drain_ns": [
+          73810953,
+          73484120,
+          75003015,
+          75746352,
+          75732502,
+          81518680,
+          9056901
+        ],
+        "submit_to_header_ns": [
+          498342092,
+          500752946,
+          496779106,
+          507447444,
+          560472847,
+          496621505,
+          63512809
+        ]
+      },
+      "read_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "rpc": [
+        {
+          "nas_begin_ns": 6183450000000,
+          "nas_end_ns": 6183450000000,
+          "pc_reply_ns": -334769767,
+          "pc_send_ns": -336943299,
+          "ticks": [
+            42586,
+            0,
+            47019,
+            525558,
+            2630,
+            0,
+            552,
+            0
+          ]
+        },
+        {
+          "nas_begin_ns": 6189400000000,
+          "nas_end_ns": 6189400000000,
+          "pc_reply_ns": 5608946347,
+          "pc_send_ns": 5604545503,
+          "ticks": [
+            42732,
+            0,
+            47284,
+            525725,
+            2630,
+            0,
+            569,
+            0
+          ]
+        }
+      ],
+      "tail_ns": 10540,
+      "tcp": {
+        "nas": {
+          "bytes_acked": 51382586,
+          "bytes_received": 1684,
+          "bytes_retrans": 0,
+          "rwnd_limited": 0,
+          "sndbuf_limited": 0,
+          "total_retrans": 0
+        },
+        "pc": {
+          "bytes_acked": 1684,
+          "bytes_received": 51382586,
+          "bytes_retrans": 0,
+          "rwnd_limited": 0,
+          "sndbuf_limited": 0,
+          "total_retrans": 0
+        }
+      },
+      "trace": "582cb2fb47afcb371c1507d9f29c03a4a3965f92ea37cb40441da4abb1e56f7e",
+      "tree": "863283adf076b4f4b0b8ca573833a688a39532fb14985ffc06081f974c71395a",
+      "worker": {
+        "hz": 100,
+        "post_ns": 1862688,
+        "pre_ns": 4833268,
+        "system_ticks": 120,
+        "user_ticks": 44
+      }
+    }
+  ],
+  "prestart": {
+    "close": "dda981f82f74b41e78fb1db8e310cd49e7da907b7ee24d972c23f5f749de92a7",
+    "events_nas_ms": {
+      "ARMED": 61548518,
+      "FINAL": 61553808,
+      "GO": 61548520,
+      "START_ERROR": 61549339
+    },
+    "files": 16,
+    "final": "unverified",
+    "idle_hook_count": 2,
+    "outcome": "lock-scheduler-contended",
+    "parent": "9ddb819e806f339aa6afebbd457f22a4197a75aa792a35ef86b9c0da313c8454",
+    "verified_return": [
+      "sync_action idle",
+      "sync_completed none",
+      "sync_min 0",
+      "sync_max max",
+      "resync_start none",
+      "sync_speed_min 1000 (system)",
+      "sync_speed_max 200000 (system)",
+      "degraded 0",
+      "mismatch_cnt 0",
+      "forced_shutdown 0",
+      "errors_count 0",
+      "scope released"
+    ]
+  },
+  "turns": [
+    {
+      "application_margin_ns": 28821832629,
+      "before_active": [
+        {
+          "array_stat": [
+            88782,
+            0,
+            24686324,
+            651170,
+            3526,
+            0,
+            2581216,
+            213950,
+            0,
+            265450,
+            865120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cpu": [
+            233165,
+            0,
+            417952,
+            5384141,
+            20765,
+            0,
+            10461,
+            0,
+            0,
+            0
+          ],
+          "done_kib": 4482880,
+          "irq": {
+            "cesa": 20024,
+            "eth": 1771295,
+            "storage": 126318,
+            "total": 8685848
+          },
+          "mem_available_kib": 433328,
+          "members": [
+            [
+              65416,
+              52637,
+              22743922,
+              403303,
+              3076,
+              966,
+              2581998,
+              222279,
+              0,
+              182850,
+              651729,
+              0,
+              0,
+              0,
+              0,
+              1028,
+              26145
+            ],
+            [
+              55405,
+              55621,
+              19881256,
+              477840,
+              3076,
+              966,
+              2581998,
+              230239,
+              0,
+              170590,
+              733662,
+              0,
+              0,
+              0,
+              0,
+              1028,
+              25582
+            ]
+          ],
+          "pc_begin_rel_ns": -63211307646,
+          "pc_end_rel_ns": -58006373959,
+          "side": "before",
+          "uptime": 60664.82,
+          "uptime_end": 60664.86
+        },
+        {
+          "array_stat": [
+            88782,
+            0,
+            24686324,
+            651170,
+            3526,
+            0,
+            2581216,
+            213950,
+            0,
+            265450,
+            865120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cpu": [
+            234498,
+            0,
+            421793,
+            5384141,
+            20765,
+            0,
+            10485,
+            0,
+            0,
+            0
+          ],
+          "done_kib": 7342464,
+          "irq": {
+            "cesa": 20068,
+            "eth": 1773450,
+            "storage": 142541,
+            "total": 8710129
+          },
+          "mem_available_kib": 373412,
+          "members": [
+            [
+              73551,
+              89207,
+              28464882,
+              472256,
+              3076,
+              966,
+              2581998,
+              222279,
+              0,
+              197220,
+              720681,
+              0,
+              0,
+              0,
+              0,
+              1028,
+              26145
+            ],
+            [
+              63538,
+              92170,
+              25601320,
+              547636,
+              3076,
+              966,
+              2581998,
+              230239,
+              0,
+              184660,
+              803458,
+              0,
+              0,
+              0,
+              0,
+              1028,
+              25582
+            ]
+          ],
+          "pc_begin_rel_ns": -10863166841,
+          "pc_end_rel_ns": -5306537759,
+          "side": "client-before",
+          "uptime": 60716.79,
+          "uptime_end": 60716.86
+        }
+      ],
+      "channel_rc": 1,
+      "client": "53110deccc756ddad48a91acaee491fba046d51264ac3b525cfb0e2076d559ff",
+      "events_nas_ms": {
+        "ACK": 60604228,
+        "ARMED": 60599839,
+        "CANCEL": 60724529,
+        "FINAL": 60732618,
+        "GO": 60599840,
+        "GUARD": 60724528,
+        "READY": 60645479,
+        "RELEASE": 60732618
+      },
+      "fault_after_guard_ns": {
+        "client": 52373388,
+        "proxy": 26600600
+      },
+      "files": [
+        20,
+        37
+      ],
+      "guard": [
+        "identity-generation"
+      ],
+      "listener": {
+        "auth_absent": true,
+        "listener_reaped": true,
+        "normal": false,
+        "uncertain_residue": false,
+        "verified": true
+      },
+      "parent": "acce23d35029cddea75680e1ca54f3121ece7cd4a5de7110db06b78b2474b635",
+      "post": [
+        {
+          "degraded": 0,
+          "ext4_errors": 0,
+          "forced_shutdown": 0,
+          "mismatch_cnt": 0,
+          "smb_nfs_connections": [
+            0,
+            0
+          ],
+          "sync_min": 0,
+          "uptime": 60738.88,
+          "uptime_end": 60738.91
+        },
+        {
+          "degraded": 0,
+          "ext4_errors": 0,
+          "forced_shutdown": 0,
+          "mismatch_cnt": 0,
+          "smb_nfs_connections": [
+            0,
+            0
+          ],
+          "sync_min": 0,
+          "uptime": 60744.23,
+          "uptime_end": 60744.25
+        }
+      ],
+      "prefix_rows": 0,
+      "progress_cs_KiB": [
+        [
+          6064543,
+          3438592
+        ],
+        [
+          6065271,
+          3786496
+        ],
+        [
+          6065837,
+          4072192
+        ],
+        [
+          6066408,
+          4434624
+        ],
+        [
+          6066969,
+          4780608
+        ],
+        [
+          6067527,
+          5104896
+        ],
+        [
+          6068108,
+          5448384
+        ],
+        [
+          6068745,
+          5761856
+        ],
+        [
+          6069318,
+          6055808
+        ],
+        [
+          6069869,
+          6387840
+        ],
+        [
+          6070472,
+          6719424
+        ],
+        [
+          6071131,
+          7041408
+        ],
+        [
+          6071689,
+          7347904
+        ]
+      ],
+      "ssh": [
+        {
+          "elapsed_ns": 7416662725,
+          "markers": [
+            [
+              "loader",
+              838849038
+            ],
+            [
+              "body",
+              877144131
+            ],
+            [
+              "smb-begin",
+              4217515765
+            ],
+            [
+              "smb-end",
+              6523694321
+            ]
+          ],
+          "phase": 1,
+          "rc": 0,
+          "side": "before"
+        },
+        {
+          "elapsed_ns": 5554416770,
+          "markers": [],
+          "phase": 2,
+          "rc": 0,
+          "side": "before"
+        }
+      ],
+      "verdict": {
+        "functional_eligible": false,
+        "listener_release_verified": false,
+        "native_release_verified": true,
+        "remote_cleanup_verified": true,
+        "state": "released",
+        "timing_eligible": false
+      }
+    },
+    {
+      "before_stop": [
+        {
+          "array_stat": [
+            88785,
+            0,
+            24686348,
+            651170,
+            3526,
+            0,
+            2581216,
+            213950,
+            0,
+            265450,
+            865120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cpu": [
+            241053,
+            0,
+            436164,
+            5479439,
+            21241,
+            0,
+            10602,
+            0,
+            0,
+            0
+          ],
+          "done_kib": 4079680,
+          "irq": {
+            "cesa": 20068,
+            "eth": 1792939,
+            "storage": 176621,
+            "total": 8892515
+          },
+          "mem_available_kib": 430192,
+          "members": [
+            [
+              90725,
+              142817,
+              37524490,
+              643439,
+              3078,
+              966,
+              2582002,
+              222414,
+              0,
+              215770,
+              892133,
+              0,
+              0,
+              0,
+              0,
+              1032,
+              26279
+            ],
+            [
+              80713,
+              145776,
+              34660904,
+              724161,
+              3078,
+              966,
+              2582002,
+              230364,
+              0,
+              202260,
+              980231,
+              0,
+              0,
+              0,
+              0,
+              1032,
+              25706
+            ]
+          ],
+          "pc_begin_rel_ns": -83358043534,
+          "pc_end_rel_ns": -77884720106,
+          "side": "before",
+          "uptime": 61884.96,
+          "uptime_end": 61885.03
+        },
+        {
+          "array_stat": [
+            88785,
+            0,
+            24686348,
+            651170,
+            3526,
+            0,
+            2581216,
+            213950,
+            0,
+            265450,
+            865120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cpu": [
+            243070,
+            0,
+            441598,
+            5479444,
+            21241,
+            0,
+            10628,
+            0,
+            0,
+            0
+          ],
+          "done_kib": 8456704,
+          "irq": {
+            "cesa": 20068,
+            "eth": 1796071,
+            "storage": 200406,
+            "total": 8927647
+          },
+          "mem_available_kib": 384716,
+          "members": [
+            [
+              102635,
+              199271,
+              46276746,
+              751250,
+              3078,
+              966,
+              2582002,
+              222414,
+              0,
+              238440,
+              999944,
+              0,
+              0,
+              0,
+              0,
+              1032,
+              26279
+            ],
+            [
+              92623,
+              202230,
+              43413160,
+              832512,
+              3078,
+              966,
+              2582002,
+              230364,
+              0,
+              224140,
+              1088582,
+              0,
+              0,
+              0,
+              0,
+              1032,
+              25706
+            ]
+          ],
+          "pc_begin_rel_ns": -8238162504,
+          "pc_end_rel_ns": -2343834020,
+          "side": "after",
+          "uptime": 61959.8,
+          "uptime_end": 61959.84
+        }
+      ],
+      "channel_rc": 1,
+      "client": "f58bf0b50f42fafcf4d64f225efe50a06ae02679e8359673c16a4ae49db94d6b",
+      "events_nas_ms": {
+        "ACK": 61828818,
+        "ARMED": 61824297,
+        "CANCEL": 61964809,
+        "FINAL": 61973988,
+        "GO": 61824298,
+        "READY": 61868509,
+        "RELEASE": 61973988,
+        "STOP": 61964808
+      },
+      "failures": [
+        [
+          "irq",
+          "nonadvancing-uptime"
+        ]
+      ],
+      "files": [
+        19,
+        32
+      ],
+      "irq_edges": [
+        {
+          "irq": 1794857,
+          "reply_ns": 1754167426,
+          "send_ns": 0,
+          "unhandled": 0,
+          "uptime_cs": 6192717
+        },
+        {
+          "irq": 1794860,
+          "reply_ns": 1804529633,
+          "send_ns": 1754406188,
+          "unhandled": 0,
+          "uptime_cs": 6192717
+        }
+      ],
+      "listener": {
+        "auth_absent": true,
+        "listener_reaped": true,
+        "normal": false,
+        "uncertain_residue": false,
+        "verified": true
+      },
+      "no_launch": true,
+      "parent": "61e8812a3733ebef588d56d83c81bf488084917128af780a54feb00713114c13",
+      "post": [
+        {
+          "degraded": 0,
+          "ext4_errors": 0,
+          "forced_shutdown": 0,
+          "mismatch_cnt": 0,
+          "smb_nfs_connections": [
+            0,
+            0
+          ],
+          "sync_min": 0,
+          "uptime": 61976.86,
+          "uptime_end": 61976.88
+        },
+        {
+          "degraded": 0,
+          "ext4_errors": 0,
+          "forced_shutdown": 0,
+          "mismatch_cnt": 0,
+          "smb_nfs_connections": [
+            0,
+            0
+          ],
+          "sync_min": 0,
+          "uptime": 61982.21,
+          "uptime_end": 61982.22
+        }
+      ],
+      "progress_cs_KiB": [
+        [
+          6186845,
+          3029888
+        ],
+        [
+          6187418,
+          3402176
+        ],
+        [
+          6187996,
+          3770880
+        ],
+        [
+          6188577,
+          4125120
+        ],
+        [
+          6189130,
+          4481024
+        ],
+        [
+          6189962,
+          4905536
+        ],
+        [
+          6190529,
+          5257152
+        ],
+        [
+          6191171,
+          5594112
+        ],
+        [
+          6191785,
+          5950528
+        ],
+        [
+          6192361,
+          6334144
+        ],
+        [
+          6193028,
+          6656192
+        ],
+        [
+          6193598,
+          6967360
+        ],
+        [
+          6194165,
+          7313408
+        ],
+        [
+          6194737,
+          7671936
+        ],
+        [
+          6195306,
+          8010432
+        ],
+        [
+          6195864,
+          8369792
+        ],
+        [
+          6196464,
+          8693184
+        ]
+      ],
+      "reacquire": [
+        "settling passive-reacquire storage-gate-replaced",
+        "settling passive-discarded storage-gate-replaced",
+        "owned passive-reacquire storage-gate-replaced",
+        "owned passive-discarded storage-gate-replaced"
+      ],
+      "ssh": [],
+      "supervisor": "supervisor-fault",
+      "verdict": {
+        "functional_eligible": false,
+        "listener_release_verified": false,
+        "native_release_verified": true,
+        "remote_cleanup_verified": true,
+        "state": "released",
+        "timing_eligible": false
+      }
+    }
+  ]
+}

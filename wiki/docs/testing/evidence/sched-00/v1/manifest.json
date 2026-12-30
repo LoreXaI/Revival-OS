@@ -1,0 +1,61 @@
+{
+  "arm": {
+    "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+    "edit": "625d87daeaba486af35786aa0e412aba17ae25757d8e4d1f063e67cb73a3f00d",
+    "expected": [
+      "old owned stable PASS",
+      "old owned rollover PASS",
+      "fixed owned stable PASS",
+      "fixed owned rollover PASS",
+      "fixed owned topology PASS",
+      "fixed owned volume PASS",
+      "fixed owned calendar PASS",
+      "fixed owned intent PASS",
+      "fixed owned active PASS",
+      "fixed owned last PASS",
+      "fixed owned revision PASS",
+      "fixed owned stamp PASS",
+      "fixed owned overflow PASS",
+      "fixed owned replaced_again PASS",
+      "old settling stable PASS",
+      "old settling rollover PASS",
+      "fixed settling stable PASS",
+      "fixed settling rollover PASS",
+      "fixed settling topology PASS",
+      "fixed settling volume PASS",
+      "fixed settling calendar PASS",
+      "fixed settling intent PASS",
+      "fixed settling active PASS",
+      "fixed settling last PASS",
+      "fixed settling revision PASS",
+      "fixed settling stamp PASS",
+      "fixed settling overflow PASS",
+      "fixed settling replaced_again PASS"
+    ],
+    "private_replay": "61d3916ee46fbd40eb8d7f5da6c8646b71b683fa22e128275f867dcb770e4d3c"
+  },
+  "attachments": {
+    "replay.py.txt": "9702a27e0548f06585835bdc4007d74bcc9524945624f7d0772c420e98833d7b",
+    "results.json": "73044d5dc5c16c01b21875a5e5f07a54da2d7d50c05a1cb36d62cf71e9d3155a",
+    "samples.json": "c0147bbcf60b8efeac6aac84f18a51c5d5940901294e65fa509d8bb1f3c63190",
+    "scope.ash.txt": "064b54b428b796defe1ab32fe77dd37b5caeb01fdd4806774c16fdaa21257834"
+  },
+  "code": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+  "conditions": "TS-419P+ 6282 LCD, candidata 1.91 LDMIA-U e CTR + MC-14, H3-01B, Linux 6.12.119. Limiti MD di sistema. Sorgente RAM 49 MiB, SMB cifrato, QD1.",
+  "forecast": "2443010c24ec44a4281bc7cc849699038bda772f7910c666e8dd47c69784305e",
+  "forecast_code": "8e61ed1618b9891e8da4d6809d1475f5d3bf1a5e",
+  "limits": "Custodia, identità, immagini e dati grezzi privati. Il replay pubblico ricalcola le misure e controlla la coerenza degli esiti estratti. Il test ash usa valori sintetici. Nessuna prova eSATA o estensione a repair, recovery o rebuild.",
+  "pc_lifecycle_03": "81ea042cf8a61dee996dd925d2b4f4bc04f64e0595c000622efa31d66d66189e",
+  "plan": "71eee6197337f2890a70398a9bea0447e0501be9764dd69afd12413ac530a665",
+  "reproduce": "Dalla cartella degli allegati eseguire sha256sum -c SHA256SUMS.txt e python3 -B replay.py.txt | cmp - results.json. Con BusyBox eseguire busybox ash scope.ash.txt.",
+  "sources": "I campi parent e client di turns identificano i due manifesti SHA-256 per turno. Estrazione dai marcatori MD, dai tempi PC del canale SSH, dal ciclo del custode e dalle due verifiche inattive. I due controlli CTR isolati provengono dal manifesto OPT-01 0ee9edb94150db782ad5828d2cbc9c6846c6d94de8ee0e727cf9a57ad8277291, posizioni 2 e 5. Ogni traccia ha il digest del CSV e del relativo albero di lettura.",
+  "templates_sha256": [
+    "a9347d218ca4b9ef38ab39acc326597c120fd7695da46d847c481b066debbb4b",
+    "152eacfd561cc0c1b94e44e6f58b74613d26367bb9435372bdff10bfca720600",
+    "3ce6651c099f5800519b27f3cecbe4a869a3630aaa9b3c388a0de71c2924e518"
+  ],
+  "test_fix": "1d2b918",
+  "topic": "sched-00",
+  "units": "progress_cs_KiB usa centesimi di secondo dall'avvio NAS e KiB logici. Eventi NAS in ms, tempi PC in ns relativi. elapsed_ns copre anche il trasporto. Le coppie markers riportano fase remota e ritardo di ricezione rispetto all'inizio locale. I tick valgono 10 ms.",
+  "version": "v1"
+}

@@ -1,0 +1,112 @@
+{
+  "before_stop": [
+    {
+      "MiB": 4274.4375,
+      "MiB_s": 57.125793518208596,
+      "busy_pct": 99.93317294840952,
+      "cesa_irqs": 0,
+      "duration_s": 74.82500000000073,
+      "first": "before",
+      "last": "after",
+      "members": [
+        {
+          "flushes": 0,
+          "merges": 56454,
+          "reads": 11910,
+          "request_KiB": 367.43308144416454,
+          "sectors": 8752256,
+          "write_sectors": 0
+        },
+        {
+          "flushes": 0,
+          "merges": 56454,
+          "reads": 11910,
+          "request_KiB": 367.43308144416454,
+          "sectors": 8752256,
+          "write_sectors": 0
+        }
+      ],
+      "storage_irqs": 23785
+    }
+  ],
+  "controls": [
+    {
+      "MiB_s": 12.437095048327999,
+      "at_least_500_ms": 6,
+      "busy_wide_ms": 4940,
+      "busy_wide_pct": 78.04107424960506,
+      "first_ms": 605.406665,
+      "last_ms": 80.163345,
+      "median_full_ms": 619.5102725,
+      "nas_retrans": 452,
+      "p50_ms": 619.405346,
+      "p95_p99_max_ms": 768.065968,
+      "worker_ms_MiB": 33.87755102040816
+    },
+    {
+      "MiB_s": 13.272593345020825,
+      "at_least_500_ms": 6,
+      "busy_wide_ms": 4280,
+      "busy_wide_pct": 71.9327731092437,
+      "first_ms": 589.039725,
+      "last_ms": 75.707872,
+      "median_full_ms": 592.950219,
+      "nas_retrans": 0,
+      "p50_ms": 590.636711,
+      "p95_p99_max_ms": 653.272061,
+      "worker_ms_MiB": 33.46938775510204
+    }
+  ],
+  "irq_delta": 3,
+  "irq_rate": null,
+  "mixed": null,
+  "pc_reply_gap_ms": 50.362207,
+  "turns": [
+    {
+      "before_guard": [
+        {
+          "MiB": 2792.5625,
+          "MiB_s": 53.718620755990464,
+          "busy_pct": 100.0,
+          "cesa_irqs": 44,
+          "duration_s": 51.984999999996944,
+          "first": "before",
+          "last": "client-before",
+          "members": [
+            {
+              "flushes": 0,
+              "merges": 36570,
+              "reads": 8135,
+              "request_KiB": 351.6263060848187,
+              "sectors": 5720960,
+              "write_sectors": 0
+            },
+            {
+              "flushes": 0,
+              "merges": 36549,
+              "reads": 8133,
+              "request_KiB": 351.6576908889709,
+              "sectors": 5720064,
+              "write_sectors": 0
+            }
+          ],
+          "storage_irqs": 16223
+        }
+      ],
+      "duplex_s": [
+        7.416662725,
+        5.55441677
+      ],
+      "to_guard_s": 79.049,
+      "whole_markers_KiB": 3909312,
+      "whole_markers_MiB_s": 53.424118387909324,
+      "whole_markers_s": 71.46
+    },
+    {
+      "duplex_s": [],
+      "whole_markers_KiB": 5663296,
+      "whole_markers_MiB_s": 57.496231416987214,
+      "whole_markers_s": 96.19
+    }
+  ]
+}
