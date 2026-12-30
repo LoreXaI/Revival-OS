@@ -186,7 +186,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 ## Sviluppo e verifica
 
 - **[OPT-03](testing/opt-03.md)** — Il profilo integrato della 1.91 include il monitor A125 a eventi e il supervisore C. In RAM su DIAG v2 scompaiono i 125 intervalli periodici del monitor attorno a 310 ms. Il supervisore riduce le creazioni per ciclo sano da 70 a una, il timer. BusyBox resta invariata. Il confronto congiunto su GE0 verifica i due cicli durante la ricezione e il rientro degli originali. Aggiornamento e ritorno della radice USB sono verificati in ARM926. Rimane la conferma sulla macchina con il firmware ordinario.
-- **[HR-SOFTIRQ-01](testing/hr-softirq-01.md)** — Le misure sul TS-419P+ conservano la scadenza a jiffies e RX128. Il confronto a 2 ms non dà un beneficio ripetibile. La prova RX256 è incompleta.
+- **[HR-SOFTIRQ-01](testing/hr-softirq-01.md)** — La 1.91 conserva la scadenza a jiffies e RX128. Il limite a 2 ms non offre un beneficio ripetibile. Su 12 ricezioni GE1 in ordini inversi RX160 perde il vantaggio al ritorno e RX256 peggiora le raffiche in entrambi gli ordini.
 - **[ASYM-01-PHY](testing/asym-01-phy.md)** — Il replay offline confronta i contatori MAC di GE1 con le ricezioni su RX128, RX160 e RX256. La candidata mantiene RX128. Il controllo dei simboli esportati da DIAG v2 documenta le dipendenze mancanti per RX-PAGE.
 - **Controllo dei lanci** — La build verifica punti di avvio, configurazioni shell, hook facoltativi e incarichi cron della root assemblata.
 - **Controllo delle patch** — Il verificatore prova l'applicazione della serie anche sul percorso di primo avvio.

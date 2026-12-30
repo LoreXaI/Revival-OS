@@ -6,12 +6,14 @@ SATA-01B, RAID1 LDMIA-U, Samba CTR e MC-14. La stabile 1.90 resta invariata.
 Il [dossier del simulatore](https://github.com/LoreXaI/Revival-OS/blob/287551204b0400c9466209b3c3c659bc388af78f/wiki/docs/testing/asym01-selezione.md)
 fissa le ipotesi prima del banco. [Indice dei collaudi](index.md).
 
-La [qualificazione temporale HR-SOFTIRQ-01](hr-softirq-01.md) prosegue il confronto dei ring e delle pause con DIAG v2.
+La [qualificazione temporale HR-SOFTIRQ-01](hr-softirq-01.md#quale-ring-supera-i-due-ordini-su-ge1)
+conferma RX128 su dodici ricezioni integre. RX160 perde il vantaggio
+nell'ordine inverso. RX256 penalizza le raffiche in entrambi gli ordini.
 
 ## Quali altre finaliste possono entrare nella stessa immagine?
 
 **RX-SYNC e RX-PAGE avranno un turno dedicato dopo il consolidamento della 1.91.**
-Il confronto dei ring prosegue con H3 e con la gestione originale delle pagine.
+Il confronto dei ring ha mantenuto H3 e la gestione originale delle pagine.
 La sospensione di RX-SYNC riguarda la proprietà della memoria. Per RX-PAGE
 restano due qualifiche distinte, con prove di integrità specifiche per ext4.
 Le tre proposte conservano i risultati e le condizioni di ripresa riportati qui sotto.
@@ -114,7 +116,7 @@ popolazioni senza assegnare ogni replica a una causa.
 
 ### Quale riserva RX scegliere?
 
-**Conservare RX128.** RX256 mostra il p99 più breve nella singola prova
+**Conservare RX128.** Nella serie iniziale RX256 mostra il p99 più breve nella singola prova
 libera, ma manca il ritorno previsto e già il secondo RX128 cambia rispetto
 al primo. Nessun vantaggio ripetuto dimostrato a parità di domanda.
 H3, TX512, crediti NAPI, offload e moderazione invariati. GE0 gestisce

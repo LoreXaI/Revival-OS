@@ -1,0 +1,52 @@
+HR-SOFTIRQ-01 · GE1 · confronto fisico a due ordini
+
+TS-419P+, DIAG v2 (kernel ad72b9b9, H3), p1 N256 809b8018, stessa accensione,
+HR e sonde spenti, TX512, RX250/TX0 µs, GE0 gestione. Processi LCD e supervisore
+originali. Due sessioni indipendenti di custodia. i3 su cavo diretto.
+In ciascuna coppia prima FULL libera, poi FULL a raffiche. A riapre RX128
+senza cambiarne la capacità, passa a 160 e 256, ritorna a 128. B passa da 128
+a 256, poi a 160 e 128. Il controllo finale B non riapre nuovamente la porta.
+Integrità, READBACK, DRAINED e rientro attestati per entrambi i lotti.
+Ogni dose 256 MiB, 4096 blocchi da 64 KiB, 4095 intervalli fra completamenti.
+Intervalli burst interni 3584, frontiere 511. Partenze sul mittente distanti
+almeno 10 ms senza recuperi. Orari ai due estremi su clock distinti.
+La banda delivered comprende l'avvio, steady esclude il primo blocco.
+Eccesso primario in ms/GiB = 4 × somma di max(0, intervallo in ms − 2).
+Quantili a rango superiore, durata in ns. Il campo reference_span contiene
+la fascia del riferimento, con minimo 20/256 ms/MiB per la CPU globale.
+Segno positivo per un miglioramento. Valutare il piano anche oltre il segno.
+CPU di processo misurata sul ricevitore, CPU globale in tick da 10 ms entro
+i bordi esterni, inclusi osservatori e servizi. Le classi TCP al termine
+dell'accodamento e dopo drenaggio condividono la stessa origine TCP_INFO.
+Sonde di perdita e annunci di finestra zero da contatori globali degli host.
+I 40 campi MIB sono allineati per nome. Quattro transizioni per lotto, sei dosi,
+nove intervalli residui. Memoria globale subito dopo il campione MIB etichettato
+in centesimi di secondo. Ordini del buddy allocator da 0 a 10, conteggi di blocchi.
+Manca la misura diretta dei tentativi di refill su GE1.
+
+Archivio privato sotto hr-softirq-01. Il filtro a/ring/project.py samples
+prende in ordine b/hr-softirq-01-ge1-lot-a-01, b/hr-softirq-01-ge1-lot-b-01
+e b/hr-softirq-01-ge1-pair-logs-01. Verifica gli originali, gli indici,
+le transizioni, le connessioni e il ripristino. Conserva solo intervalli,
+contatori, marcatori relativi e impronte. Le chiavi pins, sha256 e stamp_sha256
+in samples.json identificano fonti e ricevute. Il riesame delle identità,
+delle protezioni e delle operazioni sul banco richiede l'archivio privato.
+Il replay pubblico ricostruisce i delta e i contrasti, senza accedere al NAS.
+Da candidate/1.91, con Python 3.10 o successivo
+
+e=wiki/docs/testing/evidence/hr-softirq-01/ge1-v2
+(cd "$e" && sha256sum -c SHA256SUMS.txt)
+python3 -B tools/hr-softirq-01/ge1_pair.py "$e/samples.json" | cmp - "$e/report.json"
+python3 -B -m unittest discover -s tools/hr-softirq-01
+
+Riscontro distinto sul precedente pilota GE0 (v2/ge0.json). Eseguire dalla radice
+
+PYTHONPATH=tools/hr-softirq-01 python3 -B - <<'PY'
+import json, physical, trace, events
+d = json.load(open("wiki/docs/testing/evidence/hr-softirq-01/v2/ge0.json"))
+h, rows = trace.unpack(physical.restore(d["turns"]["ge0-01"]["doses"][1]["trace"]))
+assert h["lost"] == 0 and h["reason"] == 1 and h["mask"] == 963
+p = [events.decode(g,e,a) for ns,pid,g,e,a in rows if (g,e)==(9,1)]
+assert len(p) == 971 and all(r["ifindex"] == 2 for r in p)
+assert [sum(r[k] for r in p) for k in ("rx","refilled","oom","work_rx_refill")] == [11650,11650,0,0]
+PY

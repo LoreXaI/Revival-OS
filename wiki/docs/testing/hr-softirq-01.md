@@ -4,7 +4,8 @@
 le decisioni che sarebbero cambiate con la soglia a 2 ms non coincidono con
 l'inizio delle pause esaminate. A sonde spente il vantaggio di p99 non si
 ripete. Il monitor LCD e il supervisore contribuiscono alla contesa sul
-TS-419P+. [OPT-03](opt-03.md) separa il loro contributo. La verifica del ring è ancora parziale.
+TS-419P+. [OPT-03](opt-03.md) separa il loro contributo. I [due ordini su GE1](#quale-ring-supera-i-due-ordini-su-ge1)
+confermano la scelta di RX128.
 Il riferimento ordinario della 1.91 resta H3 a 100 Hz, RX128, TX512 e N256.
 Il kit è sperimentale. La stabile 1.90 resta invariata.
 
@@ -130,7 +131,91 @@ Nessuno entro 192 ± 8 µs. Per i lotti positivi la moda è 20 descrittori,
 quanti H3 e IRQ sono unità diverse. La configurazione rilevata è RX250/TX0.
 Non si giustifica una modifica della moderazione con queste sole osservazioni.
 
-### Che cosa resta utilizzabile su GE1?
+## Quale ring supera i due ordini su GE1?
+
+**Conservare RX128.** RX160 è il migliore nel primo ordine, ma perde il
+vantaggio nell'ordine inverso. RX256 peggiora le raffiche in entrambi gli
+ordini. Nessuna delle due alternative giustifica memoria aggiuntiva. Per
+RX256 la stima preventiva su due porte era di circa 509 KiB.
+
+Lo stesso i3 diretto ha inviato **12 FULL integre da 256 MiB**, per un
+totale di 3 GiB. Su DIAG v2 erano attivi H3, il limite originale a jiffies,
+TX512, NAPI e moderazione invariati. Sonde spente, LCD e supervisore originali
+già ripristinati. GE0 gestiva il banco. A ha riaperto GE1 mantenendo 128,
+poi è passato a 160 e 256. B è partito da 128 e ha provato 256, 160 e 128.
+La tabella accosta le dosi corrispondenti. Ogni cella indica **A / B**.
+
+| Domanda | RX | MiB/s utili | p99 ms | Eccesso oltre 2 ms, ms/GiB | Ritrasmissioni per dose |
+|---|---:|---:|---:|---:|---:|
+| Libera | 128 | 72,44 / 73,97 | 1,890 / 1,524 | 473 / 660 | 9 / 13 |
+| Libera | 160 | 76,52 / 64,54 | 1,354 / 9,767 | 140 / 2.295 | 1 / 42 |
+| Libera | 256 | 74,93 / 73,38 | 1,510 / 1,512 | 393 / 614 | 8 / 9 |
+| Raffiche | 128 | 47,35 / 49,28 | 9,137 / 1,311 | 2.003 / 349 | 36 / 1 |
+| Raffiche | 160 | 49,22 / 46,91 | 1,851 / 8,174 | 558 / 1.811 | 0 / 34 |
+| Raffiche | 256 | 46,36 / 41,64 | 10,940 / 11,120 | 3.068 / 4.639 | 63 / 63 |
+
+Il tempo totale comprende l'avvio. Per la continuità si usano i 4.095
+intervalli fra completamenti di 64 KiB nella dose libera e i 3.584 interni
+alle raffiche. Le 511 frontiere fra gruppi di otto blocchi sono separate
+per posizione. Ogni gruppo parte almeno 10 ms dopo il precedente.
+L'eccesso somma solo la parte di ogni intervallo che supera 2 ms.
+Le repliche sono i trasferimenti nei due ordini.
+
+Con RX256 libero l'eccesso cala del 16,86% e del 6,96%, sotto la soglia
+del 20%. A raffiche cresce del 53,15% e dell'1.230,82%. La CPU globale
+aumenta di 3,24 e 6,76 ms/MiB, oltre la dispersione fra i riferimenti
+di 2,11 ms/MiB. Il p99 peggiora in entrambi gli ordini, ma il suo
+scarto mediano resta entro la variabilità del riferimento. La CPU del
+processo non presenta una variazione concorde. I bordi globali includono
+gli osservatori e le altre attività del sistema.
+
+### Che cosa mostrano TCP, MAC e memoria?
+
+Le 279 ritrasmissioni corrispondono a **93 per GiB** e 309.064 byte
+ritrasmessi. In ogni dose il numero di DSACK coincide con le ritrasmissioni,
+i segmenti dati emessi e ricevuti coincidono e gli RTO e i fuori ordine
+ricevuti sono zero. Le 311 `TCPLossProbes` sono globali sul mittente.
+Questi totali non classificano i singoli episodi come ritrasmissioni spurie.
+
+Con RX256 a raffiche il mittente risulta limitato dalla finestra TCP per
+1.512 / 1.946 ms contro 1.018 / 0 ms con RX128. Nel ritorno con RX256,
+all'ultimo accodamento restavano 2.794.641 byte da inviare, finestra a
+zero e nessun segmento in attesa di ACK. Dopo il drenaggio la coda era
+vuota e la finestra valeva 2.235.136 byte. Solo 3 delle 63 ritrasmissioni
+sono successive all'accodamento. Il p99 fra avvii dei gruppi sull'i3 è
+41,36 ms in quel passaggio contro 10,18 con RX128. La domanda programmata
+era uguale, la cadenza effettiva è cambiata. I dati documentano un'attesa
+del mittente. Non identificano la causa sul ricevitore.
+
+Le 40 fotografie dei 40 contatori coprono 38 intervalli, compresi
+transizioni, dosi e tempi intermedi. Nessun nuovo errore CRC, MAC, overrun,
+flow control o scarto softnet nelle dosi. Dei 33 incrementi di `rx_discard`,
+6 cadono nelle dosi libere, nessuno nelle raffiche, 9 nei cambi iniziali
+o intermedi, 1 al rientro e 17 negli spazi restanti. Il numero di trame
+multicast cresce della stessa quantità in ciascun intervallo. Non è
+possibile identificare le trame scartate. I 30 errori della prima
+campagna [restano separati](asym-01-phy.md).
+
+I 16 campioni della memoria conservano blocchi liberi di ordine 10.
+Nel passaggio diretto 128 → 256 `MemAvailable` cresce di 364 KiB e
+`SUnreclaim` di 20 KiB. Alla sola riapertura di 128 la memoria disponibile
+cresce di 1.288 KiB. Le variazioni globali non isolano la memoria dei
+descrittori. Entrambe le sessioni terminano con RX128 verificato. Il
+secondo rientro ha controllato la configurazione senza riaprire la porta.
+
+Manca la misura diretta del refill in queste dodici dosi. Nel pilota
+diagnostico **GE0** S9 conta 11.650 descrittori RX e altrettanti reintegri
+in 971 poll, senza OOM né lavoro di refill ancora segnalato all'uscita.
+È un riscontro sul solo pilota, escluso dalla graduatoria. Il confronto
+dei servizi concorrenti e la conferma sulla 1.91 ordinaria restano distinti.
+
+[Campioni dei due ordini](evidence/hr-softirq-01/ge1-v2/samples.json) ·
+[Risultati](evidence/hr-softirq-01/ge1-v2/report.json) ·
+[Metodo e replay](evidence/hr-softirq-01/ge1-v2/METHOD.txt) ·
+[Provenienza](evidence/hr-softirq-01/ge1-v2/sources.json) ·
+[Impronte](evidence/hr-softirq-01/ge1-v2/SHA256SUMS.txt)
+
+### Perché il primo lotto su GE1 resta distinto?
 
 Il confronto con l'i3 diretto ha isolato RX128 dopo una riapertura
 a capacità invariata, con GE0 riservata alla gestione. Entrambe le FULL
@@ -156,7 +241,7 @@ mostrano nuovi errori MAC o overrun. `rx_discard` e multicast aumentano
 entrambi di uno alla riapertura e di uno durante il primo passaggio.
 Non si può identificare il pacchetto scartato. I segmenti dati emessi
 e ricevuti coincidono nei due passaggi. **Nessun dato RX256 in questo
-lotto**. Il vantaggio storico di RX256 resta da confermare in ordine inverso.
+lotto**. La selezione usa le due sessioni complete descritte sopra.
 Non si attribuisce al nuovo controllo la classificazione dei 30 errori
 della prima campagna.
 
@@ -179,6 +264,8 @@ e [manifesto GE1](evidence/hr-softirq-01/ge1-v1/SHA256SUMS.txt).
 e=wiki/docs/testing/evidence/hr-softirq-01
 (cd "$e/v2" && sha256sum -c SHA256SUMS.txt)
 (cd "$e/ge1-v1" && sha256sum -c SHA256SUMS.txt)
+(cd "$e/ge1-v2" && sha256sum -c SHA256SUMS.txt)
+python3 -B tools/hr-softirq-01/ge1_pair.py "$e/ge1-v2/samples.json" | cmp - "$e/ge1-v2/report.json"
 python3 -B tools/hr-softirq-01/physical.py "$e/v2/ge0.json"
 python3 -B tools/hr-softirq-01/ge1_replay.py report "$e/ge1-v1/samples.json" | cmp - "$e/ge1-v1/report.json"
 ```
