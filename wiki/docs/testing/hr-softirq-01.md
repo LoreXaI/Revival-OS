@@ -11,8 +11,8 @@ Il kit è sperimentale. La stabile 1.90 resta invariata.
 
 La selezione Ethernet è chiusa. Le due modifiche selezionate riguardano
 il monitor A125 e il supervisore dei servizi. Le prove in RAM e le
-regressioni ARM926 sono raccolte in [OPT-03](opt-03.md). Rimangono da
-verificare SMB cifrato sul banco e la composizione ordinaria sul NAS.
+regressioni ARM926 sono raccolte in [OPT-03](opt-03.md). Il [GET SMB cifrato](#smb-cifrato-con-ctr) è riuscito su DIAG v2. Resta da
+verificare la composizione ordinaria sul NAS.
 
 [Indice dei collaudi](index.md) · [Origine delle pause e bilancio MAC](asym-01-phy.md) ·
 [Composizione N256](opt-02-phy.md) · [Piano e criteri iniziali](evidence/hr-softirq-01/v1/plan.txt)
@@ -461,7 +461,7 @@ il [metodo](evidence/hr-softirq-01/http-v1/METHOD.txt) e le
 
 ### SMB cifrato con CTR
 
-Il controllo ha fermato la prova prima dell’apertura del servizio isolato.
+Il primo controllo ha fermato la prova prima dell’apertura del servizio isolato.
 Entrambi i dischi erano in rotazione, mentre il protocollo richiede lo
 standby naturale. Gli attributi di salute dei due membri avevano 63 s
 di età ed erano validi. Il replay della fotografia iniziale riproduce il
@@ -471,6 +471,22 @@ e una verifica del lavoro CESA in questa finestra. Sono disponibili
 l’[estratto](evidence/hr-softirq-01/ctr-v1/admission.json), il
 [metodo](evidence/hr-softirq-01/ctr-v1/METHOD.txt) e le
 [impronte](evidence/hr-softirq-01/ctr-v1/SHA256SUMS.txt).
+
+Nella seconda finestra, dopo il ritorno naturale in standby, il client
+ha ricevuto **49 MiB in 3,656 s, pari a 13,40 MiB/s**. Il server isolato
+su GE0 ha servito sei READ da 8 MiB e una da 1 MiB, con profondità uno.
+Il digest verificato dopo la chiusura coincide con quello atteso. Il
+contatore dell’IRQ 38 di CESA è aumentato di 932 tra i due rilievi.
+Tutte le quattro osservazioni indicano standby. Tra le osservazioni
+lo stato dei dischi resta ignoto. B ha confermato il ritiro del servizio
+e il rientro indipendente.
+
+Il singolo GET su DIAG v2 con N256 conferma il funzionamento del percorso.
+Per valutare la composizione con OPT-03 serve il riscontro sul firmware
+ordinario. Sono disponibili le [sette richieste](evidence/hr-softirq-01/ctr-v2/transfer.json),
+il [replay](evidence/hr-softirq-01/ctr-v2/replay.py),
+il [metodo](evidence/hr-softirq-01/ctr-v2/METHOD.txt) e le
+[impronte](evidence/hr-softirq-01/ctr-v2/SHA256SUMS.txt).
 
 ## Quando ha senso variare la moderazione TX?
 

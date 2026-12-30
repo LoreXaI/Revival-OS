@@ -1,0 +1,21 @@
+HR-SOFTIRQ-01 · CTR-02 · GE0 su DIAG v2, N256, TS-419P+
+
+Il client legge un unico file sintetico in RAM da 49 MiB con una READ
+pendente alla volta. I tempi monotoni relativi, in ns, partono dal
+marcatore begin e terminano a end del GET. Le righe di get.csv conservano
+per ogni richiesta offset e lunghezza in byte, poi fine di submit, recv e
+sink. Non includere creazione del servizio e controllo SHA-256 successivo
+alla chiusura nel calcolo della banda. Il delta dell'IRQ del provider CESA
+vale per i bordi dello strumento, senza attribuzione per singola READ.
+
+La cartella privata hr-softirq-01/b/final-services/ctr contiene i file
+indicati in private_sha256, relativi alla sessione. L'estratto pubblico
+omette identificativi del banco, percorsi effettivi e timestamp assoluti.
+Per riprodurre le sette righe si usano offset e length di submit e il campo
+end_ns degli eventi submit, recv e sink meno start_ns di begin. Per il
+digest del contenuto si usa local-integrity.json. Il replay pubblico
+verifica la sequenza, le dimensioni, i tempi e la coerenza dei riscontri.
+La verifica indipendente dei byte del GET richiede il file originale.
+
+    sha256sum -c SHA256SUMS.txt
+    python3 -B replay.py

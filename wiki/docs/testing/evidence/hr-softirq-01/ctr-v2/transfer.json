@@ -1,0 +1,89 @@
+{
+  "cesa_irq": [
+    0,
+    932
+  ],
+  "columns": [
+    "offset_B",
+    "length_B",
+    "submit_end_ns",
+    "recv_end_ns",
+    "sink_end_ns"
+  ],
+  "content_sha256": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+  "end_ns": 3655627644,
+  "independent_post": true,
+  "irq_id": 38,
+  "platform": "DIAG v2 N256",
+  "private_sha256": {
+    "closure.json": "89cdba05f5fab9c44d31e2738f8df07523bc2444d8a597bacc550041a7247db0",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/after-f0.json": "3aa451f27239415b3ee032bfca550cf034b27057c34f046f306e9ad93478dce2",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/after-standby-edge.json": "2b29925b1b5b7a15b7b06e00e811fd02ee0c925cad0c305a893210d9a62efcd2",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/before-f0.json": "da8292f92413a39803273e4d331c9daba4c959cea37eee1862ad56a27b823ef7",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/before-standby-edge.json": "7279c30ff1504285e80571bb5e180c3f9b8675143df9b6047540a60ca89ec393",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/cesa-after.json": "3567cc74114bfd5be1e7d185f923458c6007572d2a9f0ab17569f300eda455c6",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/cesa-before.json": "80ebcb89be65f3a47917be01f6f2b375c265a21afd1307516202b53392e7c5f5",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/get.csv": "7864790374c434262cab6e310101bf804b8658fd78785a1f62a0e742925c4c09",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/local-integrity.json": "b5ea918dcfd0742907b973acf13ce498915cae68db2a164a8b31747ebe75f163",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/manifest.json": "72ae5970f161e3215725cfeb83a41420e61942973ac878956d59858b708622dc",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/projection.json": "2863ef962ce46ba98c13031a03d78d56b4f5d113f33e6e5aa61ad215a1171b23",
+    "hr-softirq-01-diag-smb-ctr-02-01-ctr/result.json": "d8f4b771b7780aaa972d312f839455c8b19f78bae36136be417f8602cb8f495a",
+    "independent-post.json": "f9fd9d59c9c3ddac1bd7c5cd70393899370de4886d3b83e8ee48d045fa1fdc4f",
+    "manifest.json": "7ca950d66d43283c2ca54ced232c63f706dd9dd15b13ea3b2ed054631b36ebfa"
+  },
+  "reads": [
+    [
+      0,
+      8388608,
+      39470,
+      588169999,
+      590596142
+    ],
+    [
+      8388608,
+      8388608,
+      591052749,
+      1186561325,
+      1189336933
+    ],
+    [
+      16777216,
+      8388608,
+      1190451719,
+      1777565829,
+      1780319407
+    ],
+    [
+      25165824,
+      8388608,
+      1781736576,
+      2369735376,
+      2372454913
+    ],
+    [
+      33554432,
+      8388608,
+      2373332665,
+      2966444972,
+      2969662186
+    ],
+    [
+      41943040,
+      8388608,
+      2971238828,
+      3575562207,
+      3578601559
+    ],
+    [
+      50331648,
+      1048576,
+      3579770115,
+      3655182378,
+      3655615324
+    ]
+  ],
+  "session": "hr-softirq-01-diag-smb-ctr-02",
+  "standby_samples": 4,
+  "start_ns": 0,
+  "verified_after_close": true
+}
