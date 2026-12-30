@@ -1,0 +1,65 @@
+{
+  "backup_match": {
+    "entries": 17,
+    "regular_files": 15
+  },
+  "baseline": {
+    "cache_age_s": 32.32,
+    "lcd_alert": false,
+    "md_clean_idle": true,
+    "roles": [
+      {
+        "last_activity_uptime_s": 2204,
+        "last_smart_state": "healthy",
+        "observation_age_s": 31,
+        "power": "spinning",
+        "role": 0,
+        "timer_code": 241,
+        "wake_count": 0
+      },
+      {
+        "last_activity_uptime_s": 2139,
+        "last_smart_state": "healthy",
+        "observation_age_s": 31,
+        "power": "spinning",
+        "role": 1,
+        "timer_code": 241,
+        "wake_count": 0
+      }
+    ],
+    "unchanged_counters_1s": true,
+    "uptime_s": 2236.32
+  },
+  "commit": "8a5b391b6cf66c88f5856e6afa7e86045aa1368f",
+  "final": null,
+  "first_isolated_setup": false,
+  "first_smb_transfer": false,
+  "isolated": {
+    "active_policy_restored": true,
+    "bytes_read": 4096,
+    "bytes_written": 4096,
+    "combined_complete": false,
+    "fixture_retired": true,
+    "nfs_confirmed": false,
+    "primary_denied": true,
+    "sftp_disabled_unchanged": true,
+    "smb_encrypted": true,
+    "temporary_account_removed": true,
+    "temporary_group_removed": true
+  },
+  "nfs_separate": {
+    "read_bytes": 8192,
+    "retired": true,
+    "server_files_verified": 2,
+    "unmounted": true,
+    "write_bytes": 4096
+  },
+  "private_receipts_sha256": {
+    "backup-check-01": "0d435454a046630e1690c274446a4454359bbb7ea19e1e9b3a10b366dd3f3287",
+    "isolated-01": "798daafff915f3355c5452b1b4078235d6a95fcb96dc202dd874709c5edf284c",
+    "isolated-02": "b3bcbee9a93d313212937c17fa4efa0c27a5d7d32a9950b757e5e1b6060be2d6",
+    "nfs-only-01": "8db54a73fcc42111d4920f45f92f6e3a81bf0bbb0281037de59e17736b5b4c7c",
+    "service-check-01": "c30a2e9263c1681acf697947ec6318430bfb161d62d9ec6c12c3ebb8d279c91f",
+    "standby-baseline": "3838f75925342e2a7a63fd8eb119cd1696bc441e4bf3432c1552c8ea2a570e35"
+  }
+}

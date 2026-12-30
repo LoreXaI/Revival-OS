@@ -88,6 +88,18 @@ def physical(root):
             and status["md"] == "clean" and status["services"] == "restored"
             and job["export_files"] == 5, "activation")
 
+    service = read("services")
+    smb, nfs = service["isolated"], service["nfs_separate"]
+    require(service["commit"] == frozen["commit"] and
+            service["backup_match"] == {"entries": 17, "regular_files": 15}, "post data")
+    require(smb["bytes_written"] == smb["bytes_read"] == 4096 and
+            smb["combined_complete"] is False and smb["nfs_confirmed"] is False and
+            all(smb[k] is True for k in ("smb_encrypted", "primary_denied", "active_policy_restored",
+                                         "sftp_disabled_unchanged", "temporary_account_removed",
+                                         "temporary_group_removed", "fixture_retired")), "isolated SMB")
+    require(nfs["read_bytes"] == 8192 and nfs["write_bytes"] == 4096 and
+            nfs["server_files_verified"] == 2 and nfs["unmounted"] and nfs["retired"], "separate NFS")
+
 
 if __name__ == "__main__":
     verify(Path(sys.argv[1]))

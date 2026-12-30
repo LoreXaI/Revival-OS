@@ -153,6 +153,18 @@ La rilettura di 8192 byte per ruolo ha confermato le due riserve vuote e i check
 
 L’esportazione scaricata dalla dashboard corrisponde al lavoro concluso. Il verificatore ha controllato le cinque voci dell’archivio di 22 016 byte, i due metadati salvati e il legame con la coppia. Non pubblicare il file, i codici di conferma, il contenuto dei dischi o le identità. Conservare il backup dei dati indipendentemente da questo archivio.
 
+### Come hanno risposto i servizi dopo il rimontaggio?
+
+Il [riscontro dei servizi](evidence/raid1-bbl-02/phy-v1/services.json) distingue il ritorno dei processi dai trasferimenti successivi. Il confronto con la copia esterna ha trovato 17 voci corrispondenti e 15 file identici byte per byte. Il campione copre i due elementi scelti dall’operatore. La dashboard ha consentito il download autenticato dell’archivio e l’operatore non ha osservato nuovi avvisi.
+
+Il primo tentativo SMB si è chiuso senza completare il trasferimento. La prima preparazione di un account temporaneo si è fermata prima della creazione perché esisteva una configurazione SFTP. La verifica successiva ha accertato che SFTP era disabilitato e inattivo.
+
+Con un account temporaneo senza shell, SMB3 cifrato ha scritto e riletto 4096 byte identici nella condivisione di prova. Il NAS ha negato allo stesso account l’accesso alla condivisione principale. Il controllo ha verificato la revoca, la rimozione di gruppo, account, condivisione e dati sintetici e il ritorno alla configurazione attiva iniziale. Il registro conserva le prenotazioni degli identificativi ritirati. La prova comporta riavvii di Samba e richiede una finestra senza sessioni in uso.
+
+La finestra di autorizzazione locale per NFS si è chiusa senza conferma del trasferimento. Il turno congiunto resta incompleto. Il solo esito SMB è valido per quel turno.
+
+Una prova separata NFSv3 su TCP ha usato un montaggio privato. Il client ha letto un file di 4096 byte preparato sul server, scritto un secondo file di 4096 byte, eseguito `fsync` e riletto il contenuto. Dopo lo smontaggio ordinario, il controllo sul NAS ha confrontato entrambi i file con le impronte attese prima di rimuoverli. Il montaggio abituale sul PC è rimasto inattivo. I due protocolli hanno quindi superato verifiche distinte. La prova non attesta un passaggio diretto dello stesso file da SMB a NFS.
+
 ## Riproduzione e limiti
 
 La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/tree/818fee736b27b6f822be6cc7f5a94b4e970e3d58/tools/raid1-bbl-02) separa test dei metadati, gestore, browser e composizione. Il [manifesto](evidence/raid1-bbl-02/v1/manifest.json) fissa la revisione del Metodo 1.1, le fonti della candidata, i commit, gli ingressi privati e le due schermate. I file binari di sistema, i dettagli dei dischi e le console complete restano in laboratorio. Confrontare le [impronte](evidence/raid1-bbl-02/v1/SHA256SUMS.txt) e rieseguire la verifica pubblica dalla radice.
