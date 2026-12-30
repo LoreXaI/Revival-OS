@@ -1,0 +1,287 @@
+"""Private session.py JSONL to anonymous client metrics, OPT-02-PHY.
+
+This parser does not grant physical admission. The caller checks provenance,
+the effective server profile, server-side SHA and recovery independently.
+"""
+import argparse
+import json
+import re
+from pathlib import Path
+
+MIB = 1 << 20
+DOSE = {"read": 32*MIB, "write": MIB+37}
+ORDER = (64, 256, 512, 512, 256, 64)
+OPS = ("READ", "WRITE", "COMMIT", "FSINFO")
+FIELDS = ("operations", "transmissions", "major_timeouts", "bytes_sent",
+          "bytes_received", "queue_ms", "response_ms", "execute_ms", "errors")
+BYTES = ("normal_read", "normal_write", "direct_read", "direct_write",
+         "server_read", "server_write", "read_pages", "write_pages")
+EXCEPTIONS = (ValueError, KeyError, TypeError, IndexError, AttributeError, OverflowError)
+
+
+def require(ok):
+    if not ok:
+        raise ValueError("invalid or absent evidence")
+
+
+def count(x):
+    require(type(x) is int and 0 <= x < (1 << 64))
+    return x
+
+
+def digest(s):
+    require(isinstance(s, str) and re.fullmatch("[a-f0-9]{64}", s))
+    return s
+
+
+def one(rows, event, **keys):
+    result = [r for r in rows if r.get("event") == event and all(r.get(k) == v for k,v in keys.items())]
+    require(len(result) == 1)
+    return result[0]
+
+
+def capture(fn, default=None):
+    try:
+        return fn()
+    except EXCEPTIONS:
+        return default
+
+
+def raw(frame, op):
+    matches = [line.strip().split()[1:] for line in frame["counters"]["raw"].splitlines()
+               if line.strip().startswith(op+":")]
+    require(len(matches) == 1 and all(re.fullmatch("[0-9]{1,20}",v) for v in matches[0]))
+    return [count(int(v)) for v in matches[0]]
+
+
+def increments(a,b):
+    require(len(a)==len(b))
+    return [count(y-x) for x,y in zip(a,b)]
+
+
+def byte_counters(a,b):
+    values = increments(raw(a,"bytes"),raw(b,"bytes"))
+    require(len(values)==len(BYTES))
+    return dict(zip(BYTES,values))
+
+
+def rpc(a,b,op):
+    x,y = raw(a,op),raw(b,op)
+    require(len(x) in (8,9))
+    for f, row in ((a,x),(b,y)):
+        require(f["counters"]["rpc"][op] == dict(zip(FIELDS,row)))
+    d = dict(zip(FIELDS,increments(x,y)))
+    d["extra_transmissions"] = count(d["transmissions"]-d["operations"])
+    return d
+
+
+def pair(rows, name):
+    transfer = name=="transfer"
+    a = one(rows,"before" if transfer else "after")
+    b = one(rows,"after" if transfer else "verification_edge")
+    require(a["mount"]==b["mount"] and a["geometry"]==b["geometry"])
+    stamps = [count(v) for f in (a,b) for v in f["clock_ns"]]
+    require(len(a["clock_ns"])==len(b["clock_ns"])==2 and stamps==sorted(stamps) and rows.index(a)<rows.index(b))
+    result = {"bytes":capture(lambda:byte_counters(a,b)),
+              "envelope_ns":[stamps[2]-stamps[1],stamps[3]-stamps[0]]}
+    ops = {op:capture(lambda:rpc(a,b,op)) for op in OPS}
+    result["rpc"] = ops
+    saved = capture(lambda:one(rows,"rpc_delta",interval=name)["operations"])
+    result["rpc_delta_matches"] = saved == ops if saved is not None and all(ops.values()) else None
+    result["rpc_clean"] = None
+    if all(ops.values()):
+        dirty = any(d.get("errors",0) or d["extra_transmissions"] or d["major_timeouts"] for d in ops.values())
+        if dirty or all("errors" in d for d in ops.values()):
+            result["rpc_clean"] = not dirty
+    return result
+
+
+def cadence(gaps):
+    values=sorted(gaps)
+    require(values)
+    result = {"n":len(values),"max_ns":values[-1]}
+    for p in (50,95,99):
+        result["p%d_ns"%p] = values[(len(values)*p+99)//100-1]
+    return result
+
+
+def timing(rows, direction):
+    transfer = one(rows,"transfer")
+    total = DOSE[direction]
+    require(count(transfer["size"])==total)
+    t = transfer["timing"]
+    start = count(t["start_ns"])
+    points = [count(value) for value in t["delivery_ns"]]
+    require(start>0 and len(points)<=(total+MIB-1)//MIB)
+    require(all(x<y for x,y in zip([0]+points,points)))
+    delivered = min(total,len(points)*MIB)
+    result = dict(delivery_ns=points,delivered_bytes=delivered,delivery_complete=delivered==total,
+                  process_cpu_ns_excl_fsync=capture(lambda:count(t["process_cpu_ns"])),
+                  first_delivery_ns=points[0] if points else None,
+                  useful_elapsed_ns=None,MiB_s=None)
+    if direction=="read":
+        gaps=[y-x for x,y in zip(points,points[1:])]
+        result["gaps"]=cadence(gaps) if gaps else None
+        if delivered==total:
+            result["useful_elapsed_ns"]=points[-1]
+    else:
+        def sync():
+            s,e=map(count,t["fsync_ns"])
+            require(delivered==total and start+points[-1]<=s<=e)
+            return s,e
+        limits=capture(sync)
+        result["fsync_ns"]=limits[1]-limits[0] if limits else None
+        result["fsync_completed"]=t.get("fsync_completed") is True and limits is not None
+        if result["fsync_completed"]:
+            result["useful_elapsed_ns"]=limits[1]-start
+    result["complete"] = result["useful_elapsed_ns"] is not None
+    if result["complete"]:
+        result["MiB_s"]=total*1e9/MIB/result["useful_elapsed_ns"]
+        result["inside_snapshots"]=capture(lambda:
+            count(one(rows,"before")["clock_ns"][1])<=start and
+            start+result["useful_elapsed_ns"]<=count(one(rows,"after")["clock_ns"][0]))
+    return result
+
+
+def geometry(rows, profile):
+    first=one(rows,"mount")
+    require(count(first["profile_kib"])==profile)
+    g={k: count(first["geometry"][k]) for k in ("rsize","wsize")}
+    require(all(1024<=n<=MIB for n in g.values()))
+    for r in rows:
+        if r["event"] in ("before","after","verification_edge"):
+            require(r["mount"]==first["mount"] and r["geometry"]==g)
+    return g
+
+
+def stage(rows, direction):
+    start=one(rows,"session_stage_start",stage=direction)
+    end=one(rows,"session_stage_end",stage=direction)
+    lo,hi=rows.index(start),rows.index(end)
+    require(lo<hi)
+    return (count(end["end_ns"])>=count(start["start_ns"]) and
+            count(end["returncode"])==0 and end["reaped"] is True and
+            end["timeout"] is False and end["interrupted"] is False)
+
+
+def direction_result(events,direction,profile,expected,server):
+    starts=[i for i,r in enumerate(events) if r.get("event")=="session_stage_start" and r.get("stage")==direction]
+    if not starts:
+        return None
+    if len(starts)>1:
+        return {"ambiguous":True}
+    lo=starts[0]+1
+    hi=next((i for i in range(lo,len(events)) if events[i]["event"] in
+             ("session_stage_end","session_stage_start")),len(events))
+    rows=events[lo:hi]
+    r=dict(stage_ok=capture(lambda:stage(events,direction),False),
+           geometry=capture(lambda:geometry(rows,profile)),
+           timing=capture(lambda:timing(rows,direction)),
+           transfer=capture(lambda:pair(rows,"transfer")),
+           verification=capture(lambda:pair(rows,"verification")))
+    observed=capture(lambda:digest(one(rows,"integrity")["sha256"]))
+    r["client_integrity_record"]=observed is not None
+    r["client_sha_matches"]=observed==expected if observed and expected else None
+    if direction=="write":
+        r["server_sha_matches_client"]=observed==server if observed and server else None
+        r["server_sha_matches_expected"]=server==expected if expected and server else None
+    def dose():
+        b=r["transfer"]["bytes"]
+        return b["normal_"+direction]==b["server_"+direction]==DOSE[direction] and not (b["direct_read"] or b["direct_write"])
+    r["payload_accounted"]=capture(dose)
+    other="write" if direction=="read" else "read"
+    r["opposite_payload"]=capture(lambda:any(
+        r["transfer"]["bytes"][prefix+other] for prefix in ("normal_","direct_","server_")))
+    def mean():
+        op=r["transfer"]["rpc"][direction.upper()]
+        return r["transfer"]["bytes"]["server_"+direction]/op["operations"] if op["operations"] else None
+    r["mean_payload_bytes_per_rpc"]=capture(mean)
+    def dose_check():
+        observed=r["transfer"]["rpc"][direction.upper()]["operations"]
+        limit=r["geometry"]["rsize" if direction=="read" else "wsize"]
+        minimum=(DOSE[direction]+limit-1)//limit
+        return dict(minimum=minimum,observed=observed,at_least_minimum=observed>=minimum)
+    r["rpc_for_full_dose"]=capture(dose_check)
+    return r
+
+
+def receipt_state(events,arm):
+    starts=[e.get("stage") for e in events if e["event"]=="session_stage_start"]
+    stops=[e.get("stage") for e in events if e["event"]=="session_stage_end"]
+    order_ok=starts==stops and starts in (["mount","read","write","umount"],
+        ["mount","read","umount"],["mount","write","umount"])
+    def check_sequence():
+        points=[]
+        for name in starts:
+            begin=one(events,"session_stage_start",stage=name)
+            end=one(events,"session_stage_end",stage=name)
+            points += [events.index(begin),events.index(end)]
+        return points==sorted(points) and len(set(points))==len(points)
+    def same_mount():
+        mounts=[e for e in events if e["event"]=="mount"]
+        require(mounts)
+        first=mounts[0]
+        return all(f["mount"]==first["mount"] and f["geometry"]==first["geometry"]
+                   and f["mount_namespace"]==first["mount_namespace"] for f in mounts)
+    def mount_released():
+        mark=one(events,"session_mount_released")
+        end=one(events,"session_stage_end",stage="umount")
+        mid=count(mark["final_mount_id"])
+        return (mid>0 and events.index(end)<events.index(mark) and stage(events,"umount") and
+                all(count(r["mount"]["id"])==mid for r in events if r["event"]=="mount")
+                and not any(e["event"]=="session_mount_unverified" for e in events))
+    def complete():
+        done=one(events,"session_complete")
+        return (count(done["arm"])==arm and events.index(one(events,"session_mount_released"))<events.index(done)
+                and not any(e["event"] in ("session_scope_preserved","session_namespace_unverified",
+                       "session_failed","session_error") for e in events))
+    release=capture(mount_released,False)
+    finished=capture(complete,False)
+    return dict(client_stage_order_ok=order_ok and capture(check_sequence,False),
+                client_mount_stage_ok=capture(lambda:stage(events,"mount"),False),
+                client_same_mount=capture(same_mount),
+                client_mount_released=release,client_session_complete=finished,
+                client_release_verified=release and finished)
+
+
+def distinct_keys(pairs):
+    out={}
+    for k,v in pairs:
+        require(k not in out)
+        out[k]=v
+    return out
+
+
+def reduce_session(text,*,arm,read_sha256=None,write_sha256=None,server_write_sha256=None):
+    require(1<=count(arm)<=len(ORDER))
+    for proof in (read_sha256,write_sha256,server_write_sha256):
+        if proof is not None:
+            digest(proof)
+    if isinstance(text,bytes):
+        text=text.decode("utf-8",errors="replace")
+    profile=ORDER[arm-1]
+    events=[]
+    skipped=0
+    for line in text.splitlines():
+        if line.strip():
+            event=capture(lambda:json.loads(line,object_pairs_hook=distinct_keys))
+            if isinstance(event,dict) and isinstance(event.get("event"),str):
+                events.append(event)
+            else:
+                skipped+=1
+    result=dict(schema="opt02-client-v1",arm=arm,profile_kib=profile,unparsed_lines=skipped)
+    result.update(receipt_state(events,arm))
+    for direction,expected in (("read",read_sha256),("write",write_sha256)):
+        result[direction]=direction_result(events,direction,profile,expected,server_write_sha256)
+    return result
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("session",type=Path)
+    cli.add_argument("--arm",type=int,required=True)
+    cli.add_argument("--proof",type=Path)
+    args=cli.parse_args()
+    proof=json.loads(args.proof.read_text(),object_pairs_hook=distinct_keys) if args.proof else {}
+    require(isinstance(proof,dict) and set(proof)<={"read_sha256","write_sha256","server_write_sha256"})
+    print(json.dumps(reduce_session(args.session.read_bytes(),arm=args.arm,**proof),sort_keys=True,indent=2))

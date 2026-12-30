@@ -30,6 +30,25 @@ I [controlli offline](evidence/opt-02-phy/v1/checks.json) includono le alternati
 
 Per ciascuna proposta sono passati 61 casi su tre interpreti, compresa BusyBox ARM con comandi esterni simulati. Due ricostruzioni private dell'immagine per profilo sono identiche tra loro. Cambiano i tre blocchi del launcher e il blocco del suo inode. La verifica del filesystem e del collegamento per la modalità scrivibile è positiva. I 50 scenari sul readahead usano chiamate di sistema simulate. Restano da verificare sul sistema integrato il passaggio a lettura e scrittura e la persistenza della configurazione scelta.
 
+## Quali risultati restano validi quando interviene la protezione?
+
+Sul Feroceon la prima sessione si ferma dopo l’arresto del servizio ordinario, prima della creazione dell’export temporaneo. Cambiano i processi al rientro. Il motivo preciso del veto resta indeterminato. Prima della seconda sessione la diagnostica è stata estesa per fase. Il ripristino è stato ricontrollato nel guest ARM926 anche interrompendo il canale.
+
+La **seconda sessione** raggiunge il riferimento a 64 KiB. Un solo PC monta in NFSv3 TCP l’unico export temporaneo, in RAM. Sia `rsize` sia `wsize` valgono 65.536 byte. I risultati seguenti descrivono quel trasferimento. La finestra è esclusa dai confronti fra profili.
+
+| Evidenza | Esito e limite |
+| --- | --- |
+| Lettura client | 32 MiB integri in 317,39 ms, **100,82 MiB/s**, 512 READ. Tra 32 consegne da 1 MiB il p50 dei 31 intervalli è 9,40 ms, il p95 11,35 ms, il massimo 16,39 ms. |
+| Scrittura e sincronizzazione | 1 MiB e 37 byte in 17 WRITE, una COMMIT e 16,74 ms in `fsync`. Riapertura, confronto dei byte ed estremo finale riusciti. La rilettura non genera READ del contenuto sul server. |
+| Controllo sul NAS | I 513 READ del server includono il marcatore di 65 byte. Il secondo controllo di protezione dopo il campione finale è raggiungibile solo dopo il confronto positivo del digest del file sul server e la verifica degli inode. La ricevuta del digest sarebbe stata scritta dopo quel controllo. Manca quindi il valore registrato, che nel replay resta nullo. |
+| Telemetria | Nessuna ritrasmissione RPC nei tratti utili. Il server conta 208 tick occupati, di cui 139 di sistema e 22 in softirq. Il periodo compreso tra i due campioni dura fra 2,57 e 2,71 s, con preparazione e verifiche. Non consente di isolare il costo CPU della lettura né della scrittura. |
+| Protezione | Veto `protection` prima della conferma finale. La traccia non distingue uno stato attivo da una pubblicazione in corso. Nessun passaggio al profilo successivo. |
+| Ripristino | Smontaggio client verificato nella seconda sessione. In entrambe, ritorno esplicito a 65.536 byte, due worker, export e policy originari verificati, area temporanea rimossa. |
+
+La prova documenta il percorso RPC e la sincronizzazione in RAM. Restano da verificare la durabilità sul volume, la lettura da disco tramite NFS e gli effetti combinati sui servizi. I dati del 7042 provengono da una misura locale indipendente.
+
+Il [manifesto NFS](evidence/opt-02-phy/v5/manifest.json) e le [impronte](evidence/opt-02-phy/v5/SHA256SUMS.txt) collegano le due sessioni ai [campioni anonimi](evidence/opt-02-phy/v5/samples.json). Salvare nella stessa directory anche il [riduttore client](evidence/opt-02-phy/v5/client.py.txt), il [riduttore server](evidence/opt-02-phy/v5/frames.py.txt), il [replay](evidence/opt-02-phy/v5/replay.py.txt) e i [risultati](evidence/opt-02-phy/v5/results.json). Usare i comandi in fondo alla pagina. La riduzione coincide con quella dei dati originali. I log privati servono a verificare il ramo di arresto e il rilascio del servizio.
+
 ## Quante operazioni arrivano al 7042?
 
 **Il passaggio da 128 a 256 KiB dimezza le letture e gli interrupt del 7042 nei due confronti fisici in ordine inverso.** A ogni passaggio il lettore apre di nuovo lo stesso file sintetico anonimo sul RAID1, verifica che tutte le pagine siano assenti dalla cache e controlla i 128 MiB fino all’ultimo byte. Varia solo l’anticipo del volume. I limiti dei membri restano invariati.

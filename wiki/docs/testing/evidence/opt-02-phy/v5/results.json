@@ -1,0 +1,458 @@
+[
+  {
+    "arm": 1,
+    "client_mount_released": true,
+    "client_mount_stage_ok": true,
+    "client_release_verified": true,
+    "client_same_mount": true,
+    "client_session_complete": true,
+    "client_stage_order_ok": true,
+    "profile_kib": 64,
+    "read": {
+      "client_integrity_record": true,
+      "client_sha_matches": true,
+      "geometry": {
+        "rsize": 65536,
+        "wsize": 65536
+      },
+      "mean_payload_bytes_per_rpc": 65536.0,
+      "opposite_payload": false,
+      "payload_accounted": true,
+      "rpc_for_full_dose": {
+        "at_least_minimum": true,
+        "minimum": 512,
+        "observed": 512
+      },
+      "stage_ok": true,
+      "timing": {
+        "MiB_s": 100.82204307615488,
+        "complete": true,
+        "delivered_bytes": 33554432,
+        "delivery_complete": true,
+        "delivery_ns": [
+          11271730,
+          21247486,
+          30385500,
+          39622165,
+          49024320,
+          58230074,
+          67471079,
+          76687153,
+          85886757,
+          95804914,
+          105029408,
+          114260392,
+          123584677,
+          133999535,
+          145058684,
+          154148568,
+          163659283,
+          174153361,
+          183037854,
+          193811103,
+          203956760,
+          220347763,
+          231701923,
+          241069308,
+          250767094,
+          260672960,
+          270096785,
+          279473970,
+          288654354,
+          298066689,
+          307114853,
+          317390910
+        ],
+        "first_delivery_ns": 11271730,
+        "gaps": {
+          "max_ns": 16391003,
+          "n": 31,
+          "p50_ns": 9402155,
+          "p95_ns": 11354160,
+          "p99_ns": 16391003
+        },
+        "inside_snapshots": true,
+        "process_cpu_ns_excl_fsync": 16236580,
+        "useful_elapsed_ns": 317390910
+      },
+      "transfer": {
+        "bytes": {
+          "direct_read": 0,
+          "direct_write": 0,
+          "normal_read": 33554432,
+          "normal_write": 0,
+          "read_pages": 8192,
+          "server_read": 33554432,
+          "server_write": 0,
+          "write_pages": 0
+        },
+        "envelope_ns": [
+          317441590,
+          318315622
+        ],
+        "rpc": {
+          "COMMIT": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "FSINFO": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "READ": {
+            "bytes_received": 33619968,
+            "bytes_sent": 63488,
+            "errors": 0,
+            "execute_ms": 1076,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 512,
+            "queue_ms": 4,
+            "response_ms": 1067,
+            "transmissions": 512
+          },
+          "WRITE": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          }
+        },
+        "rpc_clean": true,
+        "rpc_delta_matches": true
+      },
+      "verification": {
+        "bytes": {
+          "direct_read": 0,
+          "direct_write": 0,
+          "normal_read": 65,
+          "normal_write": 0,
+          "read_pages": 0,
+          "server_read": 0,
+          "server_write": 0,
+          "write_pages": 0
+        },
+        "envelope_ns": [
+          16031413,
+          16906045
+        ],
+        "rpc": {
+          "COMMIT": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "FSINFO": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "READ": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "WRITE": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          }
+        },
+        "rpc_clean": true,
+        "rpc_delta_matches": true
+      }
+    },
+    "schema": "opt02-client-v1",
+    "server": {
+      "NET_RX": 2037,
+      "NET_TX": 36,
+      "cpu": {
+        "busy_ms_MiB": 63.03023563388713,
+        "softirq_ms_MiB": 6.6666595381996006,
+        "system_ms_MiB": 42.12116708226111,
+        "ticks": {
+          "idle": 54,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 22,
+          "steal": 0,
+          "system": 139,
+          "user": 47
+        }
+      },
+      "envelope_ms": [
+        2570,
+        2710
+      ],
+      "frame_cs": [
+        [
+          6875789,
+          6875793
+        ],
+        [
+          6876050,
+          6876060
+        ]
+      ],
+      "frame_ids": [
+        "nfs-1-before",
+        "nfs-1-after"
+      ],
+      "mem_available_edges_kib": [
+        422432,
+        422016
+      ],
+      "nfs3": {
+        "COMMIT": 1,
+        "READ": 513,
+        "WRITE": 17
+      },
+      "nfs_io": {
+        "read_bytes": 33554497,
+        "write_bytes": 1048613
+      },
+      "omissions": {
+        "md0": "disk md0 missing or duplicate",
+        "rd0": "disk rd0 missing or duplicate",
+        "rd1": "disk rd1 missing or duplicate"
+      },
+      "sata-7042": {
+        "count": 0,
+        "per_MiB": 0.0
+      },
+      "sata-kirkwood": {
+        "count": 0,
+        "per_MiB": 0.0
+      },
+      "tcp": {
+        "InSegs": 2427,
+        "OutSegs": 23805,
+        "RetransSegs": 0
+      },
+      "useful_bytes": 34603045
+    },
+    "unparsed_lines": 0,
+    "write": {
+      "client_integrity_record": true,
+      "client_sha_matches": true,
+      "geometry": {
+        "rsize": 65536,
+        "wsize": 65536
+      },
+      "mean_payload_bytes_per_rpc": 61683.117647058825,
+      "opposite_payload": false,
+      "payload_accounted": true,
+      "rpc_for_full_dose": {
+        "at_least_minimum": true,
+        "minimum": 17,
+        "observed": 17
+      },
+      "server_sha_matches_client": null,
+      "server_sha_matches_expected": null,
+      "stage_ok": true,
+      "timing": {
+        "MiB_s": 59.19636582357483,
+        "complete": true,
+        "delivered_bytes": 1048613,
+        "delivery_complete": true,
+        "delivery_ns": [
+          139970,
+          148261
+        ],
+        "first_delivery_ns": 139970,
+        "fsync_completed": true,
+        "fsync_ns": 16742544,
+        "inside_snapshots": true,
+        "process_cpu_ns_excl_fsync": 151570,
+        "useful_elapsed_ns": 16893525
+      },
+      "transfer": {
+        "bytes": {
+          "direct_read": 0,
+          "direct_write": 0,
+          "normal_read": 0,
+          "normal_write": 1048613,
+          "read_pages": 0,
+          "server_read": 0,
+          "server_write": 1048613,
+          "write_pages": 2
+        },
+        "envelope_ns": [
+          16971795,
+          18071318
+        ],
+        "rpc": {
+          "COMMIT": {
+            "bytes_received": 128,
+            "bytes_sent": 124,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 1,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 1
+          },
+          "FSINFO": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "READ": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "WRITE": {
+            "bytes_received": 2312,
+            "bytes_sent": 1050860,
+            "errors": 0,
+            "execute_ms": 198,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 17,
+            "queue_ms": 39,
+            "response_ms": 158,
+            "transmissions": 17
+          }
+        },
+        "rpc_clean": true,
+        "rpc_delta_matches": true
+      },
+      "verification": {
+        "bytes": {
+          "direct_read": 0,
+          "direct_write": 0,
+          "normal_read": 1048678,
+          "normal_write": 0,
+          "read_pages": 0,
+          "server_read": 0,
+          "server_write": 0,
+          "write_pages": 0
+        },
+        "envelope_ns": [
+          1978596,
+          2897458
+        ],
+        "rpc": {
+          "COMMIT": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "FSINFO": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "READ": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "WRITE": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          }
+        },
+        "rpc_clean": true,
+        "rpc_delta_matches": true
+      }
+    }
+  }
+]

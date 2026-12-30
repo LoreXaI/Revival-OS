@@ -1,0 +1,64 @@
+{
+  "attachments": {
+    "client.py.txt": "bd6cd023b0ec7a0eeff7c349566b9263f6efebb5c96842903faab8327cde3c10",
+    "frames.py.txt": "70d999594dd7d28ccf470b21ec2fc55bdfac811036d49dde1c49b9675d1d5bfa",
+    "replay.py.txt": "f27c8a16a4baa566a1a885c4a496c85b67f6e2058bb6cd59b58903b83ac289de",
+    "results.json": "be333d39102a8d5b629177b032ef73fb91f87e4d7543255d790e79f63982ccc0",
+    "samples.json": "5a01eea514b7f5158f96d883d76e677329e48f2a08b2d71db1c5483ce38cee6a"
+  },
+  "campaign": "OPT-02-PHY",
+  "code": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+  "conditions": "H3, p1 f831bdda, NFSv3 TCP, due worker, export isolato in tmpfs, client Linux, negoziazione libera. 32 MiB in lettura, 1 MiB e 37 B in scrittura sincronizzata.",
+  "forecast": "a36f4eb3ae8f174231dce1d3c749a21c3896e816d80023c45e6d5defe9e2df4a",
+  "freeze": "6a8be70f5b7ff195786fa7aeb93973461c056065e8ef863845d3dc19ff5ce7c9",
+  "guest": {
+    "retry": "539dc4db3dbe513426ce85d2f38aa450609ef831b2393a7c418e3a8d46480683",
+    "retry2": "e80c2ede6997cee934827600d41d93658849c3d31656073db955155a78b0d917"
+  },
+  "limits": "Intervalli CPU del NAS inclusivi di montaggio e verifiche. La durata della scrittura include fsync. La rilettura client pu\u00f2 usare cache. Nessuna prova di persistenza su RAID. Per la verifica degli esiti di servizio e delle protezioni serve il deposito privato.",
+  "private": {
+    "opt02phy-nfs-01": {
+      "final": "FINAL_STOPPED",
+      "ordinary_binding_matches": true,
+      "retired": true,
+      "sha256": {
+        "nfs-stage-01/hook.sh": "74d68ebde77ebec86377cdb1e524fcc3143d8257b81c1b710cc945a28784aa59",
+        "nfs-stage-01/template.json": "71dbe862e2f205fd7fab2d1914616dba93d7771e193aa0b9fbd13936630470be",
+        "opt02phy-nfs-01/nas-events": "fa9e6ecc35c564e8df2b8b89b1accaaf3f4bb1a368b846389786dc41332365c7",
+        "opt02phy-nfs-01/nas-hooks.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "opt02phy-nfs-01/post.json": "21238f757361d70811885ebe2ca074bc2a779304a5a57dc45cedfb3b2a2947cd",
+        "opt02phy-nfs-01/verdict.json": "3e737e23158f48b794f8fe3f864d2a2a297956b25548ad18698952408888f3bb"
+      }
+    },
+    "opt02phy-nfs-02": {
+      "final": "FINAL_STOPPED",
+      "ordinary_binding_matches": true,
+      "retired": true,
+      "sha256": {
+        "nfs-stage-02/hook.sh": "d93f60b620b59fc129ffd0ff1440e5fbe22b161f3afc9f373f857a57c7afcca9",
+        "nfs-stage-02/template.json": "28d3347eb6471dee28661b9cf7bec3a55ff5ce15390e3434deceec3580ed30b8",
+        "opt02phy-nfs-02/arm-1/client.jsonl": "7e093f766e0d7bb594a5f5665933cbb953f5cf4439fd0698c9f522ebf996a6bd",
+        "opt02phy-nfs-02/arm-1/scope.json": "9f9060cadb8af20a6e8ef55c8f1251f724bc3d94627bd73ae470542baa8ed378",
+        "opt02phy-nfs-02/nas-events": "4df5a42aeed4dbe3dc0f4d5eab38d468895505cbb6ccd4eaf94f8947041473bc",
+        "opt02phy-nfs-02/nas-frame.1.after": "bdb56160b7af9eaa71120ffebcbca6e997dd6fc81f873005c3e837a8502ff7ec",
+        "opt02phy-nfs-02/nas-frame.1.before": "da6486020cd7a4d535362baadce431ba1384c65136e8861ff8267726f3c7613a",
+        "opt02phy-nfs-02/nas-hooks.log": "b5f6b3600b57c295cb9dbdcfbce198e657914c1e4ae87cce6f3978d7022379a6",
+        "opt02phy-nfs-02/post.json": "d2b707585c32ab101667279f87ec8ec75ad4dcf6aa66da38971ee4e0756802ae",
+        "opt02phy-nfs-02/verdict.json": "cc6f1488ce4e1f8cc55dcd3f5a3ba7b65ba61572e628eed6ec81cfd3f9b3b98d"
+      }
+    }
+  },
+  "reproduce": "sha256sum -c SHA256SUMS.txt && python3 -B replay.py.txt | cmp - results.json",
+  "scope": "01918ccd07f0ef5ef903b4eafdbbea27919e5a92c94c330ca6d952a92f5c6a16",
+  "sources": [
+    {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "buildroot/full-system/storage-protection/storage-protection.sh",
+      "sha256": "acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91"
+    }
+  ],
+  "topic": "opt-02-phy",
+  "transformation": "Alias locali coerenti per identificatori di mount e namespace. Solo righe numeriche bytes, READ, WRITE, COMMIT e FSINFO da mountstats. Omessi nomi, indirizzi, PID, inode e opzioni. Risultato identico alla riduzione privata. Frame NAS integrali.",
+  "units": "Tempi PC in ns, contatori RPC in operazioni e ms, velocit\u00e0 in MiB/s, uptime NAS in s, tick da 10 ms. I due clock restano separati.",
+  "version": "v5"
+}

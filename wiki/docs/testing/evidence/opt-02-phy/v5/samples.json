@@ -1,0 +1,882 @@
+[
+  {
+    "arm": 1,
+    "client": [
+      {
+        "budget_s": 15,
+        "event": "session_stage_start",
+        "stage": "mount",
+        "start_ns": 15017582113928
+      },
+      {
+        "end_ns": 15017597644099,
+        "event": "session_stage_end",
+        "interrupted": false,
+        "reaped": true,
+        "returncode": 0,
+        "stage": "mount",
+        "timeout": false
+      },
+      {
+        "budget_s": 35,
+        "event": "session_stage_start",
+        "stage": "read",
+        "start_ns": 15017597973740
+      },
+      {
+        "clock_ns": [
+          15017631218128,
+          15017631634129
+        ],
+        "counters": {
+          "raw": "bytes:\t0 0 0 0 0 0 0 0\nREAD: 0 0 0 0 0 0 0 0 0\nWRITE: 0 0 0 0 0 0 0 0 0\nFSINFO: 2 2 0 200 160 0 0 0 0\nCOMMIT: 0 0 0 0 0 0 0 0 0\n",
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "FSINFO": {
+              "bytes_received": 160,
+              "bytes_sent": 200,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 2,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 2
+            },
+            "READ": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        "event": "mount",
+        "geometry": {
+          "rsize": 65536,
+          "wsize": 65536
+        },
+        "mount": {
+          "alias": 1,
+          "id": 1
+        },
+        "mount_namespace": 1,
+        "profile_kib": 64
+      },
+      {
+        "clock_ns": [
+          15017646426748,
+          15017646826099
+        ],
+        "counters": {
+          "raw": "bytes:\t65 0 0 0 65 0 1 0\nREAD: 1 1 0 124 196 0 0 0 0\nWRITE: 0 0 0 0 0 0 0 0 0\nFSINFO: 2 2 0 200 160 0 0 0 0\nCOMMIT: 0 0 0 0 0 0 0 0 0\n",
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "FSINFO": {
+              "bytes_received": 160,
+              "bytes_sent": 200,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 2,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 2
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        "event": "before",
+        "geometry": {
+          "rsize": 65536,
+          "wsize": 65536
+        },
+        "mount": {
+          "alias": 1,
+          "id": 1
+        }
+      },
+      {
+        "event": "transfer",
+        "size": 33554432,
+        "timing": {
+          "delivery_ns": [
+            11271730,
+            21247486,
+            30385500,
+            39622165,
+            49024320,
+            58230074,
+            67471079,
+            76687153,
+            85886757,
+            95804914,
+            105029408,
+            114260392,
+            123584677,
+            133999535,
+            145058684,
+            154148568,
+            163659283,
+            174153361,
+            183037854,
+            193811103,
+            203956760,
+            220347763,
+            231701923,
+            241069308,
+            250767094,
+            260672960,
+            270096785,
+            279473970,
+            288654354,
+            298066689,
+            307114853,
+            317390910
+          ],
+          "process_cpu_ns": 16236580,
+          "start_ns": 15017646872229
+        }
+      },
+      {
+        "clock_ns": [
+          15017964267689,
+          15017964742370
+        ],
+        "counters": {
+          "raw": "bytes:\t33554497 0 0 0 33554497 0 8193 0\nREAD: 513 513 0 63612 33620164 4 1067 1076 0\nWRITE: 0 0 0 0 0 0 0 0 0\nFSINFO: 2 2 0 200 160 0 0 0 0\nCOMMIT: 0 0 0 0 0 0 0 0 0\n",
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "FSINFO": {
+              "bytes_received": 160,
+              "bytes_sent": 200,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 2,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 2
+            },
+            "READ": {
+              "bytes_received": 33620164,
+              "bytes_sent": 63612,
+              "errors": 0,
+              "execute_ms": 1076,
+              "major_timeouts": 0,
+              "operations": 513,
+              "queue_ms": 4,
+              "response_ms": 1067,
+              "transmissions": 513
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        "event": "after",
+        "geometry": {
+          "rsize": 65536,
+          "wsize": 65536
+        },
+        "mount": {
+          "alias": 1,
+          "id": 1
+        }
+      },
+      {
+        "clock_ns": [
+          15017980773783,
+          15017981173734
+        ],
+        "counters": {
+          "raw": "bytes:\t33554562 0 0 0 33554497 0 8193 0\nREAD: 513 513 0 63612 33620164 4 1067 1076 0\nWRITE: 0 0 0 0 0 0 0 0 0\nFSINFO: 2 2 0 200 160 0 0 0 0\nCOMMIT: 0 0 0 0 0 0 0 0 0\n",
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "FSINFO": {
+              "bytes_received": 160,
+              "bytes_sent": 200,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 2,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 2
+            },
+            "READ": {
+              "bytes_received": 33620164,
+              "bytes_sent": 63612,
+              "errors": 0,
+              "execute_ms": 1076,
+              "major_timeouts": 0,
+              "operations": 513,
+              "queue_ms": 4,
+              "response_ms": 1067,
+              "transmissions": 513
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        "event": "verification_edge",
+        "geometry": {
+          "rsize": 65536,
+          "wsize": 65536
+        },
+        "mount": {
+          "alias": 1,
+          "id": 1
+        }
+      },
+      {
+        "event": "integrity",
+        "sha256": "6d880d5736e4135a0a182dea479f6be26971e6d8a61f92c3d9fca1b9356651fc"
+      },
+      {
+        "event": "rpc_delta",
+        "interval": "transfer",
+        "operations": {
+          "COMMIT": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "FSINFO": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "READ": {
+            "bytes_received": 33619968,
+            "bytes_sent": 63488,
+            "errors": 0,
+            "execute_ms": 1076,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 512,
+            "queue_ms": 4,
+            "response_ms": 1067,
+            "transmissions": 512
+          },
+          "WRITE": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          }
+        }
+      },
+      {
+        "event": "rpc_delta",
+        "interval": "verification",
+        "operations": {
+          "COMMIT": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "FSINFO": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "READ": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "WRITE": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          }
+        }
+      },
+      {
+        "end_ns": 15018012153286,
+        "event": "session_stage_end",
+        "interrupted": false,
+        "reaped": true,
+        "returncode": 0,
+        "stage": "read",
+        "timeout": false
+      },
+      {
+        "budget_s": 25,
+        "event": "session_stage_start",
+        "stage": "write",
+        "start_ns": 15018012579627
+      },
+      {
+        "clock_ns": [
+          15018046012596,
+          15018046427617
+        ],
+        "counters": {
+          "raw": "bytes:\t33554562 0 0 0 33554497 0 8193 0\nREAD: 513 513 0 63612 33620164 4 1067 1076 0\nWRITE: 0 0 0 0 0 0 0 0 0\nFSINFO: 2 2 0 200 160 0 0 0 0\nCOMMIT: 0 0 0 0 0 0 0 0 0\n",
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "FSINFO": {
+              "bytes_received": 160,
+              "bytes_sent": 200,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 2,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 2
+            },
+            "READ": {
+              "bytes_received": 33620164,
+              "bytes_sent": 63612,
+              "errors": 0,
+              "execute_ms": 1076,
+              "major_timeouts": 0,
+              "operations": 513,
+              "queue_ms": 4,
+              "response_ms": 1067,
+              "transmissions": 513
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        "event": "mount",
+        "geometry": {
+          "rsize": 65536,
+          "wsize": 65536
+        },
+        "mount": {
+          "alias": 1,
+          "id": 1
+        },
+        "mount_namespace": 1,
+        "profile_kib": 64
+      },
+      {
+        "clock_ns": [
+          15018050168607,
+          15018050761729
+        ],
+        "counters": {
+          "raw": "bytes:\t33554627 0 0 0 33554497 0 8193 0\nREAD: 513 513 0 63612 33620164 4 1067 1076 0\nWRITE: 0 0 0 0 0 0 0 0 0\nFSINFO: 2 2 0 200 160 0 0 0 0\nCOMMIT: 0 0 0 0 0 0 0 0 0\n",
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "FSINFO": {
+              "bytes_received": 160,
+              "bytes_sent": 200,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 2,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 2
+            },
+            "READ": {
+              "bytes_received": 33620164,
+              "bytes_sent": 63612,
+              "errors": 0,
+              "execute_ms": 1076,
+              "major_timeouts": 0,
+              "operations": 513,
+              "queue_ms": 4,
+              "response_ms": 1067,
+              "transmissions": 513
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        "event": "before",
+        "geometry": {
+          "rsize": 65536,
+          "wsize": 65536
+        },
+        "mount": {
+          "alias": 1,
+          "id": 1
+        }
+      },
+      {
+        "event": "transfer",
+        "size": 1048613,
+        "timing": {
+          "delivery_ns": [
+            139970,
+            148261
+          ],
+          "fsync_completed": true,
+          "fsync_ns": [
+            15018050990130,
+            15018067732674
+          ],
+          "process_cpu_ns": 151570,
+          "start_ns": 15018050839149
+        }
+      },
+      {
+        "clock_ns": [
+          15018067733524,
+          15018068239925
+        ],
+        "counters": {
+          "raw": "bytes:\t33554627 1048613 0 0 33554497 1048613 8193 2\nREAD: 513 513 0 63612 33620164 4 1067 1076 0\nWRITE: 17 17 0 1050860 2312 39 158 198 0\nFSINFO: 2 2 0 200 160 0 0 0 0\nCOMMIT: 1 1 0 124 128 0 0 0 0\n",
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "FSINFO": {
+              "bytes_received": 160,
+              "bytes_sent": 200,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 2,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 2
+            },
+            "READ": {
+              "bytes_received": 33620164,
+              "bytes_sent": 63612,
+              "errors": 0,
+              "execute_ms": 1076,
+              "major_timeouts": 0,
+              "operations": 513,
+              "queue_ms": 4,
+              "response_ms": 1067,
+              "transmissions": 513
+            },
+            "WRITE": {
+              "bytes_received": 2312,
+              "bytes_sent": 1050860,
+              "errors": 0,
+              "execute_ms": 198,
+              "major_timeouts": 0,
+              "operations": 17,
+              "queue_ms": 39,
+              "response_ms": 158,
+              "transmissions": 17
+            }
+          }
+        },
+        "event": "after",
+        "geometry": {
+          "rsize": 65536,
+          "wsize": 65536
+        },
+        "mount": {
+          "alias": 1,
+          "id": 1
+        }
+      },
+      {
+        "clock_ns": [
+          15018070218521,
+          15018070630982
+        ],
+        "counters": {
+          "raw": "bytes:\t34603305 1048613 0 0 33554497 1048613 8193 2\nREAD: 513 513 0 63612 33620164 4 1067 1076 0\nWRITE: 17 17 0 1050860 2312 39 158 198 0\nFSINFO: 2 2 0 200 160 0 0 0 0\nCOMMIT: 1 1 0 124 128 0 0 0 0\n",
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "FSINFO": {
+              "bytes_received": 160,
+              "bytes_sent": 200,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 2,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 2
+            },
+            "READ": {
+              "bytes_received": 33620164,
+              "bytes_sent": 63612,
+              "errors": 0,
+              "execute_ms": 1076,
+              "major_timeouts": 0,
+              "operations": 513,
+              "queue_ms": 4,
+              "response_ms": 1067,
+              "transmissions": 513
+            },
+            "WRITE": {
+              "bytes_received": 2312,
+              "bytes_sent": 1050860,
+              "errors": 0,
+              "execute_ms": 198,
+              "major_timeouts": 0,
+              "operations": 17,
+              "queue_ms": 39,
+              "response_ms": 158,
+              "transmissions": 17
+            }
+          }
+        },
+        "event": "verification_edge",
+        "geometry": {
+          "rsize": 65536,
+          "wsize": 65536
+        },
+        "mount": {
+          "alias": 1,
+          "id": 1
+        }
+      },
+      {
+        "event": "integrity",
+        "sha256": "19713e1d618c8cb4fe196084e2d79dfcb4bac002dbc4017e699f6f3612b3b9c3"
+      },
+      {
+        "event": "rpc_delta",
+        "interval": "transfer",
+        "operations": {
+          "COMMIT": {
+            "bytes_received": 128,
+            "bytes_sent": 124,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 1,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 1
+          },
+          "FSINFO": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "READ": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "WRITE": {
+            "bytes_received": 2312,
+            "bytes_sent": 1050860,
+            "errors": 0,
+            "execute_ms": 198,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 17,
+            "queue_ms": 39,
+            "response_ms": 158,
+            "transmissions": 17
+          }
+        }
+      },
+      {
+        "event": "rpc_delta",
+        "interval": "verification",
+        "operations": {
+          "COMMIT": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "FSINFO": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "READ": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          },
+          "WRITE": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "errors": 0,
+            "execute_ms": 0,
+            "extra_transmissions": 0,
+            "major_timeouts": 0,
+            "operations": 0,
+            "queue_ms": 0,
+            "response_ms": 0,
+            "transmissions": 0
+          }
+        }
+      },
+      {
+        "end_ns": 15018076276507,
+        "event": "session_stage_end",
+        "interrupted": false,
+        "reaped": true,
+        "returncode": 0,
+        "stage": "write",
+        "timeout": false
+      },
+      {
+        "budget_s": 15,
+        "event": "session_stage_start",
+        "stage": "umount",
+        "start_ns": 15018076520347
+      },
+      {
+        "end_ns": 15018108021321,
+        "event": "session_stage_end",
+        "interrupted": false,
+        "reaped": true,
+        "returncode": 0,
+        "stage": "umount",
+        "timeout": false
+      },
+      {
+        "event": "session_mount_released",
+        "final_mount_id": 1
+      },
+      {
+        "arm": 1,
+        "event": "session_complete"
+      }
+    ],
+    "frames": [
+      "frame-begin nfs-1-before 68757.89\ncpu 271010 0 488490 6082728 22487 0 11074 0 0 0\nio 3773128870 0\nproc3 22 9 191 0 170 160 0 57673 0 0 0 0 0 0 0 0 0 0 65 25 6 3 0\nirq sata-7042 208967\nirq sata-kirkwood 0\nsoftirq NET_TX 11871\nsoftirq NET_RX 2006854\nmem_available_kib 422432\ntcp_names RtoAlgorithm RtoMin RtoMax MaxConn ActiveOpens PassiveOpens AttemptFails EstabResets CurrEstab InSegs OutSegs RetransSegs InErrs OutRsts InCsumErrors\ntcp_values 1 200 120000 -1 169 3519 149 855 1 970661 8191822 584 0 1774 0\nframe-end nfs-1-before 68757.93\n",
+      "frame-begin nfs-1-after 68760.50\ncpu 271057 0 488629 6082782 22487 0 11096 0 0 0\nio 3806683367 1048613\nproc3 22 11 199 0 173 164 0 58186 17 0 0 0 0 0 0 0 0 0 65 26 8 4 1\nirq sata-7042 208967\nirq sata-kirkwood 0\nsoftirq NET_TX 11907\nsoftirq NET_RX 2008891\nmem_available_kib 422016\ntcp_names RtoAlgorithm RtoMin RtoMax MaxConn ActiveOpens PassiveOpens AttemptFails EstabResets CurrEstab InSegs OutSegs RetransSegs InErrs OutRsts InCsumErrors\ntcp_values 1 200 120000 -1 169 3528 149 855 1 973088 8215627 584 0 1774 0\nframe-end nfs-1-after 68760.60\n"
+    ],
+    "read_sha256": "6d880d5736e4135a0a182dea479f6be26971e6d8a61f92c3d9fca1b9356651fc",
+    "run": "02",
+    "server_sha256": null,
+    "write_sha256": "19713e1d618c8cb4fe196084e2d79dfcb4bac002dbc4017e699f6f3612b3b9c3"
+  }
+]
