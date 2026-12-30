@@ -1,5 +1,7 @@
 # Diagnostica preventiva ed energia
 
+**Proposta per la 1.91** · [Come riconoscere una copia RAID1 incompleta dopo il recupero](../testing/raid1-bbl-01.md).
+
 Revival combina i campioni SMART di ogni disco con i segnali del kernel, lo stato degli array MD, la disponibilità dei volumi e la policy dei servizi. Il risultato è un avviso motivato e, quando previsto, una protezione proporzionata alla disponibilità delle copie.
 
 | Livello | Informazioni usate |

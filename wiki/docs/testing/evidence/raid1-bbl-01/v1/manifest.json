@@ -1,0 +1,23 @@
+{
+  "attachments": {
+    "cost.json": "f6d477903d31e8ed8e0444d83a18b1c9d4e4300f06b840ca7ad1486e361642b4",
+    "g13.json": "a27557a027faad808a68f29050d02737bf9f829cdb09170243d551f26a9745e3",
+    "legacy.json": "b0c89e6d68c8ad776942ba4d1bbecb9122753a7461b59c03b7b16c4614ed39e1",
+    "matrix.json": "eb8e96d0ffa082eadaff823332ddd94fa22b439d93cbdd9c12ff1b7768ae95ab",
+    "summary.json": "c8df89b25d048c15637065882324cbd57f1eeadd7c2defde85827d1606092658"
+  },
+  "code": "2c56d2efe5dfcafc84205dba12a135d0cacc9b98",
+  "reproduce": [
+    "python3 -B tools/raid1-bbl-01/review.py wiki/docs/testing/evidence/raid1-bbl-01/v1",
+    "Private ARM926 console hashes in matrix and g13, synthetic media only. See tools/raid1-bbl-01/README.md."
+  ],
+  "sources": [
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "candidate/1.91 127db6200041302ff8bc3a12eeb0a83ef014631d",
+    "experimental/kirkwood-sim 258e5d8422b94901dc077da18a8e95a4d0bef497, DIAG-V3 v2 residual.json 096af4e6331a1d0760281631707cd4c2a5eeb13778ee20e2bfee2746cfe5b8fe, health.json b30f05261ffc9933d7ca0bd4e781fe69a8d319cc8829ee63e96c60083ff14719",
+    "runtime 22f1a8a45f75c8c67f90e0bc16c6ea6527cdbd5a",
+    "RAID1-READ-PHY A+B legacy, physical.json, private reduction classify.py 97bdcb4ce26d85c15f01a7f4f39bc6f54756c905330988517026d85af273dd76"
+  ],
+  "topic": "raid1-bbl-01",
+  "version": "v1"
+}

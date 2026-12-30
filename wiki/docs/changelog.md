@@ -2,6 +2,8 @@
 
 **Candidata sperimentale · 30 dicembre 2026 · TS-419P+.** La [stabile 1.90](testing/v1.90.md) è il riferimento. La [composizione N256](testing/opt-02-phy.md) con LDMIA-U, CTR e MC-14 è la base del [profilo con LCD a eventi e supervisore nativo](testing/opt-03.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
 
+**Proposta in revisione** · [RAID1-BBL-01](testing/raid1-bbl-01.md) distingue la sincronizzazione dai settori difettosi residui su RAID1 a due dischi e vincola protezioni, manutenzione e chiusura del ricambio alla verifica delle copie.
+
 [Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...db7732f14d93c5af056107148564c28b5e3ce757) · [Inventario dei file modificati](testing/evidence/opt-02-phy/v6/changes.tsv) · [Verifiche e limiti](testing/index.md)
 
 Il confronto tra `v1.90` e `db7732f` comprende 606 file aggiunti, 181 modificati, 4 rimossi e 1 rinominato. L’inventario include anche prove e documentazione.
