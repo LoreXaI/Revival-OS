@@ -141,6 +141,11 @@ def exercise(command,out,baseline):
     assert js("return document.querySelector('#storage-hardware-alert').hidden")
     assert js("return document.querySelector('#storage-summary-raid').textContent")=='Regolare'
     screenshot('clear')
+    for state, expected in (('absent', 'Array assente'), ('unmanaged', 'Array non gestito')):
+        raid.update(state=state, bbl=None)
+        refresh()
+        assert js("return document.querySelector('#storage-summary-raid').textContent") == expected
+    raid.update(state='healthy')
     del raid['bbl'],protection['arrays'][0]['bbl']
     refresh()
     assert js("""return !document.querySelector('[aria-label="Segnalazioni RAID1"]')""")

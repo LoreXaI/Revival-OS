@@ -645,6 +645,8 @@ function bblStatus(record) {
 }
 
 function bblWarning(array) {
+  // The shell emits null when no managed two-way mirror was identified.
+  if (array?.bbl === null && ["absent", "unmanaged"].includes(array.state)) return "";
   const members = Array.isArray(array?.members) ? array.members.map(member => bblStatus(member?.bbl)) : [];
   const states = [bblStatus(array?.bbl), ...members];
   if (states.includes("overlap")) return "Settori a rischio su entrambe le copie";
