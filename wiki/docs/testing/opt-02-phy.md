@@ -34,6 +34,27 @@ Per ciascuna proposta sono passati 61 casi su tre interpreti, compresa BusyBox A
 
 Nel primo confronto ARM926 i processi lettore e scrittore si sovrappongono in tutte le dodici coppie. Durante ciascuna lettura i contatori del server riportano **zero WRITE e zero COMMIT**. Con richieste applicative da 64 KiB e readahead di 256 KiB sia N256 sia N512 usano 64 READ per 8 MiB. Il p95 del lettore sale da 5,41 a 7,00 ms e da 6,38 a 8,07 ms nei due ordini. Non si può attribuire questo aumento a WRITE simultanee sul server. L'ultimo tratto di scrittura in memoria termina fra 99 e 175 ms dopo l'ultima lettura.
 
+Con `fsync` ogni MiB si osservano WRITE e COMMIT durante la lettura in tutte le 14 coppie. Con readahead di 128 KiB il passaggio da N256 a N512 riduce la durata della coppia di 6,88 e 8,67 ms e il p95 del lettore da 8,79 a 6,42 ms e da 10,42 a 9,15 ms. Il lettore termina però più tardi. Con readahead di 256 KiB la durata cambia di −13,06 e +17,11 ms. Il risultato dipende dal carico e dall’ordine. Le CPU del client e del server condividono il core emulato.
+
+## Cosa cambia per HTTP e streaming?
+
+Con pipe da 64 KiB, due GET da 264 MiB per variante in ordini opposti danno queste medie sul RAID1 sintetico. Le quantità lette restano uguali per ogni percorso.
+
+| Percorso ARM926 | Letture membri a 128 → 256 KiB | IRQ SCSI virtuali | p95 del secondo lettore a due Range, ms per 128 KiB |
+| --- | ---: | ---: | ---: |
+| Lighttpd 1.4.81 della candidata | 2.118,5 → 1.075 | 2.135,5 → 1.088,5 | 6,77 / 8,47 → 8,86 / 11,14 |
+| Invio di ReadyMedia 1.3.3 estratto dal servizio | 2.114 → 1.074 | 2.129,5 → 1.083 | 11,43 / 10,30 → 8,34 / 9,31 |
+
+La colonna delle latenze riguarda una prova separata con due richieste Range da 32 MiB. Il percorso media esclude scanner, catalogo e negoziazione DLNA. Con interruzione dopo 64 KiB verificati, il percorso media registra 2.048 / 768 settori a 128 KiB e 4.864 / 4.864 a 256 KiB. Il contatore a 100 ms dalla chiusura non dimostra lo svuotamento della coda. La pipe maggiore cambia anche il segno di questa differenza. Per i risultati a pipe da 256 KiB, il disallineamento degli header e il costo di `sendfile`, vedere le [controprove del simulatore](https://github.com/LoreXaI/Revival-OS/blob/7f28d58faefa5c9be93c1d14d5ce8d599387732b/wiki/docs/testing/opt02phy.md).
+
+## Come rientra il banco in caso di interruzione?
+
+Nel guest ARM926 il limite NFS iniziale è stato fissato a 65.536 byte. Con demoni reali e adattamenti per loopback, policy e protezioni simulate, il servizio originario è tornato in esecuzione dopo il ciclo completo, dopo un'interruzione durante l’arresto e dopo la chiusura del canale a 256 KiB. I sei passaggi usano blocchi numerati e verificano la scrittura di 1 MiB e 37 byte. Una prima esecuzione è esclusa perché il client di prova non inviava il segnale di presenza durante l’attesa.
+
+Sul volume sintetico il ritorno a 128 KiB è riuscito dopo tre interruzioni con segnale e dopo la chiusura del canale a 256 KiB in quattro revisioni della prova. Il lettore tardivo è stato respinto. Questi test usano canali locali e verificano la logica di ripristino. Il trasporto, le identità fisiche e gli IRQ del 7042 richiedono riscontri sul NAS.
+
+Il [manifesto delle controprove](evidence/opt-02-phy/v2/manifest.json) distingue anche i tentativi esclusi. Le [impronte](evidence/opt-02-phy/v2/SHA256SUMS.txt) coprono [campioni](evidence/opt-02-phy/v2/samples.json), [riduttore](evidence/opt-02-phy/v2/replay.py.txt) e [risultati](evidence/opt-02-phy/v2/results.json). Usare gli stessi comandi della prima serie in ciascuna cartella.
+
 ## Come ripetere la riduzione?
 
 Nella cartella del [manifesto](evidence/opt-02-phy/v1/manifest.json) verificare le [impronte](evidence/opt-02-phy/v1/SHA256SUMS.txt) ed eseguire il [riduttore](evidence/opt-02-phy/v1/replay.py.txt) sui [campioni](evidence/opt-02-phy/v1/samples.json). Confrontare l'uscita con i [risultati](evidence/opt-02-phy/v1/results.json). Il replay è locale e non avvia servizi. La riproduzione delle immagini richiede l'archivio privato.

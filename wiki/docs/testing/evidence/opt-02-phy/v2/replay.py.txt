@@ -1,0 +1,95 @@
+"""OPT-02-PHY. Verify synthetic ARM926 progress and reduce paired observations."""
+import json
+from pathlib import Path
+from statistics import mean
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def run(data):
+    for case, events in data["guest"].items():
+        require(events[-2:] == ["VERIFIED LDMIA-U services raid1 2 1.0", "FINISH rc=0"], case)
+    nfs = ["SYN-PASS prepare 0 64"]
+    for i, size in enumerate([64, 256, 512, 512, 256, 64], 1):
+        for state in ("start", "readback", "finish"):
+            nfs.append(f"SYN-PASS {state} {i} {size}")
+    require(data["guest"]["ram"][:-2] == nfs + ["RESTORED 65536"], "RAM")
+    stops = data["guest"]["signal"][:-2]
+    for fault, apply_rc, return_rc in [
+            ("normal", 0, 0), ("before", 137, 0), ("after", 137, 0), ("undo", 0, 137)]:
+        end = stops.index("RA-CLOSED " + fault)
+        series, stops = stops[:end], stops[end+1:]
+        expected = [f"RA-TRIAL {fault} {apply_rc}", f"RA-UNDO {fault} {return_rc}"]
+        require([x for x in series if x.startswith(("RA-TRIAL", "RA-UNDO"))] == expected, fault)
+        require(series[-1] == "RA-RETURNED 128", fault)
+        sets = [x.split("read_ahead_kib=")[1] for x in series if x.startswith("ra-v1 ")]
+        require(sets == ([] if fault == "before" else ["256 changed=1", "128 changed=1"]), fault)
+    require(not stops, "trailing events")
+    for test in ("eof_after_read", "eof_after_send", "eof_control", "eof_bound"):
+        events = data["guest"][test][:-2]
+        for mode, count in (("normal", 6), ("break", 4)):
+            expected = ["ARMED 0 128", "GO 0 0"]
+            for i, size in enumerate([128, 128, 128, 256, 256, 128][:count], 1):
+                expected.append(f"READBACK {i} {size}")
+                if count == 4 and i == count:
+                    expected.append("EOF 0 0")
+                else:
+                    expected.append(f"DRAINED {i} {size}")
+            expected += ["RESTORED 0 128", "FINAL_OK 0 0" if count == 6 else "FINAL_STOPPED 0 0"]
+            require([x for x in events if x.startswith(mode+" ")] ==
+                    [mode+" "+s for s in expected], test)
+            for marker in ["LATE-DENIED", "PASS-INTEGRATED"]:
+                require(events.count(marker+" "+mode) == 1, marker)
+    cycle = data["guest"]["cycle"][:-2]
+    for mode in ("interrupted", "early", "normal"):
+        seq = ["ARMED 0 64", "GO 0 0"]
+        if mode == "interrupted":
+            seq.append("TAKEOVER 0 0")
+        else:
+            for i, size in enumerate([64, 256, 512, 512, 256, 64], 1):
+                seq.append(f"READBACK {i} {size}")
+                if mode == "early" and i == 2:
+                    seq.append("EOF 0 0")
+                    break
+                seq.append(f"DRAINED {i} {size}")
+        seq.extend(["RESTORED 0 64", "FINAL_OK 0 0" if mode == "normal" else "FINAL_STOPPED 0 0"])
+        require([x for x in cycle if x.startswith(mode+" ")] == [mode+" "+s for s in seq], mode)
+        require(cycle.count("PASS-CYCLE "+mode) == 1, mode)
+    pairs = {}
+    for direction, rows in data["sync"].items():
+        require(len(rows) == 7, direction)
+        require(all(r["strict"]["rpc_WRITE"] > 0 and r["strict"]["rpc_COMMIT"] > 0
+                    for r in rows), "overlap")
+        index = {r["profile"]:r for r in rows}
+        for suffix, ra in (("", 128), ("ra", 256)):
+            x, y = [index[str(n)+suffix] for n in (256, 512)]
+            for row, cap in ((x, 256), (y, 512)):
+                require(row["server_KiB"] == cap and row["ra_KiB"] == ra, "profile")
+            pairs[f"{direction}_{ra}"] = dict(
+                pair_ms_delta=round(y["pair_ms"]-x["pair_ms"], 3),
+                ticks_delta=y["pair_cpu_ticks_union_edges"]-x["pair_cpu_ticks_union_edges"],
+                reader_p95_ms=[i["reader_p50_90_95_99_max_ms_by_KiB"]["64"][2] for i in [x, y]])
+    http = {}
+    for service, profiles in data["http"].items():
+        x,y = profiles["A"], profiles["C"]
+        for label, rows in profiles.items():
+            require(len(rows)==2 and len({r["run"] for r in rows})==2, label)
+            require(all(r["sectors"] == x[0]["sectors"] for r in rows), label)
+        def avg(key):
+            return [mean(r[key] for r in z) for z in [x, y]]
+        reads = avg("reads")
+        http[service] = dict(member_reads=reads,
+            reduction_pct=round(100*(1-reads[1]/reads[0]), 2), sectors=x[0]["sectors"],
+            irq67=avg("irq67"), abort_sectors=[[r["abort"] for r in z] for z in [x,y]],
+            second_p95_ms=[[r["second_p95"] for r in z] for z in [x,y]],
+            reads_P256_RA256=mean(r["reads"] for r in profiles["D"]))
+    return dict(guest="ARM926 only", ram_arms=6, return_after_signal=3,
+                ra_after_eof=4, nfs_cycles=3, overlap_N512_minus_N256=pairs, http=http)
+
+
+if __name__ == "__main__":
+    raw = json.loads(Path(__file__).with_name("samples.json").read_bytes())
+    print(json.dumps(run(raw), indent=2, sort_keys=True))

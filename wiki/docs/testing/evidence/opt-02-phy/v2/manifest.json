@@ -1,0 +1,283 @@
+{
+  "attachments": {
+    "replay.py.txt": "ca94d37e3de9cf84aed3e1ebda231d3756358aab379d9cac4ac126b9c32876dd",
+    "results.json": "1dd8c7d7483e8e791ca408b527e574a3b4d725f195eb49293de82e65d4856bb4",
+    "samples.json": "fc7746031d4b5799c33b1ba833e079e70d0c8ec78eb30550b07e1152ff6d7726"
+  },
+  "campaign": "OPT-02-PHY",
+  "code": "87030aa60f4a80351b5c9065f768a0fdead224e8",
+  "conditions": "ARM926 VersatilePB, Linux 6.12.119 LDMIA-U, due membri RAID1 metadata 1.0, NFSv3 TCP in loopback. Guest separati per la custodia, il servizio NFS e i confronti del simulatore.",
+  "excluded": {
+    "nfs-ram/cycle/test1": {
+      "reason": "Scaduto il segnale di presenza del client di prova nella prima attesa. Introdotto invio ogni due secondi.",
+      "sha256": "999a3611c64a551f42d79459e4392e963d2d207bdc39064dd21503bf6e27e5c2"
+    },
+    "nfs-ram/srv/test1": {
+      "reason": "Rientro richiesto sullo zero precedente alla prima inizializzazione del guest. I sei bracci sono esclusi.",
+      "sha256": "9ddd171aee9d4dd08bd545e946a4ec56edd2bbc787d39f046a26ae3dee452697"
+    },
+    "nfs-ram/srv/test2": {
+      "reason": "Identit\u00e0 del mount non confermata. La variabile path mancava nel confronto awk. Arresto durante la preparazione.",
+      "sha256": "905da70a1b4ab0ec1cb947be98578230fbac22f8a35c74bebe2fdd16edbd2b9d"
+    },
+    "ra/integrated/test1": {
+      "reason": "La variabile di prova mode oscurava il nome del profilo esterno nel verbale conclusivo.",
+      "sha256": "035a3d778abb653fec064f9e591f7cad59eef677d32c1c4c7688d85fb5d3fc88"
+    },
+    "ra/integrated/test2": {
+      "reason": "Come test1. Rifiuto del lettore tardivo verificato, voce di profilo esterna incoerente.",
+      "sha256": "c3568d3296c0f73c8ecc94ebc81bcb0fb94e959bb2f5fdec2e457e6a4c43e36a"
+    }
+  },
+  "limits": "Nessuna misura sul NAS. Topologia virtuale e controlli locali di fixture. RAM prova il servizio temporaneo. Cycle include i demoni e il launcher con adattamenti per loopback, policy, protezioni e identificazione hardware sintetiche. Rientro RA su canali locali con percorsi PCI e salute simulati. I quattro casi EOF usano revisioni distinte.",
+  "private": {
+    "nfs-ram/cycle/test2": {
+      "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "guest.sh": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "hook.src": "0bde120fa013aae974aed9166106948fb2fc7158426c52b775569938d9641611",
+        "keeper-v2.arm": "ba00d69631a96709f30eb051592e6fceebd15fb8f27c27b5cbc12c8d71e8f13e",
+        "launcher": "2378ed9600182d9b98adc84e3e088e74a6cce93f793da5146012649be5523fa8",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.lab": "befcaf34f6d21a195e46087fe17df47fbc286a4b029d8de970288507a40e499e",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "restarter": "ba04b4d445eca4feef66ebcd98f765e6cfd1f185115acb7cccdf92a18d2f7c5c",
+        "seed": "bad695ad65269860995fb00b77d1e98629e8d238858083b1a97d51bc0efc2bb7",
+        "service-recovery.sh": "39efbaa45cd515b0faa843a67476596dada946509a2945986e64d1f5bf3c552c",
+        "services.sh": "348dc65322982b8d0e7a606daaae49f42fed3d3a96fca29a49123c8110b5323e",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "sha256": {
+        "console": "0a41fa68c32dac7d3b1206ee5a12206769744e4209a75ca7bc87d67507eb60a4",
+        "start.json": "f633fc316203c865d50a70471f7b995d45bbf6a934400dacd92020057ccb28e6"
+      }
+    },
+    "nfs-ram/srv/test5": {
+      "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "guest.sh": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "hook.src": "ee8585708ed4f7f723c7d108b31f09921df06c339936f3139273b594db380535",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.lab": "befcaf34f6d21a195e46087fe17df47fbc286a4b029d8de970288507a40e499e",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "seed": "bad695ad65269860995fb00b77d1e98629e8d238858083b1a97d51bc0efc2bb7",
+        "services.sh": "ec76ef5323f13cef1e7da3f5f83260711e296f8d6edc42ce79e8bcc102bb0491",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "sha256": {
+        "console": "0a249bae0dfe66fbdc69be223a4bb3f1579b5f5191af56a8264a9508f4e6f9b6",
+        "start.json": "bbe9cc52245612f3d6a9a5ef1285cc1380f04be4582cb69158b88518759ff3a5"
+      }
+    },
+    "ra/integrated/test3": {
+      "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+      "kit": {
+        "anon-keeper": "9bb325f50fc402c66e5fabbaddbcd954a03485d06fc01fd03ce0ed4ea2f46ae9",
+        "anon-reader": "b77e66ab883ab29cdcb9a3e8f98f6899a71e019e8beaf6658340dd5f3975cff0",
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "controller.sh": "0afd66621e4306f31b1f07521e2c827a151c97f3778550dd862f2b4114d104d4",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "frames.sh": "13727f043cb83f19d4bce813dc0cc270f93222f1c54e60abb53bff56516a05e9",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "guest.sh": "7c6dc8c6ef3533c7cd3554b3e7e12e1413a2979408f65cdd0235e6e50c30b8bb",
+        "keeper.arm": "cc795e6d80f27c83dbba6d74d5e87dcb3105fe7f4573ee3e59288149b96dfd10",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "ra": "31def3b8188f28177a5fee3bc33b45244fba077c581e5753cd97fc31b576e6f1",
+        "ra-hook-body.sh": "1bbd0ab193d70efdbb0681e7c428f4dc56c518afd5080438c729f31dcd49f60c",
+        "ra-keeper-exec": "d9a0872f414a7c27b2f5c62fba69c65f8dc6f73c0349327c06ffa09e4830a3d2",
+        "ra-native.sh": "384d0e2b171fc0a55e84bc56c8bcafc628526e4fb31528d140ff40ca6ea8b1b7",
+        "ra-reader-entry.sh": "3a781ddd44bedaa0b49d6b8c8130ae91ebc2b6c48d27313293d9f5e0737fd0d3",
+        "ra-transaction.sh": "52421aa70b4128c3b3e4f5890fe0c023d6297bcd23c6d1a222d971b6db9bed59",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "771a2bda6f0a07fe67a8af1f548f670de132aa7051fdb4c9eb46403e0e60d33a",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "sha256": {
+        "console": "0884062600a27f27115a2f06bc70e062019498f244b59ff557cb2f62c5ead4e8",
+        "start.json": "4a98019c9685a776e30925fe11cb4cd9445b15565f903a8f60a2059bdd81d4fb"
+      }
+    },
+    "ra/integrated/test4": {
+      "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+      "kit": {
+        "anon-keeper": "69857e53ee564cdecf176c00e9a5564e4377a936c54738888d6d8def1edf76bc",
+        "anon-reader": "b77e66ab883ab29cdcb9a3e8f98f6899a71e019e8beaf6658340dd5f3975cff0",
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "controller.sh": "0afd66621e4306f31b1f07521e2c827a151c97f3778550dd862f2b4114d104d4",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "frames.sh": "13727f043cb83f19d4bce813dc0cc270f93222f1c54e60abb53bff56516a05e9",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "guest.sh": "7c6dc8c6ef3533c7cd3554b3e7e12e1413a2979408f65cdd0235e6e50c30b8bb",
+        "keeper.arm": "cc795e6d80f27c83dbba6d74d5e87dcb3105fe7f4573ee3e59288149b96dfd10",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "ra": "31def3b8188f28177a5fee3bc33b45244fba077c581e5753cd97fc31b576e6f1",
+        "ra-hook-body.sh": "1bbd0ab193d70efdbb0681e7c428f4dc56c518afd5080438c729f31dcd49f60c",
+        "ra-keeper-exec": "a2f566e7adab147ddd14301418cf0810d4f6f9a336573c342f0f330659e6034b",
+        "ra-native.sh": "384d0e2b171fc0a55e84bc56c8bcafc628526e4fb31528d140ff40ca6ea8b1b7",
+        "ra-reader-entry.sh": "3a781ddd44bedaa0b49d6b8c8130ae91ebc2b6c48d27313293d9f5e0737fd0d3",
+        "ra-transaction.sh": "52421aa70b4128c3b3e4f5890fe0c023d6297bcd23c6d1a222d971b6db9bed59",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "af736a21bf9befcb731f64e34b5adbe8ca7c00e9f677b134e194e01386018d59",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "sha256": {
+        "console": "0884062600a27f27115a2f06bc70e062019498f244b59ff557cb2f62c5ead4e8",
+        "start.json": "4359691c8f08129a0446c5dd01a0e2c76a7f4db0436af775935f986cfbab6304"
+      }
+    },
+    "ra/integrated/test5": {
+      "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+      "kit": {
+        "anon-keeper": "71c1bf81d0125ee832a6f8ae2748e192e66dbf93f71808baa94f3c8d29ed26da",
+        "anon-reader": "b77e66ab883ab29cdcb9a3e8f98f6899a71e019e8beaf6658340dd5f3975cff0",
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "controller.sh": "0afd66621e4306f31b1f07521e2c827a151c97f3778550dd862f2b4114d104d4",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "frames.sh": "13727f043cb83f19d4bce813dc0cc270f93222f1c54e60abb53bff56516a05e9",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "guest.sh": "7c6dc8c6ef3533c7cd3554b3e7e12e1413a2979408f65cdd0235e6e50c30b8bb",
+        "keeper.arm": "ba00d69631a96709f30eb051592e6fceebd15fb8f27c27b5cbc12c8d71e8f13e",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "ra": "31def3b8188f28177a5fee3bc33b45244fba077c581e5753cd97fc31b576e6f1",
+        "ra-hook-body.sh": "1bbd0ab193d70efdbb0681e7c428f4dc56c518afd5080438c729f31dcd49f60c",
+        "ra-keeper-exec": "21c66a6a2e828b48c16ea4cf81762046b714ad65b1b18794e805d5a8d49703b2",
+        "ra-native.sh": "384d0e2b171fc0a55e84bc56c8bcafc628526e4fb31528d140ff40ca6ea8b1b7",
+        "ra-reader-entry.sh": "7d7c555c5d13483be75a649567d366785d1acefe8eae2771447e04b5b3faeee8",
+        "ra-transaction.sh": "52421aa70b4128c3b3e4f5890fe0c023d6297bcd23c6d1a222d971b6db9bed59",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "4e7e0922064a2ce98b895f12b5215039ca60b24e186d07a735857cc4c1cff753",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "sha256": {
+        "console": "d8a2d01326d540b762b631475a6dba637ba45be3cfcf8020c8fc5f0ee25792db",
+        "start.json": "1eda57062fdb27b5b099e4143ed2ed19bdcd93de1c6574d2d83bc0c5173154bc"
+      }
+    },
+    "ra/integrated/test6": {
+      "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+      "kit": {
+        "anon-keeper": "71c1bf81d0125ee832a6f8ae2748e192e66dbf93f71808baa94f3c8d29ed26da",
+        "anon-reader": "b77e66ab883ab29cdcb9a3e8f98f6899a71e019e8beaf6658340dd5f3975cff0",
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "controller.sh": "b965f9e5efe1aea32e93cf17d0ac5968ec805232b4d6426d2d729aef2272e50c",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "frames.sh": "13727f043cb83f19d4bce813dc0cc270f93222f1c54e60abb53bff56516a05e9",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "guest.sh": "7c6dc8c6ef3533c7cd3554b3e7e12e1413a2979408f65cdd0235e6e50c30b8bb",
+        "keeper.arm": "ba00d69631a96709f30eb051592e6fceebd15fb8f27c27b5cbc12c8d71e8f13e",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "ra": "31def3b8188f28177a5fee3bc33b45244fba077c581e5753cd97fc31b576e6f1",
+        "ra-hook-body.sh": "1bbd0ab193d70efdbb0681e7c428f4dc56c518afd5080438c729f31dcd49f60c",
+        "ra-keeper-exec": "21c66a6a2e828b48c16ea4cf81762046b714ad65b1b18794e805d5a8d49703b2",
+        "ra-native.sh": "8fd6e9792e0984299a3d5a230827c892314cf04676117fc564c16ee6546d4fe1",
+        "ra-reader-entry.sh": "7d7c555c5d13483be75a649567d366785d1acefe8eae2771447e04b5b3faeee8",
+        "ra-transaction.sh": "52421aa70b4128c3b3e4f5890fe0c023d6297bcd23c6d1a222d971b6db9bed59",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "4e7e0922064a2ce98b895f12b5215039ca60b24e186d07a735857cc4c1cff753",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "sha256": {
+        "console": "893b419b7840e104c04f8df4089c0820040f96107e7367d9dac516802a27dead",
+        "start.json": "14b78204eb0c02921b98288692a4d766f09956c0f287e6af04eafca010205922"
+      }
+    },
+    "ra/rollback/test1": {
+      "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "guest.sh": "45086baa6caf450746a2f09dc6d75101af7447d0998f082b2dd13a5e917be3bb",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "ra": "31def3b8188f28177a5fee3bc33b45244fba077c581e5753cd97fc31b576e6f1",
+        "ra-transaction.sh": "52421aa70b4128c3b3e4f5890fe0c023d6297bcd23c6d1a222d971b6db9bed59",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "a1f2b9e77f2f367dd51e8bf37235bef2dcbd4e71c4851937245463cd9e4918f5",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "sha256": {
+        "console": "a8c97b64ac98aca0c89236fff46509d77daa5e6f1f4c4203bed20943e41ac1f9",
+        "start.json": "f03c29e69fddd556f12a4e5861c373623524d51dbe9fb9c9c92d526f5d7302db"
+      }
+    }
+  },
+  "reproduce": "sha256sum -c SHA256SUMS.txt e python3 -B replay.py.txt | cmp - results.json dalla cartella degli allegati. Ricostruzione delle console riservata al deposito di laboratorio.",
+  "sources": [
+    {
+      "commit": "7f28d58faefa5c9be93c1d14d5ce8d599387732b",
+      "path": "wiki/docs/testing/evidence/opt02phy/v1/overlap.json",
+      "sha256": "954556c5453499ad6fb44de64cfba40dd44ee29033529d08cc7dafe5992548a5"
+    },
+    {
+      "commit": "7f28d58faefa5c9be93c1d14d5ce8d599387732b",
+      "path": "wiki/docs/testing/evidence/opt02phy/v1/contrast.json",
+      "sha256": "ef8747bc1fd29321ba0538539292d5e3d436dd762afdb292b0463b75ce050d44"
+    }
+  ],
+  "topic": "opt-02-phy",
+  "transformation": "Proiezione dei soli eventi di stato e delle ricevute di rientro. Per il confronto estrarre i singoli indicatori dagli allegati di C preservando ordine, profilo e direzione.",
+  "units": "Unit\u00e0 binarie, durate in ms, letture completate, IRQ SCSI virtuali, settori da 512 B e tick da 10 ms.",
+  "version": "v2"
+}

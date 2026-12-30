@@ -1,0 +1,109 @@
+{
+  "guest": "ARM926 only",
+  "http": {
+    "dist": {
+      "abort_sectors": [
+        [
+          3584,
+          3584
+        ],
+        [
+          3840,
+          3840
+        ]
+      ],
+      "irq67": [
+        2135.5,
+        1088.5
+      ],
+      "member_reads": [
+        2118.5,
+        1075
+      ],
+      "reads_P256_RA256": 1068.5,
+      "reduction_pct": 49.26,
+      "second_p95_ms": [
+        [
+          6.766,
+          8.465
+        ],
+        [
+          8.862,
+          11.143
+        ]
+      ],
+      "sectors": 540684
+    },
+    "media": {
+      "abort_sectors": [
+        [
+          2048,
+          768
+        ],
+        [
+          4864,
+          4864
+        ]
+      ],
+      "irq67": [
+        2129.5,
+        1083
+      ],
+      "member_reads": [
+        2114,
+        1074
+      ],
+      "reads_P256_RA256": 1065.5,
+      "reduction_pct": 49.2,
+      "second_p95_ms": [
+        [
+          11.433,
+          10.299
+        ],
+        [
+          8.34,
+          9.308
+        ]
+      ],
+      "sectors": 540682
+    }
+  },
+  "nfs_cycles": 3,
+  "overlap_N512_minus_N256": {
+    "down_128": {
+      "pair_ms_delta": -8.666,
+      "reader_p95_ms": [
+        10.42,
+        9.152
+      ],
+      "ticks_delta": -2
+    },
+    "down_256": {
+      "pair_ms_delta": 17.111,
+      "reader_p95_ms": [
+        9.037,
+        6.501
+      ],
+      "ticks_delta": 1
+    },
+    "up_128": {
+      "pair_ms_delta": -6.884,
+      "reader_p95_ms": [
+        8.788,
+        6.42
+      ],
+      "ticks_delta": -1
+    },
+    "up_256": {
+      "pair_ms_delta": -13.059,
+      "reader_p95_ms": [
+        6.547,
+        9.711
+      ],
+      "ticks_delta": 0
+    }
+  },
+  "ra_after_eof": 4,
+  "ram_arms": 6,
+  "return_after_signal": 3
+}

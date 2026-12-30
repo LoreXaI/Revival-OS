@@ -1,0 +1,1024 @@
+{
+  "guest": {
+    "cycle": [
+      "interrupted ARMED 0 64",
+      "interrupted GO 0 0",
+      "interrupted TAKEOVER 0 0",
+      "interrupted RESTORED 0 64",
+      "interrupted FINAL_STOPPED 0 0",
+      "RESTORED 25133 0 64",
+      "PASS-CYCLE interrupted",
+      "early ARMED 0 64",
+      "early GO 0 0",
+      "early READBACK 1 64",
+      "early DRAINED 1 64",
+      "early READBACK 2 256",
+      "early EOF 0 0",
+      "early RESTORED 0 64",
+      "early FINAL_STOPPED 0 0",
+      "RESTORED 51393 0 64",
+      "PASS-CYCLE early",
+      "normal ARMED 0 64",
+      "normal GO 0 0",
+      "normal READBACK 1 64",
+      "normal DRAINED 1 64",
+      "normal READBACK 2 256",
+      "normal DRAINED 2 256",
+      "normal READBACK 3 512",
+      "normal DRAINED 3 512",
+      "normal READBACK 4 512",
+      "normal DRAINED 4 512",
+      "normal READBACK 5 256",
+      "normal DRAINED 5 256",
+      "normal READBACK 6 64",
+      "normal DRAINED 6 64",
+      "normal RESTORED 0 64",
+      "normal FINAL_OK 0 0",
+      "RESTORED 110513 0 64",
+      "PASS-CYCLE normal",
+      "VERIFIED LDMIA-U services raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "eof_after_read": [
+      "normal ARMED 0 128",
+      "normal GO 0 0",
+      "normal READBACK 1 128",
+      "normal DRAINED 1 128",
+      "normal READBACK 2 128",
+      "normal DRAINED 2 128",
+      "normal READBACK 3 128",
+      "normal DRAINED 3 128",
+      "normal READBACK 4 256",
+      "normal DRAINED 4 256",
+      "normal READBACK 5 256",
+      "normal DRAINED 5 256",
+      "normal READBACK 6 128",
+      "normal DRAINED 6 128",
+      "normal RESTORED 0 128",
+      "normal FINAL_OK 0 0",
+      "RA-APPLIED 256",
+      "RA-RETURNED 128",
+      "RA-RETURNED 128",
+      "LATE-DENIED normal",
+      "PASS-INTEGRATED normal",
+      "break ARMED 0 128",
+      "break GO 0 0",
+      "break READBACK 1 128",
+      "break DRAINED 1 128",
+      "break READBACK 2 128",
+      "break DRAINED 2 128",
+      "break READBACK 3 128",
+      "break DRAINED 3 128",
+      "break READBACK 4 256",
+      "break EOF 0 0",
+      "break RESTORED 0 128",
+      "break FINAL_STOPPED 0 0",
+      "RA-APPLIED 256",
+      "RA-RETURNED 128",
+      "LATE-DENIED break",
+      "PASS-INTEGRATED break",
+      "VERIFIED LDMIA-U services raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "eof_after_send": [
+      "normal ARMED 0 128",
+      "normal GO 0 0",
+      "normal READBACK 1 128",
+      "normal DRAINED 1 128",
+      "normal READBACK 2 128",
+      "normal DRAINED 2 128",
+      "normal READBACK 3 128",
+      "normal DRAINED 3 128",
+      "normal READBACK 4 256",
+      "normal DRAINED 4 256",
+      "normal READBACK 5 256",
+      "normal DRAINED 5 256",
+      "normal READBACK 6 128",
+      "normal DRAINED 6 128",
+      "normal RESTORED 0 128",
+      "normal FINAL_OK 0 0",
+      "RA-APPLIED 256",
+      "RA-RETURNED 128",
+      "RA-RETURNED 128",
+      "LATE-DENIED normal",
+      "PASS-INTEGRATED normal",
+      "break ARMED 0 128",
+      "break GO 0 0",
+      "break READBACK 1 128",
+      "break DRAINED 1 128",
+      "break READBACK 2 128",
+      "break DRAINED 2 128",
+      "break READBACK 3 128",
+      "break DRAINED 3 128",
+      "break READBACK 4 256",
+      "break EOF 0 0",
+      "break RESTORED 0 128",
+      "break FINAL_STOPPED 0 0",
+      "RA-APPLIED 256",
+      "RA-RETURNED 128",
+      "LATE-DENIED break",
+      "PASS-INTEGRATED break",
+      "VERIFIED LDMIA-U services raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "eof_bound": [
+      "normal ARMED 0 128",
+      "normal GO 0 0",
+      "normal READBACK 1 128",
+      "normal DRAINED 1 128",
+      "normal READBACK 2 128",
+      "normal DRAINED 2 128",
+      "normal READBACK 3 128",
+      "normal DRAINED 3 128",
+      "normal READBACK 4 256",
+      "normal DRAINED 4 256",
+      "normal READBACK 5 256",
+      "normal DRAINED 5 256",
+      "normal READBACK 6 128",
+      "normal DRAINED 6 128",
+      "normal RESTORED 0 128",
+      "normal FINAL_OK 0 0",
+      "RA-APPLIED 256",
+      "RA-RETURNED 128",
+      "RA-RETURNED 128",
+      "RESTORED 39312 0 128",
+      "LATE-DENIED normal",
+      "PASS-INTEGRATED normal",
+      "break ARMED 0 128",
+      "break GO 0 0",
+      "break READBACK 1 128",
+      "break DRAINED 1 128",
+      "break READBACK 2 128",
+      "break DRAINED 2 128",
+      "break READBACK 3 128",
+      "break DRAINED 3 128",
+      "break READBACK 4 256",
+      "break EOF 0 0",
+      "break RESTORED 0 128",
+      "break FINAL_STOPPED 0 0",
+      "RA-APPLIED 256",
+      "RA-RETURNED 128",
+      "RESTORED 61002 0 128",
+      "LATE-DENIED break",
+      "PASS-INTEGRATED break",
+      "VERIFIED LDMIA-U services raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "eof_control": [
+      "normal ARMED 0 128",
+      "normal GO 0 0",
+      "normal READBACK 1 128",
+      "normal DRAINED 1 128",
+      "normal READBACK 2 128",
+      "normal DRAINED 2 128",
+      "normal READBACK 3 128",
+      "normal DRAINED 3 128",
+      "normal READBACK 4 256",
+      "normal DRAINED 4 256",
+      "normal READBACK 5 256",
+      "normal DRAINED 5 256",
+      "normal READBACK 6 128",
+      "normal DRAINED 6 128",
+      "normal RESTORED 0 128",
+      "normal FINAL_OK 0 0",
+      "RA-APPLIED 256",
+      "RA-RETURNED 128",
+      "RA-RETURNED 128",
+      "RESTORED 38832 0 128",
+      "LATE-DENIED normal",
+      "PASS-INTEGRATED normal",
+      "break ARMED 0 128",
+      "break GO 0 0",
+      "break READBACK 1 128",
+      "break DRAINED 1 128",
+      "break READBACK 2 128",
+      "break DRAINED 2 128",
+      "break READBACK 3 128",
+      "break DRAINED 3 128",
+      "break READBACK 4 256",
+      "break EOF 0 0",
+      "break RESTORED 0 128",
+      "break FINAL_STOPPED 0 0",
+      "RA-APPLIED 256",
+      "RA-RETURNED 128",
+      "RESTORED 60042 0 128",
+      "LATE-DENIED break",
+      "PASS-INTEGRATED break",
+      "VERIFIED LDMIA-U services raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "ram": [
+      "SYN-PASS prepare 0 64",
+      "SYN-PASS start 1 64",
+      "SYN-PASS readback 1 64",
+      "SYN-PASS finish 1 64",
+      "SYN-PASS start 2 256",
+      "SYN-PASS readback 2 256",
+      "SYN-PASS finish 2 256",
+      "SYN-PASS start 3 512",
+      "SYN-PASS readback 3 512",
+      "SYN-PASS finish 3 512",
+      "SYN-PASS start 4 512",
+      "SYN-PASS readback 4 512",
+      "SYN-PASS finish 4 512",
+      "SYN-PASS start 5 256",
+      "SYN-PASS readback 5 256",
+      "SYN-PASS finish 5 256",
+      "SYN-PASS start 6 64",
+      "SYN-PASS readback 6 64",
+      "SYN-PASS finish 6 64",
+      "RESTORED 65536",
+      "VERIFIED LDMIA-U services raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "signal": [
+      "ra-v1 diskseq=8 read_ahead_kib=256 changed=1",
+      "RA-APPLIED 256",
+      "RA-TRIAL normal 0",
+      "ra-v1 diskseq=8 read_ahead_kib=128 changed=1",
+      "RA-RETURNED 128",
+      "RA-UNDO normal 0",
+      "RA-RETURNED 128",
+      "RA-CLOSED normal",
+      "RA-TRIAL before 137",
+      "RA-RETURNED 128",
+      "RA-UNDO before 0",
+      "RA-RETURNED 128",
+      "RA-CLOSED before",
+      "ra-v1 diskseq=8 read_ahead_kib=256 changed=1",
+      "RA-TRIAL after 137",
+      "ra-v1 diskseq=8 read_ahead_kib=128 changed=1",
+      "RA-RETURNED 128",
+      "RA-UNDO after 0",
+      "RA-RETURNED 128",
+      "RA-CLOSED after",
+      "ra-v1 diskseq=8 read_ahead_kib=256 changed=1",
+      "RA-APPLIED 256",
+      "RA-TRIAL undo 0",
+      "ra-v1 diskseq=8 read_ahead_kib=128 changed=1",
+      "RA-UNDO undo 137",
+      "RA-RETURNED 128",
+      "RA-CLOSED undo",
+      "VERIFIED LDMIA-U services raid1 2 1.0",
+      "FINISH rc=0"
+    ]
+  },
+  "http": {
+    "dist": {
+      "A": [
+        {
+          "abort": 3584,
+          "irq67": 2133,
+          "reads": 2115,
+          "run": "fAC",
+          "second_p95": 6.766,
+          "sectors": 540684
+        },
+        {
+          "abort": 3584,
+          "irq67": 2138,
+          "reads": 2122,
+          "run": "fCA",
+          "second_p95": 8.465,
+          "sectors": 540684
+        }
+      ],
+      "B": [
+        {
+          "abort": 4096,
+          "irq67": 1082,
+          "reads": 1059,
+          "run": "fBD",
+          "second_p95": 11.046,
+          "sectors": 540684
+        },
+        {
+          "abort": 4096,
+          "irq67": 1087,
+          "reads": 1065,
+          "run": "fDB",
+          "second_p95": 7.713,
+          "sectors": 540684
+        }
+      ],
+      "C": [
+        {
+          "abort": 3840,
+          "irq67": 1091,
+          "reads": 1078,
+          "run": "fAC",
+          "second_p95": 8.862,
+          "sectors": 540684
+        },
+        {
+          "abort": 3840,
+          "irq67": 1086,
+          "reads": 1072,
+          "run": "fCA",
+          "second_p95": 11.143,
+          "sectors": 540684
+        }
+      ],
+      "D": [
+        {
+          "abort": 4096,
+          "irq67": 1091,
+          "reads": 1070,
+          "run": "fBD",
+          "second_p95": 8.721,
+          "sectors": 540684
+        },
+        {
+          "abort": 4096,
+          "irq67": 1086,
+          "reads": 1067,
+          "run": "fDB",
+          "second_p95": 10.413,
+          "sectors": 540684
+        }
+      ]
+    },
+    "media": {
+      "A": [
+        {
+          "abort": 2048,
+          "irq67": 2130,
+          "reads": 2114,
+          "run": "fAC",
+          "second_p95": 11.433,
+          "sectors": 540682
+        },
+        {
+          "abort": 768,
+          "irq67": 2129,
+          "reads": 2114,
+          "run": "fCA",
+          "second_p95": 10.299,
+          "sectors": 540682
+        }
+      ],
+      "B": [
+        {
+          "abort": 5120,
+          "irq67": 1086,
+          "reads": 1065,
+          "run": "fBD",
+          "second_p95": 8.427,
+          "sectors": 540682
+        },
+        {
+          "abort": 5120,
+          "irq67": 1092,
+          "reads": 1072,
+          "run": "fDB",
+          "second_p95": 7.562,
+          "sectors": 540682
+        }
+      ],
+      "C": [
+        {
+          "abort": 4864,
+          "irq67": 1090,
+          "reads": 1077,
+          "run": "fAC",
+          "second_p95": 8.34,
+          "sectors": 540682
+        },
+        {
+          "abort": 4864,
+          "irq67": 1076,
+          "reads": 1071,
+          "run": "fCA",
+          "second_p95": 9.308,
+          "sectors": 540682
+        }
+      ],
+      "D": [
+        {
+          "abort": 1536,
+          "irq67": 1085,
+          "reads": 1067,
+          "run": "fBD",
+          "second_p95": 8.334,
+          "sectors": 540682
+        },
+        {
+          "abort": 1536,
+          "irq67": 1080,
+          "reads": 1064,
+          "run": "fDB",
+          "second_p95": 7.283,
+          "sectors": 540682
+        }
+      ]
+    }
+  },
+  "sync": {
+    "down": [
+      {
+        "pair_cpu_ticks_union_edges": 57,
+        "pair_ms": 586.261,
+        "profile": "w256ra",
+        "ra_KiB": 256,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.383,
+            9.97,
+            11.382,
+            14.882,
+            14.882
+          ],
+          "256": [
+            4.32,
+            13.618,
+            15.541,
+            21.971,
+            21.971
+          ],
+          "512": [
+            15.351,
+            22.229,
+            26.038,
+            26.038,
+            26.038
+          ],
+          "64": [
+            0.257,
+            6.092,
+            9.768,
+            12.748,
+            14.682
+          ]
+        },
+        "server_KiB": 512,
+        "strict": {
+          "min_inner_ms": 94.841,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 4,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 53,
+        "pair_ms": 540.87,
+        "profile": "r256ra",
+        "ra_KiB": 256,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.406,
+            7.94,
+            12.152,
+            16.478,
+            16.478
+          ],
+          "256": [
+            4.473,
+            13.719,
+            17.074,
+            17.152,
+            17.152
+          ],
+          "512": [
+            12.923,
+            20.259,
+            22.397,
+            22.397,
+            22.397
+          ],
+          "64": [
+            0.31,
+            4.43,
+            7.718,
+            14.627,
+            16.258
+          ]
+        },
+        "server_KiB": 512,
+        "strict": {
+          "min_inner_ms": 79.181,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 2,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 54,
+        "pair_ms": 555.37,
+        "profile": "512ra",
+        "ra_KiB": 256,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.318,
+            6.761,
+            8.309,
+            13.782,
+            13.782
+          ],
+          "256": [
+            5.356,
+            10.406,
+            14.118,
+            15.686,
+            15.686
+          ],
+          "512": [
+            12.099,
+            20.415,
+            20.679,
+            20.679,
+            20.679
+          ],
+          "64": [
+            0.425,
+            4.072,
+            6.501,
+            13.111,
+            13.56
+          ]
+        },
+        "server_KiB": 512,
+        "strict": {
+          "min_inner_ms": 93.664,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 2,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 53,
+        "pair_ms": 538.259,
+        "profile": "256ra",
+        "ra_KiB": 256,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.235,
+            9.236,
+            12.607,
+            17.099,
+            17.099
+          ],
+          "256": [
+            4.344,
+            13.239,
+            14.65,
+            17.719,
+            17.719
+          ],
+          "512": [
+            13.086,
+            21.409,
+            21.935,
+            21.935,
+            21.935
+          ],
+          "64": [
+            0.268,
+            3.681,
+            9.037,
+            13.821,
+            16.898
+          ]
+        },
+        "server_KiB": 256,
+        "strict": {
+          "min_inner_ms": 86.373,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 4,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 52,
+        "pair_ms": 536.629,
+        "profile": "512",
+        "ra_KiB": 128,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            3.076,
+            9.351,
+            11.11,
+            12.38,
+            12.38
+          ],
+          "256": [
+            5.56,
+            13.018,
+            14.321,
+            14.455,
+            14.455
+          ],
+          "512": [
+            14.54,
+            19.417,
+            19.74,
+            19.74,
+            19.74
+          ],
+          "64": [
+            0.42,
+            6.545,
+            9.152,
+            11.985,
+            12.181
+          ]
+        },
+        "server_KiB": 512,
+        "strict": {
+          "min_inner_ms": 83.236,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 2,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 54,
+        "pair_ms": 545.295,
+        "profile": "256",
+        "ra_KiB": 128,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.564,
+            10.65,
+            11.407,
+            17.345,
+            17.345
+          ],
+          "256": [
+            4.38,
+            14.185,
+            17.607,
+            20.068,
+            20.068
+          ],
+          "512": [
+            8.963,
+            23.86,
+            31.792,
+            31.792,
+            31.792
+          ],
+          "64": [
+            0.278,
+            3.643,
+            10.42,
+            13.635,
+            17.135
+          ]
+        },
+        "server_KiB": 256,
+        "strict": {
+          "min_inner_ms": 74.951,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 4,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 60,
+        "pair_ms": 598.668,
+        "profile": "64",
+        "ra_KiB": 128,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            3.621,
+            11.861,
+            14.395,
+            16.578,
+            16.578
+          ],
+          "256": [
+            5.193,
+            16.539,
+            17.092,
+            17.273,
+            17.273
+          ],
+          "512": [
+            15.15,
+            24.337,
+            30.087,
+            30.087,
+            30.087
+          ],
+          "64": [
+            0.465,
+            4.474,
+            11.132,
+            14.41,
+            15.692
+          ]
+        },
+        "server_KiB": 64,
+        "strict": {
+          "min_inner_ms": 88.931,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 16,
+          "strict_samples": 2
+        }
+      }
+    ],
+    "up": [
+      {
+        "pair_cpu_ticks_union_edges": 65,
+        "pair_ms": 652.296,
+        "profile": "64",
+        "ra_KiB": 128,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            3.652,
+            10.803,
+            14.399,
+            23.041,
+            23.041
+          ],
+          "256": [
+            7.928,
+            15.435,
+            23.066,
+            30.895,
+            30.895
+          ],
+          "512": [
+            17.966,
+            28.057,
+            38.849,
+            38.849,
+            38.849
+          ],
+          "64": [
+            0.462,
+            8.158,
+            10.351,
+            21.386,
+            21.946
+          ]
+        },
+        "server_KiB": 64,
+        "strict": {
+          "min_inner_ms": 215.775,
+          "rpc_COMMIT": 2,
+          "rpc_WRITE": 32,
+          "strict_samples": 3
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 53,
+        "pair_ms": 557.28,
+        "profile": "256",
+        "ra_KiB": 128,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.363,
+            9.01,
+            11.793,
+            13.815,
+            13.815
+          ],
+          "256": [
+            5.059,
+            14.044,
+            14.384,
+            14.436,
+            14.436
+          ],
+          "512": [
+            14.288,
+            21.486,
+            25.272,
+            25.272,
+            25.272
+          ],
+          "64": [
+            0.413,
+            4.568,
+            8.788,
+            13.235,
+            13.613
+          ]
+        },
+        "server_KiB": 256,
+        "strict": {
+          "min_inner_ms": 98.064,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 4,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 52,
+        "pair_ms": 550.396,
+        "profile": "512",
+        "ra_KiB": 128,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            3.056,
+            6.65,
+            9.81,
+            14.194,
+            14.194
+          ],
+          "256": [
+            5.431,
+            11.432,
+            13.447,
+            14.869,
+            14.869
+          ],
+          "512": [
+            14.344,
+            20.37,
+            21.138,
+            21.138,
+            21.138
+          ],
+          "64": [
+            0.419,
+            4.579,
+            6.42,
+            12.408,
+            13.862
+          ]
+        },
+        "server_KiB": 512,
+        "strict": {
+          "min_inner_ms": 94.682,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 2,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 54,
+        "pair_ms": 548.601,
+        "profile": "256ra",
+        "ra_KiB": 256,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.649,
+            6.769,
+            8.256,
+            14.275,
+            14.275
+          ],
+          "256": [
+            5.573,
+            10.996,
+            12.481,
+            16.119,
+            16.119
+          ],
+          "512": [
+            11.424,
+            20.937,
+            25.072,
+            25.072,
+            25.072
+          ],
+          "64": [
+            0.432,
+            4.604,
+            6.547,
+            11.503,
+            14.049
+          ]
+        },
+        "server_KiB": 256,
+        "strict": {
+          "min_inner_ms": 92.448,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 4,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 54,
+        "pair_ms": 535.542,
+        "profile": "512ra",
+        "ra_KiB": 256,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.376,
+            9.935,
+            12.141,
+            16.259,
+            16.259
+          ],
+          "256": [
+            4.991,
+            14.845,
+            18.602,
+            19.526,
+            19.526
+          ],
+          "512": [
+            16.092,
+            24.064,
+            27.147,
+            27.147,
+            27.147
+          ],
+          "64": [
+            0.364,
+            6.238,
+            9.711,
+            12.271,
+            16.035
+          ]
+        },
+        "server_KiB": 512,
+        "strict": {
+          "min_inner_ms": 156.499,
+          "rpc_COMMIT": 2,
+          "rpc_WRITE": 4,
+          "strict_samples": 3
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 55,
+        "pair_ms": 567.225,
+        "profile": "r256ra",
+        "ra_KiB": 256,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.589,
+            8.148,
+            11.389,
+            14.948,
+            14.948
+          ],
+          "256": [
+            4.424,
+            15.018,
+            16.395,
+            17.629,
+            17.629
+          ],
+          "512": [
+            13.652,
+            22.075,
+            22.976,
+            22.976,
+            22.976
+          ],
+          "64": [
+            0.419,
+            4.617,
+            7.926,
+            13.848,
+            14.727
+          ]
+        },
+        "server_KiB": 512,
+        "strict": {
+          "min_inner_ms": 107.203,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 2,
+          "strict_samples": 2
+        }
+      },
+      {
+        "pair_cpu_ticks_union_edges": 54,
+        "pair_ms": 542.809,
+        "profile": "w256ra",
+        "ra_KiB": 256,
+        "reader_p50_90_95_99_max_ms_by_KiB": {
+          "128": [
+            2.728,
+            8.215,
+            10.505,
+            15.064,
+            15.064
+          ],
+          "256": [
+            4.675,
+            13.127,
+            15.712,
+            16.487,
+            16.487
+          ],
+          "512": [
+            13.476,
+            21.184,
+            23.782,
+            23.782,
+            23.782
+          ],
+          "64": [
+            0.326,
+            3.865,
+            8.017,
+            14.33,
+            14.738
+          ]
+        },
+        "server_KiB": 512,
+        "strict": {
+          "min_inner_ms": 83.06,
+          "rpc_COMMIT": 1,
+          "rpc_WRITE": 4,
+          "strict_samples": 2
+        }
+      }
+    ]
+  }
+}
