@@ -1,0 +1,57 @@
+RAID1-READ-01/02 · NFS, DIAG v2 · 30 dicembre 2026
+
+Qualifica del servizio NFSv3 TCP sulla porta GE0 del TS-419P+, a sonde
+spente. Due worker, limite 256 KiB. Cache HDD, firmware, scheduler, membri,
+RX128/TX512 e moderazione invariati. Il solo parametro modificabile è
+read_ahead_kb di md0, con verifica del valore e ripristino a 128 KiB.
+Nessuna variazione dei metadati RAID. File sintetici autorizzati.
+
+Per entrambi i profili due controlli a 128 KiB. Solo per il primo anche
+un confronto separato 128,512,512,128. Ogni lettura principale usa 264 MiB a partire da 1 GiB
+nel file di 5 GiB. Il secondo profilo aggiunge un altro inode da 1 MiB e
+una lettura della directory a progressi prefissati del flusso principale.
+Ogni apertura privata passa per controllo di cache fredda, identità del
+file, FSINFO, mountstats e confronto del contenuto fuori dal tempo utile.
+Dopo lo smontaggio si lascia lavorare il recupero ordinario di NFSD.
+
+I frame prima, dopo e a drenaggio conservano contatori cumulativi.
+I tempi sono in ns relativi sul rispettivo host, senza sincronizzare le
+epoche del NAS e del PC. step_ns misura la consegna di ciascun MiB e
+include il primo, escluso dalle statistiche di regime. I percentili usano
+il rango superiore. CPU client da orologio di processo. CPU NAS globale in
+tick di 10 ms sull'intero intervallo fra i bordi, inclusi montaggio, hash,
+smontaggio e attesa di NFSD. I limiti dei bordi entrano nel margine di
+incertezza. Il costo CPU di quel periodo non isola il servizio dei dati.
+
+disk usa i campi Linux block/stat, con settori da 512 B. Extra fisico
+uguale a settori dei due membri meno byte verificati convertiti in settori,
+inclusa la lettura secondaria quando presente. Include possibili metadati.
+Non si sommano md0, membri e genitori. Il denominatore delle quote per MiB
+è sempre il flusso principale. Distinguere io di NFSD, byte verificati e
+settori. RetransSegs è globale al NAS e comprende anche il trasporto di
+controllo. Le trasmissioni RPC ripetute sono invece verificabili per mount.
+Il solo TCP globale non identifica i DSACK o i byte ripetuti del flusso.
+I contatori filecache sono globali. Una nuova allocazione e gli accessi
+successivi compatibili con il riuso sono un controllo indiretto.
+
+Ogni JSON riporta origin con SHA-256 dei verbali e delle sorgenti private.
+Il controllo dei dati originali richiede il deposito riservato. L'estratto
+non contiene percorsi fisici, nomi, indirizzi o credenziali. Il replay
+ricostruisce i margini da entrambi i riferimenti, verifica i dati e altera
+copie in memoria per provare le esclusioni. Per ogni confronto stampa
+differenza MD512 meno MD128, margine e superamento in valore assoluto.
+
+single.json comprende i sei trasferimenti del primo profilo. tandem.json
+conserva anche i due accessi concorrenti nei soli controlli a 128 KiB. Il riferimento A/A e le quattro
+letture in confronto usano finestre distinte. Ogni JSON è autonomo.
+
+Da questa directory con Python 3.11 o successivo
+
+    sha256sum -c SHA256SUMS.txt
+    python3 -IB replay.py
+    python3 -IB export.py | cmp - doses.tsv
+
+Origini private in raid1-read-phy/b. A controlla e riduce i verbali con
+nfsbridge-rs.py, reduce-turn-pair.py e reduce-turn-pair-final.py. Il
+programma prepare-public-rs.py (prepare-aa-only.py per i soli controlli) seleziona i campi per questo estratto.
+Conservare insieme ai registri delle esclusioni e di ripristino.

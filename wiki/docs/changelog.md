@@ -2,10 +2,11 @@
 
 **Candidata sperimentale · 30 dicembre 2026 · TS-419P+.** La [stabile 1.90](testing/v1.90.md) è il riferimento. La [composizione N256](testing/opt-02-phy.md) con LDMIA-U, CTR e MC-14 è la base del [profilo con LCD a eventi e supervisore nativo](testing/opt-03.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
 
-La [qualifica locale RAID1-READ](testing/raid1-read-phy.md) conferma
+La [qualifica RAID1-READ](testing/raid1-read-phy.md) conferma
 l’anticipo di 128 KiB su md0. I valori superiori aumentano le letture
-inutilizzate alla chiusura del file. Il parametro del firmware resta
-invariato.
+inutilizzate alla chiusura del file. Con un lettore NFS e MD512
+si riducono le richieste ai dischi ma aumentano il tempo del primo
+MiB e il p99 nei due ordini. Il parametro del firmware resta invariato.
 
 [Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...db7732f14d93c5af056107148564c28b5e3ce757) · [Inventario dei file modificati](testing/evidence/opt-02-phy/v6/changes.tsv) · [Verifiche e limiti](testing/index.md)
 

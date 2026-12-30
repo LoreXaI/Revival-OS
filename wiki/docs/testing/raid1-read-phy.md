@@ -5,7 +5,8 @@
 locali delle due serie complete, ha lavorato solo rd0. Con 512 KiB
 le letture lunghe guadagnano circa 24 MiB/s nei due ordini, ma dopo
 un’interruzione a 16 MiB il disco legge 768 KiB in più rispetto a MD128.
-Il confronto NFS su disco e il secondo lettore restano da qualificare.
+Sul disco via NFS, MD512 riduce le operazioni ma allunga il tempo
+del primo MiB e il p99 nei due ordini con un lettore.
 La stabile 1.90 è invariata.
 
 [Indice dei collaudi](index.md) · [Controllo precedente](opt-02-phy.md#quante-operazioni-arrivano-al-7042) ·
@@ -245,11 +246,8 @@ Il vantaggio di MD512 sui trasferimenti lunghi rimane un obiettivo
 per la crescita selettiva per file. Il costo dopo la chiusura resta
 il vincolo da rispettare.
 
-Per il servizio su disco restano il confronto MD128/MD512 in NFSv3 TCP
-N256, la concorrenza su un secondo inode e il tempo di risposta
-dell’elenco della directory. La prova NFS precedente su RAM ha verificato
-il trasferimento e l’integrità. Il passaggio attraverso ext4 e i dischi
-richiede prove dedicate. DIAG v2 rimane installata. La composizione
+La prova NFS precedente in RAM ha verificato il trasporto. Le misure
+seguenti includono ext4 e i dischi. DIAG v2 rimane installata. La composizione
 ordinaria con LCD a eventi e supervisore nativo attende la sua qualifica.
 
 ## Quanto costa davvero anticipare a 512 KiB?
@@ -282,6 +280,78 @@ del traffico aggiuntivo, il consumo energetico o l’effetto netto sul
 carico di un utente. Per questo **MD512 è il riferimento competitivo**
 del confronto NFS e MD128 resta la base ordinaria.
 
+## Il vantaggio locale arriva al client NFS?
+
+**Con un lettore il risultato si inverte.** NFSv3 TCP N256 consegna
+264 MiB verificati per apertura. Ogni lettura inizia a 1 GiB sul file
+da 5 GiB. La tabella riporta il tempo del primo MiB e il p99 degli
+altri 263 intervalli. Le operazioni dei membri e gli interrupt del 7042
+hanno lo stesso valore numerico in ciascuna finestra.
+
+| Fase | MD KiB | MiB/s | Primo MiB, ms | p99, ms | Letture membri | KiB in più sui membri |
+|---|---:|---:|---:|---:|---:|---:|
+| A/A 1 | 128 | 68,16 | 15,29 | 30,70 | 2.116 | 320 |
+| A/A 2 | 128 | 76,82 | 15,73 | 23,75 | 2.115 | 320 |
+| Andata | 128 | 67,42 | 16,28 | 31,16 | 2.116 | 320 |
+| Andata | 512 | 57,74 | 19,37 | 232,61 | 534 | 832 |
+| Ritorno | 512 | 61,19 | 21,28 | 43,53 | 532 | 960 |
+| Ritorno | 128 | 66,83 | 16,41 | 32,66 | 2.115 | 320 |
+
+Il calo di banda supera lo scarto A/A di 8,66 MiB/s solo all’andata.
+Il ritardo del primo MiB e il p99 superano i rispettivi margini
+di 0,44 e 6,96 ms in entrambi gli ordini. La variazione di CPU globale
+cambia segno e rientra nell’incertezza della finestra estesa. I risparmi
+di circa 1.580 richieste e altrettanti interrupt per dose sono reali,
+ma non bastano a prevedere la continuità lato client.
+
+Nel primo controllo rd0 e rd1 hanno letto rispettivamente 338.816 e
+202.496 settori da 512 B. I contatori non provano sovrapposizione
+temporale. Nel secondo controllo e nei quattro confronti legge solo rd0.
+Ogni apertura mostra due FSINFO, 2.113 READ senza ripetizioni RPC e
+128 KiB in più per il server rispetto ai byte consegnati. La cache
+file di NFSD inizialmente vuota, un’allocazione e 2.112 accessi riusciti
+in cache sono compatibili con una nuova apertura e il successivo riuso.
+Rimane ignoto lo stato interno di anticipo della singola apertura.
+
+## Come risponde un secondo lettore?
+
+Con MD128 abbiamo due riferimenti separati dai precedenti. Il client
+apre il file da 1 MiB su un inode diverso. La lettura parte quando il
+flusso principale ha ricevuto 16 MiB. Dopo 32 MiB parte l’elenco della
+directory. Entrambe le operazioni ricadono nel trasferimento principale.
+
+| Controllo | Flusso principale, MiB/s | p99, ms | Lettore breve, ms | Elenco, ms | Settori rd0 | Settori rd1 |
+|---|---:|---:|---:|---:|---:|---:|
+| A/A 1 | 65,78 | 229,46 | 442,94 | 8,96 | 541.568 | 1.792 |
+| A/A 2 | 73,36 | 22,32 | 419,05 | 5,37 | 541.312 | 2.048 |
+
+Il tempo del lettore breve differisce di 23,89 ms fra controlli e quello
+dell’elenco di 3,58 ms. La forte dispersione del p99 del flusso principale
+richiede un margine di 207,14 ms. La cache file inizialmente vuota mostra
+due allocazioni e 2.119 accessi riusciti su 2.121 READ in entrambe le
+prove. I totali non identificano quale file abbia letto ciascun disco.
+Il confronto concorrente MD128/MD512 nei due ordini resta aperto.
+
+Prima del riferimento valido abbiamo escluso quattro sessioni. La prima
+si è fermata prima dell’allocazione in RAM. La seconda e la terza hanno
+completato una sola lettura ciascuna e si sono fermate rispettivamente
+al controllo del valore e alla preparazione del secondo client.
+La quarta si è fermata prima del primo trasferimento sul controllo dei
+blocchi. Il programma di prova ora attende una sola volta in caso di
+contesa riconosciuta, senza trattenere i due blocchi. Poi ripete
+l’acquisizione e i controlli prima della misura. Il confronto non usa
+le letture parziali. Nessun cambiamento del firmware per queste prove.
+
+Per riprodurre le otto letture NFS vedi il
+[metodo](evidence/raid1-read-phy/nfs-v1/METHOD.txt),
+la [tabella per lettura](evidence/raid1-read-phy/nfs-v1/doses.tsv),
+i dati [singoli](evidence/raid1-read-phy/nfs-v1/single.json)
+e [concorrenti](evidence/raid1-read-phy/nfs-v1/tandem.json),
+il [manifesto](evidence/raid1-read-phy/nfs-v1/manifest.json),
+il [replay](evidence/raid1-read-phy/nfs-v1/replay.py),
+l’[esportazione](evidence/raid1-read-phy/nfs-v1/export.py) e le
+[impronte](evidence/raid1-read-phy/nfs-v1/SHA256SUMS.txt).
+
 ## Quando avrebbe senso crescere per file?
 
 Un’analisi successiva delle stesse letture lunghe separa il tempo dopo
@@ -305,12 +375,24 @@ La [variante TX-RA verificata da C](https://github.com/LoreXaI/Revival-OS/blob/2
 con impronta di composizione `9ed16e98` concede soltanto 1.024 KiB
 partendo da MD128. Il [percorso di crescita](https://github.com/LoreXaI/Revival-OS/blob/258e5d8422b94901dc077da18a8e95a4d0bef497/tools/kirkwood-sim/diagv3/ra/ra.patch)
 richiede un file di almeno 32 MiB e richieste interne fino a 32 pagine.
-Per concedere 512 KiB serve una variante distinta con 128 pagine da
-4 KiB per concessione, coda nativa da 32 e controllo di spazio residuo
-per 160 pagine. La composizione verificata resta invariata. Prima
-del banco vanno provati il marcatore successivo, la coda del file,
-l’interruzione, i salti, la seconda apertura e il ritorno a MD128.
-Questa è una proposta per DIAG v3, senza effetti sulla prova NFS in v2.
+
+La [variante separata GROW512](https://github.com/LoreXaI/Revival-OS/blob/4375b8206a488d9dcd664ae8567a089a6b4fb52a/wiki/docs/testing/diag-v3.md)
+(`bc4eb77a`, modalità 3) mantiene MD128 e concede 128 pagine da 4 KiB
+alla volta, con coda da 32 pagine. Abbiamo ricontrollato l’immagine,
+il ritorno H3 identico e i [tre avvii ARM926](https://github.com/LoreXaI/Revival-OS/blob/4375b8206a488d9dcd664ae8567a089a6b4fb52a/wiki/docs/testing/evidence/diag-v3/grow512/guest.json).
+Con 160 pagine residue il contatore aumenta di uno. Con 159 resta fermo.
+
+| Percorso simulato | Concessioni a 16 MiB | A 36 MiB | Primo marcatore con concessione |
+|---|---:|---:|---:|
+| Locale | 0 | 40 | pagina 4.128, 16,125 MiB |
+| NFSv3 TCP N256 | 0 | 22 | pagina 6.528, 25,5 MiB |
+
+I 16 MiB sono un requisito di sequenzialità. L’attivazione effettiva
+dipende dai marcatori osservati. Per attribuire un effetto sul NAS
+servono la prima concessione, il numero di concessioni, gli accessi ai
+marcatori e le interruzioni della sequenza. Una lettura senza concessioni
+documenta solo il percorso di base. La prova fisica su DIAG v2 conserva
+le finestre fisse e resta separata da questa variante.
 
 Vedi il [bilancio per ordine](evidence/raid1-read-phy/local-v1/cost.json)
 e il [calcolo dalle letture originali](evidence/raid1-read-phy/local-v1/cost.py).
@@ -324,3 +406,15 @@ Vedi [condizioni, unità e comandi](evidence/raid1-read-phy/local-v1/METHOD.txt)
 [manifesto dei lotti ed esclusioni](evidence/raid1-read-phy/local-v1/manifest.json),
 [riduttore con test negativi](evidence/raid1-read-phy/local-v1/replay.py)
 e [impronte](evidence/raid1-read-phy/local-v1/SHA256SUMS.txt).
+
+## Come coordinare il ritorno ordinario?
+
+La [correzione RAID1-BBL-01](https://github.com/LoreXaI/Revival-OS/blob/6c6458aff1f6f43839f5ce0285a31bc949374076/wiki/docs/testing/raid1-bbl-01.md)
+resta in qualifica separata. Dopo RAID1-READ e le diagnostiche selezionate,
+il rientro ordinario H3 usa la composizione definitiva. Ogni ulteriore
+intervento promosso conserva una verifica distinta. G13 resta obbligatoria
+sulla composizione risultante, con guasti limitati ai dischi sintetici.
+Sul QNAP si verifica la compatibilità con i membri privi di registro BBL,
+senza modificare i metadati. Prima di firmare le coppie per il dispositivo,
+confrontare la p1 di ripristino con la p1 riletta sul NAS. La base usata
+per costruire il pacchetto può differire dalla p1 installata.
