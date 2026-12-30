@@ -2018,11 +2018,13 @@ async function configurationRequest(domain, action, body) {
     if (count) status.append(element("span", count));
     status.append(element("span", mounted));
     if (degraded) status.append(element("strong", "Degradato", "layout-protected"));
+    const warning = bblWarning(array);
+    if (warning) status.append(element("strong", warning, "layout-protected"));
     if (array.sync_action && array.sync_action !== "idle") status.append(element("span", sync));
     summary.append(name, status);
     const content = element("div", undefined, "layout-array-details");
     const mounts = Array.isArray(array.mountpoints) ? array.mountpoints.filter(path => typeof path === "string" && path) : [];
-    const fields = [["Stato del RAID", stateLabel], ["Sincronizzazione", sync]];
+    const fields = [["Stato del RAID", raidLabel(stateLabel, warning)], ["Sincronizzazione", sync]];
     if (Number.isInteger(array.degraded)) fields.push(["Membri mancanti", String(array.degraded)]);
     if (mounts.length) fields.push([mounts.length === 1 ? "Punto di montaggio" : "Punti di montaggio", mounts.join(" · ")]);
     if (array.uuid) fields.push(["UUID", array.uuid]);
@@ -2038,7 +2040,13 @@ async function configurationRequest(domain, action, body) {
         const description = reported.map(value => memberStates.get(value) ?? value).join(" · ");
         const slot = Number.isInteger(member.slot) && member.slot >= 0 ? `Slot ${member.slot}` : "";
         const row = element("li");
-        row.append(element("strong", deviceLabel(member.device)), element("span", [slot, description].filter(Boolean).join(" · ")));
+        const bbl = member.bbl;
+        const sectors = bblStatus(bbl) === "unknown" ? "Settori da verificare"
+          : bbl === undefined ? "" : "Settori da 512 B segnalati " + bblCount(bbl.sectors) +
+            " · In attesa " + bblCount(bbl.pending);
+        const flags = Number.isInteger(bbl?.flags) ? bbl.flags &
+          ~((reported.includes("write_error") ? 1 : 0) | (reported.includes("want_replacement") ? 2 : 0)) : 0;
+        row.append(element("strong", deviceLabel(member.device)), element("span", [slot, description, sectors, flags && bblFlags(flags)].filter(Boolean).join(" · ")));
         members.append(row);
       }
       content.append(members);

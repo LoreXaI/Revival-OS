@@ -19,6 +19,7 @@
 #include <sys/sysmacros.h>
 #include <unistd.h>
 #include <time.h>
+#include "../storage-bbl.h"
 #ifdef SYS01_TEST
 #include <signal.h>
 #endif
@@ -48,6 +49,9 @@ struct array {
     char name[32], level[16], state[20], dev[24], action[16];
     int missing, remaining, failed_disks;
     unsigned members, disk_mask;
+    bool mirror;
+    struct bbl_result bbl;
+    long long sequence;
     const char *availability;
 };
 
@@ -359,6 +363,21 @@ static void array_observations(void)
         int tolerance=nominal_tolerance(&a);
         if (tolerance>=0 && a.missing>=0)
             a.remaining=a.missing>=tolerance ? 0 : tolerance-a.missing;
+        /* [UU] measures availability. A single known hole invalidates
+         * whole-volume fault tolerance, even with no SMART failure. */
+        if (same(a.level,"raid1") && a.members==2 && !a.missing) {
+            char md[PATH_MAX];
+            a.mirror=true;
+            snprintf(path,sizeof(path),"/sys/class/block/%s/diskseq",a.name);
+            a.sequence=read_number(path);
+            int n=snprintf(md,sizeof(md),"%s/%s/md",directory,a.name);
+            if (n>0 && (size_t)n<sizeof(md) && a.sequence>0)
+                a.bbl=bbl_scan(md);
+            if (n<=0 || (size_t)n>=sizeof(md) || a.sequence<=0 || read_number(path)!=a.sequence)
+                a.bbl=(struct bbl_result){.status=BBL_UNKNOWN,.unknown=3};
+            if (a.bbl.status!=BBL_CLEAR)
+                a.remaining=a.bbl.status==BBL_UNKNOWN ? -1 : 0;
+        }
         arrays[arrays_count++]=a;
     }
     closedir(folder);
@@ -636,6 +655,37 @@ static void notify(const char *level,const char *code,const char *message)
         execv(command[0],(char *const *)command);
         _exit(127);
     }
+}
+
+/* Keep per-array transitions independent of the highest priority alert.
+ * Never announce clearance across device generations or on a missed scan. */
+static const char *bbl_alert(const struct array *a)
+{
+    switch (a->bbl.status) {
+    case BBL_CLEAR: return "raid-bbl-cleared";
+    case BBL_RISK: return "raid-bbl";
+    case BBL_OVERLAP: return "raid-bbl-overlap";
+    default: return "raid-bbl-unknown";
+    }
+}
+
+static void bbl_transition(const struct array *a,json_t *previous)
+{
+    json_t *old=json_object_get(json_object_get(previous,"mirrors"),a->name);
+    const char *before=json_string_value(json_object_get(old,"code"));
+    const char *code=bbl_alert(a);
+    if (!before || json_integer_value(json_object_get(old,"sequence"))!=a->sequence) {
+        if (a->bbl.status==BBL_CLEAR)
+            return;
+    } else if (same(code,before))
+        return;
+    char line[129];
+    const char *message=a->bbl.status==BBL_OVERLAP ? "Settori difettosi su entrambe le copie, possibile perdita di dati" :
+        a->bbl.status==BBL_RISK ? "Verificare i dischi, ridondanza potenzialmente incompleta" :
+        a->bbl.status==BBL_CLEAR ? "Nessuna anomalia MD residua visibile, integrita dei dati da verificare" :
+        "Verifica degli intervalli difettosi incompleta";
+    snprintf(line,sizeof(line),"%s: %s",a->name,message);
+    notify(a->bbl.status==BBL_CLEAR ? "info" : a->bbl.status==BBL_UNKNOWN ? "warning" : "error",code,line);
 }
 
 static bool publish_alert(const struct alert *alert,json_t *history,json_t *previous)
@@ -1303,11 +1353,22 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
             selected_alert(&alert,a->remaining==0 ? 62 : 45,"raid-degraded",0,a->name);
         else if (same(a->action,"recover") || same(a->action,"resync") || same(a->action,"reshape"))
             selected_alert(&alert,10,"raid-rebuild",0,a->name);
-        json_array_append_new(array_info,json_pack("{s:s,s:s,s:s,s:s,s:o,s:o,s:s,s:i}",
+        json_auto_t *row=json_pack("{s:s,s:s,s:s,s:s,s:o,s:o,s:s,s:i}",
             "name",a->name,"level",a->level,"state",a->state,"sync_action",a->action,
             "missing",a->missing>=0 ? json_integer(a->missing) : json_null(),
             "tolerance_remaining",a->remaining>=0 ? json_integer(a->remaining) : json_null(),
-            "availability",a->availability,"smart_failed_members",a->failed_disks));
+            "availability",a->availability,"smart_failed_members",a->failed_disks);
+        if (!row || json_array_append(array_info,row))
+            return false;
+        if (a->mirror) {
+            char buf[BBL_JSON_SIZE];
+            if (!bbl_json(&a->bbl,buf,sizeof(buf)) ||
+                json_object_set_new(row,"bbl",json_loads(buf,0,NULL)))
+                return false;
+            if (a->bbl.status!=BBL_CLEAR)
+                selected_alert(&alert,a->bbl.status==BBL_OVERLAP ? 76 :
+                    a->bbl.status==BBL_RISK ? 63 : 46,bbl_alert(a),0,a->name);
+        }
     }
     for (size_t i=0;i<volumes_count;i++) {
         struct volume *v=&volumes[i];
@@ -1510,7 +1571,7 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
     if (!current) {
         /* Do not clear the visible alert, renotify it, or rearm a past
          * shutdown. Carry forward only the last externally published ID. */
-        const char *keys[]={"alert","alert_id","gate_proof"};
+        const char *keys[]={"alert","alert_id","gate_proof","mirrors"};
         for (size_t i=0;i<sizeof(keys)/sizeof(*keys);i++) {
             json_t *val=json_object_get(previous,keys[i]);
             if (val && json_object_set(history,keys[i],val))
@@ -1527,6 +1588,15 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
         }
         return save_history(HISTORY,history);
     }
+    json_auto_t *mirrors=json_object();
+    for (size_t i=0;i<arrays_count;i++) {
+        const struct array *a=&arrays[i];
+        if (a->mirror && json_object_set_new(mirrors,a->name,json_pack("{s:I,s:s}",
+                "sequence",(json_int_t)a->sequence,"code",bbl_alert(a))))
+            return false;
+    }
+    if (json_object_set(history,"mirrors",mirrors))
+        return false;
     char gate[160];
     snprintf(gate,sizeof(gate),"v1 %lld %d %d %d %d %d\n",shutdown ? since : now,
         pause,thermal_pause || primary_stop || indexing_hold,
@@ -1558,7 +1628,10 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
      * never repeated on a stale queue tail. Delivery is not acknowledged. */
     const char *old=json_string_value(json_object_get(previous,"alert_id"));
     const char *fresh=json_string_value(json_object_get(history,"alert_id"));
-    if (fresh && !alert.volume && (!old || !same(old,fresh)))
+    for (size_t i=0;i<arrays_count;i++)
+        if (arrays[i].mirror)
+            bbl_transition(&arrays[i],previous);
+    if (fresh && !alert.volume && alert.code && strncmp(alert.code,"raid-bbl",8) && (!old || !same(old,fresh)))
         notify(severity(alert.priority),alert.code,"Condizione rilevata dalla protezione storage");
     for (size_t i=0;i<volumes_count;i++) {
         struct volume *v=&volumes[i];

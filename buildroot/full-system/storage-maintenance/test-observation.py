@@ -28,6 +28,7 @@ def exercise_load(directory, busybox):
     script = directory / "load.sh"
     script.write_text(helpers + preflight + r"""
 set -eu
+level=raid5 member_count=3
 job=$1 admission=$2 disk0=$PWD/sdb disk1=$PWD/sdc proc=$PWD/proc sys=$PWD/sys md=$PWD/md
 run=$PWD/run state=$PWD/state
 disks="$disk0 $disk1"
@@ -193,6 +194,7 @@ storage_smart() {
     esac
 }
 """ + native + """
+maintenance_bbl() { [ "${BBL_RC:-0}" = 0 ]; }
 mkdir "$runtime"
 start_smart
 if [ -e "$PWD/issued" ]; then
@@ -226,6 +228,9 @@ fi
             assert trace.index("intent") < trace.index("command") < trace.index("running"), (name, trace)
 
     run_case("quick-extended", log(header=EXTENDED), log(PASSED, header=EXTENDED), "result passed")
+    for code in ("3", "4", "127"):
+        run_case("bbl-veto-" + code, log(), log(PASSED), "status deferred storage_protection",
+                 issued=False, BBL_RC=code)
     run_case("quick-legacy", log(), log(PASSED), "parked", ROLE="0")
     run_case("protection-before-command", log(), log(PASSED), "status deferred storage_protection",
              issued=False, PROTECTED="1", admission="overdue")

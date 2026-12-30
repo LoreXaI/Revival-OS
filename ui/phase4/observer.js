@@ -637,7 +637,45 @@ const storageStates = new Map([
   ["deferred", "Controllo rinviato"],
 ]);
 
+// An older sample may have no BBL observation. Never infer support from zeroes,
+// nor infer sector overlap from two independently flagged members.
+function bblStatus(record) {
+  if (record === undefined) return "";
+  return ["clear", "risk", "overlap", "unknown"].includes(record?.status) ? record.status : "unknown";
+}
+
+function bblWarning(array) {
+  const members = Array.isArray(array?.members) ? array.members.map(member => bblStatus(member?.bbl)) : [];
+  const states = [bblStatus(array?.bbl), ...members];
+  if (states.includes("overlap")) return "Settori a rischio su entrambe le copie";
+  if (states.includes("risk")) return "Ridondanza a rischio";
+  return states.includes("unknown") ? "Settori da verificare" : "";
+}
+
+function raidLabel(label, warning) {
+  if (!warning) return label;
+  return label && !["Regolare", "Attenzione", "Non disponibile"].includes(label) ? label + " · " + warning : warning;
+}
+
+function bblRoleKnown(record, role) {
+  return Number.isInteger(record?.unknown) && record.unknown >= 0 && record.unknown <= 3 &&
+    !(record.unknown & (1 << role));
+}
+
+function bblCount(value) {
+  return Number.isSafeInteger(value) && value >= 0 ? format.format(value) : "n.d.";
+}
+
+function bblFlags(flags) {
+  return Number.isInteger(flags) && flags >= 0 && flags <= 3
+    ? ["Nessuna", "Errore di scrittura", "Sostituzione richiesta", "Errore di scrittura e sostituzione richiesta"][flags]
+    : "n.d.";
+}
+
 const alertMessages = new Map([
+  ["raid-bbl", "Il RAID potrebbe non proteggere tutti i dati. Verifica il backup e controlla i dischi."],
+  ["raid-bbl-overlap", "Le due copie RAID segnalano problemi negli stessi settori. Verifica subito il backup."],
+  ["raid-bbl-unknown", "Impossibile verificare i settori RAID. Controlla la diagnostica dei dischi."],
   ["smart-warning", "Anomalia SMART"], ["smart-failure", "SMART fallito"], ["disk-degrading", "Deterioramento del disco"],
   ["raid-degraded", "RAID degradato"], ["raid-rebuild", "Ricostruzione RAID in corso"],
   ["space-low", "Spazio in esaurimento"], ["volume-full", "Spazio critico"],
@@ -919,6 +957,7 @@ function raidSummary(data) {
       label = action ? "Degradato · " + action : "Degradato";
     else if (action) label = raid.sync_action === "check" ? "Verifica in corso" : action;
   }
+  label = raidLabel(label, bblWarning(raid));
   const age = storageAge(data);
   if (age > storageMaxAge) label = "Ultima rilevazione · " + label;
   if (!finite(age)) label += " · Età sconosciuta";
@@ -1462,9 +1501,12 @@ function renderView(data, {view, page}) {
     renderOverviewTraffic();
   } else if (view === "storage") {
     if (page === "volumes") {
+      const evaluated = data.storage_protection?.arrays;
       table("raid", ["Array", "Livello", "Stato", "Membri", "Degradati"], data.raid, array =>
         [array.name, smartLabel(array.level).toUpperCase() || noData,
-          arrayHealth.get(array.state) ?? array.state, array.members, array.degraded], "Nessun array rilevato.");
+          raidLabel(arrayHealth.get(array.state) ?? array.state, bblWarning(
+            Array.isArray(evaluated) && evaluated.find(row => row?.name === array.name && row.level === array.level))),
+          array.members, array.degraded], "Nessun array rilevato.");
       window.revivalDashboard.showRaidRecovery?.(data);
       window.revivalDashboard.readRaidRecovery?.(data);
       table("mounts", ["Percorso", "Sorgente", "Tipo", "Modalità", "Liberi", "Totali"], data.mounts, mount =>

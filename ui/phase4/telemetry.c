@@ -481,6 +481,7 @@ static bool alert_json(int dir)
     static const char *const severities[] = {"info", "warning", "error", NULL};
     static const char *const codes[] = {
         "smart-warning", "smart-failure", "disk-degrading", "raid-degraded",
+        "raid-bbl", "raid-bbl-overlap", "raid-bbl-unknown",
         "raid-rebuild", "space-low", "volume-full", "filesystem-unavailable",
         "heat", "fan-fault", "protective-shutdown", "sata-errors",
         "scsi-timeouts", "ext4-errors", NULL
@@ -638,7 +639,7 @@ static int cgi(void)
                          maintenance : NULL, "workload.json", 2048);
                 snapshot("storage_events", events, "status.json", 8192);
                 snapshot("smart_trends", "/run/revival-smart-trends", "status.json", 8192);
-                snapshot("storage_protection", "/run/revival-storage-protection", "status.json", 4096);
+                snapshot("storage_protection", "/run/revival-storage-protection", "status.json", 8192);
                 fputs(",\"storage_alert\":", stdout);
                 int dir = access("/usr/lib/revival/storage-alert-cache.sh", R_OK) == 0 ?
                           cache_dir(events) : -1;

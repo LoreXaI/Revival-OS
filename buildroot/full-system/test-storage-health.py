@@ -143,7 +143,11 @@ def wake_sequences(work, members, sample, commands):
     assert step(5099, "healthy")["energy"]["observed_wakes"] == count + 1
 
 
-def exercise(work, busybox, *, wakes=False):
+CLEAR_BBL = {"status": "clear", "unknown": 0, "affected": 0, "sectors": [0, 0],
+             "pending": [0, 0], "flags": [0, 0], "overlap": 0}
+
+
+def exercise(work, busybox, *, wakes=False, bbl=False):
     snapshot = work / "run/revival-storage-health/status.json"
     calls = work / "calls"
     mountinfo = work / "proc/self/mountinfo"
@@ -162,8 +166,11 @@ def exercise(work, busybox, *, wakes=False):
     smart = smart.replace("/usr/lib/revival/storage-smart-history.awk", str(work / "storage-smart-history.awk"))
     write(work / "smart", smart)
     write(work / "epoch", "1700000000\n")
+    subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Wformat=2", "-Werror",
+                    HERE / "storage-health-native/health.c", "-o", work / "bbl"], check=True)
     write(work / "settings", 'load_storage_settings() { smart_minutes=$(cat "$W/interval" 2>/dev/null || printf 0); }\n')
     for deployed, fixture in (
+        ("/usr/sbin/revival-storage-health-c", str(work / "bbl")),
         ("run=/run", f"run={work}/run"),
         ("sys=/sys", f"sys={work}/sys"),
         ("dev=/dev", f"dev={work}/dev"),
@@ -294,6 +301,10 @@ if [ -e "$W/submit-rc" ]; then read -r rc < "$W/submit-rc"; exit "$rc"; fi
         write(path / "device/power/runtime_status", "active\n")
         write(path / "device/iotmo_cnt", "0x0\n")
         write(rd / "state", "in_sync\n")
+        write(rd / "slot", f"{role}\n")
+        write(rd / "offset", "0\n")
+        write(rd / "bad_blocks", "")
+        write(rd / "unacknowledged_bad_blocks", "")
         (rd / "block").symlink_to(path / f"{name}3")
         (work / "sys/block").mkdir(exist_ok=True)
         (work / "sys/block" / name).symlink_to(path)
@@ -326,6 +337,8 @@ if [ -e "$W/submit-rc" ]; then read -r rc < "$W/submit-rc"; exit "$rc"; fi
     block_ids.mkdir(parents=True)
     (block_ids / "9:7").symlink_to(array)
     write(array / "md/level", "raid1\n")
+    write(array / "md/reshape_position", "none\n")
+    write(array / "md/component_size", "65536\n")
     write(array / "md/raid_disks", "2\n")
     write(array / "md/degraded", "0\n")
     write(array / "md/sync_action", "idle\n")
@@ -344,12 +357,15 @@ if [ -e "$W/submit-rc" ]; then read -r rc < "$W/submit-rc"; exit "$rc"; fi
     write(array / "md/uuid", "87654321-89ab-cdef-0123-456789abcdef\n")
     assert sample(14)["raid"]["state"] == "unmanaged" and command_log() == []
     write(array / "md/uuid", "01234567-89ab-cdef-0123-456789abcdef\n")
+    if bbl:
+        bbl_samples(work, array / "md", sample, command_log)
+        return
     if wakes:
         wake_sequences(work, members, sample, command_log)
         return
     write(work / "sdc-mode", "warning\n")
     healthy = sample(20)
-    assert healthy["raid"] == {"state": "healthy", "degraded": 0, "sync_action": "idle"}, healthy
+    assert healthy["raid"] == {"state": "healthy", "degraded": 0, "sync_action": "idle", "bbl": CLEAR_BBL}, healthy
     first, second = healthy["disks"]
     assert first["state"] == "healthy" and first["temperature_c"] == 31, first
     assert first["power_state"] == "spinning" and first["timer_state"] == "default"
@@ -809,6 +825,57 @@ if [ -e "$W/submit-rc" ]; then read -r rc < "$W/submit-rc"; exit "$rc"; fi
     assert (installed / "etc/init.d/S43revival-storage-health").stat().st_mode & stat.S_IXUSR
 
 
+def bbl_samples(work, md, sample, commands):
+    """Same G13 logical interval after reassembly. Also test a missing peer."""
+    role = md / "rd0"
+    peer = md / "rd1"
+    bad = role / "bad_blocks"
+    pending = role / "unacknowledged_bad_blocks"
+    write(work / "sdb-mode", "standby\n")
+    write(work / "sdc-mode", "standby\n")
+    stamp = 50
+
+    def observe(expected, state="warning"):
+        nonlocal stamp
+        raid = sample(stamp, "thermal")["raid"]
+        stamp += 45
+        assert raid["state"] == state and raid["bbl"] == {**CLEAR_BBL, **expected}, raid
+        assert not commands(), commands()
+
+    observed = dict(status="risk", affected=1, sectors=[1920, 0])
+    write(role / "state", "in_sync,write_error,want_replacement\n")
+    write(bad, "".join(f"{32768+128*i} 128\n" for i in range(15)))
+    observe(dict(observed, flags=[3, 0]))
+    write(role / "state", "in_sync\n")
+    write(bad, "32768 512\n33280 512\n33792 512\n34304 384\n")
+    observe(observed)
+    write(pending, "32768 128\n")
+    observe(dict(observed, pending=[128, 0]))
+    write(pending, "")
+    write(peer / "bad_blocks", "34680 24\n")
+    observe(dict(status="overlap", affected=3, sectors=[1920, 24], overlap=8))
+    write(peer / "bad_blocks", "")
+    write(md / "degraded", "1\n")
+    write(md / "sync_action", "recover\n")
+    peer.rename(md / "detached")
+    write(role / "state", "in_sync,write_error\n")
+    observe(dict(observed, flags=[1, 0], unknown=2), "degraded")
+    (md / "detached").rename(peer)
+    write(md / "degraded", "0\n")
+    write(md / "sync_action", "idle\n")
+    write(role / "state", "in_sync\n")
+    write(bad, "")
+    pending.unlink()
+    observe(dict(status="unknown", unknown=1), "unavailable")
+    write(pending, "")
+    assert "raid healthy" not in (work / "notices").read_text()
+    observe({}, "healthy")
+    assert (work / "notices").read_text().count("raid healthy") == 1
+    # Shell compatibility path without the helper cannot claim clear.
+    (work / "bbl").unlink()
+    assert sample(stamp, "sample")["raid"]["bbl"] == dict(CLEAR_BBL, status="unknown", unknown=3)
+
+
 def trend_windows(busybox):
     history = HERE / "storage-policy/storage-smart-history.awk"
     now = 1700000000
@@ -839,6 +906,7 @@ def readwrite_polling(work, busybox):
     for deployed, fixture in (
         ("id -u", "printf 0"),
         ("rw_owner=/run/", f"rw_owner={work}/run/"),
+        ("/usr/sbin/revival-storage-health-c", f"{work}/bin/bbl"),
         ("disk=/sys/class/block/md0", f"disk={work}/sys/class/block/md0"),
         ("array=/dev/md0", f"array={work}/dev/md0"),
         ('[ -b "$array" ]', '[ -f "$array" ]'),
@@ -855,6 +923,11 @@ def readwrite_polling(work, busybox):
         source = source.replace(deployed, fixture)
     script = work / "rw"
     write(script, source)
+    write(work / "bin/bbl", """#!/bin/sh
+test "$1:$2" = "bbl:$W/sys/class/block/md0/md" || exit 4
+if test -f "$W/bbl-rc"; then exit "$(cat "$W/bbl-rc")"; fi
+exit 0
+""", 0o700)
     write(work / "bin/metadata", """#!/bin/sh
 printf '%s\n' "$1" >>"$W/metadata-reads"
 case "$1" in
@@ -883,6 +956,11 @@ esac
         assert result.returncode == code, result
         return result
 
+    for code in (3, 4, 127):
+        write(work / "bbl-rc", str(code))
+        for mode in ("status", "cached-status", "live-status"):
+            assert "check=member_bad_blocks" in status(mode, 1).stderr
+    (work / "bbl-rc").unlink()
     status("cached-status", 0)
     assert not (work / "metadata-reads").exists()
     write(sys / "md/array_state", "write-pending\n")
@@ -982,6 +1060,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="revival-storage-health-") as directory:
         exercise(Path(directory), busybox)
         exercise(Path(directory) / "wakes", busybox, wakes=True)
+        exercise(Path(directory) / "residual", busybox, bbl=True)
         readwrite_polling(Path(directory) / "readwrite", busybox)
     trend_windows(busybox)
     print("PASS managed MD identity, four HDDs, guarded SMART and trends, cache, alerts, bounded standby, packaging")

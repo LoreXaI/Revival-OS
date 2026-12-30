@@ -280,13 +280,13 @@ function smartInventory(data, health) {
   }).sort((a, b) => (a.bay ?? 5) - (b.bay ?? 5) || a.name.localeCompare(b.name));
 }
 
-function renderStorageProtection(protection, uptime) {
+function renderStorageProtection(protection, uptime, activeCode) {
   const mode = protectionModes.get(protection?.mode);
   protectionSection.hidden = !mode;
   protectionSettings.hidden = !mode || !administrator;
   if (!mode) return;
   protectionMode.textContent = [
-    mode, alertMessages.get(protection.reason), smartLabel(protection.reason_volume),
+    mode, protection.reason !== activeCode && alertMessages.get(protection.reason), smartLabel(protection.reason_volume),
     smartCount(protection.sample_uptime) ? "Valutazione a " + measurement(protection.sample_uptime,"s") + " dall’avvio" : "",
     smartCount(protection.sample_uptime) && finite(uptime) && uptime >= protection.sample_uptime
       ? elapsedText(uptime - protection.sample_uptime) : "",
@@ -305,11 +305,23 @@ function renderStorageProtection(protection, uptime) {
       smartTable("Array RAID", ["Array", "Livello", "Stato", "Membri mancanti", "Guasti ancora tollerati",
         ...(failures ? ["Membri con SMART fallito"] : []), "Disponibilità"],
         arrays.map(array => [
-          array.name, smartLabel(array.level).toUpperCase(), arrayHealth.get(array.state) ?? storageStates.get(array.state) ?? null,
+          array.name, smartLabel(array.level).toUpperCase(), raidLabel(arrayHealth.get(array.state) ?? storageStates.get(array.state), bblWarning(array)),
           array.missing, array.tolerance_remaining,
           ...(failures ? [smartCount(array.smart_failed_members) ? array.smart_failed_members : null] : []),
           storageAvailability.get(array.availability),
         ])));
+    const observed = arrays.filter(array => array.bbl !== undefined);
+    if (observed.length) {
+      protectionDetails.append(element("h3", "Segnalazioni RAID1"),
+        element("p", "Il ruolo MD identifica una copia, non la baia. I conteggi sono in settori da 512 B. I settori in attesa di conferma non vanno sommati ai segnalati.", "field-hint"),
+        smartTable("Segnalazioni RAID1", ["Array", "Ruolo MD", "Segnalati", "In attesa", "Comuni alle copie", "Altre segnalazioni"],
+          observed.flatMap(({name, bbl}) => [0, 1].map(role => {
+            const unknown = !bblRoleKnown(bbl, role);
+            return [name, role, unknown ? null : bblCount(bbl.sectors?.[role]),
+              unknown ? null : bblCount(bbl.pending?.[role]), bbl?.unknown === 0 ? bblCount(bbl.overlap) : null,
+              unknown && !bbl?.flags?.[role] ? null : bblFlags(bbl?.flags?.[role])];
+          }))));
+    }
   }
   if (volumes.length) {
     protectionDetails.append(element("h3", "Filesystem"),
@@ -330,7 +342,8 @@ function storageHealth(data) {
     .filter(bay => bay?.state === "empty" && Number.isInteger(bay.number) && bay.number >= 1 && bay.number <= 4 &&
       !disks.some(disk => disk.bay === bay.number)) : [];
   const age = storageAge(data);
-  const raid = storageStates.get(health?.raid?.state) ?? "Non determinato";
+  const warning = bblWarning(health?.raid);
+  const raid = raidLabel(storageStates.get(health?.raid?.state) ?? "Non determinato", warning);
   const mounts = Array.isArray(data.mounts) ? data.mounts.filter(mount =>
     typeof mount.name === "string" && (mount.name === "/srv/revival/data" || /^\/srv\/revival\/volumes\/[^/]+$/.test(mount.name))) : null;
   const reportedVolumes = Array.isArray(data.storage_protection?.volumes) && data.storage_protection.volumes.length
@@ -338,8 +351,9 @@ function storageHealth(data) {
   const confirmed = disks.filter(disk => disk.health === "good" && disk.freshness === "fresh").length;
   const diskRisk = ["critical", "degrading", "attention"].find(level => disks.some(disk => disk.health === level));
   const hasHardwareAlert = activeStorageAlert(data.storage_alert);
-  const raidRisk = health?.raid?.state === "degraded" ? "degrading"
-    : health?.raid?.state === "unavailable" ? "attention" : null;
+  const raidRisk = health?.raid?.bbl?.status === "overlap" ? "critical"
+    : health?.raid?.state === "degraded" ? "degrading"
+    : warning || health?.raid?.state === "unavailable" ? "attention" : null;
   const fsRisk = mounts?.some(mount => mount.readonly) ? "attention" : null;
   const hardwareRisk = hasHardwareAlert ? data.storage_alert.severity === "error" ? "critical" : "attention" : null;
   const protectRisk = {warning: "attention", limited: "attention", paused: "degrading", shutdown: "critical"}[data.storage_protection?.mode];
@@ -380,7 +394,7 @@ function storageHealth(data) {
   ]);
   smartCpu.hidden = smartTicks.hidden;
   renderHardwareAlert(data.storage_alert);
-  renderStorageProtection(data.storage_protection, data.uptime_seconds);
+  renderStorageProtection(data.storage_protection, data.uptime_seconds, hasHardwareAlert ? data.storage_alert.code : null);
   window.revivalDashboard.showSmartRaidContext?.(data);
 
   const revision = JSON.stringify([disks.map(({age, energy, energyActivityAge, energyIsFresh, ...disk}) => disk), empty, administrator]);

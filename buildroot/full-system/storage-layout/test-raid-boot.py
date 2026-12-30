@@ -170,6 +170,7 @@ echo S53revival-rtorrent >$runtime/services
 resume_services
 """
     code = (CODE.replace("/run/revival-raid-write.owner", "$fixture/proof")
+            .replace('/usr/sbin/revival-storage-health-c bbl "$md/md"', 'test ! -e "$fixture/bbl-veto"')
             .replace("/etc/init.d/$service", "$fixture/$service")
             .replace("/usr/lib/revival/storage-protection.sh", "$fixture/gate")
             .replace("/usr/lib/revival/service-recovery.sh", str(helpers)))
@@ -179,6 +180,10 @@ resume_services
     run(root, body, code=code)
     assert not (root / "client").exists() and (root / "services").exists()
     gate.write_text(guard.replace("$BIT", "0"))
+    (root / "bbl-veto").touch()
+    run(root, "runtime=$fixture; resume_services", code=code)
+    assert not (root / "client").exists() and (root / "services").exists()
+    (root / "bbl-veto").unlink()
     run(root, "runtime=$fixture; resume_services", code=code)
     assert (root / "client").read_text() == "start\n" and not (root / "services").exists()
     print("PASS protected P2P waits without exhausting retries and resumes once")

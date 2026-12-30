@@ -168,8 +168,35 @@ def run():
         f.write_text(exact)
         assert check('workload=1')[key]
         f.write_text(exact+'\n')
-        assert check('workload=1')[key] is None
+        if name=='storage-protection':
+            assert check('workload=1',match=False)[key]
+        else:
+            assert check('workload=1')[key] is None
         f.write_text(good)
+    # Synthetic boundary, not a physical configuration. At the producer limits
+    # eight mirrored arrays with BBL metadata and their mounted volumes can
+    # exceed r5's 4096 bytes. Keep its exact-boundary check, except that only
+    # the current reader should now accept 4097 bytes.
+    limit=8192
+    bbl=dict(status="overlap",affected=3,unknown=0,sectors=[123456789012,987654321012],
+             pending=[123456789012,987654321012],flags=[1,2],overlap=123456789012)
+    large=dict(schema=1,sample_uptime=200000,mode="warning",reason="raid-bbl-overlap",
+               reason_volume=None,shutdown_armed=False,evaluated_generation=123456,
+               arrays=[dict(name=f"md{127+i}",level="raid1",state="active-idle",sync_action="idle",missing=0,
+                            tolerance_remaining=0,availability="read-write",smart_failed_members=0,bbl=bbl)
+                       for i in range(8)],
+               volumes=[dict(mountpoint=f"/srv/revival/volumes/00000000-0000-0000-0000-{i:012x}",device=f"md{127+i}",
+                             availability="read-write",used_percent=20,space="normal",services=[]) for i in range(8)])
+    serialized=json.dumps(large,separators=(',',':'))
+    assert 4096<len(serialized)<limit,len(serialized)
+    f=cache(4)
+    good=f.read_text()
+    for size in (len(serialized),limit):
+        f.write_text(serialized+"\n"*(size-len(serialized)))
+        assert check(match=False)['storage_protection']==large
+    f.write_text(f.read_text()+'\n')
+    assert check(match=False)['storage_protection'] is None
+    f.write_text(good)
     h=cache(0)
     good=h.read_text()
     for bad in ['','{"schema":2,"x":1}','{"schema":1,"x":3','[1]','{}','  '+good]:
@@ -226,6 +253,15 @@ def run():
     assert check()['storage_alert']['acknowledged'] is False
     ack.write_text(('0'*32+'\n')*31+tag+'\n')
     assert check()['storage_alert']==dict(id=tag,code='raid-degraded',severity='error',bay=None,acknowledged=True)
+    # Extend the pinned historical comparisons with the current shell reader.
+    helper = (HERE.parents[1]/'full-system/storage-events/storage-alert-cache.sh').read_text()
+    Path('usr/lib/revival/storage-alert-cache.sh').write_text(helper.replace('/proc/uptime','./proc/uptime'))
+    for code in ('raid-bbl', 'raid-bbl-unknown', 'raid-bbl-overlap', 'raid-bbl-cleared', 'raid-bbl-extra'):
+        alert.write_text(valid.replace('raid-degraded', code))
+        expected = None if code.endswith(('cleared','extra')) else dict(
+            id=tag,code=code,severity='error',bay=None,acknowledged=True)
+        assert check()['storage_alert']==expected
+    alert.write_text(valid)
     Path('usr/lib/revival/storage-alert-cache.sh').unlink()
     assert check()['storage_alert'] is None
     print(f'PASS {checks} CGI cases, {paired} shell-equivalence byte comparisons, child/FD check per case')

@@ -23,7 +23,7 @@ assert BB and os.geteuid() and __debug__
 def setup(w):
     # Reuse the repository's synthetic RAID and fake storage commands only.
     path = BASE / "test-storage-health.py"
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == "c0b513deae894094761d2f8992ac4b748ee8e5329556483e72d954b91284a7fd"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == "911d9e3c874c0b176321ac2cd040c2ed731445491e7a40a30ac05cfd80134d09"
     text = path.read_text()
     init = (text[:text.index('    assert sample(1)')] +
             text[text.index('    write(array / "diskseq"'):text.index('    healthy = sample(20)')])

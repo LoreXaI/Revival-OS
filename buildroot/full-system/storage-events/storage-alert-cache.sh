@@ -21,6 +21,7 @@ storage_alert_read() {
     case "$alert_severity" in info|warning|error) ;; *) return 1 ;; esac
     case "$alert_code" in
         smart-warning|smart-failure|disk-degrading|raid-degraded|raid-rebuild|space-low|volume-full) ;;
+        raid-bbl|raid-bbl-overlap|raid-bbl-unknown) ;;
         filesystem-unavailable|heat|fan-fault|protective-shutdown|sata-errors|scsi-timeouts|ext4-errors) ;;
         *) return 1 ;;
     esac

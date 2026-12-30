@@ -152,6 +152,13 @@ scan_members() {
     registered_nodes=$(printf '%s' "$inventory" | sort)
 }
 
+# Only for the complete two-member RAID1. Never gate assembly for explicit
+# read-only rescue or teardown of an incomplete recovery on this snapshot.
+bbl_clear() {
+    [ "$level:$expected_count" != raid1:2 ] ||
+        /usr/sbin/revival-storage-health-c bbl "$md/md" >/dev/null
+}
+
 examine_member() {
     # The scanner requires known native MD members, including matching layout,
     # chunk and used-size information even on a previously detached candidate.
@@ -182,6 +189,11 @@ examine_member() {
             if (cold=="cold" && (f["State"]!="clean" || f["Feature Map"] !~ /^0x[0189]$/)) exit 1
             suffix=""
             if (cold=="cold") suffix="|" role_map[1]
+            # A reserved empty log and a legacy member with no log are both
+            # compatible. Completion must reject a populated log after reboot,
+            # even if the kernel reports in_sync without any additional flags.
+            if (level=="raid1" && count==2 && (cold=="complete" || cold=="boot") &&
+                (f["Feature Map"] !~ /^0x[01]$/ || f["Bad Block Log"] ~ /bad blocks present/)) exit 1
             if (cold=="boot") {
                 if (role_map[1] !~ /^A+$/) exit 1
                 if (level=="raid0") {

@@ -207,6 +207,8 @@ expected_mount() {
 }
 
 resume_services() {
+    /usr/sbin/revival-storage-health-c bbl "$md/md" >/dev/null ||
+        fail 'Integrità dei membri non confermata. Ripresa dei servizi sospesa.'
     local services service launcher failed='' active
     if exists "$hold"; then
         ! exists "$resume" && mv -- "$hold" "$resume" && sync || fail 'Ripristino dei servizi non registrabile.'
