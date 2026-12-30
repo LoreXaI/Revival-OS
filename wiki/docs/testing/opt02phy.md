@@ -1,10 +1,26 @@
 # OPT-02-PHY · Dove conviene anticipare le letture?
 
-**Candidata 1.91 b91e2f8, laboratorio ba616bf, Linux 6.12.119.** Portare al confronto fisico N256 e N512 con due worker e pipe originale. Valutare a parte l'anticipo di md0. A 256 KiB il guest dimezza quasi le operazioni dei membri sui flussi lunghi, ma in alcune interruzioni legge molto più del necessario. Conservare il riferimento finché il banco non dimostra il bilancio complessivo.
+**Candidata 1.91, Linux 6.12.119.** Confronto NFS in RAM concluso con due worker e pipe originale. N256 selezionata per la candidata, N512 conservata per i flussi lunghi. Previsioni su b91e2f8 e laboratorio ba616bf. Valutare a parte l'anticipo di md0. A 256 KiB il guest dimezza quasi le operazioni dei membri sui flussi lunghi, ma in alcune interruzioni legge molto più del necessario. L’integrazione e la verifica dell’immagine di servizio competono ad A e B.
 
 [Indice](index.md) · [OPT-02 e primo confronto NFS lungo](opt02.md) · [HW-TX-01](hw-tx-01.md) · [Kit e previsioni](https://github.com/LoreXaI/Revival-OS/tree/eae04971c89307a01b80a892004079ae797d9bd2/tools/kirkwood-sim/opt02phy)
 
-Il [controllo passivo di B](evidence/opt02phy/v1/preflight.json) riporta 65.536 B, due thread NFSD e anticipo 128 KiB sul volume. Il guest inizia a 32 KiB di NFSD. I confronti HTTP e NFS sotto riportati provengono da ARM926 con 256 MiB, due endpoint TCP sullo stesso core, ext4 RAID1 metadata 1.0, LDMIA-U e dischi virtuali. I tempi includono il client. Il seguente controllo locale copre il 7042. Restano separati i descrittori EDMA e il MAC reale.
+Il [controllo passivo di B](evidence/opt02phy/v1/preflight.json) riporta 65.536 B, due thread NFSD e anticipo 128 KiB sul volume. Il guest inizia a 32 KiB di NFSD. Le simulazioni HTTP e NFS usano ARM926 con 256 MiB, due endpoint TCP sullo stesso core, ext4 RAID1 metadata 1.0, LDMIA-U e dischi virtuali. I tempi includono il client. Il controllo fisico RA-02 copre il 7042. NFS-04 usa il Feroceon con un export in RAM. Restano separati i descrittori EDMA e il MAC reale.
+
+## Quale limite NFS conviene sul Feroceon?
+
+**A ha selezionato N256 con anticipo MD invariato a 128 KiB per la candidata.** Il [lotto fisico NFS-04](https://github.com/LoreXaI/Revival-OS/tree/9b26a3348e6188a10e50f35fa5820e375d6f7bf5/wiki/docs/testing/evidence/opt-02-phy/v6) misura un export temporaneo isolato e sei mount nuovi con due worker e pipe originale. I controlli confermano readback, drenaggio e ritorno a 64 KiB. I dati non misurano il 7042, la durabilità su disco o la concorrenza. I turni esclusi rimangono separati.
+
+| NFSD KiB | READ per MiB | WRITE + COMMIT | READ 32 MiB in MiB/s | Primo MiB in ms | Massimo dei 31 intervalli successivi in ms |
+|---|---:|---:|---:|---:|---:|
+| 64 | 16 | 17 + 1 | 103,68 / 96,97 | 10,67 / 10,84 | 11,36 / 28,85 |
+| 256 | 4 | 5 + 1 | 110,99 / 108,85 | 11,99 / 12,69 | 9,01 / 11,35 |
+| 512 | 2 | 3 + 1 | 110,80 / 110,77 | 15,95 / 15,93 | 9,12 / 9,04 |
+
+Ordine 64–256–512–512–256–64, per riga andata e ritorno. Contenuto verificato, nessun invio RPC supplementare nei trasferimenti. WRITE da 1 MiB + 37 B con fsync conclusa. Rsize e wsize negoziati corrispondono ai tetti. Le [previsioni congelate 1 e 2](https://github.com/LoreXaI/Revival-OS/blob/eae04971c89307a01b80a892004079ae797d9bd2/tools/kirkwood-sim/opt02phy/FORECAST.md) trovano riscontro per la geometria. **Il risparmio CPU resta indeterminato.** I bordi NAS comprendono più fasi, da 156 a 256 tick occupati, contro letture di circa 0,29–0,33 s. La variazione non si può assegnare alle sole READ.
+
+N256 supera N64 del 7,05% e 12,25%. Anche il riferimento varia del −6,47% fra gli estremi. N512 rispetto a N256 paga 3,97/3,24 ms sul primo MiB e recupera 3,48/8,34 ms sui 31 successivi. Il saldo su 32 MiB è +0,48/−5,10 ms di durata, −0,17/+1,77% di banda. Il massimo iniziale di N512 è distinto dalle pause successive. Il margine sui flussi più lunghi richiede una misura dedicata prima di preferire N512. Questi due ordini sullo stesso avvio non forniscono una stima della variabilità fra avvii.
+
+Il [replay indipendente](https://github.com/LoreXaI/Revival-OS/blob/b6d1557d6629d5b8e056c1ad5549830001904257/tools/kirkwood-sim/opt02phy/nfs04.py) rilegge direttamente le consegne cumulative, i conteggi RPC e i bordi CPU. Da `tools/kirkwood-sim/opt02phy` eseguire `python3 -B nfs04.py /percorso/v6` sulla directory pubblicata dalla candidata e confrontare con [il profilo ridotto](evidence/opt02phy/v2/nfs04.json). Le impronte verificano i due ingressi. Gli scarti confrontano coppie nello stesso ordine. Il p95 riguarda i 31 intervalli successivi alla prima consegna. [Manifesto](evidence/opt02phy/v2/manifest.json) e [impronte](evidence/opt02phy/v2/SHA256SUMS.txt). Il simulatore conserva la prima consegna distinta dal ritmo successivo senza ricalibrare i costi kernel.
 
 ## Quale previsione conferma il 7042?
 

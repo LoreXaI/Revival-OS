@@ -1,0 +1,19 @@
+{
+  "attachments": {
+    "nfs04.json": "f09ef1391bae88d5ff1ae40c2bfff5b961010ae4c34bea1d643683b45246c9c3"
+  },
+  "code": "b6d1557d6629d5b8e056c1ad5549830001904257",
+  "limits": "Isolated RAM only. 32 MiB read, 1 MiB + 37 B write. CPU ticks span multiple phases. No storage or service projection.",
+  "reproduce": [
+    "python3 -B tools/kirkwood-sim/opt02phy/nfs04.py /path/to/v6",
+    "compare stdout with nfs04.json"
+  ],
+  "sources": [
+    "candidate/1.91 9b26a3348e6188a10e50f35fa5820e375d6f7bf5 wiki/docs/testing/evidence/opt-02-phy/v6",
+    "samples.json d91261294ca0c9f24edf520584e3a55ad1e23378d7dafd91d0272eb188c4cbe0",
+    "closure.json 7f96cfbaca9a4a73ae53cc2a7d9a4336deb0fbba47ada32b6eb5ef53a27f2864",
+    "FORECAST.md eae04971c89307a01b80a892004079ae797d9bd2 a36f4eb3ae8f174231dce1d3c749a21c3896e816d80023c45e6d5defe9e2df4a"
+  ],
+  "topic": "opt02phy",
+  "version": "v2"
+}
