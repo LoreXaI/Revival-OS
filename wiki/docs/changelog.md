@@ -5,7 +5,7 @@
 - **Storage e servizi.** [RAID1 LDMIA-U](testing/raid1-191.md), [CTR/CESA per Samba e MC-14 per rTorrent](testing/opt-01.md), [NFS con blocchi massimi di 256 KiB](testing/opt-02-phy.md). L’anticipo di lettura MD resta a 128 KiB.
 - **eSATA.** La patch [SATA-01B](testing/sata-01-r.md) abilita entrambe le porte Kirkwood con MPP15 e MPP16. DTB `5864b79f` verificato nella NOR. Resta la [prova di ciascuna presa con disco dedicato](testing/sata-01-r.md#scheda).
 - **Monitoraggio.** [OPT-03](testing/opt-03.md) porta il supervisore in C e il monitor LCD a eventi. La candidata mantiene RX128, TX512 e le temporizzazioni H3. Le varianti DIAG-V3 restano sperimentali.
-- **Registro dei blocchi difettosi, in qualifica.** [RAID1-BBL-02](testing/raid1-bbl-02.md) aggiunge in SMART la verifica di compatibilità e una procedura amministrativa distinta per predisporre il registro. La sola ispezione lascia invariati i metadati. L’attivazione sospende i servizi del volume e richiede un backup verificato.
+- **Registro dei blocchi difettosi.** [RAID1-BBL-02](testing/raid1-bbl-02.md) aggiunge in SMART la verifica di compatibilità e una procedura amministrativa distinta per predisporre il registro. Sul TS-419P+ sono state verificate due riserve da 4 KiB, predisposte dalla dashboard senza riavvio. La sola ispezione lascia invariati i metadati. L’attivazione sospende i servizi del volume e richiede un backup verificato.
 
 **[LCD-EVENT sul Feroceon](testing/h3-191.md#lcd-event).** Dopo la rimozione del polling del monitor da 300 ms, il display ha segnalato la disconnessione Ethernet, rilevato il ritorno del collegamento e aggiornato l’indirizzo IP senza ritardo percepibile né intervento manuale sul servizio.
 

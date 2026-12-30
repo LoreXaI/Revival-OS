@@ -1,6 +1,6 @@
 # RAID1-BBL-02 · Abilitare il registro dei blocchi difettosi
 
-**Esperimento per la 1.91, in revisione.** In ARM926 la dashboard e il gestore possono predisporre il registro persistente su due membri RAID1 compatibili senza riavviare il sistema. La prova integrata usa Firefox, il broker e un gestore ARM926 con sessione sintetica. L'operazione interrompe i servizi del volume. La modifica dei dischi del NAS richiede una qualifica fisica e un'autorizzazione specifica. La p1 ordinaria LCD `2dbe2c52` include [BBL-01](raid1-bbl-01.md), che segnala i difetti. La revisione per il banco è identificata dalla p1 `bfbc1f3f`.
+**Candidata 1.91 su TS-419P+, p1 `bfbc1f3f`.** Un amministratore ha attivato il registro su entrambe le unità del RAID1 QNAP storico dalla pagina SMART. Il NAS ha mantenuto lo stesso avvio. Il lavoro richiede un fermo dei servizi del volume. La [prima correzione di integrità](raid1-bbl-01.md) rileva difetti residui anche dopo il riassemblaggio. Questa funzione aggiunge l’ispezione e l’attivazione esplicita, senza modificare automaticamente gli array esistenti.
 
 Il registro conserva gli intervalli segnalati da Linux MD. Se una lettura può essere servita dall'altra copia, il volume può restare utilizzabile anche con ridondanza localmente ridotta. Il registro non ripara la superficie e non sostituisce SMART o il backup. Un vecchio RAID senza registro può essere sano. Anche con entrambe le unità sincronizzate, un intervallo registrato richiede attenzione.
 
@@ -33,7 +33,7 @@ La predisposizione di otto settori equivale a 4096 byte per membro e fino a 512 
 | Coppie nuove 1.0 e 1.2 con e senza bitmap interna | Le quattro coppie hanno 512 voci per membro a −8 o +16. Mappa 0x1 con bitmap, 0x0 senza. Il gestore controlla le creazioni e segnala eventuali discrepanze |
 | Singolo, RAID0, RAID1 con oltre due membri, RAID10, RAID5, RAID6 | Funzioni ordinarie esercitate nella matrice. Classificazione di coppia fuori ambito. Il formato dei metadati da solo non dimostra l'uso del registro da parte della personalità MD |
 
-Il controllo del margine ammette otto settori e respinge sei su file sintetici. Il limite esatto resta da confermare attraverso mdadm. Per il QNAP fisico BBL-01 ha accertato l'assenza del registro su entrambi i membri. L'uso effettivo della zona da parte del firmware storico richiede ancora verifica indipendente. Anche un'area uniforme non prova da sola la disponibilità per altri usi.
+Il controllo del margine ammette otto settori e respinge sei su file sintetici. Il limite esatto resta da confermare attraverso mdadm. Per il QNAP fisico BBL-01 ha accertato l'assenza del registro su entrambi i membri. Le letture fisiche descritte sotto hanno trovato l’intera zona a zero. Anche un'area uniforme non prova da sola la disponibilità per altri usi.
 
 ## Come il gestore mantiene il controllo
 
@@ -90,7 +90,7 @@ Un campione per condizione sull'orologio del guest, con attese di avvio incluse.
 
 La riga autonoma mantiene visibile la disponibilità anche con il dettaglio RAID chiuso. L'alternativa nel dettaglio chiuso la nascondeva. Nel [dialogo su schermo stretto](../images/raid1-bbl-02-mobile.png) la conferma del backup e il codice sono distinti e il contenuto può scorrere. In Gestione RAID la nuova creazione conserva il proprio esito anche se occorre verificare la riserva. Restano da controllare lettori di schermo, tema chiaro e dispositivi tattili reali.
 
-Firefox con dati sintetici ha verificato il diniego al ruolo non amministrativo, scadenza, cambi di identità, doppio clic, riapertura dello stato e download a più parti. La schermata a riposo e la guida non effettuano nuove ispezioni dei dischi. La [variazione degli asset](evidence/raid1-bbl-02/v1/ui.json) è di 17 936 byte non compressi per SMART a cache vuota e altri 838 byte nel modulo Gestione RAID. Restano da verificare l'interazione fra vere sessioni amministrative, la riapertura del lavoro tramite il broker in produzione e il comportamento dello standby sul NAS.
+Firefox con dati sintetici ha verificato il diniego al ruolo non amministrativo, scadenza, cambi di identità, doppio clic, riapertura dello stato e download a più parti. La schermata a riposo e la guida non effettuano nuove ispezioni dei dischi. La [variazione degli asset](evidence/raid1-bbl-02/v1/ui.json) è di 17 936 byte non compressi per SMART a cache vuota e altri 838 byte nel modulo Gestione RAID. Il caso di due vere sessioni amministrative concorrenti e la riconnessione dopo la perdita di una risposta sul NAS restano distinti dalla prova sintetica.
 
 Le due compilazioni della [composizione di laboratorio](evidence/raid1-bbl-02/v1/build.json) producono la stessa p1 `99874d49` e lo stesso manifesto. Cambiano sette file su 1626 voci e 247 blocchi da 4096 byte rispetto a LCD. Controllati e2fsck in sola lettura, permessi, contenuti, ritorno byte per byte in memoria e identità degli ingressi H3, inclusi uImage, RootFS1 e SATA-01B. Le impronte dei file MD presenti nella p1 sono in `p1_modules`, separate dai riferimenti ereditati in `modules`. Restano invariati kernel, NOR, supervisore C, LCD, CTR, MC-14, LDMIA-U e N256. La composizione privata è senza firma per dispositivo.
 
@@ -132,9 +132,30 @@ Le [letture indipendenti](evidence/raid1-bbl-02/phy-v1/regions.json) coprono cia
 
 Il primo controllo si era fermato prima della lettura. Il percorso dell’immagine era duplicato e debugfs restituiva successo con uscita vuota. Lo strumento locale ora controlla il percorso, la diagnostica, il contenuto e l’impronta della politica di protezione. Sei regressioni e una ricomposizione identica di p1 verificano la correzione.
 
-## Decisione per A e B
+### Attivazione fisica dalla dashboard
 
-**La revisione offline ammette la p1 alla qualifica di installazione e ispezione. L'aggiornamento dei metadati fisici resta sospeso.** La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/tree/818fee736b27b6f822be6cc7f5a94b4e970e3d58/tools/raid1-bbl-02) separa test dei metadati, gestore, browser e composizione. Il [manifesto](evidence/raid1-bbl-02/v1/manifest.json) fissa la revisione del Metodo 1.1, le fonti della candidata, i commit, gli ingressi privati e le due schermate. I file binari di sistema, i dettagli dei dischi e le console complete restano in laboratorio. Confrontare le [impronte](evidence/raid1-bbl-02/v1/SHA256SUMS.txt) e rieseguire la verifica pubblica dalla radice.
+Prima della decisione sono stati confrontati separatamente i due superblocchi originali con gli identificativi della precedente acquisizione. Il controllo ha verificato checksum, ruoli, UUID di array e membri, geometria e contatori degli eventi uguali. L’operatore ha confermato il backup indipendente dei dati da conservare, l’alimentazione stabile e la chiusura degli accessi. La coppia firmata e le copie private dei metadati erano disponibili. La prova separata di smontaggio è stata omessa per evitare un secondo fermo che non avrebbe verificato la scrittura parziale.
+
+Dopo il consenso esplicito, un campione SMART più vecchio di 300 secondi ha rinviato il clic. Il campione nativo successivo ammesso aveva 16 secondi, senza settori riallocati, pendenti o non correggibili. Nessun riferimento aperto osservato nei due controlli sul percorso del volume e contatori di lettura e scrittura NFSv3 stabili. Sono osservazioni puntuali. Non garantiscono l’assenza di accessi futuri.
+
+L’amministratore ha generato un nuovo piano e lo ha confermato una sola volta. Il [riscontro fisico](evidence/raid1-bbl-02/phy-v1/activation.json) documenta il passaggio osservato da `restoring` a `prepared` sullo stesso avvio. Il diario conserva l’ultimo stato. **19 s** separano i tempi di modifica di `intent` e `completed`, a risoluzione di un secondo. Non è disponibile la durata precisa dell’interruzione di SMB o NFS. Le finestre del guest usano estremi diversi e non consentono di calcolare un rallentamento sul NAS.
+
+| Riscontro per membro | Prima | Dopo |
+| --- | ---: | ---: |
+| Settori dati da 512 B | 3 903 891 112 | 3 903 891 112 |
+| Posizione dati / superblocco | 0 / 3 903 891 368 | invariata |
+| Riserva BBL | assente | 8 settori a −8, 512 intervalli nominali |
+| Spazio residuo prima della riserva | 256 settori | 248 settori |
+| Feature Map | 0x0 | 0x0 |
+| Registro | assente | predisposto, vuoto |
+
+La rilettura di 8192 byte per ruolo ha confermato le due riserve vuote e i checksum validi. Sono invariati UUID, ruoli, capacità e formato 1.0. Nel confronto a volume rimontato sono avanzati il tempo di aggiornamento e il contatore eventi, concorde su entrambi i membri. Il controllo a freddo del gestore ammette variazioni più ristrette. MD è tornato pulito e inattivo con due membri sincronizzati, senza intervalli segnalati o in attesa di riconoscimento. La modalità di accesso e lo stato dei servizi corrispondono al campione iniziale.
+
+L’esportazione scaricata dalla dashboard corrisponde al lavoro concluso. Il verificatore ha controllato le cinque voci dell’archivio di 22 016 byte, i due metadati salvati e il legame con la coppia. Non pubblicare il file, i codici di conferma, il contenuto dei dischi o le identità. Conservare il backup dei dati indipendentemente da questo archivio.
+
+## Riproduzione e limiti
+
+La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/tree/818fee736b27b6f822be6cc7f5a94b4e970e3d58/tools/raid1-bbl-02) separa test dei metadati, gestore, browser e composizione. Il [manifesto](evidence/raid1-bbl-02/v1/manifest.json) fissa la revisione del Metodo 1.1, le fonti della candidata, i commit, gli ingressi privati e le due schermate. I file binari di sistema, i dettagli dei dischi e le console complete restano in laboratorio. Confrontare le [impronte](evidence/raid1-bbl-02/v1/SHA256SUMS.txt) e rieseguire la verifica pubblica dalla radice.
 
 ```sh
 E=wiki/docs/testing/evidence/raid1-bbl-02/v1
@@ -142,8 +163,6 @@ E=wiki/docs/testing/evidence/raid1-bbl-02/v1
 python3 -B tools/raid1-bbl-02/review.py "$E"
 ```
 
-1. **B** coordina una prima finestra di sola ispezione con dischi già attivi. Verificare immagine e soccorso, identità, seriali, ruoli, checksum, tempi di manutenzione e standby. Acquisire separatamente la regione libera di entrambi i membri con la procedura autorizzata, identificarne gli eventuali contenuti proprietari e confrontare il piano senza confermarlo. Se necessario esercitare separatamente smontaggio e ritorno ordinari senza aggiornamento.
-2. Per una eventuale scrittura servono qualifica ordinaria conclusa, revisione favorevole, backup indipendente verificato, materiale di recupero disponibile, accesso amministrativo presidiato, alimentazione stabile e **autorizzazione esplicita dell'operatore**. Se una condizione manca, fermarsi. Solo il percorso amministrativo qualificato può effettuare la conversione.
-3. Dopo l'intervento verificare entrambi i registri, dati, dimensioni, UUID, filesystem, ripresa RO o RW e servizi precedentemente attivi. Controllare anche HTTP, SMART, LCD, supervisione, standby e il successivo avvio programmato. Vietate iniezioni di guasti o interruzioni volontarie dell'alimentazione sull'hardware reale.
+Il controllo indipendente delle due catture è descritto in `tools/raid1-bbl-02/README.md`. Al prossimo riavvio programmato verificare il normale assemblaggio e la persistenza delle due riserve. Nessun riavvio aggiuntivo per completare questa verifica.
 
-La qualifica rimane circoscritta alle condizioni documentate. In particolare mancano la prova di interruzione elettrica reale, una simulazione esaustiva delle scritture parziali e dei fallimenti differiti della chiavetta, la verifica di tutte le applicazioni installabili durante il fermo e le misure fisiche. La stabile 1.90 resta invariata. A cura di A, alla promozione, trasferire in candidata e poi nell'indice ufficiale di main le sole garanzie dimostrate, mantenendo il riferimento all'evidenza sperimentale.
+Il risultato riguarda questa coppia di dischi e questo firmware. Non è generalizzabile a tutti i formati QNAP. Guasti e interruzioni sono confinati al laboratorio sintetico. Le prove non coprono tutte le combinazioni di errori differiti della chiavetta o di applicazioni installabili. La stabile 1.90 resta invariata.

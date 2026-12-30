@@ -54,6 +54,42 @@ def read_parent(root):
     return json.loads((root.parent / "v1/build.json").read_bytes())
 
 
+def physical(root):
+    def read(name):
+        return json.loads((root / (name + ".json")).read_bytes())
+
+    boot = read("installation")
+    frozen = json.loads((root.parent / "v2/freeze-v2.json").read_bytes())
+    require(boot["p1"] == frozen["p1_sha256"] and boot["phase"] == "installed"
+            and boot["same_gpt"] and boot["new_boot"] and boot["same_md_notes"]
+            and boot["p2_mounted"] and boot["assets_verified"] == 33, "installation")
+    gaps, job = read("regions"), read("activation")
+    require(job["commit"] == frozen["commit"] and gaps["operator_cancelled"], "inspection")
+    require(len(gaps["members"]) == len(job["members"]) == len(job["legacy"]["members"]) == 2, "pair")
+    for i, row in enumerate(job["members"]):
+        old = job["legacy"]["members"][i]
+        for field, size in (("all", 256), ("last8", 8)):
+            part = gaps["members"][i][field]
+            require(part["sectors"] == part["zero"] == size and
+                    part["sha256"] == hashlib.sha256(bytes(512 * size)).hexdigest(), "gap")
+        require(old["role"] == row["role"] == i and old["checksum"] and old["uuid_matches"]
+                and old["legacy"] and row["checksum_ok"] and row["format"] == "1.0"
+                and row["bbl"] == "provisioned_empty" and row["feature_map"] == old["feature"] == 0
+                and row["data_offset_sectors"] == old["offset"] == 0
+                and row["super_offset_sectors"] == old["super_sector"] == 3903891368
+                and row["bbl_reserved_sectors"] == -row["bbl_offset_sectors"] == 8
+                and row["space_before_bbl_sectors"] == 248
+                and row["bbl_sha256"] == gaps["members"][i]["last8"]["sha256"], "member")
+    status = job["post"]
+    require(job["members"][0]["events"] == job["members"][1]["events"] and
+            job["observations"][-1]["phase"] == "prepared" and status["same_boot"]
+            and status["archive_verified"] and status["members_in_sync"] == 2
+            and status["bad_blocks_entries"] == status["unacknowledged_entries"] == [0, 0]
+            and status["md"] == "clean" and status["services"] == "restored"
+            and job["export_files"] == 5, "activation")
+
+
 if __name__ == "__main__":
     verify(Path(sys.argv[1]))
-    print("PASS BBL-02-PHY offline")
+    physical(Path(sys.argv[1]).parent / "phy-v1")
+    print("PASS BBL-02-PHY offline and physical extracts")

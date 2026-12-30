@@ -2,7 +2,7 @@
 
 ## H3 con BBL e LCD · 30 dicembre 2026
 
-La p1 installata `2dbe2c52` conserva il DTB SATA-01B nella NOR. [Distinta e ricevuta di avvio](../../../wiki/docs/testing/h3-191.md) · [Qualifica eSATA da completare](../../../wiki/docs/testing/sata-01-r.md#scheda). Le sezioni seguenti documentano avvii precedenti.
+La p1 installata [`bfbc1f3f`](../../../wiki/docs/testing/raid1-bbl-02.md) deriva da `2dbe2c52` e conserva il DTB SATA-01B nella NOR. [Distinta e ricevuta di avvio](../../../wiki/docs/testing/h3-191.md) · [Qualifica eSATA da completare](../../../wiki/docs/testing/sata-01-r.md#scheda). Le sezioni seguenti documentano avvii precedenti.
 
 ## Candidata 96 · 27 dicembre 2026
 

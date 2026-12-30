@@ -1,6 +1,6 @@
 # Revival OS
 
-**Development branch · 1.91 candidate on TS-419P+.** The installed H3 build (USB p1 `2dbe2c52`) includes RAID1-BBL-01, LCD alerts and the SATA-01B device tree. Stable firmware remains 1.90. [Build and verification](wiki/docs/testing/h3-191.md) · [Changelog](wiki/docs/changelog.md) · [Physical eSATA checks still needed](wiki/docs/testing/sata-01-r.md#scheda) · [Archived branches](wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv)
+**Development branch · 1.91 candidate on TS-419P+.** The installed H3 build (USB p1 `bfbc1f3f`) includes [assisted RAID1 bad-block log setup](wiki/docs/testing/raid1-bbl-02.md), RAID1-BBL-01, LCD alerts and the SATA-01B device tree. Stable firmware remains 1.90. [Build and verification](wiki/docs/testing/h3-191.md) · [Changelog](wiki/docs/changelog.md) · [Physical eSATA checks still needed](wiki/docs/testing/sata-01-r.md#scheda) · [Archived branches](wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv)
 
 [Code signing policy](manager/docs/code-signing.md) · [Test results and limits](manager/docs/candidate-0.4.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
 

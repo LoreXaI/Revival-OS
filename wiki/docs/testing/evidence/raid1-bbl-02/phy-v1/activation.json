@@ -1,0 +1,180 @@
+{
+  "commit": "8a5b391b6cf66c88f5856e6afa7e86045aa1368f",
+  "export_files": 5,
+  "export_tar_bytes": 22016,
+  "legacy": {
+    "members": [
+      {
+        "available_sectors": 3903891112,
+        "checksum": true,
+        "component_sectors": 3903891112,
+        "feature": 0,
+        "legacy": true,
+        "offset": 0,
+        "role": 0,
+        "super_sector": 3903891368,
+        "uuid_matches": true
+      },
+      {
+        "available_sectors": 3903891112,
+        "checksum": true,
+        "component_sectors": 3903891112,
+        "feature": 0,
+        "legacy": true,
+        "offset": 0,
+        "role": 1,
+        "super_sector": 3903891368,
+        "uuid_matches": true
+      }
+    ],
+    "same_events": true
+  },
+  "members": [
+    {
+      "bbl": "provisioned_empty",
+      "bbl_offset_sectors": -8,
+      "bbl_reserved_sectors": 8,
+      "bbl_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "checksum_ok": true,
+      "data_offset_sectors": 0,
+      "events": 659,
+      "feature_map": 0,
+      "format": "1.0",
+      "region_sha256": "28096b7241876ed9f40a45e8a63d33c589b17902ee66867c83255b68b80d9d91",
+      "role": 0,
+      "space_before_bbl_sectors": 248,
+      "super_offset_sectors": 3903891368,
+      "super_sha256": "023da1f59e203311b72adc651eb246c6bc818e9eeeee3426228bf1a310a389eb"
+    },
+    {
+      "bbl": "provisioned_empty",
+      "bbl_offset_sectors": -8,
+      "bbl_reserved_sectors": 8,
+      "bbl_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "checksum_ok": true,
+      "data_offset_sectors": 0,
+      "events": 659,
+      "feature_map": 0,
+      "format": "1.0",
+      "region_sha256": "c8704efa89cc5c0c4204f7466e6e1a1580124e116e8b551def099408f23adcf2",
+      "role": 1,
+      "space_before_bbl_sectors": 248,
+      "super_offset_sectors": 3903891368,
+      "super_sha256": "55a2debc27251a4918f49b73160690e9847f6c826950396a1b12a707d726a569"
+    }
+  ],
+  "observations": [
+    {
+      "phase": "restoring",
+      "uptime_s": 1120.38
+    },
+    {
+      "phase": "prepared",
+      "uptime_s": 1122.42
+    },
+    {
+      "phase": "prepared",
+      "uptime_s": 1124.46
+    },
+    {
+      "phase": "prepared",
+      "uptime_s": 1126.5
+    },
+    {
+      "phase": "prepared",
+      "uptime_s": 1128.54
+    },
+    {
+      "phase": "prepared",
+      "uptime_s": 1130.58
+    },
+    {
+      "phase": "prepared",
+      "uptime_s": 1132.62
+    }
+  ],
+  "outage_s": null,
+  "post": {
+    "archive_stage_s": 19,
+    "archive_verified": true,
+    "bad_blocks_entries": [
+      0,
+      0
+    ],
+    "bbl": "ready",
+    "md": "clean",
+    "members_in_sync": 2,
+    "same_boot": true,
+    "services": "restored",
+    "smb": "read-write",
+    "unacknowledged_entries": [
+      0,
+      0
+    ]
+  },
+  "precheck": {
+    "bbl": {
+      "affected": 0,
+      "flags": [
+        0,
+        0
+      ],
+      "overlap": 0,
+      "pending": [
+        0,
+        0
+      ],
+      "sectors": [
+        0,
+        0
+      ],
+      "status": "clear",
+      "unknown": 0
+    },
+    "mode": "read-write",
+    "nfs_data_counters_steady": true,
+    "services": {
+      "crond": "up",
+      "dropbear": "up",
+      "lighttpd": "up",
+      "minidlnad": "stopped",
+      "nfsd": "up",
+      "smbd": "up"
+    },
+    "smart": [
+      {
+        "age_s": 16,
+        "pending": 0,
+        "reallocated": 0,
+        "standby": false,
+        "state": "healthy",
+        "uncorrectable": 0
+      },
+      {
+        "age_s": 16,
+        "pending": 0,
+        "reallocated": 0,
+        "standby": false,
+        "state": "healthy",
+        "uncorrectable": 0
+      }
+    ],
+    "spinning_cache_ages_s": [
+      7,
+      7
+    ],
+    "uptime_s": 1051.25,
+    "visible_volume_refs": [
+      0,
+      0
+    ]
+  },
+  "scope": "TS-419P+ H3, administrator confirmation via SMART",
+  "source_sha256": {
+    "activation-members-01": "bc88664a4b7d0eb4e8e68d62cdb3e005fec19eb9932a6d7826da69e311f6cfbb",
+    "activation-observe/01": "5243a7bda36c2856e7e02a12774bf80e684d61d83d9860bf65b3fbac133769fe",
+    "activation-post-01": "e004d29dac02e3538a171ae0539a6add88838babb0f420a44dec28856cfbc7ec",
+    "decision-status-03": "887dabdcc2dbd1704861990909b2b1ea30fbcdfa6ccca2037e921634b0999f8f",
+    "superblocks-v2-01": "6857d5eefb3f485d5c7b69ceca22f7218411f9252223f416165a92bd87177ded"
+  }
+}

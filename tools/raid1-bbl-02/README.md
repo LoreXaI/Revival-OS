@@ -52,3 +52,26 @@ Le console contengono le copie private dei metadati delle fixture. Non pubblicar
 La prova aggiuntiva con due lettori rallentati usa la stessa ricetta di services.py con una nuova directory di uscita e l'argomento finale `active`. Due FIFO regolano il consumo. Si registrano separatamente byte confrontati e codice di uscita del client. Con rete disattivata si usano il loopback del guest, Samba cifrato, NFSv3 e i launcher di prova. Per misurare la finestra nella prova ordinaria si rileva uptime prima di fermare ciascun server e al termine del suo avvio. Il client NFS con timeout breve è riservato alle sole letture della fixture.
 
 Per rigenerare l'estratto con i log di tutte le suite private nelle rispettive directory, usare `python3 -B "$K/extract.py" "$P" "$P/public" services active`. I due ultimi argomenti indicano le directory relative a P per i due guest di servizio. Il manifesto viene compilato a parte dopo il controllo delle fonti. Le impronte di una nuova esecuzione cambiano anche per UUID e tempi. La verifica pubblica usa il manifesto depositato con l'estratto.
+
+## Replica della revisione per il banco
+
+Per riprodurre la p1 di qualifica usare i sorgenti di produzione a `8a5b391b` e gli strumenti di questo checkout. Il controllo aggiunto a `layer.py` verifica anche che la lettura locale della politica di protezione da ext4 produca un file non vuoto con l’impronta prevista. La nuova verifica conserva la p1 e il manifesto byte per byte.
+
+```sh
+K=tools/raid1-bbl-02
+E=wiki/docs/testing/evidence/raid1-bbl-02
+(cd "$E/v2" && sha256sum -c SHA256SUMS.txt)
+(cd "$E/phy-v1" && sha256sum -c SHA256SUMS.txt)
+python3 -B "$K/review_phy.py" "$E/v2"
+python3 -B "$K/test_archive.py"
+python3 -B "$K/test_member_pair.py"
+python3 -B "$K/test_image_ext4.py"
+```
+
+Per ripetere il confronto sui grezzi privati servono le tre cartelle delle acquisizioni originali. GAP contiene `rd0.bin` e `rd1.bin` da 128 KiB. PRE contiene `super-rd0.bin` e `super-rd1.bin` da 4096 byte. POST contiene `rd0.bin` e `rd1.bin` da 8192 byte ciascuno, prima il registro e poi il superblocco. Gli ultimi due argomenti sono le dimensioni delle partizioni in settori da 512 byte. Il comando usa solo file regolari già acquisiti. Prima del confronto verificare le impronte delle acquisizioni nel deposito e l’associazione di ciascun ruolo.
+
+```sh
+python3 -B "$K/member_pair.py" "$GAP" "$PRE" "$POST" 3903891386 3903891386
+```
+
+Il confronto presuppone osservazioni di un RAID pulito. La prova del delta a freddo durante la conversione rimane responsabilità del gestore. Il confronto tra avvii o dopo il rimontaggio ammette il normale avanzamento dei contatori.
