@@ -75,3 +75,24 @@ Il denominatore è la dose di 256 MiB, verificata byte per byte solo in full.
 Accodamento e drenaggio hanno bordi separati. I contatori del namespace
 restano distinti da quelli del socket. Eseguire `python3 -B -m unittest`
 da questa directory anche senza il deposito privato.
+
+## Estratti fisici
+
+Con il registro privato GE0 completo, `python3 -B public.py REGISTRO > samples.json`
+conserva i percentili anziché la sequenza dei 4095 intervalli e seleziona i
+contatori utili. `python3 -B report.py samples.json` ricalcola frequenze, contrasti
+e tempi CPU della primitiva. Le differenze di processo dipendono dal carico
+ricevuto e dall'accodamento. La prova in RAM usa la stessa area 64 volte.
+
+`writes.py` tratta separatamente i cinque casi NFS e ferma il tempo a fsync.
+Passare `marker_bytes=4` solo se il contatore del client include il marcatore
+TCP, verificato sul relativo kernel. La deduzione del prefisso richiede una
+sola WRITE, nessun invio supplementare, errore o timeout maggiore e 256 KiB
+esatti. La validità del contenuto dipende anche dalle prove di B al server.
+
+Per il portatile GE1, `python3 -B ring.py CARTELLA` controlla la sequenza
+dei 14 invii e gli intervalli fra gruppi. Le taglie riportate dal mittente sono
+quelle previste. Per affermare la configurazione reale serve il riscontro
+indipendente di GE1 dal NAS. Escludere il primo blocco dal ritmo a regime,
+perché attende il consenso trasmesso dal canale di controllo. I pacchetti
+UDP di controllo compaiono anche nelle statistiche globali delle interfacce.

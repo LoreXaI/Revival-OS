@@ -31,3 +31,22 @@ class Cases(TestCase):
                      after=['cpu 5 6 7 1 2 4 2 1 1 1','Tcp: missing']))
         self.assertEqual(f['busy_ticks'],25)
         self.assertNotIn('Tcp',f)
+
+class Report(TestCase):
+    def test_extract(self):
+        import report
+        copies='rpc xdr128 rpc112 xdr112 continuous m0 m8 m12 m16 m20 m24 m28 half matched packed pages112 xdrpages pages'.split()
+        order=replay.RAM+replay.NET
+        rows=replay.run(list(map(record, order)),order)
+        for r in rows:
+            r['tcp']={'sender':None}
+        data={'rows':rows,'copies':[dict(mode=k,cpu_ns=32000000,wall_ns=36000000) for k in copies+copies[::-1]]}
+        got=report.report(data)
+        self.assertEqual(got['copy_cpu_ms_MiB']['rpc'],[2,2])
+        self.assertEqual(len(got['rx']),8)
+        self.assertIsNone(got['rx'][0]['retrans_per_GiB'])
+        rows[5]['tcp']={'sender':dict(delta={'total_retrans':4},retrans_per_GiB=16)}
+        self.assertEqual(report.report(data)['rx'][1]['retrans_per_GiB'],16)
+        rows[5]['tcp']['sender']['retrans_per_GiB']=0
+        with self.assertRaises(ValueError):
+            report.report(data)
