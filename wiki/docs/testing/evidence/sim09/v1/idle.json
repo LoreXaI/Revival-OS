@@ -1,0 +1,385 @@
+{
+  "causal": false,
+  "cpu_cycles": null,
+  "descriptive_delta_points_vs_p4": -3.344878,
+  "historical_closed": {
+    "busy_pct": 9.09,
+    "busy_ticks": 2727,
+    "duration_bounds_ns": [
+      299990000000,
+      300020000000
+    ],
+    "iowait_pct": 0.003333,
+    "tasks": 4444,
+    "ticks": {
+      "idle": 27272,
+      "iowait": 1,
+      "irq": 0,
+      "nice": 0,
+      "softirq": 14,
+      "steal": 0,
+      "system": 1838,
+      "user": 875
+    },
+    "total_ticks": 30000
+  },
+  "historical_open": {
+    "busy_pct": 10.157026,
+    "busy_ticks": 1533,
+    "elapsed_cs": 15095,
+    "intervals": [
+      {
+        "busy_pct": 10.303831,
+        "busy_ticks": 312,
+        "elapsed_cs": 3028,
+        "iowait_pct": 0.0,
+        "tasks": 483,
+        "ticks": {
+          "idle": 2716,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 2,
+          "steal": 0,
+          "system": 203,
+          "user": 107
+        },
+        "total_ticks": 3028
+      },
+      {
+        "busy_pct": 8.756219,
+        "busy_ticks": 264,
+        "elapsed_cs": 3017,
+        "iowait_pct": 0.0,
+        "tasks": 452,
+        "ticks": {
+          "idle": 2751,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 0,
+          "steal": 0,
+          "system": 190,
+          "user": 74
+        },
+        "total_ticks": 3015
+      },
+      {
+        "busy_pct": 9.127116,
+        "busy_ticks": 275,
+        "elapsed_cs": 3012,
+        "iowait_pct": 0.0,
+        "tasks": 416,
+        "ticks": {
+          "idle": 2738,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 1,
+          "steal": 0,
+          "system": 176,
+          "user": 98
+        },
+        "total_ticks": 3013
+      },
+      {
+        "busy_pct": 13.520661,
+        "busy_ticks": 409,
+        "elapsed_cs": 3023,
+        "iowait_pct": 0.0,
+        "tasks": 589,
+        "ticks": {
+          "idle": 2616,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 2,
+          "steal": 0,
+          "system": 270,
+          "user": 137
+        },
+        "total_ticks": 3025
+      },
+      {
+        "busy_pct": 9.063745,
+        "busy_ticks": 273,
+        "elapsed_cs": 3015,
+        "iowait_pct": 0.0,
+        "tasks": 436,
+        "ticks": {
+          "idle": 2739,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 3,
+          "steal": 0,
+          "system": 188,
+          "user": 82
+        },
+        "total_ticks": 3012
+      }
+    ],
+    "iowait_pct": 0.0,
+    "tasks": 2376,
+    "ticks": {
+      "idle": 13560,
+      "iowait": 0,
+      "irq": 0,
+      "nice": 0,
+      "softirq": 8,
+      "steal": 0,
+      "system": 1027,
+      "user": 498
+    },
+    "total_ticks": 15093
+  },
+  "intervals": [
+    {
+      "busy_pct": 7.403718,
+      "ctxt": 4572,
+      "ge0_bytes": [
+        21485,
+        35515
+      ],
+      "intr": 3645,
+      "scaled_busy_ms": {
+        "1": 74.037,
+        "10": 740.372,
+        "2.5": 185.093,
+        "5": 370.186
+      },
+      "softirq": 2007,
+      "tasks_per_s": 11.421,
+      "worker_ticks": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "busy_pct": 2.490867,
+      "ctxt": 3306,
+      "ge0_bytes": [
+        23088,
+        38105
+      ],
+      "intr": 3634,
+      "scaled_busy_ms": {
+        "1": 24.909,
+        "10": 249.087,
+        "2.5": 62.272,
+        "5": 124.543
+      },
+      "softirq": 1434,
+      "tasks_per_s": 5.2806,
+      "worker_ticks": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "busy_pct": 8.203255,
+      "ctxt": 4983,
+      "ge0_bytes": [
+        25574,
+        49870
+      ],
+      "intr": 3717,
+      "scaled_busy_ms": {
+        "1": 82.033,
+        "10": 820.325,
+        "2.5": 205.081,
+        "5": 410.163
+      },
+      "softirq": 2263,
+      "tasks_per_s": 12.9857,
+      "worker_ticks": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "busy_pct": 4.882099,
+      "ctxt": 4184,
+      "ge0_bytes": [
+        63011,
+        72252
+      ],
+      "intr": 4141,
+      "scaled_busy_ms": {
+        "1": 48.821,
+        "10": 488.21,
+        "2.5": 122.052,
+        "5": 244.105
+      },
+      "softirq": 2134,
+      "tasks_per_s": 6.8084,
+      "worker_ticks": [
+        0,
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "ordinary_closed": {
+    "busy_pct": 5.745122,
+    "scaled_busy_ms": {
+      "1": 57.451,
+      "10": 574.512,
+      "2.5": 143.628,
+      "5": 287.256
+    },
+    "tasks_per_s": 9.1241
+  },
+  "raw": {
+    "busy_pct": 5.745122,
+    "busy_ticks": 692,
+    "elapsed_cs": 12045,
+    "intervals": [
+      {
+        "busy_pct": 7.403718,
+        "busy_ticks": 223,
+        "elapsed_cs": 3012,
+        "iowait_pct": 0.0,
+        "tasks": 344,
+        "ticks": {
+          "idle": 2789,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 0,
+          "steal": 0,
+          "system": 162,
+          "user": 61
+        },
+        "total_ticks": 3012
+      },
+      {
+        "busy_pct": 2.490867,
+        "busy_ticks": 75,
+        "elapsed_cs": 3011,
+        "iowait_pct": 0.0,
+        "tasks": 159,
+        "ticks": {
+          "idle": 2936,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 0,
+          "steal": 0,
+          "system": 61,
+          "user": 14
+        },
+        "total_ticks": 3011
+      },
+      {
+        "busy_pct": 8.203255,
+        "busy_ticks": 247,
+        "elapsed_cs": 3011,
+        "iowait_pct": 0.0,
+        "tasks": 391,
+        "ticks": {
+          "idle": 2764,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 3,
+          "steal": 0,
+          "system": 177,
+          "user": 67
+        },
+        "total_ticks": 3011
+      },
+      {
+        "busy_pct": 4.882099,
+        "busy_ticks": 147,
+        "elapsed_cs": 3011,
+        "iowait_pct": 0.0,
+        "tasks": 205,
+        "ticks": {
+          "idle": 2864,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "softirq": 2,
+          "steal": 0,
+          "system": 87,
+          "user": 58
+        },
+        "total_ticks": 3011
+      }
+    ],
+    "iowait_pct": 0.0,
+    "tasks": 1099,
+    "ticks": {
+      "idle": 11353,
+      "iowait": 0,
+      "irq": 0,
+      "nice": 0,
+      "softirq": 5,
+      "steal": 0,
+      "system": 487,
+      "user": 200
+    },
+    "total_ticks": 12045
+  },
+  "sensitivity": {
+    "applied_to_loaded_measurements": false,
+    "constant_standby_equivalent_ms": [
+      171.6996,
+      57.7657,
+      190.2417,
+      113.2208
+    ],
+    "duration_s": 2.3191,
+    "guard_signal_pp_by_ns": {
+      "100": 0.043081,
+      "1000": 0.430814,
+      "2000": 0.861632,
+      "500": 0.215407
+    },
+    "interpretation": "Counterfactual constant rates only. No prediction of loaded noise or task timing.",
+    "observed_standby_pct": [
+      7.403718,
+      2.490867,
+      8.203255,
+      4.882099
+    ],
+    "tmpfs_first_16MiB_plus_37_min_count_20ms": {
+      "0": [
+        2,
+        2
+      ],
+      "1500": [
+        5,
+        6
+      ],
+      "3000": [
+        null,
+        null
+      ]
+    }
+  },
+  "units": {
+    "ctxt": "count",
+    "ge0_bytes": [
+      "RX",
+      "TX"
+    ],
+    "intr": "count",
+    "softirq": "count",
+    "worker_ticks": [
+      "utime",
+      "stime",
+      "cutime",
+      "cstime"
+    ]
+  },
+  "worker_and_children_included": true
+}

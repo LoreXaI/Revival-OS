@@ -1,5 +1,7 @@
 # Revival OS
 
+**[SIM-09 · Quali prove fare su DIAG v3?](testing/sim09.md)** · Fondo H3 e selezione delle prove TX, RA e RX.
+
 **[Kirkwood 1.91 · Tempi H3](testing/h3-timing.md)** · Sonde Ethernet, supervisore C e letture RAID1.
 
 **[SCHED-00 · Quando avanza il check?](testing/sched00.md)** · Candidata 1.91 e riscontri nel guest ARM926.

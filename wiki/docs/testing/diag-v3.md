@@ -1,5 +1,6 @@
 # DIAG v3 · Quale immagine sottoporre ad A e B?
 
+Per la selezione delle prove dei due kit vedere [SIM-09](sim09.md).
 Per la p1 aggiornata e le misure NFS sul ferro vedere [Tempi H3](h3-timing.md).
 Le coppie di ritorno qui descritte appartengono alla configurazione storica.
 

@@ -3,7 +3,8 @@
 **Il supervisore C è già stato osservato durante RX e a riposo.** Le sei
 ricezioni GE0 di OPT-03 e i due giri a riposo appartengono a DIAG v2 con
 sostituzione in RAM. La misura globale a riposo sulla candidata ordinaria
-con BBL attiva è ancora aperta in questa edizione. Il simulatore conserva
+con BBL attiva è arrivata dopo il congelamento di questa edizione.
+[SIM-09](sim09.md) aggiunge 692 tick occupati su 12.045. Il simulatore conserva
 i tempi sul Feroceon senza ritoccare i coefficienti delle campagne precedenti.
 
 [Contesto della 1.91](https://github.com/LoreXaI/Revival-OS/blob/cde24dfb2c6046bbd2210ba141eaf0aff283e4ce/wiki/docs/testing/index.md)
@@ -74,7 +75,7 @@ La P4 derivata a dashboard chiusa registra 2.727 tick occupati su 30.000
 (9,09%, 4.444 creazioni). La composizione 96 con Panoramica aperta ne
 registra 1.533 su 15.093 (10,16%, 2.376 creazioni). Cambiano immagine,
 servizi, durata e osservazione. La differenza non misura il prezzo della
-dashboard. Per H3 ordinaria è prevista solo la vista chiusa, cinque bordi
+dashboard. Per H3 ordinaria [SIM-09](sim09.md) integra la vista chiusa, cinque bordi
 a circa 30 s, standby naturale, zero I/O e identità del supervisore verificata.
 Il replay sottrae idle e iowait dal totale degli otto contatori di
 `/proc/stat`. I valori mancanti restano nulli. Non aggiungere un fondo

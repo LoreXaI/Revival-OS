@@ -1,5 +1,7 @@
 # Collaudi
 
+**[SIM-09 · Quali prove fare su DIAG v3?](sim09.md)** · Fondo H3 e selezione delle prove TX, RA e RX.
+
 **[Kirkwood 1.91 · Tempi H3](h3-timing.md)** · Ethernet, CPU a riposo e letture RAID1.
 
 **[DIAG v3 · Quale immagine sottoporre ad A e B?](diag-v3.md)** Guard, anticipo selettivo e recupero RAID1. [Parallelismo nativo e blocchi residui](diag-v3-storage.md).

@@ -1,0 +1,44 @@
+{
+  "attachments": {
+    "closed.json": "bd81d6894cea9262a1c4bfbbbd81c7c24f2298031a8eab9c20c0348db004214f",
+    "edges.json": "e641d10a7895f087d76b9b013ea77971875558333f59ecb3cd15cd881a0924e0",
+    "idle.json": "7b42e173a563c6d71fb110890bb6db7ba7c34831eecd4853912eaebe7f632305",
+    "read.json": "8b28741ffc0207e7b6f7b47f247f18cec527fb6a8f553fa451fd0098da55d93b",
+    "rx.json": "d65eb2c9b578276b3edb4399d44b72f19bdebe7da138d1f0bad760bfe61e3c05",
+    "tx.json": "705093deab59c101aa2e52ead4197fdb990dd2c81477932ca1e0b408ec7e813c"
+  },
+  "code": "1910d7187d01624a9eef6ab7d80c06f89dfe9bf9",
+  "dataset_id": "d44b5f220eee937ad262c08dd783e7a799d9e5ae9813fb291fe72f99c487d66c",
+  "fit_allowed": false,
+  "previous": "921ab50e6ca86700c36843a5a5f974b7e751172acce7ccda20b7fa2706bec44c",
+  "private_sources": {
+    "edges-evidence.json": "24b490ddcfea8a0ffb1a603b99e6cc41394ee18c3f5833b713052797782c7041",
+    "receipt.json": "2bb385734aeac7f6cf56cdde6d2586a5fe716da8920aa5a11b104f5b84e83d51",
+    "samples-for-simulator.json": "78a8a37cdd528590ce7cc3dc291692efc261764c151e875222e227c4bea75034"
+  },
+  "reproduce": "tools/kirkwood-sim: python3 -B -m sim09 --verify",
+  "sources": {
+    "campaign/manifest.json": "951ca3d209f5ba348c09c1401ef16dc0e5241ecda01a4d2b420e7bd5998b859e",
+    "diag-v3/grow512/guest.json": "5b689372a7f96cecaa76be72b948a18c1ec4c3cb09df7aa74e7fff007d87b247",
+    "f277578916f8d14a10e753af4225c963b1e5c620:wiki/docs/testing/evidence/diag-v3-rx/v2/checks.json": "d7f0622fa6d8cf2b9257ffc0736a4e63c03ff04072c5c8e785e958f18413cf8d",
+    "f277578916f8d14a10e753af4225c963b1e5c620:wiki/docs/testing/evidence/diag-v3-rx/v2/ext4.json": "eebd58c37e1b99089da4b8a2db00ddd526536b577145b5cc13eec306f86f546e",
+    "f277578916f8d14a10e753af4225c963b1e5c620:wiki/docs/testing/evidence/diag-v3-rx/v2/pressure.json": "582f1bc8045d3e2e5c2c14addad82480c812bf825f181caf57dc5fdb2afe5d40",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:tools/hr-softirq-01/continuity.py": "f23afe47705030458be99f7539baabab04d06169761b2a263d503cc67388ec97",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:tools/hr-softirq-01/dispatch.py": "2ff5e1600ba83cba226c7e346f337d254f2f88dfbed462c95a9feff36b2d76d5",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:tools/hr-softirq-01/distribution.py": "bcd0372de6d6c2f5c2e4d5bc0f6af2577b3320715dea3f02be6e60b3b7ab2e77",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:tools/hr-softirq-01/events.py": "6a023c87fb15dd7f87bc6b1970e15d4bb04d4eb0a08c6b4f31813238a4c31361",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:tools/hr-softirq-01/idle_cpu.py": "808969c41f07c5c342e333bcf28b429e9d819a48f54757f86d30a293a15c8912",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:tools/hr-softirq-01/periodic.py": "333f7a56b03143c626ed5adf91b9b3f75a0fad44f2be88d9f97798b98ef29922",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:tools/hr-softirq-01/physical.py": "efa93b2363460d5078cbd510405c4106b0068cf5263cc3dac34545a389960d4e",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:tools/hr-softirq-01/reclaim.py": "19987c0316c503c428584e5a906a704f47cf24ef9a6beb5b56812b99f2d5b6f7",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:tools/hr-softirq-01/trace.py": "a6207689cd899f1bb66bddf8c808252718282321989c9c04a1e91c344ca66bd3",
+    "ff6535189231f2512b7b38a7a6cff19425bc1d5a:wiki/docs/testing/evidence/hr-softirq-01/v2/ge0.json": "ece8c64f2c0ff3cda5cebbf42f52ce28c7c17684c2a57b9f856d57ad441bb415",
+    "h3-timing/v1/manifest.json": "e1c64266ccc6c97552fb4e2e2c342b9a5f573bac8f39598ad2b51fdf5e05239a",
+    "sim09/PLAN.md": "f17d9708809842385a228c0f8006829bcf33db9e37de9841324f4f8f40d81f05",
+    "sim09/closed.json": "bd81d6894cea9262a1c4bfbbbd81c7c24f2298031a8eab9c20c0348db004214f",
+    "sim09/edges.json": "e641d10a7895f087d76b9b013ea77971875558333f59ecb3cd15cd881a0924e0",
+    "tx-reclaim-01/v1/observed.json": "d1e211c1d18d74bfab6bca1bffe2ae5e30e80b528f0c14e74ebc0a2e1c3ae6db"
+  },
+  "topic": "sim09",
+  "version": "v1"
+}
