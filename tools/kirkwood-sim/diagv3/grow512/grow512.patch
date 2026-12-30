@@ -1,0 +1,100 @@
+--- a/mm/readahead.c
++++ b/mm/readahead.c
+@@ -531,7 +531,12 @@
+ extern bool v3_claim(void);
+ extern void v3_release(void);
+ 
+-enum { V3_GROW = 1, V3_PAUSE = 2, V3_CAP128 = 128, V3_CAP256 = 256 };
++enum { V3_GROW = 1, V3_PAUSE = 2, V3_GROW512 = 3, V3_CAP128 = 128, V3_CAP256 = 256 };
++static bool v3_growth(u32 mode)
++{
++	return mode == V3_GROW || mode == V3_GROW512;
++}
++
+ static DEFINE_SPINLOCK(v3_lock);
+ static struct file *v3_pin, *v3_reader;
+ static u32 v3_mode, v3_hits, v3_grants, v3_first, v3_breaks;
+@@ -588,7 +593,7 @@
+ 		v3_stop();
+ 		return n;
+ 	}
+-	if (a[0] != V3_GROW && a[0] != V3_PAUSE &&
++	if (a[0] != V3_GROW && a[0] != V3_GROW512 && a[0] != V3_PAUSE &&
+ 	    a[0] != V3_CAP128 && a[0] != V3_CAP256)
+ 		return -EINVAL;
+ 	pin = fget(a[1]);
+@@ -601,13 +606,14 @@
+ 	    strcmp(inode->i_sb->s_type->name, "ext4") ||
+ 	    mapping_min_folio_order(inode->i_mapping) ||
+ 	    READ_ONCE(inode_to_bdi(inode)->ra_pages) !=
+-		(a[0] == V3_GROW ? 32 : 256)) {
++		(v3_growth(a[0]) ? 32 : 256)) {
+ 		fput(pin);
+ 		return -EINVAL;
+ 	}
+ 	spin_lock(&v3_lock);
+ 	if (v3_pin && (file_inode(v3_pin) != inode ||
+-		       (v3_mode == V3_GROW) != (a[0] == V3_GROW))) {
++		       (v3_mode != a[0] && 
++		(v3_growth(v3_mode) || v3_growth(a[0]))))) {
+ 		ret = -EBUSY;
+ 	} else {
+ 		if (!v3_pin) {
+@@ -666,7 +672,7 @@
+ 	struct file_ra_state *ra = rac->ra;
+ 	struct inode *inode = rac->mapping->host;
+ 	pgoff_t idx = readahead_index(rac);
+-	u32 mode = 0;
++	u32 mode = 0, step;
+ 
+ 	if (!rac->file || ra != &rac->file->f_ra)
+ 		return 0;
+@@ -675,11 +681,11 @@
+ 		goto out;
+ 	v3_hits++;
+ 	if (v3_conflicts || READ_ONCE(inode_to_bdi(inode)->ra_pages) !=
+-	    (v3_mode == V3_GROW ? 32 : 256)) {
++	    (v3_growth(v3_mode) ? 32 : 256)) {
+ 		v3_conflicts = 1;
+ 		goto out;
+ 	}
+-	if (v3_mode != V3_GROW) {
++	if (!v3_growth(v3_mode)) {
+ 		mode = v3_mode;
+ 		goto out;
+ 	}
+@@ -701,12 +707,13 @@
+ 	if (!v3_next || idx != v3_next)
+ 		v3_begin = idx;
+ 	v3_next = idx + 32;
++	step = v3_mode == V3_GROW512 ? 128 : 256;
+ 	if (idx >= v3_begin && idx - v3_begin >= 4096 &&
+-	    i_size_read(inode) >= ((loff_t)idx + 288) << PAGE_SHIFT) {
++	    i_size_read(inode) >= ((loff_t)idx + 32 + step) << PAGE_SHIFT) {
+ 		if (!v3_grants++)
+ 			v3_first = idx;
+-		v3_next = idx + 256;
+-		mode = V3_GROW;
++		v3_next = idx + step;
++		mode = v3_mode;
+ 	}
+ out:
+ 	spin_unlock(&v3_lock);
+@@ -847,12 +854,14 @@
+ 		mode = v3_select(ractl, !order && index == expected, req_count);
+ 	if (mode == V3_PAUSE)
+ 		return;
+-	if (mode == V3_GROW) {
++	if (v3_growth(mode)) {
++		unsigned long step = mode == V3_GROW512 ? 128 : 256;
++
+ 		/* Keep only the last native 128 KiB as the next window.
+ 		 * Never persist a 1 MiB size after the controller exits. */
+ 		ractl->_index = index + 32;
+-		ra->start = index + 256;
+-		do_page_cache_ra(ractl, 256, 32);
++		ra->start = index + step;
++		do_page_cache_ra(ractl, step, 32);
+ 		return;
+ 	}
+ 	max_pages = ractl_max_pages(ractl, req_count, mode);
