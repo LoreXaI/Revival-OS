@@ -1,0 +1,24 @@
+{
+  "attachments": {
+    "arm.txt": "da0ce64fdd35e61e0f1ae6b260d4eb185acf44e6aa68ec3b5fc72275978c0637",
+    "checks.json": "d7f0622fa6d8cf2b9257ffc0736a4e63c03ff04072c5c8e785e958f18413cf8d",
+    "dma.json": "c718a5b8c5cf79e335947959b6e3543e35741d4c3ed6a246e6cfafc4739effcf",
+    "ext4.json": "eebd58c37e1b99089da4b8a2db00ddd526536b577145b5cc13eec306f86f546e",
+    "pressure.json": "582f1bc8045d3e2e5c2c14addad82480c812bf825f181caf57dc5fdb2afe5d40",
+    "receipt.json": "fe6bd85972311d914a9ec7429f3709d2e476ac3d2b6928eedade1e4d45fe6db7",
+    "rpc.json": "64a0dcfa5d90ad1c7a8a7402a6819cfb9e39c8c7ca4cb44c887edf659f550ab5"
+  },
+  "code": "ed46aeed129156736f33157fc18abc4fb7f22bf7",
+  "limitations": "No hardware qualification. No fit. No private images.",
+  "reproduce": "Da tools/diag-v3-rx seguire rx2/README.md. Guest ARM926 256 MiB, due worker N256 loopback e RAID1 1.0. Registro privato diag-v3-rx/c/{v2,ext42}. pressure.py riduce stress/ab/ba, replay.py load2/load3 e controlli tmpfs, faults.py refill2/retry, ext42/replay.py g1\u2013g8. Verifica pubblica con pack2/verify_rx2.py su receipt.json e dma2/replay.py --verify da dma2. Oggetti e disassemblati da rx2/inspect.sh. Tempi guest in ns, memoria in KiB e carico in byte. Nessuna autorizzazione al banco.",
+  "sources": [
+    "candidate/1.91 1fb35a120c25b855d1a21fdc19e540585aff7cc5",
+    "experimental/kirkwood-sim 4375b8206a488d9dcd664ae8567a089a6b4fb52a",
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "candidate/1.91 f1eec6b758b80f5f6c73a7e7eefeb4f3cbb611a4",
+    "experimental/kirkwood-sim ed5657d4cabb05bca1d1e76bd13b06fa9e379d13",
+    "experimental/raid1-bbl-01 6c6458aff1f6f43839f5ce0285a31bc949374076"
+  ],
+  "topic": "diag-v3-rx",
+  "version": "v2"
+}

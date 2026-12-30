@@ -1,0 +1,870 @@
+{
+  "available": [
+    "before",
+    "after_reserve",
+    "min_end_round",
+    "after_release"
+  ],
+  "control": "cfaa5c307b617c2caffc45267a87886c3719af502a3df9d9f20b0ed749caf628",
+  "excluded": {
+    "load1": "070a5d3fc3959d2b280516825ec26305a0d6b22b2e12d92116c44817d56f0dcc",
+    "reason": "NFSD busy before load"
+  },
+  "ext4": {
+    "load2": {
+      "manifest": "49f4f9e41c8f941544f344971e646dddc44cdfda32e49fec61fbdb34707ae701",
+      "passes": [
+        {
+          "available_KiB": [
+            235116,
+            28056,
+            28640,
+            235800
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "held_B": 211398656,
+          "mode": 0,
+          "overlap": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rewrite": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rounds": 12,
+          "vm_delta": {
+            "allocstall_normal": 0,
+            "oom_kill": 0,
+            "pgscan_direct": 0,
+            "pgscan_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_kswapd": 0,
+            "workingset_refault_file": 0
+          }
+        },
+        {
+          "available_KiB": [
+            237488,
+            26588,
+            25136,
+            234540
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "held_B": 213827584,
+          "mode": 20,
+          "overlap": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rewrite": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rounds": 12,
+          "vm_delta": {
+            "allocstall_normal": 0,
+            "oom_kill": 0,
+            "pgscan_direct": 0,
+            "pgscan_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_kswapd": 0,
+            "workingset_refault_file": 0
+          }
+        },
+        {
+          "available_KiB": [
+            237456,
+            26556,
+            22300,
+            231100
+          ],
+          "first": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "held_B": 213794816,
+          "mode": 25,
+          "overlap": [
+            18432,
+            9844,
+            0,
+            0,
+            0
+          ],
+          "rewrite": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rounds": 12,
+          "vm_delta": {
+            "allocstall_normal": 0,
+            "oom_kill": 0,
+            "pgscan_direct": 0,
+            "pgscan_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_kswapd": 0,
+            "workingset_refault_file": 0
+          }
+        },
+        {
+          "available_KiB": [
+            233344,
+            30460,
+            30524,
+            235492
+          ],
+          "first": [
+            4096,
+            3966,
+            0,
+            0,
+            0
+          ],
+          "held_B": 209584128,
+          "mode": 25,
+          "overlap": [
+            18432,
+            9844,
+            0,
+            0,
+            0
+          ],
+          "rewrite": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rounds": 12,
+          "vm_delta": {
+            "allocstall_normal": 0,
+            "oom_kill": 0,
+            "pgscan_direct": 0,
+            "pgscan_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_kswapd": 0,
+            "workingset_refault_file": 0
+          }
+        },
+        {
+          "available_KiB": [
+            237420,
+            26300,
+            26076,
+            235992
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "held_B": 213757952,
+          "mode": 20,
+          "overlap": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rewrite": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rounds": 12,
+          "vm_delta": {
+            "allocstall_normal": 0,
+            "oom_kill": 0,
+            "pgscan_direct": 0,
+            "pgscan_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_kswapd": 0,
+            "workingset_refault_file": 0
+          }
+        },
+        {
+          "available_KiB": [
+            237416,
+            26516,
+            26280,
+            235132
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "held_B": 213753856,
+          "mode": 0,
+          "overlap": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rewrite": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rounds": 12,
+          "vm_delta": {
+            "allocstall_normal": 0,
+            "oom_kill": 0,
+            "pgscan_direct": 0,
+            "pgscan_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_kswapd": 0,
+            "workingset_refault_file": 0
+          }
+        }
+      ],
+      "probe": "c496aa388474af02f9bffa253ad06836a075a793eb82536bd6c0e319a63692b0",
+      "seal": {
+        "console": "ccd7fcab062b4b3d9f9d1e95238d73721c3ee4f71373818f4e407f2b68171205",
+        "start.json": "835c2a9684436f86935930b133e41d3d83cdea03089d0e89d2f31e64bfb90a32"
+      }
+    },
+    "load3": {
+      "manifest": "81a36aa321320db4f0da4034eaad647e6b32c950b14b1b76d6a6d627cca8d8f0",
+      "passes": [
+        {
+          "available_KiB": [
+            233728,
+            15688,
+            13248,
+            236420
+          ],
+          "first": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "held_B": 226754560,
+          "mode": 25,
+          "overlap": [
+            24576,
+            13168,
+            0,
+            0,
+            0
+          ],
+          "rewrite": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rounds": 16,
+          "vm_delta": {
+            "allocstall_normal": 4,
+            "oom_kill": 0,
+            "pgscan_direct": 412,
+            "pgscan_kswapd": 2710,
+            "pgsteal_direct": 303,
+            "pgsteal_kswapd": 2694,
+            "workingset_refault_file": 21
+          }
+        }
+      ],
+      "probe": "563585a4678dc76f4773591a9cbf0099f51c55a01c5ad6bb8e1ca4571f6bb244",
+      "seal": {
+        "console": "341bd61e77c1bccc49d979cef2f53ed473591bb3721f37908ef12ab6e727c030",
+        "start.json": "eb20b72715888b1ad6cb16d47b193f7b26c28c3c7eb3ca78a1da94a4d6d909d1"
+      }
+    }
+  },
+  "guest": "ARM926 loopback N256 256 MiB",
+  "kernel": "4b8516a9fd0d488a5e24e904acef08341be01c567954c9db40c8b806c631c104",
+  "stats": [
+    "offered",
+    "adopted",
+    "cache",
+    "errors",
+    "noslot"
+  ],
+  "tmpfs": {
+    "drain": {
+      "console_sha256": "2b4e1ba56d88c56ffbcefee0b054c15b7cc3b7cfb05a7e43c7456efe916e7f5b",
+      "counters": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2880,
+          2880,
+          0,
+          0,
+          0
+        ],
+        [
+          2880,
+          2880,
+          0,
+          0,
+          0
+        ]
+      ],
+      "start_sha256": "9aea22c13a2d92159c18e256bfb0649d01e14c5d66b936b16466b43565cb6f58"
+    },
+    "errors": {
+      "checks": [
+        "CLOSE 0",
+        "ENOSPC OK",
+        "PREFIX OK",
+        "RESET OK",
+        "CONTROL oddverify OK",
+        "CONTROL duoverify OK"
+      ],
+      "console_sha256": "94cc9fb8a5b9c2688ca0d47681b938be1bdf9c3fc7f10ecf5887e4c0f79bd8f8",
+      "counters": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          96,
+          32,
+          0,
+          2,
+          0
+        ],
+        [
+          128,
+          32,
+          32,
+          2,
+          0
+        ],
+        [
+          640,
+          544,
+          32,
+          2,
+          0
+        ]
+      ],
+      "start_sha256": "0d2816108265acd573d0df76e972df2678266366672faf34f3e1d2ab78fa60ad"
+    },
+    "mixed": {
+      "console_sha256": "9507463e74e727d6d07ea6eaa50864b0b6890a4fbc0fc6787bedf50a4a6b2d84",
+      "rows": [
+        {
+          "busy_ticks": 40,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4032,
+            64,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 401591000
+        },
+        {
+          "busy_ticks": 34,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            34,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 333157000
+        }
+      ],
+      "start_sha256": "fdb9f8b88d251bc1cebe12be3a07214df1bdfcde4490b05147b7c2d2d9d2f2e4"
+    },
+    "pair": {
+      "console_sha256": "ea070ca564690d9919f1f79c75f64cc576c219c5cc7580b41e1e0a364e72034b",
+      "rows": [
+        {
+          "busy_ticks": 42,
+          "mode": 0,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            42,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 420560000
+        },
+        {
+          "busy_ticks": 34,
+          "mode": 0,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 339475000
+        },
+        {
+          "busy_ticks": 39,
+          "mode": 20,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 392607000
+        },
+        {
+          "busy_ticks": 34,
+          "mode": 20,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            34,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 335969000
+        },
+        {
+          "busy_ticks": 38,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 386297000
+        },
+        {
+          "busy_ticks": 33,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 330672000
+        },
+        {
+          "busy_ticks": 40,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 395029000
+        },
+        {
+          "busy_ticks": 35,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 347342000
+        },
+        {
+          "busy_ticks": 42,
+          "mode": 20,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 418545000
+        },
+        {
+          "busy_ticks": 35,
+          "mode": 20,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 345298000
+        },
+        {
+          "busy_ticks": 40,
+          "mode": 0,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 400718000
+        },
+        {
+          "busy_ticks": 35,
+          "mode": 0,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 345348000
+        }
+      ],
+      "start_sha256": "af88cfd635ef33e2f56747d4fc5f9286abee44b80d7cd9572c8873b072901fc3"
+    },
+    "short": {
+      "console_sha256": "5e7a7f924ab32c09a86f1469cdabcfc8196a268af28bb4e0e4b268291830f91c",
+      "rows": [
+        {
+          "busy_ticks": 42,
+          "mode": 20,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 419847000
+        },
+        {
+          "busy_ticks": 34,
+          "mode": 20,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 347224000
+        },
+        {
+          "busy_ticks": 39,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 382579000
+        },
+        {
+          "busy_ticks": 33,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            2,
+            0,
+            31,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 329772000
+        }
+      ],
+      "start_sha256": "a6ef7dddf895b1c49ae2878f0bbddf80ccc1b5f843061dd15f6ea09d576067ae"
+    }
+  }
+}

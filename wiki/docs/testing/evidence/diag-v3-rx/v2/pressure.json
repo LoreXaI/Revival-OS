@@ -1,0 +1,418 @@
+{
+  "available": [
+    "before",
+    "after_reserve",
+    "min_end_round",
+    "after_release"
+  ],
+  "control": "cfaa5c307b617c2caffc45267a87886c3719af502a3df9d9f20b0ed749caf628",
+  "guest": "ARM926 loopback 256 MiB N256",
+  "kernel": "4b8516a9fd0d488a5e24e904acef08341be01c567954c9db40c8b806c631c104",
+  "mem": [
+    "before_arm",
+    "after_work",
+    "after_disarm"
+  ],
+  "runs": {
+    "ab": {
+      "passes": [
+        {
+          "available_KiB": [
+            195164,
+            30104,
+            24712,
+            201488
+          ],
+          "held_B": 177209344,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              193396,
+              202740,
+              203892
+            ],
+            "MemFree": [
+              173412,
+              184128,
+              198456
+            ],
+            "SUnreclaim": [
+              2812,
+              3132,
+              2900
+            ],
+            "Shmem": [
+              33444,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 0,
+          "reads_other_MiB": 384,
+          "rounds": 48,
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 186,
+            "oom_kill": 0,
+            "pgscan_direct": 15536,
+            "pgscan_kswapd": 83412,
+            "pgsteal_direct": 15526,
+            "pgsteal_kswapd": 83290,
+            "workingset_refault_file": 90266
+          },
+          "writes_MiB": 288
+        },
+        {
+          "available_KiB": [
+            204924,
+            30576,
+            25136,
+            202824
+          ],
+          "held_B": 177209344,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              203892,
+              202860,
+              203848
+            ],
+            "MemFree": [
+              198456,
+              179232,
+              198640
+            ],
+            "SUnreclaim": [
+              2900,
+              3136,
+              2908
+            ],
+            "Shmem": [
+              33448,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 23,
+          "reads_other_MiB": 384,
+          "rounds": 48,
+          "stats": [
+            73728,
+            49152,
+            24576,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 319,
+            "oom_kill": 0,
+            "pgscan_direct": 19942,
+            "pgscan_kswapd": 73995,
+            "pgsteal_direct": 19942,
+            "pgsteal_kswapd": 73995,
+            "workingset_refault_file": 90313
+          },
+          "writes_MiB": 288
+        }
+      ],
+      "rejected_omissions": 6,
+      "seal": {
+        "console": "0d9c7707eb0853fe7e735cfc896c3a73bcdd9aca25ebae321420d9f7c1e17956",
+        "start.json": "c2dfb838bcc42c5738e12ec7e70600bdc104550a793157e7f367480563322f99"
+      }
+    },
+    "ba": {
+      "passes": [
+        {
+          "available_KiB": [
+            193956,
+            28896,
+            25260,
+            202808
+          ],
+          "held_B": 177209344,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              192124,
+              204704,
+              203724
+            ],
+            "MemFree": [
+              172140,
+              181196,
+              198476
+            ],
+            "SUnreclaim": [
+              2788,
+              3136,
+              2904
+            ],
+            "Shmem": [
+              33444,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 23,
+          "reads_other_MiB": 384,
+          "rounds": 48,
+          "stats": [
+            73728,
+            49152,
+            24576,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 258,
+            "oom_kill": 0,
+            "pgscan_direct": 16240,
+            "pgscan_kswapd": 81493,
+            "pgsteal_direct": 16178,
+            "pgsteal_kswapd": 81414,
+            "workingset_refault_file": 90258
+          },
+          "writes_MiB": 288
+        },
+        {
+          "available_KiB": [
+            203860,
+            31432,
+            25012,
+            202784
+          ],
+          "held_B": 177209344,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              203724,
+              202820,
+              203784
+            ],
+            "MemFree": [
+              198476,
+              179732,
+              198688
+            ],
+            "SUnreclaim": [
+              2904,
+              3152,
+              2924
+            ],
+            "Shmem": [
+              33448,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 0,
+          "reads_other_MiB": 384,
+          "rounds": 48,
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 146,
+            "oom_kill": 0,
+            "pgscan_direct": 19725,
+            "pgscan_kswapd": 74299,
+            "pgsteal_direct": 19725,
+            "pgsteal_kswapd": 74299,
+            "workingset_refault_file": 90307
+          },
+          "writes_MiB": 288
+        }
+      ],
+      "rejected_omissions": 6,
+      "seal": {
+        "console": "e94bd8ed5bc456b928daef01974b64593243ef12b15cf7bf7f92f5aaedfe4bc5",
+        "start.json": "0c98e9ecb26cb3050a4e194a1115947e020a04738f59c68bda2f12b7baad3f76"
+      }
+    },
+    "stress": {
+      "passes": [
+        {
+          "available_KiB": [
+            193908,
+            28848,
+            24820,
+            198756
+          ],
+          "held_B": 177590272,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              192076,
+              200564,
+              200408
+            ],
+            "MemFree": [
+              172092,
+              179192,
+              194584
+            ],
+            "SUnreclaim": [
+              2828,
+              3012,
+              2900
+            ],
+            "Shmem": [
+              33444,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 0,
+          "reads_other_MiB": 192,
+          "rounds": 24,
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 98,
+            "oom_kill": 0,
+            "pgscan_direct": 9050,
+            "pgscan_kswapd": 40066,
+            "pgsteal_direct": 9044,
+            "pgsteal_kswapd": 39924,
+            "workingset_refault_file": 41100
+          },
+          "writes_MiB": 144
+        },
+        {
+          "available_KiB": [
+            202292,
+            20264,
+            16176,
+            201912
+          ],
+          "held_B": 186175488,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              200408,
+              203124,
+              204252
+            ],
+            "MemFree": [
+              194584,
+              188116,
+              203164
+            ],
+            "SUnreclaim": [
+              2900,
+              3024,
+              2916
+            ],
+            "Shmem": [
+              33448,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 23,
+          "reads_other_MiB": 192,
+          "rounds": 24,
+          "stats": [
+            36864,
+            24576,
+            12288,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 293,
+            "oom_kill": 0,
+            "pgscan_direct": 13798,
+            "pgscan_kswapd": 33232,
+            "pgsteal_direct": 13798,
+            "pgsteal_kswapd": 33232,
+            "workingset_refault_file": 41143
+          },
+          "writes_MiB": 144
+        }
+      ],
+      "rejected_omissions": 6,
+      "seal": {
+        "console": "e7aa3bd5e1887ba22a775280e3fde9893fa12298b2df5c0ae2649af24dbb0c8a",
+        "start.json": "e8a301b5ef716fa9af9e22bfe93dca68e14f07890164831eb3f3afcddb545005"
+      }
+    }
+  },
+  "stats": [
+    "offered",
+    "adopted",
+    "resident",
+    "errors",
+    "noslot"
+  ]
+}

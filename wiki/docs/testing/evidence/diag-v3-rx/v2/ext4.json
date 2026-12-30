@@ -1,0 +1,451 @@
+{
+  "boot": {
+    "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+    "kernel": "4b8516a9fd0d488a5e24e904acef08341be01c567954c9db40c8b806c631c104",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+    "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+  },
+  "cases": {
+    "g1": {
+      "case": "degraded",
+      "kernel": "0bbbc2cbdba070ebfd5f8c033876e169e29ebccd3f420f1d4bcd9a2da4487beb",
+      "manifest_sha256": "15213a624337553dd773e2dcc2890bdba2d27e2f71e2f64d8c01bc65431b7f5c",
+      "rows": [
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "first"
+        },
+        {
+          "counters": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "rewrite"
+        }
+      ],
+      "transcript": {
+        "console": "107b3f6ae14a35d0acc7a3352486498ef2626a07564cbd1c609e49e3a7dc80f4",
+        "start.json": "f3739b0b4b8af9163e3707857512e6b965352e00dd995807e25235f918b2429e"
+      },
+      "verified_bytes": {
+        "first": 16777253,
+        "other": 262144,
+        "rewrite": 16777253
+      }
+    },
+    "g3": {
+      "case": "pair",
+      "kernel": "4b8516a9fd0d488a5e24e904acef08341be01c567954c9db40c8b806c631c104",
+      "manifest_sha256": "8dfbd01a231bd6b579830bfcd3a1fa4a301a1c8e0435a6326b0cb53201a153b2",
+      "rows": [
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 0,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 0,
+          "phase": "first"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 0,
+          "phase": "rewrite"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 20,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 20,
+          "phase": "first"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 20,
+          "phase": "rewrite"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            4096,
+            3966,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "first"
+        },
+        {
+          "counters": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "rewrite"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            4096,
+            3966,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "first"
+        },
+        {
+          "counters": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "rewrite"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 20,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 20,
+          "phase": "first"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 20,
+          "phase": "rewrite"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 0,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 0,
+          "phase": "first"
+        },
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 0,
+          "phase": "rewrite"
+        }
+      ],
+      "transcript": {
+        "console": "ad8334729a22a9a17b9f89639e2087920307b110984525c12b14e6e5afe4c0f3",
+        "start.json": "4d98b5bea889c087128c842c3d919317b3cb0c17b266de62f7a301f394d6bdf8"
+      },
+      "verified_bytes": {
+        "first": 16777253,
+        "other": 262144,
+        "rewrite": 16777253
+      }
+    },
+    "g4": {
+      "case": "enospc",
+      "kernel": "6f10d56853d6f4e622afdefbec8482937372b46dd6bdb9ae5190df025a0e1e1d",
+      "manifest_sha256": "0609a4680e5480b8e649ef5e6098da994344e15e03681eb0576bf98c4342899f",
+      "rows": [
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            4096,
+            3902,
+            0,
+            1,
+            0
+          ],
+          "mode": 25,
+          "phase": "first"
+        }
+      ],
+      "transcript": {
+        "console": "00adde403ff06164352932bbecb299ef29214d6990b65f89495f3efe8c12138a",
+        "start.json": "c2164407afa19ea2c7476c0c1c378f51c6edb340db2f3bf7bfdc1f5ee75d56a9"
+      },
+      "verified_bytes": {
+        "first": 16777253,
+        "other": 262144
+      }
+    },
+    "g5": {
+      "case": "eio",
+      "kernel": "27e920338def43a8fbe54cca0487eb2d3fa29f8129a645d204816a547c0ce5b0",
+      "manifest_sha256": "f907f29d19652ae2b1660d7a757c8a8119d4baea1dab4558f4d55ab4d28c2bef",
+      "rows": [
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            64,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mode": 25,
+          "phase": "eio"
+        }
+      ],
+      "transcript": {
+        "console": "90f468f24127c148c9cffa383e35f1eb8dc4e669cafd23a03416a4c7217778ff",
+        "start.json": "cc0e764f8a3b773b2d42e5193a6a3c4d46aeefa13786766294e115adb91f4943"
+      },
+      "verified_bytes": {
+        "eio": 4096,
+        "other": 262144
+      }
+    },
+    "g6": {
+      "case": "degraded",
+      "kernel": "4b8516a9fd0d488a5e24e904acef08341be01c567954c9db40c8b806c631c104",
+      "manifest_sha256": "b89a01b023f17e945412c7bc96c4c81ba17520ef5bc9f4aefc5fe1d6bbaff887",
+      "rows": [
+        {
+          "counters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "other"
+        },
+        {
+          "counters": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "first"
+        },
+        {
+          "counters": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": 25,
+          "phase": "rewrite"
+        }
+      ],
+      "transcript": {
+        "console": "dc4eae0d666124c2c3d42a73aece27dbb75203d7c5ad477f78f3452daacad306",
+        "start.json": "fd6fbd6ba80e2f88ab98eb607c732562b2587924cd3aecd7ac0e0fad2d2ed632"
+      },
+      "verified_bytes": {
+        "first": 16777253,
+        "other": 262144,
+        "rewrite": 16777253
+      }
+    }
+  },
+  "controller_sha256": "1861102167bd8324234f33e76be7d04a0fb3db75080b3475c58251fc2e3bce29",
+  "excluded": {
+    "g2": {
+      "console": "3168e3deb3271476687f8bc599330ecc343112197bb3315971cb6eec98736b6a",
+      "reason": "STOP before drain"
+    },
+    "g7": "Python import before launch"
+  },
+  "fields": [
+    "eligible_pages",
+    "adopted_pages",
+    "cache",
+    "error",
+    "noslot"
+  ],
+  "g8": {
+    "commits": 1,
+    "counters": [
+      4096,
+      4096,
+      0,
+      0,
+      0
+    ],
+    "cut_console": "2da19b7a21ba10d99f80eb60b4da0721172e5feee08d0cb8a265e3879eff7efb",
+    "kernel": "4b8516a9fd0d488a5e24e904acef08341be01c567954c9db40c8b806c631c104",
+    "prefix_B": 16777253,
+    "recovered_B": [
+      16777253,
+      16777253
+    ],
+    "replay_console": "b5905eb6272cbab784b5ae904f03c9cf788b74024f8c81ac215f32abed5afb77",
+    "signal": 9,
+    "start": "a694c2d983f4a70571d11c351d46485548ede5d66837349434b40537afa6dba8",
+    "unsynced_B": 262161,
+    "writes": 65
+  },
+  "modules": {
+    "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+    "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+    "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+    "nfsd.ko": "e5f05f03d4c85652643d05d16f5ebb7f5def9dea99d38b1f5532543db520d966",
+    "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+    "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+    "sunrpc.ko": "e560f73ade97d6ce4e4b936fbc4e6ffef226aafd0abe1272ac68e5de94b0029c"
+  },
+  "patches": {
+    "eio": "0fec7e9d7c90ccd36538072fc03a00f80d380ca6604439cc17b71b746b1d1178",
+    "enospc": "89f10ebc60e3b46bf7f9f5c5df56f8aafa4bcb5b6d81d893defcd0e5cd03bb7c"
+  },
+  "scope": "ARM926 VersatilePB 256 MiB, loopback TCP NFSv3 N256 2 threads, ext4 ordered delalloc 4096 B, MD RAID1 1.0 LDMIA-U",
+  "twin_log": "c359e95654f67d5eec7e1e0df7bea00b5e08c66c636b9ba86c6cf4f764ee38fd"
+}

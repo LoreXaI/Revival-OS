@@ -1,0 +1,109 @@
+{
+  "bbl_manifest": "9522a18ddbcdd9c7db129a3b0de953f3abd8f9fa66e861a0940ee74e35d7efa4",
+  "before_rootfs_free_B": 5078384,
+  "builds": 2,
+  "changed_modules": {
+    "fs/ext4/ext4.ko": "5ee8bf32f9f2b0854eb445bed861fe8a5982d6d9e489d6f84a4e8cc21cd0d81d",
+    "fs/nfsd/nfsd.ko": "eb58661fafd79189a5b3486392da07488fd1962cd97cbd39828bbdf0167a49f2",
+    "net/sunrpc/sunrpc.ko": "f40c588ce4001e929ceaf089ad7c36733777a152d1778f7580b5f3500c72b14a"
+  },
+  "checked_files": 30,
+  "compared_modules": 50,
+  "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "cpio": {
+    "archive_bytes": 16186368,
+    "archive_sha256": "f4028e13c00ee6ea28ac0fc2a1997cab890905b587d2eb7a6bff83f280019be4",
+    "before_bytes": 16185856,
+    "catalogued": 25,
+    "entries": 137,
+    "gzip_free_B": 3486855,
+    "rescue_only_deltas": {
+      "drivers/crypto/marvell/cesa/marvell-cesa.ko": "01da445cada7adc181c48cdfb3e3b4083affcbe9f05d0de64abeaace95c3346c",
+      "drivers/md/md-mod.ko": "212c0b97a5dd1718cb6ec135deccc915ffec3f81f4b0984e01f4b6c5f502131c",
+      "drivers/md/raid1.ko": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073",
+      "fs/nfsd/nfsd.ko": "770e957fa7024952429f6393a0db0e2cd52ee700df0ec577841ee7f86fb6a8de",
+      "net/sunrpc/sunrpc.ko": "41a21b99d0fc95c3b902a0928396172b90d4ca7a06072ad79eb398d66f0f380c"
+    },
+    "return_rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+    "reverse_cpio": true,
+    "rootfs": "3723d9ecce5dcdf5a63e4ddfad03047923f43f9b5fb0d2447a3920721cab51d5",
+    "usb_root": [
+      "drivers/scsi/scsi_common.ko",
+      "block/bsg.ko",
+      "drivers/scsi/scsi_mod.ko",
+      "drivers/scsi/sd_mod.ko",
+      "fs/jbd2/jbd2.ko",
+      "fs/mbcache.ko",
+      "fs/ext4/ext4.ko",
+      "drivers/usb/common/usb-common.ko",
+      "drivers/usb/core/usbcore.ko",
+      "drivers/usb/host/ehci-hcd.ko",
+      "drivers/usb/host/ehci-orion.ko",
+      "drivers/usb/storage/usb-storage.ko"
+    ]
+  },
+  "data_crc32": "90d1d2dd",
+  "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "exports": [
+    "revival_rx_vector",
+    "rxext_get_folio",
+    "shmem_rx_register",
+    "shmem_rx_withdraw"
+  ],
+  "forward": "4d35f200bf7e9182eabf7e11fd5371a73077de2a56359d7cee137bbe31ef1670",
+  "forward_prefix": "ee0f98341c5a0d130b1818b1fa49f15f3f41a0ba4b273f010a7af31f24fb7fd0",
+  "forward_prefix_00": "e7e802ec7793305395b3c8daa2d50e588dd3793efc9007b2c4d9c51bce7456c1",
+  "header_crc32": "5a648e17",
+  "image_B": 1667412,
+  "installed": false,
+  "label": "Revival 1.91 DIAG v3-RX2-BBL",
+  "mac": "eebbb8d80aa6f98a6f4d57ecbd9bb486cb56fb95de71ebd134a950b32c3c5344",
+  "module_notes": {
+    "ext4": "de30e1e6c2b97edc7a972fcfe8346525d97f1a72e9b5986c8a97ab209478d296",
+    "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+    "nfsd": "b057a382d1902b3263824223da9bfcbb4342d9e65c8559de85d9c2317d3210b3",
+    "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566",
+    "sunrpc": "6078c1506872eb3a5185d82af61b74c853f2e5159f169e804fe6ea515bfb014c"
+  },
+  "modules_digest": "2b0c02b93885a82cf795e823786ca1314b10dab9a01d65eeea2e41f7d80419ef",
+  "notes": "6b1959ab6be4bd3455c2ab32c3fb8e6316acb7c68fc0e2fda13c56cfd1d4d771",
+  "p1": "736fc776684fa754cb384a3c2662a91a6c63d3f919ead75f1aa322cd20c69471",
+  "p1_build": {
+    "allocated_blocks": [
+      29810
+    ],
+    "bytes": {
+      "fs/ext4/ext4.ko": 534992,
+      "fs/nfsd/nfsd.ko": 132104,
+      "net/sunrpc/sunrpc.ko": 296624
+    },
+    "changed_blocks": 200,
+    "e2fsck": true,
+    "free_blocks": 2957,
+    "p1": "736fc776684fa754cb384a3c2662a91a6c63d3f919ead75f1aa322cd20c69471",
+    "return_p1": "162452671d958dcd62f2b15339bd646cca65e8cfecdc972cdab7282e5abb8ac3"
+  },
+  "p1_catalogued": 49,
+  "p1_manifest": "f01bee1d869017a661e85c172aff260de5c7a611c4bf186926693b057c8a8e12",
+  "p1_replicas": 2,
+  "physical_authorization": false,
+  "prefix_free_B": 167596,
+  "profile": "v3-rx2-bbl",
+  "receipt": "0638265380fbeca6c3033bbe221c5fa6a56cfc81cd3e0830677dada41e4c0f87",
+  "resident_B": 5374608,
+  "return_modules_digest": "feb25f6a9d438df54959ee269281cd6dfedeb10ecaa60f70a02724cc4bbd0d5c",
+  "return_notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+  "return_p1": "162452671d958dcd62f2b15339bd646cca65e8cfecdc972cdab7282e5abb8ac3",
+  "return_prefix": "14ecc302d29d981ea879c03fb5c6a5e3fdcb8db4d3e8495861af7a7b0fe6d539",
+  "return_rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "return_symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+  "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "rootfs": "3723d9ecce5dcdf5a63e4ddfad03047923f43f9b5fb0d2447a3920721cab51d5",
+  "rootfs_replicas": 2,
+  "schema": 4,
+  "signed_for_device": false,
+  "symvers": "4aa58984d11dcb0b46065d9ff58bda84cf1fb13bd4e8cb6fc9a17269b56dad8e",
+  "uImage": "2eda517910c0e2eebe64c61a89e52182cc4af64b638a1cc03da1d99386787628",
+  "vmlinux": "2cb2299ccd7362b5ba773f691914214852781ec046d9c627d92b93632dc03871",
+  "zImage": "f78c28c4eebffc981dc48e428a2e3f1d076ce2f6c2eb47b99eb772be00d0a217"
+}

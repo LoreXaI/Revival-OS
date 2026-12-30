@@ -1,0 +1,81 @@
+{
+  "calls": {
+    "__dma_sync_single_for_cpu": "3960",
+    "__dma_sync_single_for_device": "399c",
+    "cb128_copy": "3978",
+    "revival_cb_count": "377c",
+    "revival_cb_mode": "37d0"
+  },
+  "gate": {
+    "drains": 20,
+    "extracted_sha256": "64c8efd477c4aabe0b49c34d497a7af8e197ae2ac9738707aeabe58d86b3d1a1",
+    "initialization_cases": 3,
+    "invalidated": 16,
+    "lookups": 61,
+    "rejected": 13
+  },
+  "helper_sha256": "3087c214b5e4d720ab7b5f8acda1b33cfe173cc442b616a101d59681d1fd080e",
+  "host": {
+    "full": {
+      "corpus": "equal",
+      "counters": {
+        "copied": 8989,
+        "counts": 29907,
+        "eligible": 9316,
+        "seen": 29907,
+        "selector_calls": 32887
+      }
+    },
+    "negative_controls": [
+      "mode-per-frame",
+      "lost-parked-on-disarm",
+      "invalid-mode",
+      "invalid-mtu",
+      "late-counter-mode",
+      "wrong-length",
+      "parked-teardown",
+      "underreported"
+    ],
+    "prefix": {
+      "corpus": "equal",
+      "counters": {
+        "copied": 8989,
+        "counts": 29907,
+        "eligible": 9316,
+        "seen": 29907,
+        "selector_calls": 32887
+      }
+    },
+    "ref": {
+      "corpus": "equal",
+      "counters": {
+        "copied": 0,
+        "counts": 0,
+        "eligible": 0,
+        "seen": 0,
+        "selector_calls": 32887
+      }
+    },
+    "transitions": {
+      "lifecycle": 6,
+      "maps": 6659,
+      "mixed": 288,
+      "teardowns": 299,
+      "unmaps": 6659
+    }
+  },
+  "inputs": {
+    "../dma/result.json": "3abcd89304a6b58477315eead3045fc69f810099436b78309f8666cfa75b7726",
+    "cb128-runtime.patch": "3a1c58af35fb3af21909935ae01cf2b165b2792740d44b1f81ca5b2e59e59074",
+    "fixture.c": "43e75b76dbe011d557328b27e5daeb572a2b898120f9de20adcdf8baf93587d6",
+    "gate.c": "13d5d300835d482c75ed66b00b558ae8efe48c096b7324cc643b4a8b64b9420c",
+    "replay.py": "cb584a9f7c07c94b89e6e958b7aecbd9751bee2d1948f33c5262c54fa788b386"
+  },
+  "object": "eebbb8d80aa6f98a6f4d57ecbd9bb486cb56fb95de71ebd134a950b32c3c5344",
+  "size_bytes": {
+    "bss": 16,
+    "data": 270,
+    "text": 22232
+  },
+  "source": "5be7adfc92b8653a3341250ee696b39ffbf6da9f5a81b7847852eecf5f91a6fe"
+}

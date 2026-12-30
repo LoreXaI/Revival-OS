@@ -1,5 +1,170 @@
 # DIAG-V3-RX · Conviene cedere le pagine di una WRITE?
 
+**RX2-BBL è pronta per la revisione indipendente del pacchetto.** Il
+primo confronto sul banco proposto a B resta NFSv3 su tmpfs, con i modi
+0, 20 e 23. La nuova immagine include anche il profilo ext4 su volume
+isolato e due varianti CB128 per porta. Tutte le ottimizzazioni sono
+disarmate all'avvio. Nessuna installazione o promozione fisica.
+[Il kit RX1 rimane intatto](#riferimento-rx1).
+
+## Quando scegliere RX2?
+
+Sviluppo sperimentale 1.91 su Linux 6.12.119 H3, Kirkwood 88F6282.
+La candidata f1eec6b7 mantiene kernel e buildroot di 1fb35a12.
+La terna di laboratorio incorpora separatamente la p1 di RAID1-BBL-01
+6c6458af. Conserva LDMIA-U, SATA-01B, N256, CTR, MC-14, LCD-EVENT,
+supervisore C, MD128, RX128/TX512, RX250/TX0, crediti H3 e tick
+originali. Nessun guard TX o readahead selettivo.
+[Codice, replica e scheda per A e B](https://github.com/LoreXaI/Revival-OS/tree/ed46aeed129156736f33157fc18abc4fb7f22bf7/tools/diag-v3-rx/rx2).
+
+| Elemento | RX2-BBL | Rientro H3 con BBL |
+|---|---|---|
+| Coppia kernel e RootFS1 | 4d35f200 | ec53dde3 |
+| Note | 6b1959ab | ae6beb31 |
+| RootFS1 | 3723d9ec | 217a0435 |
+| p1 | 736fc776 | 16245267 |
+
+Il manifesto privato del kit in diag-v3-rx/c/v2/kit è 06382653.
+La [ricevuta](evidence/diag-v3-rx/v2/receipt.json) contiene i digest
+interi. Due compilazioni incrementali indipendenti dalla stessa base
+e due confezionamenti coincidono. Su 50 moduli cambiano ext4, SUNRPC
+e NFSD. I 12 moduli della fase USB corrispondono alla p1. Il confronto
+copre 30 file, compresi i 18 della correzione BBL, i cataloghi e le
+dipendenze simulate. Verificati dieci file, 11 controlli negativi pubblici
+e 23 privati. La [distinta ARM](evidence/diag-v3-rx/v2/arm.txt) comprende
+oggetti prima dello strip, simboli, disassemblati e controllore.
+Nel kernel generic_perform_write chiama iov_iter_advance a c007c2a0 e
+copy_page_from_iter_atomic a c007c3b8. In __memcpy restano PLD e
+trasferimenti di otto registri. In ext4.ko la chiamata a rxext_get_folio
+è a 2202c e il ripiego su __filemap_get_folio a 22054.
+
+**Il modulo ext4 viene caricato prima del passaggio alla p1.** Anche
+se il nome di archivio resta RootFS1-stock.bin, in andata il contenuto
+è diverso. Margini di 167.596 B nel prefisso e 3.486.855 B nella RootFS1.
+La simulazione copre sette blocchi di mtd1 e l'intera mtd2. Il ritorno
+ripristina anche la RootFS1. La p1 di ritorno è identica al file di BBL.
+La p1 N256 809b8018 indicata al raccordo e la p1 OPT-03 15f48fd4 di RX1
+sono distinte. La prova intermedia RX1 con BBL f60e4a2c resta separata.
+
+Prima di qualsiasi transizione A e B devono verificare l'identità
+effettiva di partenza, il soccorso indipendente dal nuovo ext4, i writer
+per entrambe le regioni, le riletture, la p1 e le note dei moduli
+residenti, anche al rientro. Escludere la permanenza dei moduli NFS
+del soccorso dopo il passaggio. Nessun riuso automatico dei controlli
+della V3-TX-RA. Un solo avvio RX2 può ospitare tutte le prove ammesse
+in sequenza. Se la transizione resta aperta, tornare alla H3 validata
+senza tenere il NAS in diagnostica per RX.
+
+## Quanto costa il recupero delle risorse?
+
+[Pressione su tmpfs](evidence/diag-v3-rx/v2/pressure.json), guest ARM926
+256 MiB, due worker N256 su loopback, RAID1 1.0 sintetico. Due scrittori
+su aperture indipendenti dello stesso inode trasferiscono 3 MiB ciascuno
+con 2 MiB comuni. Il padre legge 8 MiB di un altro file. Ogni giro
+verifica dati, posizione e generazione per pagina sul server e sul client,
+poi tronca e richiede zero blocchi. Il confronto ammette l'uno o l'altro
+scrittore nella regione condivisa. Nessuna garanzia di atomicità della RPC.
+
+| Ordine con 169 MiB occupati | Profilo | allocstall_normal | Pagine esaminate in recupero diretto | MemAvailable dopo disarmo, KiB |
+|---|---|---:|---:|---:|
+| Andata | 0 | 186 | 15.536 | 203.892 |
+| Andata | 23 | 319 | 19.942 | 203.848 |
+| Ritorno | 23 | 258 | 16.240 | 203.724 |
+| Ritorno | 0 | 146 | 19.725 | 203.784 |
+
+Sono 48 giri per riga. Altri 24 per profilo con memoria variabile
+portano a 240 giri, 1.440 MiB scritti, 122.880 pagine adottate e 61.440
+hit su tmpfs in modo 23. Zero OOM e nessun errore di contenuto. I 18
+controlli di omissione sono stati respinti. La memoria disponibile torna
+sopra la quantità impegnata. I contatori di memoria del kernel non tornano
+tutti al valore iniziale. La prova finita non esclude perdite lente.
+**Le attese di allocazione aumentano in entrambi gli ordini.** Il numero
+di pagine esaminate cambia invece con l'ordine. Prima della promozione
+separare 20 e 23 anche sotto pressione e misurare la continuità del
+secondo servizio. I conteggi non misurano il tempo di stallo.
+
+I [controlli della composizione finale](evidence/diag-v3-rx/v2/checks.json)
+confermano 4.096 adozioni nelle due prime scritture tmpfs da 16 MiB più
+37 B, zero su riscrittura e 4.032 nel caso misto. Ripetuti anche prefisso
+corto, ENOSPC, accessi disallineati e morte del proprietario a trasferimento
+avviato. In quest'ultimo caso il contatore si ferma a 2.880, invariato al
+successivo riferimento. Il file viene completato e verificato.
+Nelle [due iniezioni RPC](evidence/diag-v3-rx/v2/rpc.json) il guest mantiene
+il kernel 4b8516a9 e usa moduli di prova separati. Dopo 64 slot vuoti,
+prefisso di nove e un giro senza avanzamento sono stati ripristinati 67
+slot su 67. Dopo chiusura su record parziale e perdita della risposta
+si osservano lo stesso XID, la cache delle risposte e 130 WRITE in 132
+trasmissioni senza timeout maggiori.
+
+## Quali limiti mantiene ext4?
+
+Il [lotto ext4](evidence/diag-v3-rx/v2/ext4.json) usa dati sacrificabili
+su RAID1 con due membri, journal ordered, delayed allocation e blocchi di
+4 KiB. La cessione riguarda un solo inode e una pagina completa privata
+all'EOF, quando la ricerca nativa richiederebbe un'allocazione. La
+riserva privata consente di ripristinare la sorgente al fallimento della
+preparazione. Il contatore di adozioni precede write_end. Verificare sempre
+l'esito della WRITE, il contenuto e la persistenza separatamente.
+
+- Ordine 0/20/25/25/20/0. Entrambe le prime scritture in modo 25 adottano
+  3.966 pagine su 4.096. Nessuna adozione in riscrittura o su inode estraneo.
+- ENOSPC iniettato dopo preparazione, 3.902 adozioni, sorgente ripristinata,
+  un retry riuscito. L'EIO iniettato dopo write_end lascia **4.096 byte
+  persistenti** anche se la chiamata diretta del client restituisce errore.
+  Rileggere prima di riprovare. È una prova di propagazione tardiva.
+- Degrado dopo armamento, 4.096 adozioni, ricostruzione e contenuti verificati.
+  Dopo interruzione di QEMU e recupero del journal, due letture confermano
+  i 16.777.253 B sincronizzati. In questa prova la coda da 262.161 B senza
+  fsync è assente. I risultati non descrivono una perdita di alimentazione
+  reale. Esclusi g2 interrotto e g7 prima del boot.
+- Nelle [prove aggiuntive](evidence/diag-v3-rx/v2/checks.json) da 12 giri
+  per profilo il modo 25 adotta 9.844 pagine su 18.432 offerte in entrambi
+  gli ordini. La memoria impegnata non ha indotto scansioni. In 16 giri
+  con margine ridotto si osservano 13.168 adozioni su 24.576, 412 pagine
+  esaminate in recupero diretto e quattro allocstall. Verificati anche
+  rimontaggio, riassemblaggio e filesystem. Escluso load1 per EBUSY prima
+  della prova, rimosso il secondo tentativo di impostare N256 a NFSD attivo.
+
+Riservare 25 a un volume isolato e autorizzato. Il kernel Kirkwood richiede
+MD 9:31 e UUID di laboratorio, il guest 9:0. B deve anche attestare l'origine
+del volume e l'assenza di accessi estranei. Mai modificare gli identificativi
+dei dati ordinari per superare questo controllo. Restano aperti concorrenza
+con mmap e troncamento durante la WRITE, writeback fisico in errore,
+rimozione durante il trasferimento e collaudo del soccorso.
+
+## Quale alternativa a RX-SYNC è misurabile?
+
+La [controprova CB128](evidence/diag-v3-rx/v2/dma.json) evita di consegnare
+allo stack lo SKB ancora mappato. Copia soltanto il frame in uno SKB
+indipendente. Per un descrittore integro da 20 a 128 B il modo 31 sincronizza
+1.536 B per la CPU, il 32 arrotonda il prefisso a 32 B. Verso il dispositivo
+restano sempre 1.536 B. Il refill ripubblica in ordine con i crediti H3.
+I buffer parcheggiati restano tracciati anche dopo il disarmo. Il vecchio
+RX-SYNC con coda lineare estensibile rimane escluso.
+
+Su host, 29.907 descrittori per profilo, 9.316 idonei, 8.989 copie e 327
+ripieghi per profilo attivo. Su 288 transizioni miste, 6.659 mapping
+e altrettanti rilasci. Otto mutazioni respinte. La prova copre anche
+16 invalidazioni della porta e 20 drenaggi simulati. Il disassemblato
+conferma le due sincronizzazioni ai lati della copia. Solo il MAC reale
+può discriminare costo, coerenza e progressione sul Kirkwood.
+
+**Ordine proposto.** Prima costo H3 contro zero, poi tmpfs, quindi CB128
+integrale contro zero e prefisso contro integrale su porta isolata.
+Richiedere traffico breve effettivo e contatori stabili. Fermarsi per
+cambio di carrier, MTU, indice, timeout, errori o ripristino incerto.
+Ext4 solo con area ammessa. Tenere separati controlli di integrità e tempi.
+Richiedere beneficio di CPU o servizio superiore alla dispersione A/A in
+entrambi gli ordini senza regressioni su riscritture, p99 o banda utile.
+Nessuna stima di guadagno sul Feroceon dai tempi ARM926.
+
+[Manifesto RX2](evidence/diag-v3-rx/v2/manifest.json) e
+[impronte RX2](evidence/diag-v3-rx/v2/SHA256SUMS.txt).
+
+## Riferimento RX1
+
+Quanto segue descrive soltanto il primo kit a3136448 e i suoi controlli.
+
 **Su tmpfs nuovo il guest ha copiato solo i 37 byte finali nel secondo passaggio.**
 Su riscrittura completa non è stata ceduta alcuna pagina. Portare a revisione
 il confronto REF, allineamento e cessione su tmpfs. Nessuna promozione o
@@ -13,7 +178,7 @@ e [simulatore](https://github.com/LoreXaI/Revival-OS/blob/ed5657d4cabb05bca1d1e7
 Il kernel non incorpora guard TX, crescita selettiva o modifiche al MAC.
 BBL resta separata in attesa di integrazione. Nessun cambiamento alla stabile.
 
-## Qual è la coppia verificata?
+### Qual è la coppia verificata?
 
 Due compilazioni incrementali ARM in directory indipendenti dalla stessa base
 H3. Configurazione e oggetto Ethernet invariati, RX128/TX512, RX250/TX0,
@@ -37,7 +202,7 @@ Nessuna transizione diretta ammessa da TX-RA senza nuovi controlli su
 origine, installati, soccorso, writer e ritorno. Rientro ordinario autonomo
 da concordare con A e B se nel frattempo cambia la candidata.
 
-## Come funziona il controllo?
+### Come funziona il controllo?
 
 Il file di controllo privato richiede privilegi, apertura esclusiva e un
 descrittore di sola lettura su tmpfs. Il programma ARM richiede zero
@@ -63,7 +228,7 @@ e il disassemblato privato. NFSD chiama registrazione, vfs_iter_write
 e ritiro. Nel kernel generic_perform_write è a c007c02c e __memcpy
 a c03290e0 con PLD. Anche in REF restano verifiche compilate.
 
-## Quanto lavoro viene evitato?
+### Quanto lavoro viene evitato?
 
 [Otto avvii ARM926](evidence/diag-v3-rx/v1/guest.json), loopback,
 due worker, 16 MiB più 37 B, N256, fsync e chiusura inclusi. Controllo
@@ -103,7 +268,7 @@ I tick sono delta di proc stat. Non sommarli ai tempi di parete.
   e costo inattivo sul silicio. Nessuna deduzione di assenza di perdite
   di memoria a lungo termine.
 
-## Quali profili restano separati?
+### Quali profili restano separati?
 
 [ext4](evidence/diag-v3-rx/v1/ext4.json) rimane confinata al guest.
 Confronto 20 e 25 su RAID1 sintetico, arresto di QEMU dopo fsync più
@@ -122,7 +287,7 @@ per il dispositivo. FULL e PREFIX differiscono solo sul lato CPU.
 Servono ancora MAC reale, barriere, reset, link, MTU e costo in contesa.
 Nessuna immagine di questo lotto abilita CB128.
 
-## Quale prova proporre a B?
+### Quale prova proporre a B?
 
 A rivede la coppia e verifica ripristino, pin interi e controlli negativi.
 B solo al banco. Prima dell’ammissione completare le prove di errore
@@ -153,7 +318,7 @@ per chiudere una precedente finestra.
 [Manifesto](evidence/diag-v3-rx/v1/manifest.json) e
 [impronte](evidence/diag-v3-rx/v1/SHA256SUMS.txt).
 
-## Cosa succede se mancano pagine o la risposta si perde?
+### Cosa succede se mancano pagine o la risposta si perde?
 
 Due ulteriori avvii ARM926 con la stessa zImage del guest e moduli
 di prova confinati a loopback. La [replica dei guasti](https://github.com/LoreXaI/Revival-OS/tree/8bb0c52c1a4498ac0eafe5c076d7eb17afaa86d2/tools/diag-v3-rx/guest)
