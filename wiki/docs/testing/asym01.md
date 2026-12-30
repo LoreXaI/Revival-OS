@@ -1,5 +1,7 @@
 # ASYM-01 · Conviene regolare il MAC o togliere lavoro per pacchetto?
 
+**[Selezione aggiornata e registro delle opportunità](asym01-selezione.md)** · H3, RX256 e prova separata su ext4 con ripristino del donatore.
+
 **[ASYM-01 · Limite RX e riserva](asym01-rx.md)** · Verifica del ricevitore 84a e confronto RX128/160/256 per B.
 
 **30 dicembre 2026 · Esperimenti offline su Linux 6.12.119 per la candidata 1.91.** Conservare il riferimento H3 con riarmo NAPI condizionale. La prima verifica utile riguarda la sincronizzazione DMA dei pacchetti brevi. Il limite di porta a 900 Mbit/s riduce alcuni treni di trasmissione ma penalizza la domanda continua. Nessuna promozione, modifica al NAS o scrittura di registri. La validazione fisica compete ad A e B.

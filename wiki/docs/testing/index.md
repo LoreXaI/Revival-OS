@@ -1,5 +1,7 @@
 # Collaudi
 
+**[ASYM-01 · Selezione Ethernet e RX-PAGE](asym01-selezione.md)** · Riserva statica, tmpfs, ext4 modulare e ripristino su errore nel guest.
+
 **[ASYM-01 · Limite RX e riserva](asym01-rx.md)** · Verifica del ricevitore 84a e confronto RX128/160/256 per B.
 
 **[ASYM-01 · Crediti NAPI](asym01-crediti.md)** · TX, refill e costi identificabili.

@@ -1,5 +1,7 @@
 # ASYM-01 · Quanto costa ricevere e verificare 512 MiB?
 
+**[Selezione aggiornata e registro delle opportunità](asym01-selezione.md)** · H3, RX256 e prova separata su ext4 con ripristino del donatore.
+
 **30 dicembre 2026 · Laboratorio offline, candidata 1.91.** Nel turno 84a il NAS confrontava tutti i dati durante la ricezione. La misura RX include il verificatore. Per il confronto fisico successivo a OPT-02 entrano **RX128, RX160 e RX256** con crediti, quanti, moderazione e riarmo H3/96 invariati. RX128 resta il riferimento iniziale da confermare sulla porta di prova. Nessun intervento al banco.
 
 [Indice](index.md) · [Crediti e riserva originale](asym01-crediti.md) · [DMA e MAC](asym01.md) · [Kit e scheda B](https://github.com/LoreXaI/Revival-OS/tree/51a654d04a3e2d605b75f4adf6366db73bc354a6/tools/kirkwood-sim/asym01/rx84) · [Candidata di confronto](https://github.com/LoreXaI/Revival-OS/commit/8c17942ca14445f4a13d65d6f0c90cc3b4777cac)

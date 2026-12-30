@@ -1,0 +1,32 @@
+{
+  "topic": "asym01-selezione",
+  "version": "v1",
+  "date": "2026-12-30",
+  "code": "dfc170bad97e05c9e392659198914e56b54dcf40",
+  "main": "cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+  "candidate": "a6c926c692ec84652811d394b080033b810ccab5",
+  "sources": [
+    "Linux 6.12.119 + H3/96, SHA256 configurazione e manufatti in observations.json",
+    "cd53b62d03c1c54b84b732d28c77012e9a03a812 ASYM-01 e allegati ETH-06 F5/F6",
+    "11f62d77d875f4bd9d5f309120771cd2bef9480f RAID1-OPT-02 guest, RAID1-OPT-01 input",
+    "converge, deposito privato di C. SHA256 console/start/end per boot. Inclusi solo campi numerici sintetici e marcatori."
+  ],
+  "reproduce": [
+    "tools/kirkwood-sim/asym01/convergence/README.md",
+    "python3 -B reduce.py observations.json",
+    "python3 -B check.py DIR",
+    "python3 -B ether/ether.py ROOT"
+  ],
+  "excluded": {
+    "ext1": "BusyBox stat -f, prima del carico",
+    "ext2": "bozza prima del controllo file->f_mapping",
+    "error/private/v1": "nessuna ricevuta terminale"
+  },
+  "units": "clock monotonic ns, results ms, /proc/stat 100 Hz, 16777253 B per fase, MiB=1048576 B",
+  "status": "Simulazione e ARM926, H3 compilata. Nessuna qualifica fisica delle varianti.",
+  "attachments": {
+    "ether.json": "a322f25dfcc1e79184724eb253a01f4eb994b8be8cdf707e37d2628986d523a5",
+    "observations.json": "b12ccd5690fec692110227a033892aa8670356f12b41a837b15c67a221954513",
+    "results.json": "80b486b4e5b827a02f9b016039fe0f92ce8e8d06fc80306e178bf4126d96be49"
+  }
+}
