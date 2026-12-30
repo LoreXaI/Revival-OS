@@ -78,6 +78,7 @@ def run(profile="REF", period=PERIOD, credit=32, coal=COAL, ring=64,
     free = ring
     sent = acked = line = back = irq = cleaned = peak = 0
     busy = False
+    ack_frames = 0
     last_ack = -coal
     groups, delivered, wire, releases = [], [], [], Counter()
     check(profile in ("PORT16","PORT32","NEAR","REF","PACE","EJP2","LOT","TICK"), "profile")
@@ -155,6 +156,7 @@ def run(profile="REF", period=PERIOD, credit=32, coal=COAL, ring=64,
                 free += cleaned
                 cleaned = 0
             if (pair and batch % 2 == 0) or not ready:
+                ack_frames += 1
                 back = max(back, t) + 720
                 raw = back + 10000
                 if raw > last_ack:
@@ -167,7 +169,9 @@ def run(profile="REF", period=PERIOD, credit=32, coal=COAL, ring=64,
                 busy = False
     check(acked == sent == len(delivered) == sum(groups) == sum(releases.values())
           == count and free == ring, "drain")
+    check(0 < len(releases) <= ack_frames <= count, "ACK accounting")
     return dict(first_drop=None, peak_used=peak, peak_train_B=peak_train*MSS,
+                ack_frames=ack_frames, ack_per_MiB=round(ack_frames*1048576/(count*MSS), 3),
                 peak_period=window_peak(wire, PERIOD), peak_batch=max(groups), polls=len(groups), ack_turns=len(releases),
                 largest_release=max(releases.values()), ack_drain_ns=last_ack,
                 gaps_ns=quantiles(delivered), wire_spacing_ns=quantiles(wire),
@@ -186,6 +190,7 @@ def study():
             for pair in (True, False):
                 old = simulate(period=p, credit=credit, pair=pair)
                 new = run(period=p, credit=credit, coal=0, pair=pair)
+                check(old["acks"] == new["ack_frames"], "ACK parity")
                 for k in ("first_drop","peak_used","completion_ns","largest_release"):
                     check(old[k] == new[k], "G13 "+k)
     idle = [0,40000,96000,145640,145680,PERIOD,COAL,291280,291320,400000]
@@ -215,8 +220,12 @@ def study():
     for name,args in reversed(list(cases.items())):
         for s in reversed(profiles):
             check(run(s,**args) == rows[name]["results"][s], "state leak")
+    # At full credit ACK batching on the NAS need not change frame count.
+    a,b = run(credit=724),run(credit=724, coal=0)
+    check(a["ack_turns"] < b["ack_turns"] and a["ack_frames"]==b["ack_frames"]
+          and a["completion_ns"]==b["completion_ns"], "notification != DMA")
     check(run(ring=2)["first_drop"] is not None, "overflow")
-    return dict(idle_ns=idle, train_B=curve, cases=rows, g13_controls=30,
+    return dict(unconstrained_ack_control=[a,b],idle_ns=idle, train_B=curve, cases=rows, g13_controls=30,
                 phase_train_B=[train(16,16384*64,t) for t in range(40)],
                 defaults=dict(period=PERIOD, credit=32, coal=COAL, ring=64,
                               service=800, count=724, group=0, mib=0, phase=0,
