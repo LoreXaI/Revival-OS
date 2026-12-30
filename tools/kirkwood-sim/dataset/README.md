@@ -140,3 +140,31 @@ Il confronto futuro fra r4, migliore statica scelta su train, euristica e
 albero intero dovrà includere tempi di acquisizione, inferenza e transizione
 e una verifica fisica indipendente. Queste viste preparano gli input.
 Nessun addestramento o promozione fa parte della fase 4.
+
+## H3 e DIAG v2 sulla 1.91
+
+Da `tools/kirkwood-sim`, con gli oggetti Git di candidate/1.91,
+experimental/kirkwood-sim ed experimental/diag-v3-rx disponibili localmente,
+eseguire in una nuova directory esterna al checkout
+
+    python3 -B runner.py h3 "$OUT"
+    python3 -B runner.py validate "$OUT/dataset"
+
+Il riduttore importa in un processo isolato gli strumenti HR e OPT dei
+commit indicati in `diagv3/observations.py`. Non avvia il guest e non richiede
+i grezzi privati. Il manifest di `$OUT/v1` identifica i file di ingresso.
+`train` qui indica materiale di sviluppo già esaminato. Tutte le righe hanno
+`fit_allowed=false`. Le sessioni non forniscono una nuova validazione.
+La durata della consegna e i contatori di cornice hanno bordi diversi.
+Per questo motivo `cpu_ns` resta nullo anche dove sono disponibili tick.
+I dati per direzione nelle prove simultanee condividono il turno indicato
+in `assumptions.turn`. Nessuna somma fra direzioni o clock di host diversi.
+
+Una verifica successiva può usare `--closed RECEIPT` in un'altra directory.
+Il JSON richiede `p1` (SHA-256 integrale della p1 in esercizio), `supervisor`
+(prefisso attestato 78cc266f) e `samples` nello schema OPT-03 cpu-v1.
+La ricevuta deve provenire dal responsabile del banco. Il riduttore controlla
+gli identificativi dichiarati, i due riferimenti storici invariati e i cinque
+bordi della sola nuova misura a dashboard chiusa. Il digest in `receipt:closed`
+vincola il file ricevuto, la custodia fisica resta a carico del banco.
+I due valori nulli della versione storica rimangono tali in assenza del file.

@@ -74,7 +74,13 @@ def main():
         command.add_argument("dataset",type=Path)
         if name=="export":
             command.add_argument("dest",type=Path)
+    h3 = sub.add_parser("h3", help="replay physical H3 and DIAG v2 evidence without fitting")
+    h3.add_argument("dataset", type=Path)
+    h3.add_argument("--closed", type=Path, help="attested ordinary H3 closed-dashboard receipt")
     args = parser.parse_args()
+    if args.action == "h3":
+        from diagv3.observations import generate as generate_h3
+        return generate_h3(args.dataset, args.closed)
     if args.action=="validate":
         print(validate(args.dataset)["dataset_id"])
     elif args.action=="export":
