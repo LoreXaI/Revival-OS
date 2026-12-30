@@ -60,7 +60,7 @@ def profile(name, commit):
 
 def series(topic, head):
     root = 'wiki/docs/testing/evidence/' + ('dashboard' if topic == 'dashboard-191' else topic)
-    paths = git('ls-tree', '-r', '--name-only', head, '--', root).splitlines()
+    paths = git('ls-tree', '--full-tree', '-r', '--name-only', head, '--', root).splitlines()
     results = {}
     for file in paths:
         if not file.endswith('/SHA256SUMS.txt'):
@@ -95,7 +95,7 @@ def absorbed():
     path = 'buildroot/full-system/samba-s1/format.h'
     before = git('merge-base', HEADS['experimental/opt-01-c'], CANDIDATE)
     diff = raw('diff', '--no-color', '--no-ext-diff', '--no-textconv', '--diff-algorithm=myers',
-               '-U3', '--src-prefix=a/', '--dst-prefix=b/', before, CANDIDATE, '--', path)
+               '-U3', '--src-prefix=a/', '--dst-prefix=b/', before, CANDIDATE, '--', ':(top,literal)' + path)
     canonical = re.sub(b'(?m)^(@@ .*? @@).*$', rb'\1', diff[diff.index(b'--- a/'):])
     require(canonical == raw('cat-file', 'blob', key), path)
     evidence[path] = dict(source=key, patch_sha256=digest(canonical))

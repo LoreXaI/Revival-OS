@@ -10,11 +10,27 @@ Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno
 
 ## Candidata 1.91 · CTR, MC-14 e SATA {#opt-01}
 
-La [1.91 Standalone di OPT-01](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/opt-01.md) conserva RAID1 LDMIA-U. Il [riscontro del riavvio](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/evidence/opt-01/v1/install.json) identifica la p1 `f831bdda` con CTR in C e MC-14, precaricamento disabilitato. La coppia NOR della 96 conserva il DTB SATA-01B. Il [changelog](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/changelog.md) distingue la candidata dalla stabile.
+La [1.91 Standalone di OPT-01](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/opt-01.md) conserva RAID1 LDMIA-U. Il [riscontro del riavvio](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/evidence/opt-01/v1/install.json) identifica la p1 `f831bdda` con CTR in C e MC-14, precaricamento disabilitato. La coppia NOR della 96 conserva il DTB SATA-01B. Il [changelog](https://github.com/LoreXaI/Revival-OS/blob/8c18797d74b81813ff5fdf2dbec0e931226179e3/wiki/docs/changelog.md) distingue la candidata dalla stabile.
+
+La [revisione SATA-01-R e la scheda per Lore](https://github.com/LoreXaI/Revival-OS/blob/8c18797d74b81813ff5fdf2dbec0e931226179e3/wiki/docs/testing/sata-01-r.md) confermano il DTB 01B ricostruito byte per byte, i due PHY Kirkwood e il RAID1 sul 7042. Le porte Ethernet hanno negoziato insieme 1 Gbit/s full duplex. Su GE1 si sono osservati sei frame in ingresso senza configurare IP. Nessuna scrittura NOR. Restano distinte la prova delle prese eSATA e la mappatura delle spie SATA-02.
 
 Su sei GET SMB cifrati da RAM, 49 MiB a profondità uno, CTR guadagna il 7,31% e il 12,98% di banda nei due ordini rispetto al riferimento. Il worker risparmia 10 e 18 tick. Il limite READ resta 8 MiB. La prova usa librerie isolate sulla precedente p1 `2e6dee83`. La presenza dei file dopo il riavvio è verificata separatamente. La scrittura su RAID sintetico in ARM926 lascia aperta la prova fisica su disco con una radice isolata.
 
-Il [consolidamento 02](consolidamento-02.md) conserva le alternative scartate, la verifica delle implementazioni assorbite, la diagnostica e il replay R-ML-03. La domanda di SCHED-00 è quanto lavoro resti alle applicazioni se il servizio comincia a check già attivo.
+Il [consolidamento 02](consolidamento-02.md) conserva le alternative scartate, la verifica delle implementazioni assorbite, la diagnostica e il replay R-ML-03.
+
+## Candidata 1.91 · check e servizi {#sched-00}
+
+**Decisione SCHED-00.** Conservare il regolatore nativo, la soglia 4 della 0009 e i limiti MD di sistema. Resta aperta la continuità del servizio durante il check. Il [dossier con estratto e replay](https://github.com/LoreXaI/Revival-OS/blob/b6e7db16dca9eb256987ffdbccc83324e2f3d8d2/wiki/docs/testing/sched-00.md) distingue annullamento, validità delle misure e ripristino.
+
+La manutenzione controlla il carico per ammettere i lavori. Durante il check, un servizio tardivo non riapre la finestra di ammissione. Il rilevatore del kernel osserva la domanda di I/O ordinario. La lettura cifrata da RAM può occupare CPU senza attivarlo. Nei [quattro avvii ARM926](https://github.com/LoreXaI/Revival-OS/blob/8e61ed1618b9891e8da4d6809d1475f5d3bf1a5e/wiki/docs/testing/sched00.md), a ritmo medio simile, il p95 del lettore dipende dalla fase della raffica. Il riporto frazionario riduce i picchi solo quando interviene il limite. Con il tetto distribuito di 200.000 KiB/s il modello non lo raggiunge.
+
+Sul NAS due check con osservatori attivi avanzano a 53,42 e 57,50 MiB/s fra gli estremi dei rispettivi marcatori. Un altro tentativo si ferma prima dell'avvio per il lock del pianificatore. **Nessun GET valido sotto check.** La correzione di una variabile omonima nel custode consente due rinnovi della protezione a identità invariata. Nell'ultima prova il supervisore riceve due letture IRQ con il medesimo centesimo NAS. Rifiuta correttamente il tasso indefinito. Il RAID torna inattivo, con entrambi i membri sincronizzati. Prima di scegliere un regolatore serve il [riscontro di lavoro simultaneo](opportunita.md#regolatore).
+
+### Quali attività seguono?
+
+1. Verificare offline la cadenza IRQ prima di un nuovo confronto misto su hardware. La progettazione di un coordinatore SCHED-01 dipende dalla necessità dimostrata.
+2. Trattare HTTP e NFS in OPT-02. Tenere separati ASYM-01, la rivalutazione RX di RC7 ed ETH-06 e la lettura anticipata selettiva.
+3. Per le prese eSATA seguire la scheda SATA-01-R con i dischi dedicati di Lore. Le spie SATA-02 richiedono una mappa fisica distinta. Revival Cluster resta successivo alla standalone.
 
 ## Candidata 1.91 · RAID1 LDMIA-U {#raid1-191}
 

@@ -1,6 +1,6 @@
 # Come ritrovare i risultati della 1.91?
 
-**CONSOLIDAMENTO-02 · 30 dicembre 2026.** La [candidata](laboratorio.md#opt-01) conserva LDMIA-U, CTR, MC-14 e il Device Tree H3-01B. I laboratori attivi riguardano simulazione, manutenzione e diagnostica. Sei campagne passano a tag di archivio. La [stabile 1.90](v1.90.md) rimane separata.
+**CONSOLIDAMENTO-02 · 30 dicembre 2026.** La [candidata](laboratorio.md#opt-01) conserva LDMIA-U, CTR, MC-14 e il Device Tree H3-01B. I laboratori attivi riguardano simulazione, manutenzione e diagnostica. Dopo la verifica degli archivi sono rimasti sei rami remoti su dodici. Le sei linee concluse si recuperano per tag o per commit. La [stabile 1.90](v1.90.md) rimane separata.
 
 [Registro delle prove](laboratorio.md) · [Priorità e limiti](opportunita.md) · [Riproduzione](#archivi)
 
@@ -23,6 +23,8 @@ La fotografia iniziale comprende dodici punte pubblicate il 30 dicembre 2026 o g
 | `experimental/r-ml-01` | `877b5ef` | 0 | 30 | 276 | Archivio. Selezione a singolo segnale insufficiente e limiti del riuso sotto contesa |
 | `experimental/r-ml-02` | `bfaff82` | 7 | 37 | 385 | Archivio. Pause sui dischi virtuali, controllo a pari velocità e kit RAM2 |
 
+La chiusura ha rimosso insieme i sei riferimenti remoti previsti, poi quelli locali. Nessuna riscrittura di storia. Le directory di lavoro storiche sono conservate sui commit originari. Dopo la chiusura la verifica di 12 punte e 6 tag ha dato lo stesso esito dalla radice, dalla directory degli allegati e dal repository di recupero.
+
 Per ciascun ramo archiviato, anteporre `archive/191-02/` al nome intero del ramo. Il tag annotato conserva anche la revisione dei collegamenti della wiki. Per la riproduzione esatta dei risultati usare il commit della colonna **Punta**. In un clone completo `git show archive/191-02/experimental/r-ml-02:wiki/docs/testing/r-ml-02.md` recupera per esempio la guida R-ML-02. Le riduzioni sugli estratti pubblici sono distinte dalle ricostruzioni che richiedono gli ingressi privati di laboratorio.
 
 Il confronto Git per patch intera (`git cherry`, esclusi i merge) non trova duplicati rispetto alla candidata. Una singola parte di un esperimento può comunque essere presente. Le patch LDMIA, U e MC-14 coincidono byte per byte con le patch Linux 0010, 0011 e `chunk-preload.patch` della candidata. Il delta di `format.h` rispetto ad `a8ee03e` coincide con S1-CTR tolte le intestazioni aggiunte da Git e il nome della funzione nella riga di contesto. L'albero `tools/dashboard-191/sata02` è identico nei due rami. Il controllo dei sei temi originari copre 198 voci SHA-256 in 32 indici. Misura l'integrità dei file pubblicati, lasciando a ciascun dossier i limiti delle prove.
@@ -32,6 +34,12 @@ Il confronto Git per patch intera (`git cherry`, esclusi i merge) non trova dupl
 All’apertura erano presenti altre 42 punte locali. Nove erano raggiungibili dai dodici rami pubblicati e altre 17 da tag remoti. Le restanti 16 comprendono 46 commit senza riferimento remoto, di cui 13 con patch equivalente nella candidata. Conservare questi lavori separatamente. Fra i residui figurano il dossier sulla riconnessione di rete, le prove di ripresa rTorrent e un audit di QK. L’equivalenza del codice lascia aperta la verifica di note e strumenti. Il ripristino di Samba dopo cambio di indirizzo è coperto nel guest, la conferma fisica resta distinta.
 
 I checkout storici usati come ingressi dei replay restano sui commit fissati. Le immagini personalizzate, le console integrali e i pacchetti di ripristino restano negli archivi privati. I tag pubblici recuperano codice, documentazione e dati filtrati.
+
+## Quale riferimento usare per il simulatore e la diagnostica?
+
+Il [profilo di identità](https://github.com/LoreXaI/Revival-OS/tree/8e61ed1618b9891e8da4d6809d1475f5d3bf1a5e/tools/kirkwood-sim/sched00/identity) collega gli alberi Git, le note dei moduli, il DTB e le impronte delle radici. Distinguere il riferimento fisico 96 `b4a5403a` dalla prima installazione `5bec08e6`, da LDMIA-U `2e6dee83` e da CTR con MC-14 `f831bdda`. La [ricetta di SATA-01-R](https://github.com/LoreXaI/Revival-OS/tree/8c18797d74b81813ff5fdf2dbec0e931226179e3/kernel/candidate-191) riproduce il DTB 01B servito. La fixture SMART cambia nei test della candidata, i programmi distribuiti restano identici.
+
+Il comando `python3 -B sched00/identity/verify.py` da `tools/kirkwood-sim` verifica il profilo dopo la chiusura dei rami. DIAG v1 `9e3f6bfd` va conservata per i decoder e i replay. Un'indagine che richieda gli eventi interni di RAID1 con U imporrebbe prima l'allineamento di moduli, sonde, radici e rientro e la misura della perturbazione. Nessuna ricompilazione per leggere contatori già esposti.
 
 ## Quali conclusioni si possono trasferire?
 
