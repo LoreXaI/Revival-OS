@@ -166,9 +166,46 @@ def background(pins):
     return result
 
 
+def rx_controls(pins):
+    """Keep initial H3, host ownership checks and ARM926 pressure separate."""
+    asym = decode(source('asym-01-phy/v2/samples.json', pins))
+    rows = asym['rows'][4:]
+    check([r['mode'] for r in rows] == 'full copy trunc splice splice trunc copy full'.split(),
+          'ASYM order')
+    tcp = []
+    for r in rows:
+        check(r['timing_eligible'] and r['full_match'] == (r['mode'] == 'full') and
+              abs(256000/r['elapsed_ms']-r['delivered_MiB_s']) < 1e-6, 'ASYM transfer')
+        f = r['frame']
+        tcp.append(dict(mode=r['mode'], elapsed_ns=round(r['elapsed_ms']*1e6),
+                        process_ms_MiB=r['process_ms_MiB'], frame_busy_ticks=f['busy_ticks'],
+                        frame_softirq_ticks=f['softirq_ticks'], frame_irq=f['irq']['30'],
+                        NET_RX=f['softirq']['NET_RX'], NET_TX=f['softirq']['NET_TX']))
+    nfs = decode(source('asym-01-phy/v3/nfs02-results.json', pins))['cases']
+    check(nfs[0]['xdr_prefix_B'] == 128 and [r['case'] for r in nfs] ==
+          ['single','new','truncate','extend','rewrite'], 'NFS02')
+    writes = []
+    for r in nfs:
+        rpc = r['transfer_rpc']
+        writes.append(dict(case=r['case'], useful_bytes=r['bytes'],
+                           elapsed_ns=round(r['write_fsync_ms']*1e6), fsync_ns=round(r['fsync_ms']*1e6),
+                           writes=rpc['WRITE']['operations'], commits=rpc['COMMIT']['operations']))
+    folder = 'diag-v3-rx/v2/'
+    dma = decode(source(folder+'dma.json', pins, RX))['host']
+    check(dma['full']['counters'] == dma['prefix']['counters'] and
+          dma['transitions']['maps'] == dma['transitions']['unmaps'], 'CB128 coverage')
+    pressure = decode(source(folder+'pressure.json', pins, RX))
+    controls = {order: [dict(mode=x['mode'], rounds=x['rounds'], held_B=x['held_B'],
+                            after_disarm_kib=x['mem_KiB']['MemAvailable'][-1], **x['vm_delta'])
+                        for x in run['passes']] for order,run in pressure['runs'].items()}
+    return dict(asym=tcp, copies=asym['copies'], tmpfs=writes, guest_pressure=controls,
+                host_cb128=dict(transitions=dma['transitions'], counters=dma['full']['counters']))
+
+
 def collect(current=None):
     pins = {}
     report = dict(profile=profiles(pins), background=background(pins), storage=storage(pins))
+    report['rx_controls'] = rx_controls(pins)
     report['early_physical'] = decode(source('raid1-read-01/v1/physical.json', pins, SIM))['cold_RA02']
     guest = decode(source('raid1-read-01/v1/results.json', pins, SIM))
     report['guest_only'] = {name: {r['setting']: {k: r['stream'][k] for k in (
@@ -230,6 +267,21 @@ def dataset_for(report):
             w.update(percentile_method='nearest-rank', sample_counts={quantile:n})
         c.add(scenario, config, run, [w], [dict(censored=bool(reason))])
 
+    controls = report['rx_controls']
+    for i, d in enumerate(controls['asym']):
+        add('asym', f'GE0/{i+4}', 'ge0-'+d['mode'],
+            {k:d[k] for k in ('frame_busy_ticks','frame_softirq_ticks','frame_irq','NET_RX','NET_TX')},
+            dict(process_ms_MiB=d['process_ms_MiB'], throughput_Bps=round(256*1048576*1e9/d['elapsed_ns'])),
+            span=d['elapsed_ns'], mode='RX84', diag=False)
+    for i, d in enumerate(controls['copies']):
+        add('asym', f'copies/{i}', 'copy-'+d['mode'],
+            {k:d[k] for k in ('minflt','nivcsw','nvcsw')},
+            dict(process_ns=d['cpu_ns'], process_ms_MiB=d['cpu_ns']/16e6),
+            span=d['wall_ns'], mode='ARM-copy', diag=False, context=dict(mib=16))
+    for i, d in enumerate(controls['tmpfs']):
+        add('asym', f'tmpfs/{i}', 'tmpfs-'+d['case'], dict(writes=d['writes'], commits=d['commits']),
+            dict(fsync_ns=d['fsync_ns'], throughput_Bps=round(d['useful_bytes']*1e9/d['elapsed_ns'])),
+            span=d['elapsed_ns'], mode='NFS02', diag=False, context=dict(useful_bytes=d['useful_bytes']))
     for key, d in report['receive'].items():
         t = d['observed']
         raw = dict(frame_irq=d['counts']['GE0_irq'], frame_busy_ticks=d['counts']['busy'],
@@ -307,7 +359,7 @@ def publish(report, pins, dest, revision, dirty):
     folder = dest/'v1'
     folder.mkdir()
     checksums = {}
-    for key in ('receive', 'storage', 'background', 'idle', 'profile'):
+    for key in ('receive', 'rx_controls', 'storage', 'background', 'idle', 'profile'):
         obj = report[key]
         if key == 'background':
             obj = dict(obj, guest_only=report['guest_only'], early_physical=report['early_physical'])
