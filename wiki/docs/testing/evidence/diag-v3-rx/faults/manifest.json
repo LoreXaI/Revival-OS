@@ -1,0 +1,16 @@
+{
+  "attachments": {
+    "faults.json": "dc2f2fecef06f3b002eaecabd372ff2e049e0543915d9146c67c2e9ede3056c8"
+  },
+  "code": "8bb0c52c1a4498ac0eafe5c076d7eb17afaa86d2",
+  "limitations": "No hardware qualification. No fit. No private images.",
+  "reproduce": "From tools/diag-v3-rx run python3 -B guest/faults.py \"$P\". See README.md for guest preparations. Timings and retries vary.",
+  "sources": [
+    "candidate/1.91 1fb35a120c25b855d1a21fdc19e540585aff7cc5",
+    "experimental/kirkwood-sim 4375b8206a488d9dcd664ae8567a089a6b4fb52a",
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "lab-results/diag-v3-rx/c/{refill2,retry}/run, private. Module and console hashes in faults.json."
+  ],
+  "topic": "diag-v3-rx",
+  "version": "faults"
+}

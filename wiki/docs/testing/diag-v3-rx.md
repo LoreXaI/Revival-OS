@@ -98,8 +98,8 @@ I tick sono delta di proc stat. Non sommarli ai tempi di parete.
 * Alla morte del controllore durante il trasferimento il conteggio si è
   arrestato a 2.944. Dati integri anche nel successivo REF.
   Non è dimostrato che il segnale sia caduto dentro il lock.
-* Restano aperti fallimento mirato di allocazione, pressione prolungata,
-  duplicati e interruzioni RPC, sovrascritture concorrenti sovrapposte
+* Restano aperti esaurimento reale dell’allocatore, pressione prolungata,
+  sovrascritture concorrenti sovrapposte
   e costo inattivo sul silicio. Nessuna deduzione di assenza di perdite
   di memoria a lungo termine.
 
@@ -152,3 +152,35 @@ per chiudere una precedente finestra.
 
 [Manifesto](evidence/diag-v3-rx/v1/manifest.json) e
 [impronte](evidence/diag-v3-rx/v1/SHA256SUMS.txt).
+
+## Cosa succede se mancano pagine o la risposta si perde?
+
+Due ulteriori avvii ARM926 con la stessa zImage del guest e moduli
+di prova confinati a loopback. La [replica dei guasti](https://github.com/LoreXaI/Revival-OS/tree/8bb0c52c1a4498ac0eafe5c076d7eb17afaa86d2/tools/diag-v3-rx/guest)
+non cambia i moduli del kit Kirkwood. Profili 20 e
+23 per il reintegro, solo 23 per la ripetizione TCP. I tempi strumentati
+non entrano nel confronto prestazionale.
+
+* Dopo 64 cessioni il vettore aveva 64 buchi. La prima allocazione
+  limitata ha completato il prefisso di nove slot incluso il primo
+  già disponibile. La chiamata successiva ha simulato avanzamento nullo.
+  Il ciclo ordinario di SUNRPC ha ripristinato 67 slot su 67 prima del
+  riuso. Non è una misura del comportamento in esaurimento prolungato.
+  Una prima esecuzione con log a visibilità ridotta è esclusa dalla
+  dimostrazione di ingresso nel ramo.
+* La prima disconnessione è avvenuta dopo il salvataggio di un record
+  parziale di 4.224 B, composti da 128 B di prefisso e 4.096 B di dati.
+  La seconda è stata provocata simulando EPIPE prima della trasmissione
+  della risposta di una WRITE con pagina già ceduta. Il client ha completato
+  130 WRITE in 146 trasmissioni senza timeout maggiori. Sono stati osservati
+  un nuovo invio con lo stesso XID e due risposte dalla cache dei duplicati.
+  Il conteggio degli hit è aggregato. Non è possibile associarli entrambi
+  alla singola risposta perduta.
+* In entrambi i guest, in modo 23, prima scrittura con 4.096 adozioni
+  e riscrittura con zero ulteriori adozioni, 4.096 pagine residenti.
+  Nessuno scarto del contenuto sul client o sul server, controllo ripetuto
+  al disarmo. Nessuna conclusione sulla persistenza di tmpfs dopo un riavvio.
+
+[Contatori e impronte dei moduli](evidence/diag-v3-rx/faults/faults.json),
+[manifesto](evidence/diag-v3-rx/faults/manifest.json) e
+[impronte degli allegati](evidence/diag-v3-rx/faults/SHA256SUMS.txt).

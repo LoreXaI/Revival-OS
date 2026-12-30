@@ -1,0 +1,186 @@
+{
+  "refill": {
+    "console_sha256": "db788a93e5d302e1ec347f689b9daaa52fbb1f468a5cd5027370ec4cdc5ab172",
+    "start_sha256": "8cf555c656fd846e7b1c7edf8bb901b279ddbc79a825c8cdae97365c2914974d",
+    "rows": [
+      {
+        "part": "first",
+        "mode": 20,
+        "write_ns": 515893000,
+        "ticks": [
+          0,
+          0,
+          46,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "busy_ticks": 48,
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "part": "rewrite",
+        "mode": 20,
+        "write_ns": 348199000,
+        "ticks": [
+          0,
+          0,
+          34,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "busy_ticks": 34,
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "part": "first",
+        "mode": 23,
+        "write_ns": 387127000,
+        "ticks": [
+          0,
+          0,
+          38,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "busy_ticks": 38,
+        "stats": [
+          4096,
+          4096,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "part": "rewrite",
+        "mode": 23,
+        "write_ns": 335787000,
+        "ticks": [
+          0,
+          0,
+          33,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "busy_ticks": 34,
+        "stats": [
+          4096,
+          0,
+          4096,
+          0,
+          0
+        ]
+      }
+    ],
+    "test_events": [
+      "holes=64",
+      "prefix=9",
+      "no-progress",
+      "recovered=67/67 phase=2"
+    ],
+    "native": "e0a0e42e2e44d27d8d14530817686336abfbddd0c5a69136419919a78c54a604",
+    "nfsd.ko": "7f1d43b7851540af1f35eb37e6f56a1efd2abe5e1bc05c4a17006e73667fbdd5",
+    "sunrpc.ko": "0a7fc445c39c97a0e9a619a11630c4fed342ba0d48a867e08d93d9d0ffa194c1"
+  },
+  "retry": {
+    "console_sha256": "eecdb908e8821f6ab61a0b523d74e1fff518a94a6e4010b69896244928807a62",
+    "start_sha256": "f670b4a73d48bf1e9576c19cf662544674109af0cc3a32e30e097987f8ef6114",
+    "rows": [
+      {
+        "part": "first",
+        "mode": 23,
+        "write_ns": 668038000,
+        "ticks": [
+          0,
+          0,
+          40,
+          0,
+          23,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "busy_ticks": 44,
+        "stats": [
+          4096,
+          4096,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "part": "rewrite",
+        "mode": 23,
+        "write_ns": 353351000,
+        "ticks": [
+          1,
+          0,
+          33,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "busy_ticks": 35,
+        "stats": [
+          4096,
+          0,
+          4096,
+          0,
+          0
+        ]
+      }
+    ],
+    "test_events": [
+      "cut=4224 pad=3968",
+      "close-after-adoption",
+      "cached-WRITE",
+      "retry-same-xid",
+      "cached-WRITE"
+    ],
+    "native": "e0a0e42e2e44d27d8d14530817686336abfbddd0c5a69136419919a78c54a604",
+    "nfsd.ko": "2bf5158f967e6d9d8e4da2bb5910c1db3b009fed62260dedc46d91e8d391d56f",
+    "sunrpc.ko": "b2902bc31c4052db725d9341d5406d9fd91be91653733ff56cf60eca407fd052",
+    "operations": 130,
+    "transmissions": 146,
+    "major_timeouts": 0
+  }
+}
