@@ -1,0 +1,34 @@
+"""Public replay with Python 3 and result.json."""
+import json
+from pathlib import Path
+if not __debug__:
+    raise SystemExit("use Python without optimization")
+data=json.loads(Path(__file__).with_name('result.json').read_text())
+assert data["schema"]=="opt02-guest-partial-v1"
+assert (data["page_bytes"],data["sector_bytes"])==(4096,512)
+order=[128,128,128,256,256,128]
+assert data["order_kib"]==order and len(data["rows"])==60
+cases=dict(first64=1,offset64=1,stride2M=16,random=16,first128=2,first256=4,interleaved=8,same64=2,next64=2,two_process=8)
+out={}
+for i,row in enumerate(data['rows']):
+    arm=i//10+1
+    name=list(cases)[i%10]
+    ra=order[arm-1]
+    assert (row['arm'],row['ra_kib'],row['pattern'])==(arm,ra,name)
+    assert row['app_pages']==16*cases[name]
+    unique=16 if name=='same64' else row['app_pages']
+    assert unique==row['distinct_pages']
+    assert row['pre_second_pages']==(16 if name in ('same64','next64') else None)
+    resident=row['resident_pages']
+    assert 0<=row['extra_pages']==resident-unique
+    b=row['blocks']
+    assert set(b)=={'md','rd0','rd1'}
+    assert all(v['written_sectors']==0 and v['reads']>=0 and v['sectors']>=0 for v in b.values())
+    assert b['md']['sectors']==b['rd0']['sectors']+b['rd1']['sectors']==resident*8
+    assert row['members_minus_md']==0 and row['sectors_minus_distinct']==(resident-unique)*8
+    group=out.setdefault(name,dict(distinct_pages=unique))
+    item=dict(resident_pages=resident,extra_sectors=row['sectors_minus_distinct'])
+    assert group.setdefault(str(ra),item)==item
+for case in out.values():
+    case['delta_extra_kib']=(case['256']['extra_sectors']-case['128']['extra_sectors'])//2
+print(json.dumps(out,indent=2))

@@ -1,0 +1,25 @@
+# OPT-02-PHY · letture brevi in ARM926
+
+Raccomandazione prudenziale di mantenere la lettura anticipata globale a 128 KiB finché le misure di servizio non dimostrano un beneficio sufficiente a compensare la lettura eccedente. La controprova misura la quantità di dati trasferiti e residenti in un guest, senza inferire banda, consumi, latenza o pressione di memoria sul Marvell reale.
+
+## Condizioni
+
+Un avvio QEMU ARM926, Linux 6.12.119 con LDMIA-U, ext4 su RAID1 sintetico a due membri con metadata 1.0, custode della transazione e canali invariati. Sei turni con valore del volume verificato nell'ordine 128, 128, 128, 256, 256, 128 KiB. Ripristino 128 e chiusura verificati. Le ripetizioni nello stesso avvio condividono la geometria del file. I valori assoluti sono condizionati da questa geometria.
+
+Il lettore derivato da MEM96 opera su un file anonimo di 128 MiB. Prima di ogni schema applica DONTNEED sul solo file e verifica con mincore che la residenza sia nulla. Riapre descrittori indipendenti in sola lettura con O_NOATIME e consiglio predefinito. Ogni pread da 64 KiB deve restituire tutti i byte previsti e superare il confronto del contenuto. A 20 ms dalla chiusura dei descrittori di lettura misura nuovamente la residenza e verifica le pagine richieste. I contatori di MD e di entrambi i membri richiedono zero richieste in volo ai bordi. La creazione e il rilascio del file restano fuori dalle finestre.
+
+- first64, first128 e first256 iniziano a offset zero e si fermano dopo una, due e quattro letture consecutive.
+- offset64 legge una volta a 37 MiB. stride2M legge sedici volte a partire da zero con passo di 2 MiB.
+- random segue i blocchi da 64 KiB numerati da zero nell'ordine 67, 1601, 816, 449, 721, 1910, 133, 1179, 1003, 1704, 1523, 321, 1358, 556, 934, 2034.
+- interleaved alterna due descrittori su regioni a 0 e 64 MiB per quattro letture ciascuno. two_process assegna le due regioni a padre e figlio senza imporre una sovrapposizione temporale.
+- same64 e next64 rileggono il primo blocco o leggono il successivo da un secondo descrittore dopo 20 ms. pre_second_pages conta le pagine del secondo blocco già residenti prima del secondo accesso.
+
+## Risultati
+
+Ogni pagina vale 4 KiB e ogni settore 512 B. I settori eccedenti sono la somma dei settori letti sui due membri meno otto volte le pagine distinte richieste dall'applicazione. Le pagine residenti in più sono disponibili per un eventuale uso successivo. Nei 60 casi la somma dei settori dei membri coincide con MD e con otto volte le pagine residenti. Nessun settore scritto entro le finestre. Per ogni schema la residenza si ripete identica nello stesso profilo.
+
+Passando da 128 a 256 KiB, fermarsi dopo 128 o 256 KiB sequenziali comporta rispettivamente 128 o 256 KiB di letture aggiuntive. Due flussi da 256 KiB hanno insieme 512 KiB di letture aggiuntive rispetto a 128 KiB, sia alternando i descrittori sia usando due processi. La prima lettura singola, il passo ampio e la sequenza casuale non evidenziano differenze. Prima del secondo accesso in same64 e next64 sono già residenti 16 pagine su 16 con entrambi i valori. In next64 la seconda lettura innesca ulteriore anticipo e lo scarto finale è di 128 KiB.
+
+## Verifica
+
+Da questa directory usare `sha256sum -c SHA256SUMS.txt` e `python3 -B replay.py.txt | cmp - summary.json`. Il replay verifica geometria, ordine, bilancio dei settori, riuso, assenza di scritture e ripetibilità sull'estratto result.json. L'estratto include le impronte del kernel, del modulo RAID1, del lettore e della console originale. Il controllo dei byte e della custodia richiede l'archivio privato e il codice del lettore.

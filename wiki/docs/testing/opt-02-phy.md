@@ -64,6 +64,25 @@ for f in arm926 feroceon; do
 done
 ```
 
+## Quanto si legge in più quando il client si ferma?
+
+Un avvio ARM926 con LDMIA-U confronta dieci schemi a passi da 64 KiB, ciascuno su sei passaggi. Prima di ogni schema il lettore verifica a cache fredda lo stesso file sintetico da 128 MiB. Venti millisecondi dopo la chiusura confronta la residenza con i settori letti. I byte in eccesso sono quelli oltre i dati distinti richiesti. Possono servire se il client riprende la lettura.
+
+| Dati richiesti | Eccedenza a 128 KiB | Eccedenza a 256 KiB |
+| --- | ---: | ---: |
+| Primi 64 KiB | 64 KiB | 64 KiB |
+| Primi 128 KiB | 128 KiB | 256 KiB |
+| Primi 256 KiB | 128 KiB | 384 KiB |
+| Due flussi da 256 KiB in regioni separate | 320 KiB | 832 KiB |
+| Sedici blocchi con passo da 2 MiB | 64 KiB | 64 KiB |
+| Sedici blocchi a posizioni pseudocasuali | 0 | 0 |
+
+Nei 60 casi coincidono settori MD, somma sui membri e pagine residenti convertite in settori. Due processi e due descrittori intercalati danno lo stesso bilancio. La simultaneità dei due processi non è garantita. Il secondo descrittore trova già tutte le 16 pagine del primo blocco o del successivo a entrambe le regolazioni.
+
+**Decisione sul volume.** Conservare 128 KiB. A 256 KiB il risparmio sulle letture lunghe è confermato sul 7042, ma il costo degli arresti anticipati si ripete nel guest e il secondo lettore HTTP rallenta in entrambi gli ordini. La prova locale sul NAS non copre queste interazioni. Per riaprire la scelta globale occorre misurare il beneficio netto con accessi parziali e simultanei su un volume isolato. Restano invariati i singoli dischi e le pipe.
+
+La [scheda](evidence/opt-02-phy/v4/metodo.txt) descrive [lettore sintetico](evidence/opt-02-phy/v4/reader.c.txt), [60 osservazioni](evidence/opt-02-phy/v4/result.json) e [riepilogo](evidence/opt-02-phy/v4/summary.json). Con [replay](evidence/opt-02-phy/v4/replay.py.txt), [manifesto](evidence/opt-02-phy/v4/manifest.json) e [impronte](evidence/opt-02-phy/v4/SHA256SUMS.txt) nella stessa directory eseguire `sha256sum -c SHA256SUMS.txt` e `python3 -B replay.py.txt | cmp - summary.json`.
+
 ## I due servizi lavoravano davvero insieme nel guest?
 
 Nel primo confronto ARM926 i processi lettore e scrittore si sovrappongono in tutte le dodici coppie. Durante ciascuna lettura i contatori del server riportano **zero WRITE e zero COMMIT**. Con richieste applicative da 64 KiB e readahead di 256 KiB sia N256 sia N512 usano 64 READ per 8 MiB. Il p95 del lettore sale da 5,41 a 7,00 ms e da 6,38 a 8,07 ms nei due ordini. Non si può attribuire questo aumento a WRITE simultanee sul server. L'ultimo tratto di scrittura in memoria termina fra 99 e 175 ms dopo l'ultima lettura.

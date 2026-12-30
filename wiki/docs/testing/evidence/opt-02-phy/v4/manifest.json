@@ -1,0 +1,30 @@
+{
+  "attachments": {
+    "metodo.txt": "e8fcea8f5c0680a5cd61e4b1d6b974c8c02f03e2b1baa122273f59cf48d079a5",
+    "reader.c.txt": "e1c5eddc81c0f2b4041ff7b4d3fc48ad04e0f79519a41b5819d5c8089af1502a",
+    "replay.py.txt": "02f8d2a37a580fa7307578dae9e9a2e48644f9953d2a07d3d36b849b0344c63a",
+    "result.json": "f5e7385e6c0acd536eafde24d485158c4c82bac4649524bfadce421ca198557c",
+    "summary.json": "15d7f1ee287b468ad1a549d6f8cd91458f6838202010f6dc4ba0d7b985180f22"
+  },
+  "campaign": "OPT-02-PHY",
+  "code": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+  "conditions": "ARM926, Linux 6.12.119 LDMIA-U, letture a passi di 64 KiB. Vedi metodo.txt.",
+  "limits": "Singolo boot, stessa geometria. Due processi senza garanzia di simultaneit\u00e0. Nessuna inferenza di latenza sul NAS.",
+  "private": {
+    "console": "bd52d204a6cc966388095e654298c24d8dbfdb4ccf16f80ede64cf2751124c8b",
+    "start.json": "f868f78e03c02d88601579c93d94e5791fbb1eca0bd6f4481b03414d58ecc24b"
+  },
+  "private_inventory_sha256": "b6f16fcaba575648c560533da7622379e0b51a14cecbbd62e64dec73d5f32b19",
+  "reproduce": "sha256sum -c SHA256SUMS.txt && python3 -B replay.py.txt | cmp - summary.json",
+  "sources": [
+    {
+      "commit": "e00cf156ce1d899ab016bc688fa39ab90b0b7976",
+      "path": "wiki/docs/testing/evidence/opt-02-phy/v3/arm926.json",
+      "sha256": "73c55459034bfd50624eca01aa43e197a27b01764654284a8556c38f38de4238"
+    }
+  ],
+  "topic": "opt-02-phy",
+  "transformation": "Delta dei settori sui due membri, verifica con MD e residenza, sottrazione delle pagine distinte richieste.",
+  "units": "4 KiB per pagina, 512 B per settore",
+  "version": "v4"
+}

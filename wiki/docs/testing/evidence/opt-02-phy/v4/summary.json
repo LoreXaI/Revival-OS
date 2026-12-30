@@ -1,0 +1,122 @@
+{
+  "first64": {
+    "distinct_pages": 16,
+    "128": {
+      "resident_pages": 32,
+      "extra_sectors": 128
+    },
+    "256": {
+      "resident_pages": 32,
+      "extra_sectors": 128
+    },
+    "delta_extra_kib": 0
+  },
+  "offset64": {
+    "distinct_pages": 16,
+    "128": {
+      "resident_pages": 16,
+      "extra_sectors": 0
+    },
+    "256": {
+      "resident_pages": 16,
+      "extra_sectors": 0
+    },
+    "delta_extra_kib": 0
+  },
+  "stride2M": {
+    "distinct_pages": 256,
+    "128": {
+      "resident_pages": 272,
+      "extra_sectors": 128
+    },
+    "256": {
+      "resident_pages": 272,
+      "extra_sectors": 128
+    },
+    "delta_extra_kib": 0
+  },
+  "random": {
+    "distinct_pages": 256,
+    "128": {
+      "resident_pages": 256,
+      "extra_sectors": 0
+    },
+    "256": {
+      "resident_pages": 256,
+      "extra_sectors": 0
+    },
+    "delta_extra_kib": 0
+  },
+  "first128": {
+    "distinct_pages": 32,
+    "128": {
+      "resident_pages": 64,
+      "extra_sectors": 256
+    },
+    "256": {
+      "resident_pages": 96,
+      "extra_sectors": 512
+    },
+    "delta_extra_kib": 128
+  },
+  "first256": {
+    "distinct_pages": 64,
+    "128": {
+      "resident_pages": 96,
+      "extra_sectors": 256
+    },
+    "256": {
+      "resident_pages": 160,
+      "extra_sectors": 768
+    },
+    "delta_extra_kib": 256
+  },
+  "interleaved": {
+    "distinct_pages": 128,
+    "128": {
+      "resident_pages": 208,
+      "extra_sectors": 640
+    },
+    "256": {
+      "resident_pages": 336,
+      "extra_sectors": 1664
+    },
+    "delta_extra_kib": 512
+  },
+  "same64": {
+    "distinct_pages": 16,
+    "128": {
+      "resident_pages": 32,
+      "extra_sectors": 128
+    },
+    "256": {
+      "resident_pages": 32,
+      "extra_sectors": 128
+    },
+    "delta_extra_kib": 0
+  },
+  "next64": {
+    "distinct_pages": 32,
+    "128": {
+      "resident_pages": 64,
+      "extra_sectors": 256
+    },
+    "256": {
+      "resident_pages": 96,
+      "extra_sectors": 512
+    },
+    "delta_extra_kib": 128
+  },
+  "two_process": {
+    "distinct_pages": 128,
+    "128": {
+      "resident_pages": 208,
+      "extra_sectors": 640
+    },
+    "256": {
+      "resident_pages": 336,
+      "extra_sectors": 1664
+    },
+    "delta_extra_kib": 512
+  }
+}
