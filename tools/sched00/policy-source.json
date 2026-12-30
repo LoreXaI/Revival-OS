@@ -1,0 +1,88 @@
+{
+  "sources": [
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-maintenance/test-scheduler.py",
+      "sha256": "c22fa461be80dd4326d2d1d46c07d1570472a0d4f3cb547e0c1b308fb25c1107"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+      "sha256": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-maintenance/observe-md.c",
+      "sha256": "38b407a2a1f3f780e1e20be1fef4ff60ca53bed2aabebfc1bf76bb6c18441324"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-maintenance/test-observation.py",
+      "sha256": "84083bc0e990a536c7048e93843a91ddc07da77fc16d89682059ac3c2679b5d7"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-policy/defaults.tsv",
+      "sha256": "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-policy/storage-topology.sh",
+      "sha256": "70437b8831879d7c023b4252a6779f4a5fffd4db6a31c77c5784cbe220eb5cea"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-policy/storage-settings.sh",
+      "sha256": "81d2448492383ea03b14347b3a2db9e93502655331a26664b2b7b65669ae6e47"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-policy/storage-smart.sh",
+      "sha256": "ee251e3382e44386acc26b2757afba1db06acdc44a2119024721f43e7e70ca2e"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-layout/storage-volumes",
+      "sha256": "09587c7e1f9b3f4901cea2c32989730eea22f6812a9c6bab733280a48cf57230"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-layout/storage-raid-common.sh",
+      "sha256": "bb7a9812e3003ae1629deac64abb731278b4f8ce9e64920c60ccbfa24c373f10"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/storage-protection/storage-protection.sh",
+      "sha256": "acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/workload/observe.c",
+      "sha256": "5184a6748bf9fc96b18b1457895a4509c6fb9f83f706bb0bd7c7abdeb1f594e9"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/install-storage-automation.sh",
+      "sha256": "f1c88b2e82125633ff4852572b80ebe6f7ac12aa791da0bb90b8a7f0acbe2d4c"
+    },
+    {
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "path": "buildroot/full-system/revival-storage-health",
+      "sha256": "56e0b907ef78abe43fe423ff81bdde8f52282ba5fd9435b199b4d094ca255675"
+    }
+  ],
+  "p1_sha256": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+  "files_sha256": {
+    "/usr/sbin/revival-storage-maintenance": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44",
+    "/usr/libexec/revival/storage-maintenance-md": "13a4fcc138998798f449eacc2e2539b9a337619fd5384485e633da6c23304d60",
+    "/usr/lib/revival/storage-defaults.tsv": "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4",
+    "/usr/lib/revival/storage-protection.sh": "acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91",
+    "/usr/lib/revival/storage-smart.sh": "ee251e3382e44386acc26b2757afba1db06acdc44a2119024721f43e7e70ca2e",
+    "/usr/libexec/revival/workload-observe": "3be57d78cf3bf07549c757967722e10a0148c6a4fe3d2fe941f3c02f8e3d7f70",
+    "/etc/cron/crontabs/root": "343be260a53d9ae5d48c91587e30c3a6e4e8db57003284258ec4b4d964ad99ce"
+  },
+  "verify": "debugfs -R \"cat /PATH\" P1 | sha256sum",
+  "receipts": "wiki/docs/testing/evidence/opt-01/v1/install.json",
+  "replay": "python3 -B policy.py REPO | cmp - policy.json",
+  "scope": "BusyBox sintetico su host. Nessun dispositivo e nessun timer reale. Stesso esito su candidata e ramo sched-01 per la fixture."
+}
