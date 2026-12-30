@@ -1,0 +1,105 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2222,7 +2222,15 @@
+ 
+ 	if (int_cause) {
+ 		wrlp(mp, INT_CAUSE, ~int_cause);
+-		command = rdlp(mp, TXQ_COMMAND) & 0xff;
++		/* No replacement readback. The control word is ordinary RAM.
++		 * Modes 0/1/2/8 retain the kit2 command sample. Outside END
++		 * a skipped sample must not look like a disabled queue.
++		 */
++		if ((int_cause & INT_TX_END) ||
++		    !(READ_ONCE(hr_diag_control) & (4U << 16)))
++			command = rdlp(mp, TXQ_COMMAND) & 0xff;
++		else
++			command = U32_MAX;
+ 		mp->work_tx_end |= ((int_cause & INT_TX_END) >> 19) & ~command;
+ 		mp->work_rx |= (int_cause & INT_RX) >> 2;
+ 	}
+--- a/kernel/phy01.c
++++ b/kernel/phy01.c
+@@ -41,6 +41,19 @@
+ static DEFINE_MUTEX(control_lock);
+ static atomic_t opened = ATOMIC_INIT(0);
+ static struct header01 *head;
++/* One owner for both transient experiments. */
++bool v3_claim(void);
++void v3_release(void);
++bool v3_claim(void)
++{
++	return atomic_cmpxchg(&opened, 0, 1) == 0;
++}
++
++void v3_release(void)
++{
++	atomic_set(&opened, 0);
++}
++
+ static bool used;
+ static u64 generation;
+ 
+@@ -116,7 +129,7 @@
+ {
+ 	if (!capable(CAP_SYS_ADMIN) || (f->f_flags & O_ACCMODE) != O_RDWR)
+ 		return -EPERM;
+-	if (atomic_cmpxchg(&opened, 0, 1))
++	if (!v3_claim())
+ 		return -EBUSY;
+ 	used = false;
+ 	return nonseekable_open(i, f);
+@@ -129,7 +142,7 @@
+ 	mutex_lock(&control_lock);
+ 	discard();
+ 	mutex_unlock(&control_lock);
+-	atomic_set(&opened, 0);
++	v3_release();
+ 	return 0;
+ }
+ 
+@@ -157,8 +170,10 @@
+ 		}
+ 	} else if (used) {
+ 		ret = -EBUSY;
+-	} else if ((a[0] & ~PHY_MASK) || a[1] > 2 ||
+-		   (!a[0] && (a[1] != 2 || a[2] != 1)) ||
++	} else if ((a[0] & ~PHY_MASK) ||
++		   (a[1] > 2 && a[1] != 4 && a[1] != 8) ||
++		   (a[1] >= 4 && (a[0] & PHY_DECIDE)) ||
++		   (!a[0] && (a[1] < 2 || a[2] != 1)) ||
+ 		   (a[1] == 1 && !(a[0] & PHY_DECIDE)) ||
+ 		   (a[1] == 0 && (a[0] & PHY_DECIDE)) ||
+ 		   !a[2] || a[2] > 65535 ||
+@@ -217,8 +232,32 @@
+ 	.proc_read = download, .proc_release = release01,
+ };
+ 
++/* Snapshot of ordinary RAM only. Do not read the MAC for admission. */
++static ssize_t status_v3(struct file *file, char __user *dst,
++			 size_t n, loff_t *pos)
++{
++	char text[56];
++	unsigned long flags;
++	u32 ctl;
++	int len, owner;
++
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++	raw_spin_lock_irqsave(&events_lock, flags);
++	ctl = READ_ONCE(hr_diag_control);
++	owner = atomic_read(&opened);
++	raw_spin_unlock_irqrestore(&events_lock, flags);
++	len = scnprintf(text, sizeof(text), "v3 tx=%u mask=%u owner=%d\n",
++			ctl >> 16, ctl & 0xffff, owner);
++	return simple_read_from_buffer(dst, n, pos, text, len);
++}
++
++static const struct proc_ops status_ops = { .proc_read = status_v3 };
++
+ static int __init register01(void)
+ {
++	if (!proc_create("revival_v3", 0400, NULL, &status_ops))
++		return -ENOMEM;
+ 	return proc_create("revival_hr", 0600, NULL, &operations) ? 0 : -ENOMEM;
+ }
+ late_initcall(register01);
