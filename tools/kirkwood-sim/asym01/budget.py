@@ -32,7 +32,8 @@ def trace(mode):
 
 
 def simulate(events, coal=249920, tx=64, refill=64, quantum=16, early=0,
-             saving=0, slow=1, ring=128, initial=0, rx=64, finish=False, audit=False, hysteresis=False):
+             saving=0, slow=1, ring=128, initial=0, rx=64, finish=False, audit=False, hysteresis=False,
+             residence=None, pressure=0, probe_ns=0, data_extra=0):
     """Integer ns. Recollect events at idle. Stop on first insufficient slot."""
     now = initial
     cursor = used = debt = peak = irq = turns = repolls = 0
@@ -163,13 +164,20 @@ def simulate(events, coal=249920, tx=64, refill=64, quantum=16, early=0,
                         break
                     date, kind = ready.popleft()
                     start = now
-                    work(kind, 3600 if kind == "data" else 2600-saving)
+                    work(kind, 3600+data_extra if kind == "data" else 2600-saving)
+                    if residence is not None:
+                        residence[kind].append(now-date)
                     if audit:
                         arrival_wait.append(now-date)
                     r -= 1
                     debt += 1
                     held.append((now,start,date,r==rx-1) if audit else now)
-                if early and debt >= early and f and r and ready:
+                eligible = early and debt >= early and f and r and ready
+                if eligible and pressure and probe_ns:
+                    # Charge a hypothetical observation, including its delay.
+                    # Occupancy remains an oracle, no packet data is consulted.
+                    work("probe", probe_ns)
+                if eligible and used >= pressure:
                     while f and debt:
                         f -= replace(min(f,quantum))
                         turns += 1
