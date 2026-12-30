@@ -22,7 +22,7 @@ Nella prova della terza baia il disco libero è riconosciuto, selezionato in SMA
 
 Il registro aiuta a collegare dischi, partizioni, array, UUID e volumi. La telemetria aggiunge mount, spazio e dipendenze. Il browser non può dedurre dal solo mount una radice apribile, un diritto effettivo o un percorso multivolume per le applicazioni. Non c'è sincronizzazione istantanea fra sessioni. Prima di ampliare il contratto servono prove di isolamento, sostituzione del disco, revoca, riavvio e ritorno.
 
-Per il dettaglio del ramo consultare nel repository [il confronto dei 24 punti](https://github.com/LoreXaI/Revival-OS/blob/experimental/dashboard-191/docs/dashboard-audit-191.md) e [l'inventario delle pagine](https://github.com/LoreXaI/Revival-OS/blob/experimental/dashboard-191/docs/dashboard-inventory-191.md). I percorsi locali sono `docs/dashboard-audit-191.md`, `docs/dashboard-inventory-191.md` e i dossier `dashboard-storage-191`, `dashboard-files-191`, `dashboard-rights-191` e `dashboard-report-191` nella stessa directory. I collegamenti al ramo richiedono la sua pubblicazione.
+Per il dettaglio del ramo consultare nel repository [il confronto dei 24 punti](https://github.com/LoreXaI/Revival-OS/blob/8b29e065118d6c5cbf47646b90be5228896f5d58/docs/dashboard-audit-191.md) e [l'inventario delle pagine](https://github.com/LoreXaI/Revival-OS/blob/8b29e065118d6c5cbf47646b90be5228896f5d58/docs/dashboard-inventory-191.md). I percorsi locali sono `docs/dashboard-audit-191.md`, `docs/dashboard-inventory-191.md` e i dossier `dashboard-storage-191`, `dashboard-files-191`, `dashboard-rights-191` e `dashboard-report-191` nella stessa directory.
 
 ## Quanto costa il primo accesso?
 
