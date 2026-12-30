@@ -280,3 +280,23 @@ I log privati e gli ELF rimangono nel deposito DIAG-V3 di C.
 [Impronte](evidence/diag-v3/v1/SHA256SUMS.txt).
 A cura di A il raccordo con main dopo la qualifica. Nessuna promozione
 fisica o modifica di configurazione operativa da questo ramo.
+
+## Quanto vale una pagina ceduta su RX?
+
+DIAG-V3-RX è una composizione separata. Il [modello N256](evidence/diag-v3/rx/model.json)
+mantiene i due ordini TCP GE0 di ASYM-01, gli intervalli del monitor a eventi
+di OPT-03 e solo il secondo lotto NFS di HR-SOFTIRQ-01. Quest’ultimo
+riscrive un inode già popolato a 66,39 MiB/s incluso fsync. La velocità
+serve come scala per la sensibilità. Non misura il beneficio sulle pagine nuove.
+
+Per MiB, moltiplicare il risparmio netto per pagina dopo il reintegro per
+le adozioni riuscite e sottrarre il costo di tutti i controlli. A 500 ns
+netti e 100 ns per controllo, su 256 pagine tutte nuove si risparmiano
+0,1024 ms/MiB. Su tutte residenti si spendono 0,0256 ms/MiB in più.
+Entrambi i costi sono ipotesi. La copia TCP rimane. Il modello non somma
+tempo CPU, attesa del client e durata di fsync. Non ricalibra DMA o NAPI.
+
+Da tools/kirkwood-sim eseguire `python3 -B -m unittest diagv3.test_rx`.
+Per rigenerare i valori servono gli estratti della candidata indicati nel
+[manifesto](evidence/diag-v3/rx/manifest.json) e nel modello.
+[Impronte](evidence/diag-v3/rx/SHA256SUMS.txt).

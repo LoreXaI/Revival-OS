@@ -1,0 +1,15 @@
+{
+  "attachments": {
+    "model.json": "91de636cb175529020eb6ce1e6bf3c3f25ad077f4017fb3eef548c66c0ec86e7"
+  },
+  "code": "c3dba92a0da2221f4bae52c1a5a930bd44ab9072",
+  "limitations": "No hardware qualification. No fit. No private images.",
+  "reproduce": "python3 -B tools/kirkwood-sim/diagv3/rx.py /path/to/candidate/wiki/docs/testing/evidence | cmp - wiki/docs/testing/evidence/diag-v3/rx/model.json",
+  "sources": [
+    "candidate/1.91 1fb35a120c25b855d1a21fdc19e540585aff7cc5",
+    "experimental/kirkwood-sim 4375b8206a488d9dcd664ae8567a089a6b4fb52a",
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce"
+  ],
+  "topic": "diag-v3",
+  "version": "rx"
+}
