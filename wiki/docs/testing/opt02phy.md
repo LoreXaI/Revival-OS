@@ -4,7 +4,15 @@
 
 [Indice](index.md) · [OPT-02 e primo confronto NFS lungo](opt02.md) · [HW-TX-01](hw-tx-01.md) · [Kit e previsioni](https://github.com/LoreXaI/Revival-OS/tree/eae04971c89307a01b80a892004079ae797d9bd2/tools/kirkwood-sim/opt02phy)
 
-Il [controllo passivo di B](evidence/opt02phy/v1/preflight.json) riporta 65.536 B, due thread NFSD e anticipo 128 KiB sul volume. Il guest inizia a 32 KiB di NFSD. I numeri che seguono provengono da ARM926 con 256 MiB, due endpoint TCP sullo stesso core, ext4 RAID1 metadata 1.0, LDMIA-U e dischi virtuali. I tempi includono il client. Mancano ancora misure corrispondenti sul 7042, dei descrittori EDMA e del MAC reale.
+Il [controllo passivo di B](evidence/opt02phy/v1/preflight.json) riporta 65.536 B, due thread NFSD e anticipo 128 KiB sul volume. Il guest inizia a 32 KiB di NFSD. I confronti HTTP e NFS sotto riportati provengono da ARM926 con 256 MiB, due endpoint TCP sullo stesso core, ext4 RAID1 metadata 1.0, LDMIA-U e dischi virtuali. I tempi includono il client. Il seguente controllo locale copre il 7042. Restano separati i descrittori EDMA e il MAC reale.
+
+## Quale previsione conferma il 7042?
+
+**RA-02 conferma la parte storage della previsione 3.** Nella [prova pubblica della candidata](https://github.com/LoreXaI/Revival-OS/blob/57533379af53fffea9ebde1de5a56ec5072d38af/wiki/docs/testing/opt-02-phy.md) un lettore locale verifica sei volte 128 MiB a cache fredda. Nell'ordine 128/128/128/256/256/128 KiB le letture per MiB sono 8/8/8/4/4/8 su md0 e altrettante sul membro attivo, senza sommarle. Sempre 262.144 settori per livello e zero fusioni in lettura. Il calo del 50% supera il quarto previsto come riscontro forte, a parità di settori. Anche gli IRQ del 7042 passano da 8 a 4 per MiB nelle coppie pulite. Il secondo controllo presenta 1.032 IRQ anziché 1.024 e comprende tre scritture MD. Nessuna attribuzione fissa di un IRQ per richiesta.
+
+La geometria passa dal guest al dispositivo. La banda locale dei quattro controlli a 128 KiB varia da 52,51 a 86,03 MiB/s. Nella [controprova ARM926](https://github.com/LoreXaI/Revival-OS/tree/57533379af53fffea9ebde1de5a56ec5072d38af/wiki/docs/testing/evidence/opt-02-phy/v4) due lettori da 256 KiB in regioni separate fanno salire l'anticipo inutilizzato da 320 a 832 KiB. Mantenere 128 KiB globale e valutare separatamente il sequenziale lungo. La prova locale lascia aperto il confronto NFS con N256 e N512.
+
+Per riprodurre il [controllo](https://github.com/LoreXaI/Revival-OS/blob/fc78ea765cb28ac584d64daa82681455e0a904d7/tools/kirkwood-sim/opt02phy/ra02.py) da `tools/kirkwood-sim/opt02phy` eseguire `python3 -B ra02.py`. Richiede l'oggetto Git 5753337 locale oppure come argomento la cartella pubblica `opt-02-phy` con `v3/feroceon.json` e `v4/summary.json` della stessa revisione. Il controllo verifica i due SHA-256 prima del calcolo. Ingressi originali nella candidata, previsioni conservate.
 
 ## Cosa passa ai dischi?
 
