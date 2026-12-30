@@ -1,0 +1,167 @@
+{
+  "bbl": {
+    "any_populated": false,
+    "classification": "assente",
+    "errors": [],
+    "members": [
+      {
+        "classification": "assente",
+        "clean": true,
+        "entries_capacity": 0,
+        "errors": [],
+        "examine_badblocks_hint": "assente",
+        "feature": 0,
+        "geometry": {
+          "Array Size": "1951945556 KiB",
+          "Avail Dev Size": "3903891112 sectors",
+          "Super Offset": "3903891368 sectors",
+          "Unused Space": "before=0 sectors, after=256 sectors"
+        },
+        "mdadm_no_list": true,
+        "metadata_hint": "assente",
+        "offset_sectors": null,
+        "record_count": 0,
+        "role": "rd0",
+        "sectors": 0,
+        "sysfs": {
+          "bad_blocks": {
+            "records": 0,
+            "sectors": 0
+          },
+          "plain_in_sync": true,
+          "state": [
+            "in_sync"
+          ],
+          "unacknowledged_bad_blocks": {
+            "records": 0,
+            "sectors": 0
+          }
+        },
+        "sysfs_bytes": [
+          0,
+          0
+        ]
+      },
+      {
+        "classification": "assente",
+        "clean": true,
+        "entries_capacity": 0,
+        "errors": [],
+        "examine_badblocks_hint": "assente",
+        "feature": 0,
+        "geometry": {
+          "Array Size": "1951945556 KiB",
+          "Avail Dev Size": "3903891112 sectors",
+          "Super Offset": "3903891368 sectors",
+          "Unused Space": "before=0 sectors, after=256 sectors"
+        },
+        "mdadm_no_list": true,
+        "metadata_hint": "assente",
+        "offset_sectors": null,
+        "record_count": 0,
+        "role": "rd1",
+        "sectors": 0,
+        "sysfs": {
+          "bad_blocks": {
+            "records": 0,
+            "sectors": 0
+          },
+          "plain_in_sync": true,
+          "state": [
+            "in_sync"
+          ],
+          "unacknowledged_bad_blocks": {
+            "records": 0,
+            "sectors": 0
+          }
+        },
+        "sysfs_bytes": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "data_offset_sectors": [
+    0,
+    0
+  ],
+  "fixture": {
+    "blocks_512": 10485768,
+    "extents": 12,
+    "sha256": "add9adf6c2baff0920392e8e8169d4ba46fce6f1604b9936cdaa1e9d29a56d19",
+    "size": 5368709120
+  },
+  "guest_events": [
+    "PASS-EXCLUSIVE",
+    "KEEPER-EXIT aa 0",
+    "RA-RETURNED 128",
+    "DRAINED 16079 1 128",
+    "DRAINED 18969 2 128",
+    "RESTORED 21759 0 128",
+    "FINAL_OK 21763 0 0",
+    "PASS-keeper-aa",
+    "KEEPER-EXIT normal 0",
+    "RA-APPLIED 512",
+    "RA-APPLIED 1024",
+    "RA-APPLIED 512",
+    "RA-RETURNED 128",
+    "RA-RETURNED 128",
+    "DRAINED 25399 1 128",
+    "DRAINED 28679 2 512",
+    "DRAINED 32099 3 1024",
+    "DRAINED 34959 4 1024",
+    "DRAINED 38289 5 512",
+    "DRAINED 41689 6 128",
+    "RESTORED 44599 0 128",
+    "FINAL_OK 44601 0 0",
+    "PASS-keeper-normal",
+    "KEEPER-EXIT eof 3",
+    "RA-APPLIED 512",
+    "RA-RETURNED 128",
+    "DRAINED 48239 1 128",
+    "RESTORED 52769 0 128",
+    "FINAL_STOPPED 52772 0 0",
+    "PASS-keeper-eof",
+    "KEEPER-EXIT expiry 3",
+    "RA-APPLIED 512",
+    "RA-RETURNED 128",
+    "DRAINED 56319 1 128",
+    "RESTORED 69469 0 128",
+    "FINAL_STOPPED 69471 0 0",
+    "PASS-keeper-expiry",
+    "KEEPER-EXIT fault 3",
+    "RA-APPLIED 512",
+    "RA-RETURNED 128",
+    "DRAINED 73159 1 128",
+    "RESTORED 77169 0 128",
+    "FINAL_STOPPED 77172 0 0",
+    "PASS-keeper-fault",
+    "PASS-late-veto",
+    "PASS-RAID-FIXTURE",
+    "FINISH rc=0"
+  ],
+  "independent_object_post": true,
+  "md_state": [
+    "active",
+    "clean"
+  ],
+  "private_sha256": {
+    "a/bbl/classify.py": "97bdcb4ce26d85c15f01a7f4f39bc6f54756c905330988517026d85af273dd76",
+    "a/build-run205/run205/console": "3da5f4fae153b8670743806c214e1c3a1894b93409fe7b9a090e874cba047856",
+    "b/bbl-01/capture.json": "b9d46aaaa77d906d1029be7dcfbe0c8028c72519c5057e0d8a7ec1b9498c509e",
+    "b/bbl-01/classification.json": "b0c89e6d68c8ad776942ba4d1bbecb9122753a7461b59c03b7b16c4614ed39e1",
+    "b/bbl-01/offsets.json": "88c884ce8f4d60679a4617cf592ea8c8513d88c7d586bd6e251f4357fd642629",
+    "b/fixture-window-01/stdout": "89b573453c4a560b4de2a0be5d4dea9d4862bb01db2983fa34f2eb66be896672",
+    "b/fixture-window-01/window.json": "52de180bc4afb0968054ab532ce8f6fc16b72dd84863b2763dbf1c2178636cab",
+    "b/fixture/raid1-read-phy-fixture-01/create-closure.json": "950a72646af049010b3b6f83061322706843a3febc11b9938cac181131f3a9ac",
+    "b/fixture/raid1-read-phy-fixture-01/create-late-closure.json": "949c9be8546fec2f98d285c2609e7d4a6866394e034d06111807d33a5862f051",
+    "b/fixture/raid1-read-phy-fixture-01/create-late-services-post.stdout": "2a3d1ebbb69d20f7041cf7066028122d6fd514b24454aefb9f358673bffadcc1",
+    "b/fixture/raid1-read-phy-fixture-01/create-services-post.stdout": "1f30645e09d50a399a68a650c66450a1225dcc55a8e5c6b2e02371243b00fe4c",
+    "b/fixture/raid1-read-phy-fixture-01/create.json": "a86e94365a5ca6d26fc0cc8c0a62976f78d1b6ff4820ff4d5f8fbd1ed7532a8e",
+    "b/fixture/raid1-read-phy-fixture-01/create.stdout": "6cff305737b596e470e49599cd4a8d1639425e5522fd3afb83a76a1fc8e2268b",
+    "b/fixture/raid1-read-phy-fixture-01/fixture.json": "d261f9d1ce8b546daccd28aee9e4128a30d6d78e602f731936f56162448b1312",
+    "b/named-kit-v2/manifest.json": "913cb91e6124b825068d646d357b2a1bcdb0cd1be84645e5c4637d73b3320551"
+  },
+  "schema": "read-phy-prep-1"
+}

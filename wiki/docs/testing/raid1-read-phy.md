@@ -1,9 +1,12 @@
 # Come si distribuiscono le letture del RAID1?
 
-**RAID1-READ-01/02 · Candidata 1.91 · DIAG v2.** Il riferimento fisico
-è l’anticipo di 128 KiB su md0. A 512 e 1.024 KiB misuriamo separatamente
-il lavoro dei due membri. Se entrambi leggono, i contatori disponibili
-lasciano indeterminata la durata della sovrapposizione.
+**RAID1-READ-01/02 · Candidata 1.91 · DIAG v2.** **Conserviamo
+128 KiB su md0.** Sul file sintetico da 5 GiB, nelle sedici letture
+locali delle due serie complete, ha lavorato solo rd0. Con 512 KiB
+le letture lunghe guadagnano circa 24 MiB/s nei due ordini, ma dopo
+un’interruzione a 16 MiB il disco legge 768 KiB in più rispetto a MD128.
+Il confronto NFS su disco e il secondo lettore restano da qualificare.
+La stabile 1.90 è invariata.
 
 [Indice dei collaudi](index.md) · [Controllo precedente](opt-02-phy.md#quante-operazioni-arrivano-al-7042) ·
 [DIAG v2](hr-softirq-01.md) · [Ottimizzazioni residenti](opt-03.md)
@@ -56,3 +59,205 @@ Sono disponibili il [metodo e le versioni](evidence/raid1-read-phy/members-v1/ME
 il [riduttore](evidence/raid1-read-phy/members-v1/members.py),
 i [test sintetici](evidence/raid1-read-phy/members-v1/test_members.py)
 e le [impronte](evidence/raid1-read-phy/members-v1/SHA256SUMS.txt).
+
+## Quali controlli precedono la misura?
+
+Il 30 dicembre 2026 la lettura dei metadati dei due membri RAID1 1.0 sul
+TS-419P+ ha dato lo stesso esito. **Il registro MD dei blocchi difettosi
+(BBL) è assente su entrambi.** Un registro configurato e vuoto costituirebbe
+un esito distinto. La mappa delle funzionalità è 0x0, mdadm 4.3 dichiara
+esplicitamente l’assenza del registro e gli offset dati sono nulli. Il
+kernel riporta `in_sync` e zero byte per `bad_blocks` e
+`unacknowledged_bad_blocks`. Queste osservazioni descrivono i metadati
+e lo stato esposto dal kernel. La verifica della superficie dei dischi
+resta fuori dal loro perimetro.
+
+Il primo riduttore richiedeva la dimensione utilizzata del membro. La
+versione installata di mdadm esponeva la dimensione disponibile in settori
+e quella dell’array in KiB. Sui dati originali abbiamo verificato che
+la prima corrisponde al doppio della seconda, con 256 settori residui
+prima del superblocco. La verifica delle due forme evita di classificare
+come vuoto un registro mai configurato.
+
+La preparazione fisica ha scritto e riletto integralmente il file da
+5 GiB, con dodici estensioni allocate e scritte. Il primo controllo
+indipendente ha trovato MD ancora in stato `active`. Abbiamo conservato
+l’esclusione di quel controllo. A riposo il riscontro successivo ha
+confermato `clean`, lo stesso inode, l’identità del file e la disponibilità
+del blocco di custodia. La scrittura e la verifica integrale precedono
+il cronometro delle letture.
+
+Nel guest ARM926, con file e dosi ridotti, il custode ha completato i
+due controlli a 128 e i sei passaggi nei due ordini. La perdita del
+canale, la scadenza del controllo e un errore della verifica durante il
+passaggio a 512 KiB hanno riportato l’anticipo a 128 KiB in tutti e tre
+i casi. L’esito riguarda il recupero funzionale nel guest.
+
+Vedi [condizioni e limiti](evidence/raid1-read-phy/prep-v1/METHOD.txt),
+[estratto e manifesto delle fonti](evidence/raid1-read-phy/prep-v1/observed.json),
+[replay con casi negativi](evidence/raid1-read-phy/prep-v1/replay.py)
+e [impronte](evidence/raid1-read-phy/prep-v1/SHA256SUMS.txt).
+
+## Quanto migliora la lettura locale?
+
+Il 30 dicembre 2026 le otto letture lunghe hanno usato **soltanto rd0**.
+Con MD512 la taglia media su quel membro è passata da circa 128 a
+511 KiB. Con MD1024 è salita a 962–972 KiB. Nelle sei prove incrociate
+il numero di richieste è sceso di circa il 75% e l’87% rispettivamente.
+Abbiamo contato separatamente le letture e gli interrupt del 7042.
+I due valori coincidono in ogni riga. L’altro controller ha registrato
+zero interrupt nella finestra. Le letture in più su rd0 comprendono
+anche eventuali metadati.
+
+| Ordine | MD, KiB | Letture rd0 | IRQ 7042 | KiB oltre 264 MiB | MiB/s | p99, ms | CPU lettore, ms/MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A/A 1 | 128 | 2.113 | 2.113 | 128 | 79,41 | 25,14 | 5,02 |
+| A/A 2 | 128 | 2.113 | 2.113 | 128 | 98,29 | 12,82 | 4,99 |
+| Crescente | 128 | 2.113 | 2.113 | 128 | 75,10 | 28,24 | 5,07 |
+| Crescente | 512 | 531 | 531 | 896 | 99,36 | 12,73 | 4,08 |
+| Crescente | 1.024 | 283 | 283 | 1.920 | 101,51 | 12,85 | 4,08 |
+| Decrescente | 1.024 | 280 | 280 | 1.920 | 102,39 | 14,20 | 4,04 |
+| Decrescente | 512 | 531 | 531 | 896 | 102,60 | 16,24 | 4,14 |
+| Decrescente | 128 | 2.115 | 2.115 | 140 | 78,48 | 32,96 | 5,21 |
+
+Il confronto usa il riferimento dello stesso ordine. Il margine di
+banda derivato dai due controlli identici è 18,88 MiB/s. MD512 guadagna
+24,26 e 24,12 MiB/s. MD1024 guadagna 26,41 e 23,90 MiB/s. Anche il p99
+dei tempi per MiB dopo il primo cala oltre il margine di 12,32 ms in
+entrambi gli ordini. I due riferimenti A/A impiegano 423 e 36 ms
+per il primo MiB. Il campione comprende una sola sessione fisica
+sullo stesso tratto e non stabilisce un guadagno indipendente dalla zona.
+
+Il tempo CPU del lettore cala in entrambi gli ordini. La metrica
+primaria locale, CPU globale per MiB, comprende anche l’osservazione.
+La riduzione non supera il margine in entrambi gli ordini per nessuna
+variante. Inoltre cambiano i settori letti. Il confronto non dimostra
+quindi un risparmio globale a parità di traffico disco. La memoria
+disponibile alle istantanee resta almeno 459.728 KiB per queste otto
+dosi. I picchi tra le istantanee restano ignoti.
+
+**MD512 è il termine di confronto per il servizio.** Rispetto a MD512,
+MD1024 aggiunge 1 MiB di traffico per lettura lunga ed è più veloce
+in un solo ordine. I trasferimenti sono stati verificati per lunghezza,
+esito e chiusura. Il digest riguarda la rilettura separata dell’intero
+file immutato. Nessun digest è stato calcolato sul flusso cronometrato.
+
+## Come evitiamo di ripetere una prova non ammissibile?
+
+La disponibilità di una pubblicazione recente sullo stato dei dischi
+non implica che tutti gli attributi siano recenti. Al primo tentativo
+A/A il custode si è fermato prima dell'avvio. Al successivo controllo
+mirato, la pubblicazione aveva 32 s e gli attributi di entrambi i dischi
+618 s. Il controllo spiega un motivo sufficiente di esclusione al momento
+della verifica. L’esatta condizione del primo arresto resta sconosciuta.
+
+Per i lotti successivi il banco ha calcolato prima della preparazione
+il tempo che restava al più vecchio dei due campioni rispetto al limite
+di 300 s. Ha sottratto il tempo già trascorso e riservato l'intera
+durata attiva autorizzata. I controlli sul NAS sono rimasti invariati.
+Questo ha permesso di utilizzare una finestra breve per i controlli
+dell’interruzione senza impegnarla in una prova troppo lunga. I rinnovi
+sono avvenuti mediante la telemetria di sistema. Le letture preparatorie
+da 4 KiB, su dischi già in rotazione, sono fuori dalle misure.
+
+Il primo tentativo del confronto breve è terminato prima di consegnare
+dati. Dopo il rilascio mirato delle pagine del file ne rimanevano
+959 su 64.654 residenti. Il custode ha verificato il ritorno a 128 KiB.
+Per la nuova finestra, prima di armare il custode, è stata ripetuta
+la sola preparazione del file autorizzato. Le 959 pagine sono scese
+a zero e una seconda verifica ha confermato zero. Ogni dose mantiene
+i propri controlli di cache. Nessuno svuotamento globale.
+
+Nella seconda finestra breve anche la verifica ordinaria ha confermato
+zero pagine. Il controllo prima della prima lettura ha restituito
+`READBACK_ERROR`, senza distinguere il singolo predicato. Non sono state
+eseguite letture cronometrate o variazioni del parametro. Il rientro
+a 128 KiB è stato verificato anche da un controllo indipendente.
+
+Il riscontro mirato successivo ha trovato disponibili i blocchi di
+custodia, i vincoli di identità e il valore atteso. Tutti e cinque i
+contatori delle operazioni in corso erano nulli. Questo riscontro vale
+per quell’istante. Per la prova successiva il controllo registra anche
+il punto dell’eventuale interruzione, conservando lo stesso ordine e
+gli stessi criteri.
+
+## Cosa succede dopo 16 MiB?
+
+Il controllo interrompe la lettura dopo 256 richieste da 64 KiB.
+Il bilancio confronta i settori da 512 B letti dai membri a contatori
+stabili con i 32.768 settori richiesti. Le due prove identiche con MD128
+hanno dato entrambe 192 KiB in più. Il margine di misura è di quattro
+settori complessivi, pari a 2 KiB.
+
+
+
+Nel lotto breve 04 il primo ordine ha dato 130, 36 e 25 letture su rd0,
+zero su rd1 e rispettivamente 192, 960 e 1.984 KiB oltre i dati richiesti.
+Il conteggio degli IRQ del 7042 ha coinciso con quello delle letture.
+Prima della quarta dose il controllo `ra_lock` ha restituito errore.
+La funzione verifica anche le identità dei file di lock. Il messaggio
+da solo non identifica un altro processo come causa. Il custode ha
+ripristinato MD128 e la verifica indipendente ha confermato il rientro.
+Il manifesto conserva le tre osservazioni separate dalla serie appaiata.
+
+Per completare il secondo ordine abbiamo corretto la gestione del
+primo lock nella sola verifica che precede la dose. Se il tentativo
+immediato restituisce 1 senza diagnostica, il custode aspetta 250 ms
+senza detenere i due lock di servizio e riprova una sola volta.
+Il secondo lock resta a presa immediata. Seguono le verifiche di
+identità, stato, anticipo effettivo e assenza di I/O pendente.
+Il tentativo di proteggere l’attesa con `timeout` è stato scartato
+prima del banco. Su PC con BusyBox 1.37.0 il processo di sorveglianza
+poteva tenere aperto il descrittore dopo l’uscita di `flock`, impedendo
+una nuova acquisizione immediata. Questo riscontro riguarda la
+correzione scartata. La causa del rifiuto del lotto 04 rimane aperta.
+
+Il lotto 05 ha completato sei letture a cache del file vuota. La tabella
+usa gli stessi due controlli MD128 del lotto A/A e riporta il conteggio
+a contatori stabili. In ogni riga gli IRQ 7042 coincidono con le letture
+su rd0. I settori di md0 coincidono con quelli di rd0, senza letture su
+rd1, scritture o settori aggiunti dopo il campione di fine dose.
+
+| Ordine | MD, KiB | Letture rd0 | Settori rd0 | KiB oltre 16 MiB | Pagine finali da 4 KiB |
+|---|---:|---:|---:|---:|---:|
+| A/A 1 e 2 | 128 | 130 | 33.152 | 192 | 4.144 |
+| Crescente | 128 | 130 | 33.152 | 192 | 4.144 |
+| Crescente | 512 | 36 | 34.688 | 960 | 4.336 |
+| Crescente | 1.024 | 29 | 36.736 | 1.984 | 4.592 |
+| Decrescente | 1.024 | 38 | 36.736 | 1.984 | 4.592 |
+| Decrescente | 512 | 36 | 34.688 | 960 | 4.336 |
+| Decrescente | 128 | 130 | 33.152 | 192 | 4.144 |
+
+Tra la chiusura e la conferma di quiete sono trascorsi 1,53–1,73 s,
+compresa la verifica di stabilità di un secondo. La memoria disponibile
+minima campionata è 447.192 KiB. La prima lettura MD512 ha registrato
+un intervallo di 440,22 ms per un MiB. Il massimo nel verso opposto è
+23,82 ms. La durata dell’episodio isolato non determina il verdetto.
+
+## Quale anticipo resta nella candidata?
+
+**MD128 resta il valore globale.** Il criterio fissato prima del
+confronto esclude un aumento se l’eccesso dopo l’interruzione cresce
+oltre il margine in entrambi gli ordini. MD512 aggiunge 768 KiB e
+MD1024 aggiunge 1.792 KiB rispetto a MD128, con margine di 2 KiB.
+Le medesime differenze si osservano nella residenza finale del file.
+Il vantaggio di MD512 sui trasferimenti lunghi rimane un obiettivo
+per la crescita selettiva per file. Il costo dopo la chiusura resta
+il vincolo da rispettare.
+
+Per il servizio su disco restano il confronto MD128/MD512 in NFSv3 TCP
+N256, la concorrenza su un secondo inode e il tempo di risposta
+dell’elenco della directory. La prova NFS precedente su RAM ha verificato
+il trasferimento e l’integrità. Il passaggio attraverso ext4 e i dischi
+richiede prove dedicate. DIAG v2 rimane installata. La composizione
+ordinaria con LCD a eventi e supervisore nativo attende la sua qualifica.
+
+## Come riprodurre i risultati?
+
+Vedi [condizioni, unità e comandi](evidence/raid1-read-phy/local-v1/METHOD.txt),
+[tabella per dose](evidence/raid1-read-phy/local-v1/doses.tsv),
+[letture locali](evidence/raid1-read-phy/local-v1/local.json),
+[interruzioni](evidence/raid1-read-phy/local-v1/stop16x64.json),
+[manifesto dei lotti ed esclusioni](evidence/raid1-read-phy/local-v1/manifest.json),
+[riduttore con test negativi](evidence/raid1-read-phy/local-v1/replay.py)
+e [impronte](evidence/raid1-read-phy/local-v1/SHA256SUMS.txt).

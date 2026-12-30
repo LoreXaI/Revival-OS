@@ -1,0 +1,37 @@
+RAID1-READ-01/02 · Preparazione del confronto fisico · 30 dicembre 2026
+Sorgenti candidate/1.91 2d720e8f. DIAG v2, N256 e RAID1 metadata 1.0.
+Le impronte private in observed.json sono relative al deposito raid1-read-phy.
+
+Il prelievo BBL conserva nel deposito privato entrambe le uscite e lo stato
+dei comandi mdadm 4.3 --examine e --examine-badblocks. Si acquisiscono in
+ordine state, bad_blocks e unacknowledged_bad_blocks, con identità verificata.
+L'ultima lettura, a lista vuota, può azzerare una segnalazione transitoria
+in RAM. Il secondo riscontro sysfs dei soli offset è legato al medesimo
+prelievo. Il riduttore privato controlla anche versione, impronta, checksum,
+ruolo, identificatori, epoca e codice di uscita. Si pubblicano solo gli
+esiti normalizzati e i campi di geometria. Il primo parser richiedeva
+Used Dev Size. Il controllo aggiunto copre il formato che lo omette
+solo verificando dimensioni esatte, Super Offset e spazio residuo.
+
+Per il file, verifica completa separata dal cronometro. Il generatore
+costruisce blocchi da 128 KiB con parole little-endian a 32 bit
+(0x52413131 + 0x10001*i) modulo 2^32, indice i locale al blocco. In ogni
+settore di 512 byte sostituisce la prima e l'ultima parola con il numero
+di settore nel file, a partire da zero, e il suo complemento. Il digest è
+l'oracolo dell'intera sequenza. Dopo fsync, il verificatore confronta i
+byte rigenerati. FIEMAP conferma la copertura. Il controllo di rientro
+successivo mantiene la prima esclusione e verifica identità e sigillo.
+Gli extra di allocazione non sono byte di carico.
+
+Guest ARM926 run205, MD 1.0 ed ext4 sintetici. Estratto delle righe di
+esito della console nell'ordine di stampa. Tempi interni in ms, braccio e
+anticipo in KiB. File ridotto a 24 MiB, dose locale a 1 MiB. Il custode
+delle letture e il regolatore sono quelli della distinta v2. Il costruttore
+e il launcher usano la geometria ridotta. Le guardie di identità hardware
+sono sostituite. Il guest attende la quiete dopo la sincronizzazione.
+Non trasferire tempi, sincronizzazione globale o risultati hardware al NAS.
+Il replay pubblico controlla l'estratto. Per rigenerarlo servono le fonti
+private, escluse per tutelare le identità del banco e dei volumi.
+
+    sha256sum -c SHA256SUMS.txt
+    python3 -B replay.py

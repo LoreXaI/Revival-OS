@@ -1,0 +1,79 @@
+RAID1-READ-01/02 · TS-419P+ · 30 dicembre 2026
+================================================
+
+Candidata 1.91, Linux 6.12.119 DIAG v2, DTB SATA-01B, LDMIA-U, p1 N256.
+RX128/TX512, GE0, GE1 scollegata, softirq originali. Sonde disarmate.
+Il monitor e il supervisore attivi sono quelli di N256. La composizione
+con LCD-EVENT e supervisore nativo richiede il rientro ordinario.
+Base del dossier 127db6200041302ff8bc3a12eeb0a83ef014631d.
+Protocolli del simulatore 9c279ea23a8aca876a2f6b2d6824b059c1317ab6.
+
+Eseguire nella directory con la cartella members-v1 accanto
+
+    sha256sum -c SHA256SUMS.txt
+    python3 -IB replay.py
+    python3 -IB replay.py --tsv | cmp - doses.tsv
+
+Il replay ricalcola i due sigilli A/A dai dati normalizzati, i margini
+e il confronto nelle due direzioni. Comprende dieci casi negativi per
+geometria. Ogni sessione ha una sola coppia di controlli e una sequenza
+di sei dosi. Sono osservazioni nello stesso avvio. Il lettore locale
+apre a ogni dose il file ext4 di 5 GiB descritto in prep-v1, separato dai dati degli utenti. La lettura va in avanti da 1 GiB.
+Cache del file controllata prima dell'apertura di misura con mincore,
+DONTNEED sul singolo file quando necessario, quindi nuova verifica.
+Soglia di ammissione zero pagine sull'intero file. Il primo campo
+pre_pages del lettore riguarda la terza verifica a file già aperto.
+La replica di integrità è la verifica separata dei 5 GiB alla creazione.
+La dose cronometrata usa un buffer riutilizzato e prefault. Termina
+all'ultimo byte dell'intervallo, prima dell'EOF fisico.
+
+local.json contiene otto letture da 264 MiB, 2.112 richieste da 128 KiB.
+stop16x64.json contiene otto letture da 16 MiB, 256 richieste da 64 KiB.
+I tempi step_ns danno il costo consecutivo di ogni MiB dal primo tentativo.
+Le colonne p50, p95, p99 e max in ms escludono il primo MiB, riportato
+a parte. Rango arrotondato verso l'alto. Sulle 15 osservazioni residue
+della lettura breve p95 e p99 coincidono col massimo.
+
+I valori disk sono vettori Linux stat a 17 campi. Unità di lettura
+in settori da 512 B e tempi in ms. Le righe md0 e parent sono controlli.
+La somma usa unicamente le partizioni rd0 e rd1. L'eccesso è la somma
+drenata meno i byte utili, inclusi eventuali metadati. I campioni
+pre, end, drain e stable documentano il tratto e il ritorno alla quiete.
+La coppia di controlli di stabilità è separata da un secondo. La memoria
+e la CPU di drain riprendono stable. Le colonne drain_min_ms e drain_max_ms
+delimitano il tempo trascorso fra chiusura del lettore e conferma del
+custode, compresi attesa obbligatoria e comandi di controllo. Non misurano
+la latenza delle sole richieste rimaste in volo. Gli interrupt e il
+contatore globale TCP per le ritrasmissioni sono differenze fra end e pre.
+Senza un limite indipendente agli eventi fuori dalla lettura non si
+assegna a questi contatori una soglia di significatività. In questa
+serie non c'è traffico utile NFS né una stima per socket.
+
+I tempi del lettore sono monotoni, la CPU del lettore usa il tempo
+di processo. La CPU globale include gli osservatori tra le istantanee.
+Un tick vale 10 ms. Si sommano user, nice, system, irq e softirq,
+tenendo a parte iowait e idle. La memoria minima è il minimo delle
+istantanee, in KiB. Per ogni metrica confrontabile si prende il massimo
+tra scarto assoluto A/A e incertezza della coppia A/A e dei due bracci
+di confronto. La risoluzione assegnata al lettore è 1 µs per bordo.
+Per la CPU globale si aggiunge a due tick l'intero tempo dell'inviluppo
+non coperto dalla consegna, poi si divide per i MiB. Per il totale dei
+membri si considerano quattro conteggi, per md0 due. La CPU globale è
+la metrica primaria locale. La regola di esclusione per l'anticipo
+globale è un aumento di settori oltre il margine nei due ordini dopo
+l'abbandono. Le prestazioni NFS costituiscono una decisione distinta.
+
+manifest.json lega i due lotti di ogni profilo con i rispettivi sigilli
+e conserva gli identificativi delle esclusioni. Gli ingressi privati
+comprendono i dati grezzi, i piani, il giornale del custode, le prove di
+identità e le ricevute di rientro. Per riottenere le righe normalizzate
+occorrono gli archivi RAID1-READ-PHY di A e B e il ponte di READ-02
+indicati dalle impronte. Il replay pubblico usa direttamente queste
+righe, con identità sostituite da impronte. Non ricontrolla i dispositivi
+fisici, i file privati o le autorizzazioni.
+
+La chiave partial del manifesto separa tre letture con drenaggio
+confermato nel lotto breve 04. Un rifiuto della funzione ra_lock prima
+della quarta dose ha interrotto la sequenza. Il replay controlla ordine,
+eccesso e contatori del tratto valido senza usarlo nel confronto appaiato.
+L'uguaglianza osservata tra IRQ e letture non è un vincolo del controller.
