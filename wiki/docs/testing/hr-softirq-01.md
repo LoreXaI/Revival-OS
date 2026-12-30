@@ -11,8 +11,7 @@ Il kit è sperimentale. La stabile 1.90 resta invariata.
 
 La selezione Ethernet è chiusa. Le due modifiche selezionate riguardano
 il monitor A125 e il supervisore dei servizi. Le prove in RAM e le
-regressioni ARM926 sono raccolte in [OPT-03](opt-03.md). Il [GET SMB cifrato](#smb-cifrato-con-ctr) è riuscito su DIAG v2. Resta da
-verificare la composizione ordinaria sul NAS.
+regressioni ARM926 sono raccolte in [OPT-03](opt-03.md). Il [GET SMB cifrato](#smb-cifrato-con-ctr) è riuscito su DIAG v2. La [composizione ordinaria](h3-191.md) è stata installata dopo il rientro H3.
 
 [Indice dei collaudi](index.md) · [Origine delle pause e bilancio MAC](asym-01-phy.md) ·
 [Composizione N256](opt-02-phy.md) · [Piano e criteri iniziali](evidence/hr-softirq-01/v1/plan.txt)

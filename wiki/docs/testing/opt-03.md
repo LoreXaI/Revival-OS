@@ -8,7 +8,7 @@ La prova in RAM a riposo comprende il timer e il ripristino degli originali.
 
 Entrambe le modifiche sono integrate nella candidata 1.91. La prova
 fisica dei due componenti è avvenuta in RAM su [DIAG v2](hr-softirq-01.md).
-L’avvio della composizione ordinaria sul NAS resta da qualificare.
+La [composizione H3](h3-191.md) è avviata sul NAS. La qualifica a regime è affidata all’operatore.
 La stabile 1.90 è invariata.
 Il riferimento è H3 RX128/TX512, GE0, 100 Hz, regolazione originale
 delle softirq, [NFS N256](opt-02-phy.md). Al termine di ciascun passaggio
@@ -351,7 +351,7 @@ Dalla radice del progetto si possono ripetere entrambi i casi.
 
 ## Come segnala il pannello A125 le copie a rischio?
 
-**Anteprima 1.91, solo in laboratorio.** Il monitor usa il singolo avviso
+**1.91 installata, allarmi riprodotti in laboratorio.** Il monitor usa il singolo avviso
 attivo già scelto da RAID1-BBL-01. Il codice si riferisce all’intero
 specchio, quindi il pannello non attribuisce il problema a una baia.
 La seconda riga conserva la presa visione con entrambi i tasti.

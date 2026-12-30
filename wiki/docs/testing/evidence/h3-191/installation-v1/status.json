@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-30",
+  "source": "RAID1-BBL-01/B/lcd-release, N256-BBLLCD",
+  "commit": "f0ca9462f2025a7ade51371bb96d4a884a4598ff",
+  "p1_before": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+  "p1_after": "2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40",
+  "phase": "installed",
+  "blocker": "",
+  "new_boot": true,
+  "kernel": "6.12.119-lcd-lab-revival-direct-services",
+  "capacity_kib": {
+    "free_kib": 179268,
+    "required_kib": 167292
+  },
+  "writer_exit": 1,
+  "failed_step": "audit.read_services",
+  "md_detail": null,
+  "rows": [
+    "protection 1:0:0:0:0:0",
+    "cached-rw PASS",
+    "smb read-write",
+    "service smbd up",
+    "service nfsd up",
+    "service dropbear up",
+    "service crond up",
+    "service lighttpd up",
+    "service minidlnad stopped"
+  ],
+  "rollback_tested_on_device": false,
+  "scope": "Lettura di stato successiva. Nessun test di carico o di guasto.",
+  "receipts_sha256": {
+    "closure-passive.json": "040d04af5517a98306e92d0f1a1be42dd97f3b7cbb266a56ca291fe3bb2f6e81",
+    "arm-accepted.json": "ceff1ae61336a7726105c49bd9328008703bb91e838736ea962fa3406d24bc20",
+    "before.json": "151e7c2e92345cb18c129b22ead7df1f4ccffe66a9fc18d5d2060c448eff6a26",
+    "qualification.json": "810a910291fee738356c10faba30af442302872b951c3a29d05c84c02bcd219a",
+    "pair.json": "e896cb5241c7a6fd0ff28b9ae46d90c408e8603d5eb5f3ce8aae028ef163b133",
+    "writer.py": "a9cfebd278fdf307f6c65dc870784574dcf803e2e652cb1715d2c8e94db484fa"
+  }
+}
