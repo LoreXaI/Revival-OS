@@ -1,0 +1,60 @@
+{
+  "H3": {
+    "syscalls": {
+      "270": "sys_arm_fadvise64_64",
+      "434": "sys_pidfd_open",
+      "438": "sys_pidfd_getfd"
+    },
+    "sha256": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+    "notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+    "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "labels": [
+      "workingset_refault_file",
+      "pgscan_kswapd",
+      "pgscan_direct",
+      "pgsteal_direct",
+      "allocstall_normal",
+      "allocstall_movable",
+      "nr_dirty",
+      "nr_writeback"
+    ],
+    "flags": {
+      "ADVISE_SYSCALLS": true,
+      "PROC_FS": true,
+      "VM_EVENT_COUNTERS": true,
+      "PSI": false,
+      "SECURITY": false,
+      "SECCOMP": true,
+      "SECCOMP_FILTER": true
+    }
+  },
+  "ARM926_base": {
+    "syscalls": {
+      "270": "sys_arm_fadvise64_64",
+      "434": "sys_pidfd_open",
+      "438": "sys_pidfd_getfd"
+    },
+    "sha256": "d36a9ce5fe1550bb8c9c62e145360337729a22d32d6b11bda23755f19fbac2ca",
+    "notes": "fc47ebbe8f7fe14ddc203500fe668cc55a6b1e4cb2ca30f9be5b80eb85d4f87e",
+    "config": "124afb7a79075f7d2e7591b308c956a0bde3a5638bf9ab8f500967be4b8493a9",
+    "labels": [
+      "workingset_refault_file",
+      "pgscan_kswapd",
+      "pgscan_direct",
+      "pgsteal_direct",
+      "allocstall_normal",
+      "allocstall_movable",
+      "nr_dirty",
+      "nr_writeback"
+    ],
+    "flags": {
+      "ADVISE_SYSCALLS": true,
+      "PROC_FS": true,
+      "VM_EVENT_COUNTERS": true,
+      "PSI": false,
+      "SECURITY": false,
+      "SECCOMP": true,
+      "SECCOMP_FILTER": true
+    }
+  }
+}

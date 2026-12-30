@@ -1,0 +1,5 @@
+# Controlli scelti dopo il primo replay di sviluppo
+
+Con il secondo lettore, la contrazione a 128 KiB sullo stesso disco aumenta la p95 di consegna del secondo flusso rispetto a GLOBAL1024. Per discriminare l'alternanza dei posizionamenti dalla sola pressione di banda aggiungere due controlli. Tenere almeno 1 MiB per flusso quando il concorrente è presente (BATCH) oppure collocare il secondo file stabilmente sull'altro membro (PIN). La prima scelta dovrebbe ridurre i seek e la seconda eliminarne buona parte finché i due file sono aperti. Nessuna conoscenza delle velocità future. Sono limiti esplorativi, la selezione nativa Linux è più ricca. Non usare il nuovo controllo per ritarare i confronti iniziali.
+
+Per V×T confrontare anche 16, 64 e 128 ms, oltre a 256 ms su una dose interrotta. Per SCHED distinguere revoca della cooperazione, riduzione per flusso, tetto aggregato e taglio a 128 KiB. Provare una contrazione ripetuta prima che i dati in eccesso siano smaltiti. Una consegna sostituita prima del rientro è incompleta. Separare risposta della policy, decadimento dell'anticipo e ultimi completamenti.

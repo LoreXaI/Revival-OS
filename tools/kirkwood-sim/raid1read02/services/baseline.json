@@ -1,0 +1,66 @@
+{
+  "source": "c48b8be3833044170469a6a97f72a5aece0d8b64:wiki/docs/testing/evidence/raid1-read-01/v1/results.json",
+  "sha256": "cee58d44536e88c63ee9c3f3d46ad28624eb93d761c9f79649f85a454124dcb1",
+  "guest_pairs": [
+    {
+      "series": "base",
+      "ra_KiB": {
+        "128": {
+          "reads_nfs": 1056,
+          "short_overhead_KiB": 129.0,
+          "nfs_member_reads": 2179,
+          "nfs_member_reads_MiB": 8.2538
+        },
+        "512": {
+          "reads_nfs": 1057,
+          "short_overhead_KiB": 902.0,
+          "nfs_member_reads": 609,
+          "nfs_member_reads_MiB": 2.3068,
+          "short_extra_vs_REF_KiB": 773.0,
+          "if_switch_after_16_MiB_estimated_reads": 704.15
+        },
+        "1024": {
+          "reads_nfs": 1061,
+          "short_overhead_KiB": 1926.0,
+          "nfs_member_reads": 339,
+          "nfs_member_reads_MiB": 1.2841,
+          "short_extra_vs_REF_KiB": 1797.0,
+          "if_switch_after_16_MiB_estimated_reads": 450.52
+        }
+      }
+    },
+    {
+      "series": "reverse",
+      "ra_KiB": {
+        "128": {
+          "reads_nfs": 1061,
+          "short_overhead_KiB": 134.0,
+          "nfs_member_reads": 2189,
+          "nfs_member_reads_MiB": 8.2917
+        },
+        "512": {
+          "reads_nfs": 1060,
+          "short_overhead_KiB": 902.0,
+          "nfs_member_reads": 643,
+          "nfs_member_reads_MiB": 2.4356,
+          "short_extra_vs_REF_KiB": 768.0,
+          "if_switch_after_16_MiB_estimated_reads": 736.7
+        },
+        "1024": {
+          "reads_nfs": 1063,
+          "short_overhead_KiB": 1926.0,
+          "nfs_member_reads": 385,
+          "nfs_member_reads_MiB": 1.4583,
+          "short_extra_vs_REF_KiB": 1792.0,
+          "if_switch_after_16_MiB_estimated_reads": 494.33
+        }
+      }
+    }
+  ],
+  "milestones_MiB": [
+    16,
+    264
+  ],
+  "assumed_share_after_switch_pct": 93.9394,
+  "physical_forecast": false
+}

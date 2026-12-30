@@ -1,0 +1,3 @@
+# Dopo il replay iniziale · Quale parte del vantaggio viene dall'affinità?
+
+Aggiungere al confronto sui due file un secondo controllo. Stessa finestra fissa 512 KiB per entrambi, secondo flusso assegnato alla seconda copia. L'obiettivo è distinguere il contributo dell'affinità fra file da quello dell'alternanza interna, dell'orizzonte maggiore e del regolatore. Prevediamo che su HDD simmetrici scenda ancora il costo di posizionamento senza ottenere la stessa velocità a flusso singolo. Controprove con la seconda copia da 20 MiB/s, SSD, limite aggregato. Nessuna modifica delle righe esistenti. Nel tracciato ausiliario delle decisioni rendere esplicito il permesso effettivamente esercitato da PIN sul secondo flusso anche quando l'alternanza è spenta.
