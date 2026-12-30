@@ -1,0 +1,22 @@
+{
+  "topic": "raid1-read-01",
+  "version": "v1",
+  "code": "88ac6c93b94515082d8214d193e15dbd98edf6ff",
+  "sources": [
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "candidate/1.91 a6c926c692ec84652811d394b080033b810ccab5",
+    "archive 11f62d77d875f4bd9d5f309120771cd2bef9480f",
+    "Synthetic ARM926 only. Original console digests in observations and regression. Historical inputs listed in physical."
+  ],
+  "reproduce": [
+    "tools/kirkwood-sim/raid1read/README.md",
+    "Python 3.11+, guest rebuild requires frozen private inputs. No physical timing calibration."
+  ],
+  "attachments": {
+    "mechanics.json": "830343a8d8c654cb8bb741207fcda3b2c48e8aecfc84d4c28f3a7a65cdbc2472",
+    "observations.json": "8e518f805e2d5393fc4a92a67f42f5dd42a0743a549c988d7e9da1d072f77b2d",
+    "physical.json": "7bfd2701e7526975972a6cbb578821979c31e1302c0c841552b032f405b41ab5",
+    "regression.json": "05852f9e35457df9d6c29bac04dee30354554855eeb902db4c4f6838309b13cf",
+    "results.json": "cee58d44536e88c63ee9c3f3d46ad28624eb93d761c9f79649f85a454124dcb1"
+  }
+}
