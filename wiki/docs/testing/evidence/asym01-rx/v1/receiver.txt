@@ -1,0 +1,124 @@
+endpoint.c: OK
+reused.h: OK
+strip: OK
+orig: OK
+398afc24f73bb3846ce1d5de5e0242adbd61d78523002b4e034b7338d1f14c3e  endpoint.c
+36869c0be50f543a473c0f1fc4af0222731c144bcace3d289d03aec3d5d36511  reused.h
+9d766cd836c45604464c8a7422c3d5d823cc824c7e3d00efd30a2a71f9b0527b  strip
+95d51f3cb52433540d7f57b95364da960e362932fe185681b296d7744c084b63  orig
+endpoint.c
+   159	static void row(unsigned seq) {
+   160	    uint32_t a=htonl(seq),b=htonl(~seq);
+   161	    memcpy(expected,&a,4);memcpy(expected+BUFSIZE-4,&b,4);
+   162	}
+   163	static void fixture(void){
+   164	    uint32_t x=0x45106;
+   165	    for(unsigned i=0;i<BUFSIZE;i+=4){
+   166	        x^=x<<13;x^=x>>17;x^=x<<5;
+   167	        uint32_t y=htonl(x);memcpy(expected+i,&y,4);
+   168	    }
+   169	}
+   196	    fixture();
+   214	    line("CONNECTED");barrier("GO\n");
+   215	    struct obs first={0},last={0};
+   216	    snapshot(&first,fd);
+   217	    if(!tx)line("ARMED");
+   218	    unsigned blocks=mib*16;
+   219	    ull max_lag=0,max_gap=0,previous=0,period=rate?NS/(16*rate):0;
+   220	    ull cpu=process_ns(),start=mono(),first_byte=0,first_block=0;
+   221	    for(unsigned i=0;i<blocks;i++){
+   222	        if(!(i%16))alive();
+   223	        row(i+1);
+   224	        if(tx && period) {
+   225	            ull due=start+period*i;
+   226	            if(mono()<due)until(due);
+   227	            ull lag=mono()-due;
+   228	            if(lag>max_lag)max_lag=lag;
+   229	        }
+   230	        size_t used=0;
+   231	        while(used<BUFSIZE) {
+   232	            ssize_t n=tx?send(fd,expected+used,BUFSIZE-used,MSG_NOSIGNAL):receive(fd,received+used,BUFSIZE-used);
+   233	            CHECK(n>0);
+   234	            if(!first_byte)first_byte=mono();
+   235	            used+=n;
+   236	        }
+   237	        CHECK(tx || !memcmp(expected,received,BUFSIZE));
+   238	        ull t=mono();
+   239	        if(previous && t-previous>max_gap)max_gap=t-previous;
+   240	        if(!i)first_block=t;
+   241	        previous=t;
+   242	        if(i%16==15)marks[i/16]=t;
+   243	    }
+   244	    ull active_cpu=process_ns()-cpu;
+reused.h
+    58	static ssize_t receive(int fd, void *data, size_t size)
+    59	{
+    60	    ssize_t count;
+    61
+    62	    do {
+    63	        count = recv(fd, data, size, 0);
+    64	    } while (count < 0 && errno == EINTR);
+    65	    if (count < 0)
+    66	        fail("receive fixture");
+    67	    return count;
+    68	}
+00029100 T __memcmpeq
+00029100 T memcmp
+000a7df8 b received
+000b7df8 b expected
+   10c48:	e59f083c 	ldr	r0, [pc, #2108]	@ 1148c <main+0xf6c>
+   10c4c:	e3a02801 	mov	r2, #65536	@ 0x10000
+   10c50:	e1a01005 	mov	r1, r5
+   10c54:	eb006129 	bl	29100 <__memcmpeq>
+   10c58:	e3500000 	cmp	r0, #0
+   10c5c:	1a0001d5 	bne	113b8 <main+0xe98>
+   10c60:	e28d10c8 	add	r1, sp, #200	@ 0xc8
+   10c64:	e3a00001 	mov	r0, #1
+   10c68:	eb006b26 	bl	2b908 <__clock_gettime>
+   29100:	e352000f 	cmp	r2, #15
+   29104:	e92d4ff0 	push	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   29108:	e1a03000 	mov	r3, r0
+   2910c:	e24dd00c 	sub	sp, sp, #12
+   29110:	e1a0c001 	mov	ip, r1
+   29114:	9a00002c 	bls	291cc <__memcmpeq+0xcc>
+   29118:	e3110003 	tst	r1, #3
+   2911c:	1a00001f 	bne	291a0 <__memcmpeq+0xa0>
+   29120:	e1a00122 	lsr	r0, r2, #2
+   29124:	e213e003 	ands	lr, r3, #3
+   29128:	e5914000 	ldr	r4, [r1]
+   2912c:	e1a0600c 	mov	r6, ip
+   29130:	e2001003 	and	r1, r0, #3
+   29134:	1a000037 	bne	29218 <__memcmpeq+0x118>
+   29138:	e3510001 	cmp	r1, #1
+   2913c:	e593e000 	ldr	lr, [r3]
+   29140:	0a0000ab 	beq	293f4 <__memcmpeq+0x2f4>
+   29144:	e3510003 	cmp	r1, #3
+   29148:	0a000085 	beq	29364 <__memcmpeq+0x264>
+   2914c:	e3510000 	cmp	r1, #0
+   29150:	0a000076 	beq	29330 <__memcmpeq+0x230>
+   29154:	e2800002 	add	r0, r0, #2
+   29158:	e2431008 	sub	r1, r3, #8
+   2915c:	e24cc008 	sub	ip, ip, #8
+   29160:	e15e0004 	cmp	lr, r4
+   29164:	e591700c 	ldr	r7, [r1, #12]
+   29168:	e59c500c 	ldr	r5, [ip, #12]
+   2916c:	0a0000b7 	beq	29450 <__memcmpeq+0x350>
+   29330:	e1a01003 	mov	r1, r3
+   29334:	e15e0004 	cmp	lr, r4
+   29338:	e5917004 	ldr	r7, [r1, #4]
+   2933c:	e59c5004 	ldr	r5, [ip, #4]
+   29340:	0a00000c 	beq	29378 <__memcmpeq+0x278>
+   29378:	e1570005 	cmp	r7, r5
+   2937c:	e591e008 	ldr	lr, [r1, #8]
+   29380:	e59c4008 	ldr	r4, [ip, #8]
+   29384:	0affff75 	beq	29160 <__memcmpeq+0x60>
+   29408:	e1570005 	cmp	r7, r5
+   2940c:	e591e000 	ldr	lr, [r1]
+   29410:	e59c4000 	ldr	r4, [ip]
+   29414:	0affffc6 	beq	29334 <__memcmpeq+0x234>
+   29450:	e2500004 	subs	r0, r0, #4
+   29454:	12811010 	addne	r1, r1, #16
+   29458:	128cc010 	addne	ip, ip, #16
+   2945c:	1affffe9 	bne	29408 <__memcmpeq+0x308>
+   29460:	e1570005 	cmp	r7, r5
+   29464:	0affff54 	beq	291bc <__memcmpeq+0xbc>

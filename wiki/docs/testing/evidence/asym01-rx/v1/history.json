@@ -1,0 +1,144 @@
+{
+  "fit_allowed": false,
+  "pins": {
+    "f5-84-v1/core": "bb0307bafe2fde8dd63c594e2230582e5854e852a7dcc54598dd1403abc3ba69",
+    "f6-86-v1/cross": "abb873ba89909dc0614daf91c00768015a982aa0c49bb9bab9b171fecb2e45d5",
+    "turn84-v1/plateau-84a": "8c4850469e741d21153e5bb8f485e41840cfc709a7f7664f181730ec1e6bf065"
+  },
+  "programs": {
+    "plateau-plan-84a.json": "20dac2fb237b11ed387656b39f533f6165450575c7c4def23e370084d5a29543",
+    "plateau84a.py": "b5ba6fdc655864a85f75708fc8f8d532eeaa9ca279767d38011214e1e70d5027"
+  },
+  "rx": {
+    "MiB_s": 69.55685284897618,
+    "body_ns": 7360885075,
+    "dose_MiB": 512,
+    "estimates": {
+      "independent_MiB_s": 126.12725137774962,
+      "serial_MiB_s": 67.05516394299353,
+      "shared_core_MiB_s": 67.01570680628272
+    },
+    "ns_for_one_point_per_segment": 197.49896231604083,
+    "process_ns": 6565366945,
+    "retrans": 616,
+    "segments": 372705,
+    "windows": {
+      "ge0": {
+        "span_ns": 8209158695,
+        "ticks": [
+          228,
+          0,
+          279,
+          1,
+          0,
+          0,
+          313,
+          0
+        ],
+        "time_ns": [
+          3931859025,
+          4790994425,
+          12128155705,
+          12131998115
+        ]
+      },
+      "ge1": {
+        "span_ns": 7368121370,
+        "ticks": [
+          195,
+          0,
+          230,
+          0,
+          0,
+          0,
+          311,
+          0
+        ],
+        "time_ns": [
+          4785800990,
+          4788592010,
+          12149477085,
+          12149491095
+        ]
+      }
+    }
+  },
+  "tx": {
+    "MiB_s": 152.8984560903698,
+    "body_ns": 3348627665,
+    "dose_MiB": 512,
+    "estimates": {
+      "independent_MiB_s": 224.2952914099076,
+      "serial_MiB_s": 112.23345479261924,
+      "shared_core_MiB_s": 163.05732484076432
+    },
+    "ns_ack_one_point_if_segments_per_ack": {
+      "2": 180.34012973654166,
+      "16": 1442.7210378923332
+    },
+    "ns_for_one_point_per_segment": 90.17006486827083,
+    "process_ns": 1936264250,
+    "retrans": 0,
+    "segments": 371368,
+    "windows": {
+      "ge0": {
+        "span_ns": 2671639520,
+        "ticks": [
+          30,
+          0,
+          86,
+          0,
+          0,
+          0,
+          151,
+          0
+        ],
+        "time_ns": [
+          307160,
+          1511830,
+          2644452885,
+          2662006020
+        ]
+      },
+      "ge1": {
+        "span_ns": 3380163310,
+        "ticks": [
+          30,
+          0,
+          97,
+          36,
+          0,
+          0,
+          175,
+          0
+        ],
+        "time_ns": [
+          0,
+          2341820,
+          3350139495,
+          3371807210
+        ]
+      }
+    }
+  },
+  "user_ceiling": {
+    "comparisons": 8192,
+    "equivalent_user_fraction_for_90": 0.8569800569800569,
+    "excess_ns_if_added": 2315366945,
+    "ideal_MiB_s_if_all_user_removed": 94.63955637707949,
+    "logical_read_MiB": 1024,
+    "ms_MiB_needed_for_90": 3.2638888888888893,
+    "ns_check_for_one_point": 8985.45541381836,
+    "ticks_ms_MiB": [
+      3.80859375,
+      0.0,
+      4.4921875,
+      0.0,
+      0.0,
+      0.0,
+      6.07421875,
+      0.0
+    ],
+    "user_pct": 26.494565217391305
+  }
+}

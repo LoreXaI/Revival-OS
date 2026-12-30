@@ -1,0 +1,26 @@
+{
+  "attachments": {
+    "history.json": "7799baae2d5b2cd05691393fd31dda187a938ee91c8dcdcef763ec7103acbeb5",
+    "loop.json": "091b22e2344accaa559e195fdea3099dd4c34b2bca857b8be7e66c237b16c453",
+    "receiver.txt": "c514f91df4b49f6f2680273afc5f8d715690f639bec78ec9f240c8d632ecf77c",
+    "rings.json": "903d4f3461c129304467d8ce5b08d7c7e427a79511f1c5b7fa9228b8f84e558d"
+  },
+  "candidate": "8c17942ca14445f4a13d65d6f0c90cc3b4777cac",
+  "code": "51a654d04a3e2d605b75f4adf6366db73bc354a6",
+  "limits": "No hardware trials. Ordered fixed arrivals, model costs in ns, dose 16 MiB per functional control. No endpoint or driver fit.",
+  "main": "dede857544d6acf3e9f1bfb91a962b63cadbb3fe",
+  "reproduce": [
+    "cd tools/kirkwood-sim/asym01/rx84",
+    "python3 -B history.py",
+    "python3 -B ../rings.py",
+    "See README.md for private extraction, raw reduction and loopback."
+  ],
+  "sources": [
+    "ETH-06 84a, F5, F6 and historical receiver pinned in history.json and receiver.txt",
+    "Previous reserve.json pinned in rings.json, 4f7c41580b0ba04bde7b0b43e029b3096fe07ad6",
+    "Private ETH-06 b/network and b/return-83. Private ASYM-01 c/rx84 run-host and run-arm SHA256 in loop.json",
+    "Bootlin GCC 13.3.0 ARM static and QEMU user arm926 10.2.1, Linux host loopback only"
+  ],
+  "topic": "asym01-rx",
+  "version": "v1"
+}
