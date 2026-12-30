@@ -1,0 +1,45 @@
+{
+  "attachments": {
+    "calls.txt": "9422a562667d91b190a3966978e9e018f20e3fdf12eb9cc4d8eff795f436349e",
+    "geometry.json": "e1f12ceda697d5c35389ac887abf5d78d59da75d0a59b21437b726e50cb6e431",
+    "guest.json": "5337e7b7e7e71bc3c26972a3c1f0493bcb21621bbc439243356d43b75f2c0fb9",
+    "observations.json": "d51773c12ac3d342d057302435f0e7bf24655a967989af597c800a1ac1abffc0",
+    "opportunity.json": "4925ad1e770d9ed3d10edbdc19fb8456fb61777a77b19809cd47ca4637b89133",
+    "ram.json": "8a79dc854f072e2a6f0136b96565ab7e09a4740fd845e71c0eb881e0e54fd695"
+  },
+  "candidate": "a6c926c692ec84652811d394b080033b810ccab5",
+  "code": "0aad09d8bb26ab7b82bff50f443cd6dc45613322",
+  "fixture": {
+    "client_sha256": "e44f5beb9d61471e14dd7bc21a964228cac05ec0d0b29ff9a0e04c6e55a53724",
+    "hook_lines": [
+      387,
+      389
+    ],
+    "hook_sha256": "047d460fe63cda784de8e348e1455213e95e6e2c99acb9584ee1f66b2350fefa",
+    "reset_files": [
+      "c83d25e840edc0b8de181c997293055fe9e66895b785c5be003dd59fb7ba901e",
+      "ac88ca07ded527b8e871eacc6ae63cce625f65343ec131787b7943948c4e0acf",
+      "238ee7769bf101a343208b492e9da2c0c897027273e988c2c1af4557848527c2",
+      "020f62a185b939d82152104bcf06db20ac1f6b7a528abde1cc238bf969d04418",
+      "4a2bbe9a73a6bd37e0668c0e879b5c33baed4d0efc0f562134d723e1a7791b90",
+      "2d3919fe0fa80cd11f77f11567ba268d590bf97088c23d296be86d6a32cf3727"
+    ],
+    "same_inode": true,
+    "zero_filled_bytes_per_arm": 1048613
+  },
+  "limits": "Physical NFS-04 aggregates only. Guest pair timing vs count instrumentation, original/off/same/separated excluded. Private inputs required for ELF and guest builds. No inference of physical cache residency or durability.",
+  "main": "cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+  "reproduce": [
+    "cd tools/kirkwood-sim/asym01/rxcopy",
+    "Use README.md off-line replay, stage.py for isolated guest and asm/calls.py for private ELF inputs"
+  ],
+  "sources": [
+    "Linux 6.12.119 H3/96 vmlinux + N256 modules, calls.txt",
+    "OPT-02-PHY v6 SHA256 d91261294ca0c9f24edf520584e3a55ad1e23378d7dafd91d0272eb188c4cbe0 at 9b26a3348e6188a10e50f35fa5820e375d6f7bf5",
+    "Guest archive ASYM-01 c/rxcopy/guest, start and console hashes in observations.json. Private static guest config 124afb7a79075f7d2e7591b308c956a0bde3a5638bf9ab8f500967be4b8493a9",
+    "RAM RXCOPY1 qemu-arm + host, summary hashes in ram.json"
+  ],
+  "topic": "asym01-rx",
+  "units": "bytes, ns, /proc/stat USER_HZ=100 ticks including loopback client and server, memcpy chunks and page counts. See kit README for vector layout.",
+  "version": "v2"
+}

@@ -1,0 +1,90 @@
+vmlinux e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d
+P1 809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90
+P1 /lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/
+net/sunrpc/sunrpc.ko object 5e44e0709c5342f629aedcf2bdcda261437f566ee3f5a7190bc58bdfe8a3cfac P1 = strip -g 41a21b99d0fc95c3b902a0928396172b90d4ca7a06072ad79eb398d66f0f380c
+fs/nfsd/nfsd.ko object ec7b2616fa7339af733e4b7040497bb364ad5d7678a062ad538c00c2b3c940d8 P1 = strip -g 770e957fa7024952429f6393a0db0e2cd52ee700df0ec577841ee7f86fb6a8de
+fs/ext4/ext4.ko object 58b5ba675fbb32f0ad66dc187839a8aee196d17f4353940983fc2438e0832d0c P1 = strip -g bb83c1c65ca43caaa930206fa53558539f88d9eb3cc4db311fcdf47e1a9c1672
+inet_stream_ops+0x48 @ c037fa30 -> inet_recvmsg c02fcc20
+tcp_prot+0x34 @ c04e8c60 -> tcp_recvmsg c02cfca8
+shmem_file_operations+0x18 @ c0357f98 -> shmem_file_write_iter c008d84c
+__memcpy 932 3d04ae24c53fe42b5ce257413de40b62db6c205680f47bb34ad22ea10d940834
+[sunrpc.ko / svc_tcp_recvfrom]
+10070: R_ARM_CALL iov_iter_kvec
+1007c: ebfffea6 bl fb1c <svc_tcp_sock_recvmsg>
+101ac: R_ARM_CALL iov_iter_bvec
+101d4: ebfffe50 bl fb1c <svc_tcp_sock_recvmsg>
+[sunrpc.ko / svc_tcp_sock_recvmsg]
+fb50: R_ARM_CALL sock_recvmsg
+[vmlinux / sock_recvmsg]
+c023f6c4: ebfffff2 bl c023f694 <sock_recvmsg_nosec>
+[vmlinux / sock_recvmsg_nosec]
+c023f6a8: e5924048 ldr r4, [r2, #72] @ 0x48
+c023f6b0: e12fff34 blx r4
+[vmlinux / inet_recvmsg]
+c02fcc5c: e59c5034 ldr r5, [ip, #52] @ 0x34
+c02fcc60: e12fff35 blx r5
+[vmlinux / tcp_recvmsg]
+c02cfdd0: ebfffcaa bl c02cf080 <tcp_recvmsg_locked>
+[vmlinux / tcp_recvmsg_locked]
+c02cf294: ebfe1242 bl c0253ba4 <skb_copy_datagram_iter>
+c02cf2c0: ebfe1237 bl c0253ba4 <skb_copy_datagram_iter>
+c02cf4b8: ebfe11b9 bl c0253ba4 <skb_copy_datagram_iter>
+[vmlinux / skb_copy_datagram_iter]
+c0253bc4: ebffff36 bl c02538a4 <__skb_datagram_iter>
+c0253bd0: c0253848 .word 0xc0253848
+[vmlinux / __skb_datagram_iter]
+c0253908: e12fff3c blx ip
+c0253a80: e12fff3c blx ip
+[vmlinux / simple_copy_to_iter]
+c0253860: ebfc9bc6 bl c017a780 <_copy_to_iter>
+[vmlinux / iov_iter_bvec]
+c0177834: e3a03002 mov r3, #2
+[vmlinux / iov_iter_kvec]
+c01777bc: e3a03003 mov r3, #3
+[vmlinux / _copy_to_iter]
+c017a920: e2433002 sub r3, r3, #2
+c017a928: 979ff103 ldrls pc, [pc, r3, lsl #2]
+c017a930: c017a940 .word 0xc017a940
+c017a934: c017a9f8 .word 0xc017a9f8
+c017a998: eb06b760 bl c0328720 <__memcpy>
+c017aa30: eb06b73a bl c0328720 <__memcpy>
+[nfsd.ko / nfsd3_proc_write]
+dc8c: R_ARM_CALL svc_fill_write_vector
+dcbc: R_ARM_CALL nfsd_write
+[nfsd.ko / nfsd_write]
+687c: R_ARM_CALL nfsd_vfs_write
+[nfsd.ko / nfsd_vfs_write]
+64fc: R_ARM_CALL iov_iter_kvec
+6530: R_ARM_CALL vfs_iter_write
+[vmlinux / vfs_iter_write]
+c00d539c: ebfffe64 bl c00d4d34 <do_iter_readv_writev>
+[vmlinux / do_iter_readv_writev]
+c00d4e44: 15933018 ldrne r3, [r3, #24]
+c00d4e4c: e12fff33 blx r3
+ext4_file_operations+0x18 @ .rodata 000006d8 R_ARM_ABS32 ext4_file_write_iter
+[ext4.ko / ext4_file_write_iter]
+ed9c: ebfffeda bl e90c <ext4_buffered_write_iter>
+f124: ebfffdf8 bl e90c <ext4_buffered_write_iter>
+[ext4.ko / ext4_buffered_write_iter]
+e97c: R_ARM_CALL generic_perform_write
+[vmlinux / shmem_file_write_iter]
+c008d8b4: ebffb9dc bl c007c02c <generic_perform_write>
+[vmlinux / generic_perform_write]
+c007c178: eb03f3ce bl c01790b8 <copy_page_from_iter_atomic>
+[vmlinux / copy_page_from_iter_atomic]
+c01792c4: e2433002 sub r3, r3, #2
+c01792cc: 979ff103 ldrls pc, [pc, r3, lsl #2]
+c01792d4: c01792e4 .word 0xc01792e4
+c01792d8: c017939c .word 0xc017939c
+c017933c: eb06bcf7 bl c0328720 <__memcpy>
+c01793d4: eb06bcd1 bl c0328720 <__memcpy>
+[vmlinux / __memcpy]
+c032872c: e210c003 ands ip, r0, #3
+c0328730: f5d1f000 pld [r1]
+c0328738: e211c003 ands ip, r1, #3
+c032874c: e210c01f ands ip, r0, #31
+c0328780: f5d1f07c pld [r1, #124] @ 0x7c
+c0328784: e8b15378 ldm r1!, {r3, r4, r5, r6, r8, r9, ip, lr}
+c032878c: e8a05378 stmia r0!, {r3, r4, r5, r6, r8, r9, ip, lr}
+c032884c: e3c11003 bic r1, r1, #3
+c0328978: e1833804 orr r3, r3, r4, lsl #16
