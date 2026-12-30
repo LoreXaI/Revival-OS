@@ -1,0 +1,22 @@
+{
+  "topic": "diag-v3",
+  "version": "grow512",
+  "code": "d82542876d38933ece1bf59fc2f411d71fc6ca55",
+  "attachments": {
+    "guest.json": "5b689372a7f96cecaa76be72b948a18c1ec4c3cb09df7aa74e7fff007d87b247",
+    "pair.json": "aca04b4f879b76e32ce6fcacf86fc1c771fc9f29ad58ff98220ef0e554d9f427"
+  },
+  "sources": [
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "candidate/1.91 2e8c41db4bd40368562fef93c2fcc72ac8a8beeb wiki/docs/testing/evidence/raid1-read-phy/local-v1/doses.tsv b219478117bfb2391e0c741b96fe72fe09728760e98afc273ef694bc9aff6f7d",
+    "experimental/kirkwood-sim d82542876d38933ece1bf59fc2f411d71fc6ca55 tools/kirkwood-sim/diagv3/grow512",
+    "Private diag-v3/c/grow512/{kit,local,nfs,boundary} SHA-256 per input, console and receipt in attachments"
+  ],
+  "conditions": "ARM926 UP 128 MiB loopback, RAID1 1.0 synthetique, 4 KiB pages, BDI 128 KiB. H3 Kirkwood offline assembly only.",
+  "limits": "No physical activation, no speed prediction.",
+  "reproduce": [
+    "tools/kirkwood-sim/diagv3/grow512/README.md",
+    "python3 -B guest/reduce.py \"$D\"",
+    "pack/README.md"
+  ]
+}

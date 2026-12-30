@@ -11,6 +11,46 @@ RootFS1 e p1 N256. [Piano](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07
 [protocollo al banco](https://github.com/LoreXaI/Revival-OS/blob/6ade8eef07c2b1a1a574615a1a8935b2a467af2a/tools/kirkwood-sim/diagv3/BANK.md). Seguire sempre le protezioni della
 qualifica corrente. Il passaggio da v2 a v3 richiede il kernel appropriato.
 
+## Quando provare la crescita a 512 KiB?
+
+**DIAG v3-TX-RA-512, modalità 3.** Sorella separata per il laboratorio
+1.91, Linux 6.12.119. [Procedura, replica e criteri](https://github.com/LoreXaI/Revival-OS/tree/d82542876d38933ece1bf59fc2f411d71fc6ca55/tools/kirkwood-sim/diagv3/grow512).
+[Immagine e ritorno](evidence/diag-v3/grow512/pair.json) ·
+[tre avvii ARM926](evidence/diag-v3/grow512/guest.json) ·
+[manifesto](evidence/diag-v3/grow512/manifest.json) ·
+[impronte](evidence/diag-v3/grow512/SHA256SUMS.txt).
+
+La [prova locale su HDD](https://github.com/LoreXaI/Revival-OS/blob/2e8c41db4bd40368562fef93c2fcc72ac8a8beeb/wiki/docs/testing/evidence/raid1-read-phy/local-v1/doses.tsv)
+a 264 MiB dà in media 100,98 MiB/s con MD512 e 101,95 con MD1024.
+La differenza di circa 0,96% è entro la dispersione A/A. Allo stop
+da 16 MiB l'eccesso è 192, 960 e 1.984 KiB con MD128, 512 e 1024.
+Conservare MD128 globale. Provare la crescita sul solo inode ammesso.
+
+| ARM926, BDI 128 KiB | Concessioni a 16 MiB | A 36 MiB | Prima pagina | Pagine residenti oltre 38 MiB dopo disarmo |
+|---|---:|---:|---:|---:|
+| Lettore locale | 0 | 40 | 4.128 | 32 |
+| NFSv3 TCP N256 | 0 | 22 | 6.528 | 64 |
+
+Apertura locale distinta, salto e perdita del custode sono controlli separati.
+Il ramo locale ha concesso 47 finestre a passi di 128 pagine fino a pagina
+10.016. Per l'ultimo marcatore bastano 160 pagine residue, con 159 il totale
+scende a 46. La crescita richiede 4.096 pagine di distanza dal primo marcatore
+atteso consecutivo e lascia le ultime 32 per la finestra successiva.
+EIO ridotto, RANDOM e richieste oltre 32 pagine interrompono la sequenza.
+Su N256 le 320 READ del guest per 40 MiB, con 319 hit nella cache NFSD,
+non identificano la dimensione di ogni richiesta. La prima crescita si è
+vista a 25,5 MiB. Una concessione precede l'allocazione e non misura
+né i settori sul disco né il vantaggio fisico. Il guest senza NIC registra
+l'attesa di eth0 all'avvio e usa il solo loopback.
+
+Il kit bc4eb77a conserva il modo 1 da 1 MiB e i limiti separati.
+Doppia build Kirkwood, 50 moduli verificati, 166.556 B liberi nel prefisso,
+ritorno H3 invariato. La precedente 9ed16e98 resta integra.
+Nessun RR-LBA. Nessuna installazione. Richiesti nuovi controlli di A e B,
+con p1 N256 e registrazione di ingressi, concessioni, primo indice,
+interruzioni, altre aperture e conflitti. Con zero concessioni la misura
+non permette di stimare l'effetto della finestra da 512 KiB.
+
 ## Cosa completa la seconda consegna?
 
 **[Fronti nativi e integrità del ricambio](diag-v3-storage.md)**. Il plug comune
