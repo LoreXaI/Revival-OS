@@ -6,7 +6,8 @@ locali delle due serie complete, ha lavorato solo rd0. Con 512 KiB
 le letture lunghe guadagnano circa 24 MiB/s nei due ordini, ma dopo
 un’interruzione a 16 MiB il disco legge 768 KiB in più rispetto a MD128.
 Sul disco via NFS, MD512 riduce le operazioni ma allunga il tempo
-del primo MiB e il p99 nei due ordini con un lettore.
+del primo MiB e il p99 nei due ordini con un lettore. Con due lettori
+il primo MiB resta più lento e il vantaggio di banda cambia segno.
 La stabile 1.90 è invariata.
 
 [Indice dei collaudi](index.md) · [Controllo precedente](opt-02-phy.md#quante-operazioni-arrivano-al-7042) ·
@@ -324,13 +325,49 @@ directory. Entrambe le operazioni ricadono nel trasferimento principale.
 |---|---:|---:|---:|---:|---:|---:|
 | A/A 1 | 65,78 | 229,46 | 442,94 | 8,96 | 541.568 | 1.792 |
 | A/A 2 | 73,36 | 22,32 | 419,05 | 5,37 | 541.312 | 2.048 |
+| Andata 128 | 59,46 | 50,39 | 25,10 | 4,18 | 335.360 | 208.000 |
+| Andata 512 | 52,14 | 227,26 | 29,97 | 3,06 | 37.760 | 506.880 |
+| Ritorno 512 | 65,45 | 27,95 | 23,81 | 4,00 | 542.592 | 2.048 |
+| Ritorno 128 | 59,65 | 230,20 | 1.641,08 | 5,18 | 434.944 | 108.416 |
 
 Il tempo del lettore breve differisce di 23,89 ms fra controlli e quello
 dell’elenco di 3,58 ms. La forte dispersione del p99 del flusso principale
 richiede un margine di 207,14 ms. La cache file inizialmente vuota mostra
 due allocazioni e 2.119 accessi riusciti su 2.121 READ in entrambe le
 prove. I totali non identificano quale file abbia letto ciascun disco.
-Il confronto concorrente MD128/MD512 nei due ordini resta aperto.
+
+**Cosa cambia con due lettori?** Per MD512 rispetto al controllo adiacente
+il primo MiB richiede 3,80 e 1,19 ms in più. La mediana dei successivi
+intervalli cresce di 1,85 e 1,53 ms. La banda cambia di −7,31 e +5,81 MiB/s,
+entro la differenza di 7,58 MiB/s dei due controlli. Anche gli scarti
+del p99 rimangono entro la dispersione iniziale. I tempi dell’elenco
+migliorano di 1,12 e 1,18 ms, entro il margine di 3,58 ms. Il singolo
+ritardo di 1,64 s del secondo lettore a MD128 merita attenzione. L’altro
+ordine ha uno scarto di appena 4,86 ms a favore di MD128. Queste quattro
+letture non bastano per attribuire quel ritardo alla finestra di anticipo.
+
+| Ordine e KiB | Letture membri | IRQ 7042 | KiB oltre 265 MiB | CPU globale ms/MiB | RetransSegs |
+|---|---:|---:|---:|---:|---:|
+| Andata 128 | 2.125 | 2.125 | 320 | 19,55 | 953 |
+| Andata 512 | 536 | 536 | 960 | 18,52 | 1.131 |
+| Ritorno 512 | 536 | 536 | 960 | 15,87 | 934 |
+| Ritorno 128 | 2.124 | 2.124 | 320 | 19,47 | 1.450 |
+
+MD512 risparmia circa tre richieste su quattro al costo di 640 KiB
+aggiuntivi osservati sui membri, inclusi eventuali metadati. I 2 KiB
+del margine strumentale distinguono il traffico aggiuntivo. La riduzione
+della CPU globale per MiB del flusso principale resta entro l’incertezza
+della finestra estesa, che comprende anche i controlli. Le ritrasmissioni
+TCP dell’intero NAS cambiano segno fra gli ordini. Non si osservano
+ripetizioni RPC nelle letture NFS dei montaggi privati. Il risparmio di
+interrupt si ripete, ma il servizio non migliora in modo ripetibile.
+Conserviamo MD128 e usiamo MD512 come riferimento per GROW512.
+
+Dopo le quattro letture B ha verificato la chiusura dei montaggi,
+il ritorno a 128 KiB e il ritiro dei due file sintetici con controlli
+distinti. La custodia si basa su registri e blocchi in RAM che si perdono
+al riavvio. Il nuovo confronto richiede file identificati sul nuovo avvio
+e controlli A/A propri. Le serie dei due kernel restano separate.
 
 Prima del riferimento valido abbiamo escluso quattro sessioni. La prima
 si è fermata prima dell’allocazione in RAM. La seconda e la terza hanno
@@ -342,7 +379,7 @@ contesa riconosciuta, senza trattenere i due blocchi. Poi ripete
 l’acquisizione e i controlli prima della misura. Il confronto non usa
 le letture parziali. Nessun cambiamento del firmware per queste prove.
 
-Per riprodurre le otto letture NFS vedi il
+Per riprodurre le dodici letture NFS vedi il
 [metodo](evidence/raid1-read-phy/nfs-v1/METHOD.txt),
 la [tabella per lettura](evidence/raid1-read-phy/nfs-v1/doses.tsv),
 i dati [singoli](evidence/raid1-read-phy/nfs-v1/single.json)

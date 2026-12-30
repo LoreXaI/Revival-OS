@@ -6,8 +6,8 @@ RX128/TX512 e moderazione invariati. Il solo parametro modificabile è
 read_ahead_kb di md0, con verifica del valore e ripristino a 128 KiB.
 Nessuna variazione dei metadati RAID. File sintetici autorizzati.
 
-Per entrambi i profili due controlli a 128 KiB. Solo per il primo anche
-un confronto separato 128,512,512,128. Ogni lettura principale usa 264 MiB a partire da 1 GiB
+Ogni profilo ha un controllo a 128 KiB ripetuto e un confronto separato
+128,512,512,128. Ogni lettura principale usa 264 MiB a partire da 1 GiB
 nel file di 5 GiB. Il secondo profilo aggiunge un altro inode da 1 MiB e
 una lettura della directory a progressi prefissati del flusso principale.
 Ogni apertura privata passa per controllo di cache fredda, identità del
@@ -42,7 +42,7 @@ copie in memoria per provare le esclusioni. Per ogni confronto stampa
 differenza MD512 meno MD128, margine e superamento in valore assoluto.
 
 single.json comprende i sei trasferimenti del primo profilo. tandem.json
-conserva anche i due accessi concorrenti nei soli controlli a 128 KiB. Il riferimento A/A e le quattro
+conserva anche i due accessi concorrenti. Il riferimento A/A e le quattro
 letture in confronto usano finestre distinte. Ogni JSON è autonomo.
 
 Da questa directory con Python 3.11 o successivo
@@ -53,5 +53,5 @@ Da questa directory con Python 3.11 o successivo
 
 Origini private in raid1-read-phy/b. A controlla e riduce i verbali con
 nfsbridge-rs.py, reduce-turn-pair.py e reduce-turn-pair-final.py. Il
-programma prepare-public-rs.py (prepare-aa-only.py per i soli controlli) seleziona i campi per questo estratto.
+programma prepare-public-rs.py seleziona i campi per questo estratto.
 Conservare insieme ai registri delle esclusioni e di ripristino.

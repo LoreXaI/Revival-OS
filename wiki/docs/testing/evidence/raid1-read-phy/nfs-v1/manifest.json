@@ -23,6 +23,14 @@
       "release": "dffa398c12c6a7f1612e04311a47d274a904478671d9a2133ba6fd212cb06518",
       "retired-post.json": "6a90a6ccf9b8e2e5bea2352cf33654cd202597e439ded28162e997f7b5609517",
       "waits": 0
+    },
+    "tandem-final512-01": {
+      "closure.json": "00dce8d65684ca702fd541dce821c7ee72efdd9927d77cbf35147a6f008d4fa0",
+      "events": "a622d009194f0d5194b7c93ed3721465d3268ececb71366b28c252e016643925",
+      "hooks.log": "745d13c2cd0c2a7c7df79b021ed1cebbeca394d1a5628be742dbaafe0ce66fd2",
+      "release": "a59512df7b0034ff063846406cd712cbbc728ea80a7d04395343dd6cc0a8bfb3",
+      "retired-post.json": "bbddf3c958a1d8c394f5276040a0f9a228680dbe43b7fdf34c5610c76340522a",
+      "waits": 0
     }
   },
   "campaign": "RAID1-READ-01/02 · DIAG v2 · NFSv3 TCP N256",
@@ -63,17 +71,29 @@
     "primary": {
       "create-closure.json": "950a72646af049010b3b6f83061322706843a3febc11b9938cac181131f3a9ac",
       "create-late-closure.json": "949c9be8546fec2f98d285c2609e7d4a6866394e034d06111807d33a5862f051",
-      "fixture.json": "d261f9d1ce8b546daccd28aee9e4128a30d6d78e602f731936f56162448b1312"
+      "fixture.json": "d261f9d1ce8b546daccd28aee9e4128a30d6d78e602f731936f56162448b1312",
+      "retire-closure.json": "a6e7973248dc6dd3401d88335395853a4fd7639906d6870023597ee29de3c596",
+      "retire-gate.json": "a4ff7f9c806eaedd2494da869020b6f5c63bc44bb42bb02bef44ed4a7022ed3b",
+      "retire-object-post.json": "8c0e26ef4560541aa86fb7ed04536468dcdc9694073f51ce31d0e290e0e1d7ba",
+      "retire-ram-post.json": "3392d2ab063af5cfb7402f8f1a765d560efe74f7d3baab8e8b48070f09832135",
+      "retire-template.json": "0b8c2b380cff66243e07041cf1354a139e1f37a1395319e6eaa54ea7df94ef84",
+      "retire.json": "bc22e04b06972253daa618a4e004ef179d191891d07d8c75e0dc9d06fd973e7d"
     },
     "secondary": {
       "create-closure.json": "86383988a9752263d1bee66f76cc789b2a42e207fd87aff3fca429ab9ed014a7",
-      "fixture.json": "f44bb7241b4507fc9bdaaeb985f2db6ff10f62c8b0ffac9821b35629e3b4e82f"
+      "fixture.json": "f44bb7241b4507fc9bdaaeb985f2db6ff10f62c8b0ffac9821b35629e3b4e82f",
+      "retire-closure.json": "a6e7973248dc6dd3401d88335395853a4fd7639906d6870023597ee29de3c596",
+      "retire-gate.json": "90ad042ffeda41fbaa7302cc679c1141f5f33aaa0e01fa290bde1eec13aa5b08",
+      "retire-object-post.json": "5b8a0246c1328c29447cfbee508221585d36bd7b9c2babd508f6ddef66ad9b36",
+      "retire-ram-post.json": "88f70ec3410776bfd20fb35ef5c2f9bc6da51510fc8b864840684e0a9d7fdbcc",
+      "retire-template.json": "e2bbfb5e6bba995ea39ed9054f92f571b1f7bac3609ac3ca351e9d1f42141fe5",
+      "retire.json": "a6646ed4f7017f3226b16fc7a10b3262974b152752ebd36889c8f0f228643198"
     }
   },
   "method": {
     "check-pair-final.py": "0c69c7ca9b3909fab1ab685d332bbcc6419083bd43af3dc6ab2e477a5c551718",
     "check-pair.py": "cb655f7093bb881a5f40f1f622f507220fb036651fbef58c5751861aa11f9989",
-    "manifest-interim.py": "9f1872fc6749661db4243d7d0e1421f02cc27d6e27832045a418d5c881a841a8",
+    "manifest-complete.py": "fbde59e3ef97e0ec10d209d7ad6cb56303d0c007a7b51c15fb55fd621511d9be",
     "named-nfs-pair-final.py": "10e6802294f41542987ba1f39cb066e3118f56608aa088680620161f45ae7397",
     "named-nfs-pair.py": "0c3f7b8273d31de39db74e73a127c6e17f5d860a6561aed050c9592411c08494",
     "nfs-client-rs.py": "fa281b17489adf1152dedaad301c22c7d9de2dbfea42f434030df37173b575f7",
@@ -84,5 +104,6 @@
     "reduce-turn-pair-final.py": "989a9cabfdc372b83e6cbafeb701a4e689cb61868f69b2a053e6ee528e049a64",
     "reduce-turn-pair.py": "3c70999be9b7a0e173554af3d72d4c4d7f46a92eb3c5d85c4875de0b34d25d85",
     "verify-arm.py": "3aa7d8fd0b4fb490154d9192a24e0ec940f17eeff708026cde53f1105bb97901"
-  }
+  },
+  "tandem_final_source": "f1eec6b758b80f5f6c73a7e7eefeb4f3cbb611a4"
 }

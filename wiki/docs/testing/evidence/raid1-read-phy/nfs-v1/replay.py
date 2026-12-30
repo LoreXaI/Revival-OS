@@ -99,21 +99,13 @@ def dose(row, cap, tandem):
 
 
 def replay(o):
-    partial = o['profile'] == 'tandem'
-    require(o['profile'] in ['single','tandem'], 'profile')
-    if partial:
-        require(o['origin']['baseline_only'] and o['origin']['final512'] is None, 'incomplete')
-    else:
-        require(o['origin']['custody_distinct'], 'profile')
-    order = (128,128) if partial else (128,128,128,512,512,128)
-    require(len({r['source'] for r in o['rows']}) == len(order), 'duplicates')
+    require(o['profile'] in ['single', 'tandem'] and o['origin']['custody_distinct'], 'profile')
+    require(len({r['source'] for r in o['rows']}) == 6, 'duplicates')
     ds = [dose(x, cap, o['profile'] == 'tandem') for x, cap in
-          zip(o['rows'], order, strict=True)]
+          zip(o['rows'], (128, 128, 128, 512, 512, 128), strict=True)]
     a, b = ds[:2]
     floor = {k: max(a[1][k], b[1][k], abs(a[0][k] - b[0][k])) for k in a[1]}
     require(floor == o['thresholds'], 'A/A')
-    if partial:
-        return ds, []
     pairs = []
     for i, j in [(2, 3), (5, 4)]:
         ref, variant = ds[i], ds[j]
@@ -132,14 +124,6 @@ def check_negatives(o):
         r = t['rows']
         yield r[0], 'cold_pages', 1
         yield r[1], 'source', r[0]['source']
-        if t['profile'] == 'tandem':
-            yield r[0], 'verified_B', 0
-            yield r[1], 'md_KiB', 512
-            yield r[0]['second'], 'overlap_ns', 0
-            yield r[1]['listing'], 'trigger_mib', 16
-            yield t['thresholds'], 'second_ms', -1
-            yield r[1]['nfs']['rpc']['READ'], 'operations', 0
-            return
         yield r[2], 'verified_B', 0
         yield r[3], 'md_KiB', 128
         yield r[4]['nfs']['rpc']['READ'], 'operations', 0
@@ -147,6 +131,9 @@ def check_negatives(o):
         yield r[1]['frames'][0], 'filecache', r[1]['frames'][1]['filecache']
         yield r[0]['drain']['rd1'], 8, 1
         yield t['thresholds'], 'MiB_s', -1
+        if t['profile'] == 'tandem':
+            yield r[2]['second'], 'overlap_ns', 0
+            yield r[4]['listing'], 'trigger_mib', 16
     for i in range(len(list(changes(o)))):
         t = deepcopy(o)
         obj, k, v = list(changes(t))[i]
@@ -169,6 +156,6 @@ if __name__ == '__main__':
         print(profile)
         for values, _, facts in ds:
             print(round(values['MiB_s'], 3), facts)
-        for k in pairs[0] if pairs else []:
+        for k in pairs[0]:
             print(k, [(round(d[k][0], 5), round(d[k][1], 5), d[k][2]) for d in pairs])
         check_negatives(evidence)

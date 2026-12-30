@@ -6,7 +6,9 @@ La [qualifica RAID1-READ](testing/raid1-read-phy.md) conferma
 l’anticipo di 128 KiB su md0. I valori superiori aumentano le letture
 inutilizzate alla chiusura del file. Con un lettore NFS e MD512
 si riducono le richieste ai dischi ma aumentano il tempo del primo
-MiB e il p99 nei due ordini. Il parametro del firmware resta invariato.
+MiB e il p99 nei due ordini. Con due lettori MD512 risparmia circa
+il 75% degli interrupt SATA, mentre la banda cambia segno fra gli ordini.
+Il parametro del firmware resta invariato.
 
 [Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...db7732f14d93c5af056107148564c28b5e3ce757) · [Inventario dei file modificati](testing/evidence/opt-02-phy/v6/changes.tsv) · [Verifiche e limiti](testing/index.md)
 
