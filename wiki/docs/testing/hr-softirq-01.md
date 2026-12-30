@@ -591,3 +591,30 @@ python3 -B "$e/arm926-replay.py.txt"
 Per l'audit completo servono gli originali privati di HR-SOFTIRQ-01
 nelle directory a/run1, a/regress, a/cost, a/package, a/kit2 e b.
 Le otto esposizioni GE1 precedenti rimangono nel dossier ASYM-01-PHY.
+
+## Rientro da DIAG v2 a H3
+
+Il 30 dicembre 2026 il TS-419P+ ha riavviato H3 con la p1 N256
+`809b8018`. La qualifica della futura p1 con OPT-03, protezioni BBL
+e messaggi LCD resta separata.
+
+Con USB e dischi estratti a freddo, due letture della NOR da 16 MiB dopo
+la programmazione hanno coinciso con l'immagine H3 prevista. Sono rimasti
+invariati il bootloader, il suo ambiente e le regioni protette. Dopo il
+ritiro del servizio TFTP temporaneo il soccorso ha avviato H3 senza supporti.
+Al successivo avvio con i supporti originali sono stati verificati p1,
+vincolo di p2, GPT, kernel, moduli MD e DTB.
+
+Al primo controllo mancava Media, attivo prima dello spegnimento ma con
+avvio manuale. Un solo avvio del servizio ha ripristinato lo stato precedente
+a configurazione invariata. Il controllo completo sullo stesso avvio ha
+confermato GE0 a 1 Gbit/s, GE1 scollegata, RX128/TX512, NFS a 256 KiB e
+RAID1 pulito con entrambi i membri sincronizzati e anticipo di 128 KiB.
+Le misure di prestazione restano quelle delle campagne dedicate.
+
+L'[estratto](evidence/hr-softirq-01/h3-return-v1/return.json) riporta i due
+controlli, con uptime in secondi, e le impronte delle ricevute private.
+Verificare le [impronte](evidence/hr-softirq-01/h3-return-v1/SHA256SUMS.txt)
+con `sha256sum -c SHA256SUMS.txt` nella directory dell'allegato.
+La verifica indipendente dei byte NOR richiede l'archivio privato
+DIAG-V3/B, serie nor-v2-to-h3, e il modello di ritorno H3.
