@@ -1,3 +1,4 @@
+from pauses import analyse,tx_trace,rx_trace
 """Read existing GE1 sender records only, without control traffic."""
 from pathlib import Path
 import json
@@ -13,6 +14,7 @@ def cadence(row,i):
     require((row['position'],row['profile'],row['planned_ring'])==(i,profile,RINGS[i//2]),'position')
     require(row['status']=='ok' and row['mib']==256 and row['block_bytes']==65536,'dose')
     stats=peer(row)
+    stats["pauses"]=analyse(**tx_trace(row),burst=profile=="burst")
     starts=row.get('batch_start_ns',[])
     stats.update(index=i,profile=profile,planned_ring=RINGS[i//2])
     if profile=='burst':
@@ -25,6 +27,12 @@ def cadence(row,i):
         stats.update(batch_ms={str(q):intervals[(511*q-1)//100]/1e6 for q in (50,95,99,100)})
     else:
         require(not starts,'free')
+    return stats
+
+def paired(tx,rx,i):
+    stats=cadence(tx,i)
+    require(rx["mode"]=="full" and rx["verified"] is True,"integrity")
+    stats["receiver_pauses"]=analyse(**rx_trace(rx),mss=stats["pauses"]["mss"],burst=i%2==1)
     return stats
 
 def extract(folder):

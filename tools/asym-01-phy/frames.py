@@ -59,10 +59,10 @@ def peer(tx):
         stats['tcp']={k:values[k] for k in ('total_retrans','bytes_retrans','bytes_sent','bytes_acked','data_segs_out') if k in values}
     return stats
 
-def all_rows(folder):
+def all_rows(folder,tail=None):
     result=[]
     for i,mode in enumerate(RAM+NET,1):
-        prefix=folder/f'{i:02}-{mode}'
+        prefix=(tail if tail and i>=11 else folder)/f'{i:02}-{mode}'
         get=lambda kind:prefix.with_suffix('.'+kind+'.json')
         if not get('rx').exists(): break
         r=parse(json.loads(get('rx').read_bytes()),mode)

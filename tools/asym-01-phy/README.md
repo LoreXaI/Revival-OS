@@ -96,3 +96,25 @@ quelle previste. Per affermare la configurazione reale serve il riscontro
 indipendente di GE1 dal NAS. Escludere il primo blocco dal ritmo a regime,
 perché attende il consenso trasmesso dal canale di controllo. I pacchetti
 UDP di controllo compaiono anche nelle statistiche globali delle interfacce.
+
+## Come localizzare le pause senza altre acquisizioni
+
+Per GE0 usare i due depositi in ordine, il lotto interrotto e il recupero dei soli
+indici 11 e 12. Il primo comando controlla anche il punto di arresto e i rientri.
+Le serie relative non comprendono indirizzi, dati del payload o orologi assoluti.
+
+```sh
+python3 -B public.py "$LOTTO" "$CODA" > samples.json
+python3 -B report.py samples.json > summary.json
+python3 -B export_gaps.py "$LOTTO" "$CODA" > traces.json
+python3 -B pauses.py traces.json > pauses.json
+python3 -B -m unittest discover
+```
+
+Per ogni serie il blocco 1 resta fuori dalle soglie. Il tempo di completamento
+del blocco 1 si ricava sottraendo gli intervalli dal totale. Il primo ritorno
+di recv può essere parziale. Per GE1 usare anche `ring.paired(tx, rx, i)` sui
+due record di ogni dose verificata. Distinguere le 511 frontiere fra raffiche
+dagli altri 3584 intervalli. A domanda intermittente il periodo imposto di
+10 ms impedisce di attribuire la stessa periodicità al ricevitore.
+I valori di fase e gli intervalli di accodamento restano su orologi distinti.

@@ -1,10 +1,11 @@
 """Little-endian tcp_info snapshots. Truncated tails are unavailable."""
 COUNTERS=dict(total_retrans=(100,4),bytes_acked=(120,8),bytes_received=(128,8),
-              data_segs_in=(152,4),data_segs_out=(156,4),rwnd_limited_us=(176,8),
+              data_segs_in=(152,4),data_segs_out=(156,4),busy_time_us=(168,8),
+              rwnd_limited_us=(176,8),sndbuf_limited_us=(184,8),
               bytes_sent=(200,8),bytes_retrans=(208,8),dsack_dups=(216,4),
               reord_seen=(220,4),rcv_ooopack=(224,4),total_rto=(240,2),
               total_rto_recoveries=(242,2),total_rto_time_ms=(244,4))
-GAUGES=dict(rto_us=(8,4),unacked=(24,4),rtt_us=(68,4),notsent_bytes=(144,4),
+GAUGES=dict(snd_mss=(16,4),rto_us=(8,4),unacked=(24,4),rtt_us=(68,4),notsent_bytes=(144,4),
             snd_wnd=(228,4),rcv_wnd=(232,4))
 
 def fields(snapshot):
