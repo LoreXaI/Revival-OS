@@ -40,3 +40,15 @@ nice -n 19 "$PY" -B guest.py seq:d16:wide:seq s16:d16:mini:streambig s64:dp64:mi
 ## Limiti del prototipo kernel
 
 La patch P64 opera sulla pipe privata vuota del task, per file regolari buffered destinati a NFSD o al socket. Riusa la contabilità e i veti di pipe_set_size, ripristina max_usage al ritorno e mantiene anello e addebito fino alla fine del task. I 48 slot aggiunti rappresentano 192 KiB di capacità contabilizzata, senza preallocazione di 48 pagine dati. In caso di errore continua con il limite nativo. Una nuova chiamata può ritentare la crescita. L'anello più grande aumenta anche il lavoro della scansione su errore o invio corto. Non usare DIAG in produzione. Per il rientro usare il kernel originale e omettere entrambi i delta. Restano da qualificare pressione prolungata, equivalenza degli altri consumatori e costo sul silicio.
+
+## Readahead con N256 invariato
+
+Per completare il lotto aggiungere i quattro boot sotto riportati prima dell'estrazione. Usare il guest sacrificabile isolato. Nessuna scrittura su sysfs dell'host. I tempi delle console includono l'attesa del processo emulato e possono variare con l'host.
+
+~~~sh
+nice -n 19 "$PY" -B guest.py raAC:native:ac:rabig raDB:p64:ca:rabig raBD:p64:ac:rabig raCA:native:ca:rabig
+~~~
+
+Confronto a due fattori. A e C usano la pipe originale, B e D la P64, tutte senza DIAG. A e B usano i 128 KiB originali del dispositivo md0, C e D 256 KiB. Ogni blocco di prove ricrea NFSD e il mount, verifica il valore di md0 prima di ciascun carico, rilascia la cache fra i carichi ed esegue nell'ordine una lettura da 8 MiB, 264 MiB e due letture concorrenti di file diversi da 8 MiB. Il primo processo legge passi da 1 MiB e il secondo da 64 KiB. Le partenze sono ravvicinate, senza barriera. Il server e il client girano sullo stesso ARM926. Fra A e C, oppure B e D, cambia anche la posizione nella sequenza. L'ordine inverso controlla questo effetto. Per ciascun boot si ripristinano entrambi i limiti prima dei controlli MD finali.
+
+I contatori sym66 e sym67 vengono dai due interrupt sym53c8xx virtuali ai bordi del carico singolo, compresi avvio del processo, caricamento della sorgente di confronto e verifica finale. La scheda aggiunta dal launcher storico serve membri e supporto della fixture. La somma dei contatori membri nei limiti cronometrati misura separatamente le operazioni completate dai dischi sintetici. Nessuna corrispondenza uno a uno presunta fra IRQ, richieste e notifiche fisiche. Le 33 durate dello stream comprendono il confronto byte per byte dopo ciascun gruppo da 8 MiB. Anche per questo il confronto appropriato è tra i quattro bracci dello stesso carico.

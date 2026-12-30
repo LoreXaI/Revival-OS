@@ -8,7 +8,7 @@ import re
 
 E = Path(__file__).resolve().parents[3] / 'wiki/docs/testing/evidence/opt02/v1'
 RUNS = ('up down duo write wide2 rev ctrl16 ctrl64 t1 t2 t3 t4 seq '
-        's16 s64 ctrl32 ctrl128 veto64').split()
+        's16 s64 ctrl32 ctrl128 veto64 raAC raDB raBD raCA').split()
 M = 2**20
 
 
@@ -37,9 +37,12 @@ def extract(directory):
                 line = 'mount ' + ' '.join(re.search(r'rsize=(\d+),wsize=(\d+)', line).groups())
             elif re.match(r'^\s+(FSINFO|COMMIT|WRITE|READ): ', line):
                 line = line.lstrip()
+            elif name.startswith('ra') and 'sym53c8xx' in line:
+                irq, count, *_ = line.split()
+                line = 'IRQ '+irq.rstrip(':')+' '+count
             elif line == 'GUARD-OK':
                 pass
-            elif not re.match(r'^(LIMIT|EXPLICIT|START|LIVE|STOPPED|RESTORED|DOSE|HTTP|LIGHT|CPU|RPC|MD|B|C|MEM|IO|GAPS|class|nfs|sendfile|WRITE-OK|proc3) ', line):
+            elif not re.match(r'^(RA|RA-INITIAL|RA-RESTORED|LIMIT|EXPLICIT|START|LIVE|STOPPED|RESTORED|DOSE|HTTP|LIGHT|CPU|RPC|MD|B|C|MEM|IO|GAPS|class|nfs|sendfile|WRITE-OK|proc3) ', line):
                 continue
             need(re.fullmatch(r'[0-9A-Za-z_ :\t-]+', line), 'unexpected field')
             data.append(line.split())
@@ -55,11 +58,14 @@ def reduce_run(name, data):
     records = data['records']
     result = []
     variant, counts, header = None, {}, None
+    window = None
     block = None
     restored = False
     writes = []
     for i, (key, *row) in enumerate(records):
-        if key == 'class':
+        if key == 'RA':
+            window = int(row[0])
+        elif key == 'class':
             header = row
         elif key in ('nfs', 'sendfile'):
             counts[key] = row
@@ -130,10 +136,25 @@ def reduce_run(name, data):
                            mem_available_KiB=[int(a[1]) for a in values['MEM']])
                 if not mode.startswith('peer'):
                     need(calls*block >= payload and payload == amount, f'{name} {mode} N{size} bytes {payload}')
+            if window:
+                k = ('BD' if 'B' in name else 'AC')[(128,256).index(window)]
+                need(block == 262144, 'N256')
+                res.update(arm=k, ra_KiB=window, slots=64 if 'B' in name else 16)
+                if not mode.startswith('peer'):
+                    for irq in ('66','67'):
+                        ticks0 = next(z[2] for z in reversed(records[:i]) if z[:2]==['IRQ',irq])
+                        ticks1 = next(z[2] for z in records[i:] if z[:2]==['IRQ',irq])
+                        res['sym'+irq] = int(ticks1)-int(ticks0)
+                    res['member_reads'] = sum(dev[0] for dev in res['devices'])
+                    res['member_sectors'] = sum(dev[2] for dev in res['devices'])
             result.append(res)
     need(restored and result, name)
     if name == 'write':
         need(len(writes) == 2, 'rw')
+    if name.startswith('ra'):
+        need(['RA-INITIAL','128'] in records and ['RA-RESTORED','128'] in records, 'RA rollback')
+        need([r['arm'] for r in result] == list(name[2]*4+name[3]*4), 'order')
+        need([r['mode'] for r in result] == ['cold','stream','peer1','peer2']*2, 'profiles')
     guards = []
     if name == 'veto64':
         for i, record in enumerate(records):
@@ -180,6 +201,13 @@ def main():
         need([d['msg_more'] for d in http] == [127,96], 'MSG_MORE')
         n = next(d for d in doses if d.get('config_KiB')==256 and d['mode']=='cold')
         need(n['READ']==32 and n['diag']['reads']==max(32,2048//slots), 'N256')
+    for name in ('raAC','raDB','raBD','raCA'):
+        kernel = 't2' if 'B' in name else 't1'
+        need(data['runs'][name]['boot'] == data['runs'][kernel]['boot'], 'kernel pair')
+        for d in report[name]['doses']:
+            if d['mode'] == 'stream':
+                need(d['MiB']==264 and d['md_sectors']==d['member_sectors']
+                     and d['sym67']>0 and d['n']==33, 'stream accounting')
     source = json.loads((Path(__file__).parent/'tx/ctrl64.json').read_text())
     need(source['console_sha256']==data['runs']['ctrl64']['pins']['console'], 'pin')
     need(report['ctrl64']['doses'][-1]['diag']=={
