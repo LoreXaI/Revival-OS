@@ -209,7 +209,7 @@ expected_mount() {
 resume_services() {
     /usr/sbin/revival-storage-health-c bbl "$md/md" >/dev/null ||
         fail 'Integrità dei membri non confermata. Ripresa dei servizi sospesa.'
-    local services service launcher failed='' active
+    local services service launcher failed='' active moved_media=no media_root
     if exists "$hold"; then
         ! exists "$resume" && mv -- "$hold" "$resume" && sync || fail 'Ripristino dei servizi non registrabile.'
     fi
@@ -219,13 +219,45 @@ resume_services() {
         [ "$service" != rw ] || continue
         if printf '%s\n' "$active" | grep -Fxq "$service"; then continue; fi
         service_launcher "$service" || fail 'Servizio del volume non riconosciuto.'
-        if [ "$service" = media ] && [ "$("$launcher" volume-root)" != "$data" ]; then continue; fi
+        if [ "$service" = media ]; then
+            media_root=$("$launcher" volume-root) || fail 'Configurazione Revival Media non verificabile.'
+            if [ "$media_root" != "$data" ]; then
+                [ "${verify_bbl:-}" != yes ] && [ "${#media_root}" = 57 ] &&
+                    ext_uuid "${media_root#/srv/revival/volumes/}" ||
+                    fail 'Volume di Revival Media non confermato.'
+                moved_media=yes
+                continue
+            fi
+        fi
         if ! "$launcher" start; then failed="$failed $service"; fi
     done
     if [ -x /etc/init.d/S46revival-storage-maintenance ] && ! /etc/init.d/S46revival-storage-maintenance start; then
         failed="$failed manutenzione"
     fi
     [ -z "$failed" ] || fail "Volume montato. Servizi da riavviare:$failed."
+    # A cold recovery may return via ordinary mount or recover. A zero
+    # launcher exit alone never proves that the requested mode is active.
+    active=$(snapshot_services) && expected_mount "$resume" ||
+        fail 'Ripristino dei servizi o della modalità di accesso non confermato.'
+    if [ "${verify_bbl:-}" = yes ]; then
+        [ "$active" = "$services" ] || fail 'Ripristino dei servizi non confermato.'
+    else
+        # Ordinary recovery allows additional services and a moved media root.
+        for service in $services; do
+            if [ "$service" = media ] && [ "$moved_media" = yes ]; then continue; fi
+            printf '%s\n' "$active" | grep -Fxq "$service" ||
+                fail "Volume montato. Servizio non ripristinato: $service."
+        done
+    fi
+    for service in $services; do
+        case "$service" in
+            nfs-ro|nfs-rw)
+                service_launcher "$service" && "$launcher" status >/dev/null ||
+                    fail 'Esportazione NFS non confermata.' ;;
+        esac
+    done
+    /usr/sbin/revival-storage-health-c bbl "$md/md" >/dev/null ||
+        fail 'Integrità dei membri non confermata dopo la ripresa dei servizi.'
     rm -- "$resume" && sync || fail 'Impossibile completare il ripristino dei servizi.'
 }
 
@@ -298,6 +330,8 @@ adopt_volume() {
 [ "$(id -u)" = 0 ] && /usr/sbin/revival-state require >/dev/null || fail 'Partizione di stato non verificabile.'
 case "$#:${1:-}" in
     1:unmount|3:unmount) shift; policy "$@"; unmount_volume ;;
+    3:bbl-recover) shift; policy "$@"; verify_bbl=yes; recover_volume ;;
+    3:bbl-mount) shift; policy "$@"; verify_bbl=yes; mount_volume ;;
     1:mount|3:mount) shift; policy "$@"; mount_volume ;;
     1:recover|3:recover) shift; policy "$@"; recover_volume ;;
     5:adopt|7:adopt) policy "$2" "$3"; shift 3; adopt_volume "$@" ;;

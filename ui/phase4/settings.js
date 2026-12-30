@@ -1930,7 +1930,7 @@ async function configurationRequest(domain, action, body) {
   let renderedRecoveries;
   let renderedArrays;
 
-  const actionName = mode => recoveryActions.get(mode)?.[0] ??
+  const actionName = mode => mode === "enable-bbl" ? "Abilitazione del registro settori difettosi RAID1" : recoveryActions.get(mode)?.[0] ??
     modeLabels.get(mode)?.[0] ?? volumeProfiles.get(mode)?.[0] ?? mountLabels.get(mode) ??
       volumeActions.get(mode) ?? "Preparazione disco";
   const protectedReason = reason => protectionLabels.get(reason) ?? "Requisiti di preparazione da verificare";
@@ -2415,17 +2415,29 @@ async function configurationRequest(domain, action, body) {
     };
     label.replaceChildren();
     if (!job) return;
+    if (job.mode === "enable-bbl") Object.assign(names, window.revivalDashboard.bblPhases);
     const heading = (job.phase === "prepared" && recoveryActions.get(job.mode)?.[2]) || names[job.phase];
     label.append(element("h2", heading ?? "Stato da verificare"),
       element("p", `${actionName(job.mode)}${job.message ? " · " + job.message : ""}`));
-    if (job.phase === "prepared" && job.mode === "raid1-pair")
+    const reviewBBL = job.phase === "prepared" && Object.hasOwn(job, "bbl") && job.bbl !== "ready";
+    if (reviewBBL) {
+      const note = element("p", "Registro settori difettosi RAID1 · " + window.revivalDashboard.bblLabel(job.bbl), "settings-notice");
+      if (["create-primary-raid1", "recreate-managed"].includes(job.mode)) {
+        const link = element("a", "Apri SMART");
+        link.href = "#storage/disks";
+        note.append(" · ", link);
+      }
+      label.append(note);
+    }
+    if (!reviewBBL && job.phase === "prepared" && job.mode === "raid1-pair")
       label.append(element("p", "Il nuovo RAID1 è pronto per l’adozione. L’adozione verifica UUID, dischi e permessi prima di usare il volume.", "field-hint"));
-    if (job.phase === "prepared" && job.mode === firstVolumeMode)
+    if (!reviewBBL && job.phase === "prepared" && job.mode === firstVolumeMode)
       label.append(element("p", "Seleziona Monta volume per verificare e attivare la scrittura. Configura gli utenti e le condivisioni dopo il montaggio.", "field-hint"));
     if (job.phase === "partial") {
       if (Object.hasOwn(names,job.failed_stage))
         label.append(element("p","Interruzione durante la fase “" + names[job.failed_stage] + "”."));
-      const advice = job.mode === "unmount-managed" ? "Chiudi eventuali file e sessioni sul volume, poi rileggi l’inventario." :
+      const advice = job.mode === "enable-bbl" ? "Controlla RAID e servizi. Se disponibile, conserva il backup dei metadati da SMART e chiedi assistenza." :
+        job.mode === "unmount-managed" ? "Chiudi eventuali file e sessioni sul volume, poi rileggi l’inventario." :
         job.mode === "mount-managed" ? "Controlla lo stato del volume e dei servizi. Il log riporta l’errore." :
         recoveryActions.has(job.mode) ? "Rileggi l’inventario e verifica lo stato del RAID prima di riprovare." :
         "Ispeziona le firme dei dischi coinvolti prima di preparare un altro piano.";

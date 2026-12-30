@@ -172,6 +172,49 @@
               <p id="storage-protection-mode" class="field-hint"></p>
               <div id="storage-protection-details"></div>
             </details>
+            <template id="smart-bbl-template">
+            <section id="smart-bbl" aria-labelledby="bbl-heading" hidden>
+              <div class="bbl-row">
+                <div>
+                  <div class="bbl-title">
+                    <h3 id="bbl-heading">Registro settori difettosi RAID1 (BBL)</h3>
+                    <button id="bbl-help-open" type="button" class="smart-help" aria-label="Come funziona il registro BBL" aria-haspopup="dialog" aria-controls="bbl-help">?</button>
+                  </div>
+                  <p id="bbl-state" class="field-hint">Da verificare</p>
+                </div>
+                <div class="bbl-actions">
+                  <button id="bbl-refresh" type="button" class="button">Aggiorna stato</button>
+                  <button id="bbl-export" type="button" class="button" hidden>Scarica ultimo backup metadati</button>
+                  <button id="bbl-plan" type="button" class="button">Verifica compatibilità</button>
+                </div>
+              </div>
+              <p id="bbl-feedback" role="status" class="field-hint"></p>
+              <dialog id="bbl-help" class="storage-help-dialog" aria-labelledby="bbl-help-title">
+                <h3 id="bbl-help-title">Registro settori difettosi (BBL)</h3>
+                <p>Il RAID1 usa la Bad Block List per ricordare quali settori di una copia hanno dato problemi. SMART valuta separatamente la salute di ciascun disco.</p>
+                <p>Un RAID precedente può essere privo del registro anche con due dischi sani. Abilitarlo non ripara i dati e non sostituisce un backup.</p>
+                <p>«Aggiorna stato» legge l’inventario. «Verifica compatibilità» controlla i metadati e può risvegliare i dischi. Ogni modifica richiede conferma.</p>
+                <p>Il backup dei metadati serve per l’assistenza. Conservalo in un luogo sicuro, separato dalla copia dei tuoi file.</p>
+                <form method="dialog"><button class="button" autofocus>Chiudi</button></form>
+              </dialog>
+              <dialog id="bbl-confirm" class="storage-help-dialog" aria-labelledby="bbl-confirm-title">
+                <h3 id="bbl-confirm-title">Abilitare il registro BBL?</h3>
+                <p id="bbl-target" class="field-hint"></p>
+                <p>Il NAS aggiornerà i metadati delle due copie del RAID1. I servizi di archiviazione saranno temporaneamente interrotti. Non serve riavviare.</p>
+                <p>Chiudi i file aperti e assicurati che l’alimentazione sia stabile. Non spegnere il NAS e non rimuovere i dischi durante l’operazione.</p>
+                <form id="bbl-form">
+                  <label><input id="bbl-backup" type="checkbox" required> Ho verificato una copia recente dei miei dati su un altro supporto.</label>
+                  <label><span id="bbl-code-label"></span>
+                    <input id="bbl-code" type="text" required maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="off">
+                  </label>
+                  <div class="bbl-actions">
+                    <button id="bbl-cancel" class="button" type="button" autofocus>Annulla</button>
+                    <button id="bbl-commit" class="button primary" type="submit" disabled>Abilita registro</button>
+                  </div>
+                </form>
+              </dialog>
+            </section>
+            </template>
             <div class="view-toolbar">
               <h2 id="storage-smart-heading" tabindex="-1">Dischi rilevati</h2>
               <div class="smart-tools">
