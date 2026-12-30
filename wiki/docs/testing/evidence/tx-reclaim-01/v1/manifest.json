@@ -1,0 +1,28 @@
+{
+  "topic": "tx-reclaim-01",
+  "version": "v1",
+  "code": "e42770a7f6406d5edfa167af6b8997c35c2ab728",
+  "sources": [
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "candidate/1.91 9a8e73e16184e16a1b5879b95654eea0cff85bab and 32ac9874ee041d58bc73e54ec7714f5bf17f6b01",
+    "simulator e0ba53ce487a574b799afbabcc3443068ab82e2b",
+    "H3/96, six driver objects and synthetic fixtures, no physical intervention. Source digests in observed, tlp and bidi."
+  ],
+  "reproduce": [
+    "tools/kirkwood-sim/txreclaim01/README.md",
+    "Python 3.11+, private build inputs required only for rebuild"
+  ],
+  "attachments": {
+    "arm.json": "5bf29b6135eb4477e0645660be7b054e5883d96e5f7b178ec2cc1276eff24dd3",
+    "bidi.json": "953aab63c6ef4d1ba259b8184f574d694f84eb3b08dabb6aea63225ccc45fb44",
+    "credit.json": "675ed0380c2e5fb5796ae6416a5a56bbfabbb8647ded801500dca8b383b4b10e",
+    "fixture.json": "0fbd2c2c209d0832168045d453b5477ff0cccfeccce7894fb551cd7beecff45b",
+    "listing.json": "48548167109aeacbb8522d868948f551dba075565db8d3c4f5cfc2a56363e35f",
+    "model.json": "2af6cb760405c0549b769775a480d9083fd6605b595d42f22ca16d618e4ce536",
+    "observed.json": "d1e211c1d18d74bfab6bca1bffe2ae5e30e80b528f0c14e74ebc0a2e1c3ae6db",
+    "probe.json": "cc661689008e863b71f37ba3293ce328ea7e360b733412f5d9eca6014138dd37",
+    "race.json": "2decdd1a1d1f5c0ac9bc5414ea4ddee3f5fa1683b88bed08a88792d4c6f6ed33",
+    "tlp.json": "91dad7d4e0f5e44666f96d4b62b0f6aa6165df475213bc4e50c72f8abcd6cb28",
+    "work.json": "2969bdae38128a957c343a38053d6c492af0e8c5cb833300510e659cc5fb4dc8"
+  }
+}

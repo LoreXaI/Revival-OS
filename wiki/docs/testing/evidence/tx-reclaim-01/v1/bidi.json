@@ -1,0 +1,148 @@
+{
+  "fit_allowed": false,
+  "inputs": {
+    "bi": {
+      "bracket_ns": [
+        7984708035,
+        7988777275
+      ],
+      "flows": [
+        {
+          "bytes_retrans": 0,
+          "data_received": 11776,
+          "data_sent": 11776,
+          "direction": "tx",
+          "dsack": 0,
+          "max_lag_ns": 22985185,
+          "nas_cpu_ns": 73322610,
+          "retrans": 0,
+          "reverse_data": 0,
+          "reverse_segments": 1153,
+          "rto": 0,
+          "rx_body_MiB_s": 1.9995001602138787,
+          "sender_drain_ns": 9722650,
+          "sender_host_probes": 0
+        },
+        {
+          "bytes_retrans": 2256,
+          "data_received": 11782,
+          "data_sent": 11782,
+          "direction": "rx",
+          "dsack": 6,
+          "max_lag_ns": 281919,
+          "nas_cpu_ns": 188665020,
+          "retrans": 6,
+          "reverse_data": 0,
+          "reverse_segments": 399,
+          "rto": 0,
+          "rx_body_MiB_s": 2.0001789562465304,
+          "sender_drain_ns": 1060923,
+          "sender_host_probes": 6
+        }
+      ],
+      "outer_ticks": [
+        176,
+        0,
+        280,
+        668,
+        0,
+        0,
+        32,
+        0
+      ],
+      "overlap": {
+        "NAS": [
+          0.9996338462870104,
+          1.0
+        ],
+        "peer": [
+          0.9996520980125001,
+          0.9998947744695009
+        ]
+      },
+      "pins": {
+        "outer-cpu": "cd5ff963b5a6d1905d22b809252cfb42b8b33900332bc3015fa8bbbfca2c7a6a",
+        "result": "be4f8df05d5fadbfef934670f610287f845b2d4bbaaa2ec3b7f407cb86ce89bb",
+        "rx": "785c665c9ee0f88cc87669b3f3a6e715fb07e4c92641d83bb8cd3cd66957dc2f",
+        "tx": "6f00c18c44ca5422b26f6271c54e4d474b51e0ad10c271185f8ba379b69b1f50",
+        "useful": "02920c3f1175cdc3696d281cf642c8e708c02a1f58811553f23c1dfd7c48d4eb"
+      },
+      "ticks": [
+        27,
+        0,
+        100,
+        641,
+        0,
+        0,
+        31,
+        0
+      ]
+    },
+    "single-tx": {
+      "bracket_ns": [
+        7988374210,
+        7992662370
+      ],
+      "flows": [
+        {
+          "bytes_retrans": 0,
+          "data_received": 11776,
+          "data_sent": 11776,
+          "direction": "tx",
+          "dsack": 0,
+          "max_lag_ns": 10469445,
+          "nas_cpu_ns": 51877055,
+          "retrans": 0,
+          "reverse_data": 0,
+          "reverse_segments": 1075,
+          "rto": 0,
+          "rx_body_MiB_s": 1.997662514879695,
+          "sender_drain_ns": 9781880,
+          "sender_host_probes": 0
+        }
+      ],
+      "outer_ticks": [
+        143,
+        0,
+        173,
+        762,
+        0,
+        0,
+        3,
+        0
+      ],
+      "overlap": {},
+      "pins": {
+        "outer-cpu": "885933e0c8fc8c3c37a0f0b09ecb3f3a6d26cfb135ded09b3e83b32938bda170",
+        "result": "be4f8df05d5fadbfef934670f610287f845b2d4bbaaa2ec3b7f407cb86ce89bb",
+        "tx": "e8d5c6bf39e6a7cf170eb35a27e4aacd91eb1abeb5177d54976765945ea9ef48",
+        "useful": "769cd7bc03944fbb7bd3084beeae67ca64530c836a7cdd2ec7052d184e999c69"
+      },
+      "ticks": [
+        18,
+        0,
+        44,
+        736,
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "profile": "GE0 DIAG paced 2 MiB/s per flow",
+  "results": {
+    "bi": {
+      "MiB": 32,
+      "inner_ms_MiB": 49.375,
+      "outer_ms_MiB": 152.5,
+      "process_ms_MiB": 8.1871134375
+    },
+    "single-tx": {
+      "MiB": 16,
+      "inner_ms_MiB": 39.375,
+      "outer_ms_MiB": 199.375,
+      "process_ms_MiB": 3.2423159375
+    }
+  }
+}

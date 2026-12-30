@@ -1,0 +1,713 @@
+{
+  "ack_return_ns": 10720,
+  "ambiguous_3552_B": [
+    [
+      1184,
+      1184,
+      1184
+    ],
+    [
+      1128,
+      1184,
+      1240
+    ]
+  ],
+  "cases_75": {
+    "additional": {
+      "after_previous_rx": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "new",
+        "usable_window_ns": 57170
+      },
+      "extra": {
+        "ack_ns": 64440,
+        "margin_ns": -32440,
+        "outcome": "new",
+        "usable_window_ns": 64440
+      },
+      "guard": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "new",
+        "usable_window_ns": 57170
+      },
+      "native": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "new",
+        "usable_window_ns": 57170
+      },
+      "rx_first": {
+        "ack_ns": 15090,
+        "margin_ns": 16910,
+        "outcome": "acked",
+        "usable_window_ns": 15090
+      }
+    },
+    "clone": {
+      "after_previous_rx": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "rearm",
+        "usable_window_ns": 57170
+      },
+      "extra": {
+        "ack_ns": 64440,
+        "margin_ns": -32440,
+        "outcome": "rearm",
+        "usable_window_ns": 64440
+      },
+      "guard": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "rearm",
+        "usable_window_ns": 57170
+      },
+      "native": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "rearm",
+        "usable_window_ns": 57170
+      },
+      "rx_first": {
+        "ack_ns": 15090,
+        "margin_ns": 16910,
+        "outcome": "acked",
+        "usable_window_ns": 15090
+      }
+    },
+    "credit": {
+      "after_previous_rx": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "no_credit",
+        "usable_window_ns": 57170
+      },
+      "extra": {
+        "ack_ns": 64440,
+        "margin_ns": -32440,
+        "outcome": "no_credit",
+        "usable_window_ns": 64440
+      },
+      "guard": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "no_credit",
+        "usable_window_ns": 57170
+      },
+      "native": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "no_credit",
+        "usable_window_ns": 57170
+      },
+      "rx_first": {
+        "ack_ns": 15090,
+        "margin_ns": 16910,
+        "outcome": "acked",
+        "usable_window_ns": 15090
+      }
+    },
+    "cross_phase": {
+      "after_previous_rx": {
+        "ack_ns": 223971,
+        "margin_ns": -191971,
+        "outcome": "no_data",
+        "usable_window_ns": 223971
+      },
+      "extra": {
+        "ack_ns": 223971,
+        "margin_ns": -191971,
+        "outcome": "no_data",
+        "usable_window_ns": 223971
+      },
+      "guard": {
+        "ack_ns": 223971,
+        "margin_ns": -191971,
+        "outcome": "no_data",
+        "usable_window_ns": 223971
+      },
+      "native": {
+        "ack_ns": 223971,
+        "margin_ns": -191971,
+        "outcome": "no_data",
+        "usable_window_ns": 223971
+      },
+      "rx_first": {
+        "ack_ns": 32000,
+        "margin_ns": 0,
+        "outcome": "tie",
+        "usable_window_ns": 32000
+      }
+    },
+    "delayed": {
+      "after_previous_rx": {
+        "ack_ns": 1057170,
+        "margin_ns": -1025170,
+        "outcome": "no_data",
+        "usable_window_ns": 1057170
+      },
+      "extra": {
+        "ack_ns": 1064440,
+        "margin_ns": -1032440,
+        "outcome": "no_data",
+        "usable_window_ns": 1064440
+      },
+      "guard": {
+        "ack_ns": 1057170,
+        "margin_ns": -1025170,
+        "outcome": "no_data",
+        "usable_window_ns": 1057170
+      },
+      "native": {
+        "ack_ns": 1057170,
+        "margin_ns": -1025170,
+        "outcome": "no_data",
+        "usable_window_ns": 1057170
+      },
+      "rx_first": {
+        "ack_ns": 1015090,
+        "margin_ns": -983090,
+        "outcome": "no_data",
+        "usable_window_ns": 1015090
+      }
+    },
+    "direct": {
+      "after_previous_rx": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "no_data",
+        "usable_window_ns": 57170
+      },
+      "extra": {
+        "ack_ns": 64440,
+        "margin_ns": -32440,
+        "outcome": "no_data",
+        "usable_window_ns": 64440
+      },
+      "guard": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "no_data",
+        "usable_window_ns": 57170
+      },
+      "native": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "no_data",
+        "usable_window_ns": 57170
+      },
+      "rx_first": {
+        "ack_ns": 15090,
+        "margin_ns": 16910,
+        "outcome": "acked",
+        "usable_window_ns": 15090
+      }
+    },
+    "gap": {
+      "after_previous_rx": {
+        "ack_ns": 106720,
+        "margin_ns": -74720,
+        "outcome": "no_data",
+        "usable_window_ns": 106720
+      },
+      "extra": {
+        "ack_ns": 106720,
+        "margin_ns": -74720,
+        "outcome": "no_data",
+        "usable_window_ns": 106720
+      },
+      "guard": {
+        "ack_ns": 106720,
+        "margin_ns": -74720,
+        "outcome": "no_data",
+        "usable_window_ns": 106720
+      },
+      "native": {
+        "ack_ns": 106720,
+        "margin_ns": -74720,
+        "outcome": "no_data",
+        "usable_window_ns": 106720
+      },
+      "rx_first": {
+        "ack_ns": 106720,
+        "margin_ns": -74720,
+        "outcome": "no_data",
+        "usable_window_ns": 106720
+      }
+    },
+    "grouped": {
+      "after_previous_rx": {
+        "ack_ns": 96000,
+        "margin_ns": -64000,
+        "outcome": "no_data",
+        "usable_window_ns": 96000
+      },
+      "extra": {
+        "ack_ns": 96000,
+        "margin_ns": -64000,
+        "outcome": "no_data",
+        "usable_window_ns": 96000
+      },
+      "guard": {
+        "ack_ns": 96000,
+        "margin_ns": -64000,
+        "outcome": "no_data",
+        "usable_window_ns": 96000
+      },
+      "native": {
+        "ack_ns": 96000,
+        "margin_ns": -64000,
+        "outcome": "no_data",
+        "usable_window_ns": 96000
+      },
+      "rx_first": {
+        "ack_ns": 96000,
+        "margin_ns": -64000,
+        "outcome": "no_data",
+        "usable_window_ns": 96000
+      }
+    },
+    "late_deadline": {
+      "after_previous_rx": {
+        "ack_ns": 57170,
+        "margin_ns": 2830,
+        "outcome": "acked",
+        "usable_window_ns": 57170
+      },
+      "extra": {
+        "ack_ns": 64440,
+        "margin_ns": -4440,
+        "outcome": "no_data",
+        "usable_window_ns": 64440
+      },
+      "guard": {
+        "ack_ns": 57170,
+        "margin_ns": 2830,
+        "outcome": "acked",
+        "usable_window_ns": 57170
+      },
+      "native": {
+        "ack_ns": 57170,
+        "margin_ns": 2830,
+        "outcome": "acked",
+        "usable_window_ns": 57170
+      },
+      "rx_first": {
+        "ack_ns": 15090,
+        "margin_ns": 44910,
+        "outcome": "acked",
+        "usable_window_ns": 15090
+      }
+    },
+    "reader": {
+      "after_previous_rx": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "no_data",
+        "usable_window_ns": 1010720
+      },
+      "extra": {
+        "ack_ns": 64440,
+        "margin_ns": -32440,
+        "outcome": "no_data",
+        "usable_window_ns": 1010720
+      },
+      "guard": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "no_data",
+        "usable_window_ns": 1010720
+      },
+      "native": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "no_data",
+        "usable_window_ns": 1010720
+      },
+      "rx_first": {
+        "ack_ns": 15090,
+        "margin_ns": 16910,
+        "outcome": "acked",
+        "usable_window_ns": 1010720
+      }
+    },
+    "recovery": {
+      "after_previous_rx": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "outside_TLP",
+        "usable_window_ns": 57170
+      },
+      "extra": {
+        "ack_ns": 64440,
+        "margin_ns": -32440,
+        "outcome": "outside_TLP",
+        "usable_window_ns": 64440
+      },
+      "guard": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "outside_TLP",
+        "usable_window_ns": 57170
+      },
+      "native": {
+        "ack_ns": 57170,
+        "margin_ns": -25170,
+        "outcome": "outside_TLP",
+        "usable_window_ns": 57170
+      },
+      "rx_first": {
+        "ack_ns": 15090,
+        "margin_ns": 16910,
+        "outcome": "outside_TLP",
+        "usable_window_ns": 15090
+      }
+    }
+  },
+  "guest": {
+    "G6": {
+      "hold": {
+        "aligned_tail": 20,
+        "at_fourth": 20,
+        "at_right_edge": 0,
+        "at_write_edge": 20,
+        "before_zero": 0,
+        "cases": 24,
+        "dsack_after": 20,
+        "during_hold": 20,
+        "full": 8,
+        "retx": 20,
+        "retx_cases": 20,
+        "zero_cases": 0
+      },
+      "ready": {
+        "aligned_tail": 0,
+        "at_fourth": 0,
+        "at_right_edge": 0,
+        "at_write_edge": 0,
+        "before_zero": 0,
+        "cases": 24,
+        "dsack_after": 0,
+        "during_hold": 0,
+        "full": 0,
+        "retx": 0,
+        "retx_cases": 0,
+        "zero_cases": 0
+      },
+      "wait": {
+        "aligned_tail": 0,
+        "at_fourth": 0,
+        "at_right_edge": 26,
+        "at_write_edge": 0,
+        "before_zero": 26,
+        "cases": 24,
+        "dsack_after": 26,
+        "during_hold": 0,
+        "full": 26,
+        "retx": 26,
+        "retx_cases": 18,
+        "zero_cases": 18
+      }
+    },
+    "G7": {
+      "events": 33447,
+      "firings": 64,
+      "hold": {
+        "1tick/1copy": 18,
+        "21tick/0copy": 6
+      },
+      "lengths_B": {
+        "new": {
+          "1024": 6,
+          "1200": 7,
+          "1448": 6
+        },
+        "no_credit": {
+          "1024": 10,
+          "1200": 9,
+          "1448": 8
+        },
+        "no_data": {
+          "1024": 4,
+          "376": 7,
+          "736": 7
+        }
+      }
+    },
+    "sha256": {
+      "mss": "4e900fa63ed1f4d667be6c99026b952a714a8b8b43ffee46f3e2e127c5a3100f",
+      "timers": "0fdd5439cc2a73458eeff5fa37bc8e95fca9a2f858ad04ccf24e7218c8f3bcd6"
+    }
+  },
+  "mss_B": 1448,
+  "peer_period_ns": 191971,
+  "poll": {
+    "0": {
+      "after_previous_rx": {
+        "delivery_ns": 222290,
+        "drain_ns": 224710,
+        "repoll": 0,
+        "tx_wait_ns": 0
+      },
+      "extra": {
+        "delivery_ns": 4370,
+        "drain_ns": 6790,
+        "repoll": 0,
+        "tx_wait_ns": 0
+      },
+      "guard": {
+        "delivery_ns": 4370,
+        "drain_ns": 6790,
+        "repoll": 0,
+        "tx_wait_ns": 0
+      },
+      "native": {
+        "delivery_ns": 4370,
+        "drain_ns": 6790,
+        "repoll": 0,
+        "tx_wait_ns": 0
+      },
+      "rx_first": {
+        "delivery_ns": 4370,
+        "drain_ns": 6790
+      }
+    },
+    "1": {
+      "after_previous_rx": {
+        "delivery_ns": 5140,
+        "drain_ns": 7560,
+        "repoll": 0,
+        "tx_wait_ns": 1420
+      },
+      "extra": {
+        "delivery_ns": 5140,
+        "drain_ns": 7560,
+        "repoll": 0,
+        "tx_wait_ns": 1420
+      },
+      "guard": {
+        "delivery_ns": 5140,
+        "drain_ns": 7560,
+        "repoll": 0,
+        "tx_wait_ns": 1420
+      },
+      "native": {
+        "delivery_ns": 5140,
+        "drain_ns": 7560,
+        "repoll": 0,
+        "tx_wait_ns": 1420
+      },
+      "rx_first": {
+        "delivery_ns": 4370,
+        "drain_ns": 7560
+      }
+    },
+    "16": {
+      "after_previous_rx": {
+        "delivery_ns": 15010,
+        "drain_ns": 17430,
+        "repoll": 0,
+        "tx_wait_ns": 11170
+      },
+      "extra": {
+        "delivery_ns": 15010,
+        "drain_ns": 17430,
+        "repoll": 0,
+        "tx_wait_ns": 11170
+      },
+      "guard": {
+        "delivery_ns": 15010,
+        "drain_ns": 17430,
+        "repoll": 0,
+        "tx_wait_ns": 11170
+      },
+      "native": {
+        "delivery_ns": 15010,
+        "drain_ns": 17430,
+        "repoll": 0,
+        "tx_wait_ns": 11170
+      },
+      "rx_first": {
+        "delivery_ns": 4370,
+        "drain_ns": 17430
+      }
+    },
+    "64": {
+      "after_previous_rx": {
+        "delivery_ns": 46450,
+        "drain_ns": 49520,
+        "repoll": 1,
+        "tx_wait_ns": 42730
+      },
+      "extra": {
+        "delivery_ns": 46450,
+        "drain_ns": 49520,
+        "repoll": 1,
+        "tx_wait_ns": 42730
+      },
+      "guard": {
+        "delivery_ns": 46450,
+        "drain_ns": 49520,
+        "repoll": 1,
+        "tx_wait_ns": 42730
+      },
+      "native": {
+        "delivery_ns": 46450,
+        "drain_ns": 49520,
+        "repoll": 1,
+        "tx_wait_ns": 42730
+      },
+      "rx_first": {
+        "delivery_ns": 4370,
+        "drain_ns": 49520
+      }
+    },
+    "75": {
+      "after_previous_rx": {
+        "delivery_ns": 46450,
+        "drain_ns": 56790,
+        "repoll": 1,
+        "tx_wait_ns": 56790
+      },
+      "extra": {
+        "delivery_ns": 53720,
+        "drain_ns": 56790,
+        "repoll": 1,
+        "tx_wait_ns": 50000
+      },
+      "guard": {
+        "delivery_ns": 46450,
+        "drain_ns": 56790,
+        "repoll": 1,
+        "tx_wait_ns": 56790
+      },
+      "native": {
+        "delivery_ns": 46450,
+        "drain_ns": 56790,
+        "repoll": 1,
+        "tx_wait_ns": 56790
+      },
+      "rx_first": {
+        "delivery_ns": 4370,
+        "drain_ns": 56790
+      }
+    },
+    "94": {
+      "after_previous_rx": {
+        "delivery_ns": 46450,
+        "drain_ns": 69260,
+        "repoll": 1,
+        "tx_wait_ns": 69260
+      },
+      "extra": {
+        "delivery_ns": 56970,
+        "drain_ns": 69260,
+        "repoll": 1,
+        "tx_wait_ns": 69260
+      },
+      "guard": {
+        "delivery_ns": 46450,
+        "drain_ns": 69260,
+        "repoll": 1,
+        "tx_wait_ns": 69260
+      },
+      "native": {
+        "delivery_ns": 46450,
+        "drain_ns": 69260,
+        "repoll": 1,
+        "tx_wait_ns": 69260
+      },
+      "rx_first": {
+        "delivery_ns": 4370,
+        "drain_ns": 69260
+      }
+    }
+  },
+  "rx_period_ns": 249920,
+  "signatures": {
+    "1056": {
+      "blocks_64KiB": 153,
+      "no_credit": {
+        "credit_B": 0,
+        "head_B": 1448
+      },
+      "no_data": {
+        "credit_B": 1448,
+        "head_B": 0
+      },
+      "skip_B_from_last_block": 768
+    },
+    "112": {
+      "blocks_64KiB": 8,
+      "no_credit": {
+        "credit_B": 0,
+        "head_B": 1448
+      },
+      "no_data": {
+        "credit_B": 1448,
+        "head_B": 0
+      },
+      "skip_B_from_last_block": 264
+    },
+    "1128": {
+      "blocks_64KiB": 3,
+      "no_credit": {
+        "credit_B": 0,
+        "head_B": 1448
+      },
+      "no_data": {
+        "credit_B": 1448,
+        "head_B": 0
+      },
+      "skip_B_from_last_block": 696
+    },
+    "1184": {
+      "blocks_64KiB": 7,
+      "no_credit": {
+        "credit_B": 0,
+        "head_B": 1448
+      },
+      "no_data": {
+        "credit_B": 1448,
+        "head_B": 0
+      },
+      "skip_B_from_last_block": 640
+    }
+  },
+  "thresholds_75": {
+    "delivery_ns": {
+      "deltas_vs_native_ns": {
+        "after_previous_rx": 0,
+        "extra": 7270,
+        "guard": 0,
+        "native": 0,
+        "rx_first": -42080
+      },
+      "peer_arrivals_ns": {
+        "after_previous_rx": 57170,
+        "extra": 64440,
+        "guard": 57170,
+        "native": 57170,
+        "rx_first": 15090
+      }
+    },
+    "drain_ns": {
+      "deltas_vs_native_ns": {
+        "after_previous_rx": 0,
+        "extra": 0,
+        "guard": 0,
+        "native": 0,
+        "rx_first": 0
+      },
+      "peer_arrivals_ns": {
+        "after_previous_rx": 67510,
+        "extra": 67510,
+        "guard": 67510,
+        "native": 67510,
+        "rx_first": 67510
+      }
+    }
+  }
+}

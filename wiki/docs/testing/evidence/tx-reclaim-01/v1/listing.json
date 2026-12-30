@@ -1,0 +1,26 @@
+{
+  "ref": [
+    "374:    e3c00002        bic     r0, r0, #2",
+    "378:    e591c064        ldr     ip, [r1, #100]  @ 0x64",
+    "37c:    e3500000        cmp     r0, #0",
+    "380:    0a00000b        beq     3b4 <mv643xx_eth_collect_events+0x70>",
+    "384:    e1e03000        mvn     r3, r0",
+    "388:    e58e3000        str     r3, [lr]",
+    "38c:    e591e048        ldr     lr, [r1, #72]   @ 0x48",
+    "390:    e20ee0ff        and     lr, lr, #255    @ 0xff",
+    "394:    e1a039a0        lsr     r3, r0, #19",
+    "398:    e1c3300e        bic     r3, r3, lr"
+  ],
+  "guard": [
+    "384:    e1e02000        mvn     r2, r0",
+    "388:    e58c2000        str     r2, [ip]",
+    "38c:    e59f206c        ldr     r2, [pc, #108]  @ 400 <mv643xx_eth_collect_events+0xbc>",
+    "390:    e0022000        and     r2, r2, r0",
+    "394:    e3520000        cmp     r2, #0",
+    "398:    0a000006        beq     3b8 <mv643xx_eth_collect_events+0x74>",
+    "39c:    e591c048        ldr     ip, [r1, #72]   @ 0x48",
+    "3a0:    e20cc0ff        and     ip, ip, #255    @ 0xff",
+    "3a4:    e1a029a0        lsr     r2, r0, #19",
+    "3a8:    e1c2200c        bic     r2, r2, ip"
+  ]
+}

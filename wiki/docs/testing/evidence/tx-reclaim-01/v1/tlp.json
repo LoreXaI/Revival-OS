@@ -1,0 +1,1180 @@
+{
+  "fit_allowed": false,
+  "geometry": {
+    "block_B": 65536,
+    "period_blocks": 181,
+    "residuals_1_to_8_B": [
+      376,
+      752,
+      1128,
+      56,
+      432,
+      808,
+      1184,
+      112
+    ],
+    "singles": [
+      {
+        "case": "v5-1",
+        "first_blocks": 7,
+        "payload_B": 1184
+      },
+      {
+        "case": "hr-0",
+        "first_blocks": 153,
+        "payload_B": 1056
+      },
+      {
+        "case": "a-2",
+        "first_blocks": 3,
+        "payload_B": 1128
+      },
+      {
+        "case": "b-5",
+        "first_blocks": 8,
+        "payload_B": 112
+      }
+    ],
+    "snd_mss_edges_B": 1448
+  },
+  "hist": {
+    "keeper_only": {
+      "after_enqueue": {
+        "bytes_retrans": 0,
+        "dsack_dups": 0,
+        "total_retrans": 0
+      },
+      "full": 6,
+      "keeper_drained": 6,
+      "nas": {
+        "TCPDSACKOldSent": 58,
+        "TCPOFOQueue": 0,
+        "TCPToZeroWindowAdv": 62
+      },
+      "ooo": 0,
+      "peer": {
+        "TCPDSACKIgnoredNoUndo": 57,
+        "TCPDSACKRecv": 58,
+        "TCPDSACKRecvSegs": 58,
+        "TCPFastRetrans": 0,
+        "TCPLossFailures": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 61,
+        "TCPSpuriousRTOs": 0,
+        "TCPTimeouts": 0
+      },
+      "rx_errors": 0,
+      "segment_gap": 0,
+      "sender": {
+        "busy_time_us": 20088000,
+        "bytes_retrans": 64192,
+        "dsack_dups": 58,
+        "rwnd_limited_us": 12743000,
+        "total_retrans": 58,
+        "total_rto": 0,
+        "total_rto_recoveries": 0
+      }
+    },
+    "rows": [
+      {
+        "case": "v5-1",
+        "enqueue": {
+          "bytes_retrans": 1184,
+          "dsack_dups": 1,
+          "total_retrans": 1
+        },
+        "keeper_drained": true,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 1,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 1,
+          "TCPDSACKRecv": 1,
+          "TCPDSACKRecvSegs": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 128,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 2813000,
+          "bytes_retrans": 1184,
+          "dsack_dups": 1,
+          "rwnd_limited_us": 3000,
+          "total_retrans": 1,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "v5-2",
+        "enqueue": {
+          "bytes_retrans": 3448,
+          "dsack_dups": 3,
+          "total_retrans": 3
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 3,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 19
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 3,
+          "TCPDSACKRecv": 3,
+          "TCPDSACKRecvSegs": 3,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 4,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 128,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3545000,
+          "bytes_retrans": 3448,
+          "dsack_dups": 3,
+          "rwnd_limited_us": 2732000,
+          "total_retrans": 3,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "v5-3",
+        "enqueue": {
+          "bytes_retrans": 39336,
+          "dsack_dups": 35,
+          "total_retrans": 35
+        },
+        "keeper_drained": true,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 35,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 3
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 35,
+          "TCPDSACKRecv": 35,
+          "TCPDSACKRecvSegs": 35,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 36,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 128,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3389000,
+          "bytes_retrans": 39336,
+          "dsack_dups": 35,
+          "rwnd_limited_us": 1020000,
+          "total_retrans": 35,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "v5-4",
+        "enqueue": {
+          "bytes_retrans": 2680,
+          "dsack_dups": 3,
+          "total_retrans": 3
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 3,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 3,
+          "TCPDSACKRecv": 3,
+          "TCPDSACKRecvSegs": 3,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 3,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 256,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3439000,
+          "bytes_retrans": 2680,
+          "dsack_dups": 3,
+          "rwnd_limited_us": 2917000,
+          "total_retrans": 3,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "v5-5",
+        "enqueue": {
+          "bytes_retrans": 41248,
+          "dsack_dups": 38,
+          "total_retrans": 38
+        },
+        "keeper_drained": false,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 38,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 1
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 38,
+          "TCPDSACKRecv": 38,
+          "TCPDSACKRecvSegs": 38,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 40,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 256,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3450000,
+          "bytes_retrans": 41248,
+          "dsack_dups": 38,
+          "rwnd_limited_us": 1018000,
+          "total_retrans": 38,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "v5-6",
+        "enqueue": {
+          "bytes_retrans": 16488,
+          "dsack_dups": 15,
+          "total_retrans": 15
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 15,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 40
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 14,
+          "TCPDSACKRecv": 15,
+          "TCPDSACKRecvSegs": 15,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 15,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 160,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3561000,
+          "bytes_retrans": 16488,
+          "dsack_dups": 15,
+          "rwnd_limited_us": 3252000,
+          "total_retrans": 15,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "v5-7",
+        "enqueue": {
+          "bytes_retrans": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0
+        },
+        "keeper_drained": false,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 0,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 0,
+          "TCPDSACKRecv": 0,
+          "TCPDSACKRecvSegs": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 160,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 2804000,
+          "bytes_retrans": 0,
+          "dsack_dups": 0,
+          "rwnd_limited_us": 2000,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "hr-0",
+        "enqueue": {
+          "bytes_retrans": 1056,
+          "dsack_dups": 1,
+          "total_retrans": 1
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 1,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 1,
+          "TCPDSACKRecv": 1,
+          "TCPDSACKRecvSegs": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 2,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 128,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3341000,
+          "bytes_retrans": 1056,
+          "dsack_dups": 1,
+          "rwnd_limited_us": 2819000,
+          "total_retrans": 1,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "hr-1",
+        "enqueue": {
+          "bytes_retrans": 3552,
+          "dsack_dups": 3,
+          "total_retrans": 3
+        },
+        "keeper_drained": false,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 3,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 3,
+          "TCPDSACKRecv": 3,
+          "TCPDSACKRecvSegs": 3,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 4,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 128,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 2791000,
+          "bytes_retrans": 3552,
+          "dsack_dups": 3,
+          "rwnd_limited_us": 138000,
+          "total_retrans": 3,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      }
+    ],
+    "summary": {
+      "after_enqueue": {
+        "bytes_retrans": 0,
+        "dsack_dups": 0,
+        "total_retrans": 0
+      },
+      "full": 9,
+      "keeper_drained": 6,
+      "nas": {
+        "TCPDSACKOldSent": 99,
+        "TCPOFOQueue": 0,
+        "TCPToZeroWindowAdv": 63
+      },
+      "ooo": 0,
+      "peer": {
+        "TCPDSACKIgnoredNoUndo": 98,
+        "TCPDSACKRecv": 99,
+        "TCPDSACKRecvSegs": 99,
+        "TCPFastRetrans": 0,
+        "TCPLossFailures": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 106,
+        "TCPSpuriousRTOs": 0,
+        "TCPTimeouts": 0
+      },
+      "rx_errors": 0,
+      "segment_gap": 0,
+      "sender": {
+        "busy_time_us": 29133000,
+        "bytes_retrans": 108992,
+        "dsack_dups": 99,
+        "rwnd_limited_us": 13901000,
+        "total_retrans": 99,
+        "total_rto": 0,
+        "total_rto_recoveries": 0
+      }
+    }
+  },
+  "mac_excluded": {
+    "case": "v5-0",
+    "enqueue": {
+      "bytes_retrans": 46336,
+      "dsack_dups": 2,
+      "total_retrans": 32
+    },
+    "keeper_drained": true,
+    "mode": "free",
+    "nas": {
+      "TCPDSACKOldSent": 2,
+      "TCPOFOQueue": 100,
+      "TCPToZeroWindowAdv": 3
+    },
+    "ooo": 1158,
+    "peer": {
+      "TCPDSACKIgnoredNoUndo": 0,
+      "TCPDSACKRecv": 2,
+      "TCPDSACKRecvSegs": 2,
+      "TCPFastRetrans": 30,
+      "TCPLossFailures": 0,
+      "TCPLossProbeRecovery": 0,
+      "TCPLossProbes": 15,
+      "TCPSpuriousRTOs": 0,
+      "TCPTimeouts": 0
+    },
+    "rx": 128,
+    "rx_errors": 30,
+    "segment_gap": 30,
+    "sender": {
+      "busy_time_us": 3659000,
+      "bytes_retrans": 46336,
+      "dsack_dups": 2,
+      "rwnd_limited_us": 1512000,
+      "total_retrans": 32,
+      "total_rto": 0,
+      "total_rto_recoveries": 0
+    }
+  },
+  "opt03_ge0": {
+    "event": {
+      "phase_qualified": true,
+      "rows": [
+        {
+          "complete_cycles": 1,
+          "cycle_ns": [
+            14616645
+          ],
+          "mode": "copy",
+          "observed_family": null,
+          "p99_ns": 805735,
+          "profile": "ref",
+          "sender": {
+            "bytes_retrans": 0,
+            "dsack_dups": 0,
+            "total_retrans": 0,
+            "total_rto": 0
+          },
+          "slow_2ms": {
+            "cumulative_ns": 97183745,
+            "excess_ns": 69183745,
+            "n": 14
+          }
+        },
+        {
+          "complete_cycles": 1,
+          "cycle_ns": [
+            13965510
+          ],
+          "mode": "copy",
+          "observed_family": {
+            "current_ns": 16060430,
+            "residual_ns": 11433780,
+            "rx_ready_ns": 16060430,
+            "rx_ready_residual_ns": 11433780,
+            "slow_gaps": 3,
+            "slow_ready_ns": 16060430,
+            "vector_tick_ns": 4626650
+          },
+          "p99_ns": 1197760,
+          "profile": "obs",
+          "sender": {
+            "bytes_retrans": 3112,
+            "dsack_dups": 3,
+            "total_retrans": 3,
+            "total_rto": 0
+          },
+          "slow_2ms": {
+            "cumulative_ns": 205945000,
+            "excess_ns": 149945000,
+            "n": 28
+          }
+        },
+        {
+          "complete_cycles": 0,
+          "cycle_ns": [],
+          "mode": "full",
+          "observed_family": null,
+          "p99_ns": 1302785,
+          "profile": "ref",
+          "sender": {
+            "bytes_retrans": 9160,
+            "dsack_dups": 12,
+            "total_retrans": 12,
+            "total_rto": 0
+          },
+          "slow_2ms": {
+            "cumulative_ns": 143241605,
+            "excess_ns": 103241605,
+            "n": 20
+          }
+        }
+      ]
+    },
+    "native": {
+      "phase_qualified": false,
+      "rows": [
+        {
+          "complete_cycles": 0,
+          "cycle_ns": [],
+          "mode": "copy",
+          "observed_family": null,
+          "p99_ns": 793980,
+          "profile": "ref",
+          "sender": {
+            "bytes_retrans": 0,
+            "dsack_dups": 0,
+            "total_retrans": 0,
+            "total_rto": 0
+          },
+          "slow_2ms": {
+            "cumulative_ns": 66843350,
+            "excess_ns": 40843350,
+            "n": 13
+          }
+        },
+        {
+          "complete_cycles": 1,
+          "cycle_ns": [
+            12564685
+          ],
+          "mode": "copy",
+          "observed_family": {
+            "current_ns": 11730925,
+            "residual_ns": 10855175,
+            "rx_ready_ns": 11730925,
+            "rx_ready_residual_ns": 10855175,
+            "slow_gaps": 2,
+            "slow_ready_ns": 11683960,
+            "vector_tick_ns": 875750
+          },
+          "p99_ns": 769155,
+          "profile": "obs",
+          "sender": {
+            "bytes_retrans": 744,
+            "dsack_dups": 1,
+            "total_retrans": 1,
+            "total_rto": 0
+          },
+          "slow_2ms": {
+            "cumulative_ns": 77988530,
+            "excess_ns": 47988530,
+            "n": 15
+          }
+        },
+        {
+          "complete_cycles": 0,
+          "cycle_ns": [],
+          "mode": "full",
+          "observed_family": null,
+          "p99_ns": 1411790,
+          "profile": "ref",
+          "sender": {
+            "bytes_retrans": 2168,
+            "dsack_dups": 2,
+            "total_retrans": 2,
+            "total_rto": 0
+          },
+          "slow_2ms": {
+            "cumulative_ns": 70310165,
+            "excess_ns": 34310165,
+            "n": 18
+          }
+        }
+      ]
+    }
+  },
+  "ring": {
+    "rows": [
+      {
+        "case": "a-0",
+        "enqueue": {
+          "bytes_retrans": 11080,
+          "dsack_dups": 9,
+          "total_retrans": 9
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 9,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 19
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 8,
+          "TCPDSACKRecv": 9,
+          "TCPDSACKRecvSegs": 9,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 9,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 128,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3518000,
+          "bytes_retrans": 11080,
+          "dsack_dups": 9,
+          "rwnd_limited_us": 3198000,
+          "total_retrans": 9,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "a-1",
+        "enqueue": {
+          "bytes_retrans": 44544,
+          "dsack_dups": 36,
+          "total_retrans": 36
+        },
+        "keeper_drained": true,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 36,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 4
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 36,
+          "TCPDSACKRecv": 36,
+          "TCPDSACKRecvSegs": 36,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 37,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 128,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3387000,
+          "bytes_retrans": 44544,
+          "dsack_dups": 36,
+          "rwnd_limited_us": 1018000,
+          "total_retrans": 36,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "a-2",
+        "enqueue": {
+          "bytes_retrans": 1128,
+          "dsack_dups": 1,
+          "total_retrans": 1
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 1,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 1,
+          "TCPDSACKRecv": 1,
+          "TCPDSACKRecvSegs": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 2,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 160,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3341000,
+          "bytes_retrans": 1128,
+          "dsack_dups": 1,
+          "rwnd_limited_us": 2874000,
+          "total_retrans": 1,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "a-3",
+        "enqueue": {
+          "bytes_retrans": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0
+        },
+        "keeper_drained": true,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 0,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 0,
+          "TCPDSACKRecv": 0,
+          "TCPDSACKRecvSegs": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 160,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 2840000,
+          "bytes_retrans": 0,
+          "dsack_dups": 0,
+          "rwnd_limited_us": 0,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "a-4",
+        "enqueue": {
+          "bytes_retrans": 8472,
+          "dsack_dups": 8,
+          "total_retrans": 8
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 8,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 8,
+          "TCPDSACKRecv": 8,
+          "TCPDSACKRecvSegs": 8,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 9,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 256,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3413000,
+          "bytes_retrans": 8472,
+          "dsack_dups": 8,
+          "rwnd_limited_us": 2919000,
+          "total_retrans": 8,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "a-5",
+        "enqueue": {
+          "bytes_retrans": 75672,
+          "dsack_dups": 63,
+          "total_retrans": 63
+        },
+        "keeper_drained": true,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 63,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 15
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 62,
+          "TCPDSACKRecv": 63,
+          "TCPDSACKRecvSegs": 63,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 68,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 256,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3792000,
+          "bytes_retrans": 75672,
+          "dsack_dups": 63,
+          "rwnd_limited_us": 1512000,
+          "total_retrans": 63,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "b-0",
+        "enqueue": {
+          "bytes_retrans": 9024,
+          "dsack_dups": 9,
+          "total_retrans": 9
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 9,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 9,
+          "TCPDSACKRecv": 9,
+          "TCPDSACKRecvSegs": 9,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 13,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 256,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3483000,
+          "bytes_retrans": 9024,
+          "dsack_dups": 9,
+          "rwnd_limited_us": 2958000,
+          "total_retrans": 9,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "b-1",
+        "enqueue": {
+          "bytes_retrans": 61840,
+          "dsack_dups": 60,
+          "total_retrans": 60
+        },
+        "keeper_drained": true,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 63,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 21
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 63,
+          "TCPDSACKRecv": 63,
+          "TCPDSACKRecvSegs": 63,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 69,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 256,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 4302000,
+          "bytes_retrans": 65416,
+          "dsack_dups": 63,
+          "rwnd_limited_us": 1946000,
+          "total_retrans": 63,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "b-2",
+        "enqueue": {
+          "bytes_retrans": 41928,
+          "dsack_dups": 42,
+          "total_retrans": 42
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 42,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 44
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 42,
+          "TCPDSACKRecv": 42,
+          "TCPDSACKRecvSegs": 42,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 49,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 160,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3954000,
+          "bytes_retrans": 41928,
+          "dsack_dups": 42,
+          "rwnd_limited_us": 3489000,
+          "total_retrans": 42,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "b-3",
+        "enqueue": {
+          "bytes_retrans": 36720,
+          "dsack_dups": 34,
+          "total_retrans": 34
+        },
+        "keeper_drained": true,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 34,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 4
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 34,
+          "TCPDSACKRecv": 34,
+          "TCPDSACKRecvSegs": 34,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 37,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 160,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3328000,
+          "bytes_retrans": 36720,
+          "dsack_dups": 34,
+          "rwnd_limited_us": 917000,
+          "total_retrans": 34,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "b-4",
+        "enqueue": {
+          "bytes_retrans": 14968,
+          "dsack_dups": 13,
+          "total_retrans": 13
+        },
+        "keeper_drained": true,
+        "mode": "free",
+        "nas": {
+          "TCPDSACKOldSent": 13,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 50
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 13,
+          "TCPDSACKRecv": 13,
+          "TCPDSACKRecvSegs": 13,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 17,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 128,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 3442000,
+          "bytes_retrans": 14968,
+          "dsack_dups": 13,
+          "rwnd_limited_us": 2766000,
+          "total_retrans": 13,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      },
+      {
+        "case": "b-5",
+        "enqueue": {
+          "bytes_retrans": 112,
+          "dsack_dups": 1,
+          "total_retrans": 1
+        },
+        "keeper_drained": true,
+        "mode": "burst",
+        "nas": {
+          "TCPDSACKOldSent": 1,
+          "TCPOFOQueue": 0,
+          "TCPToZeroWindowAdv": 0
+        },
+        "ooo": 0,
+        "peer": {
+          "TCPDSACKIgnoredNoUndo": 1,
+          "TCPDSACKRecv": 1,
+          "TCPDSACKRecvSegs": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossFailures": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPSpuriousRTOs": 0,
+          "TCPTimeouts": 0
+        },
+        "rx": 128,
+        "rx_errors": 0,
+        "segment_gap": 0,
+        "sender": {
+          "busy_time_us": 2740000,
+          "bytes_retrans": 112,
+          "dsack_dups": 1,
+          "rwnd_limited_us": 0,
+          "total_retrans": 1,
+          "total_rto": 0,
+          "total_rto_recoveries": 0
+        }
+      }
+    ],
+    "summary": {
+      "after_enqueue": {
+        "bytes_retrans": 3576,
+        "dsack_dups": 3,
+        "total_retrans": 3
+      },
+      "full": 12,
+      "keeper_drained": 12,
+      "nas": {
+        "TCPDSACKOldSent": 279,
+        "TCPOFOQueue": 0,
+        "TCPToZeroWindowAdv": 157
+      },
+      "ooo": 0,
+      "peer": {
+        "TCPDSACKIgnoredNoUndo": 277,
+        "TCPDSACKRecv": 279,
+        "TCPDSACKRecvSegs": 279,
+        "TCPFastRetrans": 0,
+        "TCPLossFailures": 0,
+        "TCPLossProbeRecovery": 0,
+        "TCPLossProbes": 311,
+        "TCPSpuriousRTOs": 0,
+        "TCPTimeouts": 0
+      },
+      "rx_errors": 0,
+      "segment_gap": 0,
+      "sender": {
+        "busy_time_us": 41540000,
+        "bytes_retrans": 309064,
+        "dsack_dups": 279,
+        "rwnd_limited_us": 23597000,
+        "total_retrans": 279,
+        "total_rto": 0,
+        "total_rto_recoveries": 0
+      }
+    }
+  },
+  "schema": "tx-reclaim-tlp-v1",
+  "sources": {
+    "32ac9874ee041d58bc73e54ec7714f5bf17f6b01:wiki/docs/testing/evidence/hr-softirq-01/ge1-v2/samples.json": "bc49ed35fda08f8b2df1c393516e1236589824cd14e81f37ca1bebc80fd42519",
+    "9a8e73e16184e16a1b5879b95654eea0cff85bab:wiki/docs/testing/evidence/asym-01-phy/v5/first.json": "5fef7ff29bdb4fe4a6bfeb86216916e6ab6881736f8266191662b44075eef2d7",
+    "9a8e73e16184e16a1b5879b95654eea0cff85bab:wiki/docs/testing/evidence/asym-01-phy/v5/tail.json": "23bd1b5d6314c17592cd563cef430a56d15ac61517de413a4d83bf032dfd53ea",
+    "9a8e73e16184e16a1b5879b95654eea0cff85bab:wiki/docs/testing/evidence/hr-softirq-01/ge1-v1/samples.json": "0f475efe2d3dd2e84b464839ba77a68ca40f233fb5d882416ce615141b08a966",
+    "9a8e73e16184e16a1b5879b95654eea0cff85bab:wiki/docs/testing/evidence/opt-03/load-v1/report.json": "de10d82142e03be68da56e837782229764c142ba184fd515f742d13fe045f293"
+  },
+  "unavailable": [
+    "per_probe_sequence",
+    "per_probe_payload",
+    "ACK_timestamps",
+    "peer_TcpExt_OPT03",
+    "GE1_S9"
+  ]
+}

@@ -1,5 +1,7 @@
 # Collaudi
 
+**[TX-RECLAIM-01 · Quando recuperare i descrittori TX?](tx-reclaim-01.md)** Patch ARM, credito TCP, TLP e prove per il Feroceon.
+
 **[RAID1-READ-02 · Come limitare l’anticipo durante la lettura?](raid1-read-02.md)** Confronti NFS, riduzioni dopo errore e pressione della memoria.
 
 **[RAID1-READ-01 · Quando aiuta leggere da due dischi?](raid1-read-01.md)** Anticipo sul volume e per file, modello HDD, modulo sperimentale e controlli sul secondo lettore.

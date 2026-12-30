@@ -1,0 +1,2661 @@
+{
+  "cases": {
+    "107/0/native": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "107/0/plus16": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          80,
+          27
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          80,
+          27
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          80,
+          27
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          80,
+          27
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          80,
+          27
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          80,
+          27
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          80,
+          27
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "107/0/producer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 96000,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 96000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "107/0/rx": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 473891,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 441891,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 223971,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "107/0/timer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 10249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          43
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      }
+    },
+    "107/37/native": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 64000,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 64000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 64000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 499840,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 64000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 64000,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 64000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 64000,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 64000,
+        "via": "producer"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 64000,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 64000,
+        "via": "tasklet"
+      }
+    },
+    "107/37/plus16": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          80,
+          0
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          80,
+          0
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          80,
+          0
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          80,
+          0
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          80,
+          0
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          80,
+          0
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          80,
+          0
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "107/37/producer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 128000,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 128000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "107/37/rx": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 505891,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 691811,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 255971,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "107/37/timer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 10064000,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 10064000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 10499840,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 10064000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 10064000,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 10064000,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 10064000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 10064000,
+        "polls_desc": [
+          64,
+          64,
+          16
+        ],
+        "release_ns": 10064000,
+        "via": "tasklet"
+      }
+    },
+    "37/0/native": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      }
+    },
+    "37/0/plus16": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      }
+    },
+    "37/0/producer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 64000,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 64000,
+        "via": "producer"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "37/0/rx": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 441891,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 191971,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 191971,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "37/0/timer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 10000000,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 10000000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 10000000,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 10000000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 10000000,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 10000000,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 10000000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 10000000,
+        "polls_desc": [
+          37
+        ],
+        "release_ns": 10000000,
+        "via": "tasklet"
+      }
+    },
+    "37/37/native": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "37/37/plus16": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "37/37/producer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 96000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 96000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "37/37/rx": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 473891,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 441891,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 223971,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "37/37/timer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 10249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          10
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      }
+    },
+    "75/0/native": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "75/0/plus16": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          75
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          75
+        ],
+        "release_ns": 0,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          75
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          75
+        ],
+        "release_ns": 0,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          75
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          75
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 0,
+        "polls_desc": [
+          75
+        ],
+        "release_ns": 0,
+        "via": "tasklet"
+      }
+    },
+    "75/0/producer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 96000,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 96000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "75/0/rx": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 473891,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 441891,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 223971,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "75/0/timer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 10249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          11
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      }
+    },
+    "75/37/native": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "75/37/plus16": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "75/37/producer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 96000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 96000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "75/37/rx": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 473891,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 441891,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 223971,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "75/37/timer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 10249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          48
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      }
+    },
+    "94/0/native": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "94/0/plus16": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          80,
+          14
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          80,
+          14
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          80,
+          14
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          80,
+          14
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          80,
+          14
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          80,
+          14
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          80,
+          14
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "94/0/producer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 96000,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 96000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "94/0/rx": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 473891,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 441891,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 223971,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "94/0/timer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 10249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 10032000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 10032000,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 10032000,
+        "polls_desc": [
+          64,
+          30
+        ],
+        "release_ns": 10032000,
+        "via": "tasklet"
+      }
+    },
+    "94/37/native": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 64000,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 64000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 64000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 499840,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 64000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 64000,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 64000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 64000,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 64000,
+        "via": "producer"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 64000,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 64000,
+        "via": "tasklet"
+      }
+    },
+    "94/37/plus16": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          67
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          67
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          67
+        ],
+        "release_ns": 249920,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          67
+        ],
+        "release_ns": 32000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          67
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          67
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 32000,
+        "polls_desc": [
+          64,
+          67
+        ],
+        "release_ns": 32000,
+        "via": "tasklet"
+      }
+    },
+    "94/37/producer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 128000,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 128000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "94/37/rx": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 505891,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 691811,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 255971,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [],
+        "release_ns": null,
+        "via": null
+      }
+    },
+    "94/37/timer": {
+      "both": {
+        "deferred": false,
+        "eligible_ns": 441891,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 10064000,
+        "via": "ack"
+      },
+      "ksoftirqd": {
+        "deferred": false,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 10064000,
+        "via": null
+      },
+      "late": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 10499840,
+        "via": "ack"
+      },
+      "owned": {
+        "deferred": true,
+        "eligible_ns": null,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 10064000,
+        "via": null
+      },
+      "peer": {
+        "deferred": false,
+        "eligible_ns": 191971,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 10064000,
+        "via": "ack"
+      },
+      "producer": {
+        "deferred": false,
+        "eligible_ns": 10064000,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 10064000,
+        "via": "tasklet"
+      },
+      "quiet": {
+        "deferred": false,
+        "eligible_ns": 10064000,
+        "polls_desc": [
+          64,
+          64,
+          3
+        ],
+        "release_ns": 10064000,
+        "via": "tasklet"
+      }
+    }
+  },
+  "peer_ns": 191971,
+  "repoll_ns": 32000,
+  "rx_ns": 249920,
+  "task_ns": 0,
+  "timer_ns": 10000000,
+  "truesize_B": 65536
+}
