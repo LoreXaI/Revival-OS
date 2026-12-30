@@ -45,7 +45,8 @@ check 881fce09b003c0aa4718f60f6f769769620c0a20fa7ba37f438f4ab9db6b7ec4 "${prefix
 # Keep the N256 input manifest immutable. Reconstruct the old Lua profile
 # from the installed candidate, then verify both sides against the B2 kit.
 cmp "$lcd/qcontrol-a125-events.patch" "$kit/lcd-events.patch"
-check ea344440d3d8c7dcb5e02343a0783447cfbd1a1aa8a3f3ace2b323f014db7895 "$lcd/a125-monitor.lua"
+check 59241cc19b19e2993da7dfe26bb9260525909c0dd97004911fc0d3f15cd034e3 "$lcd/a125-monitor.lua"
+check fcefc96c12ea55c06602e9be7f6cd0f78965c47ee17a7c1125f6c63abce090a7 "$kit/lcd-bbl.patch"
 check 567c1211726a7325d6198d212dee808e2eb58e0b4350596bda58bebf6c716108 "$kit/lcd-cache.patch"
 [[ -r $kit/outputs.sha256 ]] || fail 'Manca outputs.sha256'
 sha256sum "$emu"
@@ -54,7 +55,10 @@ mkdir -- "$dest"
 cd "$dest"
 export TMPDIR="$PWD"
 mkdir ref
-cp "$lcd/a125-monitor.lua" .
+# Remove only the post-B2 labels before replaying the historical experiment.
+patch --batch --fuzz=0 -R -s -o b2.lua "$lcd/a125-monitor.lua" < "$kit/lcd-bbl.patch"
+check ea344440d3d8c7dcb5e02343a0783447cfbd1a1aa8a3f3ace2b323f014db7895 b2.lua
+cp b2.lua a125-monitor.lua
 patch --batch --fuzz=0 -R -s -p4 < "$kit/lcd-cache.patch"
 while read -r hash file; do
     case "$file" in
@@ -74,7 +78,9 @@ patch --batch --fuzz=0 -s -p1 -d events < "$lcd/qcontrol-a125-events.patch"
 cp -a events pty
 sed -i 's@^#define LCD_RUN "/run"@#define LCD_RUN "./monitor"@' pty/lcd-events.h
 patch --batch --fuzz=0 -s -p4 -o a125-events.lua < "$kit/lcd-cache.patch"
-cmp a125-events.lua "$lcd/a125-monitor.lua"
+cmp a125-events.lua b2.lua
+patch --batch --fuzz=0 -s -o with-bbl.lua b2.lua < "$kit/lcd-bbl.patch"
+cmp with-bbl.lua "$lcd/a125-monitor.lua"
 
 tar xf "$lua"
 tar xf "$br" --strip-components=3 buildroot-2025.02.20/package/lua/5.4.8
@@ -113,4 +119,6 @@ for kind in host arm; do
         (cd arm && "$emu" -cpu arm926 ./check && "$emu" -cpu arm926 ./lua -E "$kit/test-cache.lua")
     fi
 done
+"$PWD/lua-host/lua" -E "$kit/test-mirror.lua" with-bbl.lua
+"$emu" -cpu arm926 ./arm/lua -E "$kit/test-mirror.lua" with-bbl.lua
 printf 'LCD offline PASS\n'

@@ -69,12 +69,12 @@ def build(work, archive, host):
 
 
 def replay_pair(path):
-    # These hashes identify the physical B2 experiment and its PTY-only twin.
+    # B2 binaries, current Lua profile including the three mirror labels.
     release, test = path / "qcontrol-events", path / "qcontrol-pty"
     for file, pin in (
         (release, "e2731b9f3574f2e6c2c0ed65846bb2aeffb268e14544af76cb65277060360c4c"),
         (test, "58d4efeaa21a238f751b9a1556fee873b15026317ee0193b6d3f834bf7fc562d"),
-        (HERE / "a125-monitor.lua", "ea344440d3d8c7dcb5e02343a0783447cfbd1a1aa8a3f3ace2b323f014db7895"),
+        (HERE / "a125-monitor.lua", "59241cc19b19e2993da7dfe26bb9260525909c0dd97004911fc0d3f15cd034e3"),
     ):
         if sha256(file.read_bytes()).hexdigest() != pin:
             raise ValueError(f"Unexpected LCD B2 input: {file.name}")
@@ -359,10 +359,33 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
                 uptime(426)
                 screen("Dischi standby", "192.168.50.50")
                 publish_text(events / "lcd-alert", "v1 900 error ext4-errors\n")
-                uptime(431)
+                uptime(426)
                 assert not select.select([master], [], [], 1.15)[0], "Future alert accepted"
                 publish_text(events / "active-alert", f"v2 90 warning disk-degrading 2 {alert_id}\n")
                 assert not select.select([master], [], [], 1.15)[0], "Expired advisory accepted"
+                # The producer selects a single RAID-wide v2 alert. Old v1
+                # history must not replay it after removal of active-alert.
+                active = events / "active-alert"
+                publish_text(events / "lcd-alert", "v1 426 error raid-bbl-overlap\n")
+                for level, code, label in (
+                    ("warning", "raid-bbl-unknown", "Verifica copie"),
+                    ("error", "raid-bbl", "Copia a rischio"),
+                    ("error", "raid-bbl-overlap", "Rischio 2 copie"),
+                ):
+                    publish_text(active, f"v2 426 {level} {code} - {alert_id}\n")
+                    screen(label, "Due tasti: OK")
+                publish_text(thermal / "chassis", "fan=fault power=0 fan_last=fault uptime_s=426\n")
+                screen("Errore ventola", "192.168.50.50")
+                (thermal / "chassis").unlink()
+                screen("Rischio 2 copie", "Due tasti: OK")
+                key(3)
+                screen("Rischio 2 copie", "Gia visto")
+                key(0)
+                active.unlink()
+                screen("Dischi standby", "192.168.50.50")
+                (events / "alert-acknowledged").unlink()
+                uptime(431)
+                assert not select.select([master], [], [], 1.15)[0], "Stale v1 RAID alert"
                 publish_text(events / "active-alert", f"v2 90 error smart-failure 2 {alert_id}\n")
                 screen("Errore SMART", "Baia 2 OK: 1+2")
                 key(3)

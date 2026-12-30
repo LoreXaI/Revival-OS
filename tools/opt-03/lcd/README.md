@@ -76,8 +76,12 @@ passa l’eseguibile a [install-lcd.sh](../../../buildroot/thermal-autonomy/lcd/
 che installa anche [a125-monitor.lua](../../../buildroot/thermal-autonomy/lcd/a125-monitor.lua).
 L’installatore controlla la compatibilità dei percorsi del monitor per
 evitare gli scambi con le varianti periodiche o PTY. Verificare anche
-le impronte dei due file nella radice finale contro le righe
-`qcontrol-events` e `a125-events.lua` di [outputs.sha256](outputs.sha256).
+l’impronta dell’eseguibile nella radice finale contro `qcontrol-events`
+di [outputs.sha256](outputs.sha256). La riga `a125-events.lua` fissa il
+profilo storico di B2. La ricetta rimuove e riapplica la sola
+[modifica delle etichette RAID](lcd-bbl.patch) e verifica anche la
+corrispondenza tra `with-bbl.lua` e il sorgente da installare. La prova
+PTY usa quest’ultimo insieme al gemello ARM di B2.
 Se si prepara il kit LCD Net, fornire lo stesso eseguibile come
 `panel/qcontrol-lcd` e come `--lcd-panel`. Per tornare alla coppia
 precedente ripristinare insieme ELF e Lua dall’immagine N256 verificata.
