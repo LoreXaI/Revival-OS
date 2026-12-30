@@ -114,6 +114,11 @@ def reduce_traces(traces):
         info=dict(mode=r['mode'])
         for endpoint in ('rx','tx'):
             info[endpoint]=analyse(**r[endpoint],mss=r['mss'])
+        origin=r['pc_begin_mod_10ms_ns']
+        check(type(origin) is int and 0<=origin<10*MS)
+        hits=info['tx']['groups']['all']['intervals']
+        info['tx']['monotonic_phase_ms']=[association([origin+h[j] for h in hits],
+                [h[2]-h[1] for h in hits]).get('mean_phase_ms') for j in (1,2)]
         summary.append(info)
     diffs={k:contrast(summary[1][k],summary[6][k]) for k in ('rx','tx')}
     # Post-hoc window specific to GE0, never a pass threshold for the ring.

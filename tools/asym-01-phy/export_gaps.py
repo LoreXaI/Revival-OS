@@ -12,7 +12,7 @@ def extract(first,tail):
         parse(rx,mode)
         check(tx['status']=='ok')
         sender=tx_trace(tx)
-        traces.append(dict(mode=mode,rx=rx_trace(rx),mss=sender.pop('mss'),tx=sender))
+        traces.append(dict(mode=mode,rx=rx_trace(rx),pc_begin_mod_10ms_ns=tx["begin_ns"]%10000000,mss=sender.pop('mss'),tx=sender))
     return traces
 
 if __name__=='__main__':
