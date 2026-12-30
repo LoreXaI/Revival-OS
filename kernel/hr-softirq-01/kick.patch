@@ -1,10 +1,12 @@
 --- a/drivers/net/ethernet/marvell/mv643xx_eth.c
 +++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
-@@ -1056,23 +1056,33 @@
+@@ -1056,23 +1056,36 @@
  	struct netdev_queue *nq = netdev_get_tx_queue(mp->dev, txq->index);
  	u32 hw_desc_ptr;
  	u32 expected_ptr;
 +	unsigned int phy_result = 0;
++	u64 phy_start = phy_on(1) && !READ_ONCE(timekeeping_suspended) ?
++			ktime_get_ns() : 0;
  
  	__netif_tx_lock(nq, smp_processor_id());
  
@@ -32,7 +34,8 @@
  	mp->work_tx_end &= ~(1 << txq->index);
 +	/* One event per call. Active, pointer equal or enable issued.
 +	 * Do not expose DMA addresses or read registers again. */
-+	PHY(1, 16, mp->dev->ifindex, txq->index, phy_result);
++	PHY(1, 16, mp->dev->ifindex, txq->index, phy_result,
++	    lower_32_bits(phy_start), upper_32_bits(phy_start));
  }
  
  static int txq_reclaim(struct tx_queue *txq, int budget, int force)
