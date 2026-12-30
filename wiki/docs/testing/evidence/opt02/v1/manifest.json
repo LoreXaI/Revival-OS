@@ -1,0 +1,25 @@
+{
+  "attachments": {
+    "records.json": "fae885364113b8757feecd9607b1cc998df349a591cd546ac64548e58f423fa0",
+    "results.json": "946d8792d192d71a87ca8645085a369f6701302228de21852367cb643af369d8"
+  },
+  "candidate": "8c18797d74b81813ff5fdf2dbec0e931226179e3",
+  "code": "c2f972f26c78600b68a7329b1bb7303a0728f1bc",
+  "compared": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+  "conditions": "Linux 6.12.119 0008/9, guest root, 256 MiB RAM, 100 Hz, 2 virtual disks, MD RAID1 metadata 1.0, NFSv3 TCP on loopback or isolated HTTP, verification of bytes, EOF, guest teardown.",
+  "limits": "No physical access. Throughput and IRQ not calibrated to the NAS. Only the simulator and reversible lab patches are delivered.",
+  "main": "dede857544d6acf3e9f1bfb91a962b63cadbb3fe",
+  "reproduce": [
+    "cd tools/kirkwood-sim/opt02",
+    "bash check.sh",
+    "See README.md for private acquisition and extraction"
+  ],
+  "sources": [
+    "ARM926 guest RAID1-OPT-02 11f62d77d875f4bd9d5f309120771cd2bef9480f, LDMIA-U, 22 boot logs and kit SHA-256 per run in records.json",
+    "ETH-06 paths-88-v1 and t0-85-v1, physical-94-v1, PHY-01 v3 on simulator 8e61ed1618b9891e8da4d6809d1475f5d3bf1a5e",
+    "Historical MC-13 e98548be4e43eae0ed06e000da2d0bc001abbd37; HTTP and TX SHA256SUMS in kit"
+  ],
+  "topic": "opt02",
+  "units": "Binary MiB and KiB. 512 B sectors. CPU guest busy ticks exclude idle and iowait. Gaps nearest rank p50,p95,p99,max in ms. Doses, diagnostics, write and veto fields defined in kit.",
+  "version": "v1"
+}

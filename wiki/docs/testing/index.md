@@ -1,5 +1,7 @@
 # Collaudi
 
+**[OPT-02 · Quale limite conviene cambiare?](opt02.md)** · NFSD, anticipo di md0, Lighttpd e sensibilità TX.
+
 **[SCHED-00 · Quando avanza il check?](sched00.md)** · Misure isolate, carico tardivo e limiti del confronto.
 
 **[SIM-08 · Ritmo del check RAID](sim08.md)** · Riscontro nel guest ARM926, decisioni MD e verifiche da distinguere sulla 96. [Credito, barriere e domanda CPU](sim08.md#come-distribuire-il-check-a-100-hz).
