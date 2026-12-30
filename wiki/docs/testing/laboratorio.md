@@ -20,7 +20,7 @@ Il [consolidamento 02](consolidamento-02.md) conserva le alternative scartate, l
 
 ## Candidata 1.91 · check e servizi {#sched-00}
 
-**Decisione SCHED-00.** Conservare il regolatore nativo, la soglia 4 della 0009 e i limiti MD di sistema. Resta aperta la continuità del servizio durante il check. Il [dossier con estratto e replay](https://github.com/LoreXaI/Revival-OS/blob/b6e7db16dca9eb256987ffdbccc83324e2f3d8d2/wiki/docs/testing/sched-00.md) distingue annullamento, validità delle misure e ripristino.
+**Decisione SCHED-00.** Conservare il regolatore nativo, la soglia 4 della 0009 e i limiti MD di sistema. Resta aperta la continuità del servizio durante il check. Il [dossier con estratto e replay](https://github.com/LoreXaI/Revival-OS/blob/b91e2f88ebcf1495e5d9201666c8a39709bf2191/wiki/docs/testing/sched-00.md) distingue annullamento, validità delle misure e ripristino.
 
 La manutenzione controlla il carico per ammettere i lavori. Durante il check, un servizio tardivo non riapre la finestra di ammissione. Il rilevatore del kernel osserva la domanda di I/O ordinario. La lettura cifrata da RAM può occupare CPU senza attivarlo. Nei [quattro avvii ARM926](https://github.com/LoreXaI/Revival-OS/blob/8e61ed1618b9891e8da4d6809d1475f5d3bf1a5e/wiki/docs/testing/sched00.md), a ritmo medio simile, il p95 del lettore dipende dalla fase della raffica. Il riporto frazionario riduce i picchi solo quando interviene il limite. Con il tetto distribuito di 200.000 KiB/s il modello non lo raggiunge.
 
@@ -28,7 +28,7 @@ Sul NAS due check con osservatori attivi avanzano a 53,42 e 57,50 MiB/s fra gli 
 
 ### Quali attività seguono?
 
-1. Verificare offline la cadenza IRQ prima di un nuovo confronto misto su hardware. La progettazione di un coordinatore SCHED-01 dipende dalla necessità dimostrata.
+1. Il prototipo che distanzia la seconda richiesta IRQ di almeno 50 ms dalla prima risposta ha superato le prove offline. Prima di attribuirgli un beneficio verificare sul NAS la disponibilità dei campioni e ottenere un GET concorrente valido. La progettazione di un coordinatore SCHED-01 dipende dalla necessità dimostrata.
 2. Trattare HTTP e NFS in OPT-02. Tenere separati ASYM-01, la rivalutazione RX di RC7 ed ETH-06 e la lettura anticipata selettiva.
 3. Per le prese eSATA seguire la scheda SATA-01-R con i dischi dedicati di Lore. Le spie SATA-02 richiedono una mappa fisica distinta. Revival Cluster resta successivo alla standalone.
 

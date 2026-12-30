@@ -122,7 +122,7 @@ La variante applicativa IOV120 può evitare 6.017.984 B raccolti a 1 MiB. Restan
 
 ### MD02 · quando riaprire il regolatore? {#regolatore}
 
-**SCHED-00 · mantenere il nativo.** I [tre turni fisici](laboratorio.md#sched-00) non hanno prodotto tempi SMB durante il check. Il primo intervento utile riguarda l'acquisitore. Riprodurre il ritardo all'apertura e distanziare l'invio successivo dalla prima risposta. Costo basso in replay. Conservare scadenze e veto su tempo non crescente. Solo dopo un confronto valido valutare se serva una modifica del firmware.
+**SCHED-00 · mantenere il nativo.** I [tre turni fisici](laboratorio.md#sched-00) non hanno prodotto tempi SMB durante il check. Il primo intervento riguarda l'acquisitore. Il prototipo conserva le scadenze e il veto su tempo non crescente. Dopo una prima risposta IRQ tardiva lascia almeno 50 ms prima della richiesta successiva. Superati 12 test ereditati e otto verifiche specifiche, resta la prova fisica. Solo dopo un confronto valido valutare se serva una modifica del firmware.
 
 **Quanto margine ci si può attendere?** Il [check libero][raid2] con LDMIA-U costa 12,85 ms CPU/MiB contro i 28,77 della replica REF, ma occupa ancora il 98,44% del core. A costo costante 32 MiB/s corrisponderebbero a circa il 41,1% del core. È una sensibilità lineare. Servono velocità realizzata, distribuzione delle raffiche e avanzamento simultaneo dei servizi per verificare quanto di quel margine sia utilizzabile. Un GET separato e il GET REF escluso dalla qualifica mista non rispondono alla domanda.
 
