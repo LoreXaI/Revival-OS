@@ -1,0 +1,25 @@
+echo 262144 > "$block"
+arm 23
+start_n
+(cd "$dir"; /mnt/probe ctl fill)
+mount_client
+(cd "$cl"; /mnt/probe ctl full)
+(cd "$dir"; /mnt/probe ctl prefix)
+stats
+rm "$dir/filler"
+(cd "$cl"; /mnt/probe ctl reset)
+sync
+umount "$cl"
+test "$(stat -c %s "$dir/out")" = 0
+for part in unaligned duo; do
+    : > "$dir/out"
+    mount_client
+    (cd "$cl"; /mnt/probe ctl "$part")
+    if test "$part" = unaligned; then (cd "$cl"; /mnt/probe read); fi
+    umount "$cl"
+    if test "$part" = duo; then (cd "$dir"; /mnt/probe ctl duoverify)
+    else (cd "$dir"; /mnt/probe ctl oddverify); fi
+    stats
+done
+rpc.nfsd 0
+off

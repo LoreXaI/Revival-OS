@@ -1,0 +1,138 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -328,6 +328,7 @@
+ 	int rx_ring_size;
+ 
+ 	int rx_desc_count;
++	int rx_parked; /* Mapped slots awaiting ordinary refill credit. */
+ 	int rx_curr_desc;
+ 	int rx_used_desc;
+ 
+@@ -503,6 +504,27 @@
+ 	}
+ }
+ 
++/* DIAG only, H3/96. Both data pointers are 2 mod 4, len >= ETH_HLEN.
++ * Read exactly the frame, never the prefix, FCS or trailing storage.
++ * Keep this out of line for independent object inspection.
++ */
++static noinline void cb128_copy(u8 *dst, const u8 *src, unsigned int len)
++{
++	*(u16 *)dst = READ_ONCE(*(const u16 *)src);
++	dst += 2;
++	src += 2;
++	len -= 2;
++
++	while (len >= 4) {
++		*(u32 *)dst = READ_ONCE(*(const u32 *)src);
++		dst += 4;
++		src += 4;
++		len -= 4;
++	}
++	while (len--)
++		*dst++ = READ_ONCE(*src++);
++}
++
+ static int rxq_process(struct rx_queue *rxq, int budget)
+ {
+ 	struct mv643xx_eth_private *mp = rxq_to_mp(rxq);
+@@ -523,21 +545,55 @@
+ 			break;
+ 		rmb();
+ 
++		/* H3 experiment only. byte_cnt includes two dummy bytes and FCS.
++		 * Keep the original map. Never shorten an unmap.
++		 */
+ 		skb = rxq->rx_skb[rxq->rx_curr_desc];
++		byte_cnt = rx_desc->byte_cnt;
++		if (byte_cnt <= 128 && byte_cnt >= ETH_HLEN + 6 &&
++		    (cmd_sts & (RX_FIRST_DESC | RX_LAST_DESC | ERROR_SUMMARY)) ==
++		    (RX_FIRST_DESC | RX_LAST_DESC) &&
++		    rx_desc->buf_size == 1536 && !skb->pfmemalloc &&
++		    IS_ALIGNED(rx_desc->buf_ptr, 32) &&
++		    IS_ALIGNED((unsigned long)(skb->data - 2), 32)) {
++			struct sk_buff *copy;
++
++			copy = netdev_alloc_skb_ip_align(mp->dev, byte_cnt - 6);
++			if (copy && unlikely(copy->pfmemalloc ||
++			    !IS_ALIGNED((unsigned long)copy->data + 2, 4))) {
++				dev_kfree_skb_any(copy);
++				copy = NULL;
++			}
++			if (copy) {
++				struct device *dev = mp->dev->dev.parent;
++				dma_addr_t addr = rx_desc->buf_ptr;
++
++				dma_sync_single_for_cpu(dev, addr,
++							rx_desc->buf_size,
++							DMA_FROM_DEVICE);
++				cb128_copy(copy->data, skb->data, byte_cnt - 6);
++				dma_sync_single_for_device(dev, addr,
++							   rx_desc->buf_size,
++							   DMA_FROM_DEVICE);
++				rxq->rx_parked++;
++				skb = copy;
++				goto consumed;
++			}
++		}
++
+ 		rxq->rx_skb[rxq->rx_curr_desc] = NULL;
++		dma_unmap_single(mp->dev->dev.parent, rx_desc->buf_ptr,
++				 rx_desc->buf_size, DMA_FROM_DEVICE);
++consumed:
+ 
+ 		rxq->rx_curr_desc++;
+ 		if (rxq->rx_curr_desc == rxq->rx_ring_size)
+ 			rxq->rx_curr_desc = 0;
+ 
+-		dma_unmap_single(mp->dev->dev.parent, rx_desc->buf_ptr,
+-				 rx_desc->buf_size, DMA_FROM_DEVICE);
+ 		rxq->rx_desc_count--;
+ 		rx++;
+ 
+ 		mp->work_rx_refill |= 1 << rxq->index;
+-
+-		byte_cnt = rx_desc->byte_cnt;
+ 
+ 		/*
+ 		 * Update statistics.
+@@ -611,6 +667,21 @@
+ 		struct rx_desc *rx_desc;
+ 		int size;
+ 		dma_addr_t dma;
++
++		/* Keep ring order even behind holes from a failed allocation. */
++		rx = rxq->rx_used_desc;
++		if (rxq->rx_skb[rx]) {
++			rx_desc = rxq->rx_desc_area + rx;
++			rxq->rx_parked--;
++			rxq->rx_desc_count++;
++			refilled++;
++			if (++rxq->rx_used_desc == rxq->rx_ring_size)
++				rxq->rx_used_desc = 0;
++			wmb();
++			rx_desc->cmd_sts = BUFFER_OWNED_BY_DMA | RX_ENABLE_INTERRUPT;
++			wmb();
++			continue;
++		}
+ 
+ 		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+ 
+@@ -1960,6 +2031,7 @@
+ 	rxq->rx_ring_size = mp->rx_ring_size;
+ 
+ 	rxq->rx_desc_count = 0;
++	rxq->rx_parked = 0;
+ 	rxq->rx_curr_desc = 0;
+ 	rxq->rx_used_desc = 0;
+ 
+@@ -2022,6 +2094,9 @@
+ 
+ 	rxq_disable(rxq);
+ 
++	/* After quiescence unmap parked and active buffers exactly once. */
++	rxq->rx_desc_count += rxq->rx_parked;
++	rxq->rx_parked = 0;
+ 	for (i = 0; i < rxq->rx_ring_size; i++) {
+ 		if (rxq->rx_skb[i]) {
+ 			struct rx_desc *desc = &rxq->rx_desc_area[i];

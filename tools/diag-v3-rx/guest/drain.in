@@ -1,0 +1,28 @@
+echo 262144 > "$block"
+arm 23
+start_n
+mount_client
+(cd "$cl"; exec /mnt/probe send first) &
+sender=$!
+until test "$(cat "${pg}_ok")" -gt 0; do kill -0 "$sender"; sleep .01; done
+kill -KILL "$owner"
+wait "$owner" || :
+exec 7>&-
+wait "$sender"
+stats
+(cd "$dir"; /mnt/probe verify first)
+(cd "$cl"; /mnt/probe verify first)
+umount "$cl"
+rpc.nfsd 0
+: >"$dir/out"
+arm 0
+start_n
+mount_client
+(cd "$cl"; /mnt/probe send rewrite)
+stats
+(cd "$dir"; /mnt/probe verify rewrite)
+(cd "$cl"; /mnt/probe verify rewrite)
+umount "$cl"
+rpc.nfsd 0
+off
+echo DRAIN-OK

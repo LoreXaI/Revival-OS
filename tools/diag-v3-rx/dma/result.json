@@ -1,0 +1,135 @@
+{
+  "full": {
+    "arm": {
+      "call_sites": {
+        "__dma_sync_single_for_cpu": "3894",
+        "__dma_sync_single_for_device": "38d4",
+        "cb128_copy": "38ac"
+      },
+      "cases": 14061,
+      "helper_sha256": "3087c214b5e4d720ab7b5f8acda1b33cfe173cc442b616a101d59681d1fd080e",
+      "loads": [
+        [
+          "1cc",
+          "ldrh"
+        ],
+        [
+          "1e4",
+          "ldr"
+        ],
+        [
+          "224",
+          "ldrb"
+        ]
+      ]
+    },
+    "host": {
+      "alloc_failures": 533,
+      "copied": 8989,
+      "cpu_sync_bytes": 13807104,
+      "device_sync_bytes": 13807104,
+      "dropped": 10859,
+      "fifo_sequences": 2208,
+      "frame_bytes": 13437152,
+      "map_failures": 1081,
+      "maps": 32383,
+      "processed": 29907,
+      "teardowns": 2980,
+      "unmaps": 32383,
+      "wraps": 14203
+    },
+    "object": "dc826dfd084971b40f66dbe89fdb69fec371a4b24195d4cab3b788033ae09e08",
+    "size_bytes": {
+      "bss": 16,
+      "data": 270,
+      "text": 22020
+    },
+    "source": "15efc8e2c08417860aac48f26a13e48b1f2f98c6b84c5b009f3d574556adbcef"
+  },
+  "inputs": {
+    "arm-copy.c": "3a1bdd6d46fe63aee32f68d5f57d140b092758bef9fc6f80fd93330da0976003",
+    "cb128-full.patch": "09131ef463d0685006a550c92fd0d2934b8aad9f706376d7d0e8c2729b78987b",
+    "cb128-prefix.patch": "9d5f17b4e72f766b0dc83769c30592f9c18715a438b4bc4f9218a03a72869ca5",
+    "fixture.c": "abf1d1041388468ee83518eaf1f612507023c71841438c4ecad30bdaaa1cadc2",
+    "replay.py": "111d308009c3029b41d91e47ac28cd67630e8d80594569de8d0b302694c42f38"
+  },
+  "prefix": {
+    "arm": {
+      "call_sites": {
+        "__dma_sync_single_for_cpu": "3898",
+        "__dma_sync_single_for_device": "38d8",
+        "cb128_copy": "38b0"
+      },
+      "cases": 14061,
+      "helper_sha256": "3087c214b5e4d720ab7b5f8acda1b33cfe173cc442b616a101d59681d1fd080e",
+      "loads": [
+        [
+          "1cc",
+          "ldrh"
+        ],
+        [
+          "1e4",
+          "ldr"
+        ],
+        [
+          "224",
+          "ldrb"
+        ]
+      ]
+    },
+    "host": {
+      "alloc_failures": 533,
+      "copied": 8989,
+      "cpu_sync_bytes": 885920,
+      "device_sync_bytes": 13807104,
+      "dropped": 10859,
+      "fifo_sequences": 2208,
+      "frame_bytes": 13437152,
+      "map_failures": 1081,
+      "maps": 32383,
+      "negative_controls": [
+        "fcs-read",
+        "short-cpu",
+        "short-device",
+        "short-unmap",
+        "parked-lost",
+        "missing-barrier"
+      ],
+      "processed": 29907,
+      "teardowns": 2980,
+      "unmaps": 32383,
+      "wraps": 14203
+    },
+    "object": "934161783aa20c8ac17fefb51056d43a5f086faa73c9c6897cf428aaa3426c3f",
+    "size_bytes": {
+      "bss": 16,
+      "data": 270,
+      "text": 22024
+    },
+    "source": "252763684b1cd89e7a6090bb5e77e5730d778edc8218daeabe894ecf6757f48a"
+  },
+  "ref": {
+    "host": {
+      "alloc_failures": 548,
+      "copied": 0,
+      "cpu_sync_bytes": 0,
+      "device_sync_bytes": 0,
+      "dropped": 10859,
+      "fifo_sequences": 2208,
+      "frame_bytes": 13437152,
+      "map_failures": 1111,
+      "maps": 35735,
+      "processed": 29907,
+      "teardowns": 2980,
+      "unmaps": 35735,
+      "wraps": 14203
+    },
+    "object": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+    "size_bytes": {
+      "bss": 16,
+      "data": 270,
+      "text": 21444
+    },
+    "source": "8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a"
+  }
+}

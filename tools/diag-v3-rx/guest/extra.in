@@ -1,0 +1,15 @@
+echo 262144 > "$block"
+touch "$dir/other"
+chown "$u:$g" "$dir/other"
+chmod 0600 "$dir/other"
+arm 23
+start_n
+mount_client
+(cd "$cl"; /mnt/probe extra stress)
+(cd "$dir"; /mnt/probe extra other)
+stats
+(cd "$cl"; /mnt/probe extra live)
+stats
+umount "$cl"
+rpc.nfsd 0
+off

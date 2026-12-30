@@ -1,0 +1,11 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -569,7 +569,7 @@
+ 				dma_addr_t addr = rx_desc->buf_ptr;
+ 
+ 				dma_sync_single_for_cpu(dev, addr,
+-							rx_desc->buf_size,
++							ALIGN(byte_cnt, 32),
+ 							DMA_FROM_DEVICE);
+ 				cb128_copy(copy->data, skb->data, byte_cnt - 6);
+ 				dma_sync_single_for_device(dev, addr,

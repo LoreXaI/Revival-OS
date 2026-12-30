@@ -1,0 +1,65 @@
+# In the disposable loopback guest only. Controller stdin is a pipe kept by the parent.
+grep -qw opt01.synthetic=1 /proc/cmdline
+test ! -e /sys/module/nfsd/parameters/rxpage
+test ! -e /sys/module/sunrpc/parameters/rx_align
+pg=/sys/module/nfsd/parameters/rxpage
+stats() {
+    if test -r /proc/rxcopy; then cat /proc/rxcopy; fi
+    echo "STATS $(cat "${pg}_eligible") $(cat "${pg}_ok") $(cat "${pg}_cache") $(cat "${pg}_error") $(cat "${pg}_noslot")"
+}
+mkfifo /tmp/cmd
+arm() {
+    : >/tmp/state
+    /mnt/control "$1" "$dir/out" </tmp/cmd >/tmp/state &
+    owner=$!
+    exec 7>/tmp/cmd
+    n=0
+    until grep -qx "ARMED $1" /tmp/state; do
+        n=$((n+1))
+        test "$n" -lt 100
+        sleep .05
+    done
+    cat /tmp/state
+}
+off() {
+    echo Q >&7
+    exec 7>&-
+    wait "$owner"
+    grep -x DISARMED /tmp/state
+}
+mount_client() {
+    /sbin/mount.nfs "127.0.0.1:$dir" "$cl" -o vers=3,tcp,nolock,rw,sec=sys,nosuid,nodev,noexec
+    grep ' /tmp/nfs-read ' /proc/mounts | grep 'wsize=262144'
+}
+arm 23
+kill -KILL "$owner"
+wait "$owner" || :
+exec 7>&-
+arm 0
+off
+if test -r /proc/rxcopy; then echo 8 >/proc/sys/kernel/printk; fi
+echo OWNER-DEATH-OK
+stats
+for spec in @ORDER@; do
+    echo 262144 > "$block"
+    : >"$dir/out"
+    arm "$spec"
+    start_n
+    test "$(cat "$block")" = 262144
+    if test @PROFILE@ = mixed; then (cd "$dir"; /mnt/probe seed mixed); fi
+    mount_client
+    for part in first rewrite; do
+        echo "PART $part"
+        (cd "$cl"; /mnt/probe send "$part")
+        (cd "$dir"; /mnt/probe verify "$part")
+        (cd "$cl"; /mnt/probe verify "$part")
+        stats
+    done
+    grep -E 'WRITE:|COMMIT:' /proc/self/mountstats
+    umount "$cl"
+    rpc.nfsd 0
+    off
+    test "$(stat -c %i "$dir/out")" = "$ino"
+    (cd "$dir"; /mnt/probe verify rewrite)
+    echo "DONE $spec"
+done
