@@ -1,6 +1,6 @@
 # Dashboard 1.91 · cosa deve restare raggiungibile?
 
-Il riferimento è `candidate/1.91` a `fae71d476c16c0ec19459afcd7da7f8fe9f70b08` del 27 dicembre 2026. Questa è la fotografia del codice **prima** delle modifiche di `experimental/dashboard-191`. Una funzione elencata ha un percorso nel sorgente. La verifica sul browser, su ARM926 e sul TS-419P+ resta distinta. Per metodo e stato consolidato vale `main` a `6e617046795c67d2855106d51abc57a8c45a60d4`.
+Il riferimento è `candidate/1.91` a `fae71d476c16c0ec19459afcd7da7f8fe9f70b08` del 27 dicembre 2026. Questa è la fotografia del codice **prima** delle modifiche di [`experimental/dashboard-191`](https://github.com/LoreXaI/Revival-OS/tree/8b29e065118d6c5cbf47646b90be5228896f5d58). Una funzione elencata ha un percorso nel sorgente. La verifica sul browser, su ARM926 e sul TS-419P+ resta distinta. Per metodo e stato consolidato vale `main` a `6e617046795c67d2855106d51abc57a8c45a60d4`.
 
 ## Percorsi già presenti
 

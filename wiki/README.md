@@ -1,5 +1,7 @@
 # Wiki di Revival OS
 
+[SCHED-00](docs/testing/sched00.md) verifica la manutenzione della candidata dopo LDMIA-U. Il quaderno SCHED-01 rimane distinto.
+
 **Ramo experimental/sched-01.** [Quaderno SCHED-01](docs/testing/sched01.md) · Ricerca documentale. Le sezioni seguenti provengono dalla candidata 1.91 a `c2d0cab`.
 
 **Candidata 1.91 r5.** [Consegna dei campioni storage e recupero dopo contesa](docs/testing/sys-01-functional.md) · [Avvio e ripristino di Samba S1](docs/testing/samba-s1.md) · [Indice delle qualifiche](docs/testing/index.md).

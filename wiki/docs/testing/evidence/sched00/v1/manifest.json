@@ -1,0 +1,56 @@
+{
+  "attachments": {
+    "guest.json": "a392d04ab22d70325b7246f4bdbb8f34854525349f7bb0e43483805529691bf8",
+    "policy-source.json": "ac3d661ca4fac359fe90172b672b73ad77a6a63b829d54e37389afbdedcb66c3",
+    "policy.json": "2adeb2add448ac70408e0d6591153f0a829c11a238fa534f681d064b541c987d"
+  },
+  "candidate": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+  "conditions": "Synthetic BusyBox fixture and historical guest traces. ARTIFACTS: policy-source and history guest inputs pinned in JSON.",
+  "limits": "No joint physical observation. Raw consoles and images private. No firmware change.",
+  "method": "55dcc629b39a96f81bf3f073cee593295fa0ff97",
+  "reproduce": [
+    "cd tools/sched00",
+    "python3 -B policy.py ../.. | cmp - policy.json",
+    "python3 -B history/guest.py | cmp - history/guest.json"
+  ],
+  "sources": [
+    {
+      "commit": "b2cde847a108671964de316f56300ab40dcc5170",
+      "path": "tools/sched00/README.md",
+      "sha256": "ba75bf0ad7f635c896aa4e1bee4a2fd46c2a32446666e6090e75efdc65a6e1a1"
+    },
+    {
+      "commit": "b2cde847a108671964de316f56300ab40dcc5170",
+      "path": "tools/sched00/history/README.md",
+      "sha256": "8107ecc6a6fb12543442154285b2553545a8708e9f3b701a42d31330b40bbd6c"
+    },
+    {
+      "commit": "b2cde847a108671964de316f56300ab40dcc5170",
+      "path": "tools/sched00/history/guest.json",
+      "sha256": "a392d04ab22d70325b7246f4bdbb8f34854525349f7bb0e43483805529691bf8"
+    },
+    {
+      "commit": "b2cde847a108671964de316f56300ab40dcc5170",
+      "path": "tools/sched00/history/guest.py",
+      "sha256": "3fc305019998bcc0a70b58757dd4ee14c9c4bf754bd861a5dc02f7e3894e8088"
+    },
+    {
+      "commit": "b2cde847a108671964de316f56300ab40dcc5170",
+      "path": "tools/sched00/policy-source.json",
+      "sha256": "ac3d661ca4fac359fe90172b672b73ad77a6a63b829d54e37389afbdedcb66c3"
+    },
+    {
+      "commit": "b2cde847a108671964de316f56300ab40dcc5170",
+      "path": "tools/sched00/policy.json",
+      "sha256": "2adeb2add448ac70408e0d6591153f0a829c11a238fa534f681d064b541c987d"
+    },
+    {
+      "commit": "b2cde847a108671964de316f56300ab40dcc5170",
+      "path": "tools/sched00/policy.py",
+      "sha256": "e34179405fe290fc6d0d02dbb4a12ce31bac115a1039ba7ddff389e7ddd5932f"
+    }
+  ],
+  "topic": "sched00",
+  "units": "KiB/s limits, MiB/s observed, ms latency, 10 ms ticks, 512-byte sectors",
+  "version": "v1"
+}

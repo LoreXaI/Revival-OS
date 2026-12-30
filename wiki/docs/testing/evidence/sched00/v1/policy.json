@@ -1,0 +1,70 @@
+{
+  "scope": "host-fixture",
+  "rows": [
+    {
+      "event": "cpu_80_percent",
+      "status": "deferred",
+      "reason": "load",
+      "action": "idle",
+      "load_windows": 1,
+      "smart_probes": 0
+    },
+    {
+      "event": "network_plus_4_MiB",
+      "status": "deferred",
+      "reason": "network",
+      "action": "idle",
+      "load_windows": 1,
+      "smart_probes": 0
+    },
+    {
+      "event": "standby",
+      "status": "deferred",
+      "reason": "standby",
+      "action": "idle",
+      "load_windows": 1,
+      "smart_probes": 2
+    },
+    {
+      "event": "eligible",
+      "status": "deferred",
+      "reason": "settling",
+      "action": "idle",
+      "load_windows": 1,
+      "smart_probes": 4
+    },
+    {
+      "event": "eligible_after_300_s",
+      "status": "running",
+      "reason": null,
+      "action": "check",
+      "load_windows": 1,
+      "smart_probes": 6
+    },
+    {
+      "event": "late_demand",
+      "status": "running",
+      "reason": null,
+      "action": "check",
+      "load_windows": 0,
+      "smart_probes": 0
+    },
+    {
+      "event": "protection_unknown_owner",
+      "status": "deferred",
+      "reason": "storage_protection",
+      "action": "check",
+      "load_windows": 0,
+      "smart_probes": 0
+    },
+    {
+      "event": "protection_known_owner",
+      "status": "idle",
+      "reason": null,
+      "action": "idle",
+      "load_windows": 0,
+      "smart_probes": 0
+    }
+  ],
+  "retry_s": 1800
+}

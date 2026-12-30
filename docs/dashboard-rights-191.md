@@ -1,6 +1,6 @@
 # Quali regole riguardano una persona e una cartella?
 
-Nel ramo `experimental/dashboard-191` per la candidata 1.91, aprire **Permessi per cartella → Accessi per persona e cartella**. Scegliere una persona e indicare un percorso relativo. La vista descrive le regole pubblicate per il volume dati. L'accesso a un file specifico richiede una verifica distinta. Le aree private mantengono il proprio pannello.
+Nel ramo [`experimental/dashboard-191`](https://github.com/LoreXaI/Revival-OS/tree/8b29e065118d6c5cbf47646b90be5228896f5d58) per la candidata 1.91, aprire **Permessi per cartella → Accessi per persona e cartella**. Scegliere una persona e indicare un percorso relativo. La vista descrive le regole pubblicate per il volume dati. L'accesso a un file specifico richiede una verifica distinta. Le aree private mantengono il proprio pannello.
 
 ## Come leggere il risultato
 

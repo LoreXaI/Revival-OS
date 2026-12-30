@@ -1,5 +1,7 @@
 # Collaudi
 
+**[SCHED-00 · Manutenzione dopo LDMIA-U](sched00.md)** · Misure isolate, carico tardivo e limiti del confronto.
+
 **Ricerca aperta · [SCHED-01](sched01.md)** · [Domanda, cache e registro DOM](sched01.md#domanda) · [Dipendenze, priorità e dodici ipotesi](sched01.md#dep) · Lavoro evitabile e confronto fra architetture. I collaudi seguenti sono ereditati dalla candidata.
 
 [Dashboard 1.91 · integrazione e limiti delle prove LED](console-191.md)

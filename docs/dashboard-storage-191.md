@@ -1,6 +1,6 @@
 # Dischi e volumi nella proposta per 1.91
 
-Esperimento `experimental/dashboard-191`, base candidata `fae71d4`. Riferimento per il metodo 1.1 in main `6e61704`. Il banco di questa verifica è Firefox con dati sintetici. Nessuna modifica a firmware, configurazione, dischi o servizio di monitoraggio del TS-419P+.
+Esperimento [`experimental/dashboard-191`](https://github.com/LoreXaI/Revival-OS/tree/8b29e065118d6c5cbf47646b90be5228896f5d58), base candidata `fae71d4`. Riferimento per il metodo 1.1 in main `6e61704`. Il banco di questa verifica è Firefox con dati sintetici. Nessuna modifica a firmware, configurazione, dischi o servizio di monitoraggio del TS-419P+.
 
 ## Posso usare il disco nella baia 3 per una nuova condivisione?
 

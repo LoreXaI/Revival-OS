@@ -1,5 +1,7 @@
 # SCHED-01 · Quanto coordinamento serve a Revival OS?
 
+**Aggiornamento sulla 1.91** · [SCHED-00, check LDMIA-U e domanda dopo la partenza](sched00.md). I risultati storici seguenti conservano i riferimenti originali.
+
 **Quaderno di ricerca · 28 dicembre 2026 · TS-419P+, ARM926 single-core.** Prima di progettare un coordinatore, misurare la contesa che rimane dopo aver eliminato il lavoro evitabile e distribuito meglio i lotti nei singoli sottosistemi. Se i produttori locali proteggono già le consegne e fanno avanzare la manutenzione, è accettabile conservare il sistema attuale.
 
 Ramo `experimental/sched-01` derivato da `candidate/1.91` a `c2d0cab`. Ricognizione di C secondo il [Metodo 1.1 di main](https://github.com/LoreXaI/Revival-OS/blob/6e61704/wiki/docs/testing/metodo-laboratorio.md). **Nessun mandato implementativo, nuova sonda, accesso al banco o scelta di architettura.** La [composizione 96](p4.md) resta distinta dalle modifiche successive della candidata e dalla stabile. Le pagine ereditate descrivono le rispettive versioni.

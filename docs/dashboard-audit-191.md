@@ -1,6 +1,6 @@
 # Dashboard 1.91 · confronto dei due censimenti
 
-Sul ramo `experimental/dashboard-191` l'interfaccia copre 34 indirizzi espliciti, più gli approfondimenti per baia e i domini che il catalogo rende disponibili. La base locale è `fae71d4`. Rispetto ad `a10ad8e`, usato per il secondo censimento, cambiano solo due pagine wiki. La versione installata sul NAS resta fuori da questa prova.
+Sul ramo [`experimental/dashboard-191`](https://github.com/LoreXaI/Revival-OS/tree/8b29e065118d6c5cbf47646b90be5228896f5d58) l'interfaccia copre 34 indirizzi espliciti, più gli approfondimenti per baia e i domini che il catalogo rende disponibili. La base locale è `fae71d4`. Rispetto ad `a10ad8e`, usato per il secondo censimento, cambiano solo due pagine wiki. La versione installata sul NAS resta fuori da questa prova.
 
 ## Che cosa ha anticipato il gruppo?
 

@@ -2,7 +2,7 @@
 
 Il selettore **Posizioni** deriva dalle radici autorizzate per la sessione. Nella radice scelta, la matita consente di scrivere un percorso come `/Attività & foto/2026`. La barra iniziale indica quella posizione. L’icona del cestino apre una conferma con percorso, nome e **Annulla** già selezionato. L’eliminazione è definitiva.
 
-Proposta per `experimental/dashboard-191`, base candidata `fae71d4`. Riferimento di main `6e61704`. Il confronto riguarda il client web. Servizio, configurazione dei volumi e autorizzazioni restano invariati.
+Proposta per [`experimental/dashboard-191`](https://github.com/LoreXaI/Revival-OS/tree/8b29e065118d6c5cbf47646b90be5228896f5d58), base candidata `fae71d4`. Riferimento di main `6e61704`. Il confronto riguarda il client web. Servizio, configurazione dei volumi e autorizzazioni restano invariati.
 
 ## Funzioni e vincoli
 
