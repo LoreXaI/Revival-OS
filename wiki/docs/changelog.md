@@ -7,6 +7,9 @@
 - **Monitoraggio.** [OPT-03](testing/opt-03.md) porta il supervisore in C e il monitor LCD a eventi. La candidata mantiene RX128, TX512 e le temporizzazioni H3. Le varianti DIAG-V3 restano sperimentali.
 - **Registro dei blocchi difettosi.** [RAID1-BBL-02](testing/raid1-bbl-02.md) aggiunge in SMART la verifica di compatibilità e una procedura amministrativa distinta per predisporre il registro. Sul TS-419P+ sono state verificate due riserve da 4 KiB, predisposte dalla dashboard senza riavvio. La sola ispezione lascia invariati i metadati. L’attivazione sospende i servizi del volume e richiede un backup verificato.
 
+- **Verifica della p1 prima dell’ispezione BBL.** Un percorso duplicato poteva far restituire a `debugfs` un risultato vuoto con codice di uscita zero. Lo [strumento di verifica sul PC](testing/raid1-bbl-02.md#ispezione-del-raid-qnap-legacy) usa ora il percorso assoluto dell’immagine e controlla i messaggi di errore, il contenuto e l’impronta SHA-256 di `storage-protection.sh`. Sei test di regressione superati. La p1 ricomposta è identica a quella installata (`bfbc1f3f`).
+- **Servizi dopo l’attivazione BBL.** Le [prove separate SMB3 cifrato e NFSv3](testing/raid1-bbl-02.md#come-hanno-risposto-i-servizi-dopo-il-rimontaggio) hanno confermato lettura e scrittura sul RAID rimontato. L’account temporaneo non poteva accedere alla condivisione principale ed è stato rimosso. Restano da confermare lo standby con l’operatore e la persistenza delle BBL al prossimo riavvio programmato.
+
 **[LCD-EVENT sul Feroceon](testing/h3-191.md#lcd-event).** Dopo la rimozione del polling del monitor da 300 ms, il display ha segnalato la disconnessione Ethernet, rilevato il ritorno del collegamento e aggiornato l’indirizzo IP senza ritardo percepibile né intervento manuale sul servizio.
 
 La [qualifica RAID1-READ](testing/raid1-read-phy.md) conferma
