@@ -1,0 +1,27 @@
+Subject: [EXPERIMENT SATA-01B] ARM: dts: kirkwood: select TS419-6282 SATA activity pins
+
+Alternative to SATA-01, never stack them. Use the board-specific groups
+proposed by Ben Hutchings in Debian #855017 (message 54, 2017-02-20).
+Restrict the change to the 6282 board and leave the SoC groups intact.
+The activity lines need board verification before enabling this variant.
+
+--- a/arch/arm/boot/dts/marvell/kirkwood-ts419-6282.dts
++++ b/arch/arm/boot/dts/marvell/kirkwood-ts419-6282.dts
+@@ -18,2 +18,17 @@
+ &pciec { status = "okay"; };
+ &pcie1 { status = "okay"; };
++
++&pinctrl {
++	ts419_sata0_act: pmx-ts419-sata0-act {
++		marvell,function = "sata0";
++		marvell,pins = "mpp15";
++	};
++	ts419_sata1_act: pmx-ts419-sata1-act {
++		marvell,function = "sata1";
++		marvell,pins = "mpp16";
++	};
++};
++
++&sata {
++	pinctrl-0 = <&ts419_sata0_act &ts419_sata1_act>;
++};

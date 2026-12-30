@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 
@@ -55,7 +56,7 @@ def read_catalog():
     return ordered, entries
 
 
-def verify_archive(archive, manifest, patches):
+def verify_archive(archive, manifest, patches, sata_01b=False):
     require(sha256(archive) == manifest["sha256"], "The Linux source archive digest differs.")
     with tempfile.TemporaryDirectory(prefix="revival-kernel-") as staging:
         subprocess.run(["tar", "-xJf", archive, "--strip-components=1", "-C", staging], check=True)
@@ -65,6 +66,10 @@ def verify_archive(archive, manifest, patches):
                     ["patch", "--batch", "--forward", "--fuzz=0", "-p1"],
                     cwd=staging, stdin=diff, check=True,
                 )
+        if sata_01b:
+            # H3 uses a private copy of the board DTS. Never stack it on firstboot.
+            test = KERNEL / "candidate-191/sata/test_dt.py"
+            subprocess.run([sys.executable, "-B", test, staging], check=True)
     print(f"PASS {manifest['version']} source and {len(patches)} patches")
 
 
@@ -74,7 +79,11 @@ def main():
     parser.add_argument(
         "--firstboot", action="store_true", help="also check the extra TS-419P+ first-boot DTB patch"
     )
+    parser.add_argument(
+        "--sata-01b", action="store_true", help="also verify the separate H3-01B board profile"
+    )
     args = parser.parse_args()
+    require(not args.sata_01b or args.archive, "--sata-01b requires --archive.")
     require(not args.firstboot or args.archive, "--firstboot requires --archive.")
     manifest = json.loads((KERNEL / "upstream/manifest.json").read_text())
     require(manifest["schema"] == 1, "Unsupported source manifest.")
@@ -87,7 +96,7 @@ def main():
     if args.archive:
         if args.firstboot:
             patches.extend(item["file"] for item in entries if item["subsystem"] == "firstboot")
-        verify_archive(args.archive.resolve(), manifest, patches)
+        verify_archive(args.archive.resolve(), manifest, patches, args.sata_01b)
 
 
 if __name__ == "__main__":
