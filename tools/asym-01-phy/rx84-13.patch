@@ -1,0 +1,20 @@
+--- a/rx84.c
++++ b/rx84.c
+@@ -102,7 +102,7 @@
+     ull cpu=ns(CLOCK_PROCESS_CPUTIME_ID),start=ns(CLOCK_MONOTONIC),first=0;
+     CHECK(write(STDOUT_FILENO,"ARMED\n",6)==6);
+     for (unsigned i=0;i<mib*16;i++) {
+-        if (i%16==0) {
++        if (i%13==0) {
+             struct pollfd p={.fd=STDIN_FILENO,.events=POLLIN};
+             CHECK(poll(&p,1,0)==0);
+         }
+@@ -161,7 +161,7 @@
+            active,us(b.ru_utime)-us(a.ru_utime),us(b.ru_stime)-us(a.ru_stime),
+            first?first-start:0,marks[mib*16-1]-start,b.ru_majflt-a.ru_majflt);
+     for(unsigned i=1;i<mib*16;i++) printf("%s%llu",i==1?"":",",marks[i]-marks[i-1]);
+-    puts("]}");
++    printf("],\"start_mono_ns\":%llu}\n",start);
+     if (mode<SCAN) {
+         fputs("TCPINFO ",stdout);
+         emit(&pre);

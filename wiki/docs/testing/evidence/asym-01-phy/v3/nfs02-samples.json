@@ -1,0 +1,3372 @@
+{
+  "closure": {
+    "final": "FINAL_OK",
+    "ordinary_binding_matches": true,
+    "restored": true,
+    "retired": true
+  },
+  "history": [
+    {
+      "delivered_bytes": 1048613,
+      "fsync_ns": 14997996,
+      "useful_elapsed_ns": 15112767
+    },
+    {
+      "delivered_bytes": 1048613,
+      "fsync_ns": 14888126,
+      "useful_elapsed_ns": 15028867
+    }
+  ],
+  "marker_B": 4,
+  "rows": [
+    {
+      "arm": 1,
+      "case": "single",
+      "client_edges": [
+        {
+          "clock_ns": [
+            25120044497009,
+            25120044943655
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25120049725384,
+            25120050239110
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 136,
+              "bytes_sent": 262276,
+              "errors": 0,
+              "execute_ms": 4,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 1,
+              "response_ms": 3,
+              "transmissions": 1
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25120050592035,
+            25120051025950
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 136,
+              "bytes_sent": 262276,
+              "errors": 0,
+              "execute_ms": 4,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 1,
+              "response_ms": 3,
+              "transmissions": 1
+            }
+          }
+        }
+      ],
+      "functional_ok": true,
+      "geometry": {
+        "rsize": 262144,
+        "wsize": 262144
+      },
+      "mount_released": true,
+      "post": {
+        "arm": 1,
+        "case": "single",
+        "object_label": 1,
+        "sha256": "a7f5da2d9c553b4f1b3c7acc5f3fefa5821e54571167416c07e19f2898cfe912",
+        "size": 262144
+      },
+      "pre": {
+        "arm": 1,
+        "case": "single",
+        "object_label": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "profile_kib": 256,
+      "server_edges": [
+        {
+          "clock_cs": [
+            778177,
+            778181
+          ],
+          "cpu": [
+            34840,
+            0,
+            58685,
+            674497,
+            6089,
+            0,
+            4066,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947541907,
+            712208
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            469284
+          ],
+          "proc3": [
+            22,
+            8,
+            460,
+            27,
+            153,
+            191,
+            0,
+            22717,
+            5,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            43,
+            4,
+            2,
+            2
+          ],
+          "softirq": {
+            "NET_RX": 590634,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 428683,
+            "OutSegs": 4198415,
+            "RetransSegs": 386
+          }
+        },
+        {
+          "clock_cs": [
+            778522,
+            778525
+          ],
+          "cpu": [
+            34904,
+            0,
+            58930,
+            674531,
+            6089,
+            0,
+            4068,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947541972,
+            974352
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            468740
+          ],
+          "proc3": [
+            22,
+            10,
+            464,
+            27,
+            155,
+            194,
+            0,
+            22718,
+            6,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            44,
+            6,
+            3,
+            2
+          ],
+          "softirq": {
+            "NET_RX": 590789,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 428800,
+            "OutSegs": 4198507,
+            "RetransSegs": 386
+          }
+        }
+      ],
+      "transfer": {
+        "case": "single",
+        "completed_bytes": 262144,
+        "expected_post_sha256": "a7f5da2d9c553b4f1b3c7acc5f3fefa5821e54571167416c07e19f2898cfe912",
+        "fsync_completed": true,
+        "fsync_end_ns": 25120049723524,
+        "fsync_start_ns": 25120045032846,
+        "offset": 0,
+        "post_blocks_512": 512,
+        "post_sha256": "a7f5da2d9c553b4f1b3c7acc5f3fefa5821e54571167416c07e19f2898cfe912",
+        "post_size": 262144,
+        "pre_blocks_512": 0,
+        "pre_size": 0,
+        "verification_end_ns": 25120050586395,
+        "verification_start_ns": 25120050298801,
+        "verified": true,
+        "write_cpu_ns": 42530,
+        "write_end_ns": 25120045031196,
+        "write_size": 262144,
+        "write_start_ns": 25120044990515,
+        "writes": [
+          {
+            "end_ns": 25120045030096,
+            "offset": 0,
+            "requested": 262144,
+            "start_ns": 25120044990995,
+            "written": 262144
+          }
+        ]
+      }
+    },
+    {
+      "arm": 2,
+      "case": "new",
+      "client_edges": [
+        {
+          "clock_ns": [
+            25133575729221,
+            25133576167776
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25133820458438,
+            25133820987475
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 8840,
+              "bytes_sent": 16785836,
+              "errors": 0,
+              "execute_ms": 8302,
+              "major_timeouts": 0,
+              "operations": 65,
+              "queue_ms": 6295,
+              "response_ms": 2006,
+              "transmissions": 65
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25133830058747,
+            25133830453661
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 8840,
+              "bytes_sent": 16785836,
+              "errors": 0,
+              "execute_ms": 8302,
+              "major_timeouts": 0,
+              "operations": 65,
+              "queue_ms": 6295,
+              "response_ms": 2006,
+              "transmissions": 65
+            }
+          }
+        }
+      ],
+      "functional_ok": true,
+      "geometry": {
+        "rsize": 262144,
+        "wsize": 262144
+      },
+      "mount_released": true,
+      "post": {
+        "arm": 2,
+        "case": "new",
+        "object_label": 2,
+        "sha256": "610d116fe9475b6071bc27d9ac05d57d05b631f336b6998c4ee86ee2715fee0a",
+        "size": 16777253
+      },
+      "pre": {
+        "arm": 2,
+        "case": "new",
+        "object_label": 2,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "profile_kib": 256,
+      "server_edges": [
+        {
+          "clock_cs": [
+            779484,
+            779488
+          ],
+          "cpu": [
+            35103,
+            0,
+            59687,
+            674536,
+            6089,
+            0,
+            4069,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947541972,
+            974352
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            469208
+          ],
+          "proc3": [
+            22,
+            10,
+            464,
+            27,
+            155,
+            194,
+            0,
+            22718,
+            6,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            44,
+            6,
+            3,
+            2
+          ],
+          "softirq": {
+            "NET_RX": 591002,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 428828,
+            "OutSegs": 4198536,
+            "RetransSegs": 386
+          }
+        },
+        {
+          "clock_cs": [
+            779905,
+            779909
+          ],
+          "cpu": [
+            35173,
+            0,
+            59945,
+            674617,
+            6089,
+            0,
+            4081,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947542037,
+            17751605
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            448760
+          ],
+          "proc3": [
+            22,
+            12,
+            468,
+            27,
+            157,
+            197,
+            0,
+            22719,
+            71,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            45,
+            8,
+            4,
+            3
+          ],
+          "softirq": {
+            "NET_RX": 591991,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 429821,
+            "OutSegs": 4198785,
+            "RetransSegs": 386
+          }
+        }
+      ],
+      "transfer": {
+        "case": "new",
+        "completed_bytes": 16777253,
+        "expected_post_sha256": "610d116fe9475b6071bc27d9ac05d57d05b631f336b6998c4ee86ee2715fee0a",
+        "fsync_completed": true,
+        "fsync_end_ns": 25133820456188,
+        "fsync_start_ns": 25133577529363,
+        "offset": 0,
+        "post_blocks_512": 32776,
+        "post_sha256": "610d116fe9475b6071bc27d9ac05d57d05b631f336b6998c4ee86ee2715fee0a",
+        "post_size": 16777253,
+        "pre_blocks_512": 0,
+        "pre_size": 0,
+        "verification_end_ns": 25133830053166,
+        "verification_start_ns": 25133821071526,
+        "verified": true,
+        "write_cpu_ns": 1314570,
+        "write_end_ns": 25133577527603,
+        "write_size": 16777253,
+        "write_start_ns": 25133576214766,
+        "writes": [
+          {
+            "end_ns": 25133576243957,
+            "offset": 0,
+            "requested": 262144,
+            "start_ns": 25133576215136,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576266447,
+            "offset": 262144,
+            "requested": 262144,
+            "start_ns": 25133576245387,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576288967,
+            "offset": 524288,
+            "requested": 262144,
+            "start_ns": 25133576267457,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576310648,
+            "offset": 786432,
+            "requested": 262144,
+            "start_ns": 25133576289507,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576330998,
+            "offset": 1048576,
+            "requested": 262144,
+            "start_ns": 25133576310958,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576352058,
+            "offset": 1310720,
+            "requested": 262144,
+            "start_ns": 25133576331368,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576373108,
+            "offset": 1572864,
+            "requested": 262144,
+            "start_ns": 25133576352378,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576393919,
+            "offset": 1835008,
+            "requested": 262144,
+            "start_ns": 25133576373478,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576414819,
+            "offset": 2097152,
+            "requested": 262144,
+            "start_ns": 25133576394189,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576435639,
+            "offset": 2359296,
+            "requested": 262144,
+            "start_ns": 25133576415159,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576455589,
+            "offset": 2621440,
+            "requested": 262144,
+            "start_ns": 25133576435909,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576475090,
+            "offset": 2883584,
+            "requested": 262144,
+            "start_ns": 25133576455919,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576493380,
+            "offset": 3145728,
+            "requested": 262144,
+            "start_ns": 25133576475410,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576512630,
+            "offset": 3407872,
+            "requested": 262144,
+            "start_ns": 25133576493680,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576532280,
+            "offset": 3670016,
+            "requested": 262144,
+            "start_ns": 25133576513030,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576551431,
+            "offset": 3932160,
+            "requested": 262144,
+            "start_ns": 25133576532600,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576571321,
+            "offset": 4194304,
+            "requested": 262144,
+            "start_ns": 25133576551681,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576589681,
+            "offset": 4456448,
+            "requested": 262144,
+            "start_ns": 25133576571591,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576608531,
+            "offset": 4718592,
+            "requested": 262144,
+            "start_ns": 25133576589951,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576627962,
+            "offset": 4980736,
+            "requested": 262144,
+            "start_ns": 25133576608791,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576647382,
+            "offset": 5242880,
+            "requested": 262144,
+            "start_ns": 25133576628252,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576666682,
+            "offset": 5505024,
+            "requested": 262144,
+            "start_ns": 25133576647802,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576685202,
+            "offset": 5767168,
+            "requested": 262144,
+            "start_ns": 25133576666962,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576703513,
+            "offset": 6029312,
+            "requested": 262144,
+            "start_ns": 25133576685482,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576722923,
+            "offset": 6291456,
+            "requested": 262144,
+            "start_ns": 25133576703783,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576741583,
+            "offset": 6553600,
+            "requested": 262144,
+            "start_ns": 25133576723183,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576760173,
+            "offset": 6815744,
+            "requested": 262144,
+            "start_ns": 25133576741843,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576778423,
+            "offset": 7077888,
+            "requested": 262144,
+            "start_ns": 25133576760433,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576796574,
+            "offset": 7340032,
+            "requested": 262144,
+            "start_ns": 25133576778673,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576815724,
+            "offset": 7602176,
+            "requested": 262144,
+            "start_ns": 25133576796834,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576834754,
+            "offset": 7864320,
+            "requested": 262144,
+            "start_ns": 25133576815974,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576854634,
+            "offset": 8126464,
+            "requested": 262144,
+            "start_ns": 25133576835014,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576873775,
+            "offset": 8388608,
+            "requested": 262144,
+            "start_ns": 25133576854884,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576892175,
+            "offset": 8650752,
+            "requested": 262144,
+            "start_ns": 25133576874045,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576909665,
+            "offset": 8912896,
+            "requested": 262144,
+            "start_ns": 25133576892415,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576928455,
+            "offset": 9175040,
+            "requested": 262144,
+            "start_ns": 25133576909905,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576947316,
+            "offset": 9437184,
+            "requested": 262144,
+            "start_ns": 25133576928705,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576967386,
+            "offset": 9699328,
+            "requested": 262144,
+            "start_ns": 25133576947566,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133576986406,
+            "offset": 9961472,
+            "requested": 262144,
+            "start_ns": 25133576967656,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577010626,
+            "offset": 10223616,
+            "requested": 262144,
+            "start_ns": 25133576986646,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577028517,
+            "offset": 10485760,
+            "requested": 262144,
+            "start_ns": 25133577010906,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577047617,
+            "offset": 10747904,
+            "requested": 262144,
+            "start_ns": 25133577028857,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577066427,
+            "offset": 11010048,
+            "requested": 262144,
+            "start_ns": 25133577047927,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577086077,
+            "offset": 11272192,
+            "requested": 262144,
+            "start_ns": 25133577066737,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577104687,
+            "offset": 11534336,
+            "requested": 262144,
+            "start_ns": 25133577086337,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577123218,
+            "offset": 11796480,
+            "requested": 262144,
+            "start_ns": 25133577104917,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577142108,
+            "offset": 12058624,
+            "requested": 262144,
+            "start_ns": 25133577123458,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577161158,
+            "offset": 12320768,
+            "requested": 262144,
+            "start_ns": 25133577142368,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577180808,
+            "offset": 12582912,
+            "requested": 262144,
+            "start_ns": 25133577161448,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577200179,
+            "offset": 12845056,
+            "requested": 262144,
+            "start_ns": 25133577181058,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577217889,
+            "offset": 13107200,
+            "requested": 262144,
+            "start_ns": 25133577200439,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577236639,
+            "offset": 13369344,
+            "requested": 262144,
+            "start_ns": 25133577218139,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577255699,
+            "offset": 13631488,
+            "requested": 262144,
+            "start_ns": 25133577236889,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577275480,
+            "offset": 13893632,
+            "requested": 262144,
+            "start_ns": 25133577255969,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577294080,
+            "offset": 14155776,
+            "requested": 262144,
+            "start_ns": 25133577275740,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577312690,
+            "offset": 14417920,
+            "requested": 262144,
+            "start_ns": 25133577294320,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577331630,
+            "offset": 14680064,
+            "requested": 262144,
+            "start_ns": 25133577312950,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577351860,
+            "offset": 14942208,
+            "requested": 262144,
+            "start_ns": 25133577331880,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577370151,
+            "offset": 15204352,
+            "requested": 262144,
+            "start_ns": 25133577352100,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577389071,
+            "offset": 15466496,
+            "requested": 262144,
+            "start_ns": 25133577370411,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577408011,
+            "offset": 15728640,
+            "requested": 262144,
+            "start_ns": 25133577389331,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577484942,
+            "offset": 15990784,
+            "requested": 262144,
+            "start_ns": 25133577408261,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577502522,
+            "offset": 16252928,
+            "requested": 262144,
+            "start_ns": 25133577485192,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577521413,
+            "offset": 16515072,
+            "requested": 262144,
+            "start_ns": 25133577502782,
+            "written": 262144
+          },
+          {
+            "end_ns": 25133577527023,
+            "offset": 16777216,
+            "requested": 37,
+            "start_ns": 25133577521683,
+            "written": 37
+          }
+        ]
+      }
+    },
+    {
+      "arm": 3,
+      "case": "truncate",
+      "client_edges": [
+        {
+          "clock_ns": [
+            25151562764474,
+            25151563223400
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25151802395445,
+            25151802954162
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 8840,
+              "bytes_sent": 16785836,
+              "errors": 0,
+              "execute_ms": 8832,
+              "major_timeouts": 0,
+              "operations": 65,
+              "queue_ms": 5727,
+              "response_ms": 3104,
+              "transmissions": 65
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25151812122883,
+            25151812514558
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 8840,
+              "bytes_sent": 16785836,
+              "errors": 0,
+              "execute_ms": 8832,
+              "major_timeouts": 0,
+              "operations": 65,
+              "queue_ms": 5727,
+              "response_ms": 3104,
+              "transmissions": 65
+            }
+          }
+        }
+      ],
+      "functional_ok": true,
+      "geometry": {
+        "rsize": 262144,
+        "wsize": 262144
+      },
+      "mount_released": true,
+      "post": {
+        "arm": 3,
+        "case": "truncate",
+        "object_label": 2,
+        "sha256": "530353c45c10bfa1952ffb801f221ebf9def5c2726c48cdd1424cc96206c2deb",
+        "size": 16777253
+      },
+      "pre": {
+        "arm": 3,
+        "case": "truncate",
+        "object_label": 2,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "prior": {
+        "arm": 3,
+        "case": "truncate",
+        "object_label": 2,
+        "sha256": "610d116fe9475b6071bc27d9ac05d57d05b631f336b6998c4ee86ee2715fee0a",
+        "size": 16777253
+      },
+      "profile_kib": 256,
+      "server_edges": [
+        {
+          "clock_cs": [
+            781275,
+            781279
+          ],
+          "cpu": [
+            35694,
+            0,
+            60787,
+            674621,
+            6089,
+            0,
+            4084,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947542037,
+            17751605
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            468504
+          ],
+          "proc3": [
+            22,
+            12,
+            468,
+            27,
+            157,
+            197,
+            0,
+            22719,
+            71,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            45,
+            8,
+            4,
+            3
+          ],
+          "softirq": {
+            "NET_RX": 592201,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 429851,
+            "OutSegs": 4198816,
+            "RetransSegs": 386
+          }
+        },
+        {
+          "clock_cs": [
+            781708,
+            781712
+          ],
+          "cpu": [
+            35749,
+            0,
+            61063,
+            674710,
+            6089,
+            0,
+            4097,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947542102,
+            34528858
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            449848
+          ],
+          "proc3": [
+            22,
+            14,
+            472,
+            27,
+            159,
+            200,
+            0,
+            22720,
+            136,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            46,
+            10,
+            5,
+            4
+          ],
+          "softirq": {
+            "NET_RX": 593197,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 430833,
+            "OutSegs": 4199074,
+            "RetransSegs": 386
+          }
+        }
+      ],
+      "transfer": {
+        "case": "truncate",
+        "completed_bytes": 16777253,
+        "expected_post_sha256": "530353c45c10bfa1952ffb801f221ebf9def5c2726c48cdd1424cc96206c2deb",
+        "fsync_completed": true,
+        "fsync_end_ns": 25151802393635,
+        "fsync_start_ns": 25151564656347,
+        "offset": 0,
+        "post_blocks_512": 32776,
+        "post_sha256": "530353c45c10bfa1952ffb801f221ebf9def5c2726c48cdd1424cc96206c2deb",
+        "post_size": 16777253,
+        "pre_blocks_512": 0,
+        "pre_size": 0,
+        "verification_end_ns": 25151812118023,
+        "verification_start_ns": 25151803044373,
+        "verified": true,
+        "write_cpu_ns": 1385440,
+        "write_end_ns": 25151564654457,
+        "write_size": 16777253,
+        "write_start_ns": 25151563270910,
+        "writes": [
+          {
+            "end_ns": 25151563304251,
+            "offset": 0,
+            "requested": 262144,
+            "start_ns": 25151563271350,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563330011,
+            "offset": 262144,
+            "requested": 262144,
+            "start_ns": 25151563305581,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563352861,
+            "offset": 524288,
+            "requested": 262144,
+            "start_ns": 25151563330971,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563374152,
+            "offset": 786432,
+            "requested": 262144,
+            "start_ns": 25151563353381,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563395432,
+            "offset": 1048576,
+            "requested": 262144,
+            "start_ns": 25151563374472,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563416482,
+            "offset": 1310720,
+            "requested": 262144,
+            "start_ns": 25151563395732,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563437702,
+            "offset": 1572864,
+            "requested": 262144,
+            "start_ns": 25151563416822,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563459043,
+            "offset": 1835008,
+            "requested": 262144,
+            "start_ns": 25151563438072,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563480153,
+            "offset": 2097152,
+            "requested": 262144,
+            "start_ns": 25151563459403,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563501493,
+            "offset": 2359296,
+            "requested": 262144,
+            "start_ns": 25151563480453,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563522923,
+            "offset": 2621440,
+            "requested": 262144,
+            "start_ns": 25151563501793,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563543414,
+            "offset": 2883584,
+            "requested": 262144,
+            "start_ns": 25151563523334,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563564644,
+            "offset": 3145728,
+            "requested": 262144,
+            "start_ns": 25151563543704,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563585894,
+            "offset": 3407872,
+            "requested": 262144,
+            "start_ns": 25151563564964,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563607675,
+            "offset": 3670016,
+            "requested": 262144,
+            "start_ns": 25151563586194,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563628135,
+            "offset": 3932160,
+            "requested": 262144,
+            "start_ns": 25151563608015,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563648895,
+            "offset": 4194304,
+            "requested": 262144,
+            "start_ns": 25151563628395,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563669675,
+            "offset": 4456448,
+            "requested": 262144,
+            "start_ns": 25151563649155,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563690796,
+            "offset": 4718592,
+            "requested": 262144,
+            "start_ns": 25151563669975,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563710996,
+            "offset": 4980736,
+            "requested": 262144,
+            "start_ns": 25151563691046,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563732236,
+            "offset": 5242880,
+            "requested": 262144,
+            "start_ns": 25151563711256,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563753536,
+            "offset": 5505024,
+            "requested": 262144,
+            "start_ns": 25151563732586,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563774637,
+            "offset": 5767168,
+            "requested": 262144,
+            "start_ns": 25151563753826,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563795047,
+            "offset": 6029312,
+            "requested": 262144,
+            "start_ns": 25151563774967,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563817637,
+            "offset": 6291456,
+            "requested": 262144,
+            "start_ns": 25151563795307,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563837447,
+            "offset": 6553600,
+            "requested": 262144,
+            "start_ns": 25151563817927,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563857698,
+            "offset": 6815744,
+            "requested": 262144,
+            "start_ns": 25151563837717,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563878218,
+            "offset": 7077888,
+            "requested": 262144,
+            "start_ns": 25151563857968,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563898948,
+            "offset": 7340032,
+            "requested": 262144,
+            "start_ns": 25151563878468,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563920248,
+            "offset": 7602176,
+            "requested": 262144,
+            "start_ns": 25151563899248,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563941589,
+            "offset": 7864320,
+            "requested": 262144,
+            "start_ns": 25151563920618,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563961639,
+            "offset": 8126464,
+            "requested": 262144,
+            "start_ns": 25151563941849,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151563982689,
+            "offset": 8388608,
+            "requested": 262144,
+            "start_ns": 25151563961909,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564011000,
+            "offset": 8650752,
+            "requested": 262144,
+            "start_ns": 25151563982959,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564031550,
+            "offset": 8912896,
+            "requested": 262144,
+            "start_ns": 25151564011270,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564052160,
+            "offset": 9175040,
+            "requested": 262144,
+            "start_ns": 25151564031850,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564072620,
+            "offset": 9437184,
+            "requested": 262144,
+            "start_ns": 25151564052410,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564094781,
+            "offset": 9699328,
+            "requested": 262144,
+            "start_ns": 25151564072870,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564116141,
+            "offset": 9961472,
+            "requested": 262144,
+            "start_ns": 25151564095031,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564137411,
+            "offset": 10223616,
+            "requested": 262144,
+            "start_ns": 25151564116401,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564159011,
+            "offset": 10485760,
+            "requested": 262144,
+            "start_ns": 25151564137681,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564180232,
+            "offset": 10747904,
+            "requested": 262144,
+            "start_ns": 25151564159271,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564201582,
+            "offset": 11010048,
+            "requested": 262144,
+            "start_ns": 25151564180542,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564223272,
+            "offset": 11272192,
+            "requested": 262144,
+            "start_ns": 25151564201902,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564243692,
+            "offset": 11534336,
+            "requested": 262144,
+            "start_ns": 25151564223532,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564263923,
+            "offset": 11796480,
+            "requested": 262144,
+            "start_ns": 25151564243972,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564285073,
+            "offset": 12058624,
+            "requested": 262144,
+            "start_ns": 25151564264193,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564306263,
+            "offset": 12320768,
+            "requested": 262144,
+            "start_ns": 25151564285343,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564327543,
+            "offset": 12582912,
+            "requested": 262144,
+            "start_ns": 25151564306523,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564350004,
+            "offset": 12845056,
+            "requested": 262144,
+            "start_ns": 25151564327793,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564371294,
+            "offset": 13107200,
+            "requested": 262144,
+            "start_ns": 25151564350284,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564394604,
+            "offset": 13369344,
+            "requested": 262144,
+            "start_ns": 25151564371564,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564418444,
+            "offset": 13631488,
+            "requested": 262144,
+            "start_ns": 25151564394854,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564439665,
+            "offset": 13893632,
+            "requested": 262144,
+            "start_ns": 25151564418704,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564460685,
+            "offset": 14155776,
+            "requested": 262144,
+            "start_ns": 25151564439925,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564481305,
+            "offset": 14417920,
+            "requested": 262144,
+            "start_ns": 25151564460955,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564503155,
+            "offset": 14680064,
+            "requested": 262144,
+            "start_ns": 25151564481565,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564523186,
+            "offset": 14942208,
+            "requested": 262144,
+            "start_ns": 25151564503405,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564543506,
+            "offset": 15204352,
+            "requested": 262144,
+            "start_ns": 25151564523436,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564563796,
+            "offset": 15466496,
+            "requested": 262144,
+            "start_ns": 25151564543766,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564584436,
+            "offset": 15728640,
+            "requested": 262144,
+            "start_ns": 25151564564056,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564605747,
+            "offset": 15990784,
+            "requested": 262144,
+            "start_ns": 25151564584696,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564627227,
+            "offset": 16252928,
+            "requested": 262144,
+            "start_ns": 25151564606017,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564647927,
+            "offset": 16515072,
+            "requested": 262144,
+            "start_ns": 25151564627477,
+            "written": 262144
+          },
+          {
+            "end_ns": 25151564653877,
+            "offset": 16777216,
+            "requested": 37,
+            "start_ns": 25151564648217,
+            "written": 37
+          }
+        ]
+      }
+    },
+    {
+      "arm": 4,
+      "case": "extend",
+      "client_edges": [
+        {
+          "clock_ns": [
+            25167129369603,
+            25167129820379
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25167364108054,
+            25167364627400
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 8840,
+              "bytes_sent": 16785836,
+              "errors": 0,
+              "execute_ms": 8498,
+              "major_timeouts": 0,
+              "operations": 65,
+              "queue_ms": 5792,
+              "response_ms": 2705,
+              "transmissions": 65
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25167377015000,
+            25167377407875
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "READ": {
+              "bytes_received": 262468,
+              "bytes_sent": 248,
+              "errors": 0,
+              "execute_ms": 3,
+              "major_timeouts": 0,
+              "operations": 2,
+              "queue_ms": 0,
+              "response_ms": 3,
+              "transmissions": 2
+            },
+            "WRITE": {
+              "bytes_received": 8840,
+              "bytes_sent": 16785836,
+              "errors": 0,
+              "execute_ms": 8498,
+              "major_timeouts": 0,
+              "operations": 65,
+              "queue_ms": 5792,
+              "response_ms": 2705,
+              "transmissions": 65
+            }
+          }
+        }
+      ],
+      "functional_ok": true,
+      "geometry": {
+        "rsize": 262144,
+        "wsize": 262144
+      },
+      "mount_released": true,
+      "post": {
+        "arm": 4,
+        "case": "extend",
+        "object_label": 3,
+        "sha256": "edc9af8ec1063566feb032a543b604f104ce7fa9bdae952657e70ba920fd5d4f",
+        "size": 17039397
+      },
+      "pre": {
+        "arm": 4,
+        "case": "extend",
+        "object_label": 3,
+        "sha256": "32133588155054678dfcedc5b4540180e8b304977b8130d5d0d1c581001bbaae",
+        "size": 262144
+      },
+      "profile_kib": 256,
+      "server_edges": [
+        {
+          "clock_cs": [
+            782839,
+            782843
+          ],
+          "cpu": [
+            36164,
+            0,
+            61767,
+            674714,
+            6089,
+            0,
+            4105,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947542102,
+            34528858
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            467716
+          ],
+          "proc3": [
+            22,
+            14,
+            472,
+            27,
+            159,
+            200,
+            0,
+            22720,
+            136,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            46,
+            10,
+            5,
+            4
+          ],
+          "softirq": {
+            "NET_RX": 593343,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 430871,
+            "OutSegs": 4199111,
+            "RetransSegs": 386
+          }
+        },
+        {
+          "clock_cs": [
+            783259,
+            783263
+          ],
+          "cpu": [
+            36235,
+            0,
+            62021,
+            674796,
+            6089,
+            0,
+            4118,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947804311,
+            51306111
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            452224
+          ],
+          "proc3": [
+            22,
+            16,
+            476,
+            27,
+            161,
+            203,
+            0,
+            22722,
+            201,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            47,
+            12,
+            6,
+            5
+          ],
+          "softirq": {
+            "NET_RX": 594354,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 431884,
+            "OutSegs": 4199552,
+            "RetransSegs": 386
+          }
+        }
+      ],
+      "transfer": {
+        "case": "extend",
+        "completed_bytes": 16777253,
+        "expected_post_sha256": "edc9af8ec1063566feb032a543b604f104ce7fa9bdae952657e70ba920fd5d4f",
+        "fsync_completed": true,
+        "fsync_end_ns": 25167364106184,
+        "fsync_start_ns": 25167131248616,
+        "offset": 262144,
+        "post_blocks_512": 33288,
+        "post_sha256": "edc9af8ec1063566feb032a543b604f104ce7fa9bdae952657e70ba920fd5d4f",
+        "post_size": 17039397,
+        "pre_blocks_512": 512,
+        "pre_size": 262144,
+        "verification_end_ns": 25167377008740,
+        "verification_start_ns": 25167364687391,
+        "verified": true,
+        "write_cpu_ns": 1380960,
+        "write_end_ns": 25167131246696,
+        "write_size": 16777253,
+        "write_start_ns": 25167129867569,
+        "writes": [
+          {
+            "end_ns": 25167129896040,
+            "offset": 262144,
+            "requested": 262144,
+            "start_ns": 25167129867979,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167129921040,
+            "offset": 524288,
+            "requested": 262144,
+            "start_ns": 25167129897330,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167129943370,
+            "offset": 786432,
+            "requested": 262144,
+            "start_ns": 25167129922090,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167129964261,
+            "offset": 1048576,
+            "requested": 262144,
+            "start_ns": 25167129943920,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167129985401,
+            "offset": 1310720,
+            "requested": 262144,
+            "start_ns": 25167129964631,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130017251,
+            "offset": 1572864,
+            "requested": 262144,
+            "start_ns": 25167129985661,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130038722,
+            "offset": 1835008,
+            "requested": 262144,
+            "start_ns": 25167130017791,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130058732,
+            "offset": 2097152,
+            "requested": 262144,
+            "start_ns": 25167130039022,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130079532,
+            "offset": 2359296,
+            "requested": 262144,
+            "start_ns": 25167130059022,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130100122,
+            "offset": 2621440,
+            "requested": 262144,
+            "start_ns": 25167130079802,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130121173,
+            "offset": 2883584,
+            "requested": 262144,
+            "start_ns": 25167130100372,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130141703,
+            "offset": 3145728,
+            "requested": 262144,
+            "start_ns": 25167130121573,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130162953,
+            "offset": 3407872,
+            "requested": 262144,
+            "start_ns": 25167130142053,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130184093,
+            "offset": 3670016,
+            "requested": 262144,
+            "start_ns": 25167130163213,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130205324,
+            "offset": 3932160,
+            "requested": 262144,
+            "start_ns": 25167130184393,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130225714,
+            "offset": 4194304,
+            "requested": 262144,
+            "start_ns": 25167130205724,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130246614,
+            "offset": 4456448,
+            "requested": 262144,
+            "start_ns": 25167130226034,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130267284,
+            "offset": 4718592,
+            "requested": 262144,
+            "start_ns": 25167130246984,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130288305,
+            "offset": 4980736,
+            "requested": 262144,
+            "start_ns": 25167130267674,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130309655,
+            "offset": 5242880,
+            "requested": 262144,
+            "start_ns": 25167130288585,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130330085,
+            "offset": 5505024,
+            "requested": 262144,
+            "start_ns": 25167130310015,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130351575,
+            "offset": 5767168,
+            "requested": 262144,
+            "start_ns": 25167130330445,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130372646,
+            "offset": 6029312,
+            "requested": 262144,
+            "start_ns": 25167130351845,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130393706,
+            "offset": 6291456,
+            "requested": 262144,
+            "start_ns": 25167130372906,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130414906,
+            "offset": 6553600,
+            "requested": 262144,
+            "start_ns": 25167130393946,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130436246,
+            "offset": 6815744,
+            "requested": 262144,
+            "start_ns": 25167130415146,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130456327,
+            "offset": 7077888,
+            "requested": 262144,
+            "start_ns": 25167130436486,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130477907,
+            "offset": 7340032,
+            "requested": 262144,
+            "start_ns": 25167130456597,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130498217,
+            "offset": 7602176,
+            "requested": 262144,
+            "start_ns": 25167130478137,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130519107,
+            "offset": 7864320,
+            "requested": 262144,
+            "start_ns": 25167130498467,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130540388,
+            "offset": 8126464,
+            "requested": 262144,
+            "start_ns": 25167130519347,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130560758,
+            "offset": 8388608,
+            "requested": 262144,
+            "start_ns": 25167130540658,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130581108,
+            "offset": 8650752,
+            "requested": 262144,
+            "start_ns": 25167130561018,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130601558,
+            "offset": 8912896,
+            "requested": 262144,
+            "start_ns": 25167130581358,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130622659,
+            "offset": 9175040,
+            "requested": 262144,
+            "start_ns": 25167130601808,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130644079,
+            "offset": 9437184,
+            "requested": 262144,
+            "start_ns": 25167130622919,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130665499,
+            "offset": 9699328,
+            "requested": 262144,
+            "start_ns": 25167130644319,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130685629,
+            "offset": 9961472,
+            "requested": 262144,
+            "start_ns": 25167130665769,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130706190,
+            "offset": 10223616,
+            "requested": 262144,
+            "start_ns": 25167130685909,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130728030,
+            "offset": 10485760,
+            "requested": 262144,
+            "start_ns": 25167130706440,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130749840,
+            "offset": 10747904,
+            "requested": 262144,
+            "start_ns": 25167130728260,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130773020,
+            "offset": 11010048,
+            "requested": 262144,
+            "start_ns": 25167130750090,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130793571,
+            "offset": 11272192,
+            "requested": 262144,
+            "start_ns": 25167130773380,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130814201,
+            "offset": 11534336,
+            "requested": 262144,
+            "start_ns": 25167130793831,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130834571,
+            "offset": 11796480,
+            "requested": 262144,
+            "start_ns": 25167130814461,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130855071,
+            "offset": 12058624,
+            "requested": 262144,
+            "start_ns": 25167130834811,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130876212,
+            "offset": 12320768,
+            "requested": 262144,
+            "start_ns": 25167130855321,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130897412,
+            "offset": 12582912,
+            "requested": 262144,
+            "start_ns": 25167130876482,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130917882,
+            "offset": 12845056,
+            "requested": 262144,
+            "start_ns": 25167130897662,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130939082,
+            "offset": 13107200,
+            "requested": 262144,
+            "start_ns": 25167130918142,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130959743,
+            "offset": 13369344,
+            "requested": 262144,
+            "start_ns": 25167130939332,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167130981443,
+            "offset": 13631488,
+            "requested": 262144,
+            "start_ns": 25167130960003,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131009393,
+            "offset": 13893632,
+            "requested": 262144,
+            "start_ns": 25167130981673,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131030864,
+            "offset": 14155776,
+            "requested": 262144,
+            "start_ns": 25167131009853,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131050454,
+            "offset": 14417920,
+            "requested": 262144,
+            "start_ns": 25167131031164,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131072334,
+            "offset": 14680064,
+            "requested": 262144,
+            "start_ns": 25167131050764,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131094154,
+            "offset": 14942208,
+            "requested": 262144,
+            "start_ns": 25167131072584,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131115585,
+            "offset": 15204352,
+            "requested": 262144,
+            "start_ns": 25167131094414,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131135665,
+            "offset": 15466496,
+            "requested": 262144,
+            "start_ns": 25167131115835,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131157595,
+            "offset": 15728640,
+            "requested": 262144,
+            "start_ns": 25167131135945,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131178815,
+            "offset": 15990784,
+            "requested": 262144,
+            "start_ns": 25167131157885,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131199066,
+            "offset": 16252928,
+            "requested": 262144,
+            "start_ns": 25167131179095,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131219446,
+            "offset": 16515072,
+            "requested": 262144,
+            "start_ns": 25167131199326,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131241526,
+            "offset": 16777216,
+            "requested": 262144,
+            "start_ns": 25167131219716,
+            "written": 262144
+          },
+          {
+            "end_ns": 25167131245996,
+            "offset": 17039360,
+            "requested": 37,
+            "start_ns": 25167131241816,
+            "written": 37
+          }
+        ]
+      }
+    },
+    {
+      "arm": 5,
+      "case": "rewrite",
+      "client_edges": [
+        {
+          "clock_ns": [
+            25184720751633,
+            25184721209938
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 0,
+              "bytes_sent": 0,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 0,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 0
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25184936512224,
+            25184936978169
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 8840,
+              "bytes_sent": 16785836,
+              "errors": 0,
+              "execute_ms": 7534,
+              "major_timeouts": 0,
+              "operations": 65,
+              "queue_ms": 5509,
+              "response_ms": 2024,
+              "transmissions": 65
+            }
+          }
+        },
+        {
+          "clock_ns": [
+            25184946609595,
+            25184947039680
+          ],
+          "rpc": {
+            "COMMIT": {
+              "bytes_received": 128,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "READ": {
+              "bytes_received": 196,
+              "bytes_sent": 124,
+              "errors": 0,
+              "execute_ms": 0,
+              "major_timeouts": 0,
+              "operations": 1,
+              "queue_ms": 0,
+              "response_ms": 0,
+              "transmissions": 1
+            },
+            "WRITE": {
+              "bytes_received": 8840,
+              "bytes_sent": 16785836,
+              "errors": 0,
+              "execute_ms": 7534,
+              "major_timeouts": 0,
+              "operations": 65,
+              "queue_ms": 5509,
+              "response_ms": 2024,
+              "transmissions": 65
+            }
+          }
+        }
+      ],
+      "functional_ok": true,
+      "geometry": {
+        "rsize": 262144,
+        "wsize": 262144
+      },
+      "mount_released": true,
+      "post": {
+        "arm": 5,
+        "case": "rewrite",
+        "object_label": 4,
+        "sha256": "2e6df20af5cda07a3b82074d06d958d6a6f870f3064a7dbfc7530669b2daefa3",
+        "size": 16777253
+      },
+      "pre": {
+        "arm": 5,
+        "case": "rewrite",
+        "object_label": 4,
+        "sha256": "526f1f98e5ec0cff4153e2f3d1cbf02ace31c1e584518a3f035bd0865ebcbc73",
+        "size": 16777253
+      },
+      "profile_kib": 256,
+      "server_edges": [
+        {
+          "clock_cs": [
+            784609,
+            784613
+          ],
+          "cpu": [
+            36788,
+            0,
+            62813,
+            674801,
+            6089,
+            0,
+            4118,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947804311,
+            51306111
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            443376
+          ],
+          "proc3": [
+            22,
+            16,
+            476,
+            27,
+            161,
+            203,
+            0,
+            22722,
+            201,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            47,
+            12,
+            6,
+            5
+          ],
+          "softirq": {
+            "NET_RX": 594492,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 431914,
+            "OutSegs": 4199583,
+            "RetransSegs": 386
+          }
+        },
+        {
+          "clock_cs": [
+            785014,
+            785018
+          ],
+          "cpu": [
+            36851,
+            0,
+            63074,
+            674873,
+            6089,
+            0,
+            4127,
+            0,
+            0,
+            0
+          ],
+          "io": [
+            5947804376,
+            68083364
+          ],
+          "irq": {
+            "sata-7042": 49052,
+            "sata-kirkwood": 0
+          },
+          "mem_available_kib": [
+            452672
+          ],
+          "proc3": [
+            22,
+            18,
+            480,
+            27,
+            163,
+            206,
+            0,
+            22723,
+            266,
+            3,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            75,
+            48,
+            14,
+            7,
+            6
+          ],
+          "softirq": {
+            "NET_RX": 595461,
+            "NET_TX": 52281
+          },
+          "tcp": {
+            "InErrs": 0,
+            "InSegs": 432897,
+            "OutSegs": 4199832,
+            "RetransSegs": 386
+          }
+        }
+      ],
+      "transfer": {
+        "case": "rewrite",
+        "completed_bytes": 16777253,
+        "expected_post_sha256": "2e6df20af5cda07a3b82074d06d958d6a6f870f3064a7dbfc7530669b2daefa3",
+        "fsync_completed": true,
+        "fsync_end_ns": 25184936510504,
+        "fsync_start_ns": 25184722528094,
+        "offset": 0,
+        "post_blocks_512": 32776,
+        "post_sha256": "2e6df20af5cda07a3b82074d06d958d6a6f870f3064a7dbfc7530669b2daefa3",
+        "post_size": 16777253,
+        "pre_blocks_512": 32776,
+        "pre_size": 16777253,
+        "verification_end_ns": 25184946602455,
+        "verification_start_ns": 25184937040060,
+        "verified": true,
+        "write_cpu_ns": 1270120,
+        "write_end_ns": 25184722526114,
+        "write_size": 16777253,
+        "write_start_ns": 25184721257949,
+        "writes": [
+          {
+            "end_ns": 25184721288619,
+            "offset": 0,
+            "requested": 262144,
+            "start_ns": 25184721258309,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721310070,
+            "offset": 262144,
+            "requested": 262144,
+            "start_ns": 25184721290029,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721329900,
+            "offset": 524288,
+            "requested": 262144,
+            "start_ns": 25184721311110,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721348940,
+            "offset": 786432,
+            "requested": 262144,
+            "start_ns": 25184721330420,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721368890,
+            "offset": 1048576,
+            "requested": 262144,
+            "start_ns": 25184721349310,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721387911,
+            "offset": 1310720,
+            "requested": 262144,
+            "start_ns": 25184721369160,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721406921,
+            "offset": 1572864,
+            "requested": 262144,
+            "start_ns": 25184721388261,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721426131,
+            "offset": 1835008,
+            "requested": 262144,
+            "start_ns": 25184721407201,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721445091,
+            "offset": 2097152,
+            "requested": 262144,
+            "start_ns": 25184721426421,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721464611,
+            "offset": 2359296,
+            "requested": 262144,
+            "start_ns": 25184721445401,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721484072,
+            "offset": 2621440,
+            "requested": 262144,
+            "start_ns": 25184721464901,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721503292,
+            "offset": 2883584,
+            "requested": 262144,
+            "start_ns": 25184721484422,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721522162,
+            "offset": 3145728,
+            "requested": 262144,
+            "start_ns": 25184721503642,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721542012,
+            "offset": 3407872,
+            "requested": 262144,
+            "start_ns": 25184721522522,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721562123,
+            "offset": 3670016,
+            "requested": 262144,
+            "start_ns": 25184721542292,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721580523,
+            "offset": 3932160,
+            "requested": 262144,
+            "start_ns": 25184721562413,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721599763,
+            "offset": 4194304,
+            "requested": 262144,
+            "start_ns": 25184721580813,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721618893,
+            "offset": 4456448,
+            "requested": 262144,
+            "start_ns": 25184721600043,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721638523,
+            "offset": 4718592,
+            "requested": 262144,
+            "start_ns": 25184721619193,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721657724,
+            "offset": 4980736,
+            "requested": 262144,
+            "start_ns": 25184721638813,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721676964,
+            "offset": 5242880,
+            "requested": 262144,
+            "start_ns": 25184721658004,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721695284,
+            "offset": 5505024,
+            "requested": 262144,
+            "start_ns": 25184721677324,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721715204,
+            "offset": 5767168,
+            "requested": 262144,
+            "start_ns": 25184721695584,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721734985,
+            "offset": 6029312,
+            "requested": 262144,
+            "start_ns": 25184721715494,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721755205,
+            "offset": 6291456,
+            "requested": 262144,
+            "start_ns": 25184721735265,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721774135,
+            "offset": 6553600,
+            "requested": 262144,
+            "start_ns": 25184721755485,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721792855,
+            "offset": 6815744,
+            "requested": 262144,
+            "start_ns": 25184721774415,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721811816,
+            "offset": 7077888,
+            "requested": 262144,
+            "start_ns": 25184721793145,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721831936,
+            "offset": 7340032,
+            "requested": 262144,
+            "start_ns": 25184721812086,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721851576,
+            "offset": 7602176,
+            "requested": 262144,
+            "start_ns": 25184721832206,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721870616,
+            "offset": 7864320,
+            "requested": 262144,
+            "start_ns": 25184721851826,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721889176,
+            "offset": 8126464,
+            "requested": 262144,
+            "start_ns": 25184721870876,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721908637,
+            "offset": 8388608,
+            "requested": 262144,
+            "start_ns": 25184721889446,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721928077,
+            "offset": 8650752,
+            "requested": 262144,
+            "start_ns": 25184721908897,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721947797,
+            "offset": 8912896,
+            "requested": 262144,
+            "start_ns": 25184721928337,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721967317,
+            "offset": 9175040,
+            "requested": 262144,
+            "start_ns": 25184721948057,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184721986458,
+            "offset": 9437184,
+            "requested": 262144,
+            "start_ns": 25184721967577,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722011648,
+            "offset": 9699328,
+            "requested": 262144,
+            "start_ns": 25184721986718,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722031278,
+            "offset": 9961472,
+            "requested": 262144,
+            "start_ns": 25184722011918,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722050778,
+            "offset": 10223616,
+            "requested": 262144,
+            "start_ns": 25184722031548,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722071829,
+            "offset": 10485760,
+            "requested": 262144,
+            "start_ns": 25184722051048,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722091579,
+            "offset": 10747904,
+            "requested": 262144,
+            "start_ns": 25184722072079,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722112449,
+            "offset": 11010048,
+            "requested": 262144,
+            "start_ns": 25184722091869,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722131429,
+            "offset": 11272192,
+            "requested": 262144,
+            "start_ns": 25184722112799,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722151190,
+            "offset": 11534336,
+            "requested": 262144,
+            "start_ns": 25184722131709,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722170270,
+            "offset": 11796480,
+            "requested": 262144,
+            "start_ns": 25184722151470,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722191010,
+            "offset": 12058624,
+            "requested": 262144,
+            "start_ns": 25184722170550,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722209490,
+            "offset": 12320768,
+            "requested": 262144,
+            "start_ns": 25184722191300,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722228871,
+            "offset": 12582912,
+            "requested": 262144,
+            "start_ns": 25184722209760,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722247971,
+            "offset": 12845056,
+            "requested": 262144,
+            "start_ns": 25184722229141,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722267241,
+            "offset": 13107200,
+            "requested": 262144,
+            "start_ns": 25184722248251,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722285861,
+            "offset": 13369344,
+            "requested": 262144,
+            "start_ns": 25184722267521,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722307731,
+            "offset": 13631488,
+            "requested": 262144,
+            "start_ns": 25184722286141,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722326812,
+            "offset": 13893632,
+            "requested": 262144,
+            "start_ns": 25184722308001,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722345722,
+            "offset": 14155776,
+            "requested": 262144,
+            "start_ns": 25184722327092,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722364702,
+            "offset": 14417920,
+            "requested": 262144,
+            "start_ns": 25184722346002,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722385162,
+            "offset": 14680064,
+            "requested": 262144,
+            "start_ns": 25184722364992,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722403993,
+            "offset": 14942208,
+            "requested": 262144,
+            "start_ns": 25184722385422,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722423823,
+            "offset": 15204352,
+            "requested": 262144,
+            "start_ns": 25184722404263,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722443043,
+            "offset": 15466496,
+            "requested": 262144,
+            "start_ns": 25184722424093,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722461973,
+            "offset": 15728640,
+            "requested": 262144,
+            "start_ns": 25184722443323,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722480764,
+            "offset": 15990784,
+            "requested": 262144,
+            "start_ns": 25184722462353,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722499784,
+            "offset": 16252928,
+            "requested": 262144,
+            "start_ns": 25184722481054,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722519124,
+            "offset": 16515072,
+            "requested": 262144,
+            "start_ns": 25184722500094,
+            "written": 262144
+          },
+          {
+            "end_ns": 25184722525564,
+            "offset": 16777216,
+            "requested": 37,
+            "start_ns": 25184722519434,
+            "written": 37
+          }
+        ]
+      }
+    }
+  ]
+}

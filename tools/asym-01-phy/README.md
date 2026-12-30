@@ -118,3 +118,21 @@ due record di ogni dose verificata. Distinguere le 511 frontiere fra raffiche
 dagli altri 3584 intervalli. A domanda intermittente il periodo imposto di
 10 ms impedisce di attribuire la stessa periodicità al ricevitore.
 I valori di fase e gli intervalli di accodamento restano su orologi distinti.
+
+## Quale controprova distingue volume e tempo?
+
+In copie separate del ricevitore `rx84.c` già aggiornato con
+`rx84-tcp.patch`, applicare **una** fra `rx84-16.patch` e `rx84-13.patch`.
+La prima conserva i controlli ogni 16 blocchi, la seconda li esegue ogni
+13, quindi non estende la distanza massima. Entrambe scrivono nel JSON
+finale il valore `start_mono_ns` già acquisito prima di ARMED. Il parser
+operativo originale rifiuta campi aggiuntivi. Prima di un'eventuale prova
+qualificare il contratto distinto imponendo questo campo intero positivo,
+archiviandolo e applicando tutti i controlli originali agli altri campi.
+
+Per ogni intervallo aggiungere l'origine ai tempi relativi prima di
+calcolare il resto modulo 10 ms. Confrontare con la posizione zero-based
+del blocco e con l'origine locale, riportando gli istanti iniziali e finali.
+Separare l'effetto del lavoro supplementare e del diverso codice macchina
+dalla periodicità osservata. Mantenere il controllo originale. Questi
+derivati offline non fanno parte del confronto fisico fra ring.

@@ -296,3 +296,73 @@ sha256sum -c SHA256SUMS.txt
 python3 -B pauses.py.txt traces.json | cmp - pauses.json
 python3 -B report.py.txt samples.json | cmp - summary.json
 ```
+
+## Quanto costa scrivere su NFSv3 N256?
+
+**La riscrittura su RAM arriva a 74,33 MiB/s. La prima scrittura su file
+vuoto arriva a 65,51 MiB/s.** Il NAS usa la candidata ordinaria, due worker,
+export temporaneo isolato e sincrono. Ogni caso ha una sola osservazione.
+Il primo tentativo si è fermato prima del mount del client perché il
+controllo delle ricevute rifiutava anche il tmpfs previsto. La correzione
+riconosce il mount di prova verificato e il suo ritiro, provati in ARM926.
+Nel secondo turno il client e il server hanno verificato tutti e cinque i
+contenuti. Il servizio ordinario N256 è tornato attivo e l'area è stata
+rimossa. Nessun test di persistenza su dischi reali.
+
+| Stato prima della scrittura | Dose | Dal primo pwrite alla fine di fsync, ms | In fsync, ms | MiB/s |
+|---|---|---:|---:|---:|
+| Vuoto, controllo prefisso | 256 KiB | 4,733 | 4,691 | 52,82 |
+| Nuovo | 16 MiB + 37 B | 244,241 | 242,927 | 65,51 |
+| Stesso inode troncato | 16 MiB + 37 B | 239,123 | 237,737 | 66,91 |
+| Estensione dopo 256 KiB | 16 MiB + 37 B | 234,239 | 232,858 | 68,31 |
+| Già popolato | 16 MiB + 37 B | 215,253 | 213,982 | 74,33 |
+
+Il controllo singolo registra 262276 byte inviati in una WRITE, senza
+COMMIT. Tolti i dati e i quattro byte del marcatore TCP restano **128 byte
+di prefisso RPC/XDR**. Il conteggio sul client è compatibile con le 65 WRITE
+e il COMMIT di ciascuna dose lunga. Il client ha atteso in fsync oltre il 99%
+del tempo di ogni dose lunga. Questa attesa comprende il trasferimento
+dei dati ancora in sospeso. Non è la durata del solo COMMIT. Le finestre
+CPU comprendono altre attività, tra cui la verifica. Non isolano NFSD.
+
+La media dei due tempi unitari di TCP senza verificatore è 10,378 ms/MiB.
+NFS impiega 15,265 sul nuovo e 13,453 sulla riscrittura. In NFS-04 la
+riscrittura da 1 MiB + 37 B seguiva una lettura, con chiamate e ordine
+diversi. Per stimare il costo fisso e la pendenza servono più dosi omogenee
+nello stesso stato. Anche la prova da 256 KiB cambia il contratto di commit.
+
+Nel microbenchmark con la primitiva ARM H3 e indirizzi riutilizzati
+la seconda copia con prefisso 128 costa 0,803 e 0,811 ms/MiB. Con pagine
+allineate costa 0,791 e 0,785. Il primo stadio del modello a frammenti non
+mostra un risparmio con RX-ALIGN. Anche eliminando la seconda copia su una
+pagina ammissibile resterebbero circa 3,1 microsecondi lordi per pagina
+da 4 KiB prima di sottrarre adozione e reintegro. Il bilancio netto non
+è misurato sul Feroceon. La riscrittura usa pagine già presenti, per le
+quali il prototipo prevede il percorso ordinario.
+
+### Come verificare le scritture?
+
+Scaricare [metodo](evidence/asym-01-phy/v3/nfs02-method.txt),
+[estratto](evidence/asym-01-phy/v3/nfs02-samples.json),
+[risultati](evidence/asym-01-phy/v3/nfs02-results.json),
+[riduttore](evidence/asym-01-phy/v3/nfs02-replay.py.txt),
+[manifesto](evidence/asym-01-phy/v3/nfs02-manifest.json) e
+[impronte](evidence/asym-01-phy/v3/SHA256SUMS.txt) nella stessa directory.
+
+```sh
+sha256sum -c SHA256SUMS.txt
+python3 -B nfs02-replay.py.txt | cmp - nfs02-results.json
+```
+
+## Come distinguere controllo di custodia e tick?
+
+I due derivati offline in `tools/asym-01-phy` conservano nel risultato
+l'origine monotona già acquisita. Uno mantiene la cadenza originale,
+l'altro controlla il canale ogni 13 blocchi, passando da 256 a 316
+controlli su 256 MiB. Il riferimento ARM è stato riprodotto identico.
+Il test host ha superato 54 casi positivi, 12 veti e quattro prove
+dell'orologio. Nel tratto ARM esaminato la variante a 16 blocchi conserva
+203 istruzioni statiche, quella a 13 ne conta 207. Per separare tempo e
+volume occorre verificare se gli inizi seguono l'orologio assoluto o
+si spostano con l'indice del blocco. La seconda variante introduce
+più lavoro. Nessuna delle due sostituisce il ricevitore del lotto GE1.

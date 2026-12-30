@@ -1,0 +1,11 @@
+--- a/rx84.c
++++ b/rx84.c
+@@ -161,7 +161,7 @@
+            active,us(b.ru_utime)-us(a.ru_utime),us(b.ru_stime)-us(a.ru_stime),
+            first?first-start:0,marks[mib*16-1]-start,b.ru_majflt-a.ru_majflt);
+     for(unsigned i=1;i<mib*16;i++) printf("%s%llu",i==1?"":",",marks[i]-marks[i-1]);
+-    puts("]}");
++    printf("],\"start_mono_ns\":%llu}\n",start);
+     if (mode<SCAN) {
+         fputs("TCPINFO ",stdout);
+         emit(&pre);

@@ -1,0 +1,144 @@
+"""NFSv3 N256 RAM fixture. Sender time ends at fsync, before reread."""
+# Source: candidate/1.91 2b3d9de, writes.py (transfer unchanged).
+import hashlib
+import json
+from pathlib import Path
+
+
+def require(ok, text):
+    if not ok:
+        raise ValueError(text)
+
+ORDER=('single','new','truncate','extend','rewrite')
+BLOCK=262144
+LONG=16777253
+
+def transfer(tx,rpc,marker_bytes=None):
+    case=tx['case']
+    require(case in ORDER and tx['fsync_completed'] is True and tx['verified'] is True,'case or result')
+    n=BLOCK if case=='single' else LONG
+    offset=BLOCK if case=='extend' else 0
+    require(tx['completed_bytes']==tx['write_size']==n and tx['offset']==offset,'dose')
+    require(tx['expected_post_sha256']==tx['post_sha256'],'content')
+    times=[]
+    start=tx['write_start_ns']
+    last=start
+    left=n
+    for op in tx['writes']:
+        size=min(BLOCK,left)
+        require(size>0 and op['requested']==op['written']==size and op['offset']==offset,'pwrite')
+        require(last<=op['start_ns']<=op['end_ns'],'order')
+        last=op['end_ns']
+        times.append((last-op['start_ns'])/1e6)
+        offset+=size
+        left-=size
+    sync=tx['fsync_start_ns']
+    end=tx['fsync_end_ns']
+    require(left==0 and last<=tx['write_end_ns']<=sync<=end<=tx['verification_start_ns'] and end>start,'clock')
+    times.sort()
+    result=dict(case=case,bytes=n,write_fsync_ms=(end-start)/1e6,fsync_ms=(end-sync)/1e6,
+                MiB_s=n/(2**20)*1e9/(end-start),
+                pwrite_ms={str(q):times[(q*len(times)-1)//100] for q in (50,95,99,100)})
+    wr=rpc.get('WRITE',{})
+    valid=(wr.get('major_timeouts')==0 and wr.get('errors',0)==0 and
+           wr.get('operations')==wr.get('transmissions')==1)
+    if (case=='single' and valid and marker_bytes==4 and wr.get('bytes_sent',0)>=n+4):
+        h=wr['bytes_sent']-n-4
+        if h%4==0:
+            result['xdr_prefix_B']=h
+    return result
+
+
+def delta(a,b):
+    require(a.keys()==b.keys(),'counter keys')
+    out={k:b[k]-v for k,v in a.items()}
+    require(all(v>=0 for v in out.values()),'counter regression')
+    return out
+
+
+def rpc(a,b,expected):
+    out={}
+    for op,n in zip(('READ','WRITE','COMMIT'),expected,strict=True):
+        d=delta(a['rpc'][op],b['rpc'][op])
+        require(d['operations']==d['transmissions']==n and d['major_timeouts']==d['errors']==0,
+                'transfer '+op)
+        out[op]=d
+    return out
+
+
+def server(edges,calls,n,extra):
+    a,b=edges
+    ticks=[y-x for x,y in zip(a['cpu'],b['cpu'],strict=True)]
+    require(len(ticks)==10 and min(ticks)>=0,'cpu ticks')
+    require(a['proc3'][0]==b['proc3'][0]==22 and len(a['proc3'])==23,'nfs v3 stats')
+    ops=[y-x for x,y in zip(a['proc3'],b['proc3'],strict=True)]
+    require(min(ops)>=0 and [ops[7],ops[8],ops[22]]==[1+extra,calls,int(calls>1)],'proc3')
+    io=[y-x for x,y in zip(a['io'],b['io'],strict=True)]
+    require(io==[65+extra*BLOCK,n],'server io')
+    t0,t1=a['clock_cs']
+    t2,t3=b['clock_cs']
+    require(t0<=t1<t2<=t3,'server clock')
+    return dict(nfs_read_bytes=io[0],nfs_write_bytes=io[1],reads=ops[7],writes=ops[8],
+                commits=ops[22],busy_ticks=sum(ticks[:8])-ticks[3]-ticks[4],
+                envelope_ms=[(t2-t1)*10,(t3-t0)*10],mem_available_edges_KiB=[e['mem_available_kib'][0] for e in edges],
+                **{k:delta(a[k],b[k]) for k in ('irq','softirq','tcp')})
+
+
+def reduce(data):
+    require(data['closure']==dict(final='FINAL_OK',ordinary_binding_matches=True,
+                                  restored=True,retired=True),'closure')
+    require(data['marker_B']==4,'record marker')
+    rows=data['rows']
+    require([r['case'] for r in rows]==list(ORDER),'arm order')
+    result=[]
+    for i,r in enumerate(rows,1):
+        name=r['case']
+        tx=r['transfer']
+        require(i==r['arm'] and name==tx['case'] and r['profile_kib']==256
+                and r['geometry']==dict(rsize=BLOCK,wsize=BLOCK),'identity and size')
+        require(r['functional_ok'] is True and r['mount_released'] is True,'client complete')
+        n=BLOCK if i==1 else LONG
+        calls=(n+BLOCK-1)//BLOCK
+        extra=int(name=='extend')
+        pre,post=r['pre'],r['post']
+        pre_size=LONG if name=='rewrite' else BLOCK*extra
+        require(pre_size==pre['size']==tx['pre_size'] and n+BLOCK*extra==post['size']==tx['post_size'],
+                'geometry')
+        require(pre['object_label']==post['object_label']==(1,2,2,3,4)[i-1]
+                and pre['case']==post['case']==name and pre['arm']==post['arm']==i,'same object')
+        require(post['sha256']==tx['post_sha256'] and pre['sha256']!=post['sha256'],'server digest')
+        if not pre_size:
+            require(pre['sha256']==hashlib.sha256(b'').hexdigest(),'empty before')
+        if name=='truncate':
+            require(r['prior']==dict(rows[i-2]['post'],case=name,arm=i),'truncate history')
+        a,b,c=r['client_edges']
+        clocks=[*a['clock_ns'],tx['write_start_ns'],tx['fsync_end_ns'],*b['clock_ns'],
+                tx['verification_start_ns'],tx['verification_end_ns'],*c['clock_ns']]
+        require(sorted(clocks)==clocks,'acquisition clocks')
+        ops=rpc(a,b,[0,calls,int(i>1)])
+        check=rpc(b,c,[extra,0,0])
+        out=transfer(tx,ops,data['marker_B'])
+        if i==1:
+            h=out['xdr_prefix_B']
+        pad=(-n)%4
+        out.update(pwrite_loop_ms=(tx['write_end_ns']-tx['write_start_ns'])/1e6,
+                   pwrite_loop_cpu_ms=tx['write_cpu_ns']/1e6,
+                   fsync_fraction_pct=100*(tx['fsync_end_ns']-tx['fsync_start_ns'])/
+                                      (tx['fsync_end_ns']-tx['write_start_ns']),
+                   transfer_rpc=ops,verification_rpc=check,padding_B=pad,
+                   residual_if_single_prefix_B=ops['WRITE']['bytes_sent']-n-pad-calls*(h+4),
+                   server_mixed=server(r['server_edges'],calls,n,extra))
+        result.append(out)
+    hist=data['history']
+    require(len(hist)==2 and all(r['delivered_bytes']==1048613 and
+            0<r['fsync_ns']<=r['useful_elapsed_ns'] for r in hist),'history')
+    old=[r['delivered_bytes']/2**20*1e9/r['useful_elapsed_ns'] for r in hist]
+    return dict(cases=result,history_NFS04_N256_MiB_s=old,
+                rewrite_vs_history_pct=[100*(result[-1]['MiB_s']/x-1) for x in old],
+                long_wall_ms_MiB=[r['write_fsync_ms']*2**20/r['bytes'] for r in result[1:]],
+                fixed_and_marginal_identified=False)
+
+
+if __name__=='__main__':
+    data=json.loads(Path(__file__).with_name('nfs02-samples.json').read_bytes())
+    print(json.dumps(reduce(data),indent=2,sort_keys=True,allow_nan=False))

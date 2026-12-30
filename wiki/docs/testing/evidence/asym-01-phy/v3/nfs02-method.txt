@@ -1,0 +1,62 @@
+ASYM-01-PHY · scrittura NFSv3 TCP sulla candidata 1.91 N256
+
+La sessione 02 ha completato cinque casi sul Feroceon, ciascuno una volta.
+Export temporaneo in tmpfs, sync, due worker, mount client privato per
+caso, rsize e wsize negoziati di 262144 B. Dati sintetici. Il custode
+ha attestato FINAL_OK, servizio ordinario ripristinato e area ritirata.
+La sessione 01 interrotta sul canale amministrativo resta separata.
+
+Il file viene predisposto sul server. Dopo la singola WRITE da 256 KiB,
+le quattro prove da 16 MiB + 37 B usano nell'ordine un file vuoto,
+lo stesso inode troncato dopo verifica del contenuto, un file con
+prefisso da conservare di 256 KiB e un file interamente popolato.
+Ogni pwrite è di 256 KiB salvo la coda da 37 B. Un fsync finale.
+Il tempo utile va dall'inizio del ciclo di pwrite alla fine di fsync.
+Sono esclusi il montaggio, la generazione dei dati e la verifica.
+I percentili dei pwrite sono al rango superiore, con un solo dato nel
+primo caso e 65 negli altri. p99 e massimo coincidono. Le latenze
+dei pwrite verso la cache client non misurano il tempo dei singoli RPC.
+Il tempo in fsync comprende le scritture ancora da trasferire.
+
+Il client verifica dopo fsync contenuto, lunghezza, fine file e identità.
+Dopo lo smontaggio il server attesta inode, lunghezza e SHA-256.
+L'estrazione privata rigenera anche i digest attesi per le preimmagini
+e le immagini finali. Nel replay pubblico etichette ordinali sostituiscono
+gli inode. Il confronto dei digest attestati è possibile senza i dati.
+Il ricalcolo dai payload richiede gli ingressi privati. Il marcatore di
+controllo vale 65 B in lettura. Durante la verifica dell'estensione il
+client ha letto dal server anche il prefisso. Gli altri casi risultano
+compatibili con rilettura dalla cache client.
+
+La WRITE singola conta 262276 B inviati in mountstats, una trasmissione,
+zero errori o timeout maggiori. Il client Linux 7.0.0-56 con sunrpc di
+build-id f051c088a541772ded88263320ea8bfab6077c59 conteggia 4 B per il
+marcatore TCP. xs_tcp_send_request somma 4 a rq_snd_buf.len a 1089a e
+aggiorna rq_xmit_bytes_sent a 109c4. rpc_count_iostats_metrics trasferisce
+il totale in om_bytes_sent a 4cb8d–4cb95. Sottraendo 262144 B e 4 B,
+senza padding finale, si deducono 128 B di prefisso RPC/XDR per questa
+richiesta. Sui quattro casi lunghi 16785836 B = 16777253 + 3 di padding
++ 65 × (128 + 4). Il saldo è compatibile con lo stesso prefisso medio.
+Non dimostra posizione del payload nelle pagine del server, lunghezza
+di ogni RPC o trasferibilità ad altri filehandle, credenziali o client.
+La scrittura singola si è conclusa senza COMMIT, le altre con un COMMIT.
+Nessuna trasmissione RPC aggiuntiva. Nessuna prova di durabilità su disco.
+
+Le quattro velocità sono 65,51 / 66,91 / 68,31 / 74,33 MiB/s. La
+riscrittura è l'ultimo caso, con ordine e stato iniziale confusi.
+OPT-02-PHY NFS-04 su H3 f831bdda, limite N256 temporaneo, dava
+66,17 e 66,54 MiB/s per 1 MiB + 37 B su file azzerato già popolato.
+Il +12,33% e +11,71% rispetto a quei due valori è descrittivo.
+Cambiano anche la dose, il client applicativo (O_WRONLY con write da
+1 MiB contro O_RDWR con pwrite da 256 KiB) e la READ precedente da
+32 MiB presente nello storico. Le pendenze e il costo fisso restano
+indeterminati. Servirebbero dosi omogenee nello stesso stato e ordine
+controllato per identificarli. Il singolo da 256 KiB ha contratto
+RPC diverso. Mantenere separati i risultati ARM926 e i dischi reali.
+
+Le finestre server da 3,41 a 4,37 s includono custodia, preparazione,
+montaggio, verifica e smontaggio. I tick CPU, le IRQ, i contatori TCP e
+MemAvailable ai bordi valgono sull'intera finestra. RetransSegs del NAS
+non conta le ritrasmissioni del PC mittente. I tempi RPC si sommano
+fra richieste sovrapposte e non si sommano al tempo trascorso. La CPU
+del ciclo pwrite esclude fsync. Nessun costo CPU isolato per NFSD.
