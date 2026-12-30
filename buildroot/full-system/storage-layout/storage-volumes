@@ -418,13 +418,23 @@ replacement_checked() {
     fi
 }
 
+volume_bbl() {
+    [ "$level" = raid1 ] || return 0
+    case "$(cat "$md/md/raid_disks")" in
+        2) /usr/sbin/revival-storage-health-c bbl "$md/md" >/dev/null ;;
+        3|4) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
 array_writable() {
+    volume_bbl || return 1
     case "$(cat "$md/md/array_state")" in
         readonly|read-auto) mdadm_writable --readwrite "$dev" ;;
         clean|active|active-idle|write-pending) ;;
         *) return 1 ;;
     esac
-    [ "$(cat "$md/ro")" = 0 ]
+    [ "$(cat "$md/ro")" = 0 ] && volume_bbl
 }
 
 mount_volume() {
@@ -464,6 +474,7 @@ mount_volume() {
         newly_mounted=yes
     fi
     where=$(proc_mount "$target" "$device") && [ "$where" != offline ] || fail 'Montaggio in scrittura non confermato.'
+    volume_bbl || fail 'Integrità dei membri del volume non confermata.'
     if [ "$desired" = offline-media ]; then
         media_recovery_record "$where" "$device" || fail 'Ripristino di Revival Media non registrabile.'
     fi
@@ -499,7 +510,7 @@ recover_volume() {
         locate_array && [ -n "$md" ] && [ "$(cat "$md/dev")" = "$device" ] &&
         [ "$(proc_mount "$target" "$device")" = "$previous" ] || return 1
     if [ -x "$media" ] && [ "$("$media" volume-root)" = "$target" ] && ! media_uses "$previous" "$device"; then
-        "$media" start 9>&- >&2 || return 1
+        volume_bbl && "$media" start 9>&- >&2 || return 1
     fi
     rm -- "$record"
 }
@@ -568,6 +579,7 @@ unmount_volume() {
         if [ "$where" != offline ] && [ "$degraded" = no ] && array_generation_matches "$device" "$sequence" &&
                 [ "$(proc_mount "$target" "$device" any)" = offline ] &&
                 resolve_members && array_members_match $nodes && full_array_idle &&
+                { [ "$old_mode" = ro,noload ] || volume_bbl; } &&
                 array_generation_matches "$device" "$sequence" &&
                 mount -t ext4 -o "$old_mode,nosuid,nodev,noexec,errors=remount-ro" "$dev" "$target"; then
             local restored
@@ -816,7 +828,7 @@ recreate_volume() {
     format_options "$profile" "$check"
     new_filesystem_uuid
     requested=$(cat /proc/sys/kernel/random/uuid | tr -d - | sed 's/\(........\)\(........\)\(........\)\(........\)/\1:\2:\3:\4/')
-    array_uuid_valid "$requested" && assemble && fs_matches &&
+    array_uuid_valid "$requested" && assemble && fs_matches && volume_bbl &&
         [ "$(proc_mount "$target" "$(cat "$md/dev")")" = offline ] &&
         [ "$(cat "$md/md/degraded")" = 0 ] && [ "$(cat "$md/md/sync_action")" = idle ] ||
         fail 'Identità o stato del volume da ricreare non verificabile.'

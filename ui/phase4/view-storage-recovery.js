@@ -482,7 +482,8 @@ function bayModel(sample, layout) {
       uniqueRow(registry,row => row?.id === volume.id || row?.mountpoint === volume.mountpoint) === volume;
     const isPrimary = layout ? (layout.managed?.array_uuid && layout.managed.array_uuid === array.uuid) ||
       array.mountpoints?.includes?.("/srv/revival/data") : primary?.source === "/dev/" + name;
-    return [{key: "array:" + (smartLabel(array.uuid) || name), arrayName: name, uuid: array.uuid, primary: Boolean(isPrimary), state: arrayHealth.get(array.state),
+    return [{key: "array:" + (smartLabel(array.uuid) || name), arrayName: name, uuid: array.uuid, primary: Boolean(isPrimary),
+      state: arrayHealth.get(array.state), warning: bblWarning(array),
       name: isPrimary ? "Dati" : smartLabel(volume?.name) || name,
       mountedHere, volumeId: volume?.id, level: smartLabel(array.level).toUpperCase(), members: new Set(),
       missing: Number.isInteger(array.degraded) ? array.degraded : array.missing,
@@ -493,7 +494,7 @@ function bayModel(sample, layout) {
         const states = smartLabel(row?.state).split(",");
         const role = states.includes("faulty") ? "Guasto" : states.includes("spare") ? "Riserva" :
           states.includes("in_sync") ? "Sincronizzato" : states.includes("replacement") ? "Ricambio" : "Membro";
-        return part ? [{disk:part[1], part:Number(part[2]) || null, role}] : [];
+        return part ? [{disk:part[1], part:Number(part[2]) || null, role:raidLabel(role,bblWarning(row))}] : [];
       }) : []}];
   });
   // Registered volumes without an attested member device remain discoverable as
@@ -765,7 +766,7 @@ function updateBaySelection() {
     }
     parts.push(bayActionsForDisk(disk));
   } else if (volume) {
-    parts.push(element("p",[volume.level,volume.access,volume.missing > 0 ? volume.missing + " mancanti" : "",
+    parts.push(element("p",[volume.level,volume.access,volume.warning,volume.missing > 0 ? volume.missing + " mancanti" : "",
       volume.partial ? "Elenco dischi parziale" : ""].filter(Boolean).join(" · "),"bay-role"));
     if (volume.evaluated !== undefined) {
       const age = latestSample.uptime_seconds - volume.evaluated;
@@ -916,8 +917,8 @@ function showStorageBays(sample = latestSample) {
       capacity.append(meter);
       button.append(capacity);
     }
-    const status = element("strong",group.missing > 0 ? "Degradato" : group.state || "");
-    status.classList.toggle("bay-warning", group.missing > 0);
+    const status = element("strong",raidLabel(group.missing > 0 ? "Degradato" : group.state || "",group.warning));
+    status.classList.toggle("bay-warning", group.missing > 0 || Boolean(group.warning));
     if (status.textContent) button.append(status);
     return button;
   }));

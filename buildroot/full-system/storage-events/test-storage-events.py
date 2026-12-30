@@ -408,7 +408,18 @@ if [ -e "{work}/capacity-rc" ]; then read -r rc < "{work}/capacity-rc"; exit "$r
     assert visible() is None
     call("event", "error", "heat", "Temperature alarm")
     lcd = (runtime / "lcd-alert").read_bytes()
-    for level, code in (("warning", "volume-space-low"), ("info", "volume-space-recovered"),
+    for index, code in enumerate(("raid-bbl", "raid-bbl-overlap", "raid-bbl-unknown"), 50):
+        level = "warning" if code == "raid-bbl-unknown" else "error"
+        identifier = f"{index:032x}"
+        write(active, f"v2 112860 {level} {code} - {identifier}\n")
+        assert visible() == {"id": identifier, "code": code, "severity": level, "bay": None, "acknowledged": False}
+        call("alert-ack", identifier)
+        assert visible()["acknowledged"]
+    active.unlink()
+    assert visible() is None
+    for level, code in (("error", "raid-bbl"), ("error", "raid-bbl-overlap"),
+                        ("warning", "raid-bbl-unknown"), ("info", "raid-bbl-cleared"),
+                        ("warning", "volume-space-low"), ("info", "volume-space-recovered"),
                         ("error", "volume-space-critical")):
         call("event", level, code, "Volume /srv/revival/volumes/test")
         assert events()[-1]["code"] == code

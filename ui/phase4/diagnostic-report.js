@@ -27,6 +27,20 @@
       add("max_sensor_c", hottest, 150000, 1000);
       add("max_fan_rpm", fastest, 50000);
     }
+    const bbl = data.storage_health?.schema === 1 ? data.storage_health.raid?.bbl : undefined;
+    if (bbl !== undefined) {
+      result.raid_bbl_status = bblStatus(bbl);
+      add("raid_bbl_affected_mask", bbl?.affected, 3);
+      add("raid_bbl_unknown_mask", bbl?.unknown, 3);
+      if (bbl?.unknown === 0) add("raid_bbl_overlap_sectors", bbl.overlap, Number.MAX_SAFE_INTEGER);
+      for (const role of [0, 1]) {
+        const prefix = "raid_bbl_role_" + role + "_";
+        add(prefix + "flags", bbl?.flags?.[role], 3);
+        if (!bblRoleKnown(bbl, role)) continue;
+        add(prefix + "sectors", bbl.sectors?.[role], Number.MAX_SAFE_INTEGER);
+        add(prefix + "pending", bbl.pending?.[role], Number.MAX_SAFE_INTEGER);
+      }
+    }
     const mode = data.storage_protection?.mode;
     if (protectionModes.has(mode)) result.storage_protection = mode;
     return Object.keys(result).length ? JSON.stringify(result, null, 2) : "";

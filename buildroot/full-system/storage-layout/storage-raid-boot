@@ -163,6 +163,7 @@ topology() {
     if [ "$level" = raid0 ]; then operation=idle checkpoint=none; return; fi
     [ "$(cat "$md/md/degraded")" = 0 ] || return 1
     for entry in "$md"/md/dev-*; do [ "$(cat "$entry/state")" = in_sync ] || return 1; done
+    bbl_clear || return 1
     operation=$(cat "$md/md/sync_action") && checkpoint=$(cat "$md/md/resync_start") || return 1
     case "$operation" in idle|resync) ;; *) return 1 ;; esac
 }
@@ -312,6 +313,23 @@ arm_services() {
 
 # The init scripts read their own autostart settings. Keep only the ones
 # still waiting and reuse the per-service retry budget after an actual error.
+# The clients retry runs without the old md path. Resolve the current array
+# from the protected owner record, even when the previous boot job is gone.
+services_bbl() {
+    local seq number wanted fs mount level rest md array_device expected_count
+    if [ "$volume" = primary ]; then
+        md=/sys/class/block/md0 level=raid1 expected_count=2
+    else
+        read -r seq number wanted fs mount level rest < "$mounted" &&
+            array_uuid_valid "$wanted" && locate_array &&
+            [ "$(cat "$md/dev")" = "$number" ] && [ "$(cat "$md/diskseq")" = "$seq" ] &&
+            [ "$(cat "$md/md/level")" = "$level" ] || return 1
+        expected_count=$(cat "$md/md/raid_disks") || return 1
+        case "$level:$expected_count" in raid1:2|raid1:3|raid1:4) ;; raid1:*) return 1 ;; esac
+    fi
+    bbl_clear
+}
+
 resume_services() {
     local service remaining='' failed=no proof guard=/usr/lib/revival/storage-protection.sh
     local protect_p2p=0 protect_index=0 mounted=/run/revival-raid-write.owner
@@ -327,6 +345,7 @@ resume_services() {
     [ -r "$guard" ] || return 0
     . "$guard"
     storage_guard && [ "$protect_fresh:$protect_shutdown" = 1:0 ] || return 0
+    services_bbl || return 0
     launch_token=$protect_token
     for service in $(cat "$runtime/services"); do
         case "$service" in

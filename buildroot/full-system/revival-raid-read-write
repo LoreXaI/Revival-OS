@@ -108,6 +108,15 @@ read_attribute() {
     [ "$#" -eq 1 ] || [ "$value" = "$2" ]
 }
 
+# Only an explicitly owned RO rollback may bypass the additional write
+# admission test. Keep identity, activity and mount checks on that path.
+write_bbl() {
+    check=member_bad_blocks
+    local rc=0
+    /usr/sbin/revival-storage-health-c bbl "$md" >/dev/null || rc=$?
+    case "$rc" in 0) return 0 ;; 3) return 1 ;; *) return 5 ;; esac
+}
+
 healthy() {
     read_attribute "$md/level" raid1 && read_attribute "$md/metadata_version" 1.0 &&
         read_attribute "$md/raid_disks" 2 && read_attribute "$md/degraded" 0 &&
@@ -115,7 +124,8 @@ healthy() {
         { [ "$value" = idle ] || { [ "${1:-}" = allow-check ] && [ "$value" = check ] &&
             read_attribute "$md/mismatch_cnt" 0; }; } &&
         read_attribute "$md/resync_start" none &&
-        read_attribute "$md/reshape_position" none
+        read_attribute "$md/reshape_position" none &&
+        { [ "${1:-}" = return-ro ] || write_bbl; }
 }
 
 write_options() {
@@ -157,9 +167,10 @@ member_events() {
     [ "$serial" = "$expected_serial" ] || return 1
     metadata=$(mdadm --examine "/dev/$name") || return 1
     printf '%s\n' "$metadata" | awk -F ' : ' -v uuid="$uuid" -v role="$role" -v features="$expected_features" '
-        NF>=2 { key=$1; sub(/^[[:space:]]*/, "", key); fields[key]=$2 }
+        NF>=2 { key=$1; sub(/^[[:space:]]*/, "", key); if (key in fields) duplicate=1; fields[key]=$2 }
         END {
-            if (fields["Version"]!="1.0" || fields["Raid Level"]!="raid1" || fields["Raid Devices"]!="2" ||
+            if (duplicate || fields["Bad Block Log"] ~ /bad blocks present/ ||
+                fields["Version"]!="1.0" || fields["Raid Level"]!="raid1" || fields["Raid Devices"]!="2" ||
                 fields["Array UUID"]!=uuid || fields["State"]!="clean" || fields["Feature Map"]!=features ||
                 fields["Array State"] !~ /^AA([[:space:]]|$)/ || fields["Checksum"] !~ / - correct$/ ||
                 fields["Events"] !~ /^[0-9]+$/ || fields["Device Role"] != "Active device " role ||
@@ -209,7 +220,7 @@ return_readonly() {
     if [ "$(cat "$md/array_state")" != readonly ]; then
         mdadm --readonly "$array" || return 1
     fi
-    [ "$(cat "$md/array_state")" = readonly ] && healthy || return 1
+    [ "$(cat "$md/array_state")" = readonly ] && healthy return-ro || return 1
     if [ "$view" = unmounted ]; then
         mount -t ext4 -o ro,noload "$array" "$data" || return 1
     fi

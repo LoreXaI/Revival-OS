@@ -1,5 +1,7 @@
 # Archiviazione e RAID
 
+**Proposta per la 1.91** · [Come riconoscere una copia RAID1 incompleta dopo il recupero](../testing/raid1-bbl-01.md).
+
 Il TS-419P+ con RC25 separa la [root e lo stato su USB](../architecture/boot-recovery.md) dai dati sui dischi SATA. Il profilo fisico qualificato usa il RAID1 QNAP a due membri con filesystem ext4. Revival riconosce l’array e il mount con più riscontri, fra cui generazione del dispositivo, identità MD, identità ext4 e mount effettivo. Il nome Linux del disco può cambiare. [Importazione RAID](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/revival-raid-startup) · [Identità del volume gestito](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-policy/storage-topology.sh)
 
 Per distinguere la rilevazione di un disco sul bus, l'avvio del motore e l'alimentazione della baia, consulta [BAY-01 · Avvio dei dischi](../testing/bay-01.md).

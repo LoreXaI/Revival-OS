@@ -25,6 +25,8 @@
 #include <time.h>
 #include <unistd.h>
 
+#include "../storage-bbl.h"
+
 #ifdef STORAGE_FDISK
 #ifdef STORAGE_STATIC_UTIL
 #include <blkid.h>
@@ -1595,7 +1597,28 @@ static json_t *status_disk(const struct disk *disk,size_t limit,bool can_write,b
     return description;
 }
 
-static json_t *read_array_members(const char *path,bool *truncated)
+/* Read the pair together, then report each role separately. A spare, a
+ * missing slot or an unresolved scan must never acquire a synthetic zero. */
+static json_t *member_bbl(const struct bbl_result *bbl,bool have_slot,uint64_t slot)
+{
+    if (!have_slot || slot>1)
+        return json_pack("{s:s,s:n,s:n,s:n}","status","unknown","sectors","pending","flags");
+    const unsigned bit=1u<<slot;
+    const bool unknown=(bbl->unknown & bit) || (bbl->status==BBL_UNKNOWN && !bbl->unknown);
+    const char *status=(bbl->affected & bit) ? "risk" : unknown ? "unknown" : "clear";
+    return json_pack("{s:s,s:o,s:o,s:i}","status",status,
+        "sectors",unknown ? json_null() : json_integer((json_int_t)bbl->sectors[slot]),
+        "pending",unknown ? json_null() : json_integer((json_int_t)bbl->pending[slot]),
+        "flags",(int)bbl->flags[slot]);
+}
+
+static json_t *array_bbl(const struct bbl_result *bbl)
+{
+    char buffer[BBL_JSON_SIZE];
+    return bbl_json(bbl,buffer,sizeof(buffer)) ? json_loads(buffer,0,NULL) : NULL;
+}
+
+static json_t *read_array_members(const char *path,bool *truncated,const struct bbl_result *bbl)
 {
     json_t *members=json_array();
     DIR *root=opendir(path);
@@ -1615,7 +1638,7 @@ static json_t *read_array_members(const char *path,bool *truncated)
             break;
         }
         char component[PATH_MAX], device[64], state[96];
-        uint64_t slot;
+        uint64_t slot=0;
         if (snprintf(component,sizeof(component),"%s/%s",path,name)>=(int)sizeof(component) ||
             snprintf(device,sizeof(device),"/dev/%s",name+4)>=(int)sizeof(device)) {
             *truncated=true;
@@ -1623,8 +1646,16 @@ static json_t *read_array_members(const char *path,bool *truncated)
         }
         bool have_state=scalar(component,"state",state,sizeof(state));
         bool have_slot=number(component,"slot",&slot);
-        if (json_array_append_new(members,json_pack("{s:s,s:s?,s:o}","device",device,
-            "state",have_state ? state : NULL,"slot",have_slot ? json_integer((json_int_t)slot) : json_null()))<0) {
+        json_auto_t *row=json_pack("{s:s,s:s?,s:o}","device",device,
+            "state",have_state ? state : NULL,"slot",have_slot ? json_integer((json_int_t)slot) : json_null());
+        /* During replacement two dev-* entries can claim one role. Only
+         * publish its counters on the actual rdN target. */
+        struct stat dev,rd;
+        bool mapped=bbl && have_slot && slot<2 &&
+            !fstatat(dirfd(root),name,&dev,0) &&
+            !fstatat(dirfd(root),slot ? "rd1" : "rd0",&rd,0) && bbl_same(&dev,&rd);
+        if (!row || (bbl && json_object_set_new(row,"bbl",member_bbl(bbl,mapped,slot))<0) ||
+            json_array_append(members,row)<0) {
             *truncated=true;
             break;
         }
@@ -1698,7 +1729,11 @@ static json_t *array_status(const struct inventory *inv,const struct md_array *a
         have_count=uint_value(disks,&count);
     }
     bool have_degraded=number(md,"degraded",&degraded), members_truncated=false;
-    json_auto_t *members=read_array_members(md,&members_truncated);
+    bool pair=have_level && equals(level,"raid1") && have_count && count==2;
+    struct bbl_result bbl;
+    if (pair)
+        bbl=bbl_scan(md);
+    json_auto_t *members=read_array_members(md,&members_truncated,pair ? &bbl : NULL);
     dev_t current;
     if (!device_id(path,&current) || current!=array->device ||
         !number(path,"diskseq",&sequence) || sequence!=array->sequence || !members)
@@ -1709,6 +1744,10 @@ static json_t *array_status(const struct inventory *inv,const struct md_array *a
         "state",state,"mounted",array->mounted,"mountpoints",array->mountpoints,
         "degraded",have_degraded ? json_integer((json_int_t)degraded) : json_null(),
         "sync_action",have_sync ? sync : NULL,"members",members);
+    if (pair && json_object_set_new(result,"bbl",array_bbl(&bbl))<0) {
+        json_decref(result);
+        return NULL;
+    }
     if (members_truncated)
         json_object_set_new(result,"members_truncated",json_true());
     if (array->mountpoints_truncated)
@@ -1796,6 +1835,16 @@ static void attach_array_progress(json_t *result,const struct inventory *inv,con
 }
 
 #ifdef STORAGE_FDISK
+/* Keep the synchronization wait and teardown independent of this gate. */
+static bool pair_bbl_clear(const char *path,const char *level,uint64_t count)
+{
+    if (!equals(level,"raid1") || count!=2)
+        return true;
+    char md[PATH_MAX];
+    int n=snprintf(md,sizeof(md),"%s/md",path);
+    return n>0 && n<(int)sizeof(md) && bbl_scan(md).status==BBL_CLEAR;
+}
+
 struct recovery_entry {
     char uuid[37];
     const char *target,*name,*level;
@@ -1838,6 +1887,11 @@ static void recovery_entry(const struct inventory *inv,struct recovery_entry *en
     entry->reconcile=entry->pending && access(REPLACE_HELPER,X_OK)==0 &&
         number(path,"md/degraded",&missing) &&
         scalar(path,"md/sync_action",sync,sizeof(sync)) && equals(sync,"idle");
+    if (entry->reconcile && missing==0 && equals(level,"raid1")) {
+        uint64_t count;
+        entry->reconcile=number(path,"md/raid_disks",&count) && count>=2 && count<=4 &&
+            pair_bbl_clear(path,level,count);
+    }
     entry->replace=!entry->pending && access(REPLACE_HELPER,X_OK)==0 &&
         number(path,"md/degraded",&missing) && missing==1 &&
         scalar(path,"md/level",actual,sizeof(actual)) && equals(actual,level) &&
@@ -3385,7 +3439,8 @@ static bool array_prepare(const struct operation *op,struct disk *members,int *f
         dev_t identity;
         okay=array>=0 && fstat(array,&st)==0 && S_ISBLK(st.st_mode) &&
             device_id(sysfs,&identity) && identity==st.st_rdev &&
-            healthy_array(device,sysfs,members,op,uuid) && ext4_prepare(array,job,op);
+            healthy_array(device,sysfs,members,op,uuid) && pair_bbl_clear(sysfs,op->level,op->count) &&
+            ext4_prepare(array,job,op);
         if (array>=0)
             close(array);
     }
@@ -3486,7 +3541,8 @@ static int open_managed_device(const struct disk members[2],const struct operati
         return -1;
     if (fstat(fd,&status)<0 || !S_ISBLK(status.st_mode) || !device_id(MD_SYS,&device) || status.st_rdev!=device ||
         !number(MD_SYS,"diskseq",&expected_seq) || ioctl(fd,BLKGETDISKSEQ,&actual_seq)<0 || actual_seq!=expected_seq ||
-        !healthy_array("/dev/md0",MD_SYS,members,op,op->md_uuid)) {
+        !healthy_array("/dev/md0",MD_SYS,members,op,op->md_uuid) ||
+        !pair_bbl_clear(MD_SYS,"raid1",2)) {
         close(fd);
         return -1;
     }

@@ -97,7 +97,13 @@ echo "8 2 0:7 / /sys $mount,relatime - sysfs sysfs $super" >'{sysfs_record}'
         ("node_matches() {", "node_matches() { return 0; }\nunused_node_matches() {"),
     ])
     volumes.chmod(0o700)
+    executable(work / "bbl", f"""
+test "$1" = bbl && test -d "$2" || exit 4
+if test -f '{work}/bbl-rc'; then exit "$(cat '{work}/bbl-rc')"; fi
+exit 0
+""")
     script = fixture_source("scheduler", HERE / "revival-storage-maintenance", [
+        ("/usr/sbin/revival-storage-health-c", work / "bbl"),
         ("run=/run", f"run={run}"), ("sys=/sys", f"sys={work}/sys"),
         ("dev=/dev", f"dev={work}/dev"), ("proc=/proc", f"proc={work}/proc"),
         ("state=/var/lib/revival-state", f"state={state}"), ("id -u", "printf 0"),
@@ -608,6 +614,10 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     # Even inside the preferred hour require fresh protection. A higher
     # priority transition during the sample must win before any ATA probe.
     before_probe = read_lines()
+    for rc in (3, 4, 127):
+        write(work / "bbl-rc", str(rc))
+        assert tick(seconds=1)["reason"] == "storage_protection" and read_lines() == before_probe
+    (work / "bbl-rc").unlink()
     gate.unlink()
     assert tick(seconds=1, fresh_protection=False)["reason"] == "protection_pending"
     for flag in (state / "storage-layout-integrity-pending", run / "revival-supervision/maintenance"):

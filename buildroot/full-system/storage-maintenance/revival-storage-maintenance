@@ -744,7 +744,14 @@ maintenance_protected() {
         reason=protection_pending
         return 0
     fi
+    # Check before admission and again immediately before dispatch. Never
+    # gate observer ownership or stopping an already running job on BBL.
+    if ! maintenance_bbl; then reason=storage_protection; return 0; fi
     return 1
+}
+maintenance_bbl() {
+    [ "$level:$member_count" != raid1:2 ] ||
+        /usr/sbin/revival-storage-health-c bbl "$md" >/dev/null
 }
 layout_held() {
     [ "${volume:-primary}" = primary ] &&
@@ -994,7 +1001,8 @@ check_completion() {
         read -r result sectors extra < "$observation" && [ -z "$extra" ] && number "$sectors" || return 1
     case "$result:$sectors" in
         mismatch:0) return 1 ;;
-        passed:0|mismatch:*) printf '%s %s\n' "$result" "$sectors" ;;
+        passed:0) maintenance_bbl && printf '%s %s\n' "$result" "$sectors" ;;
+        mismatch:*) printf '%s %s\n' "$result" "$sectors" ;;
         *) return 1 ;;
     esac
 }

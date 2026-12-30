@@ -47,6 +47,22 @@ class Fixture:
         for disk in members:
             self.write(prefix + "slaves/" + disk, "")
 
+        if level == "raid1" and count == 2:
+            self.write(prefix + "md/component_size", "65536\n")
+            self.write(prefix + "md/reshape_position", "none\n")
+            for n, disk in enumerate(members):
+                base = prefix + f"md/rd{n}/"
+                self.write(base + "slot", f"{n}\n")
+                self.write(base + "offset", "0\n")
+                self.write(base + "state", "in_sync\n")
+                self.write(base + "bad_blocks", "")
+                self.write(base + "unacknowledged_bad_blocks", "")
+                block = self.path / "sys/class/block" / disk
+                block.mkdir(exist_ok=True)
+                link = self.path / base / "block"
+                if not link.exists():
+                    link.symlink_to(block)
+
     def policy(self, enable=False, overrides="- - - -"):
         self.write("var/lib/revival-state/storage-protection",
                    f"v1 {str(enable).lower()} 55 {overrides}\n", 0o600)
@@ -212,10 +228,43 @@ def volume_capacity(f):
     print("PASS independent capacity episodes, hysteresis, stale samples, mount and device generations, and thermal priority")
 
 
+def residual(f):
+    prefix = "sys/class/block/md17/md/"
+    f.write(prefix + "mismatch_cnt", "0\n")
+    f.write("sys/class/block/md72/md/degraded", "0\n")
+    def check(now, code, remaining, overlap=0):
+        status, flags, alert = f.evaluate(now, [f.disk(now), f.disk(now, index=1)])
+        array = next(a for a in status["arrays"] if a["name"] == "md17")
+        assert array["availability"] == "read-write" and not array["missing"]
+        assert array["tolerance_remaining"] == remaining and array["bbl"]["overlap"] == overlap
+        assert status["reason"] == code and flags == ["0"] * 5, (status, flags)
+        return alert[-1] if alert else None
+
+    check(100, None, 1)
+    # G13 before and after the metadata round-trip, in 512-byte sectors.
+    f.write(prefix + "rd0/bad_blocks", "".join(f"{32768+i*128} 128\n" for i in range(15)))
+    first = check(101, "raid-bbl", 0)
+    f.write(prefix + "rd0/bad_blocks", "32768 512\n33280 512\n33792 512\n34304 384\n")
+    assert first and first == check(102, "raid-bbl", 0)
+    f.write(prefix + "rd1/bad_blocks", "34688 8\n")
+    check(103, "raid-bbl", 0)
+    f.write(prefix + "rd1/bad_blocks", "34684 8\n")
+    check(104, "raid-bbl-overlap", 0, 4)
+    for n in range(2):
+        f.write(prefix + f"rd{n}/bad_blocks", "")
+    (f.path / prefix / "rd0/unacknowledged_bad_blocks").unlink()
+    check(105, "raid-bbl-unknown", None)
+    f.write(prefix + "rd0/unacknowledged_bad_blocks", "")
+    check(106, None, 1)
+    print("PASS G13, SMART passed, mismatch 0, overlap, missing list, return")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="revival-bbl-") as directory:
+        residual(Fixture(directory, args.command))
     with tempfile.TemporaryDirectory(prefix="revival-protection-") as directory:
         scenarios(Fixture(directory, args.command))
     with tempfile.TemporaryDirectory(prefix="revival-recovery-") as directory:

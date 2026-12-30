@@ -54,11 +54,11 @@ fi
     ):
         assert old in source, old
         source = source.replace(old, new)
-    assert not any(token in source for token in ('"/dev/', '"timeout"', '/usr/libexec/revival/'))
+    assert not any(token in source.replace(str(work),"FIXTURE") for token in ('"/dev/', '"timeout"', '/usr/libexec/revival/'))
     fixture = work / "health.c"
     fixture.write_text(source)
     subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-O1", "-g", "-fsanitize=undefined",
-                    "-fno-sanitize-recover=all", "-o", work / "native", fixture], check=True)
+                    "-fno-sanitize-recover=all", "-I", HERE, "-o", work / "native", fixture], check=True)
 
 
 def main():
@@ -66,7 +66,7 @@ def main():
     assert busybox and __debug__
     fixture = HERE.parent / "test-storage-health.py"
     source = fixture.read_text()
-    assert sha256(source.encode()).hexdigest() == "c0b513deae894094761d2f8992ac4b748ee8e5329556483e72d954b91284a7fd"
+    assert sha256(source.encode()).hexdigest() == "911d9e3c874c0b176321ac2cd040c2ed731445491e7a40a30ac05cfd80134d09"
     # This fixture is also pinned by the storage-protection tests. Reuse its
     # synthetic paths and checks without adding dispatch code to the sampler.
     for old, new in (
@@ -89,6 +89,7 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         namespace["exercise"](Path(directory), busybox)
         namespace["exercise"](Path(directory) / "wakes", busybox, wakes=True)
+        namespace["exercise"](Path(directory) / "residual", busybox, bbl=True)
     namespace["trend_windows"](busybox)
     print("PASS native thermal, shell lifecycle, guarded SMART, cache, storage events and trends")
 

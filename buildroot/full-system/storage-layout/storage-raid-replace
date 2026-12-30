@@ -130,7 +130,7 @@ verify_active_members() {
         seen="$seen$identity "
         [ -e "$md/slaves/${node##*/}" ] || return 1
         info=$(mdadm --examine "$node" 2>/dev/null) &&
-            info=$(printf '%s\n' "$info" | examine_member) || return 1
+            info=$(printf '%s\n' "$info" | examine_member "$want") || return 1
         read -r role uuid events data offset rest <<EOF
 $(printf '%s\n' "$info" | sed -n '1p')
 EOF
@@ -506,7 +506,7 @@ finish_replacement() {
     checkpoint=$(cat "$md/md/resync_start") || return 3
     case "$checkpoint" in none|18446744073709551615) ;; *) return 3 ;; esac
     [ "$(cat "$md/md/degraded")" = 0 ] && [ "$(cat "$md/md/sync_action")" = idle ] &&
-        verify_active_members complete && [ "$live_proof" = "$saved_proof" ] &&
+        verify_active_members complete && [ "$live_proof" = "$saved_proof" ] && bbl_clear &&
         [ "$(array_uuid "$md")" = "$wanted" ] && [ "$sequence:$device" = "$(cat "$md/diskseq"):$(cat "$md/dev")" ] || return 3
     if owned_recovery; then stop_recovery || return 3; fi
     registry_matches_intent && save_record "$registry" "$new_record" || return 3

@@ -91,10 +91,20 @@ notice() {
     fi
 }
 
-raid_state=absent degraded=null sync_action=null
+raid_state=absent degraded=null sync_action=null bbl=null bbl_state=unavailable
 if raid_identity; then
     raid_state=unmanaged
     if [ "$(read_attribute "$md/level")" = raid1 ] && [ "$(read_attribute "$md/raid_disks")" = 2 ]; then
+        # The same classifier as the native sampler. A missing or failed
+        # helper cannot certify an empty log or authorize a timer update.
+        bbl='{"status":"unknown","affected":0,"unknown":3,"sectors":[0,0],"pending":[0,0],"flags":[0,0],"overlap":0}'
+        rc=0
+        view=$(/usr/sbin/revival-storage-health-c bbl "$md" 2>/dev/null) || rc=$?
+        case "$rc:$view" in
+            0:'{"status":"clear",'*'}') bbl=$view bbl_state=healthy ;;
+            3:'{"status":"risk",'*'}'|3:'{"status":"overlap",'*'}') bbl=$view bbl_state=warning ;;
+            4:'{"status":"unknown",'*'}') bbl=$view ;;
+        esac
         degraded=$(read_attribute "$array/md/degraded")
         sync_action=$(read_attribute "$array/md/sync_action")
         case "$degraded" in 0|1|2) ;; *) degraded=null ;; esac
@@ -115,6 +125,11 @@ case "$raid_state" in
         priority=quiet
         if [ -f "$state/raid-startup" ] || [ -f "$state/raid-write-autostart" ]; then priority=warning; fi
         notice raid "$priority" absent
+        ;;
+    healthy)
+        raid_state=$bbl_state
+        # The protection evaluator owns BBL transitions and warnings.
+        if [ "$raid_state" = healthy ]; then notice raid notice healthy; fi
         ;;
     *) notice raid notice "$raid_state" ;;
 esac
@@ -799,12 +814,12 @@ if [ -e "$policy" ] || [ -L "$policy" ]; then load_timer; fi
 member0= member1=
 raid_io_at=null raid_quiet=no
 case "$raid_state" in
-    healthy|busy|degraded)
+    healthy|busy|degraded|warning|unavailable)
         member0=$(ata_member 0) || member0=
         member1=$(ata_member 1) || member1=
         ;;
 esac
-if [ -z "$member0" ] || [ -z "$member1" ] || [ "$member0" = "$member1" ]; then
+if [ "$bbl_state" != healthy ] || [ -z "$member0" ] || [ -z "$member1" ] || [ "$member0" = "$member1" ]; then
     timer_code=
 elif [ "$raid_state" = healthy ]; then
     raid_activity
@@ -833,7 +848,7 @@ if [ -n "$system_device" ]; then system_device="\"$system_device\""; else system
     printf '{"schema":1,"uptime_seconds":%s,"raid":{"state":"%s","degraded":%s,"sync_action":' \
         "$uptime" "$raid_state" "$degraded"
     if [ "$sync_action" = null ]; then printf null; else printf '"%s"' "$sync_action"; fi
-    printf '},"timer_policy":"%s","system_device":%s,"bays":[],"disks":[' "$timer_policy" "$system_device"
+    printf ',"bbl":%s},"timer_policy":"%s","system_device":%s,"bays":[],"disks":[' "$bbl" "$timer_policy" "$system_device"
     separator=
     if [ -n "$member0" ]; then sample_disk 0 "$member0"; fi
     if [ -n "$member1" ] && [ "$member0" != "$member1" ]; then sample_disk 1 "$member1"; fi

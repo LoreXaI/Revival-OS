@@ -20,6 +20,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include "../storage-bbl.h"
 
 #define RUN "/run/revival-storage-health"
 #define STATE "/var/lib/revival-state"
@@ -686,6 +687,12 @@ static void publish(void)
 }
 int main(int argc,char **argv)
 {
+    if (argc==3 && SAME(argv[1],"bbl")) {
+        struct bbl_result r=bbl_scan(argv[2]);
+        char json[BBL_JSON_SIZE];
+        if (!bbl_json(&r,json,sizeof(json)) || puts(json)==EOF || fflush(stdout)) return 1;
+        return r.status==BBL_CLEAR ? 0 : r.status==BBL_UNKNOWN ? 4 : 3;
+    }
     if (argc!=2 || !SAME(argv[1],"thermal")) return 2;
     REQ(geteuid()==0 && setenv("PATH",PATHS,1)==0 && setenv("LC_ALL","C",1)==0);
     umask(077);
@@ -702,14 +709,21 @@ int main(int argc,char **argv)
         execl("/bin/sh","sh",COMPAT,"full",(char *)NULL);
         return 1;
     }
+    char md[PATH_MAX],json[BBL_JSON_SIZE];
+    FORMAT(md,"%s/md",array);
+    struct bbl_result bbl=bbl_scan(md);
+    REQ(bbl_json(&bbl,json,sizeof(json)));
     REQ(atexit(cleanup)==0);
     signal(SIGTERM,interrupt); signal(SIGINT,interrupt); signal(SIGHUP,interrupt);
     status=stage(0,"status"); thermal=stage(1,"thermal"); protection=stage(2,"protection");
     REQ(fprintf(thermal,"%lld\n",now)>0 && fprintf(protection,"%lld\n",now)>0);
-    notice("raid","healthy","daemon.notice");
+    const char *raid_state=bbl.status==BBL_CLEAR ? "healthy" :
+                          bbl.status==BBL_UNKNOWN ? "unavailable" : "warning";
+    if (bbl.status==BBL_CLEAR) notice("raid","healthy","daemon.notice");
     load_policy(); raid_activity();
-    REQ(fprintf(status,"{\"schema\":1,\"uptime_seconds\":%lld,\"raid\":{\"state\":\"healthy\",\"degraded\":0,"
-        "\"sync_action\":\"idle\"},\"timer_policy\":\"%s\",\"system_device\":%s,\"bays\":[],\"disks\":[",now,timer,system_device)>0);
+    if (bbl.status!=BBL_CLEAR) code[0]=0;
+    REQ(fprintf(status,"{\"schema\":1,\"uptime_seconds\":%lld,\"raid\":{\"state\":\"%s\",\"degraded\":0,"
+        "\"sync_action\":\"idle\",\"bbl\":%s},\"timer_policy\":\"%s\",\"system_device\":%s,\"bays\":[],\"disks\":[",now,raid_state,json,timer,system_device)>0);
     observe(0);
     sample(0);
     REQ(fputc(',',status)!=EOF);
