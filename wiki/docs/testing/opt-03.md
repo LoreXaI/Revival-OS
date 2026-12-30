@@ -348,3 +348,51 @@ Dalla radice del progetto si possono ripetere entrambi i casi.
 (umask 077 && python3 -B buildroot/full-system/test-service-supervision.py)
 (umask 022 && python3 -B buildroot/full-system/test-service-supervision.py)
 ```
+
+## Come segnala il pannello A125 le copie a rischio?
+
+**Anteprima 1.91, solo in laboratorio.** Il monitor usa il singolo avviso
+attivo già scelto da RAID1-BBL-01. Il codice si riferisce all’intero
+specchio, quindi il pannello non attribuisce il problema a una baia.
+La seconda riga conserva la presa visione con entrambi i tasti.
+
+| Evento attivo v2 | Titolo sul pannello | Significato |
+|---|---|---|
+| `raid-bbl` | Copia a rischio | Il controllo segnala un rischio per la ridondanza. |
+| `raid-bbl-overlap` | Rischio 2 copie | Le aree segnalate sui due membri si sovrappongono. |
+| `raid-bbl-unknown` | Verifica copie | Serve una verifica. Lo stato delle copie è incerto. |
+
+I titoli occupano al massimo 15 caratteri su 16. L’avviso chiuso
+scompare e la vecchia cronologia v1 non lo riattiva. Restano prioritarie
+le condizioni termiche, la ventola e l’arresto. Cambia solo la presentazione
+Lua, senza nuovi temporizzatori, processi o letture dei dischi.
+
+Sul file system BBL `16245267` due composizioni indipendenti con la
+stessa ricetta hanno dato la stessa p1 `2dbe2c52`. Cambiano sei blocchi
+da 4 KiB e un solo file su 1.625 voci. Il test G13 su ARM926 con dischi
+sintetici ha riconosciuto i 1.920 settori a rischio anche dopo il riavvio,
+poi il ripristino. Le nove osservazioni coincidono con la base. I difetti
+iniettati restano confinati al laboratorio. Sul NAS occorrono ancora il
+controllo del pannello, l’assenza di falsi allarmi sul QNAP senza BBL,
+la misura a riposo e la prova di ritorno. Ripetere G13 se cambia la p1.
+
+### Come ripetere la verifica LCD e G13?
+
+Il [manifesto](evidence/opt-03/lcd-bbl-v1/manifest.json) identifica
+sorgenti e immagini. Con la ricetta B2 di `tools/opt-03/lcd/README.md`
+eseguire `test-mirror.lua` sul profilo attuale con Lua host e ARM.
+Usare `test-lcd-phase.py --replay-b2 DIR --qemu EMU` con i due Qcontrol
+B2 e qemu-arm. L’orologio simulato deve avanzare anche sull’allarme
+futuro, mantenendo la retroilluminazione configurata a 300 secondi.
+Sono disponibili gli [esiti Lua](evidence/opt-03/lcd-bbl-v1/mirror-results.txt)
+e la [prova seriale](evidence/opt-03/lcd-bbl-v1/serial.txt).
+
+L’[adattatore](evidence/opt-03/lcd-bbl-v1/layer.py) riceve nell’ordine
+il checkout, la directory `tools/raid1-bbl-01` di C al commit indicato,
+il deposito H3, la directory con p1 e manifesto BBL e una destinazione
+nuova. Eseguirlo due volte, confrontare immagine e manifesto, quindi
+usare `g13.py` di C sulla p1 prodotta. Confrontare stati, settori e
+codici nei [risultati G13](evidence/opt-03/lcd-bbl-v1/g13.json).
+I digest delle console dipendono dalla singola esecuzione. Le immagini
+e le console integrali richiedono l’archivio privato DIAG-V3-PHY di A.
+Controllare le [impronte degli allegati](evidence/opt-03/lcd-bbl-v1/SHA256SUMS.txt).
