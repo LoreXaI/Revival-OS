@@ -1,0 +1,34 @@
+RAID1-READ-01/02 · Candidata 1.91 · DIAG v2 · Linux 6.12.119
+
+Versione del codice esaminato 2d720e8f43df65148a85bc1719ab9c9977767f2a
+kernel/hr-softirq-01/phy01.h 41991aa3f265e078e6a9376dd71d4846047f324452cb1a5d624d9059e0432dfc
+kernel/hr-softirq-01/events.patch 493588d3101e223bddc07bb84f24c1dc692333e3c14ca34c5aa0fe8b23631188
+Archivio privato hr-softirq-01/a, target/obj confrontato con kit2/diag.json
+.config e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06
+System.map 2efcfb8e88ae6ee2032ad6b491adb882ff4bb48d821aefbd4be2951750eb9f78
+notes ad72b9b94583268cc0c166bde4c6cb81d798a5d4b645123269433a77741b3848
+Mandato 3875b6d6599be951fa4f17bf16bbac815ce60daea5a707abc0b43b2ff8a7ca66
+Criteri ccee2a7902178ec8fcf9313d59c0d68f27e6eda79de119594dec5aa83d232e11
+
+Verifica sul kit originale con le impronte sopra. Nel file generato
+include/generated/autoconf.h risultano CONFIG_HZ 100 e CONFIG_FTRACE 1.
+Mancano CONFIG_TRACEPOINTS, CONFIG_TRACING, CONFIG_EVENT_TRACING,
+CONFIG_BLK_DEV_IO_TRACE, CONFIG_KPROBES e CONFIG_PERF_EVENTS. System.map
+non contiene __tracepoint_block_rq_issue o __tracepoint_block_rq_complete.
+La maschera PHY_MASK abilita solo i gruppi 1, 2, 7, 8, 9 e 10.
+Per i contatori vedere in Linux 6.12.119 block/genhd.c part_stat_show,
+block/blk-core.c update_io_ticks e block/blk-mq.c blk_account_io_done.
+
+members(pre, end, drained) accetta tre dizionari con le righe stat di rd0
+e rd1 già trasformate in liste di interi. Usare le due partizioni, una volta
+sola ciascuna. La sequenza è prima, dopo il trasferimento e dopo drenaggio.
+L'ammissione richiede a monte identità e isolamento verificati, contatori
+stabili al drenaggio e bilancio dei settori con md0 e i dischi interi.
+Il risultato distingue il delta prima-fine dal delta prima-drenaggio.
+La quota è 100 volte i settori del membro divisi per i settori dei due
+membri. Un settore vale 512 B. I tempi sono millisecondi di contabilità
+del kernel. Nessun campo ricostruisce istanti di dispatch o completamento.
+Il test usa solo casi sintetici. Esecuzione dalla cartella dell'allegato
+
+    sha256sum -c SHA256SUMS.txt
+    python3 -B test_members.py
