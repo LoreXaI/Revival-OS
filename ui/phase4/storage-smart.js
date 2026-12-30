@@ -1,4 +1,4 @@
-for (const name of ["summary", "legend"]) {
+for (const name of ["summary", "legend", "bbl"]) {
   const template = document.querySelector("#smart-" + name + "-template");
   template.replaceWith(template.content);
 }
@@ -612,3 +612,282 @@ trendList.addEventListener("click", event => {
 });
 
 Object.assign(window.revivalDashboard, {storageHealth, storageTrends});
+
+// A BBL reservation is independent of SMART health and of the observed MD
+// sector lists. Only a fresh server plan may authorize the confirmation UI.
+window.revivalDashboard.bblPhases = Object.freeze({
+  queued: "In coda", validating: "Verifica del RAID1", saving: "Salvataggio dei metadati",
+  stopping: "Sospensione dei servizi", unmounting: "Smontaggio del volume",
+  updating: "Aggiornamento dei metadati", verifying: "Controllo dei metadati",
+  assembling: "Riassemblaggio del RAID1", restoring: "Ripristino dei servizi",
+  prepared: "Abilitazione completata", partial: "Abilitazione incompleta",
+});
+
+(() => {
+  const panel = document.querySelector("#smart-bbl");
+  const field = name => panel.querySelector("#bbl-" + name);
+  const state = field("state"), feedback = field("feedback");
+  const refresh = field("refresh"), inspect = field("plan"), download = field("export");
+  const help = field("help"), dialog = field("confirm"), form = field("form");
+  const commit = field("commit"), backup = field("backup"), code = field("code");
+  const phases = window.revivalDashboard.bblPhases;
+  const labels = new Map([
+    ["legacy", "Registro assente sul RAID1 esistente"],
+    ["ready", "Registro disponibile su entrambe le copie"],
+    ["mixed", "Configurazione diversa tra le copie. Chiedi assistenza."],
+    ["risk", "RAID a rischio. Controlla le copie e il backup."],
+    ["unsupported", "Configurazione non supportata"],
+    ["unknown", "Disponibilità del registro da verificare"],
+  ]);
+  window.revivalDashboard.bblLabel = value => labels.get(value) ?? labels.get("unknown");
+  const path = "/api/storage-layout";
+  const marker = "revival.bbl-pending";
+  let visible = false, watching, running = false;
+  let request, timer, expiry, plan;
+  const allowed = () => visible && administrator && canRead();
+  const validId = id => typeof id === "string" && /^[0-9a-f]{32}$/.test(id);
+
+  // Retain only the public job ID to resume the right job, never the confirmation.
+  function watch(value) {
+    watching = value;
+    try {
+      if (value) sessionStorage.setItem(marker, value);
+      else sessionStorage.removeItem(marker);
+    } catch { /* Still watch this tab if browser storage is unavailable. */ }
+  }
+
+  function controls() {
+    refresh.disabled = !!request;
+    download.disabled = inspect.disabled = !!request || running;
+    commit.disabled = !plan || !backup.checked || code.value !== plan.confirmation;
+  }
+
+  function discard() {
+    clearTimeout(expiry);
+    plan = undefined;
+    form.reset();
+    field("code-label").textContent = field("target").textContent = "";
+    if (dialog.open) {
+      dialog.close();
+      if (allowed()) inspect.focus({preventScroll: true});
+    }
+    controls();
+  }
+
+  function render(layout) {
+    const {managed, job} = layout ?? {};
+    state.dataset.status = labels.has(managed?.bbl) ? managed.bbl : "unknown";
+    state.textContent = window.revivalDashboard.bblLabel(state.dataset.status);
+    feedback.dataset.phase = "";
+    download.hidden = managed?.bbl_export !== true;
+    running = !!job && !["prepared", "partial"].includes(job.phase);
+    const ours = job?.mode === "enable-bbl" && validId(job.id) && (!watching || job.id === watching);
+    if (ours && Object.hasOwn(phases, job.phase)) {
+      feedback.dataset.phase = job.phase;
+      if (running) state.textContent = "Abilitazione in corso · Non spegnere il NAS";
+      const problem = job.phase === "partial" ? "Conserva i metadati disponibili e chiedi assistenza." : "";
+      const message = [phases[job.phase], job.message, problem].filter(Boolean).join(" · ");
+      if (message !== feedback.textContent) feedback.textContent = message;
+      watch(running ? job.id : null);
+      if (running) timer = setTimeout(() => perform("status"), 4000);
+    } else {
+      feedback.textContent = watching ? "Esito non disponibile. Controlla il volume in Gestione RAID." :
+        running ? "È in corso un’altra operazione di archiviazione." : "";
+      watch(false);
+    }
+    controls();
+  }
+
+  function offer(result, snapshot, started) {
+    if (result?.schema !== 1 || !labels.has(result.bbl))
+      throw new Error("Risposta non valida. Aggiorna lo stato.");
+    const managed = snapshot?.data.managed;
+    const uuid = managed?.array_uuid;
+    if (!snapshot || snapshot !== inventorySnapshot(false) || typeof uuid !== "string" ||
+        !/^[0-9a-f]{8}(:[0-9a-f]{8}){3}$/.test(uuid) || result.array_uuid !== uuid)
+      throw new Error("Piano non verificabile. Aggiorna lo stato.");
+    state.dataset.status = result.bbl;
+    state.textContent = labels.get(result.bbl);
+    feedback.textContent = "";
+    if (result.bbl !== "legacy" || !result.plan_id) {
+      managed.bbl = result.bbl;
+      feedback.textContent = result.message || (result.bbl === "legacy" ? "Abilitazione non disponibile." : "Verifica completata.");
+      return;
+    }
+    const members = managed.members;
+    if (result.mode !== "enable-bbl" || managed.state !== "mounted" || managed.integrity_pending ||
+        result.partition_table !== "unchanged" || result.filesystem !== null ||
+        !managed.filesystem_uuid || result.filesystem_uuid !== managed.filesystem_uuid ||
+        !Array.isArray(members) || members.length !== 2 || members[0] === members[1] ||
+        !Array.isArray(result.layout) || result.layout.length !== 2 ||
+        !members.every(id => typeof id === "string" && /^[0-9a-f]{64}$/.test(id) &&
+          result.layout.some(item => item?.disk === id && item.partition === 3 && item.role === "raid1-member")) ||
+        !validId(result.plan_id) || typeof result.confirmation !== "string" || !/^[0-9a-f]{12}$/.test(result.confirmation) ||
+        !Number.isInteger(result.expires_in) || result.expires_in < 1 || result.expires_in > 120)
+      throw new Error("Piano non verificabile. Aggiorna lo stato.");
+    managed.bbl = result.bbl;
+    const deadline = started + result.expires_in * 1000;
+    const remaining = Math.floor((deadline - performance.now()) / 1000);
+    if (remaining < 1) throw new Error("Piano scaduto. Verifica di nuovo la compatibilità.");
+    plan = {id: result.plan_id, confirmation: result.confirmation, deadline, snapshot};
+    field("target").textContent = "Volume dati principale · UUID RAID " + uuid;
+    field("code-label").textContent = "Per confermare entro " + remaining + " secondi digita " + result.confirmation;
+    expiry = setTimeout(() => {
+      discard();
+      feedback.textContent = "Piano scaduto. Verifica di nuovo la compatibilità.";
+    }, deadline - performance.now());
+    dialog.showModal();
+  }
+
+  async function exportBackup(post) {
+    const base64 = [];
+    let id, parts;
+    do {
+      const part = base64.length;
+      const reply = await post("inspect", {bbl_export: true, part});
+      if (reply?.schema !== 1 || reply.part !== part || !validId(reply.id) ||
+          !Number.isInteger(reply.parts) || reply.parts < 1 || reply.parts > 16 ||
+          (part && (reply.id !== id || reply.parts !== parts)) ||
+          typeof reply.data !== "string" || !reply.data.length || reply.data.length > 5464 ||
+          !/^[A-Za-z0-9+/]+={0,2}$/.test(reply.data) || reply.data.length % 4)
+        throw new Error("Backup incompleto o modificato. Nessun file scaricato.");
+      const bytes = atob(reply.data);
+      if (btoa(bytes) !== reply.data || bytes.length > 4096 || bytes.length % 512 ||
+          (part + 1 < reply.parts && bytes.length !== 4096))
+        throw new Error("Blocco del backup non valido. Nessun file scaricato.");
+      ({id, parts} = reply);
+      base64.push(reply.data);
+      feedback.textContent = "Download metadati · " + base64.length + " di " + parts;
+    } while (base64.length < parts);
+    const file = new Blob([JSON.stringify({schema: 1, id, base64})], {type: "application/json"});
+    const link = element("a");
+    const url = URL.createObjectURL(file);
+    link.href = url;
+    link.download = "revival-bbl-" + id + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    feedback.textContent = "Download avviato. Conserva il backup dei metadati in un luogo sicuro.";
+  }
+
+  async function perform(action, body) {
+    if (!allowed() || request) return;
+    clearTimeout(timer);
+    const controller = new AbortController();
+    request = controller;
+    controls();
+    const check = () => {
+      if (!allowed() || controller !== request) throw new DOMException("Vista chiusa", "AbortError");
+    };
+    const post = async (name, data) => {
+      check();
+      const reply = await panelRequest(path + "?action=" + name, data, controller.signal);
+      check();
+      return reply;
+    };
+    try {
+      if (action === "export") {
+        feedback.dataset.phase = "";
+        return await exportBackup(post);
+      }
+      if (action === "commit") {
+        watch(body.plan_id);
+        running = true;
+        forgetBayInventory();
+        feedback.textContent = "Invio della richiesta…";
+        const result = await post("commit", body);
+        if (result?.schema !== 1 || result.job?.mode !== "enable-bbl" || result.job.id !== body.plan_id || !Object.hasOwn(phases, result.job.phase))
+          throw new Error("Risposta non verificabile.");
+        if (!["prepared", "partial"].includes(result.job.phase)) return render(result);
+      }
+      if (!watching) feedback.textContent = "Lettura dell’inventario…";
+      const data = await panelRequest(path, undefined, AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]));
+      check();
+      if (data?.schema !== 1 || typeof data.revision !== "string" || !/^[0-9a-f]{64}$/.test(data.revision))
+        throw new Error("Inventario non disponibile.");
+      rememberRecoveryInventory(data);
+      render(data);
+      if (action === "plan" && !running) {
+        feedback.dataset.phase = "";
+        const snapshot = inventorySnapshot(false);
+        feedback.textContent = "Verifica dei metadati in corso…";
+        const started = performance.now();
+        const result = await post("plan", {revision: data.revision, mode: "enable-bbl", disks: []});
+        offer(result, snapshot, started);
+      }
+    } catch (error) {
+      if (request !== controller || !allowed()) return;
+      feedback.dataset.phase = "";
+      if (action !== "export") {
+        state.dataset.status = "unknown";
+        state.textContent = labels.get("unknown");
+        download.hidden = true;
+        forgetBayInventory();
+      }
+      feedback.textContent = action === "commit" || watching ?
+        "Esito da verificare. Aggiorna lo stato prima di intervenire." :
+        error.status === 403 ? "Accesso amministrativo richiesto." :
+        error.name === "TimeoutError" ? "Lettura scaduta. Aggiorna lo stato." :
+        error.code === "managed_not_mounted" ? "Serve il volume dati principale montato con entrambi i dischi." :
+        error.code === "managed_recovery_required" ? "Completa il recupero del volume prima di procedere." :
+        error.code === "managed_tools_unavailable" ? "Strumenti di gestione del volume non disponibili." :
+        error.message;
+    } finally {
+      if (request === controller) {
+        request = undefined;
+        controls();
+      }
+    }
+  }
+
+  function suspend() {
+    clearTimeout(timer);
+    request?.abort();
+    request = undefined;
+    discard();
+    if (help.open) help.close();
+  }
+
+  function enter() {
+    if (!allowed() || request || dialog.open) return;
+    clearTimeout(timer);
+    try {
+      const id = sessionStorage.getItem(marker);
+      if (validId(id)) watching = id;
+    } catch { /* Optional hint. */ }
+    if (watching) perform("status");
+    else render(inventorySnapshot()?.data);
+  }
+
+  document.addEventListener("revival-view", ({detail}) => {
+    suspend();
+    visible = detail.view === "storage" && detail.page === "disks" && detail.administrator;
+    panel.hidden = !visible;
+    if (!detail.administrator) watch(false);
+    if (visible) enter();
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) suspend(); });
+  document.addEventListener("revival-session-paused", suspend);
+  document.addEventListener("revival-session-ready", enter);
+  field("help-open").addEventListener("click", event => {
+    event.currentTarget.focus({preventScroll: true});
+    help.showModal();
+  });
+  refresh.addEventListener("click", () => perform("status"));
+  inspect.addEventListener("click", () => perform("plan"));
+  download.addEventListener("click", () => perform("export"));
+  field("cancel").addEventListener("click", discard);
+  dialog.addEventListener("cancel", discard);
+  form.addEventListener("input", controls);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!allowed() || !dialog.open || !plan || !backup.checked || code.value !== plan.confirmation) return;
+    if (plan.deadline <= performance.now() || plan.snapshot !== inventorySnapshot(false)) {
+      discard();
+      feedback.textContent = "Piano scaduto o inventario cambiato. Verifica di nuovo la compatibilità.";
+      return;
+    }
+    const body = {plan_id: plan.id, confirmation: code.value, backup: true};
+    discard();
+    perform("commit", body);
+  });
+})();
