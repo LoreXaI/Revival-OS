@@ -107,3 +107,12 @@ python3 -B package_check.py "$J/kit" "$L/diag-v3/a/tx" "$J/verify-tx"
 
 Per le prove del recupero consultare [RCA](rca/README.md), il
 [protocollo RAID1](rr/README-retry.md) e i [controlli di anticipo](ra/README.md).
+
+## Seconda consegna
+
+Le [due immagini](packra/README.md) sono distinte dai guest strumentati.
+Usare [la matrice dei fronti](fronts/README.md) per decisioni e concorrenza,
+[il modello HDD](hdd/README.md) per le sensibilità, [la copertura RA](ra/closure/README.md)
+e [i relativi controlli](ra/closure/unroll/README.md) per i meccanismi di arresto.
+I [guasti Virtio](virtio/README.md), il [riavvio con blocchi residui](residual/README.md)
+e la [regressione Health](health/README.md) non richiedono alcun accesso al NAS.
