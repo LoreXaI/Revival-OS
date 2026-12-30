@@ -1,5 +1,7 @@
 # Collaudi
 
+**[ASYM-01 · Crediti NAPI](asym01-crediti.md)** · TX, refill e costi identificabili.
+
 **[ASYM-01 · Quanto costa ricevere un ACK?](asym01.md)** · DMA, RX, due flussi e cadenza al MAC.
 
 **[OPT-02-PHY · Dove conviene anticipare?](opt02phy.md)** · Letture lunghe, cancellazioni, concorrenza NFS e stato del banco.

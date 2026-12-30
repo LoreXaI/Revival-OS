@@ -104,6 +104,8 @@ Controllare prima FULL meno REF per isolare il prezzo della chiamata aggiuntiva.
 
 La conferma applicativa richiede un istogramma di byte_cnt per descrittore valido, piuttosto che classificare come ACK tutto il verso opposto. Per classi 20–96, 97–128, 129–256, 257–512, 513–1.024 e maggiori stimare ms/MiB come somma di conteggi per MiB per risparmio netto in ns, divisa per un milione. Sottrarre il costo di selezione sui pacchetti non idonei. Controllare REF con e senza contatori, poi misurare a sonde spente. Una diminuzione del numero di interruzioni da sola non modifica il conto dei descrittori.
 
+Il [confronto dei crediti](asym01-crediti.md) separa il recupero dei descrittori dal rilascio degli SKB.
+
 ## Come si riproduce?
 
 Da `tools/kirkwood-sim/asym01` eseguire `./check.sh`. Le verifiche di sorgente aggiuntive accettano il percorso assoluto del driver H3. La compilazione richiede gli ingressi Kbuild originali. [Manifesto e unità](evidence/asym01/v1/manifest.json) · [Impronte](evidence/asym01/v1/SHA256SUMS.txt). La simulazione non sostituisce la convalida su silicio. Nessuna nuova prova ARM926 di rete con la 8139cp può risolvere la semantica del MAC.

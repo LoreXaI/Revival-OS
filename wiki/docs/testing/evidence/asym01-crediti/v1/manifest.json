@@ -1,0 +1,19 @@
+{
+  "attachments": {
+    "credits.json": "4443cbf7a39bac8ed9be49ade171663bf4ba15121e98537d150b34bc91abbaa9",
+    "polls.json": "2f02a64d0d15f14bd4f5a86633b18e5274e7ea8fb5719f69289abf06dd7dbfde",
+    "reserve.json": "ebe23b9dc96ab4db25c76db1ac803a8f605049defabb81ef1f4131fea03528a9"
+  },
+  "code": "1662621b264d35c5b6ede026eaea93c7632e334b",
+  "limits": "Sampled polls stride 97, synthetic timings ns, no fit.",
+  "reproduce": [
+    "cd tools/kirkwood-sim/asym01",
+    "./check-credits.sh"
+  ],
+  "sources": [
+    "00f6a49 ETH-06 85/94, SHA in credits.json and polls.json",
+    "H3/96, 512 TX, 128 RX, MTU 1500"
+  ],
+  "topic": "asym01-crediti",
+  "version": "v1"
+}
