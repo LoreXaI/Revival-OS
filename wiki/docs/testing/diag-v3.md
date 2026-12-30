@@ -1,5 +1,8 @@
 # DIAG v3 · Quale immagine sottoporre ad A e B?
 
+Per la p1 aggiornata e le misure NFS sul ferro vedere [Tempi H3](h3-timing.md).
+Le coppie di ritorno qui descritte appartengono alla configurazione storica.
+
 **Prima scelta per la qualifica Ethernet, V3-TX con guard spento al boot e RX128.**
 Il controllore conserva TX_END, il workaround di arresto DMA e le notifiche dei
 completamenti. RR-LBA resta fuori dalle immagini fisiche proposte. La variante

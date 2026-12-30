@@ -1,5 +1,7 @@
 # Revival OS
 
+**[Kirkwood 1.91 · Tempi H3](testing/h3-timing.md)** · Sonde Ethernet, supervisore C e letture RAID1.
+
 **[SCHED-00 · Quando avanza il check?](testing/sched00.md)** · Candidata 1.91 e riscontri nel guest ARM926.
 
 **ETH-06 · Turno 95 chiuso.** [Confronti e risultati inconclusivi](testing/eth06-f6.md#quali-patch-superano-il-confronto-applicativo) · [Esiti fisici e patrimonio del laboratorio](testing/eth06.md)
