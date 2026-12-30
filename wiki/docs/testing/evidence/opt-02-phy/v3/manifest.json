@@ -1,0 +1,123 @@
+{
+  "attachments": {
+    "arm926-result.json": "0042e862f6ab6968d8ba0be3342f97c4edd0cba586566b26e75208d2b7106eec",
+    "arm926.json": "73c55459034bfd50624eca01aa43e197a27b01764654284a8556c38f38de4238",
+    "feroceon-result.json": "b1464a6caacb0851f9dc8acbce1d567fd089b9c7b70fb82b2f04a636f911c423",
+    "feroceon.json": "09bc53293f44c859165fcef7c7ba7f2f3bca6dbd33e2fc73e7ab00edff9092be",
+    "raid.py.txt": "435f0ed03c241afbd7f05abfdf7d7dd05d57f4d95852de618ff2f3f8d11948bb",
+    "reduce.py.txt": "70d999594dd7d28ccf470b21ec2fc55bdfac811036d49dde1c49b9675d1d5bfa"
+  },
+  "campaign": "OPT-02-PHY",
+  "code": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+  "conditions": "H3 1.91 immagine OPT-01 f831bdda. RAID1 LDMIA-U, md con due membri sul 7042. File anonimo senza nome a contenuto sintetico verificato, apertura nuova a ogni lettura. ARM926 con controller SCSI virtuale e controlli adattati. Solo contatori e geometrie comparabili.",
+  "excluded": {
+    "opt02phy-ra-01": "PREFLIGHT, FINAL_NO_GO. Nessun setter. A riscontro successivo potenza aggiornata da 7 s, attributi da 560 s. Nessuna attribuzione esclusiva al primo veto."
+  },
+  "forecast": "a36f4eb3ae8f174231dce1d3c749a21c3896e816d80023c45e6d5defe9e2df4a",
+  "freeze": "6a8be70f5b7ff195786fa7aeb93973461c056065e8ef863845d3dc19ff5ce7c9",
+  "guest": {
+    "nfs-ram/cycle/test5": {
+      "console_sha256": "342ef7b978a4459675c5cdb7c8bce353c3585c4c84745137beced68c7281dbbe",
+      "controller": "ca8d41cc2a14d3ab2980550dfefe56ef661c7fa0a80b6118ed96a678acf07ec1",
+      "entry_sha256": "f80c04df80916b899253bac1d8e87822786190b80db24575634c08d3d517d452",
+      "results": [
+        "RECOVERY_RESTORED 24989 0 0",
+        "PASS-CYCLE interrupted",
+        "RECOVERY_RESTORED 56739 0 0",
+        "PASS-CYCLE early",
+        "RECOVERY_RESTORED 141549 0 0",
+        "PASS-CYCLE normal",
+        "FINISH rc=0"
+      ]
+    },
+    "nfs-ram/middle/test1": {
+      "console_sha256": "bceb46a8b556bb8cc38db30be6c86619eb277be1d813133874aa49e42e211551",
+      "controller": "ca8d41cc2a14d3ab2980550dfefe56ef661c7fa0a80b6118ed96a678acf07ec1",
+      "entry_sha256": "7bbb6dc4d7a71ca4f57daf6e15987c2f4c84f0bfa3db1288687e4587815b267e",
+      "results": [
+        "RECOVERY_RESTORED 66609 0 0",
+        "PASS-CYCLE early",
+        "FINISH rc=0"
+      ]
+    },
+    "ra/integrated/test9": {
+      "console_sha256": "5f507a344c457cc0a3482a28c77e8ba0ef8c1030bbaf691c2944e480f9deb25e",
+      "controller": "ca8d41cc2a14d3ab2980550dfefe56ef661c7fa0a80b6118ed96a678acf07ec1",
+      "entry_sha256": "75ba3cc39e8cc9eb9ee223d8e454da6cdec1cadf0a6a9fc02f8af3ff532d6362",
+      "results": [
+        "RECOVERY_RESTORED 39411 0 0",
+        "LATE-DENIED normal",
+        "PASS-INTEGRATED normal",
+        "RECOVERY_RESTORED 61131 0 0",
+        "LATE-DENIED break",
+        "PASS-INTEGRATED break",
+        "FINISH rc=0"
+      ]
+    }
+  },
+  "limits": "CPU globale inclusiva, contatori di controller aggregati. Il secondo controllo comprende scritture. Le misure sequenziali locali non stimano le prestazioni dei servizi o il costo di interruzione.",
+  "private": {
+    "opt02phy-ra-01": {
+      "admission-rca-wire.json": "e826256ee67b6895a6383f923a5e9dbf5c7d240ef70e5de8d32b0f672c7f93b1",
+      "custody.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "nas-events": "66b50fa6aa9be2127c7781ddf34aa997dfd3c5ee90f80c5829777a278682807e",
+      "nas-hooks.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "nas-scope.nonce": "4ba86c23847605bfe5249c659bcf670c78ece793b8b1ddb800b36374a41fac1f",
+      "post-wire.txt": "8bc45088abff146aafb0729702cb6019552628d2a7da1f2f2296b4c468833957",
+      "post.json": "a06e2a979374c6b48749db99a441ba6cd5ba453cbaedd409cc501a472bd11e97",
+      "transport.jsonl": "1fbfaf3c6cf19a5187acd69cf57e960c1711b66bb1ba3edb6a10f1f09029b1d9",
+      "verdict.json": "f75cf4da31e0221d491e156ac29e758b81441e9b3ffb8d3c95deda993bba5c19",
+      "warm-direct.json": "eda2358a385dd3e36a7ef7166691285b072131a4065c3af19c98557ab04da03f"
+    },
+    "opt02phy-ra-02": {
+      "arms.json": "3f0d5bf67092ad1eded179d6b133099f96a5230f84ed37319de0495549321f48",
+      "custody.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "nas-anon.log": "b479695337ee1c7888de71b3159f85b60b01c0182fb03d5be0604442f3dfd74b",
+      "nas-events": "964e6b282926aa58639cb4254d20d60b618bffc865072a67b9652bd4cf9ef151",
+      "nas-frame-1-after": "ed49938c6781d5a182d971028a838e4dbbb0f93fe6c73886ed8beaca8c159f4b",
+      "nas-frame-1-before": "4219d0b414fe1c6352751dd994e195802699e57cab772f72d19cac1559476232",
+      "nas-frame-2-after": "0387840b1e04d6cb8f458da56f23dbfac2db7ccc12771779ea9ee115aba44e35",
+      "nas-frame-2-before": "608118da152f91d48c2da4d43b1a8bfbef1b23ae0fb3c018f32340fb12fa852b",
+      "nas-frame-3-after": "7d3d10caa37e0bc9f35f4f55db5357379719519ad20f44f0d7d2627a5bde02b4",
+      "nas-frame-3-before": "995efe60707205d13a5c36276f07e894ae4439e451528bf01e3bd7efa4ebffb9",
+      "nas-frame-4-after": "bbe735695dd49b60178375e636d7f68c92a96c7a1309d83e36007791be8b15c2",
+      "nas-frame-4-before": "65292125caf4651821a5f8504f0f5229349f0b2df00885626dbbf7d2a19e9dab",
+      "nas-frame-5-after": "2eaf3f35e5515ff42d7baffd30c07c50a07106deec703f844f59ddcdf447b749",
+      "nas-frame-5-before": "6550924a420389b01b3ba5ab6836c788c883d628d0048f29f235de69ab310a8e",
+      "nas-frame-6-after": "16ec4c241bf37501a011a46c603a682cb638466e317c90f97b32ad4d50f4a36d",
+      "nas-frame-6-before": "76e5cfab28fba7fe9c0afea6f93a7b396189814d92f25c0c615c274efb745f0d",
+      "nas-hooks.log": "a6a3166ef6fa1d6ce930d1804f95672de09d75c3511766f639531ce4670ae09c",
+      "nas-ra.intent": "1d84761b99939b5d7d8365621aab0825922025fd3a8ce86c6787b9a1628bfefb",
+      "nas-ra.return-attempt": "1d84761b99939b5d7d8365621aab0825922025fd3a8ce86c6787b9a1628bfefb",
+      "nas-reader.allow": "1d84761b99939b5d7d8365621aab0825922025fd3a8ce86c6787b9a1628bfefb",
+      "nas-reader.closed": "1d84761b99939b5d7d8365621aab0825922025fd3a8ce86c6787b9a1628bfefb",
+      "nas-reader.intent": "1d84761b99939b5d7d8365621aab0825922025fd3a8ce86c6787b9a1628bfefb",
+      "nas-reader.stop": "1d84761b99939b5d7d8365621aab0825922025fd3a8ce86c6787b9a1628bfefb",
+      "nas-scope.nonce": "8e05b6730202cd0d2b84ff0c839d29296fb536fda5efc2abc35423497a80ff5f",
+      "post-wire.txt": "5f67dd21cadab773d5215d8db2130d962047ec0ecf244a3f09973c46a3b7a940",
+      "post.json": "59bd9cf6f0196f2a4a3349d592792d05e9dc7137ecee96b5c396131d655ef94c",
+      "reader.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reduced.json": "4d72dd201c4f09214e3dd8b3ffd7da41bbbefc5a9cb146836b116a4e6a24effe",
+      "transport.jsonl": "bc296326886b93efcc0fb52b76fbda70ff9a4dfc279b6f628bcf4c5b86d3434b",
+      "verdict.json": "33429b21b7127984890fe3d565c7b728b3c76426423e4d91466222f1d6b36bb8"
+    }
+  },
+  "reproduce": "sha256sum -c SHA256SUMS.txt && for f in arm926 feroceon; do python3 -B raid.py.txt \"$f.json\" | cmp - \"$f-result.json\" || exit 1; done",
+  "scope": "01918ccd07f0ef5ef903b4eafdbbea27919e5a92c94c330ca6d952a92f5c6a16",
+  "sources": [
+    {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "buildroot/full-system/revival-storage-health",
+      "sha256": "56e0b907ef78abe43fe423ff81bdde8f52282ba5fd9435b199b4d094ca255675"
+    },
+    {
+      "commit": "7f28d58faefa5c9be93c1d14d5ce8d599387732b",
+      "path": "wiki/docs/testing/opt02phy.md",
+      "sha256": "fa4b41a8f1dfba1da8fb070ed199245494e4253c1f5eecc2dc11299b81a865c9"
+    }
+  ],
+  "topic": "opt-02-phy",
+  "transformation": "Righe ROW e risultati JSON dal lettore, senza inode, confrontati con le sei risposte del controllore. Frame dei contatori prima e dopo. Prova di chiusura e log operativi richiedono il deposito privato di B.",
+  "units": "128 MiB per passaggio. Settore da 512 B, tempi del lettore in ns e 128 passi da 1 MiB. Tick CPU da 10 ms. I contatori comprendono il contorno del lettore.",
+  "version": "v3"
+}

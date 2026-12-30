@@ -1,0 +1,985 @@
+{
+  "arms": [
+    {
+      "MiB_s": 149.31728172554784,
+      "RA_KiB": 128,
+      "arm": 1,
+      "elapsed_ns": 857235000,
+      "envelope": {
+        "NET_RX": 0,
+        "NET_TX": 0,
+        "cpu": {
+          "busy_ms_MiB": 14.609375,
+          "softirq_ms_MiB": 0.0,
+          "system_ms_MiB": 10.859375,
+          "ticks": {
+            "idle": 2,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 0,
+            "steal": 0,
+            "system": 139,
+            "user": 48
+          }
+        },
+        "envelope_ms": [
+          1800,
+          1980
+        ],
+        "frame_cs": [
+          [
+            1852,
+            1861
+          ],
+          [
+            2041,
+            2050
+          ]
+        ],
+        "frame_ids": [
+          "1-before",
+          "1-after"
+        ],
+        "md0": {
+          "KiB_read": 128.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 130,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 130,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "mem_available_edges_kib": [
+          229284,
+          230160
+        ],
+        "members": {
+          "KiB_read": 128.0,
+          "flushes": 0,
+          "irq_7042_per_read": null,
+          "merges": 0,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_minus_md": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "omissions": {
+          "sata-7042": "counter",
+          "sata-kirkwood": "counter"
+        },
+        "rd0": {
+          "KiB_read": 128.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 176,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 176,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "rd1": {
+          "KiB_read": null,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 0,
+          "reads": 0,
+          "reads_MiB": 0.0,
+          "sectors": 0,
+          "sectors_MiB": 0.0,
+          "weighted_io_ms": 0,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "tcp": {
+          "InSegs": 0,
+          "OutSegs": 0,
+          "RetransSegs": 0
+        },
+        "useful_bytes": 134217728
+      },
+      "reader_ms_MiB": 6.66641403125,
+      "step_ms": {
+        "max": 9.392,
+        "p50": 6.49,
+        "p95": 7.825,
+        "p99": 8.421
+      },
+      "verified_B": 134217728
+    },
+    {
+      "MiB_s": 156.06634770606854,
+      "RA_KiB": 128,
+      "arm": 2,
+      "elapsed_ns": 820164000,
+      "envelope": {
+        "NET_RX": 0,
+        "NET_TX": 0,
+        "cpu": {
+          "busy_ms_MiB": 13.90625,
+          "softirq_ms_MiB": 0.0,
+          "system_ms_MiB": 10.703125,
+          "ticks": {
+            "idle": 3,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 0,
+            "steal": 0,
+            "system": 137,
+            "user": 41
+          }
+        },
+        "envelope_ms": [
+          1720,
+          1900
+        ],
+        "frame_cs": [
+          [
+            2178,
+            2187
+          ],
+          [
+            2359,
+            2368
+          ]
+        ],
+        "frame_ids": [
+          "2-before",
+          "2-after"
+        ],
+        "md0": {
+          "KiB_read": 128.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 150,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 150,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "mem_available_edges_kib": [
+          230160,
+          230220
+        ],
+        "members": {
+          "KiB_read": 128.0,
+          "flushes": 0,
+          "irq_7042_per_read": null,
+          "merges": 0,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_minus_md": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "omissions": {
+          "sata-7042": "counter",
+          "sata-kirkwood": "counter"
+        },
+        "rd0": {
+          "KiB_read": 128.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 168,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 169,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "rd1": {
+          "KiB_read": null,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 0,
+          "reads": 0,
+          "reads_MiB": 0.0,
+          "sectors": 0,
+          "sectors_MiB": 0.0,
+          "weighted_io_ms": 0,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "tcp": {
+          "InSegs": 0,
+          "OutSegs": 0,
+          "RetransSegs": 0
+        },
+        "useful_bytes": 134217728
+      },
+      "reader_ms_MiB": 6.373930640625,
+      "step_ms": {
+        "max": 8.2,
+        "p50": 6.375,
+        "p95": 6.687,
+        "p99": 6.843
+      },
+      "verified_B": 134217728
+    },
+    {
+      "MiB_s": 157.32450021816484,
+      "RA_KiB": 128,
+      "arm": 3,
+      "elapsed_ns": 813605000,
+      "envelope": {
+        "NET_RX": 0,
+        "NET_TX": 0,
+        "cpu": {
+          "busy_ms_MiB": 13.90625,
+          "softirq_ms_MiB": 0.0,
+          "system_ms_MiB": 10.859375,
+          "ticks": {
+            "idle": 3,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 0,
+            "steal": 0,
+            "system": 139,
+            "user": 39
+          }
+        },
+        "envelope_ms": [
+          1720,
+          1890
+        ],
+        "frame_cs": [
+          [
+            2496,
+            2504
+          ],
+          [
+            2676,
+            2685
+          ]
+        ],
+        "frame_ids": [
+          "3-before",
+          "3-after"
+        ],
+        "md0": {
+          "KiB_read": 128.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 130,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 130,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "mem_available_edges_kib": [
+          230220,
+          230280
+        ],
+        "members": {
+          "KiB_read": 128.0,
+          "flushes": 0,
+          "irq_7042_per_read": null,
+          "merges": 0,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_minus_md": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "omissions": {
+          "sata-7042": "counter",
+          "sata-kirkwood": "counter"
+        },
+        "rd0": {
+          "KiB_read": 128.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 168,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 167,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "rd1": {
+          "KiB_read": null,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 0,
+          "reads": 0,
+          "reads_MiB": 0.0,
+          "sectors": 0,
+          "sectors_MiB": 0.0,
+          "weighted_io_ms": 0,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "tcp": {
+          "InSegs": 0,
+          "OutSegs": 0,
+          "RetransSegs": 0
+        },
+        "useful_bytes": 134217728
+      },
+      "reader_ms_MiB": 6.3266959453125,
+      "step_ms": {
+        "max": 8.052,
+        "p50": 6.361,
+        "p95": 6.642,
+        "p99": 6.845
+      },
+      "verified_B": 134217728
+    },
+    {
+      "MiB_s": 177.6216187712747,
+      "RA_KiB": 256,
+      "arm": 4,
+      "elapsed_ns": 720633000,
+      "envelope": {
+        "NET_RX": 0,
+        "NET_TX": 0,
+        "cpu": {
+          "busy_ms_MiB": 13.203125,
+          "softirq_ms_MiB": 0.078125,
+          "system_ms_MiB": 9.53125,
+          "ticks": {
+            "idle": 2,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 1,
+            "steal": 0,
+            "system": 122,
+            "user": 46
+          }
+        },
+        "envelope_ms": [
+          1620,
+          1800
+        ],
+        "frame_cs": [
+          [
+            2861,
+            2870
+          ],
+          [
+            3032,
+            3041
+          ]
+        ],
+        "frame_ids": [
+          "4-before",
+          "4-after"
+        ],
+        "md0": {
+          "KiB_read": 256.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 40,
+          "reads": 512,
+          "reads_MiB": 4.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 40,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "mem_available_edges_kib": [
+          230280,
+          230340
+        ],
+        "members": {
+          "KiB_read": 256.0,
+          "flushes": 0,
+          "irq_7042_per_read": null,
+          "merges": 0,
+          "reads": 512,
+          "reads_MiB": 4.0,
+          "sectors": 262144,
+          "sectors_minus_md": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "omissions": {
+          "sata-7042": "counter",
+          "sata-kirkwood": "counter"
+        },
+        "rd0": {
+          "KiB_read": 256.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 114,
+          "reads": 512,
+          "reads_MiB": 4.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 114,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "rd1": {
+          "KiB_read": null,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 0,
+          "reads": 0,
+          "reads_MiB": 0.0,
+          "sectors": 0,
+          "sectors_MiB": 0.0,
+          "weighted_io_ms": 0,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "tcp": {
+          "InSegs": 0,
+          "OutSegs": 0,
+          "RetransSegs": 0
+        },
+        "useful_bytes": 134217728
+      },
+      "reader_ms_MiB": 5.604458640625,
+      "step_ms": {
+        "max": 7.462,
+        "p50": 5.625,
+        "p95": 5.869,
+        "p99": 6.075
+      },
+      "verified_B": 134217728
+    },
+    {
+      "MiB_s": 174.38525790625974,
+      "RA_KiB": 256,
+      "arm": 5,
+      "elapsed_ns": 734007000,
+      "envelope": {
+        "NET_RX": 0,
+        "NET_TX": 0,
+        "cpu": {
+          "busy_ms_MiB": 13.28125,
+          "softirq_ms_MiB": 0.0,
+          "system_ms_MiB": 9.765625,
+          "ticks": {
+            "idle": 1,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 0,
+            "steal": 0,
+            "system": 125,
+            "user": 45
+          }
+        },
+        "envelope_ms": [
+          1620,
+          1800
+        ],
+        "frame_cs": [
+          [
+            3172,
+            3181
+          ],
+          [
+            3343,
+            3352
+          ]
+        ],
+        "frame_ids": [
+          "5-before",
+          "5-after"
+        ],
+        "md0": {
+          "KiB_read": 256.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 130,
+          "reads": 512,
+          "reads_MiB": 4.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 130,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "mem_available_edges_kib": [
+          230340,
+          230400
+        ],
+        "members": {
+          "KiB_read": 256.0,
+          "flushes": 0,
+          "irq_7042_per_read": null,
+          "merges": 0,
+          "reads": 512,
+          "reads_MiB": 4.0,
+          "sectors": 262144,
+          "sectors_minus_md": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "omissions": {
+          "sata-7042": "counter",
+          "sata-kirkwood": "counter"
+        },
+        "rd0": {
+          "KiB_read": 256.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 118,
+          "reads": 512,
+          "reads_MiB": 4.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 118,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "rd1": {
+          "KiB_read": null,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 0,
+          "reads": 0,
+          "reads_MiB": 0.0,
+          "sectors": 0,
+          "sectors_MiB": 0.0,
+          "weighted_io_ms": 0,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "tcp": {
+          "InSegs": 0,
+          "OutSegs": 0,
+          "RetransSegs": 0
+        },
+        "useful_bytes": 134217728
+      },
+      "reader_ms_MiB": 5.70844040625,
+      "step_ms": {
+        "max": 7.396,
+        "p50": 5.692,
+        "p95": 6.138,
+        "p99": 6.8
+      },
+      "verified_B": 134217728
+    },
+    {
+      "MiB_s": 153.06134650936426,
+      "RA_KiB": 128,
+      "arm": 6,
+      "elapsed_ns": 836266000,
+      "envelope": {
+        "NET_RX": 0,
+        "NET_TX": 0,
+        "cpu": {
+          "busy_ms_MiB": 15.0,
+          "softirq_ms_MiB": 0.0,
+          "system_ms_MiB": 11.875,
+          "ticks": {
+            "idle": 4,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 0,
+            "steal": 0,
+            "system": 152,
+            "user": 40
+          }
+        },
+        "envelope_ms": [
+          1870,
+          2050
+        ],
+        "frame_cs": [
+          [
+            3546,
+            3555
+          ],
+          [
+            3742,
+            3751
+          ]
+        ],
+        "frame_ids": [
+          "6-before",
+          "6-after"
+        ],
+        "md0": {
+          "KiB_read": 128.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 140,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 140,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "mem_available_edges_kib": [
+          230340,
+          207012
+        ],
+        "members": {
+          "KiB_read": 128.0,
+          "flushes": 0,
+          "irq_7042_per_read": null,
+          "merges": 0,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_minus_md": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "omissions": {
+          "sata-7042": "counter",
+          "sata-kirkwood": "counter"
+        },
+        "rd0": {
+          "KiB_read": 128.0,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 174,
+          "reads": 1024,
+          "reads_MiB": 8.0,
+          "sectors": 262144,
+          "sectors_MiB": 2048.0,
+          "weighted_io_ms": 174,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "rd1": {
+          "KiB_read": null,
+          "discard_merges": 0,
+          "discard_ms": 0,
+          "discard_sectors": 0,
+          "discards": 0,
+          "flush_ms": 0,
+          "flushes": 0,
+          "inflight": [
+            0,
+            0
+          ],
+          "io_ms": 0,
+          "merges": 0,
+          "merges_MiB": 0.0,
+          "read_ms": 0,
+          "reads": 0,
+          "reads_MiB": 0.0,
+          "sectors": 0,
+          "sectors_MiB": 0.0,
+          "weighted_io_ms": 0,
+          "write_merges": 0,
+          "write_ms": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        "tcp": {
+          "InSegs": 0,
+          "OutSegs": 0,
+          "RetransSegs": 0
+        },
+        "useful_bytes": 134217728
+      },
+      "reader_ms_MiB": 6.4991653515625,
+      "step_ms": {
+        "max": 8.699,
+        "p50": 6.47,
+        "p95": 7.057,
+        "p99": 7.5
+      },
+      "verified_B": 134217728
+    }
+  ],
+  "delta_pct": {
+    "MiB_s": {
+      "drift": -2.7098,
+      "forward": 12.9014,
+      "reference_change": 4.5199,
+      "reverse": 13.9316
+    },
+    "envelope.cpu.busy_ms_MiB": {
+      "drift": 7.8652,
+      "forward": -5.0562,
+      "reference_change": -4.8128,
+      "reverse": -11.4583
+    },
+    "envelope.md0.reads": {
+      "drift": 0.0,
+      "forward": -50.0,
+      "reference_change": 0.0,
+      "reverse": -50.0
+    },
+    "envelope.members.reads": {
+      "drift": 0.0,
+      "forward": -50.0,
+      "reference_change": 0.0,
+      "reverse": -50.0
+    },
+    "envelope.members.sectors": {
+      "drift": 0.0,
+      "forward": 0.0,
+      "reference_change": 0.0,
+      "reverse": 0.0
+    },
+    "envelope.sata-7042.count": {},
+    "reader_ms_MiB": {
+      "drift": 2.7261,
+      "forward": -11.4157,
+      "reference_change": -4.3874,
+      "reverse": -12.1666
+    },
+    "step_ms.max": {
+      "drift": 8.0353,
+      "forward": -7.3274,
+      "reference_change": -12.6917,
+      "reverse": -14.9787
+    },
+    "step_ms.p95": {
+      "drift": 6.2481,
+      "forward": -11.6381,
+      "reference_change": -14.5431,
+      "reverse": -13.0225
+    }
+  }
+}

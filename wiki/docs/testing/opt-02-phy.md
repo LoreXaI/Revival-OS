@@ -1,6 +1,6 @@
 # Quale limite NFS conviene alla 1.91?
 
-**OPT-02-PHY · candidata 1.91 standalone · 30 dicembre 2026.** Il riferimento fisico usa NFSv3 TCP a due worker, massimo di 64 KiB e lettura anticipata di 128 KiB sul volume RAID1. La scelta fra 256 e 512 KiB richiede il confronto sul Feroceon. La geometria delle richieste al disco si valuta separatamente.
+**OPT-02-PHY · candidata 1.91 standalone · 30 dicembre 2026.** Il riferimento fisico usa NFSv3 TCP a due worker, massimo di 64 KiB e lettura anticipata di 128 KiB sul volume RAID1. La scelta fra 256 e 512 KiB richiede il confronto sul Feroceon. Sul RAID1 reale, a parità di settori letti, 256 KiB dimezzano gli interrupt del 7042 nel sequenziale locale. La configurazione di produzione resta invariata.
 
 [Configurazione SATA](sata-01-r.md) · [RAID1 LDMIA-U](raid1-191.md) · [CTR e MC-14](opt-01.md) · [Manutenzione](sched-00.md)
 
@@ -29,6 +29,40 @@ L'export ordinario comprende la radice dati. Samba espone la stessa radice forza
 I [controlli offline](evidence/opt-02-phy/v1/checks.json) includono le alternative [N256](evidence/opt-02-phy/v1/N256.patch) e [N512](evidence/opt-02-phy/v1/N512.patch). Ciascuna agisce sul launcher condiviso in lettura e scrittura prima di creare il listener. Le due patch sono alternative da valutare singolarmente. Le impostazioni di autorizzazione e il numero di worker restano invariati. A servizio fermo il massimo sopravvive. Occorre ripristinare il valore positivo rilevato e verificarlo prima e dopo l'avvio. Scrivere zero non ripristina il calcolo automatico.
 
 Per ciascuna proposta sono passati 61 casi su tre interpreti, compresa BusyBox ARM con comandi esterni simulati. Due ricostruzioni private dell'immagine per profilo sono identiche tra loro. Cambiano i tre blocchi del launcher e il blocco del suo inode. La verifica del filesystem e del collegamento per la modalità scrivibile è positiva. I 50 scenari sul readahead usano chiamate di sistema simulate. Restano da verificare sul sistema integrato il passaggio a lettura e scrittura e la persistenza della configurazione scelta.
+
+## Quante operazioni arrivano al 7042?
+
+**Il passaggio da 128 a 256 KiB dimezza le letture e gli interrupt del 7042 nei due confronti fisici in ordine inverso.** A ogni passaggio il lettore apre di nuovo lo stesso file sintetico anonimo sul RAID1, verifica che tutte le pagine siano assenti dalla cache e controlla i 128 MiB fino all’ultimo byte. Varia solo l’anticipo del volume. I limiti dei membri restano invariati.
+
+| Passaggio | Anticipo KiB | Letture MD e rd0 | IRQ 7042 | MiB/s locali | p95 ms per MiB | CPU lettore ms/MiB | CPU globale ms/MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Controllo 1 | 128 | 1.024 | 1.024 | 86,03 | 20,79 | 10,63 | 16,64 |
+| Controllo 2 | 128 | 1.024 | 1.032 | 71,55 | 18,14 | 11,83 | 16,41 |
+| Andata 1 | 128 | 1.024 | 1.024 | 52,51 | 35,60 | 11,60 | 23,05 |
+| Andata 2 | 256 | 512 | 512 | 78,66 | 20,69 | 9,61 | 20,78 |
+| Ritorno 1 | 256 | 512 | 512 | 86,92 | 14,16 | 10,92 | 16,02 |
+| Ritorno 2 | 128 | 1.024 | 1.024 | 69,27 | 31,83 | 10,84 | 19,84 |
+
+La colonna delle letture riporta lo stesso conteggio ai due livelli, senza sommarli. A ogni passaggio MD e rd0 registrano 262.144 settori ciascuno, rd1 nessuna lettura. Zero fusioni di lettura sui membri, zero interrupt SATA Kirkwood. Sul 7042 si passa da otto a quattro IRQ per MiB. Il secondo controllo comprende anche tre scritture MD e cinque per membro, con 24 e 28 settori rispettivamente. Questo intervallo resta separato. Dai contatori aggregati non si ricava un rapporto fisso tra richieste e interrupt.
+
+Il p95 usa 128 intervalli da un MiB. Il costo CPU globale esclude iowait e include le altre attività fra le due fotografie dei contatori, più distanti dei tempi del lettore. Cala del 9,83% e del 19,29% nelle due coppie, ma la sua deriva fra i due riferimenti è del 13,90%. Per il lettore il segno cambia. La variazione di banda fra controlli e la concentrazione delle letture su un membro limitano la generalizzazione. **Resta attivo il valore originario di 128 KiB.** Per scegliere un valore globale contano anche le interruzioni e il secondo lettore, discussi nella controprova HTTP.
+
+### Come è stato verificato il rientro?
+
+Il primo tentativo si è fermato prima dell’avvio. Al successivo controllo i dati di alimentazione avevano sette secondi e gli attributi SMART 560, oltre i 300 ammessi. La causa esclusiva del primo veto resta indeterminata. Una sola lettura protetta di 4 KiB ha preceduto il rinnovo ordinario. La seconda preparazione ha eseguito anche il controllo di ammissione completo prima del via.
+
+Il file di prova è rimasto privo di nome e di collegamenti, con accesso riservato a root. Nessuna modifica ai permessi della radice condivisa. Il custode ha verificato il ritorno a 128 KiB e la chiusura del lettore. B ha confermato separatamente RAID inattivo, due membri sincronizzati, zero errori e mismatch, rimozione dell’area temporanea in RAM. In ARM926 anche la perdita del controllo al quarto passaggio ha lasciato 128 KiB e impedito l’avvio tardivo del lettore.
+
+### Come confrontare i due banchi?
+
+Scaricare [manifesto](evidence/opt-02-phy/v3/manifest.json), [impronte](evidence/opt-02-phy/v3/SHA256SUMS.txt), [riduttore delle letture](evidence/opt-02-phy/v3/raid.py.txt), [riduttore dei contatori](evidence/opt-02-phy/v3/reduce.py.txt), [campioni Feroceon](evidence/opt-02-phy/v3/feroceon.json), [risultato fisico](evidence/opt-02-phy/v3/feroceon-result.json), [campioni ARM926](evidence/opt-02-phy/v3/arm926.json) e [risultato del guest](evidence/opt-02-phy/v3/arm926-result.json). Conservare i nomi nella stessa cartella. Il guest riproduce la geometria delle letture. Gli IRQ del 7042 si misurano sul NAS.
+
+```sh
+sha256sum -c SHA256SUMS.txt
+for f in arm926 feroceon; do
+    python3 -B raid.py.txt "$f.json" | cmp - "$f-result.json" || exit 1
+done
+```
 
 ## I due servizi lavoravano davvero insieme nel guest?
 

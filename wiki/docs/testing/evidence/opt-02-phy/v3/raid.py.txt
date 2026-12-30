@@ -1,0 +1,65 @@
+"""Verify numbered 128 MiB MEM96 passages before comparing counter envelopes."""
+import json
+from pathlib import Path
+from math import ceil
+import runpy
+module = Path(__file__).with_name("reduce.py")
+if not module.exists():
+    module = module.with_suffix(".py.txt")
+common = runpy.run_path(str(module))
+require = common["require"]
+DOSE = 128 * 1048576
+PLAN = [128,128,128,256,256,128]
+
+
+def one(sample, i):
+    row, rd = sample["row"].split(), sample["reader"]
+    require(len(row)==6 and row[:3]==["ROW",str(i),"AAABBA"[i]] and row[5]=="0", "read command")
+    require(rd["schema"]=="phy01-read-v1" and rd["ok"] is True and rd["arm"]=="N", "hint or status")
+    require(rd["verified_B"]==DOSE and rd["pre_pages"]==0 and rd["post_pages"]==32768, "residency or content")
+    first,last,closed,cpu=[rd[k+"_ns"] for k in ("start","last","closed","cpu")]
+    require(all(type(x) is int for x in (first,last,closed,cpu)), "type")
+    require(int(row[3])<=first<last<=closed<=int(row[4]) and 0<cpu<=last-first+10**6, "clocks")
+    times=rd["step_ns"]
+    require(len(times)==128 and all(type(v) is int and v>0 for v in times) and sum(times)==last-first, "steps")
+    result=dict(arm=i+1,RA_KiB=PLAN[i],verified_B=DOSE,elapsed_ns=last-first,
+                MiB_s=128*1e9/(last-first),reader_ms_MiB=cpu/128e6,
+                step_ms={k:sorted(times)[ceil(len(times)*p/100)-1]/1e6
+                         for k,p in [("p50",50),("p95",95),("p99",99),("max",100)]})
+    try:
+        envelope=common["reduce_pair"](sample["before"],sample["after"],nbytes=DOSE)
+        require(envelope["frame_ids"]==[f"{i+1}-before",f"{i+1}-after"],"labels")
+        require(envelope["envelope_ms"][1]*10**6 + 10**7 >= last-first, "window shorter than reader")
+        result["envelope"]=envelope
+    except (ValueError, KeyError) as exc:
+        result["envelope_error"]=str(exc)
+    return result
+
+
+def compare(samples):
+    require(len(samples)==6, "incomplete plan")
+    results=[one(x,i) for i,x in enumerate(samples)]
+    require(all(x["reader"]["closed_ns"]<y["reader"]["start_ns"] for x,y in zip(samples,samples[1:])), "order")
+    def metric(n,key):
+        row=results[n-1]
+        for field in key.split("."):
+            row=row[field]
+        return row
+    deltas={}
+    for key in ["MiB_s","reader_ms_MiB","step_ms.p95","step_ms.max","envelope.cpu.busy_ms_MiB",
+                "envelope.members.reads","envelope.members.sectors","envelope.md0.reads","envelope.sata-7042.count"]:
+        pairs={}
+        for tag,i,j in [("reference_change",1,2),("forward",3,4),("reverse",6,5),("drift",3,6)]:
+            try:
+                a,b=metric(i,key),metric(j,key)
+                if a>0: pairs[tag]=round(100*(b/a-1),4)
+            except KeyError:
+                continue
+        deltas[key]=pairs
+    return dict(arms=results,delta_pct=deltas)
+
+
+if __name__=="__main__":
+    import sys
+    sample=json.loads(Path(sys.argv[1]).read_bytes())
+    print(json.dumps(compare(sample),indent=2,sort_keys=True))
