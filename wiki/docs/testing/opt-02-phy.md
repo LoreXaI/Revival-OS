@@ -1,6 +1,6 @@
 # Quale limite NFS conviene alla 1.91?
 
-**OPT-02-PHY · candidata 1.91 standalone · 30 dicembre 2026.** Il riferimento fisico usa NFSv3 TCP a due worker, massimo di 64 KiB e lettura anticipata di 128 KiB sul volume RAID1. La scelta fra 256 e 512 KiB richiede il confronto sul Feroceon. Sul RAID1 reale, a parità di settori letti, 256 KiB dimezzano gli interrupt del 7042 nel sequenziale locale. La configurazione di produzione resta invariata.
+**OPT-02-PHY · candidata 1.91 standalone · 30 dicembre 2026.** La candidata usa **NFSv3 TCP a 256 KiB con due worker e anticipo del RAID1 a 128 KiB**. Rispetto al riferimento da 64 KiB, le letture da RAM migliorano del 7,05% e del 12,25%. Il confronto locale sul volume dimostra che raddoppiare l’anticipo dimezza gli interrupt del 7042 nel sequenziale. I risultati sugli accessi brevi e concorrenti sconsigliano di applicarlo a tutto il volume.
 
 [Configurazione SATA](sata-01-r.md) · [RAID1 LDMIA-U](raid1-191.md) · [CTR e MC-14](opt-01.md) · [Manutenzione](sched-00.md)
 
@@ -30,6 +30,30 @@ I [controlli offline](evidence/opt-02-phy/v1/checks.json) includono le alternati
 
 Per ciascuna proposta sono passati 61 casi su tre interpreti, compresa BusyBox ARM con comandi esterni simulati. Due ricostruzioni private dell'immagine per profilo sono identiche tra loro. Cambiano i tre blocchi del launcher e il blocco del suo inode. La verifica del filesystem e del collegamento per la modalità scrivibile è positiva. I 50 scenari sul readahead usano chiamate di sistema simulate. Restano da verificare sul sistema integrato il passaggio a lettura e scrittura e la persistenza della configurazione scelta.
 
+## Cosa cambia passando da 64 a 256 o 512 KiB?
+
+**N256 è la scelta per la candidata.** La quarta sessione fisica ha completato i sei passaggi in 63,101 s, avvio e rientro compresi. Con 256 KiB si ottiene quasi tutta la banda di 512 KiB e si riceve prima il primo MiB. Il [launcher comune](https://github.com/LoreXaI/Revival-OS/blob/db7732f14d93c5af056107148564c28b5e3ce757/buildroot/full-system/revival-nfs-read-only) imposta e rilegge 262.144 byte prima di creare i listener. Se scrittura o verifica falliscono il servizio si ferma prima di esporre la condivisione. Restano due worker, le opzioni di export e i permessi originari.
+
+Sul NAS con p1 `f831bdda` il limite era temporaneo. Ogni passaggio usa un nuovo montaggio client e la negoziazione libera di NFSv3 TCP. Il client ha ottenuto sia `rsize` sia `wsize` pari al massimo del server. I due passaggi a 512 KiB condividono la stessa istanza NFSD. I dati sono sintetici in RAM, con 32 MiB letti e 1 MiB più 37 byte scritti per passaggio.
+
+| Ordine e KiB | READ / WRITE | Lettura MiB/s | Primo MiB ms | Intervalli p95 / max ms | Scrittura fino a fsync ms | CPU globale in tick | MemAvailable min ai bordi KiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 · 64 | 512 / 17 | 103,68 | 10,67 | 11,00 / 11,36 | 18,73 | 161 | 422.316 |
+| 2 · 256 | 128 / 5 | 110,99 | 11,99 | 9,00 / 9,01 | 15,11 | 256 | 421.044 |
+| 3 · 512 | 64 / 3 | 110,80 | 15,95 | 9,10 / 9,12 | 14,89 | 166 | 421.704 |
+| 4 · 512 | 64 / 3 | 110,77 | 15,93 | 9,04 / 9,04 | 14,83 | 156 | 420.492 |
+| 5 · 256 | 128 / 5 | 108,85 | 12,69 | 11,22 / 11,35 | 15,03 | 161 | 421.720 |
+| 6 · 64 | 512 / 17 | 96,97 | 10,84 | 11,63 / 28,85 | 16,32 | 210 | 421.792 |
+
+- **Lettura.** N256 guadagna il 7,05% e il 12,25% rispetto al riferimento dei rispettivi ordini. La banda del riferimento di ritorno scende del 6,47% e il relativo intervallo server registra 119 segmenti TCP ritrasmessi globalmente. L’attribuzione a una RPC precisa è impossibile. Il vantaggio esiste anche all’andata, dove il contatore resta fermo. Nessun errore o reinvio RPC del client nei trasferimenti.
+- **Primo MiB e continuità.** Il tempo fino alla prima consegna aumenta con il limite. Con N512 si attendono altri 3,97 e 3,24 ms rispetto a N256. La banda cambia di −0,17% e +1,77%. I 31 intervalli successivi da 1 MiB non indicano un peggioramento sistematico con N512. Il p99 coincide con il massimo per la numerosità disponibile.
+- **Scrittura.** Un solo COMMIT per passaggio. I sei confronti SHA sul server concordano con il client, comprese le scritture corte finali. N512 risparmia circa 0,23 e 0,20 ms rispetto a N256. La differenza fra i due riferimenti è 2,41 ms. La persistenza dopo perdita di alimentazione non è verificabile su tmpfs.
+- **Costo.** Le finestre NAS includono preparazione, controlli, lettura, scrittura e smontaggio. Il costo globale sui 33 MiB e 37 byte utili è 48,79 / 77,58 / 50,30 / 47,27 / 48,79 / 63,64 ms/MiB. Il secondo intervallo è più lungo e include un rinnovo della protezione. Non è dimostrato un risparmio di CPU sul NAS. I due campioni di memoria per passaggio non misurano il picco.
+- **Trasferibilità.** Si confermano le 16, 4 e 2 READ per MiB con domanda ampia. Il server conta una READ in più per il marcatore. Entrambi i controller SATA registrano zero IRQ nelle sei finestre. Restano separati i dati locali del RAID1, la concorrenza simulata e il costo del servizio fisico. Nessuna prova SMB o dashboard sotto questo carico. Il beneficio atteso dall’aumento ulteriore del limite non giustifica il ritardo iniziale per i lettori brevi.
+
+Il laboratorio ha verificato la continuità durante un cambio di pubblicazione al secondo passaggio. Negli altri cinque le prove sono rimaste identiche. All’arresto iniziale i processi erano già assenti, quindi l’attesa aggiuntiva non è intervenuta. Smontaggi, ritorno esplicito a 64 KiB, servizio ordinario e rimozione dell’area in RAM sono verificati.
+
+
 ## Quali risultati restano validi quando interviene la protezione?
 
 Sul Feroceon la prima sessione si ferma dopo l’arresto del servizio ordinario, prima della creazione dell’export temporaneo. Cambiano i processi al rientro. Il motivo preciso del veto resta indeterminato. Prima della seconda sessione la diagnostica è stata estesa per fase. Il ripristino è stato ricontrollato nel guest ARM926 anche interrompendo il canale.
@@ -48,6 +72,25 @@ La **seconda sessione** raggiunge il riferimento a 64 KiB. Un solo PC monta in N
 La prova documenta il percorso RPC e la sincronizzazione in RAM. Restano da verificare la durabilità sul volume, la lettura da disco tramite NFS e gli effetti combinati sui servizi. I dati del 7042 provengono da una misura locale indipendente.
 
 Il [manifesto NFS](evidence/opt-02-phy/v5/manifest.json) e le [impronte](evidence/opt-02-phy/v5/SHA256SUMS.txt) collegano le due sessioni ai [campioni anonimi](evidence/opt-02-phy/v5/samples.json). Salvare nella stessa directory anche il [riduttore client](evidence/opt-02-phy/v5/client.py.txt), il [riduttore server](evidence/opt-02-phy/v5/frames.py.txt), il [replay](evidence/opt-02-phy/v5/replay.py.txt) e i [risultati](evidence/opt-02-phy/v5/results.json). Usare i comandi in fondo alla pagina. La riduzione coincide con quella dei dati originali. I log privati servono a verificare il ramo di arresto e il rilascio del servizio.
+
+### Perché il processo era ancora visibile dopo l’arresto?
+
+Nella terza sessione sul NAS i cinque controlli di protezione, compreso quello del rientro, risultano favorevoli. Il launcher conclude l’arresto con codice zero. Le porte NFS, i worker e la tabella degli export risultano vuoti, ma `pidof` vede ancora `rpcbind`. Il banco rinuncia a creare l’export di prova. Il servizio ordinario è ripristinato. La traccia non contiene l’identità completa né lo stato di quel processo.
+
+Il [launcher distribuito](https://github.com/LoreXaI/Revival-OS/blob/b91e2f88ebcf1495e5d9201666c8a39709bf2191/buildroot/full-system/revival-nfs-read-only) verifica il PID e l’eseguibile con `start-stop-daemon -K -t`. Nel guest ARM926, con BusyBox della candidata, un processo `rpcbind` terminato e ancora in attesa di raccolta da parte del padre riproduce la divergenza. Lo strumento del launcher restituisce 1 e `pidof` restituisce 0. Dopo la raccolta entrambi restituiscono 1. La prova identifica una spiegazione possibile. Il primo tentativo del test nel guest è escluso perché il binario di verifica era su un supporto senza permesso di esecuzione.
+
+La correzione riguarda esclusivamente il banco. Prima del controllo globale si può attendere al massimo un secondo solo per i due processi originari ancora in stato Z, confrontando nome, PID e istante di creazione. Nessun segnale aggiuntivo. Un processo vivo o una prova ambigua fermano la sessione. Nel guest il veto persiste se il padre trattiene il processo, mentre la raccolta dopo 400 ms consente di proseguire. Le due letture della protezione al termine di ogni trasferimento controllano anche la continuità fra pubblicazioni, inclusa la cronologia delle cinque condizioni di blocco.
+
+Il [manifesto del controllo dei processi](evidence/opt-02-phy/v6/manifest.json) contiene le impronte delle console private. Scaricare le [impronte degli allegati](evidence/opt-02-phy/v6/SHA256SUMS.txt), gli [eventi](evidence/opt-02-phy/v6/episodes.json), il [controllo degli eventi](evidence/opt-02-phy/v6/closure.py.txt) e il suo [esito](evidence/opt-02-phy/v6/closure.json). Per i trasferimenti usare i [campioni](evidence/opt-02-phy/v6/samples.json), le funzioni del [client](evidence/opt-02-phy/v6/client.py.txt) e del [server](evidence/opt-02-phy/v6/frames.py.txt), il [replay](evidence/opt-02-phy/v6/replay.py.txt), le [metriche](evidence/opt-02-phy/v6/results.json), il [confronto](evidence/opt-02-phy/v6/compare.py.txt) e il [riepilogo](evidence/opt-02-phy/v6/comparisons.json).
+
+```sh
+sha256sum -c SHA256SUMS.txt
+python3 -B closure.py.txt | cmp - closure.json
+python3 -B replay.py.txt | cmp - results.json
+python3 -B compare.py.txt results.json | cmp - comparisons.json
+```
+
+L’[inventario completo rispetto alla 1.90](evidence/opt-02-phy/v6/changes.tsv) si riferisce ai sorgenti della candidata `db7732f`.
 
 ## Quante operazioni arrivano al 7042?
 

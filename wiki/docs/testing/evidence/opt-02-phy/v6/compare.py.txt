@@ -1,0 +1,27 @@
+"""Contrasts of complete NFS profiles in opposite orders. No fitting."""
+import json
+from pathlib import Path
+import sys
+def summary(r):
+    a,b,s=r['read'],r['write'],r['server']
+    ra,wa=a['timing'],b['timing']
+    return dict(cap_KiB=r['profile_kib'],rsize=a['geometry']['rsize'],wsize=b['geometry']['wsize'],
+        read_ops=a['rpc_for_full_dose']['observed'],write_ops=b['rpc_for_full_dose']['observed'],
+        commit=b['transfer']['rpc']['COMMIT']['operations'],read_MiBs=ra['MiB_s'],sync_MiBs=wa['MiB_s'],
+        fsync_ms=wa['fsync_ns']/1e6,first_ms=ra['first_delivery_ns']/1e6,gap_p95_ms=ra['gaps']['p95_ns']/1e6,gap_max_ms=ra['gaps']['max_ns']/1e6,
+        mem_kib=min(s['mem_available_edges_kib']),busy_ms_MiB=s['cpu']['busy_ms_MiB'],
+        system_ms_MiB=s['cpu']['system_ms_MiB'],softirq_ms_MiB=s['cpu']['softirq_ms_MiB'],
+        tcp_retrans=s['tcp']['RetransSegs'],read_client_cpu_ms=ra['process_cpu_ns_excl_fsync']/1e6)
+def pct(a,b):
+    return {k:round((b[k]/a[k]-1)*100,3) for k in a if a[k] and k not in ('cap_KiB','rsize','wsize','tcp_retrans')}
+def compare(data):
+    rows=[summary(r) for r in data]
+    if [r['cap_KiB'] for r in rows]!=[64,256,512,512,256,64]:
+        return {'observed':rows,'paired_pct':None}
+    pairs={}
+    for i,j in [(0,1),(0,2),(1,2)]:
+        key=str(rows[j]['cap_KiB'])+'_vs_'+str(rows[i]['cap_KiB'])
+        pairs[key]=[pct(rows[i],rows[j]),pct(rows[-1-i],rows[-1-j])]
+    return {'observed':rows,'paired_pct':pairs,'reference_end_vs_start_pct':pct(rows[0],rows[5])}
+if __name__=='__main__':
+    print(json.dumps(compare(json.loads(Path(sys.argv[1]).read_text())),sort_keys=True,indent=2))

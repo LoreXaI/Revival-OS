@@ -1,0 +1,118 @@
+{
+  "attachments": {
+    "changes.tsv": "c37243e41a4c1a55b08f02266550856b30b6cef595fcbed2d0e40e61f5284d88",
+    "client.py.txt": "bd6cd023b0ec7a0eeff7c349566b9263f6efebb5c96842903faab8327cde3c10",
+    "closure.json": "7f96cfbaca9a4a73ae53cc2a7d9a4336deb0fbba47ada32b6eb5ef53a27f2864",
+    "closure.py.txt": "c29d06652014516080fef954aed375d93c6755f307aa57d9b46612ae6697d4d9",
+    "compare.py.txt": "2a50d01f9726719bfa0c231c35c1591580c816ef726be2da03504454a9b19c4f",
+    "comparisons.json": "208be613f4886ffeae4b8262a7b3f77efa10595f5adbd604cbe0340636654177",
+    "episodes.json": "a3f21a3280fd6e22efef657d70e5f44425a67626c60ebd085e27f167d80165b5",
+    "frames.py.txt": "70d999594dd7d28ccf470b21ec2fc55bdfac811036d49dde1c49b9675d1d5bfa",
+    "replay.py.txt": "f27c8a16a4baa566a1a885c4a496c85b67f6e2058bb6cd59b58903b83ac289de",
+    "results.json": "f6d07b465198580ef0e59468b39a1ae3b3537b10d643acc071f8a60da2a82b45",
+    "samples.json": "d91261294ca0c9f24edf520584e3a55ad1e23378d7dafd91d0272eb188c4cbe0"
+  },
+  "campaign": "OPT-02-PHY",
+  "code": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+  "conditions": "H3, p1 f831bdda, NFSv3 TCP, due worker, export isolato in tmpfs, client Linux, negoziazione libera. 32 MiB in lettura, 1 MiB e 37 B in scrittura sincronizzata.",
+  "forecast": "a36f4eb3ae8f174231dce1d3c749a21c3896e816d80023c45e6d5defe9e2df4a",
+  "freeze": "6a8be70f5b7ff195786fa7aeb93973461c056065e8ef863845d3dc19ff5ce7c9",
+  "guest": {
+    "retry3": "7d4d1bdce3b5d5d790a8debf15fe67c3b1633bb0363c50de5b650ab9513ea412",
+    "retry4": "f664048264da9602087e9a9fd2d28280671cb0fdb8ad6549246500d3a28ee061"
+  },
+  "limits": "Intervalli CPU del NAS inclusivi di montaggio e verifiche. La durata della scrittura include fsync. La rilettura client pu\u00f2 usare cache. Nessuna prova di persistenza su RAID. Per la verifica degli esiti di servizio e delle protezioni serve il deposito privato.",
+  "private": {
+    "opt02phy-nfs-03": {
+      "final": "FINAL_STOPPED",
+      "ordinary_binding_matches": true,
+      "retired": true,
+      "sha256": {
+        "nfs-stage-03/hook.sh": "eb32273e0df47772d49b93e964814ec73c730313f3604077afdb78b3e57c4b7a",
+        "nfs-stage-03/template.json": "2965c4b3b27ea0c771f61e1c5cb74d3153783adcc89d04b64c8b4e9310cf2841",
+        "opt02phy-nfs-03/nas-events": "8a7967fe09419f53dbbfe3d157f6b4cde96a98f4161987474b390e21e0c1edce",
+        "opt02phy-nfs-03/nas-hooks.log": "2f296d38b69059ce09e3cff94273e79822fd283354bae1c6d3494fbe1520ece6",
+        "opt02phy-nfs-03/post.json": "21238f757361d70811885ebe2ca074bc2a779304a5a57dc45cedfb3b2a2947cd",
+        "opt02phy-nfs-03/verdict.json": "3e737e23158f48b794f8fe3f864d2a2a297956b25548ad18698952408888f3bb"
+      }
+    },
+    "opt02phy-nfs-04": {
+      "final": "FINAL_OK",
+      "ordinary_binding_matches": true,
+      "retired": true,
+      "sha256": {
+        "nfs-stage-04/hook.sh": "047d460fe63cda784de8e348e1455213e95e6e2c99acb9584ee1f66b2350fefa",
+        "nfs-stage-04/template.json": "575ece695b4a7c2bfb24ef90f9f432b6920ccd4bf8b4d2d2a078e4de2760e038",
+        "opt02phy-nfs-04/arm-1/client.jsonl": "9a897b864bd23b0782315fb19560ee6702a33f46ef240be44be8ffbed917cb3e",
+        "opt02phy-nfs-04/arm-1/scope.json": "2050f7bd2a198ced83256d419f0326126ddc9a7c542b682262be267954ca7c0c",
+        "opt02phy-nfs-04/arm-2/client.jsonl": "64332e2ab0883a5a4e4426ea3da8bae0dfa6201b64b551b452c2a88c7623f98e",
+        "opt02phy-nfs-04/arm-2/scope.json": "2050f7bd2a198ced83256d419f0326126ddc9a7c542b682262be267954ca7c0c",
+        "opt02phy-nfs-04/arm-3/client.jsonl": "d3fce0b976507185f2c254275738dd3e0291354e9813b69e126c88cd2b492033",
+        "opt02phy-nfs-04/arm-3/scope.json": "2050f7bd2a198ced83256d419f0326126ddc9a7c542b682262be267954ca7c0c",
+        "opt02phy-nfs-04/arm-4/client.jsonl": "137c8fc9debdae3e1a9b069d0c5d84de38fd630170fa8f89950de6174fb0072d",
+        "opt02phy-nfs-04/arm-4/scope.json": "2050f7bd2a198ced83256d419f0326126ddc9a7c542b682262be267954ca7c0c",
+        "opt02phy-nfs-04/arm-5/client.jsonl": "dc1f98c841d25044b224c32ea3a2dacfea1badf52ec353d39eccb2c33473f680",
+        "opt02phy-nfs-04/arm-5/scope.json": "2050f7bd2a198ced83256d419f0326126ddc9a7c542b682262be267954ca7c0c",
+        "opt02phy-nfs-04/arm-6/client.jsonl": "1fcd828b493e1deab07f9a48e4835803f3773f7287eddf226a46d119caef9daa",
+        "opt02phy-nfs-04/arm-6/scope.json": "2050f7bd2a198ced83256d419f0326126ddc9a7c542b682262be267954ca7c0c",
+        "opt02phy-nfs-04/nas-events": "bf5033237e3b1a23ff2a0203beaeeee2679e7510d90cc4fa6acbc173e467b7ab",
+        "opt02phy-nfs-04/nas-frame.1.after": "98fbe09e6313d9824054d75fcee21b01ee91d56d0ca7bc1ad2f0b0dd203d109f",
+        "opt02phy-nfs-04/nas-frame.1.before": "43895e9fc6bb9b85ed1fee3c823eb94289a8fc85302b3457a4b333825374cfc0",
+        "opt02phy-nfs-04/nas-frame.2.after": "cfd01de24956d9076510b6b1d5df48eb77e1b2e37ede2b0fc168c40fb87e649e",
+        "opt02phy-nfs-04/nas-frame.2.before": "005676796956cf8516dc2689dea8d69e38c091c8c1112f7f1da752aa496101a0",
+        "opt02phy-nfs-04/nas-frame.3.after": "9bbbdab33b3562dd23476b2623991c8c092559dfdb5897d46355a1858da4fbce",
+        "opt02phy-nfs-04/nas-frame.3.before": "3f9c771b1e838d12c55e49d1312139b8584cbd8d607da2c62c0c22c60892d4e8",
+        "opt02phy-nfs-04/nas-frame.4.after": "b53e2da4fda7bd8ea364448a6d180f3204895e3b5115cea54d6b4fd92525c09c",
+        "opt02phy-nfs-04/nas-frame.4.before": "81fe19819672bb8b196dcddfab5edc0f8c5e9b396326ee61db77dc50dcd4fe32",
+        "opt02phy-nfs-04/nas-frame.5.after": "9a260d0383c3bce6221b2b1943f5ba1f0dfebebcd8059aa4606531da9dad41f5",
+        "opt02phy-nfs-04/nas-frame.5.before": "f65a2a01c5b5896740a1a0bbd8d381e01bf683313b391fef11c69056cf4d3d32",
+        "opt02phy-nfs-04/nas-frame.6.after": "17f46fcf9c5b011e1d18bb962bc0e4c8cbf5dc9f489345e059d8f5919534cdb5",
+        "opt02phy-nfs-04/nas-frame.6.before": "767463cedea39a1a5865b835b23eb187e22479c098d18f9fdf7a77cf204a9ed4",
+        "opt02phy-nfs-04/nas-hooks.log": "d3da83937e0bcc22471fadd48a8ac4940039accd5bf538cfa982483033f3cbdd",
+        "opt02phy-nfs-04/nas-write.1.sha256": "c1c1495ba6035a97082b82dfd75af40f06cfcae7b44d103b043f274ed3d57bc8",
+        "opt02phy-nfs-04/nas-write.2.sha256": "c1c1495ba6035a97082b82dfd75af40f06cfcae7b44d103b043f274ed3d57bc8",
+        "opt02phy-nfs-04/nas-write.3.sha256": "c1c1495ba6035a97082b82dfd75af40f06cfcae7b44d103b043f274ed3d57bc8",
+        "opt02phy-nfs-04/nas-write.4.sha256": "c1c1495ba6035a97082b82dfd75af40f06cfcae7b44d103b043f274ed3d57bc8",
+        "opt02phy-nfs-04/nas-write.5.sha256": "c1c1495ba6035a97082b82dfd75af40f06cfcae7b44d103b043f274ed3d57bc8",
+        "opt02phy-nfs-04/nas-write.6.sha256": "c1c1495ba6035a97082b82dfd75af40f06cfcae7b44d103b043f274ed3d57bc8",
+        "opt02phy-nfs-04/post.json": "1aee8b54cf61d9419d3ec77ffc59a64f2b75f72ed386f325232721337d026800",
+        "opt02phy-nfs-04/verdict.json": "f12bd91bfc9962064a094fc8ec62da9e32d53990b6a72253e25d17a59a201105"
+      }
+    }
+  },
+  "reap": {
+    "reap.c": "985746b90b385e0abc8f70becfb10b2e5cd2c08207c7005af3420ef0471a1cf7",
+    "test1/console": "3b7f2ed2ea5e35035443a691aa53ccdf2a2c59d6e0ca5eddceaac1e13e44a8e2",
+    "test2/console": "a24ddb1a4cc7aadc343035bc9975d883c6637de0695369ecb46ca5223360b506",
+    "test2/start.json": "ed8ffd21ffd398412486e4a21a1b8dbf1bf91920fbd69de053e278edc63afa84"
+  },
+  "reap4": {
+    "hook.src": "1ac5a11090c71466c69dd34dbd12454384b306eaa750b74758f8ec25302b289d",
+    "reap.c": "efd60ec4486783f732a2d39cd74b59d41c5656e7e27a8b59f53c953ef4bfa928",
+    "test1/console": "a853a928ef5fd5df4b79fdc9226d24856f978c4a81682b8af6ddcc03358650e6",
+    "test1/start.json": "5da77202d92c4f3f9e1cb7dca9474839553e31c610f1a2fa1c473f54f889b47a"
+  },
+  "reproduce": "sha256sum -c SHA256SUMS.txt && python3 -B replay.py.txt | cmp - results.json && python3 -B closure.py.txt | cmp - closure.json && python3 -B compare.py.txt results.json | cmp - comparisons.json",
+  "scope": "01918ccd07f0ef5ef903b4eafdbbea27919e5a92c94c330ca6d952a92f5c6a16",
+  "sources": [
+    {
+      "commit": "db7732f14d93c5af056107148564c28b5e3ce757",
+      "path": "buildroot/full-system/revival-nfs-read-only",
+      "sha256": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526"
+    },
+    {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "buildroot/full-system/storage-protection/storage-protection.sh",
+      "sha256": "acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91"
+    },
+    {
+      "commit": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+      "path": "buildroot/full-system/revival-nfs-read-only",
+      "sha256": "0e8988b5dba315aa4ff07189bc49d3ee2b340132f7f3237bf07683da0eeefd44"
+    }
+  ],
+  "topic": "opt-02-phy",
+  "transformation": "Alias locali coerenti per identificatori di mount e namespace. Solo righe numeriche bytes, READ, WRITE, COMMIT e FSINFO da mountstats. Omessi nomi, indirizzi, PID, inode e opzioni. Risultato identico alla riduzione privata. Frame NAS integrali. Inventario git diff --name-status v1.90 db7732f con intestazione e rinomina indicata dalla freccia. Controlli di continuit\u00e0 distinti dalle acquisizioni native.",
+  "units": "Tempi PC in ns, contatori RPC in operazioni e ms, velocit\u00e0 in MiB/s, uptime NAS in s, tick da 10 ms. I due clock restano separati.",
+  "version": "v6"
+}

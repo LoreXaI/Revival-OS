@@ -1,0 +1,18 @@
+"""Recompute independent observations using sanitized client and server records."""
+import json
+from pathlib import Path
+import runpy
+
+here=Path(__file__).resolve().parent
+client=runpy.run_path(str(here/'client.py.txt'))['reduce_session']
+server=runpy.run_path(str(here/'frames.py.txt'))['reduce_pair']
+samples=json.loads((here/'samples.json').read_text())
+out=[]
+for sample in samples:
+    body=''.join(json.dumps(row)+'\n' for row in sample['client'])
+    rec=client(body,arm=sample['arm'],read_sha256=sample['read_sha256'],
+               write_sha256=sample['write_sha256'],server_write_sha256=sample['server_sha256'])
+    if len(sample['frames'])==2:
+        rec['server']=server(*sample['frames'],nbytes=33554432+1048613)
+    out.append(rec)
+print(json.dumps(out,sort_keys=True,indent=2))

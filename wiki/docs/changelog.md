@@ -1,10 +1,10 @@
 # Changelog 1.91 rispetto alla stabile 1.90
 
-**Candidata sperimentale · 30 dicembre 2026 · TS-419P+.** Il confronto parte dalla [stabile 1.90](testing/v1.90.md) e arriva alla composizione **LDMIA-U, CTR e MC-14** di [candidate/1.91](testing/opt-01.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
+**Candidata sperimentale · 30 dicembre 2026 · TS-419P+.** Il confronto parte dalla [stabile 1.90](testing/v1.90.md) e arriva alla composizione **LDMIA-U, CTR, MC-14 e NFS a 256 KiB** di [candidate/1.91](testing/opt-02-phy.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
 
-[Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...85c4a56ea1b64bdcffd78e5ef6b3923533624447) · [Inventario dei file modificati](testing/evidence/opt-01/v1/changes.tsv) · [Verifiche e limiti](testing/index.md)
+[Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...db7732f14d93c5af056107148564c28b5e3ce757) · [Inventario dei file modificati](testing/evidence/opt-02-phy/v6/changes.tsv) · [Verifiche e limiti](testing/index.md)
 
-Il confronto tra `v1.90` e `85c4a56` comprende 533 file aggiunti, 181 modificati, 4 rimossi e 1 rinominato. L’inventario include anche prove e documentazione.
+Il confronto tra `v1.90` e `db7732f` comprende 606 file aggiunti, 181 modificati, 4 rimossi e 1 rinominato. L’inventario include anche prove e documentazione.
 
 Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abilitazione indicata. I componenti per PC e gli strumenti di sviluppo sono elencati a parte.
 
@@ -113,6 +113,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 - **Ripiego Samba** — Restano disponibili la scelta esplicita di S0 e il recupero limitato se il primo avvio di S1 non riesce.
 - **Compatibilità Samba** — I kit LCD Net precedenti conservano S0 con la loro libreria privata.
 - **Modifica delle regole SMB** — Il servizio controlla i requisiti di riavvio prima di disconnettere i client e segnala i blocchi.
+- **[NFSv3](testing/opt-02-phy.md)** — Il server imposta e verifica un massimo di 256 KiB per richiesta in lettura e scrittura, con due worker e gli stessi permessi.
 - **NFS e rTorrent** — La configurazione verifica i prerequisiti del riavvio prima di cambiare il servizio.
 
 ## Download Station e applicazioni
