@@ -1,6 +1,6 @@
 # Changelog 1.91 rispetto alla stabile 1.90
 
-**Candidata installata il 30 dicembre 2026 sul TS-419P+.** La [stabile 1.90](testing/v1.90.md) resta il riferimento. La versione visualizzata `1.91-rc1` è comune a più revisioni. L’[avvio verificato](testing/h3-191.md) riguarda H3 con p1 `2dbe2c52`. L’anteprima sorgente pubblicata r4 è precedente.
+**Candidata installata il 30 dicembre 2026 sul TS-419P+.** La [stabile 1.90](testing/v1.90.md) resta il riferimento. La versione visualizzata `1.91-rc1` è comune a più revisioni. L’[avvio verificato](testing/h3-191.md) documenta H3 con p1 `2dbe2c52`, seguita dalla p1 di qualifica [`bfbc1f3f`](testing/raid1-bbl-02.md#installazione-sul-ts-419p). L’anteprima sorgente pubblicata r4 è precedente.
 
 - **Storage e servizi.** [RAID1 LDMIA-U](testing/raid1-191.md), [CTR/CESA per Samba e MC-14 per rTorrent](testing/opt-01.md), [NFS con blocchi massimi di 256 KiB](testing/opt-02-phy.md). L’anticipo di lettura MD resta a 128 KiB.
 - **eSATA.** La patch [SATA-01B](testing/sata-01-r.md) abilita entrambe le porte Kirkwood con MPP15 e MPP16. DTB `5864b79f` verificato nella NOR. Resta la [prova di ciascuna presa con disco dedicato](testing/sata-01-r.md#scheda).

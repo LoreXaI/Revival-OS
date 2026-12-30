@@ -116,6 +116,14 @@ E=wiki/docs/testing/evidence/raid1-bbl-02/v2
 python3 -B tools/raid1-bbl-02/review_phy.py "$E"
 ```
 
+## Installazione sul TS-419P+
+
+Il [riscontro del 30 dicembre 2026](evidence/raid1-bbl-02/phy-v1/installation.json) lega le impronte delle ricevute private a una sola installazione di p1 da `2dbe2c52` a `bfbc1f3f`. Dopo il riavvio il gestore ha registrato `installed`. Tutti i 33 file controllati corrispondono al manifesto. Restano invariati GPT, kernel, FDT e note dei due moduli MD. La p2 è montata. Il pacchetto inverso firmato resta nel deposito privato. Sul NAS è stato eseguito il solo verso di andata.
+
+L’audit legge separatamente `array_state`, `sync_action` e `degraded`. Ha ottenuto `clean`, `idle` e zero. La verifica della modalità di scrittura dalla cache ha dato esito positivo. SMB era in lettura e scrittura. NFS, SSH, cron e web erano attivi. Media è rimasto fermo con avvio manuale. Questi controlli attestano il nuovo avvio. La predisposizione del registro è un intervento distinto.
+
+Per verificare le [impronte](evidence/raid1-bbl-02/phy-v1/SHA256SUMS.txt) usare `sha256sum -c SHA256SUMS.txt` nella cartella dell’estratto. La riduzione confronta gli identificativi di boot, le identità comuni, l’intero dizionario dei file e le righe di stato del controllo finale. Omette identità del dispositivo, chiavi, impostazioni private e pacchetti.
+
 ## Decisione per A e B
 
 **La revisione offline ammette la p1 alla qualifica di installazione e ispezione. L'aggiornamento dei metadati fisici resta sospeso.** La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/tree/818fee736b27b6f822be6cc7f5a94b4e970e3d58/tools/raid1-bbl-02) separa test dei metadati, gestore, browser e composizione. Il [manifesto](evidence/raid1-bbl-02/v1/manifest.json) fissa la revisione del Metodo 1.1, le fonti della candidata, i commit, gli ingressi privati e le due schermate. I file binari di sistema, i dettagli dei dischi e le console complete restano in laboratorio. Confrontare le [impronte](evidence/raid1-bbl-02/v1/SHA256SUMS.txt) e rieseguire la verifica pubblica dalla radice.

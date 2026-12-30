@@ -1,0 +1,32 @@
+{
+  "assets_verified": 33,
+  "evidence": {
+    "admission-bbllcd-bblv2.json": "b542e9b56f57cb3721431d5076a06be3a379bda86382f114047db97ad30da68c",
+    "assets-verified.json": "9043d50d4f47e8e9cc21cc1b2225bf96cd647db743c7ecc4743c991a885c8716",
+    "complete.json": "df27eb4b522084483f6d92b5a8a5ba2bd43fec11414de91c8a7dbc2fffc15e26",
+    "p1.json": "050f36e8e10500c3e620e74d6f56d7d0edd504376300dca81ec94338b9f8de6f",
+    "post-audit.json": "ba0d5e81cd488a5b6c97bb93b0bbfd59ea3fcd98c4924c5789e907442df8147f"
+  },
+  "fdt": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "kernel": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+  "new_boot": true,
+  "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+  "p2_mounted": true,
+  "phase": "installed",
+  "same_gpt": true,
+  "same_md_notes": true,
+  "scope": "TS-419P+ H3 p1 only",
+  "services": [
+    "md clean idle 0",
+    "protection 1:0:0:0:0:0",
+    "cached-rw PASS",
+    "smb read-write",
+    "service smbd up",
+    "service nfsd up",
+    "service dropbear up",
+    "service crond up",
+    "service lighttpd up",
+    "service minidlnad stopped"
+  ],
+  "source": "2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40"
+}
