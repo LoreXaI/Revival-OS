@@ -1,0 +1,10 @@
+--- a/buildroot/full-system/test-service-address-change.py
++++ b/buildroot/full-system/test-service-address-change.py
+@@ -26,6 +26,7 @@
+ owned_pid() { [ "$live" = yes ]; }
+ running_mode() { echo "$actual"; }
+ threads() { if [ "$live" = yes ]; then echo 2; else echo 0; fi; }
++threads_active() { [ "$(threads)" -gt 0 ]; }
+ alive() { [ "$live" = yes ]; }
+ data_ready() { [ "$changed" != storage ]; }
+ check_policy() { client=$allowed; read -r dev address proto <"$runtime/interface"; }

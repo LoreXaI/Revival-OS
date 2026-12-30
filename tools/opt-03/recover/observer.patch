@@ -1,0 +1,13 @@
+--- a/buildroot/package/revival-lan-observer/S55revival-observer
++++ b/buildroot/package/revival-lan-observer/S55revival-observer
+@@ -12,7 +12,9 @@
+ action=$1
+ runtime=/run/revival-observer-service
+ [ ! -L "$runtime" ] || exit 1
+-mkdir -p "$runtime"
++if [ "$action" != recover ] || [ -L "$runtime" ] || [ ! -d "$runtime" ]; then
++    mkdir -p "$runtime"
++fi
+ exec 8>"$runtime/manage.lock"
+ flock 8
+ if [ -r /usr/lib/revival/service-recovery.sh ]; then

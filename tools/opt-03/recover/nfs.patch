@@ -1,0 +1,39 @@
+--- a/buildroot/full-system/revival-nfs-read-only
++++ b/buildroot/full-system/revival-nfs-read-only
+@@ -24,7 +24,9 @@
+ fi
+ case "$1" in start|stop|status|recover|config-active|inspect) ;; *) exit 2 ;; esac
+ [ "$(id -u)" = 0 ] || fail 'root required'
+-mkdir -p "$runtime"
++if [ "$1" != recover ] || [ -L "$runtime" ] || [ ! -d "$runtime" ]; then
++    mkdir -p "$runtime"
++fi
+ exec 9>"$runtime/lock"
+ [ "$1" = inspect ] || flock -n 9 || fail 'another NFS operation is active'
+ if [ -r /usr/lib/revival/service-recovery.sh ]; then
+@@ -80,6 +82,16 @@
+ 
+ threads() {
+     if [ -r /proc/fs/nfsd/threads ]; then cat /proc/fs/nfsd/threads; else printf '0\n'; fi
++}
++
++threads_active() {
++    local count= line=
++    [ -r /proc/fs/nfsd/threads ] || return 1
++    while IFS= read -r line; do
++        count="$count$line
++"
++    done < /proc/fs/nfsd/threads
++    [ "$count$line" -gt 0 ]
+ }
+ 
+ alive() {
+@@ -218,7 +230,7 @@
+         start) fail 'an owned service already exists, use status or stop' ;;
+         recover)
+             [ "$owner_access" = "$access" ] || exit 3
+-            if [ "$(threads)" -gt 0 ] && alive rpcbind && alive rpc.mountd; then
++            if threads_active && alive rpcbind && alive rpc.mountd; then
+                 [ "$address" != "$recovery_address" ] || exit 3
+                 # Preserve the old export identity until stop_owned has removed it.
+                 [ ! -e /var/lib/revival-state/storage-layout-hold ] &&

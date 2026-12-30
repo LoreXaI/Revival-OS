@@ -1,0 +1,13 @@
+--- a/buildroot/full-system/revival-smb-read-only
++++ b/buildroot/full-system/revival-smb-read-only
+@@ -50,7 +50,9 @@
+     *) fail "$usage" ;;
+ esac
+ [ "$(id -u)" = 0 ] || fail 'root required'
+-mkdir -p "$runtime"
++if [ "$operation" != recover ] || [ -L "$runtime" ] || [ ! -d "$runtime" ]; then
++    mkdir -p "$runtime"
++fi
+ if [ -n "$delegate" ]; then
+     # Only the numeric descriptor accepted above can be used in a redirection.
+     eval "exec 9>&$delegate" || fail 'invalid Samba lock descriptor'

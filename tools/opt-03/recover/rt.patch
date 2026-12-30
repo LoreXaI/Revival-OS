@@ -1,0 +1,57 @@
+--- a/buildroot/full-system/revival-rtorrent
++++ b/buildroot/full-system/revival-rtorrent
+@@ -28,17 +28,20 @@
+ 
+ make_runtime() {
+     [ ! -L "$runtime" ] || fail 'invalid runtime directory'
+-    mkdir -p -m 0711 "$runtime"
++    if [ "${1:-}" != recover ] || [ -L "$runtime" ] || [ ! -d "$runtime" ]; then
++        mkdir -p -m 0711 "$runtime"
++    fi
+     ls -ldn "$runtime" | awk '$1=="drwx--x--x" && $3==0 && $4==0 {ok=1} END {exit !ok}' ||
+         fail 'runtime directory must be root:root mode 0711'
+ }
+ 
+ proc_start() {
+-    local stat
++    local stat match=${2:-}
+     case "$1" in ''|0|*[!0-9]*) return 1 ;; esac
+     IFS= read -r stat 2>/dev/null <"/proc/$1/stat" || return 1
+     set -- ${stat##*) }
+     [ "$#" -ge 20 ] && [ "$1" != Z ] || return 1
++    if [ -n "$match" ]; then [ "${20}" = "$match" ]; return; fi
+     printf '%s\n' "${20}"
+ }
+ 
+@@ -46,7 +49,12 @@
+     local extra
+     [ -f "$record" ] && [ ! -L "$record" ] &&
+         read -r supervisor generation client client_generation dht_address dht_port extra <"$record" &&
+-        [ -z "$extra" ] && [ -n "$generation" ] && [ "$generation" = "$(proc_start "$supervisor")" ]
++        [ -z "$extra" ] && [ -n "$generation" ] || return 1
++    if [ "${1:-}" = recover ]; then
++        proc_start "$supervisor" "$generation"
++    else
++        [ "$generation" = "$(proc_start "$supervisor")" ]
++    fi
+ }
+ 
+ managed_running() {
+@@ -229,7 +237,7 @@
+             ;;
+         *) fail 'expected {start|stop|status|recover}' ;;
+     esac
+-    make_runtime
++    make_runtime "$1"
+     exec 8>"$runtime/manage.lock"
+     flock -n 8 || fail 'another managed lifecycle operation is active'
+     if [ "$initial" = yes ]; then rm -f -- "$runtime/.deferred.$$"; fi
+@@ -270,7 +278,7 @@
+         return 0
+     fi
+     if [ "$1" = recover ]; then
+-        owned_supervisor && return 3
++        owned_supervisor recover && return 3
+         runtime_mounted && fail 'managed runtime mounts remain after crash'
+         recovery_claim managed || return "$?"
+     fi

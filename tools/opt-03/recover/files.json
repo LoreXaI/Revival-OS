@@ -1,0 +1,31 @@
+{
+  "aliases": {
+    "/etc/init.d/S53revival-rtorrent": "/usr/sbin/revival-rtorrent",
+    "/usr/sbin/revival-nfs-read-write": "revival-nfs-read-only",
+    "/usr/sbin/revival-smb-read-write": "revival-smb-read-only"
+  },
+  "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+  "files": {
+    "/etc/init.d/S55revival-observer": {
+      "patch": "650817c9ae87fa4114f0bf340386cb546f224830bbdc2b982b5c718a214875f0",
+      "ram": "c967ac0bc2a2b54dfffd8d6924c9ea7bfaf60929020a3a734d7e97b8a2b98c70",
+      "ref": "da75f71518f0c398ad467bf6ec573492090137cc804bd7fd1f92058d9d532ef7"
+    },
+    "/usr/sbin/revival-nfs-read-only": {
+      "patch": "1ace8228137a1a054c0e185120a65b9bd8c50ba99bef2de1ec7e44b0bd0ce24c",
+      "ram": "abb81cbc4d101825469c0938290c7fb66a5fabe1c26a456c4081a39271773ca5",
+      "ref": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526"
+    },
+    "/usr/sbin/revival-rtorrent": {
+      "patch": "8272f84e385ad291a444d8ce17e3e92b52f549dfa50ccd819f7ffb2017209517",
+      "ram": "68146ffae08779447cf74f1d27a5b648265df31a8ae2ac831d437e3682d297ba",
+      "ref": "5e34650a641dcd55c12c55effddf9d9d5b8b3f2864a8c592eaf56f88e68e80fa"
+    },
+    "/usr/sbin/revival-smb-read-only": {
+      "patch": "2a53d35b62cc4c7118e7f8a5ec638cc22322c6b64ad68cdf7ca18af8c654fa1b",
+      "ram": "a6d48a3e39393a2e0f34d18a921d830f98dd76a52decad6a7e212184d7ffd0e8",
+      "ref": "89b0fd128b0a2cbf700affd051338cfddb42c1b8876996e7ace31bdd66494fe3"
+    }
+  },
+  "ram_bytes_total": 66632
+}
