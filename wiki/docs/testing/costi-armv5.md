@@ -1,10 +1,18 @@
 # Dove si ripete lavoro su ARMv5TE?
 
-**Candidata 96 · TS-419P+ · Linux 6.12.119.** Due cicli ricorrenti hanno già una controprova sul codice macchina. Il [confronto RAID1](opportunita.md#pagine) è stato misurato in RAM sul Feroceon. La [preparazione dei blocchi Samba](#s1-ctr) ha superato i controlli funzionali della fixture ARM. L’impatto sui servizi resta aperto in entrambi i casi. La [graduatoria e le decisioni](opportunita.md#ordine) restano nel registro unico.
+**Candidata 1.91 · TS-419P+ · Linux 6.12.119.** Il [check RAID1](opportunita.md#pagine) con LDMIA-U raggiunge 76,58 MiB/s in isolamento. La [preparazione dei contatori di Samba](#s1-ctr) in C riduce la CPU del worker per MiB del 5,68% e del 9,89% nei due ordini sul NAS. [SCHED-00](opportunita.md#regolatore) deve ancora stabilire come si comportino insieme. [Graduatoria e decisioni](opportunita.md#ordine).
 
 ## Quali file e quali frequenze sono verificati?
 
-Il [censimento ELF](evidence/costi-armv5/v1/elf.tsv) comprende `vmlinux` e i file regolari ELF di `/bin`, `/sbin`, `/lib`, `/usr` e `/opt` della p1 `b4a5403a`. I 143 moduli appartengono a quattro directory. **Solo 49** corrispondono alla release `6.12.119-lcd-lab-revival-direct-services`. Gli altri 94 restano visibili nel file per riconoscere una selezione errata. La tabella usa solo la release pertinente. Per i moduli occorre ancora distinguere presenza, caricamento da RootFS1 o p1 e uso. I pacchetti separati sono identificati dove disponibili. Mancano un inventario corrente dei payload attivi e un profilo dinamico completo.
+**Perimetro dei conteggi.** Il censimento conserva il riferimento precedente alle ottimizzazioni. Per il confronto con la [1.91 installata](laboratorio.md#opt-01) seguire le impronte del singolo componente.
+
+| p1 · prefisso SHA-256 | Cosa identifica | Come usare la misura |
+| --- | --- | --- |
+| `b4a5403a` | Composizione 96, Samba S1 `tx.so` originale `7e680214`. | Conteggi statici ELF e offset storici. |
+| `2e6dee83` | [LDMIA-U](laboratorio.md#raid1-191), `raid1` con nota `6cbc134a`, `md-mod` invariato. | Confronti RAM, TX e SMB con funzioni o librerie isolate. |
+| `f831bdda` | [OPT-01][opt] con gli stessi moduli RAID1. `tx.so` CTR `03995260`, catalogo aggiornato e libtorrent MC-14 `c7fb0ded`. | [File e avvio verificati][install]. I GET di confronto precedono questo riavvio. |
+
+Il [censimento ELF](evidence/costi-armv5/v1/elf.tsv) comprende `vmlinux` e i file regolari ELF di `/bin`, `/sbin`, `/lib`, `/usr` e `/opt` della p1 `b4a5403a`. I 143 moduli appartengono a quattro directory. **Solo 49** corrispondono alla release `6.12.119-lcd-lab-revival-direct-services`. Gli altri 94 restano visibili nel file per riconoscere una selezione errata. La tabella seguente usa solo la release pertinente. Per i moduli occorre ancora distinguere presenza, caricamento da RootFS1 o p1 e uso. I pacchetti separati sono identificati dove disponibili. Mancano un inventario corrente dei payload attivi e un profilo dinamico completo.
 
 | Oggetti | File | Siti memcmp | memchr | strlen | divisione unsigned a 32 bit | archi brevi con accesso a byte |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,9 +38,9 @@ A e C distinguono costo locale, CPU globale, attesa, throughput e pause. Un punt
 
 ## Quali dati cambiano la scelta?
 
-### S1-CTR · cosa resta nel ciclo della 96? {#s1-ctr}
+### S1-CTR · quanto del risparmio arriva al servizio? {#s1-ctr}
 
-**La preparazione dei contatori di S1 Direct120 chiama realmente `memcpy` per 11 byte ogni 16.** Nella 96 con p1 `b4a5403a` è un candidato più frequente dell'allocazione dello spazio di lavoro. La verifica riguarda il codice macchina e la geometria dei messaggi. Il risparmio sul Feroceon resta da misurare.
+**Scelta della 1.91.** Nel [codice integrato][format] il prefisso comune viene preparato una volta per lotto. Cifratura CCM, provider, limite READ di 8 MiB e ripiego restano invariati. U4 si è fermata al confronto TX. La versione in C supera U8 nel servizio. Il seguente disassemblato ricostruisce la scelta partendo dalla 96.
 
 Nel [formato S1](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/samba-s1/format.h#L28-L35), `counters()` scrive un byte fisso, copia gli stessi 11 byte del messaggio e scrive l'indice in ordine di rete. [ccm_stream](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/samba-s1/tx.c#L329-L348) prosegue la numerazione attraverso i lotti. Con `arm-linux-objdump -d` su `usr/lib/revival/samba-s1/tx.so` (`7e680214`), il ciclo a `0x2ab8–0x2af8` chiama `memcpy@plt` a `0x2acc`. La divisione per 16 è già uno spostamento. Il compilatore usa rotazioni e operazioni logiche per il cambio di ordine.
 
@@ -40,12 +48,30 @@ La sorgente a offset 56 nella struttura è allineata a parola. La destinazione p
 
 Per ogni READ completa idonea da P byte, multiplo di 16, la fase ECB prepara P + 96 byte. Sui [49 MiB di F6](https://github.com/LoreXaI/Revival-OS/blob/6c61b6a/wiki/docs/testing/eth06-f6.md#L545-L608) si deducono 3.211.558 chiamate con 49 READ da 1 MiB e 3.211.306 con sei da 8 MiB più una da 1 MiB. La differenza di appena 252 ridimensiona questa spiegazione del divario tra le due taglie. A 1,6 GHz nominali, rispetto ai [1.840 ms CPU del primo worker a 1 MiB](https://github.com/LoreXaI/Revival-OS/blob/b0e84fb/wiki/docs/testing/phy01.md#L284-L295), servirebbero circa 9,2 cicli netti risparmiati per blocco per recuperare l'1% della sua CPU. Il beneficio sul servizio potrebbe essere minore.
 
+**S1-CTR · dal prototipo alla libreria adottata.** Ricompilando il riferimento con il nome di uscita `tx.so` si ottiene il file della p1 originale, identico byte per byte. Con un nome diverso cambia anche la tabella delle stringhe. La variante `03995260…` scrive il prefisso direttamente nel primo blocco di ogni lotto. Nei successivi copia i 12 byte allineati da quel blocco e scrive l’indice come prima. La precondizione di allineamento a 4 B vale nel chiamante perché `malloc` restituisce memoria allineata, `blocks` inizia a +32 e il passo è 16. Nessun puntatore arbitrario deve usare questa precondizione.
 
-**S1-CTR · prototipo isolato.** Ricompilando con il nome di uscita `tx.so` si ottiene il file della p1, identico byte per byte. Con un nome diverso cambia anche la tabella delle stringhe. La variante `03995260…` scrive il prefisso direttamente nel primo blocco di ogni lotto. Nei successivi copia i 12 byte allineati da quel blocco e scrive l’indice come prima. La precondizione di allineamento a 4 B vale nel chiamante perché `malloc` restituisce memoria allineata, `blocks` inizia a +32 e il passo è 16. Nessun puntatore arbitrario deve usare questa precondizione.
+Nella variante CTR `BL memcpy` è a `0x2ac4` **prima** del ciclo. Nel ciclo `0x2ae8–0x2b18` compaiono LDM/STM di tre parole. I siti statici di chiamata a `memcpy` nella libreria sono ancora dieci. A READ 1 MiB e lotti da 120 KiB, 49 × 9 = 441 lotti. In quel percorso si evitano **3.211.117 chiamate** per GET, pur dovendo materializzare tutti i blocchi. Il dato quantifica una differenza di frequenza nel codice generato, senza stimare cicli risparmiati.
 
-Nel prototipo `BL memcpy` è a `0x2ac4` **prima** del ciclo. Nel ciclo `0x2ae8–0x2b18` compaiono LDM/STM di tre parole. I siti statici di chiamata a `memcpy` nella libreria sono ancora dieci. A READ 1 MiB e lotti da 120 KiB, 49 × 9 = 441 lotti. In quel percorso verrebbero evitate **3.211.117 chiamate** per GET, pur dovendo materializzare tutti i blocchi. Il dato quantifica una differenza di frequenza nel codice generato, senza stimare cicli risparmiati.
+**Controlli preliminari superati.** QEMU user ARM926 ha verificato 2.304 combinazioni di lunghezze, allineamenti, indice iniziale e sentinelle esterne. La [fixture S1](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/tools/smb-s1/test.c) ha superato in entrambe le versioni i vettori noti, 30 lunghezze, rifiuti, interruzioni e concorrenza. Rapporto e CSV coincidono. Le verifiche usano Nettle e non eseguono il provider Marvell.
 
-**Controlli preliminari superati.** QEMU user ARM926 ha verificato 2.304 combinazioni di lunghezze, allineamenti, indice iniziale e sentinelle esterne. La [fixture S1](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/tools/smb-s1/test.c) ha superato in entrambe le versioni i vettori noti, 30 lunghezze, rifiuti, interruzioni e concorrenza. Rapporto e CSV coincidono. Le verifiche usano Nettle e non eseguono il provider Marvell. Prima di qualificare la variante, A verifica il caricamento nel servizio, i messaggi completi e i percorsi di errore nel guest. B potrà poi confrontare a READ costante CPU globale, worker, pause, throughput e progresso del concorrente. Ripristinare la libreria originale. Qualsiasi divergenza di byte, tag, cancellazione o fallback esclude l’intervento. Mantenere invariati gli algoritmi, l’azzeramento e le proprietà temporali richieste.
+**Feroceon · confronti separati.** La prima colonna numerica misura solo la preparazione in RAM. La seconda riporta la CPU di processo per il TX isolato, 49 risposte residenti da 1 MiB per passaggio. Le ultime due colonne provengono dai GET SMB 3.11 cifrati da RAM su GE0, 49 MiB in sei READ da 8 MiB e una da 1 MiB, profondità 1. Per le coppie leggere prima andata, poi ritorno. [Misure locali][s1lab] · [Confronto fra i servizi][opt].
+
+| Variante | RAM, mediana ms CPU/MiB | TX, ms CPU/MiB | GET, ms CPU worker/MiB | GET, MiB/s |
+| --- | ---: | ---: | ---: | ---: |
+| REF | 6,954 | 27,47 / 27,64 | 35,92 / 37,14 | 11,590 / 11,747 |
+| CTR C | 1,644 | 24,13 / 24,25 | 33,88 / 33,47 | 12,437 / 13,273 |
+| ARM U4 | 0,724 | 23,57 / 23,61 | Esclusa dopo TX | — |
+| ARM U8 | 0,724 | 23,62 / 23,66 | 34,29 / 34,49 | 12,354 / 13,035 |
+
+Le 392 risposte TX hanno superato la verifica integrale con i driver Marvell. Il totale di 7.056 IRQ CESA è aggregato. **U4** richiede 46 e 19 tick globali in più rispetto a CTR e peggiora p95 e massimo nei due ordini. **U8** risparmia il 2,10% e il 2,41% di CPU del processo TX rispetto a CTR. Nel servizio il worker U8 risparmia 4 e 8 tick utente ma spende 6 e 13 tick di sistema in più. La banda scende dello 0,67% e dell’1,79%. I contatori a 100 Hz non localizzano il costo aggiuntivo.
+
+**CTR rispetto a REF.** Nei sei GET integri il worker risparmia 10 e 18 tick con una dispersione di 6 fra i riferimenti. La banda sale del 7,31% e del 12,98%. Il massimo fra consegne, prima risposta inclusa, scende del 21,31% e del 27,05%. Con soli sette intervalli il p95 al rango superiore coincide col massimo. Nel primo ordine ci sono ritrasmissioni, nel secondo nessuna lato NAS. Restano da verificare profondità ordinarie e carichi concorrenti. Lettura da disco e scrittura SMB sono coperte solo nel guest per questo lotto.
+
+### S1-PIPE · quando si può sovrapporre il lavoro? {#s1-pipe}
+
+A profondità 1 il client aspetta la consegna prima di chiedere il blocco successivo. Nella seconda CTR, senza ritrasmissioni, il tempo per MiB comprende 0,124 ms di preparazione locale, 63,754 ms dalla richiesta al primo header, 9,477 ms di transito al proxy, 1,644 ms fra fine transito e ritorno al client e 0,345 ms fino alla consegna applicativa. I singoli valori sono arrotondati. I dati dei dodici bordi TCP sul NAS mostrano `notsent_bytes` e `unacked` a zero. Durante il GET la coda resta ignota.
+
+Nel [bilancio S1-PIPE][s1lab] il GET richiede 75,343 ms/MiB e il TX isolato 58,736 ms/MiB. Il divario di 16,607 ms/MiB comprende differenze di geometria e di condizioni. Non misura direttamente il costo di TCP, di VFS o della trasformazione nel servizio. Solo **ipotizzando** una seconda richiesta già disponibile il modello potrebbe nascondere fino a 8,826 ms/MiB del transito osservato. Nel guest a profondità 2 si è visto il riordino di due risposte. Restano da misurare crediti, lavoro già sovrapposto e margine effettivo sul Feroceon. La pista resta differita.
 
 ### Quali scorciatoie sono già presenti fra TCP e Marvell? {#tx-hdr}
 
@@ -57,7 +83,9 @@ Un intervento minore riguarda [txq_put_hdr_tso](https://github.com/gregkh/linux/
 
 I circa 2,5 contro oltre 20 MiB/s riferiti per i download richiedono condizioni confrontabili. [aMule](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/apps/amule/defaults.tsv#L12-L13) parte da 2.048 KiB/s in download e 128 in upload. [rTorrent](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/buildroot/full-system/config/data-policy.sh#L117-L125) parte da zero, senza limite impostato. Entrambi possono ricevere valori salvati. I [27,22 MiB/s storici](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/wiki/docs/testing/performance.md#L46-L48) riguardano il recheck. Verificare prima limiti materializzati, unità e finestra della velocità mostrata. Poi usare peer controllati, stessa dose utile senza padding, stessa destinazione e numero di peer, distinguendo rete, verifica, scrittura e pubblicazione. Una differenza dominata dai limiti o dalla disponibilità dei peer non giustifica una patch ARM.
 
-Per orientare le prove usare i [carichi qualificati](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/wiki/docs/testing/performance.md). In RC7 due intervalli locali O_DIRECT da 512 MiB danno 103–110 MiB/s. NFSv3 a freddo su 2,81 GiB dà 68,30 MiB/s e 12,59 ms CPU/MiB. Nel banco Media 1.0.1, a parità di client e file, si osservano 86,33 MiB/s su HTTP, 48,78 su NFSv3 e 4,51 su SMB AES-CCM, un passaggio per protocollo. Sul successivo banco HTTPS statico mTLS da 744,10 MiB si arriva a 14,67 MiB/s con ChaCha20. I circa 13 MiB/s SMB di PHY-01 riguardano invece la 96, RAM e QD1. Il percorso cifrato di Samba comprende preparazione e autenticazione, elaborazione del flusso e passaggi AF_ALG. Per il trasferimento statico misurare prima il ricorso a sendfile, per NFS la geometria RPC e per P2P gli accessi alla cache, la verifica e le scritture. Le differenze di versione, sorgente e protezione impediscono di attribuire i rapporti di velocità a una singola funzione.
+**MC-14 · correttezza del precaricamento esplicito.** In libtorrent 0.13.8 la [patch][mc14] avanza di pagina in pagina e conserva il controllo del byte finale. Su 1 MiB il test ARM di `Chunk::preload` passa da due pagine a 256 allineate o 257 disallineate. Il [riscontro del pacchetto][opt] distingue i test sul singolo oggetto, il servizio nel guest e l’avvio fisico. Il profilo ordinario conserva il tipo 0, con precaricamento spento. Nessun guadagno di banda attribuito a questa correzione.
+
+Per orientare le prove usare i [carichi qualificati](https://github.com/LoreXaI/Revival-OS/blob/c2d0cab/wiki/docs/testing/performance.md). In RC7 due intervalli locali O_DIRECT da 512 MiB danno 103–110 MiB/s. NFSv3 a freddo su 2,81 GiB dà 68,30 MiB/s e 12,59 ms CPU/MiB. Nel banco Media 1.0.1, a parità di client e file, si osservano 86,33 MiB/s su HTTP, 48,78 su NFSv3 e 4,51 su SMB AES-CCM, un passaggio per protocollo. Sul successivo banco HTTPS statico mTLS da 744,10 MiB si arriva a 14,67 MiB/s con ChaCha20. I circa 13 MiB/s SMB di PHY-01 riguardano invece la 96, RAM e QD1. Il percorso cifrato di Samba comprende preparazione e autenticazione, elaborazione del flusso e passaggi AF_ALG. Per il trasferimento statico misurare prima il ricorso a sendfile, per NFS la [geometria RPC effettiva](opportunita.md#misure) e per P2P gli accessi alla cache, la verifica e le scritture. Le differenze di versione, sorgente e protezione impediscono di attribuire i rapporti di velocità a una singola funzione.
 
 ## Che cosa succede sulla strada fra file e memoria?
 
@@ -139,3 +167,9 @@ Le [cache documentate del Feroceon](https://github.com/LoreXaI/Revival-OS/blob/2
 [Script di inventario](evidence/costi-armv5/v1/arm.py.txt) · [Tabella per file](evidence/costi-armv5/v1/elf.tsv) · [Prototipo e replay S1](evidence/costi-armv5/v1/layout.sh.txt) · [Rapporto S1](evidence/costi-armv5/v1/layout.csv) · [Manifesto e impronte degli ingressi](evidence/costi-armv5/v1/manifest.json) · [SHA-256](evidence/costi-armv5/v1/SHA256SUMS.txt)
 
 Il manifesto specifica i comandi e gli ingressi privati necessari. Usare copie isolate attendibili in una directory vuota. Nessuna scrittura sulle immagini, nessun accesso al NAS. Per una nuova revisione conservare i due TSV e confrontare prima i digest, poi, per i soli percorsi cambiati, le istruzioni nel contesto del chiamante. Il confronto non assegna da solo una regressione.
+
+[opt]: https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/opt-01.md
+[format]: https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/buildroot/full-system/samba-s1/format.h#L28-L40
+[install]: https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/evidence/opt-01/v1/install.json
+[mc14]: https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/apps/rtorrent/cesa/chunk-preload.patch
+[s1lab]: https://github.com/LoreXaI/Revival-OS/blob/88904b0a9c84b3db9324d6f8a63d82f862e3bf7b/wiki/docs/testing/opt-01-c.md

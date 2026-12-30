@@ -1,0 +1,115 @@
+"""Recompute the isolated R-ML-03 panel. Standard library only, no network."""
+import argparse
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+import subprocess
+
+BASE = '11f62d77d875f4bd9d5f309120771cd2bef9480f'
+ROOT = 'wiki/docs/testing/evidence/raid1-opt-02/'
+FILES = {
+    'v3/ldmia-solo-01.json': '8155c7a7ae388546b82b0919337eea37b917cc7b9140306875a0efada39d7a4c',
+    'v5/r-solo-02.json': 'bc4d7675e6e243c52c8d096ca7149235383a9591c778e2b54b239df0fc54ad6c',
+    'v5/ru-solo-03.json': 'a6603b08e4f08f02452157623f3e2f0b81d7fd6aaf478e09fceb3d6939289d1b',
+    'v6/u-solo.json': 'ad993117875a2736914767679cf3395fbe2b2767af2f4441cd1555e8df542689',
+}
+PRIVATE = {
+    'SHA256SUMS': 'f3cb8a1eea63d4bbb47868fba631e1860139c9992ccdffae1f1e8187bb097665',
+    'guest.json': 'a82bee1a1ac8e8db122a40eaff13465a3065a6272453603e76f7faa8943d5cfa',
+    'inject.py': 'ea4b9380851929a6bea36749251bb7e2b6b0c57dcaef5b0d596ec8e220c0da46',
+    'reduce03.py': 'b7a44ed4a24b4d107362f43ba96ebf77b26c96a970279bfdbca1fd893e4d717e',
+}
+LABELS = {'R': 'LDMIA-R', 'UR': 'LDMIA-R-U', 'L': 'LDMIA', 'U': 'LDMIA-U'}
+
+
+def need(ok, what):
+    if not ok:
+        raise ValueError(what)
+
+
+def extract(directory):
+    for name, digest in PRIVATE.items():
+        need(sha256((directory / name).read_bytes()).hexdigest() == digest, name)
+    guest = json.loads((directory / 'guest.json').read_bytes())
+    rows = []
+    need(len(guest) == 32, 'input panel')
+    for row in guest:
+        if row['job'] == 'solo':
+            m = row['metrics']
+            rows.append(dict(profile=LABELS[row['label']], order=row['order'],
+                             limit_KiB_s=row['limit'], reads=row['ios'], merged=row['merges'],
+                             sectors=row['stat'][2], bios=m[9], other_size=m[10], other_sg=m[19],
+                             plug=m[11], scheduler=m[15], yields=m[20], saturated=m[17],
+                             single_completion=row['back'][1], sizes_64KiB=row['sizes'][1:7]))
+    return rows
+
+
+def physical():
+    doc = {}
+    for path, digest in FILES.items():
+        raw = subprocess.check_output(['git', '--no-replace-objects', 'cat-file', 'blob', BASE+':'+ROOT+path])
+        need(sha256(raw).hexdigest() == digest, path)
+        sample = json.loads(raw)
+        def reduce(frame):
+            members = frame['members']
+            need(len(members) == 2, 'two members')
+            return [frame['dose_MiB']] + [sum(m[k] for m in members)
+                    for k in ('read_ops', 'merged', 'read_sectors')]
+        rows = [reduce(x) for x in sample['intervals']]
+        need([sum(v) for v in zip(*rows)] == reduce(sample['total']), 'physical deltas')
+        doc[sample['variant']] = rows
+    return doc
+
+
+def replay(guest, nas):
+    total = {}
+    keys = set(product(LABELS.values(), ('start', 'return'), (200000, 32768)))
+    sizes = {}
+    for row in guest:
+        profile, order, limit = row['profile'], row['order'], row['limit_KiB_s']
+        keys.remove((profile, order, limit))
+        hist = row['sizes_64KiB']
+        need(len(hist) == 6 and all(type(n) is int and n >= 0 for n in hist), 'sizes')
+        need(row['reads'] == sum(hist) > 0 and
+             sum(i*n for i, n in enumerate(hist, 1)) == row['bios'] == 2046 and
+             row['reads'] + row['merged'] == row['bios'] and
+             row['merged'] == row['plug'] + row['scheduler'], 'bio/merge balance')
+        need(row['sectors'] == 261888 and row['other_size'] == row['other_sg'] == 0,
+             '64 KiB, 16 input segments')
+        need(0 <= row['single_completion'] <= row['saturated'], 'saturation')
+        for k in ('bios', 'reads', 'plug', 'scheduler', 'saturated', 'single_completion', 'yields'):
+            total[k] = total.get(k, 0) + row[k]
+        if limit == 200000:
+            sizes.setdefault(profile, {})[order] = round(row['sectors']/2/row['reads'], 3)
+    need(not keys and set(nas) == set(LABELS.values()), 'complete coverage')
+    rates = {}
+    for profile, rows in nas.items():
+        need(len(rows) == 8 and all(len(r) == 4 and min(r) > 0 for r in rows), 'NAS intervals')
+        dose, reads, merged, sectors = map(sum, zip(*rows))
+        intervals = [r[3]/2/r[1] for r in rows]
+        rates[profile] = dict(KiB_per_read=round(sectors/2/reads, 3),
+                              min_KiB=round(min(intervals), 3), max_KiB=round(max(intervals), 3),
+                              inputs_per_logical_MiB=round((reads+merged)/dose, 3))
+    return dict(guest_16=total, guest_free_KiB_per_read=sizes, physical=rates)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--extract', type=Path, help='generate using private archive and full Git clone')
+    parser.add_argument('--git', action='store_true', help='cross-check public NAS inputs from Git')
+    args = parser.parse_args()
+    if args.extract:
+        guest, nas = extract(args.extract), physical()
+        result = dict(guest=guest, nas=nas, results=replay(guest, nas))
+    else:
+        data = json.loads(Path(__file__).with_name('rml03.json').read_bytes())
+        if args.git:
+            need(data['nas'] == physical(), 'public NAS sources')
+        result = replay(data['guest'], data['nas'])
+        need(data['results'] == result, 'result mismatch')
+    print(json.dumps(result, indent=2, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,12 +1,20 @@
 # Laboratorio e ricerca
 
-**TS-419P+ · 29 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
+**TS-419P+ · 30 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
 
 **Quale intervento provare per primo?** Il [registro delle opportunità](opportunita.md) collega le due sessioni PHY-01, le simulazioni e le dipendenze fra servizi alle modifiche minime, ai criteri di esclusione e alle prove mancanti.
 
 Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno scopi diversi. Le righe collegano il dossier alla revisione esaminata. Le campagne in corso riportano solo risultati già documentati.
 
 **Sigle del registro.** RX e TX indicano ricezione e trasmissione. NAPI è il meccanismo Linux che elabora gli eventi di rete con un budget per ciclo. MD gestisce il RAID software di Linux. C2 è il profilo Ethernet con crediti separati per ricezione, recupero TX e rifornimento dei buffer RX. H3 aggiunge le guardie usate nella r5. S0 è il percorso Samba precedente. S1 usa il percorso incrementale di cifratura delle risposte idonee. QK-01 collega le catture del guest ARM926 al simulatore Kirkwood. K5 e K6 identificano le campagne e i relativi contratti di scambio dati.
+
+## Candidata 1.91 · CTR, MC-14 e SATA {#opt-01}
+
+La [1.91 Standalone di OPT-01](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/opt-01.md) conserva RAID1 LDMIA-U. Il [riscontro del riavvio](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/evidence/opt-01/v1/install.json) identifica la p1 `f831bdda` con CTR in C e MC-14, precaricamento disabilitato. La coppia NOR della 96 conserva il DTB SATA-01B. Il [changelog](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/changelog.md) distingue la candidata dalla stabile.
+
+Su sei GET SMB cifrati da RAM, 49 MiB a profondità uno, CTR guadagna il 7,31% e il 12,98% di banda nei due ordini rispetto al riferimento. Il worker risparmia 10 e 18 tick. Il limite READ resta 8 MiB. La prova usa librerie isolate sulla precedente p1 `2e6dee83`. La presenza dei file dopo il riavvio è verificata separatamente. La scrittura su RAID sintetico in ARM926 lascia aperta la prova fisica su disco con una radice isolata.
+
+Il [consolidamento 02](consolidamento-02.md) conserva le alternative scartate, la verifica delle implementazioni assorbite, la diagnostica e il replay R-ML-03. La domanda di SCHED-00 è quanto lavoro resti alle applicazioni se il servizio comincia a check già attivo.
 
 ## Candidata 1.91 · RAID1 LDMIA-U {#raid1-191}
 
@@ -40,7 +48,7 @@ La [qualifica integrata](opportunita.md#ordine) dovrà confrontare i servizi a p
 - `main` conserva la documentazione ufficiale e la distribuzione stabile. `maintenance/1.90` segue le correzioni della 1.90.
 - `candidate/1.91` è la sola linea integrata. [Manifesto dei rami e dei residui](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv). Il riferimento storico a `feature/manager-workload` riguarda i sorgenti desktop già integrati. Per le versioni distribuite consultare la [guida Manager](../flows/manager.md).
 - [experimental/kirkwood-sim](https://github.com/LoreXaI/Revival-OS/tree/e6eb48382773b84af0e2c61d062f452ffea8f821/tools/kirkwood-sim) conserva simulatore, dataset, strumenti, esiti negativi e [ponte ARM926 QK-01](https://github.com/LoreXaI/Revival-OS/tree/83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4/tools/kirkwood-sim/qk01). L’origine del ponte, `174b2cf`, è già nella sua storia.
-- [PHY-01 e simulazioni recenti](https://github.com/LoreXaI/Revival-OS/blob/48a762b/wiki/docs/testing/phy01.md) proseguono nel laboratorio Kirkwood. [PHY-01-DIAG](https://github.com/LoreXaI/Revival-OS/blob/01728f3/wiki/docs/testing/phy01-diag.md) conserva la strumentazione separata. Il [quaderno SCHED-01](https://github.com/LoreXaI/Revival-OS/blob/2c5585b/wiki/docs/testing/sched01.md) raccoglie ipotesi e dipendenze. Anche il [prototipo dashboard](https://github.com/LoreXaI/Revival-OS/tree/8b29e06) ha una linea sperimentale distinta.
+- [PHY-01 e simulazioni recenti](https://github.com/LoreXaI/Revival-OS/blob/48a762b/wiki/docs/testing/phy01.md) proseguono nel laboratorio Kirkwood. [PHY-01-DIAG](https://github.com/LoreXaI/Revival-OS/blob/01728f3/wiki/docs/testing/phy01-diag.md) conserva la strumentazione separata. Il [quaderno SCHED-01](https://github.com/LoreXaI/Revival-OS/blob/2c5585b/wiki/docs/testing/sched01.md) raccoglie ipotesi e dipendenze. Il [prototipo dashboard](https://github.com/LoreXaI/Revival-OS/tree/8b29e06) è confluito nella candidata. Per le sei archiviazioni successive alla 96 consultare il [nuovo inventario](consolidamento-02.md#archivi).
 
 Per le 19 linee archiviate usare il prefisso `archive/191-96/` seguito dal nome precedente completo. I tag fissano la storia e consentono di ricreare una linea di lavoro. Nessuno di questi tag identifica un firmware installabile. I vecchi riferimenti delle campagne rimangono nelle edizioni storiche con le rispettive impronte.
 
@@ -134,7 +142,7 @@ Per distinguere la verifica dei motori dal loro impiego in Linux MD consultare i
 | Campagna e fonte | Stato e ambiente | Risultato e decisione | Condizione per proseguire |
 |---|---|---|---|
 | [XOR-DMA-01](https://github.com/LoreXaI/Revival-OS/blob/69f765eca8aa67ee07dc12d0590006484b780ba4/wiki/docs/testing/xor-dma-01.md) | Prova fisica pendente · Build e guest | X0 e X1 distinguono la configurazione MD dal selettore DMA. Il ripiego software con zero canali non attesta offload. I kernel di integrazione non hanno loop. | Preparare due profili col supporto loop, RAID5 su fixture e prova di completamento XOR. Separare da RAID1 e dalle misure Ethernet. |
-| [SATA-01](https://github.com/LoreXaI/Revival-OS/blob/610c292ea8ada622f184970c5bdf1729f4715460/docs/evidence/v1.91-rc1/sata-mv/phase2.md) | Ricerca attiva, prova rinviata · DTB e piano | Togliere la richiesta dei gruppi MPP20–23 al SATA preserva la descrizione delle due Ethernet. Rimane da verificare la destinazione fisica delle porte. | Dopo il consolidamento, provare le eSATA preservando GE1 e le quattro baie del 7042. Isolare la coalescenza. |
+| [SATA-01](https://github.com/LoreXaI/Revival-OS/blob/610c292ea8ada622f184970c5bdf1729f4715460/docs/evidence/v1.91-rc1/sata-mv/phase2.md) | Variante 01B integrata dal profilo 96 | GE1 conserva MPP20–23. Sul Kirkwood sono presenti due porte native oltre alle quattro del 7042. | Verificare a parte le prese eSATA con dispositivi dedicati e le spie verdi del 7042. |
 
 ## Evidenze consultabili senza rete
 

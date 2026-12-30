@@ -1,0 +1,351 @@
+{
+  "absorbed": {
+    "apps/rtorrent/cesa/chunk-preload.patch": {
+      "sha256": "9c6c2ece7dd54965dfea1966cf5a312147ad19bc745b9b3de8465ed0d63e2506",
+      "source": "88904b0a9c84b3db9324d6f8a63d82f862e3bf7b:tools/opt-01/c/media/MC14.patch"
+    },
+    "buildroot/board/ts419/patches/linux/0010-raid1-check-ldmia.patch": {
+      "sha256": "8013b70a65a06f8870f90886b1ef957a19a0cde21c16399ed2826c48d96c6470",
+      "source": "b79d1630ad4456c58223d8be8f7c869d3c143759:tools/raid1-opt-01/LDMIA.patch"
+    },
+    "buildroot/board/ts419/patches/linux/0011-raid1-check-reuse.patch": {
+      "sha256": "fa274e1a51f34512869e5c08c6dd26675b20f605730497063aa623970343ea6e",
+      "source": "11f62d77d875f4bd9d5f309120771cd2bef9480f:tools/raid1-opt-02/U.patch"
+    },
+    "buildroot/full-system/samba-s1/format.h": {
+      "patch_sha256": "ba988b91be3bfa361170ef13f3d8414939657ac53aaaac99e431b6d06254f00c",
+      "source": "88904b0a9c84b3db9324d6f8a63d82f862e3bf7b:tools/opt-01/c/S1-CTR.patch"
+    },
+    "tools/dashboard-191/sata02": {
+      "source": "8b29e065118d6c5cbf47646b90be5228896f5d58:tools/dashboard-191/sata02",
+      "tree": "e570a8a5c6257a81829f50ee47473bbbaba93841"
+    }
+  },
+  "heads": {
+    "candidate/1.91": {
+      "base": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "commit": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+      "equivalent_patches": [],
+      "exclusive": 3,
+      "inherited_by": [],
+      "outside_candidate": 0,
+      "paths": 0,
+      "tree": "15a9fcc2aa18418dd31f745bf6cbda2d29d6c000"
+    },
+    "experimental/dashboard-191": {
+      "archive": "archive/191-02/experimental/dashboard-191",
+      "base": "8b29e065118d6c5cbf47646b90be5228896f5d58",
+      "commit": "8b29e065118d6c5cbf47646b90be5228896f5d58",
+      "equivalent_patches": [],
+      "exclusive": 0,
+      "indexes": {
+        "wiki/docs/testing/evidence/dashboard/baie-v1/SHA256SUMS.txt": {
+          "checked": 4,
+          "sha256": "c435091c376aa1460d99b423b09d960da56444f5a56c5b77e4cbd30f6d1dec8d"
+        },
+        "wiki/docs/testing/evidence/dashboard/baie-v2-nas/SHA256SUMS.txt": {
+          "checked": 2,
+          "sha256": "493bc297c46f6f661dceda17b0f027e01cd33c2052df39f18a58c4e6bb136649"
+        },
+        "wiki/docs/testing/evidence/dashboard/baie-v2/SHA256SUMS.txt": {
+          "checked": 7,
+          "sha256": "a409fbc48bdfa186f9db6f7f75f7a749540474756f87d61d14355373405a2164"
+        },
+        "wiki/docs/testing/evidence/dashboard/console-v1/SHA256SUMS.txt": {
+          "checked": 9,
+          "sha256": "72b52416420683b99c8662804e6d663e471812544351845d5cbe3bcc1987700e"
+        },
+        "wiki/docs/testing/evidence/dashboard/resources-v1/SHA256SUMS.txt": {
+          "checked": 4,
+          "sha256": "a5eebfb64acc0cfbee3953af935f9843c46b9238877b4c97316eafba8f8a3c09"
+        }
+      },
+      "inherited_by": [
+        "candidate/1.91",
+        "experimental/opt-01-c",
+        "experimental/phy01-diag",
+        "experimental/r-ml-01",
+        "experimental/r-ml-02",
+        "experimental/raid1-opt-01",
+        "experimental/raid1-opt-02",
+        "experimental/sched-01"
+      ],
+      "outside_candidate": 0,
+      "paths": 0,
+      "tree": "09ad5e984d2844f034c485c3fbea6d474e5dfd8f"
+    },
+    "experimental/kirkwood-sim": {
+      "base": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+      "commit": "e6eb48382773b84af0e2c61d062f452ffea8f821",
+      "equivalent_patches": [],
+      "exclusive": 383,
+      "inherited_by": [],
+      "outside_candidate": 383,
+      "paths": 2772,
+      "tree": "613b2b4493b90360069a56485c8ed565cc3c7110"
+    },
+    "experimental/opt-01-c": {
+      "archive": "archive/191-02/experimental/opt-01-c",
+      "base": "a8ee03e11eb2261b8072eaa66cfa91dcbaca3073",
+      "commit": "88904b0a9c84b3db9324d6f8a63d82f862e3bf7b",
+      "equivalent_patches": [],
+      "exclusive": 6,
+      "indexes": {
+        "wiki/docs/testing/evidence/opt-01-c/pipe-v1/SHA256SUMS.txt": {
+          "checked": 3,
+          "sha256": "ce45038c048341ffae0ebd18b6615f124b80ba329fc92089e2687ab92d09fba3"
+        },
+        "wiki/docs/testing/evidence/opt-01-c/s1-v1/SHA256SUMS.txt": {
+          "checked": 2,
+          "sha256": "6a1dc0d1d0c2768b198e558c2157eca7ee7c271fad08b2f786e69066738ff554"
+        },
+        "wiki/docs/testing/evidence/opt-01-c/v1/SHA256SUMS.txt": {
+          "checked": 2,
+          "sha256": "f719158620e8f91650976f9722338ed911b3ab8d23e45f301b0a85443bf9441d"
+        }
+      },
+      "inherited_by": [],
+      "outside_candidate": 6,
+      "paths": 124,
+      "tree": "f39c3f7ca29b13bc4b6aff33a2d7d5005bfabb41"
+    },
+    "experimental/phy01-diag": {
+      "base": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "commit": "01728f3fee48c6d4e506a11a4c54e12a95b4410a",
+      "equivalent_patches": [],
+      "exclusive": 11,
+      "inherited_by": [],
+      "outside_candidate": 11,
+      "paths": 62,
+      "tree": "4e64336c327a8cbd03bcb7e36efcf40d505c81c9"
+    },
+    "experimental/r-ml-01": {
+      "archive": "archive/191-02/experimental/r-ml-01",
+      "base": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "commit": "877b5ef9f40f741ed0ed07fb0ba9ff4078f9bb2d",
+      "equivalent_patches": [],
+      "exclusive": 0,
+      "indexes": {
+        "wiki/docs/testing/evidence/r-ml-01/v1/SHA256SUMS.txt": {
+          "checked": 26,
+          "sha256": "69cc7b1b4fe3375d0b79880f57c5173a45a3232842ee0111edfd312ed0e25be1"
+        }
+      },
+      "inherited_by": [
+        "experimental/r-ml-02"
+      ],
+      "outside_candidate": 30,
+      "paths": 276,
+      "tree": "4926c75936a73b0564cedd64d7779f5df33d1dde"
+    },
+    "experimental/r-ml-02": {
+      "archive": "archive/191-02/experimental/r-ml-02",
+      "base": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "commit": "bfaff82c86a7f30978f093dc150697c92462238e",
+      "equivalent_patches": [],
+      "exclusive": 7,
+      "indexes": {
+        "wiki/docs/testing/evidence/r-ml-02/v1/SHA256SUMS.txt": {
+          "checked": 29,
+          "sha256": "8ccee4509d89db83774a45176b3d046745c27b97a5964e478abaf150bea9a510"
+        }
+      },
+      "inherited_by": [],
+      "outside_candidate": 37,
+      "paths": 385,
+      "tree": "c5b22f7f02411726ada40dd0a263b86a19bed900"
+    },
+    "experimental/raid1-opt-01": {
+      "archive": "archive/191-02/experimental/raid1-opt-01",
+      "base": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "commit": "b79d1630ad4456c58223d8be8f7c869d3c143759",
+      "equivalent_patches": [],
+      "exclusive": 0,
+      "indexes": {
+        "wiki/docs/testing/evidence/raid1-opt-01/v1/SHA256SUMS.txt": {
+          "checked": 14,
+          "sha256": "e2d27917ea4767dcab3b1aad6eabbd0b054c26325bb06c3295c0e393fb75bf62"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v10/SHA256SUMS.txt": {
+          "checked": 5,
+          "sha256": "971239d7a5b0dc20ad7627c371450fce988ec07ad672c461886560da3575b113"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v11/SHA256SUMS.txt": {
+          "checked": 4,
+          "sha256": "e4cb19174b75af97c4d1590163a6338583e147c03fdf4a4aea416dbb2d24ddca"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v12/SHA256SUMS.txt": {
+          "checked": 2,
+          "sha256": "e85a36530bf5b278695f020e6e02d4f452be9d05583d1940b712d98055e1d435"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v13/SHA256SUMS.txt": {
+          "checked": 7,
+          "sha256": "f5e68231b49de14d12cece2c3934a8a5526959b968b72c76b0adee9316db13a0"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v14/SHA256SUMS.txt": {
+          "checked": 3,
+          "sha256": "649308d7e277116161fc30eb1b17fb6f7d04bc1d765050fedd1c5da6ba746c44"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v15/SHA256SUMS.txt": {
+          "checked": 5,
+          "sha256": "4bcdc9b0c9b2e42fbc4fe6dcd1a71c97dd470d649a8ac4c9eac5603f453cdb21"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v16/SHA256SUMS.txt": {
+          "checked": 3,
+          "sha256": "d1c188ab340bcfebe2657b6405c89a43f872cdb7bb804de7f18967b5d611f671"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v2/SHA256SUMS.txt": {
+          "checked": 3,
+          "sha256": "814ee10fd619d27f1d648b0f3f4dd308778caf9f7687692621e3db9b1dfef358"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v3/SHA256SUMS.txt": {
+          "checked": 2,
+          "sha256": "7b776139551bb455819e363732d9211dc9a28eb5f23342aef78ec776c9a8fc0d"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v4/SHA256SUMS.txt": {
+          "checked": 6,
+          "sha256": "7d030d190c29df464d045413b314ee79b68eca87304f1f66640e26820676abff"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v5/SHA256SUMS.txt": {
+          "checked": 2,
+          "sha256": "bb60035ce2adb226eca8fccccb4c5b6eb9ad29dd7c0c06c05ab578f770bb776f"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v6/SHA256SUMS.txt": {
+          "checked": 3,
+          "sha256": "f89e565827d0648845e3e00432c28457512c4b5c8754f211a866b7f813b278b1"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v7/SHA256SUMS.txt": {
+          "checked": 2,
+          "sha256": "e688ace6d797398707a00dca083e873e27cb6bb65a1d01ba7fa48e42d678efc7"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v8/SHA256SUMS.txt": {
+          "checked": 3,
+          "sha256": "ebc054480ba59df6680a85ed29b32f610995af26fd5a107ccc3c138823777f8b"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-01/v9/SHA256SUMS.txt": {
+          "checked": 3,
+          "sha256": "9636c2618d3fa709e658b4efb51580b96b5353b56ca2f4eb7f080cf9220a4f41"
+        }
+      },
+      "inherited_by": [
+        "experimental/raid1-opt-02"
+      ],
+      "outside_candidate": 40,
+      "paths": 233,
+      "tree": "816a7efad88ca85267e32ec1ec767ce5e6b15790"
+    },
+    "experimental/raid1-opt-02": {
+      "archive": "archive/191-02/experimental/raid1-opt-02",
+      "base": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "commit": "11f62d77d875f4bd9d5f309120771cd2bef9480f",
+      "equivalent_patches": [],
+      "exclusive": 20,
+      "indexes": {
+        "wiki/docs/testing/evidence/raid1-opt-02/v1/SHA256SUMS.txt": {
+          "checked": 3,
+          "sha256": "76f9ddb77f4facf5d5dec3b89d16c9b26697da3eb9d8b0affd14bcd7c0f24305"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-02/v2/SHA256SUMS.txt": {
+          "checked": 8,
+          "sha256": "b4dfa15a7588aa4d3f40544fdef05100d411e7696fa54b33edcb880bbfc53d90"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-02/v3/SHA256SUMS.txt": {
+          "checked": 3,
+          "sha256": "a7b9511ca35a90687adbba723db5ef06117704ae0d30adc9edec18aa16c71d2a"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-02/v4/SHA256SUMS.txt": {
+          "checked": 6,
+          "sha256": "9cc6f14bc90b59890cef60c461902acc59fb3b213e79892804a091dfccca75ae"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-02/v5/SHA256SUMS.txt": {
+          "checked": 8,
+          "sha256": "0c982e27ddedec662ce23882acc7a581978d7ee15310e3a7f09dcfe7f31b040c"
+        },
+        "wiki/docs/testing/evidence/raid1-opt-02/v6/SHA256SUMS.txt": {
+          "checked": 15,
+          "sha256": "849323afe81dbd1c2b2381f618af57320c6938fef139a1217270a197cdc7c807"
+        }
+      },
+      "inherited_by": [],
+      "outside_candidate": 60,
+      "paths": 341,
+      "tree": "fa6d2ec1a3a2524e29876a85c24be219083e9122"
+    },
+    "experimental/sched-01": {
+      "base": "c2d0cab569d378afee69eaf8322e2450eb82db93",
+      "commit": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+      "equivalent_patches": [],
+      "exclusive": 3,
+      "inherited_by": [],
+      "outside_candidate": 3,
+      "paths": 38,
+      "tree": "86b8ff796f03b6f0a59a84d344dd3f57fb6f9161"
+    },
+    "main": {
+      "base": "59cd4b44fea7483c3b9d7dd0996615b1b337d155",
+      "commit": "55dcc629b39a96f81bf3f073cee593295fa0ff97",
+      "equivalent_patches": [],
+      "exclusive": 15,
+      "inherited_by": [],
+      "outside_candidate": 15,
+      "paths": 70,
+      "tree": "c992c6727d65304b93809741311b8e14876b776f"
+    },
+    "maintenance/1.90": {
+      "base": "15850a19714bd41dd13674e608ebdb58d1ec97c7",
+      "commit": "64534cf709835bdf6abf4eee24d4d9cf96151df6",
+      "equivalent_patches": [],
+      "exclusive": 1,
+      "inherited_by": [],
+      "outside_candidate": 1,
+      "paths": 4,
+      "tree": "78f4966afb54883e11ed9fba32ea98304385c9ac"
+    }
+  },
+  "tags": {
+    "experimental/dashboard-191": {
+      "docs": [
+        "wiki/docs/testing/console-191.md",
+        "wiki/mkdocs.yml"
+      ],
+      "object": "9cfd525d2f2551113aef95b3090d9c674d22827c",
+      "target": "b6925dd835ff6f88fffbc91f6601d1e39bcaf225"
+    },
+    "experimental/opt-01-c": {
+      "docs": [
+        "wiki/docs/architecture/kernel-maintenance.md",
+        "wiki/mkdocs.yml"
+      ],
+      "object": "e9fe8f0c3e4b5347922a57800cbdee3780a7222b",
+      "target": "e98548be4e43eae0ed06e000da2d0bc001abbd37"
+    },
+    "experimental/r-ml-01": {
+      "docs": [
+        "wiki/mkdocs.yml"
+      ],
+      "object": "a93a0eea186bfb70c6d6699aa87c0f2d798e639f",
+      "target": "f0fcb82149fa9647f40286ba0a369ec52c04a9ac"
+    },
+    "experimental/r-ml-02": {
+      "docs": [
+        "wiki/mkdocs.yml"
+      ],
+      "object": "fbf074e62981377ff061e72327fc2158263ed5f3",
+      "target": "686bff6aa839bb40ba69fd3c5019d623228f1584"
+    },
+    "experimental/raid1-opt-01": {
+      "docs": [
+        "wiki/mkdocs.yml"
+      ],
+      "object": "78dbe5507e6dcb7a3363404753e72852908d9f78",
+      "target": "4492cceaf94990bcd35adf3f2402469c55fd214c"
+    },
+    "experimental/raid1-opt-02": {
+      "docs": [
+        "wiki/mkdocs.yml"
+      ],
+      "object": "e113ffe413babeb1f65bc30c34594fee2c304129",
+      "target": "9e67f654fa65811f8eeb17c13fc91a5b62fcfd20"
+    }
+  }
+}

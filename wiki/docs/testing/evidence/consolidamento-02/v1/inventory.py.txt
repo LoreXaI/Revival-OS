@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""CONSOLIDAMENTO-02. Run from the repository root in a full clone."""
+import argparse
+import hashlib
+import json
+import re
+import subprocess as sp
+from pathlib import Path
+
+HEADS = {
+    "candidate/1.91": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+    "experimental/dashboard-191": "8b29e065118d6c5cbf47646b90be5228896f5d58",
+    "experimental/kirkwood-sim": "e6eb48382773b84af0e2c61d062f452ffea8f821",
+    "experimental/opt-01-c": "88904b0a9c84b3db9324d6f8a63d82f862e3bf7b",
+    "experimental/phy01-diag": "01728f3fee48c6d4e506a11a4c54e12a95b4410a",
+    "experimental/r-ml-01": "877b5ef9f40f741ed0ed07fb0ba9ff4078f9bb2d",
+    "experimental/r-ml-02": "bfaff82c86a7f30978f093dc150697c92462238e",
+    "experimental/raid1-opt-01": "b79d1630ad4456c58223d8be8f7c869d3c143759",
+    "experimental/raid1-opt-02": "11f62d77d875f4bd9d5f309120771cd2bef9480f",
+    "experimental/sched-01": "2c5585bb816f90dec302f9b84b1b4df672c7a446",
+    "main": "55dcc629b39a96f81bf3f073cee593295fa0ff97",
+    "maintenance/1.90": "64534cf709835bdf6abf4eee24d4d9cf96151df6",
+}
+ARCHIVE = 'archive/191-02/'
+TOPICS = ('dashboard-191', 'opt-01-c', 'r-ml-01', 'r-ml-02', 'raid1-opt-01', 'raid1-opt-02')
+CANDIDATE = HEADS['candidate/1.91']
+
+
+def require(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def raw(*args):
+    return sp.check_output(['git', '--no-replace-objects', *args])
+
+
+def git(*args):
+    return raw(*args).decode().strip()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def profile(name, commit):
+    require(git('cat-file', '-t', commit) == 'commit', name)
+    other = [v for k, v in HEADS.items() if k != name]
+    base = git('merge-base', CANDIDATE, commit)
+    changed = git('diff', '--no-renames', '--name-only', base, commit).splitlines()
+    cherry = git('cherry', CANDIDATE, commit).splitlines()
+    return dict(commit=commit, tree=git('rev-parse', commit + '^{tree}'),
+                base=base, paths=len(changed),
+                outside_candidate=int(git('rev-list', '--count', commit, '--not', CANDIDATE)),
+                equivalent_patches=[line[2:] for line in cherry if line.startswith('- ')],
+                exclusive=int(git('rev-list', '--count', commit, '--not', *other)),
+                inherited_by=[k for k, v in HEADS.items() if k != name and
+                              git('merge-base', v, commit) == commit])
+
+
+def series(topic, head):
+    root = 'wiki/docs/testing/evidence/' + ('dashboard' if topic == 'dashboard-191' else topic)
+    paths = git('ls-tree', '-r', '--name-only', head, '--', root).splitlines()
+    results = {}
+    for file in paths:
+        if not file.endswith('/SHA256SUMS.txt'):
+            continue
+        sums = raw('cat-file', 'blob', head + ':' + file)
+        seen = set()
+        for row in sums.decode().splitlines():
+            sha, leaf = row.split(maxsplit=1)
+            key = file.rsplit('/', 1)[0] + '/' + leaf
+            require(key in paths and key not in seen, key)
+            require(digest(raw('cat-file', 'blob', head + ':' + key)) == sha, key)
+            seen.add(key)
+        require(seen, file)
+        results[file] = dict(sha256=digest(sums), checked=len(seen))
+    require(results, topic)
+    return results
+
+
+def absorbed():
+    evidence = {}
+    prefix = 'buildroot/board/ts419/patches/linux/'
+    for branch, experiment, path in [
+        ('raid1-opt-01', 'tools/raid1-opt-01/LDMIA.patch', prefix+'0010-raid1-check-ldmia.patch'),
+        ('raid1-opt-02', 'tools/raid1-opt-02/U.patch', prefix+'0011-raid1-check-reuse.patch'),
+        ('opt-01-c', 'tools/opt-01/c/media/MC14.patch', 'apps/rtorrent/cesa/chunk-preload.patch'),
+    ]:
+        key = HEADS['experimental/' + branch] + ':' + experiment
+        data = raw('cat-file', 'blob', key)
+        require(data == raw('cat-file', 'blob', CANDIDATE + ':' + path), key)
+        evidence[path] = dict(source=key, sha256=digest(data))
+    key = HEADS['experimental/opt-01-c'] + ':tools/opt-01/c/S1-CTR.patch'
+    path = 'buildroot/full-system/samba-s1/format.h'
+    before = git('merge-base', HEADS['experimental/opt-01-c'], CANDIDATE)
+    diff = raw('diff', '--no-color', '--no-ext-diff', '--no-textconv', '--diff-algorithm=myers',
+               '-U3', '--src-prefix=a/', '--dst-prefix=b/', before, CANDIDATE, '--', path)
+    canonical = re.sub(b'(?m)^(@@ .*? @@).*$', rb'\1', diff[diff.index(b'--- a/'):])
+    require(canonical == raw('cat-file', 'blob', key), path)
+    evidence[path] = dict(source=key, patch_sha256=digest(canonical))
+    path = 'tools/dashboard-191/sata02'
+    source = HEADS['experimental/dashboard-191'] + ':' + path
+    tree = git('rev-parse', source)
+    require(tree == git('rev-parse', CANDIDATE + ':' + path), path)
+    evidence[path] = dict(source=source, tree=tree)
+    return evidence
+
+
+def inventory():
+    require(git('rev-parse', '--is-shallow-repository') == 'false', 'full clone required')
+    rows = {name: profile(name, sha) for name, sha in HEADS.items()}
+    for topic in TOPICS:
+        name = 'experimental/' + topic
+        rows[name].update(archive=ARCHIVE+name, indexes=series(topic, HEADS[name]))
+    return dict(heads=rows, absorbed=absorbed())
+
+
+def archives():
+    tags = {}
+    for topic in TOPICS:
+        name = 'experimental/' + topic
+        ref = 'refs/tags/' + ARCHIVE + name
+        require(git('cat-file', '-t', ref) == 'tag', ref)
+        actual = git('rev-parse', ref+'^{}')
+        expected = HEADS[name]
+        require(git('merge-base', actual, expected) == expected, ref)
+        # Only a final correction of documentation links is allowed.
+        paths = git('diff', '--no-renames', '--name-only', expected, actual).splitlines()
+        allowed = {'wiki/mkdocs.yml'}
+        if topic == 'dashboard-191':
+            allowed.add('wiki/docs/testing/console-191.md')
+        if topic == 'opt-01-c':
+            allowed.add('wiki/docs/architecture/kernel-maintenance.md')
+        require(set(paths) <= allowed, ref)
+        tags[name] = dict(object=git('rev-parse', ref), target=actual, docs=paths)
+    return tags
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tags', action='store_true', help='also read the six annotated local tags')
+    parser.add_argument('--verify', type=Path, help='compare with the published JSON including tag pins if --tags')
+    args = parser.parse_args()
+    report = inventory()
+    if args.tags:
+        report['tags'] = archives()
+    if args.verify:
+        require(json.loads(args.verify.read_text()) == report, 'inventory mismatch')
+        print('PASS', len(HEADS), 'heads,', len(report.get('tags', {})), 'archive tags checked')
+    else:
+        print(json.dumps(report, indent=2, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()
