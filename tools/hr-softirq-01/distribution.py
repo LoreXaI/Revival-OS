@@ -68,7 +68,9 @@ def _phase(stamps, bounds):
         elif i < 0 or i+1 == len(starts):
             edge += 1
         else:
-            long_gap += starts[i+1] - starts[i] >= 2*TICK
+            if starts[i+1] - starts[i] >= 2*TICK:
+                long_gap += 1
+                continue
             phase.append((ns - (starts[i]+ends[i])//2) % TICK)
     # Exact phase modulo the nominal period can wrap in a delayed tick.
     radians = [x*tau/TICK for x in phase]

@@ -77,3 +77,30 @@ class Checkpoint(unittest.TestCase):
         port = tr.report(blob)['observed']['ports'][2]
         self.assertEqual(port['counts']['irq']['combination_16'], 1)
         self.assertIn(16, port['irq']['by_combination'])
+
+    def test_bad_restarts_and_vectors(self):
+        for blob in (trace(point(100, 896, tr.U32), point(110, 289, 0, 9), WAKE),
+                     trace(point(100, 896, tr.U32), point(110, 16, tr.U32-1, 9, 0)),
+                     trace(event(50, 7, 8, 3), point(100, 257),
+                           event(101, 7, 9, 3), WAKE, mask=576)):
+            with self.assertRaises(ValueError):
+                tr.report(blob)
+
+    def test_other_context_and_matched_window(self):
+        blob = trace(event(1000, 7, 8, 3), event(1500, 7, 9, 3),
+                     point(1600, 257), WAKE, event(9000001, 7, 8, 3),
+                     event(9000002, 7, 9, 3),
+                     event(9000101, 7, 10, 9000000, 0, 9000100, 0, 1, 0,
+                           8, 0, 10, 16, 1, 1), mask=576)
+        p = tr.report(blob)['checkpoints']
+        self.assertEqual(p['next_vector'][3]['other_context'], 1)
+        self.assertEqual(p['next_daemon_switch_ns']['unmatched'], 1)
+        record = dict(start_mono_ns=500, gaps_ns=[1000000]*2+[2100000]+12*[1000],
+                      mib=1, first_ns=1, elapsed_ns=4113000)
+        self.assertEqual(tr.report(blob, record)['gaps']['matched_2ms'],
+                         dict(n=1, before=1, inside=0))
+
+    def test_tick_gap(self):
+        bounds = [1, 20000001], [3, 20000003]
+        p = tr.distribution._phase([4], bounds)
+        self.assertEqual((p['long_tick_gap'], p['n']), (1, 0))

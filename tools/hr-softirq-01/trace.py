@@ -6,7 +6,7 @@ ns, with IRQ and probe overhead. A counterfactual is local to a checkpoint.
 Only the first divergence in each observed cycle has a shared preceding path.
 """
 import argparse
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 from collections import Counter
 import hashlib
 import json
@@ -63,9 +63,16 @@ def decisions(h, rows):
     points = []
     wake = again = None
     vectors = []
+    active = None
+    diverged = False
     for ns, pid, g, e, a in rows:
         if g == 7 and e == 8:
-            vectors.append((pid, ns, a[0]))
+            require(active is None and not wake, 'open vector')
+            active = (pid, ns, a[0])
+        elif g == 7 and e == 9:
+            require(active and (active[0], active[2]) == (pid, a[0]), 'vector exit')
+            vectors.append((*active, ns))
+            active = None
         if (g, e) == (7, 11):
             require(wake and wake['pid'] == pid and wake['pending'] == a[2]
                     and not any(a[3:]) and ((a[0] == 0 and a[1] == U32) or
@@ -80,16 +87,24 @@ def decisions(h, rows):
                 and 1 <= left <= 10 and index == 11-left and 0 < served < 1024
                 and pending < 1024, 'checkpoint')
         if h['mask'] & 64:
-            require(all(owner == pid and start <= t <= stamp for owner, t, _ in vectors)
-                    and [v for _, _, v in vectors] == [i for i in range(10) if served >> i & 1],
+            require(not active and all(owner == pid and start <= t <= end_ns <= stamp
+                                       for owner, t, _, end_ns in vectors)
+                    and [v for _, _, v, _ in vectors] == [i for i in range(10) if served >> i & 1],
                     'vector mismatch')
             vectors.clear()
         if again:
             require((pid, start, end, served, index) == (again['pid'], again['start_ns'],
                     again['end_jiffy'], again['pending'], again['index']+1)
-                    and again['at_ns'] <= stamp, 'restart continuity')
+                    and not (again['flags'] ^ flags) & 32
+                    and again['record_ns'] <= stamp, 'restart continuity')
         else:
-            require(index == 1 and (not points or start >= points[-1]['at_ns']), 'cycle')
+            require(index == 1 and (not points or start >= points[-1]['record_ns']), 'cycle')
+            diverged = False
+        # A cycle starts one jiffy before 'end' on this HZ100 build.
+        prior = again['jiffy'] if again else (end-1) & U32
+        require(((j-prior) & U32) < 1 << 31, 'jiffy regression')
+        if points and not again:
+            require(((prior-points[-1]['jiffy']) & U32) < 1 << 31, 'start jiffy regression')
         elapsed = stamp-start
         expired = ((j-end) & U32) < (1 << 31)
         gate = bool(pending and left > 1 and not flags & 4)
@@ -100,14 +115,45 @@ def decisions(h, rows):
                     ((left == 1) << 3) | ((not pending) << 4) |
                     ((mode == 2) << 6) | (ref << 7) | (hr << 8) | (actual << 9))
         require(flags == expected, 'reason flags')
-        d = dict(pid=pid, start_ns=start, at_ns=stamp, elapsed_ns=elapsed,
+        d = dict(pid=pid, start_ns=start, at_ns=stamp, record_ns=ns, elapsed_ns=elapsed,
+                 first_change=not diverged and ref != hr,
                  end_jiffy=end, jiffy=j, served=served, pending=pending, index=index,
                  flags=flags, ref=ref, hr=hr, actual=actual, changed=ref != hr)
         points.append(d)
+        diverged |= ref != hr
         again = d if actual else None
         wake = d if not actual and pending else None
-    require(not wake and not again and not vectors, 'open pass')
+    require(not wake and not again and not vectors and not active, 'open pass')
     return points
+
+
+def next_vectors(wake, rows, daemon):
+    """First later entry of each pending vector, regardless of context.
+
+    The vector is a coalescing bit, not an identifier of individual work.
+    Never infer a packet latency or that the wake caused that execution.
+    """
+    entries = {}
+    for ns, pid, g, e, a in rows:
+        if (g, e) == (7, 8):
+            entries.setdefault(a[0], []).append((ns, pid))
+    result = {}
+    for vector in range(10):
+        requests = [p for p in wake if p['pending'] >> vector & 1]
+        if not requests:
+            continue
+        times = entries.get(vector, [])
+        elapsed = []
+        on_daemon = 0
+        for p in requests:
+            i = bisect_left(times, (p['wake_ns'],))
+            if i < len(times):
+                t, pid = times[i]
+                elapsed.append(t-p['wake_ns'])
+                on_daemon += pid in daemon
+        result[vector] = dict(delay_ns=stats(elapsed), unmatched=len(requests)-len(elapsed),
+                              daemon_context=on_daemon, other_context=len(elapsed)-on_daemon)
+    return result
 
 
 def summarize(points, rows):
@@ -142,6 +188,7 @@ def summarize(points, rows):
                 first_hr_continues=sum(p['hr'] for p in changes.values()),
                 first_hr_stops=sum(p['ref'] for p in changes.values()),
                 reasons_exact=dict(Counter(p['flags'] for p in points)),
+                checkpoint_to_record_ns=stats(p['record_ns']-p['at_ns'] for p in points),
                 final_reasons_mask31=dict(Counter(p['flags'] & 31 for p in exits)),
                 net_rx_actions_per_cycle=dict(Counter(cycles.values())),
                 cycle_to_last_check_ns=stats(p['elapsed_ns'] for p in exits),
@@ -149,6 +196,7 @@ def summarize(points, rows):
                 first_excess_ns=stats(over),
                 first_excess_pending=sum(p['elapsed_ns'] > LIMIT and bool(p['pending']) for p in first),
                 wake_returns=dict(Counter(p['woke'] for p in wake)), daemon_cycles=len(entered),
+                next_vector=next_vectors(wake, rows, daemon),
                 next_daemon_switch_ns=wait(switches), next_daemon_cycle_ns=wait(entered))
 
 
@@ -182,11 +230,26 @@ def gaps(h, rows, points, record):
             per_gap = [points[bisect_left(checkpoints, starts[i]):
                               bisect_left(checkpoints, starts[i+1])] for i in group]
             for label, test in [('divergence', lambda p: p['changed']),
+                                ('first_divergence', lambda p: p['first_change']),
                                 ('yield_pending', lambda p: p['pending'] and not p['actual']),
                                 ('need_resched', lambda p: p['flags'] & 4),
                                 ('daemon', lambda p: p['flags'] & 32)]:
                 item[label] = sum(any(map(test, chunk)) for chunk in per_gap)
         out[key] = item
+    if h['mask'] & 512:
+        # Fixed adjacent windows relative to the onset of a long gap.
+        # Exclude startup. Overlaps across different gaps are possible.
+        pairs = []
+        for i, t in enumerate(values):
+            if t > LIMIT and starts[i]-LIMIT >= starts[0]:
+                left = bisect_right(starts, starts[i]-LIMIT)-1
+                if all(x <= LIMIT for x in values[left:i]):
+                    pairs.append(starts[i])
+        def hits(a, b):
+            return sum(any(p['first_change'] for p in
+                           points[bisect_left(checkpoints, s+a):bisect_left(checkpoints, s+b)])
+                       for s in pairs)
+        out['matched_2ms'] = dict(n=len(pairs), before=hits(-LIMIT, 0), inside=hits(0, LIMIT))
     return out
 
 
