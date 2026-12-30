@@ -1,0 +1,130 @@
+{
+  "single-tx": {
+    "pins": {
+      "useful": "769cd7bc03944fbb7bd3084beeae67ca64530c836a7cdd2ec7052d184e999c69",
+      "outer-cpu": "885933e0c8fc8c3c37a0f0b09ecb3f3a6d26cfb135ded09b3e83b32938bda170",
+      "result": "be4f8df05d5fadbfef934670f610287f845b2d4bbaaa2ec3b7f407cb86ce89bb",
+      "tx": "e8d5c6bf39e6a7cf170eb35a27e4aacd91eb1abeb5177d54976765945ea9ef48"
+    },
+    "flows": [
+      {
+        "direction": "tx",
+        "nas_cpu_ns": 51877055,
+        "sender_drain_ns": 9781880,
+        "max_lag_ns": 10469445,
+        "rx_body_MiB_s": 1.997662514879695,
+        "data_sent": 11776,
+        "data_received": 11776,
+        "reverse_segments": 1075,
+        "reverse_data": 0,
+        "retrans": 0,
+        "dsack": 0,
+        "rto": 0,
+        "bytes_retrans": 0,
+        "sender_host_probes": 0
+      }
+    ],
+    "outer_ticks": [
+      143,
+      0,
+      173,
+      762,
+      0,
+      0,
+      3,
+      0
+    ],
+    "ticks": [
+      18,
+      0,
+      44,
+      736,
+      0,
+      0,
+      1,
+      0
+    ],
+    "bracket_ns": [
+      7988374210,
+      7992662370
+    ],
+    "overlap": {}
+  },
+  "bi": {
+    "pins": {
+      "useful": "02920c3f1175cdc3696d281cf642c8e708c02a1f58811553f23c1dfd7c48d4eb",
+      "outer-cpu": "cd5ff963b5a6d1905d22b809252cfb42b8b33900332bc3015fa8bbbfca2c7a6a",
+      "result": "be4f8df05d5fadbfef934670f610287f845b2d4bbaaa2ec3b7f407cb86ce89bb",
+      "tx": "6f00c18c44ca5422b26f6271c54e4d474b51e0ad10c271185f8ba379b69b1f50",
+      "rx": "785c665c9ee0f88cc87669b3f3a6e715fb07e4c92641d83bb8cd3cd66957dc2f"
+    },
+    "flows": [
+      {
+        "direction": "tx",
+        "nas_cpu_ns": 73322610,
+        "sender_drain_ns": 9722650,
+        "max_lag_ns": 22985185,
+        "rx_body_MiB_s": 1.9995001602138787,
+        "data_sent": 11776,
+        "data_received": 11776,
+        "reverse_segments": 1153,
+        "reverse_data": 0,
+        "retrans": 0,
+        "dsack": 0,
+        "rto": 0,
+        "bytes_retrans": 0,
+        "sender_host_probes": 0
+      },
+      {
+        "direction": "rx",
+        "nas_cpu_ns": 188665020,
+        "sender_drain_ns": 1060923,
+        "max_lag_ns": 281919,
+        "rx_body_MiB_s": 2.0001789562465304,
+        "data_sent": 11782,
+        "data_received": 11782,
+        "reverse_segments": 399,
+        "reverse_data": 0,
+        "retrans": 6,
+        "dsack": 6,
+        "rto": 0,
+        "bytes_retrans": 2256,
+        "sender_host_probes": 6
+      }
+    ],
+    "outer_ticks": [
+      176,
+      0,
+      280,
+      668,
+      0,
+      0,
+      32,
+      0
+    ],
+    "ticks": [
+      27,
+      0,
+      100,
+      641,
+      0,
+      0,
+      31,
+      0
+    ],
+    "bracket_ns": [
+      7984708035,
+      7988777275
+    ],
+    "overlap": {
+      "NAS": [
+        0.9996338462870104,
+        1.0
+      ],
+      "peer": [
+        0.9996520980125001,
+        0.9998947744695009
+      ]
+    }
+  }
+}

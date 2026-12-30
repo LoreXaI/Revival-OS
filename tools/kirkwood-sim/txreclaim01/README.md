@@ -17,6 +17,7 @@ E=../../../wiki/docs/testing/evidence/tx-reclaim-01/v1
 (cd "$E" && sha256sum -c SHA256SUMS.txt)
 python3 -B observed/reduce.py --verify "$E/observed.json"
 python3 -B tlp/reduce_tlp.py --verify "$E/tlp.json"
+python3 -B bidi/reduce_bidi.py --verify "$E/bidi.json"
 python3 -B credit/credit.py | cmp - "$E/credit.json"
 python3 -B work.py "$E" | cmp - "$E/work.json"
 python3 -B model.py | cmp - "$E/model.json"
