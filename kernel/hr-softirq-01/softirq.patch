@@ -1,0 +1,97 @@
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
+@@ -9,6 +9,8 @@
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/phy01.h>
++#include "hr_decision.h"
+ #include <linux/export.h>
+ #include <linux/kernel_stat.h>
+ #include <linux/interrupt.h>
+@@ -72,13 +74,12 @@
+  * to the pending events, so lets the scheduler to balance
+  * the softirq load for us.
+  */
+-static void wakeup_softirqd(void)
++static int wakeup_softirqd(void)
+ {
+ 	/* Interrupts are disabled: no need to stop preemption */
+ 	struct task_struct *tsk = __this_cpu_read(ksoftirqd);
+ 
+-	if (tsk)
+-		wake_up_process(tsk);
++	return tsk ? wake_up_process(tsk) : -1;
+ }
+ 
+ #ifdef CONFIG_TRACE_IRQFLAGS
+@@ -536,6 +537,9 @@
+ static void handle_softirqs(bool ksirqd)
+ {
+ 	unsigned long end = jiffies + MAX_SOFTIRQ_TIME;
++	u32 ctl = READ_ONCE(hr_diag_control);
++	u64 begin = 0;
++	u32 served;
+ 	unsigned long old_flags = current->flags;
+ 	int max_restart = MAX_SOFTIRQ_RESTART;
+ 	struct softirq_action *h;
+@@ -543,6 +547,15 @@
+ 	__u32 pending;
+ 	int softirq_bit;
+ 
++	/* No owner can preempt this UP, non-RT loop. Interest in the
++	 * diagnostic clock and the decision mode are sampled once. */
++	if (unlikely(ctl & (PHY_HR | PHY_DECIDE))) {
++		if (unlikely(READ_ONCE(timekeeping_suspended)))
++			ctl = 0;
++		else
++			begin = ktime_get_ns();
++	}
++
+ 	/*
+ 	 * Mask out PF_MEMALLOC as the current task context is borrowed for the
+ 	 * softirq. A softirq handled, such as network RX, might set PF_MEMALLOC
+@@ -557,6 +570,7 @@
+ 	account_softirq_enter(current);
+ 
+ restart:
++	served = pending;
+ 	/* Reset the pending bitmask before enabling irqs */
+ 	set_softirq_pending(0);
+ 
+@@ -594,7 +608,34 @@
+ 	local_irq_disable();
+ 
+ 	pending = local_softirq_pending();
+-	if (pending) {
++	if (unlikely(ctl & (PHY_HR | PHY_DECIDE)) &&
++	    (pending || (ctl & PHY_DECIDE)) &&
++	    likely(!READ_ONCE(timekeeping_suspended))) {
++		unsigned long checkpoint = jiffies;
++		u64 now = ktime_get_ns();
++		bool valid = now >= begin && now < hr_diag_until &&
++			     READ_ONCE(hr_diag_control) == ctl;
++		u32 reasons = hr_reason(time_before(checkpoint, end),
++					now - begin, need_resched(), max_restart,
++					pending, ksirqd, ctl & PHY_HR, valid);
++
++		/* One record per pass, including the first empty boundary.
++		 * Capture checkpoint time separately from the write timestamp. */
++		PHY(10, 10, lower_32_bits(begin), upper_32_bits(begin),
++		    lower_32_bits(now), upper_32_bits(now), end, checkpoint,
++		    served, pending, max_restart, reasons,
++		    MAX_SOFTIRQ_RESTART - max_restart + 1, ctl >> 16);
++		if (reasons & HR_AGAIN) {
++			--max_restart;
++			goto restart;
++		}
++		if (pending) {
++			struct task_struct *task = __this_cpu_read(ksoftirqd);
++			int woke = wakeup_softirqd();
++
++			PHY(10, 11, task ? task->pid : 0, woke, pending);
++		}
++	} else if (pending) {
+ 		if (time_before(jiffies, end) && !need_resched() &&
+ 		    --max_restart)
+ 			goto restart;

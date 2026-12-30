@@ -1,0 +1,83 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2183,14 +2183,23 @@
+ 	return done + !!mp->oom;
+ }
+ 
+-static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp)
+-{
++static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp,
++				      bool via_irq)
++{
++	u32 cause, ext, mask, command = 0;
+ 	u32 int_cause;
+ 	u32 int_cause_ext;
+ 
+-	int_cause = rdlp(mp, INT_CAUSE) & mp->int_mask;
+-	if (int_cause == 0)
++	int_cause = rdlp(mp, INT_CAUSE);
++	mask = mp->int_mask;
++	int_cause &= mask;
++	cause = int_cause;
++	if (int_cause == 0) {
++		/* Match even IRQ_NONE to its entry. Omit empty poll probes. */
++		if (via_irq)
++			PHY(1, 7, mp->dev->ifindex, in_hardirq(), 0, mask, 0, 1, 0);
+ 		return 0;
++	}
+ 
+ 	int_cause_ext = 0;
+ 	if (int_cause & INT_EXT) {
+@@ -2200,11 +2209,12 @@
+ 
+ 	if (int_cause) {
+ 		wrlp(mp, INT_CAUSE, ~int_cause);
+-		mp->work_tx_end |= ((int_cause & INT_TX_END) >> 19) &
+-				~(rdlp(mp, TXQ_COMMAND) & 0xff);
++		command = rdlp(mp, TXQ_COMMAND) & 0xff;
++		mp->work_tx_end |= ((int_cause & INT_TX_END) >> 19) & ~command;
+ 		mp->work_rx |= (int_cause & INT_RX) >> 2;
+ 	}
+ 
++	ext = int_cause_ext;
+ 	int_cause_ext &= INT_EXT_LINK_PHY | INT_EXT_TX;
+ 	if (int_cause_ext) {
+ 		wrlp(mp, INT_CAUSE_EXT, ~int_cause_ext);
+@@ -2213,6 +2223,10 @@
+ 		mp->work_tx |= int_cause_ext & INT_EXT_TX;
+ 	}
+ 
++	/* Emit only after acknowledgements. No diagnostic MMIO reads. */
++	PHY(1, 7, mp->dev->ifindex, in_hardirq(), cause, mask, ext,
++	    via_irq, command);
++
+ 	return 1;
+ }
+ 
+@@ -2222,7 +2236,7 @@
+ 	struct mv643xx_eth_private *mp = netdev_priv(dev);
+ 
+ 	PHY(1, 9, dev->ifindex, irq);
+-	if (unlikely(!mv643xx_eth_collect_events(mp)))
++	if (unlikely(!mv643xx_eth_collect_events(mp, true)))
+ 		return IRQ_NONE;
+ 
+ 	wrlp(mp, INT_MASK, 0);
+@@ -2291,7 +2305,7 @@
+ 	int refill_left = REFILL_CREDIT;
+ 	int tx_left = TX_CREDIT;
+ 	int work_done;
+-	bool phy_trace = phy_on(9);
++	bool phy_trace = phy_on(9) && !READ_ONCE(timekeeping_suspended);
+ 	u64 phy_start = phy_trace ? ktime_get_ns() : 0;
+ 	unsigned int phy_link = 0, phy_forced = 0, phy_flags = 0;
+ 	unsigned int phy_rx = 0, phy_pending = 0, phy_if = 0;
+@@ -2345,7 +2359,7 @@
+ 					    phy_forced);
+ 				return budget;
+ 			}
+-			if (mv643xx_eth_collect_events(mp))
++			if (mv643xx_eth_collect_events(mp, false))
+ 				continue;
+ 			break;
+ 		}

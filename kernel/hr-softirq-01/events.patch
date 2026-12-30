@@ -1,0 +1,224 @@
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -7,6 +7,7 @@
+  *  Copyright (C) 1991-2002  Linus Torvalds
+  *  Copyright (C) 1998-2024  Ingo Molnar, Red Hat
+  */
++#include <linux/phy01.h>
+ #include <linux/highmem.h>
+ #include <linux/hrtimer_api.h>
+ #include <linux/ktime_api.h>
+@@ -3672,6 +3673,7 @@
+ static inline void ttwu_do_wakeup(struct task_struct *p)
+ {
+ 	WRITE_ONCE(p->__state, TASK_RUNNING);
++	PHY(7, 2, p->pid);
+ 	trace_sched_wakeup(p);
+ }
+ 
+@@ -4856,6 +4858,7 @@
+ 	post_init_entity_util_avg(p);
+ 
+ 	activate_task(rq, p, ENQUEUE_NOCLOCK | ENQUEUE_INITIAL);
++	PHY(7, 3, p->pid);
+ 	trace_sched_wakeup_new(p);
+ 	wakeup_preempt(rq, p, wake_flags);
+ #ifdef CONFIG_SMP
+@@ -6746,6 +6749,7 @@
+ 		psi_sched_switch(prev, next, !task_on_rq_queued(prev) ||
+ 					     prev->se.sched_delayed);
+ 
++		PHY(7, 1, prev->pid, next->pid, prev_state, preempt);
+ 		trace_sched_switch(preempt, prev, next, prev_state);
+ 
+ 		/* Also unlocks the rq: */
+--- a/kernel/softirq.c
++++ b/kernel/softirq.c
+@@ -576,7 +576,9 @@
+ 		kstat_incr_softirqs_this_cpu(vec_nr);
+ 
+ 		trace_softirq_entry(vec_nr);
++		PHY(7, 8, vec_nr);
+ 		h->action();
++		PHY(7, 9, vec_nr);
+ 		trace_softirq_exit(vec_nr);
+ 		if (unlikely(prev_count != preempt_count())) {
+ 			pr_err("huh, entered softirq %u %s %p with preempt_count %08x, exited with %08x?\n",
+--- a/kernel/time/tick-common.c
++++ b/kernel/time/tick-common.c
+@@ -14,6 +14,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/nmi.h>
+ #include <linux/percpu.h>
++#include <linux/phy01.h>
+ #include <linux/profile.h>
+ #include <linux/sched.h>
+ #include <linux/module.h>
+@@ -110,7 +111,10 @@
+ 	int cpu = smp_processor_id();
+ 	ktime_t next = dev->next_event;
+ 
++	/* Bracket the periodic update, not the physical timer edge. */
++	PHY(8, 1, jiffies, cpu, clockevent_state_oneshot(dev));
+ 	tick_periodic(cpu);
++	PHY(8, 2, jiffies, cpu, clockevent_state_oneshot(dev));
+ 
+ 	/*
+ 	 * The cpu might have transitioned to HIGHRES or NOHZ mode via
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -26,7 +26,9 @@
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/phy01.h>
+ #include <linux/init.h>
++#include <linux/ktime.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/in.h>
+ #include <linux/ip.h>
+@@ -587,8 +589,14 @@
+ 					   "received packet spanning multiple descriptors\n");
+ 		}
+ 
+-		if (cmd_sts & ERROR_SUMMARY)
++		if (cmd_sts & ERROR_SUMMARY) {
+ 			stats->rx_errors++;
++			PHY(2, 10, mp->dev->ifindex, rxq->index,
++			    rx_desc - rxq->rx_desc_area, rxq->rx_desc_count,
++			    rx_desc->buf_size, byte_cnt, cmd_sts,
++			    rxq->rx_ring_size, mp->work_rx_refill, mp->oom,
++			    rxq->rx_curr_desc, rxq->rx_used_desc);
++		}
+ 
+ 		dev_kfree_skb(skb);
+ 	}
+@@ -2213,6 +2221,7 @@
+ 	struct net_device *dev = (struct net_device *)dev_id;
+ 	struct mv643xx_eth_private *mp = netdev_priv(dev);
+ 
++	PHY(1, 9, dev->ifindex, irq);
+ 	if (unlikely(!mv643xx_eth_collect_events(mp)))
+ 		return IRQ_NONE;
+ 
+@@ -2222,8 +2231,9 @@
+ 	return IRQ_HANDLED;
+ }
+ 
+-static void handle_link_event(struct mv643xx_eth_private *mp)
+-{
++static int handle_link_event(struct mv643xx_eth_private *mp)
++{
++	int forced = 0;
+ 	struct net_device *dev = mp->dev;
+ 	u32 port_status;
+ 	int speed;
+@@ -2242,11 +2252,11 @@
+ 			for (i = 0; i < mp->txq_count; i++) {
+ 				struct tx_queue *txq = mp->txq + i;
+ 
+-				txq_reclaim(txq, txq->tx_ring_size, 1);
++				forced += txq_reclaim(txq, txq->tx_ring_size, 1);
+ 				txq_reset_hw_ptr(txq);
+ 			}
+ 		}
+-		return;
++		return forced;
+ 	}
+ 
+ 	switch (port_status & PORT_SPEED_MASK) {
+@@ -2271,6 +2281,7 @@
+ 
+ 	if (!netif_carrier_ok(dev))
+ 		netif_carrier_on(dev);
++	return forced;
+ }
+ 
+ static int mv643xx_eth_poll(struct napi_struct *napi, int budget)
+@@ -2280,11 +2291,22 @@
+ 	int refill_left = REFILL_CREDIT;
+ 	int tx_left = TX_CREDIT;
+ 	int work_done;
++	bool phy_trace = phy_on(9);
++	u64 phy_start = phy_trace ? ktime_get_ns() : 0;
++	unsigned int phy_link = 0, phy_forced = 0, phy_flags = 0;
++	unsigned int phy_rx = 0, phy_pending = 0, phy_if = 0;
+ 
+ 	mp = container_of(napi, struct mv643xx_eth_private, napi);
++	if (phy_trace)
++		phy_if = mp->dev->ifindex;
+ 	/* NETPOLL must not cancel the sole outstanding RX allocation retry. */
+-	if (unlikely(!budget && mp->oom))
++	if (unlikely(!budget && mp->oom)) {
++		if (phy_trace)
++			PHY(9, 1, phy_if, 0, 0, 0, 0, 0, lower_32_bits(phy_start),
++			    upper_32_bits(phy_start), 2, mp->work_rx,
++			    mp->work_rx_refill, 0);
+ 		return 0;
++	}
+ 
+ 	if (unlikely(mp->oom)) {
+ 		mp->oom = 0;
+@@ -2299,7 +2321,8 @@
+ 
+ 		if (mp->work_link) {
+ 			mp->work_link = 0;
+-			handle_link_event(mp);
++			phy_forced += handle_link_event(mp);
++			phy_link++;
+ 			work_done++;
+ 			continue;
+ 		}
+@@ -2313,8 +2336,15 @@
+ 		if (!queue_mask) {
+ 			/* Leave credit-blocked work for the next poll. */
+ 			if ((!tx_left && mp->work_tx) ||
+-			    (!refill_left && !mp->oom && mp->work_rx_refill))
++			    (!refill_left && !mp->oom && mp->work_rx_refill)) {
++				if (phy_trace)
++					PHY(9, 1, phy_if, budget, work_done, work_done - phy_link,
++					    TX_CREDIT - tx_left, REFILL_CREDIT - refill_left - !!mp->oom,
++					    lower_32_bits(phy_start), upper_32_bits(phy_start),
++					    1 | (!!mp->oom << 1), mp->work_rx, mp->work_rx_refill,
++					    phy_forced);
+ 				return budget;
++			}
+ 			if (mv643xx_eth_collect_events(mp))
+ 				continue;
+ 			break;
+@@ -2352,6 +2382,13 @@
+ 		refill_left -= mv643xx_eth_refill_turn(mp, queue, refill_left);
+ 	}
+ 
++	/* Snapshot while we still own NAPI. No extra reads per descriptor. */
++	if (phy_trace) {
++		phy_flags = !!mp->oom << 1;
++		phy_rx = mp->work_rx;
++		phy_pending = mp->work_rx_refill;
++	}
++
+ 	if (work_done < budget) {
+ 		void __iomem *base = mp->base;
+ 		u32 mask = mp->int_mask;
+@@ -2359,10 +2396,18 @@
+ 		if (mp->oom)
+ 			mod_timer(&mp->rx_oom, jiffies + (HZ / 10));
+ 		/* Do not dereference port state after releasing NAPI ownership. */
+-		if (napi_complete_done(napi, work_done))
++		if (napi_complete_done(napi, work_done)) {
+ 			writel(mask, base + INT_MASK);
+-	}
+-
++			phy_flags |= 4;
++		}
++	}
++
++	/* No port dereference here. The last unsuccessful refill cost one credit. */
++	if (phy_trace)
++		PHY(9, 1, phy_if, budget, work_done, work_done - phy_link,
++		    TX_CREDIT - tx_left, REFILL_CREDIT - refill_left - !!(phy_flags & 2),
++		    lower_32_bits(phy_start), upper_32_bits(phy_start), phy_flags,
++		    phy_rx, phy_pending, phy_forced);
+ 	return work_done;
+ }
+ 
