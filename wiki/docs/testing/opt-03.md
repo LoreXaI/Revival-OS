@@ -190,6 +190,32 @@ python3 -B tools/opt-03/native/bench.py "$d/fork.txt"
 ```
 
 
+## Quanto assorbe la macchina a riposo?
+
+I due riferimenti storici disponibili misurano il tempo CPU globale
+sul TS-419P+. Si sommano i primi otto campi della riga aggregata di
+`/proc/stat` e si sottraggono idle e iowait per calcolare i tick occupati.
+
+| Immagine | Dashboard | Durata | Tick occupati / totali | CPU | Task creati |
+|---|---|---:|---:|---:|---:|
+| [P4 derivata](p4.md) | Chiusa | circa 300 s | 2.727 / 30.000 | 9,09% | 4.444 |
+| Composizione 96 | Una scheda Panoramica visibile | 150,95 s | 1.533 / 15.093 | 10,16% | 2.376 |
+
+Cambiano immagine, durata e modalità di acquisizione. La differenza fra
+le percentuali non stima il costo della dashboard. Le finestre S7 da
+20 secondi isolano le famiglie dei processi e hanno un altro denominatore.
+Il prossimo aggiornamento richiede solo due finestre da 120 secondi sulla
+candidata ordinaria con LCD a eventi e supervisore nativo. Prima dashboard
+chiusa, poi una sola Panoramica in primo piano. Si campionano cinque bordi
+separati da attese di 30 secondi e si documentano durata reale, standby
+e I/O. I due valori mancanti nel dataset rimangono espliciti.
+
+Il [metodo](evidence/opt-03/cpu-v1/METHOD.txt) collega i
+[campioni storici](evidence/opt-03/cpu-v1/samples.json) ai
+[risultati per finestra](evidence/opt-03/cpu-v1/report.json).
+Il [manifesto](evidence/opt-03/cpu-v1/sources.json) e le
+[impronte](evidence/opt-03/cpu-v1/SHA256SUMS.txt) permettono il riscontro.
+
 ## Il vantaggio resta includendo i figli e il rientro?
 
 Su GE0 a riposo, a parità di DIAG v2, H3, HR disattivata e RX128, B ha sostituito in RAM un solo componente per volta. Le sei finestre da 20 s usano la maschera S7 e non hanno perso eventi. Per il monitor sono stati verificati UART, identità, timeout a 300 s e numero di watch. Per il supervisore sono stati verificati processo, lock e canale diagnostico. Ogni sessione si chiude con il rientro dell'originale e il ritiro del materiale di prova.
@@ -291,3 +317,20 @@ Le [istruzioni di verifica](evidence/opt-03/composition-v1/method.txt),
 il [manifesto delle prove](evidence/opt-03/composition-v1/composition.json)
 e le [impronte](evidence/opt-03/composition-v1/SHA256SUMS.txt) documentano
 le prove offline. Le immagini e le chiavi restano fuori dal repository.
+
+### Il recupero conserva il limite dei tentativi?
+
+Su ARM926 il supervisore S58 ha interagito con il launcher S55 di Observer
+sulla radice OPT-03 in sola lettura. In assenza del volume di stato il
+primo giro e il timer consumano due tentativi. Il saldo resta invariato
+durante la manutenzione. Alla ripresa viene addebitato il terzo tentativo
+e quello successivo viene respinto. Lo stop del servizio ritira intento
+e contatore. Dopo l'arresto del worker è stato verificato anche il ritorno
+alla shell. Il caso copre il recupero su errore. L'avvio riuscito di
+Observer e l'accessibilità dei servizi sulla macchina fisica richiedono
+la verifica finale sulla candidata ordinaria.
+
+Sono disponibili il [metodo](evidence/opt-03/service-v1/METHOD.txt),
+il [confronto dei consumatori](evidence/opt-03/service-v1/consumers.json),
+il [riscontro ARM926](evidence/opt-03/service-v1/report.json) e
+le [impronte](evidence/opt-03/service-v1/SHA256SUMS.txt).

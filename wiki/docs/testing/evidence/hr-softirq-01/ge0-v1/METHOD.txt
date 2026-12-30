@@ -1,0 +1,27 @@
+HR-SOFTIRQ-01, GE0, DIAG v2. Kernel 6.12.119 H3, p1 N256.
+Sorgenti e prove private sotto hr-softirq-01/b/final-bidi, un identificativo per turno.
+Il Ryzen e il NAS eseguono ciascuno il proprio endpoint 84a. Ogni direzione usa
+un socket separato. Dosi limitate a 2 MiB/s da 16 MiB per flusso e libere da
+256 MiB per flusso. I due primi tentativi liberi -01 si sono arrestati in
+ammissione per dati di salute scaduti. Nessun byte di carico in quei tentativi.
+Le rispettive cartelle conservano lo stesso digest di esito
+caaf9c77c10a8e08dc2b710a6e3063d332b42031ced35f11067ea7220ece25b5.
+I suffissi -02 identificano le due finestre effettive a domanda libera.
+
+Da radice della candidata
+G=wiki/docs/testing/evidence/hr-softirq-01/ge0-v1
+(cd "$G" && sha256sum -c SHA256SUMS.txt)
+python3 -B tools/hr-softirq-01/ge0_flows.py "$G/samples.json" | cmp - "$G/report.json"
+
+samples.json deriva dalle ricevute indicate da sources.json. Ogni ruolo conserva
+tempi relativi in ns sulla base locale del proprio host, avanzamento per MiB,
+massimo tra blocchi da 64 KiB, CPU processo in ns, tick globali user, nice,
+system, idle, iowait, irq, softirq, steal e TCP_INFO. Le colonne ns sono
+inizio, primo progresso, primo blocco completo, fine dei dati e drenaggio.
+Il corpo decorre dal primo blocco completo. La banda aggregata usa tutte
+le dosi e la finestra esterna sullo stesso host. Gli intervalli da 1 MiB
+devono stare interamente nella finestra comune per contare come concomitanti.
+Sono completamenti in spazio utente. Nessuna ricostruzione del traffico sul filo.
+I contatori globali sono sovrapposti tra ruoli e non si sommano. Le statistiche
+del socket non separano gli ACK puri dagli altri segmenti senza carico.
+La verifica indipendente delle impronte dei grezzi richiede il deposito privato.

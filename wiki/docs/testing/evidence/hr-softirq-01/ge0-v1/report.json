@@ -1,0 +1,250 @@
+[
+  {
+    "directions": {
+      "ge0": {
+        "data_in": 11776,
+        "data_out": 11776,
+        "dsack": 0,
+        "ooo": 0,
+        "receiver": {
+          "body_mib_s": 1.9977,
+          "busy_ticks": 277,
+          "drain_ms": 0.0019,
+          "hz": 100,
+          "max_gap64k_ms": 41.0553,
+          "process_ms_mib": 0.9929,
+          "softirq_ticks": 1,
+          "span_ms": 7987.5015
+        },
+        "retrans": 0,
+        "retrans_bytes": 0,
+        "return_no_payload": 1075,
+        "rto": 0,
+        "sender": {
+          "body_mib_s": 1.9977,
+          "busy_ticks": 63,
+          "drain_ms": 9.7819,
+          "hz": 100,
+          "max_gap64k_ms": 40.8059,
+          "process_ms_mib": 3.2423,
+          "softirq_ticks": 1,
+          "span_ms": 7992.6624
+        }
+      }
+    },
+    "name": "hr-softirq-01-ge0-two-flow-diag-single-tx-01"
+  },
+  {
+    "directions": {
+      "ge0": {
+        "data_in": 11776,
+        "data_out": 11776,
+        "dsack": 0,
+        "ooo": 0,
+        "receiver": {
+          "body_mib_s": 1.9995,
+          "busy_ticks": 337,
+          "drain_ms": 0.0014,
+          "hz": 100,
+          "max_gap64k_ms": 40.8722,
+          "process_ms_mib": 1.0705,
+          "softirq_ticks": 3,
+          "span_ms": 8005.2015
+        },
+        "retrans": 0,
+        "retrans_bytes": 0,
+        "return_no_payload": 1153,
+        "rto": 0,
+        "sender": {
+          "body_mib_s": 1.9994,
+          "busy_ticks": 158,
+          "drain_ms": 9.7226,
+          "hz": 100,
+          "max_gap64k_ms": 41.032,
+          "process_ms_mib": 4.5827,
+          "softirq_ticks": 31,
+          "span_ms": 7985.2371
+        }
+      },
+      "ryzen": {
+        "data_in": 11782,
+        "data_out": 11782,
+        "dsack": 6,
+        "ooo": 0,
+        "receiver": {
+          "body_mib_s": 2.0002,
+          "busy_ticks": 158,
+          "drain_ms": 0.0114,
+          "hz": 100,
+          "max_gap64k_ms": 38.5713,
+          "process_ms_mib": 11.7916,
+          "softirq_ticks": 31,
+          "span_ms": 7978.8216
+        },
+        "retrans": 6,
+        "retrans_bytes": 2256,
+        "return_no_payload": 399,
+        "rto": 0,
+        "sender": {
+          "body_mib_s": 2.0,
+          "busy_ticks": 336,
+          "drain_ms": 1.0609,
+          "hz": 100,
+          "max_gap64k_ms": 31.4697,
+          "process_ms_mib": 0.4131,
+          "softirq_ticks": 3,
+          "span_ms": 7976.5099
+        }
+      }
+    },
+    "ge0": {
+      "aggregate_mib_s": 4.0146,
+      "all_body_80pct": true,
+      "common_ns": 7968037035,
+      "complete_mib": {
+        "rx": 15,
+        "tx": 14
+      },
+      "lower_mib_s": 3.6395,
+      "min_overlap_pct": 99.9634,
+      "span_ns": 7970958035
+    },
+    "name": "hr-softirq-01-ge0-two-flow-diag-bi-01",
+    "ryzen": {
+      "aggregate_mib_s": 4.0141,
+      "all_body_80pct": true,
+      "common_ns": 7967969010,
+      "complete_mib": {
+        "rx": 14,
+        "tx": 15
+      },
+      "lower_mib_s": 3.6396,
+      "min_overlap_pct": 99.9652,
+      "span_ns": 7971815870
+    }
+  },
+  {
+    "directions": {
+      "ge0": {
+        "data_in": 185386,
+        "data_out": 185394,
+        "dsack": 0,
+        "ooo": 184,
+        "receiver": {
+          "body_mib_s": 112.1469,
+          "busy_ticks": 146,
+          "drain_ms": 0.0028,
+          "hz": 100,
+          "max_gap64k_ms": 2.8815,
+          "process_ms_mib": 0.5753,
+          "softirq_ticks": 7,
+          "span_ms": 2291.7969
+        },
+        "retrans": 8,
+        "retrans_bytes": 11584,
+        "return_no_payload": 14140,
+        "rto": 0,
+        "sender": {
+          "body_mib_s": 112.5555,
+          "busy_ticks": 125,
+          "drain_ms": 12.9951,
+          "hz": 100,
+          "max_gap64k_ms": 10.2101,
+          "process_ms_mib": 2.304,
+          "softirq_ticks": 97,
+          "span_ms": 2291.6166
+        }
+      }
+    },
+    "name": "hr-softirq-01-ge0-free-diag-single-tx-02"
+  },
+  {
+    "directions": {
+      "ge0": {
+        "data_in": 185475,
+        "data_out": 185475,
+        "dsack": 0,
+        "ooo": 0,
+        "receiver": {
+          "body_mib_s": 101.9281,
+          "busy_ticks": 268,
+          "drain_ms": 0.0022,
+          "hz": 100,
+          "max_gap64k_ms": 21.163,
+          "process_ms_mib": 0.6055,
+          "softirq_ticks": 8,
+          "span_ms": 2538.9975
+        },
+        "retrans": 0,
+        "retrans_bytes": 0,
+        "return_no_payload": 13711,
+        "rto": 0,
+        "sender": {
+          "body_mib_s": 102.4804,
+          "busy_ticks": 254,
+          "drain_ms": 21.9855,
+          "hz": 100,
+          "max_gap64k_ms": 30.7308,
+          "process_ms_mib": 2.6337,
+          "softirq_ticks": 119,
+          "span_ms": 2541.943
+        }
+      },
+      "ryzen": {
+        "data_in": 186218,
+        "data_out": 186236,
+        "dsack": 40,
+        "ooo": 93,
+        "receiver": {
+          "body_mib_s": 46.948,
+          "busy_ticks": 548,
+          "drain_ms": 0.0234,
+          "hz": 100,
+          "max_gap64k_ms": 45.4763,
+          "process_ms_mib": 13.8507,
+          "softirq_ticks": 232,
+          "span_ms": 5500.6343
+        },
+        "retrans": 58,
+        "retrans_bytes": 66344,
+        "return_no_payload": 2852,
+        "rto": 0,
+        "sender": {
+          "body_mib_s": 47.1894,
+          "busy_ticks": 495,
+          "drain_ms": 20.238,
+          "hz": 100,
+          "max_gap64k_ms": 73.8694,
+          "process_ms_mib": 0.108,
+          "softirq_ticks": 9,
+          "span_ms": 5449.7106
+        }
+      }
+    },
+    "ge0": {
+      "aggregate_mib_s": 93.8889,
+      "all_body_80pct": false,
+      "common_ns": 2497427975,
+      "complete_mib": {
+        "rx": 41,
+        "tx": 255
+      },
+      "lower_mib_s": 118.5219,
+      "min_overlap_pct": 45.8116,
+      "span_ns": 5453251870
+    },
+    "name": "hr-softirq-01-ge0-free-diag-bi-02",
+    "ryzen": {
+      "aggregate_mib_s": 94.4019,
+      "all_body_80pct": false,
+      "common_ns": 2510961622,
+      "complete_mib": {
+        "rx": 255,
+        "tx": 44
+      },
+      "lower_mib_s": 119.0779,
+      "min_overlap_pct": 46.2968,
+      "span_ns": 5423618928
+    }
+  }
+]

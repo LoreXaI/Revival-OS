@@ -107,3 +107,26 @@ storico da confermare sul 6282. S9 conserva lavoro e durata per poll.
 poll di prosecuzione e bordi incerti. I recuperi osservati in un poll
 iniziato con sola causa RX non stimano gli IRQ evitabili a completamenti TX
 disabilitati. Nessuna lettura aggiuntiva dei registri del MAC.
+
+## Come si identifica la prima DIAG v3-TX?
+
+La coppia sperimentale TX deriva dalle due compilazioni di C nel ramo
+`experimental/kirkwood-sim`, revisione `9c1265ca`, directory
+`tools/kirkwood-sim/diagv3`. Conservare il pacchetto di ingresso generato
+con la ricetta v2. Il suo manifesto ha impronta `bdd81c71…` e la sua
+intestazione U-Boot identifica ancora v2. Per il primo profilo TX produrre
+una nuova directory privata con il nome esplicito.
+
+```sh
+python3 -B kernel/hr-softirq-01/package_tx.py "$J/kit" "$OUT/v3-tx"
+python3 -B -m unittest discover -s tools/hr-softirq-01 -p test_package_tx.py
+```
+
+La trasformazione accetta il solo manifesto fissato nel codice, verifica
+entrambe le coppie e modifica il nome U-Boot e il CRC dell'intestazione.
+Il payload comincia al byte 64 e rimane identico. Il nuovo manifesto ha
+SHA-256 `377a61ca5cb926fc5e712fa9f07065fe8caa5df3d1050d1aefd8b98e2cd54271`.
+Restano invariati le note `7fdcfd28…`, RootFS1, il DTB SATA-01B, N256 e
+la coppia H3 di ripristino `ec53dde3…`. Le altre varianti sperimentali
+richiedono una valutazione separata. Questo passaggio prepara solo file
+di laboratorio e non esegue operazioni sulla macchina.

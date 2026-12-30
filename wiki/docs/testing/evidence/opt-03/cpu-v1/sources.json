@@ -1,0 +1,63 @@
+{
+  "attachments": {
+    "METHOD.txt": "37b93b8d532280e6afa97d0f7b3f8be39e23cbbd82ccc8499841a04e449abfef",
+    "report.json": "236868bc6a342d991b8ef2ddad8a01f455074da3545975a9cb73594ed8a022dd",
+    "samples.json": "daf2e212bf2e6507b5d7008f80b27c6036fc793d6defe543d25729674b021808"
+  },
+  "hardware": "TS-419P+",
+  "limits": "Due versioni, durate e protocolli distinti. Nessun confronto causale. Il replay verifica la riduzione, i controlli esterni richiedono i grezzi privati.",
+  "reducer_sha256": {
+    "idle_cpu.py": "808969c41f07c5c342e333bcf28b429e9d819a48f54757f86d30a293a15c8912",
+    "test_idle_cpu.py": "7fd6bc57877911e9cbe288d6f4f1789976cb99dac344c757740579bdeb62e2a6"
+  },
+  "reproduce": [
+    "python3 -B tools/hr-softirq-01/idle_cpu.py wiki/docs/testing/evidence/opt-03/cpu-v1/samples.json",
+    "python3 -B tools/hr-softirq-01/test_idle_cpu.py"
+  ],
+  "sources": {
+    "c96_open": {
+      "archive_sha256": {
+        "measure.py": "c163a58c786ca004d9575880b5a690af139c5ef7b0748ebc5ce0ed7ed813fbd9",
+        "samples.txt": "92861fccfe8cd423e41c5c7379fa6e2d5af66dc475d6cff3b3f9cd31551ac024",
+        "summary.json": "da71803a2c6dd9835604d5a1a83fc9dd605819318230841bd96be92b93c08211"
+      },
+      "campaign": "ETH-06/deploy-96/idle-dashboard-96",
+      "candidate": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+      "p1_sha256": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d",
+      "projection": "samples.txt sei righe sample in centesimi di secondo, primi otto campi cpu, processes. Stato verificato su summary.json.",
+      "public_path": "wiki/docs/testing/evidence/p4/installazione-96-v1",
+      "public_sha256": {
+        "avvio.json": "91f6eee434b35bf294e24824a62dcaf41993127ba9cfd2325ecdc52481e2c2fc",
+        "manifest.json": "197aa6f22fb55478a7cf53d822d4641ecc5b77643d9292bc396f9dfaa8593b81"
+      }
+    },
+    "ordinary": {
+      "composition_sha256": "879fba6fe7b1d7803481a9dc9cbbae518e55b1c14a4c2a06c3d9bf986c31514c",
+      "intended_image_only": "wiki/docs/testing/evidence/opt-03/composition-v1/composition.json",
+      "nominal_seconds_each": 120,
+      "state": "not_acquired",
+      "windows": 2
+    },
+    "p4_derived_closed": {
+      "archive_sha256": {
+        "evidence.json": "074d59763a9ecc9fba6ca232929d9fc6cc5b1d256a0ca14d3025bc249f9df44f",
+        "manifest.json": "f25adb9ad500ed37a4deaf65f5f428cf894812a6ebdd1f79c88c6894b3946fc0",
+        "stdout": "46d328a726ebf5f0a5a0456c842157be499c31fdf6aa9010fd8875ec8ce49211"
+      },
+      "campaign": "sys01-77s-p4-derived-idle-300-01",
+      "candidate": "78791991da8c0b6e49b264ad10851ad7465b1928",
+      "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+      "projection": "evidence.json before_point e after_point, lo / 10000000, ticks e forks. Limiti da measurement.lo_ns e hi_ns.",
+      "public_commit": "20fdd2491ee2b2462e2cf9f32ebc6d38d4546374",
+      "public_path": "wiki/docs/testing/evidence/eth06/p4-derived-v1",
+      "public_sha256": {
+        "comparison.json": "c2596c1170e5847e6ab042608b8f174212b581bb9a08b8054f315f4d2fbd9cbe",
+        "observation.json": "762aa0360c615707f3f0802036521a6ac34dacd1536747b7999a42c0dff0147b"
+      },
+      "runner_sha256": "cd0d534b5bb315d34ec57edce4aebdd6731bc1a5a26cf27a44dacb0c01bcb92a"
+    }
+  },
+  "topic": "opt-03",
+  "units": "USER_HZ 100, uptime_cs, duration_bounds_ns, processes, %",
+  "version": "cpu-v1"
+}

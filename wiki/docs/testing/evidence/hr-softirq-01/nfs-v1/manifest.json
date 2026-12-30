@@ -1,0 +1,39 @@
+{
+  "attachments": {
+    "METHOD.txt": "3f96620d91facd2ab5a499ef1b9bc30c25fa48898464582476a1e03f764bb545",
+    "report.json": "904eb6be25d7688e86913a77fa0e49f8538635ca69737ab58457f61a76acc61f",
+    "samples.json": "e59407381c909d0870a86dccc84657ff2d3d997a3a51f2ef72cb46a5c14d5791"
+  },
+  "campaign": "HR-SOFTIRQ-01",
+  "conditions": "TS-419P+ 1.91 DIAG NFSv3 TCP, N256 su tmpfs, una lettura e una riscrittura dello stesso file di 64 MiB + 37 byte.",
+  "limits": "Nessuna prova di persistenza. Gli oracoli e i bordi completi restano verificabili solo negli archivi privati.",
+  "reproduce": "python3 -B tools/hr-softirq-01/nfs_service.py wiki/docs/testing/evidence/hr-softirq-01/nfs-v1/samples.json",
+  "result": "01 diagnostico, 02 qualificato, servizio ripristinato in entrambi.",
+  "sources": {
+    "base_commit": "32ac9874ee041d58bc73e54ec7714f5bf17f6b01",
+    "private_archives": {
+      "01": {
+        "client_sha256": "2e60ede5efd7367ebf014ee92efc04d7f5c87a0e1655482cd13cedc2f738cd39",
+        "closure_sha256": "fc20d0f06940ee6188338fa8a0269a9373d9efc82afac75f29fed1137cb655d1",
+        "count": 33,
+        "tree_sha256": "51e7d6861223116d775c0ec5cf0be2b479b412443edb29f2828e3031b0445f66",
+        "verdict_sha256": "bd869968dbcca252e3f013fec9e13788a561e658cd17517a2e520976ea6315ab"
+      },
+      "02": {
+        "client_sha256": "88ec41de94c39217336b544ee2e0f0b10ebab99c82ff4f1157e6355b6582e562",
+        "closure_sha256": "bacd1a8276f016454b289ab54ee9868bd46170b9b74dc6feb546acd86973df60",
+        "count": 40,
+        "tree_sha256": "078fa500f9ba9f07ea699a51285e647e674881fd278b7f2b87b9dc1d43c184a3",
+        "verdict_sha256": "f12bd91bfc9962064a094fc8ec62da9e32d53990b6a72253e25d17a59a201105"
+      }
+    },
+    "reducers_sha256": {
+      "tools/hr-softirq-01/nfs_service.py": "4b3a859fbf84cb881ae83b898d9ebbd64eea9369c09fde42888126f2289e1dca",
+      "tools/hr-softirq-01/test_nfs_service.py": "fb255004ef0afe0b441d5f8aec8fb7b534681af87751fc02a7c5ec78523ffc22"
+    },
+    "tree_sha256_method": "SHA-256 delle righe esadecimale SHA-256, due spazi, percorso relativo e LF per tutti i file privati del turno in ordine Path, a estrazione effettuata."
+  },
+  "topic": "hr-softirq-01",
+  "units": "Byte, MiB/s, nanosecondi sul client, millisecondi cumulativi RPC, operazioni, segmenti TCP.",
+  "version": "nfs-v1"
+}

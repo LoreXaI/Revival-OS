@@ -1,0 +1,73 @@
+OPT-03 · CPU globale a riposo sul TS-419P+
+
+Due riferimenti fisici indipendenti. Le finestre sulla candidata ordinaria
+con LCD-EVENT e supervisore nativo restano da acquisire. I due valori null
+in ordinary indicano misure assenti. Nessuna replica della versione precedente.
+
+P4 derivata, dashboard chiusa
+
+SYS-01, kernel H3 su GE0, LCD ripristinato, GE1 scollegata, RAID1 in standby
+naturale, solo automount sul PC. Su 300 s nominali si osservano 2.727 tick
+occupati su 30.000 (9,09%) e 4.444 creazioni di task. Nessun incremento di I/O
+a blocchi, risvegli, tentativi SMART o richieste NFS. Due punti, senza campioni
+interni. I valori uptime_cs sono i limiti inferiori delle due letture del clock.
+Per la durata usare l'intervallo originario da 299,99 a 300,02 s. Nessuna
+esclusione di transitori senza I/O fra i due bordi.
+
+Candidata 96, dashboard aperta
+
+Una sola scheda Panoramica visibile secondo l'operatore, cadenza attesa 15 s,
+nessun trasferimento segnalato. Sei osservazioni in una sessione SSH con
+cinque attese da 30 s. Risultano 1.533 tick occupati su 15.093 (10,157026%)
+e 2.376 creazioni in 150,95 s. Entrambi i membri risultano in standby nei
+sei campioni e i contatori di I/O a blocchi non avanzano. La verifica delle
+connessioni TCP ai due estremi includeva HTTPS. Non certifica la visibilità
+della scheda né il numero di richieste effettuate.
+
+Le due immagini, le durate, le fasi dei servizi periodici e le modalità di
+osservazione differiscono. Nessuna sottrazione fra i riferimenti misura il
+costo della dashboard. Le finestre S7 da 20 s su firmware diagnostico restano
+separate. I loro tempi per famiglia non rappresentano la CPU globale.
+
+Riduzione
+
+Dal primo rigo cpu di /proc/stat si conservano gli otto contatori cumulativi
+in ordine user, nice, system, idle, iowait, irq, softirq, steal. USER_HZ vale
+100. I campi guest sono esclusi per evitare doppio conteggio. Per ciascun
+intervallo si sottraggono i contatori ai bordi e si sommano gli otto delta.
+La quota occupata è 100 × (totale − idle − iowait) / totale. Iowait è
+riportato separatamente. La percentuale complessiva usa i conteggi cumulati,
+senza mediare le percentuali dei singoli periodi. Il delta di processes conta
+le creazioni di task. uptime_cs è in centesimi di secondo. La raccolta stessa
+e i servizi ordinari concorrono ai totali. Le serie non attribuiscono costi
+a un servizio o processo specifico.
+
+Schema predisposto per la versione successiva
+
+Un solo avvio del firmware ordinario migliorato. Prima ordinary.closed a
+dashboard chiusa, poi ordinary.open con una scheda Panoramica in primo piano.
+Per ciascuna finestra conservare cinque edges con uptime_cs, cpu (otto interi)
+e processes, quattro intervalli da 30 s, view uguale a closed oppure overview.
+Riportare operator_confirmed, standby, block_io_zero e guards_ok come booleani
+dopo verifica indipendente. Il replay richiede tutti veri. L'identità, le
+protezioni, la quiete e la congruenza dell'immagine richiedono le ricevute
+private. La presenza o assenza della sola connessione HTTPS non basta.
+
+Il controllo di formato richiede contatori monotoni e totale coerente con
+il clock di un core entro 100 tick. Per il profilo periodico accetta da
+29,90 a meno di 38 s per intervallo e da −0,10 a meno di +8 s sul totale
+nominale come margine di raccolta. I controlli aggiuntivi per intervallo
+non facevano parte della qualifica storica. Conservare separatamente i dati
+di finestre escluse. Registrare eventuali nuove misure con una nuova versione
+del deposito. I casi a 120 s nel test sono soltanto esempi sintetici.
+
+Replay dalla radice, senza banco
+
+    d=wiki/docs/testing/evidence/opt-03/cpu-v1
+    (cd "$d" && sha256sum -c SHA256SUMS.txt)
+    python3 -B tools/hr-softirq-01/idle_cpu.py "$d/samples.json" | cmp - "$d/report.json"
+    python3 -B tools/hr-softirq-01/test_idle_cpu.py
+
+sources.json identifica gli originali e la proiezione. Il replay pubblico
+non richiede i log privati. Il riscontro indipendente delle condizioni di
+acquisizione e della proiezione iniziale richiede il deposito riservato.

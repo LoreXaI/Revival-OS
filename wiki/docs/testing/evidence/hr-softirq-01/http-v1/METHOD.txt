@@ -1,0 +1,22 @@
+HR-SOFTIRQ-01, DIAG v2. Un GET HTTP in chiaro su Lighttpd isolato,
+contenuto sintetico in RAM su GE0. Il timer del client parte sul socket già
+connesso, include richiesta, risposta e calcolo SHA-256 nel ciclo. I tempi
+dei 64 blocchi decorrono dallo stesso inizio e precedono l'aggiornamento
+del digest del rispettivo blocco. Il payload è di 4 MiB esatti.
+Lo script prevede una sola risposta di lunghezza fissa con stato 200,
+nessuna compressione. Chiusura e rientro si verificano separatamente.
+Per replicare il calcolo nella directory di questo estratto
+
+sha256sum -c SHA256SUMS.txt
+python3 - <<'PY'
+import json
+d=json.load(open("window.json"))
+s=d["deliveries_64KiB_ns"]
+assert len(s)*65536==d["bytes"]==4194304 and d["complete"] and d["retired"]
+assert d["independent_post"] and not d["errors"]
+assert all(x<y for x,y in zip([0]+s,s+[d["elapsed_ns"]]))
+assert round(4e9/d["elapsed_ns"],6)==d["MiB_s"]
+PY
+
+Le ricevute originali sono in hr-softirq-01/b/final-services. La riproduzione
+del solo calcolo non convalida nuovamente contenuto o ritiro del servizio.

@@ -1,0 +1,63 @@
+{
+  "bin/busybox": {
+    "mode": "04755",
+    "sha256": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897"
+  },
+  "etc/init.d/S29revival-lcd": {
+    "mode": "0755",
+    "sha256": "f089a2bf9aaf2c02356abbb6e87010c2babc7deb5e3d6093edd2ff6e9bf3f113"
+  },
+  "etc/init.d/S53revival-rtorrent": {
+    "link": "/usr/sbin/revival-rtorrent"
+  },
+  "etc/init.d/S55revival-observer": {
+    "mode": "0755",
+    "sha256": "da75f71518f0c398ad467bf6ec573492090137cc804bd7fd1f92058d9d532ef7"
+  },
+  "etc/init.d/S58revival-supervise": {
+    "mode": "0755",
+    "sha256": "290187591f594c5e717211ca069ef89bf4bf7d22ac4ccbe0b3ee503aa25c508a"
+  },
+  "etc/init.d/S99revival-lcd-ready": {
+    "mode": "0755",
+    "sha256": "c5838e508645eebec3b910705c9a590e3d87249419342ffefb256d60655dd465"
+  },
+  "usr/lib/revival/service-recovery.sh": {
+    "mode": "0644",
+    "sha256": "39efbaa45cd515b0faa843a67476596dada946509a2945986e64d1f5bf3c552c"
+  },
+  "usr/lib/revival/storage-protection.sh": {
+    "mode": "0644",
+    "sha256": "acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91"
+  },
+  "usr/sbin/revival-discovery": {
+    "mode": "0755",
+    "sha256": "0e349fddbaea50fd3119bf7439551fc7ed11d5e686db152fe8fac91779399133"
+  },
+  "usr/sbin/revival-nfs-read-only": {
+    "mode": "0755",
+    "sha256": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526"
+  },
+  "usr/sbin/revival-nfs-read-write": {
+    "link": "revival-nfs-read-only"
+  },
+  "usr/sbin/revival-rtorrent": {
+    "mode": "0755",
+    "sha256": "5e34650a641dcd55c12c55effddf9d9d5b8b3f2864a8c592eaf56f88e68e80fa"
+  },
+  "usr/sbin/revival-smb-read-only": {
+    "mode": "0755",
+    "sha256": "89b0fd128b0a2cbf700affd051338cfddb42c1b8876996e7ace31bdd66494fe3"
+  },
+  "usr/sbin/revival-smb-read-write": {
+    "link": "revival-smb-read-only"
+  },
+  "usr/sbin/revival-state": {
+    "mode": "0755",
+    "sha256": "32f9f7ab30cd39b1dc9253fd9b2ae63245346fc066a6342466877d679927c57c"
+  },
+  "usr/sbin/revival-watchdog-policy": {
+    "mode": "0755",
+    "sha256": "a337a86d8118c424b7ec009fbc41d99dbaeed250b3a881b76d1bd2907a9bf5fa"
+  }
+}

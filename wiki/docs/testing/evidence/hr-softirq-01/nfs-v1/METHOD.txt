@@ -1,0 +1,50 @@
+HR-SOFTIRQ-01 · NFSv3 TCP · TS-419P+ · 1.91 DIAG · 30 dicembre 2026
+
+Il turno 02 ha completato la lettura a 110,683435 MiB/s e la riscrittura
+con fsync a 66,392954 MiB/s. La prova usa un solo file sintetico in tmpfs,
+un mount con rsize e wsize di 256 KiB e 67.108.901 byte per direzione.
+Non dimostra persistenza su disco né un beneficio rispetto ad altri kernel.
+
+Nel turno 01 i quattro stadi del client sono terminati con codice zero.
+Il controllore esigeva stderr vuoto e ha respinto un singolo LF. Mancano
+il digest finale del server dopo lo smontaggio e il secondo bordo esterno.
+I dati client sono diagnostici. Il turno 02 ammette quel solo LF aggiuntivo
+a parità di esito regolare. In entrambi i turni il custode ha ripristinato
+il servizio ordinario e ritirato l'ambiente temporaneo.
+
+L'estrazione privata ricontrolla il digest SHA-256 prima del carico, i due
+digest client, la stessa identità del file, la dimensione, la geometria
+e il rilascio del mount. Il contenuto iniziale ripete 256 volte un blocco
+SHAKE256 da 256 KiB seguito dai suoi primi 37 byte. Ciò limita la prova
+contro scambi di blocchi identici. La riscrittura usa un unico flusso
+SHAKE256 distinto dell'intera dose. La rilettura di verifica non ha generato
+RPC dati ulteriori e può usare la cache del client. Solo 02 ha conferma
+indipendente sul server dopo lo smontaggio. Il replay pubblico usa gli
+esiti di questi controlli. I byte originali e i valori privati necessari
+a rigenerarli restano esclusi.
+
+delivery_ns contiene 65 tempi cumulativi relativi all'inizio locale.
+Dalle differenze si ricavano 64 durate di 1 MiB, inclusa la prima, con
+percentili per rango superiore. La coda di 37 byte è separata. Il tempo
+READ include la coda. Il tempo WRITE va dal primo avvio alla fine di fsync,
+incluso il breve intervallo prima della chiamata. La CPU del processo client
+copre il ciclo di trasferimento, esclusi fsync e la rilettura. Il tempo di
+consegna della scrittura al kernel da solo non descrive il servizio.
+
+I delta mountstats riguardano il trasferimento. Per ogni turno ci sono
+257 READ, 257 WRITE e un COMMIT. I tempi queue, response ed execute sono
+somme RPC in millisecondi interi che possono sovrapporsi. Zero millisecondi
+per il COMMIT è il valore esposto, senza risoluzione più fine. Il tempo
+di fsync include il completamento della scrittura. Non va identificato
+con la sola durata di COMMIT.
+
+I bordi esterni 02 racchiudono anche le operazioni accessorie. Il delta
+nfsd comprende una lettura aggiuntiva di 65 byte del marcatore. La variazione
+di RetransSegs TCP del NAS è globale. Nessuna attribuzione per socket o
+per verso della CPU complessiva. I due turni restano separati.
+
+Riproduzione dalla radice con la sola libreria standard di Python 3.
+D=wiki/docs/testing/evidence/hr-softirq-01/nfs-v1
+python3 -B tools/hr-softirq-01/nfs_service.py "$D/samples.json" | cmp - "$D/report.json"
+python3 -B tools/hr-softirq-01/test_nfs_service.py
+(cd "$D" && sha256sum -c SHA256SUMS.txt)

@@ -1,0 +1,30 @@
+OPT-03, verifica dei consumatori, candidata 9a8e73e1.
+Partizione USB p1 in sola lettura. Il confronto con N256 copre contenuti,
+modi e destinazioni dei collegamenti in consumers.json.
+Il guest ARM926 usa una radice temporanea, senza rete, stato o volume dati.
+report.json riporta in secondi il tempo complessivo del test e le impronte di
+kernel, DTB, console, p1, file, prova e adattatore. Il caso deriva da
+buildroot/full-system/test-native-supervision-guest.sh. La richiesta Observer
+nasce in RAM sotto lock. Il primo ciclo e il timer addebitano due tentativi.
+La manutenzione sospende gli addebiti, la ripresa porta il saldo a tre,
+il controllo successivo verifica il limite. S55 ritira l'intento e il saldo.
+Segue arresto ordinato del worker e controllo della shell senza il binario C.
+
+Dalla directory dell'estratto pubblico
+sha256sum -c SHA256SUMS.txt
+python3 - <<'PY'
+import json
+r=json.load(open('report.json'))
+c=json.load(open('consumers.json'))
+assert r['native'] and r['shell'] and len(r['files'])==15
+assert r['observed']==['CLAIM1_OK','CLAIM2_TIMER_OK','MAINTENANCE_BUDGET_OK',
+ 'EXHAUSTION_OK','DISARM_OK','PASS_NATIVE','PASS_SHELL','DONE=0']
+for k in r['files'].keys() & c.keys():
+    if 'sha256' in c[k]:
+        assert c[k]['sha256']==r['files'][k]
+PY
+
+Per rigenerare la prova occorrono le immagini e il deposito privato
+opt-03/a/composition/service-compat. Usare consumers.py, run.py --prepare
+e run.py --run in un nuovo spazio di lavoro seguendo METHOD.md. Non si
+devono indurre guasti equivalenti su un servizio in uso.

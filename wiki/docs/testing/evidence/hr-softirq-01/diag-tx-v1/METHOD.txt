@@ -1,0 +1,30 @@
+Candidata 1.91, prima diagnostica TX. Verifica offline di A.
+Il pacchetto bdd81c71 deriva dalle build target e replica di C e dalla
+ricetta di kernel/hr-softirq-01 al commit 32ac9874. In ingresso la coppia
+riprodotta da A è identica a quella di C. Il manifesto definitivo 377a61ca
+si ottiene con package_tx.py come descritto nel README della stessa directory.
+L'estratto riporta le impronte del kernel, degli ingressi, dei moduli e delle
+coppie, le differenze di intestazione e gli scarti dei controlli negativi.
+I due controlli di prefisso usano 7 blocchi da 262144 byte. Il manifesto del
+packager descrive il riempimento FF. Il writer QTS usa 00. Il modello in RAM
+su un dump storico riproduce i due readback v2, verifica il margine di
+decompressione e confronta le sole regioni ammesse in andata e al ritorno.
+Il confronto dell'intera NOR deve essere ricalcolato sulle letture della
+sessione effettiva. Nessun dump, firmware o identificativo privato allegato.
+
+Dal repository con le due directory private già prodotte
+python3 -B -m unittest discover -s tools/hr-softirq-01 -p test_package_tx.py
+python3 - "$J/kit" "$OUT/v3-tx" <<'PY'
+import json,sys,hashlib,pathlib
+a,b=map(pathlib.Path,sys.argv[1:])
+d=json.load(open('wiki/docs/testing/evidence/hr-softirq-01/diag-tx-v1/identity.json'))
+h=lambda v:hashlib.sha256(v).hexdigest()
+x,y=[(root/'forward/revival-direct.uImage').read_bytes() for root in (a,b)]
+assert h((a/'diag.json').read_bytes())==d['input_manifest_sha256']
+assert h((b/'diag.json').read_bytes())==d['manifest_sha256']
+assert x[64:]==y[64:] and h(y[64:])==d['unchanged_body_sha256']
+assert [i for i,(l,r) in enumerate(zip(x,y,strict=True)) if l!=r]==d['changed_offsets']
+assert all(i in range(4,8) or i in range(32,64) for i in d['changed_offsets'])
+assert h(y.ljust(7*262144,b'\0'))==d['headers']['v3-tx']['prefix_zero']
+assert h(y.ljust(7*262144,b'\xff'))==d['forward_prefix']
+PY

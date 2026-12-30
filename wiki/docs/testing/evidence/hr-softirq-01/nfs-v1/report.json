@@ -1,0 +1,193 @@
+{
+  "01": {
+    "qualified": false,
+    "read": {
+      "before_fsync_ns": null,
+      "delivery_ns": 588265371,
+      "fsync_ns": null,
+      "full_1MiB_ns": {
+        "max": 15909868,
+        "mean": 9191561.109375,
+        "min": 8761633,
+        "p50": 8972704,
+        "p95": 11287126,
+        "p99": 15909868
+      },
+      "mountstats": {
+        "commit": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "errors": 0,
+          "execute_ms": 0,
+          "extra_transmissions": 0,
+          "major_timeouts": 0,
+          "operations": 0,
+          "queue_ms": 0,
+          "response_ms": 0,
+          "transmissions": 0
+        },
+        "data": {
+          "bytes_received": 67141800,
+          "bytes_sent": 31868,
+          "errors": 0,
+          "execute_ms": 1150,
+          "extra_transmissions": 0,
+          "major_timeouts": 0,
+          "operations": 257,
+          "queue_ms": 1,
+          "response_ms": 1146,
+          "transmissions": 257
+        }
+      },
+      "process_cpu_ns": 28820580,
+      "tail_37B_ns": 5460,
+      "wall_MiB_s": 108.794497,
+      "wall_ns": 588265371
+    },
+    "server_after_verified": false,
+    "server_window": null,
+    "service_restored": true,
+    "write": {
+      "before_fsync_ns": 3820,
+      "delivery_ns": 5411777,
+      "fsync_ns": 841599149,
+      "full_1MiB_ns": {
+        "max": 169131,
+        "mean": 84511.515625,
+        "min": 74050,
+        "p50": 81891,
+        "p95": 92231,
+        "p99": 169131
+      },
+      "mountstats": {
+        "commit": {
+          "bytes_received": 128,
+          "bytes_sent": 124,
+          "errors": 0,
+          "execute_ms": 0,
+          "extra_transmissions": 0,
+          "major_timeouts": 0,
+          "operations": 1,
+          "queue_ms": 0,
+          "response_ms": 0,
+          "transmissions": 1
+        },
+        "data": {
+          "bytes_received": 34952,
+          "bytes_sent": 67142828,
+          "errors": 0,
+          "execute_ms": 110820,
+          "extra_transmissions": 0,
+          "major_timeouts": 0,
+          "operations": 257,
+          "queue_ms": 102291,
+          "response_ms": 8527,
+          "transmissions": 257
+        }
+      },
+      "process_cpu_ns": 5414960,
+      "tail_37B_ns": 3040,
+      "wall_MiB_s": 75.559529,
+      "wall_ns": 847014746
+    }
+  },
+  "02": {
+    "qualified": true,
+    "read": {
+      "before_fsync_ns": null,
+      "delivery_ns": 578225958,
+      "fsync_ns": null,
+      "full_1MiB_ns": {
+        "max": 13100871,
+        "mean": 9034719.8125,
+        "min": 7532842,
+        "p50": 8975192,
+        "p95": 9003112,
+        "p99": 13100871
+      },
+      "mountstats": {
+        "commit": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "errors": 0,
+          "execute_ms": 0,
+          "extra_transmissions": 0,
+          "major_timeouts": 0,
+          "operations": 0,
+          "queue_ms": 0,
+          "response_ms": 0,
+          "transmissions": 0
+        },
+        "data": {
+          "bytes_received": 67141800,
+          "bytes_sent": 31868,
+          "errors": 0,
+          "execute_ms": 1132,
+          "extra_transmissions": 0,
+          "major_timeouts": 0,
+          "operations": 257,
+          "queue_ms": 1,
+          "response_ms": 1127,
+          "transmissions": 257
+        }
+      },
+      "process_cpu_ns": 29692490,
+      "tail_37B_ns": 3890,
+      "wall_MiB_s": 110.683435,
+      "wall_ns": 578225958
+    },
+    "server_after_verified": true,
+    "server_window": {
+      "COMMIT": 1,
+      "READ": 258,
+      "WRITE": 257,
+      "read_B": 67108966,
+      "tcp_retrans_segments": 0,
+      "write_B": 67108901
+    },
+    "service_restored": true,
+    "write": {
+      "before_fsync_ns": 3831,
+      "delivery_ns": 5487578,
+      "fsync_ns": 958466839,
+      "full_1MiB_ns": {
+        "max": 181722,
+        "mean": 85696.53125,
+        "min": 77781,
+        "p50": 84210,
+        "p95": 89191,
+        "p99": 181722
+      },
+      "mountstats": {
+        "commit": {
+          "bytes_received": 128,
+          "bytes_sent": 124,
+          "errors": 0,
+          "execute_ms": 0,
+          "extra_transmissions": 0,
+          "major_timeouts": 0,
+          "operations": 1,
+          "queue_ms": 0,
+          "response_ms": 0,
+          "transmissions": 1
+        },
+        "data": {
+          "bytes_received": 34952,
+          "bytes_sent": 67142828,
+          "errors": 0,
+          "execute_ms": 118638,
+          "extra_transmissions": 0,
+          "major_timeouts": 0,
+          "operations": 257,
+          "queue_ms": 109986,
+          "response_ms": 8651,
+          "transmissions": 257
+        }
+      },
+      "process_cpu_ns": 5491050,
+      "tail_37B_ns": 3000,
+      "wall_MiB_s": 66.392954,
+      "wall_ns": 963958248
+    }
+  }
+}

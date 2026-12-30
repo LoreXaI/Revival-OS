@@ -378,6 +378,123 @@ senza un altro invio, raffiche sotto soglia, frammenti, TSO, wrap,
 stop/wake e drenaggio alla chiusura. Tenere interruzioni e politica TX
 invariate nella campagna attuale. Nessuna attesa attiva aggiunta.
 
+## Quanto lavoro concorrente si osserva su GE0?
+
+Sul TS-419P+ con DIAG v2, H3 RX128/TX512, modalità REF e sonde spente,
+il Ryzen riceve **112,15 MiB/s** dal NAS nel singolo trasferimento libero.
+Il mittente sul NAS impiega 2,304 ms di CPU di processo per MiB. Il dato
+esclude il lavoro del kernel eseguito fuori dal processo.
+
+Le velocità si riferiscono al ricevitore dopo il primo blocco di 64 KiB.
+Il vincolo di 2 MiB/s vale per ciascun flusso. Ogni direzione usa una
+connessione distinta e verifica tutti i byte.
+
+| Carico | Mittente | MiB | MiB/s | Segmenti dati TX / RX | Ritrasmissioni / DSACK | Fuori ordine RX |
+|---|---|---:|---:|---:|---:|---:|
+| Limitato | NAS | 16 | 2,00 | 11.776 / 11.776 | 0 / 0 | 0 |
+| Limitato, due flussi | NAS | 16 | 2,00 | 11.776 / 11.776 | 0 / 0 | 0 |
+| Limitato, due flussi | Ryzen | 16 | 2,00 | 11.782 / 11.782 | 6 / 6 | 0 |
+| Libero | NAS | 256 | 112,15 | 185.394 / 185.386 | 8 / 0 | 184 |
+| Libero, due flussi | NAS | 256 | 101,93 | 185.475 / 185.475 | 0 / 0 | 0 |
+| Libero, due flussi | Ryzen | 256 | 46,95 | 186.236 / 186.218 | 58 / 40 | 93 |
+
+A velocità limitata la sovrapposizione supera il 99,96% su entrambi gli
+host. A domanda libera il tratto comune sul NAS dura 2.497,43 ms, il
+45,81% del tratto dati più lungo. Al suo interno ricadono 255 intervalli
+completi da 1 MiB in trasmissione e 41 in ricezione. Il trasferimento dei
+512 MiB complessivi richiede 5.453,25 ms, pari a 93,89 MiB/s sull'intero
+intervallo. La sovrapposizione resta sotto l'80% previsto per caratterizzare
+la capacità bidirezionale sostenuta. I due flussi hanno durate diverse.
+
+Nell'invio singolo libero si contano 14.140 segmenti di ritorno senza dati.
+Per TX-RECLAIM-01 restano aperti la quota di ACK puri, la sequenza delle
+cause IRQ e il costo isolato della loro ricezione. I contatori TCP sono
+quelli dei socket. Nelle due direzioni libere simultanee le 58
+ritrasmissioni dal Ryzen interessano 66.344 byte. La differenza fra
+ritrasmissioni e DSACK coincide con lo scarto fra segmenti dati ai due capi.
+L'uguaglianza da sola non identifica la causa. Nessun RTO nelle sei direzioni.
+
+Il [metodo](evidence/hr-softirq-01/ge0-v1/METHOD.txt) specifica anche
+i due tentativi fermati in ammissione prima del traffico. Sono disponibili
+i [campioni](evidence/hr-softirq-01/ge0-v1/samples.json),
+il [bilancio per direzione](evidence/hr-softirq-01/ge0-v1/report.json),
+le [fonti](evidence/hr-softirq-01/ge0-v1/sources.json) e le
+[impronte](evidence/hr-softirq-01/ge0-v1/SHA256SUMS.txt).
+
+## Che cosa confermano i servizi sulla diagnostica?
+
+### NFSv3 TCP N256
+
+Su un file temporaneo in RAM da 64 MiB più 37 byte, NFS legge a
+**110,68 MiB/s** in 578,23 ms e riscrive lo stesso inode a **66,39 MiB/s**
+in 963,96 ms compreso `fsync`. La sola copia dura 5,49 ms e `fsync`
+958,47 ms. Il client registra 257 READ, 257 WRITE e un COMMIT. Dopo lo
+smontaggio il digest sul server coincide con il contenuto atteso.
+Il risultato riguarda il servizio in RAM. La persistenza sul RAID e la
+variabilità fra esposizioni richiedono evidenze diverse.
+
+Il primo tentativo resta diagnostico. Un singolo avanzamento di riga
+sull'uscita di errore del comando locale ha fermato la procedura prima
+dell'impronta finale sul server. Dopo la verifica del parser, il secondo
+turno ha completato controllo e rientro. Consultare il
+[metodo](evidence/hr-softirq-01/nfs-v1/METHOD.txt),
+i [campioni](evidence/hr-softirq-01/nfs-v1/samples.json),
+il [risultato](evidence/hr-softirq-01/nfs-v1/report.json),
+il [manifesto](evidence/hr-softirq-01/nfs-v1/manifest.json) e le
+[impronte](evidence/hr-softirq-01/nfs-v1/SHA256SUMS.txt).
+
+### HTTP in chiaro
+
+Un GET Lighttpd isolato consegna 4 MiB dalla RAM in 36,829 ms, pari a
+108,61 MiB/s. La finestra comincia a connessione stabilita e comprende
+la richiesta, gli header e il calcolo del digest sui 64 blocchi. Il
+contenuto è integro e il servizio temporaneo risulta ritirato. Questa
+singola risposta breve verifica il percorso. Per interpretarla sono
+disponibili i [tempi di consegna](evidence/hr-softirq-01/http-v1/window.json),
+il [metodo](evidence/hr-softirq-01/http-v1/METHOD.txt) e le
+[impronte](evidence/hr-softirq-01/http-v1/SHA256SUMS.txt).
+
+## Quando ha senso variare la moderazione TX?
+
+Il profilo fisico di riferimento conserva RX250/TX0. Il programma
+`ethtool` di N256 supporta il setter nativo. A 200 MHz il driver può
+rappresentare 64 µs con 200 unità. Anche un cambiamento limitato a TX
+riscrive la configurazione RX. Occorrono un controllo di lettura sui
+due valori e il rientro autonomo a RX250/TX0 anche perdendo la sessione
+sulla porta di gestione. Il ritardo di TxBuffer potrebbe separare due
+cause prima concomitanti se TxEnd rimane immediato. Le 349 coincidenze
+osservate durante la ricezione non quantificano gli interrupt evitabili.
+
+Per questi motivi T1 a 64 µs resta una controprova distinta nel turno TX,
+subordinata alla verifica del rientro. Nessun setter in questo confronto
+su DIAG v2. Il conteggio CPU globale del singolo TX libero è di 125 tick
+sull'intervallo del mittente. Per risolvere differenze di pochi tick serve
+prima un confronto fra riferimenti identici.
+
+### Quale immagine identifica la prossima finestra?
+
+La prima [diagnostica TX](https://github.com/LoreXaI/Revival-OS/tree/9c1265ca98530c5c1c0bb889e5b6b7a90fb13e59/tools/kirkwood-sim/diagv3)
+mantiene il percorso di riferimento con la modalità 8. La modalità 4
+evita la lettura del comando della coda quando manca TX_END. La sua
+sicurezza operativa e il beneficio sul Kirkwood restano da qualificare.
+Sonde, temporizzazione HR, interventi sulla lettura anticipata e modifiche
+della proprietà RX restano separati dalla misura di questa modifica.
+
+La preparazione offline ha rilevato che il pacchetto di ingresso
+`bdd81c71…` conserva la dicitura DIAG v2 nell'intestazione U-Boot.
+Il pacchetto `377a61ca…` riporta DIAG v3-TX. Cambiano solamente nome e
+CRC dell'intestazione. Il contenuto dal byte 64 coincide. Le repliche
+indipendenti danno gli stessi file. Restano 167.804 byte nel prefisso,
+50 moduli invariati, stessa RootFS1, stessa radice N256 e identica
+coppia di ritorno H3. Il modello su letture storiche distingue il
+riempimento FF del pacchetto dal riempimento 00 usato in programmazione.
+Il riscontro fisico richiede le letture della sessione effettiva.
+
+L'[identità](evidence/hr-softirq-01/diag-tx-v1/identity.json),
+il [procedimento](evidence/hr-softirq-01/diag-tx-v1/METHOD.txt) e le
+[impronte](evidence/hr-softirq-01/diag-tx-v1/SHA256SUMS.txt) documentano
+la verifica senza distribuire firmware o contenuti della NOR.
+
 ## Quali verifiche sono riproducibili?
 
 La base `95fa192` della candidata include il runtime N256 di `a6c926c`.
