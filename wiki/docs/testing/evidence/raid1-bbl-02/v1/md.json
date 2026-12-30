@@ -1,0 +1,377 @@
+{
+  "boot": {
+    "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+    "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "root_md": "2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40",
+    "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+  },
+  "cli_sha256": {
+    "meta1": "07bdc6a1d291294cb917987c96fcd93f171b6a181bb619a0cb202a8838600eca",
+    "reconcile": "b10c598a2311743c649e114a6951838d44585fee731d59f8a0187753216eae1d",
+    "rw1": "e5c4f1ae1c019752069620680f84f046c4d70eda5b89dbc0fd66b46cc6229ec2"
+  },
+  "controlled_replays": [
+    "fd1",
+    "again",
+    "resume0",
+    "resume1",
+    "reconcile0",
+    "reconcile1",
+    "meta1"
+  ],
+  "data_faults": {
+    "d-exact": [
+      {
+        "degraded": 0,
+        "flags": 0,
+        "phase": "before",
+        "ranges": 0,
+        "rc": 0,
+        "sectors": 0,
+        "status": "clear"
+      },
+      {
+        "degraded": 1,
+        "flags": 0,
+        "phase": "latent",
+        "ranges": 0,
+        "rc": 4,
+        "sectors": 0,
+        "status": "unknown"
+      },
+      {
+        "degraded": 1,
+        "flags": 0,
+        "phase": "reassembled",
+        "ranges": 0,
+        "rc": 4,
+        "sectors": 0,
+        "status": "unknown"
+      }
+    ],
+    "d-exact-migrate": [
+      {
+        "degraded": 0,
+        "flags": 0,
+        "phase": "before",
+        "ranges": 0,
+        "rc": 0,
+        "sectors": 0,
+        "status": "clear"
+      },
+      {
+        "degraded": 0,
+        "flags": 3,
+        "phase": "latent",
+        "ranges": 1,
+        "rc": 3,
+        "sectors": 1,
+        "status": "risk"
+      },
+      {
+        "degraded": 0,
+        "flags": 0,
+        "phase": "reassembled",
+        "ranges": 1,
+        "rc": 3,
+        "sectors": 1,
+        "status": "risk"
+      }
+    ],
+    "r-exact": [
+      {
+        "degraded": 0,
+        "flags": 0,
+        "phase": "before",
+        "ranges": 0,
+        "rc": 0,
+        "sectors": 0,
+        "status": "clear"
+      },
+      {
+        "degraded": 0,
+        "flags": 3,
+        "phase": "latent",
+        "ranges": 15,
+        "rc": 3,
+        "sectors": 1920,
+        "status": "risk"
+      },
+      {
+        "degraded": 0,
+        "flags": 0,
+        "phase": "reassembled",
+        "ranges": 4,
+        "rc": 3,
+        "sectors": 1920,
+        "status": "risk"
+      }
+    ],
+    "r-exact-migrate": [
+      {
+        "degraded": 0,
+        "flags": 0,
+        "phase": "before",
+        "ranges": 0,
+        "rc": 0,
+        "sectors": 0,
+        "status": "clear"
+      },
+      {
+        "degraded": 0,
+        "flags": 3,
+        "phase": "latent",
+        "ranges": 15,
+        "rc": 3,
+        "sectors": 1920,
+        "status": "risk"
+      },
+      {
+        "degraded": 0,
+        "flags": 0,
+        "phase": "reassembled",
+        "ranges": 4,
+        "rc": 3,
+        "sectors": 1920,
+        "status": "risk"
+      }
+    ]
+  },
+  "excluded": {
+    "direct-exact": "Python import collision before boot"
+  },
+  "fault_kernel": "0617104b59e22ef2e085a6d7f631ed4fceb9ba8482be71a6f1a545481d435b52",
+  "mdadm": "4.3",
+  "metadata_fault": {
+    "assembled": 2,
+    "failed_role_unchanged": true,
+    "failed_roles": [
+      0,
+      1
+    ],
+    "rc": 0,
+    "reconcile": "mixed",
+    "sector": 133104,
+    "verify": "rejected"
+  },
+  "payload_sha256": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+  "profiles": {
+    "exact": {
+      "array": 130800,
+      "data_size": 130800,
+      "members": [
+        {
+          "after": "44faf76170aba2ad6309a06b2ab7f6e93b4afc52be84ab96b92f26e39c69f6cc",
+          "before": "dd3ab6330283d2b6009554829ef5bfe63edb15c3cf1743a7060cb84bfd4fa1e3",
+          "changed_bytes": [
+            186,
+            188,
+            189,
+            190,
+            191,
+            216,
+            218
+          ],
+          "role": 0,
+          "sparse_except_super": "1419ca220669fc6ca4601b4964160cd5a2a6bb3d519eb5805abe7e4a914f079f"
+        },
+        {
+          "after": "d902b0fbc454019f277e25c957c3f8caefa2b68144f5dceba505ec7a25fbd2d4",
+          "before": "9064038339500e488dbe63ce3ccdebed532f201266c2678ad601065338e587c8",
+          "changed_bytes": [
+            186,
+            188,
+            189,
+            190,
+            191,
+            216,
+            218
+          ],
+          "role": 1,
+          "sparse_except_super": "1419ca220669fc6ca4601b4964160cd5a2a6bb3d519eb5805abe7e4a914f079f"
+        }
+      ],
+      "partition": 131072,
+      "remaining": 256,
+      "super_offset": 131056
+    },
+    "seed1": {
+      "array": 130800,
+      "data_size": 131040,
+      "members": [
+        {
+          "after": "e0a22d14d99bb8abac717d19614a01bf0a8e2fd999dcba765d8549c069f50ab8",
+          "before": "90f4e25df7ee65383a4b0266b31de5330b33419e083cc88f76d7d70a401daf03",
+          "changed_bytes": [
+            186,
+            188,
+            189,
+            190,
+            191,
+            216,
+            218
+          ],
+          "role": 0,
+          "sparse_except_super": "1419ca220669fc6ca4601b4964160cd5a2a6bb3d519eb5805abe7e4a914f079f"
+        },
+        {
+          "after": "2a43fcb779d8853bde2d7b827f5ae63673cda930639fb5d850727ef4c2ed3247",
+          "before": "e5cc4e7962af52a5adf1da09a388f05da4a92cb2f08df5f1c48ac86aeba222c8",
+          "changed_bytes": [
+            186,
+            188,
+            189,
+            190,
+            191,
+            216,
+            218
+          ],
+          "role": 1,
+          "sparse_except_super": "1419ca220669fc6ca4601b4964160cd5a2a6bb3d519eb5805abe7e4a914f079f"
+        }
+      ],
+      "partition": 131072,
+      "remaining": 16,
+      "super_offset": 131056
+    },
+    "wide": {
+      "array": 3903891112,
+      "data_size": 3903891112,
+      "members": [
+        {
+          "after": "91bc917a267f9309d7d7304ed0a5a40537a3564ee949d0d85749876992c265f2",
+          "before": "2c1a382858a41e0bd5110c776d5cda299eb572edf62f3d1bda1eb49c71dfed44",
+          "changed_bytes": [
+            186,
+            188,
+            189,
+            190,
+            191,
+            216,
+            218
+          ],
+          "role": 0,
+          "sparse_except_super": "8922c2bef53ff1b774629024ac58c987fb0df6eddf4aace1efab455dfa81f4f2"
+        },
+        {
+          "after": "147ab03a1519687c57c3f43e529b8c58b7a6722ef0640e1a79f9d1c4acffe1ea",
+          "before": "124635a51751e3a201f395276456fbcb2faaa4d25ee4f5592ed818b09b760db2",
+          "changed_bytes": [
+            186,
+            188,
+            189,
+            190,
+            191,
+            216,
+            218
+          ],
+          "role": 1,
+          "sparse_except_super": "8922c2bef53ff1b774629024ac58c987fb0df6eddf4aace1efab455dfa81f4f2"
+        }
+      ],
+      "partition": 3903891384,
+      "remaining": 256,
+      "super_offset": 3903891368
+    }
+  },
+  "receipts": {
+    "again": {
+      "console": "f3822fd278357f174838a9548a6cd99876732686a1b40cdd7edad83ae451e16f",
+      "start.json": "50eea5ab11043c9bb26a0a0ab6cf3c3a2af1b7bb5144e189eacb03d83b6a45ef"
+    },
+    "d-exact": {
+      "console": "8959d9263a1c91ce223c20802fabe5ae7ec0ccfe7466d1950f12e2f864d11511",
+      "rule": "d908f5f90876b12a2acc134d0761aee9f05ef9476fca9b9102a2f5249690642d",
+      "start.json": "e3a85acdc26ce6f25dce11c6c5782211ff7f1fa2ad0deb40186e1f86bf332710",
+      "trace": "5ad8fe24eebbf2a391d690cb8f5a560c5efcdf62e1114aea0930ba4346cda9ed"
+    },
+    "d-exact-migrate": {
+      "console": "cedc5c8f637eb9e484ed994d9d4e929879173819b1691d891b287a15c8a44f91",
+      "rule": "d908f5f90876b12a2acc134d0761aee9f05ef9476fca9b9102a2f5249690642d",
+      "start.json": "e3a85acdc26ce6f25dce11c6c5782211ff7f1fa2ad0deb40186e1f86bf332710",
+      "trace": "00c1d08a2e34d5d97c23ee48dd103bbda87ac7aa1ba11bb1c5ce128c50979e7c"
+    },
+    "exact-migrate": {
+      "console": "e8a4f53f9cb78a273d9528eb14c798f9bcf6182c6f94f78cbfa952ae8e5bcca9",
+      "start.json": "50eea5ab11043c9bb26a0a0ab6cf3c3a2af1b7bb5144e189eacb03d83b6a45ef"
+    },
+    "fd1": {
+      "console": "b937b494bc764ae36fe9db26215c4522d0157b89c18d8d872db12466f566a007",
+      "start.json": "800cf56967c9e5582a3a4542219c13ca9ee5868935f1c5b458680207a5b4465b"
+    },
+    "m1": {
+      "console": "4460c41409112891156d89746aacec1c55eaee9630c7b19168a0122f0559edd4",
+      "start.json": "50eea5ab11043c9bb26a0a0ab6cf3c3a2af1b7bb5144e189eacb03d83b6a45ef"
+    },
+    "meta1": {
+      "console": "92e8a928a3af4dd2143ce2296705481225a35f53617075e04c918cbba496d4ed",
+      "start.json": "fee107048123619322afcfc25ecb936d98b22dbad3f2a78fe469be1002934ad9"
+    },
+    "r-exact": {
+      "console": "817d4361572af082abeb02a9f69fa53dc4e2e7b77f92eba1f0c028e15ba1c74b",
+      "rule": "d908f5f90876b12a2acc134d0761aee9f05ef9476fca9b9102a2f5249690642d",
+      "start.json": "cef08d5030d8c3015faef491c5e4ef4a2307f146272dd747e5ce6f1d09acc3ce",
+      "trace": "877ba8c942dcd30ca695439fca39e0da5fba704e5d34b5e600ec62b3d6b2d3b0"
+    },
+    "r-exact-migrate": {
+      "console": "214d680f3d4cdc3dda2e124de4393e81e7e5ffbeebf1414a926891641d52abd6",
+      "rule": "d908f5f90876b12a2acc134d0761aee9f05ef9476fca9b9102a2f5249690642d",
+      "start.json": "cef08d5030d8c3015faef491c5e4ef4a2307f146272dd747e5ce6f1d09acc3ce",
+      "trace": "78960f4c409457dbc39a23bdfbad15700e4ba7acdd88e49142a7fd5c07be5959"
+    },
+    "reconcile0": {
+      "console": "408e71ae9d1c9c8a52ff7e3ac949e0dea7cfbd18e57a948478a7dbba27872519",
+      "start.json": "6ac958e63c966ddf30902b3b4751e5bf97d793b66f34d24e642e2f2c1a061316"
+    },
+    "reconcile1": {
+      "console": "408e71ae9d1c9c8a52ff7e3ac949e0dea7cfbd18e57a948478a7dbba27872519",
+      "start.json": "6ac958e63c966ddf30902b3b4751e5bf97d793b66f34d24e642e2f2c1a061316"
+    },
+    "resume0": {
+      "console": "fff4afe4f237694e635ab72296b31bf629e40a1e785be2ffb25f37ec1af63078",
+      "start.json": "50eea5ab11043c9bb26a0a0ab6cf3c3a2af1b7bb5144e189eacb03d83b6a45ef"
+    },
+    "resume1": {
+      "console": "f22fd332a0227706c61dd3d3c1e734e2268c75c29fe3d6f3daffedf3010aa3c4",
+      "start.json": "50eea5ab11043c9bb26a0a0ab6cf3c3a2af1b7bb5144e189eacb03d83b6a45ef"
+    },
+    "rw1": {
+      "console": "7a8d3b608945750b46d3f8a7333e0d0ce939b68908ca5ced81b5016f62c94048",
+      "start.json": "96fa36207a5c621ba3bcdb92a97a8098bb94ec79dce221c431c88414529d7038"
+    },
+    "sb0": {
+      "console": "3e86ecd92285b92a7be7848ddd7a008fd66028e316dea2f601266b997f3261b0",
+      "rule": "ca8b717dd6edf3d703bb1c0c0824b11ed2338308beffefe603b095211eaf6eb2",
+      "start.json": "91d30d12e37e4aefb64c07fc6578d41878047d921dbf168b122382160d35890d",
+      "trace": "8897f511211dafdcf4144583defe6402c4620e8664391ab114aec8380d3b640e"
+    },
+    "sb1": {
+      "console": "a87b15d033b756d0159c21ef65150ba3ef4d8f41b445820a457b01dd29f4b385",
+      "rule": "ca8b717dd6edf3d703bb1c0c0824b11ed2338308beffefe603b095211eaf6eb2",
+      "start.json": "4a1d9dc8b784e83b0bfd41386ae504d86f805c104a7f7b6d16f3000f1f819837",
+      "trace": "b9089f6addba75776a756672ec42547ab6d767c3ff4b614d5a4bbc8803599520"
+    },
+    "seed1": {
+      "console": "12f89d68c4064ea402ddce7977cc4df11bc43d66ced49dacf1f3b1a566d51227",
+      "start.json": "02ca6db586b0b3469f887ad02db3a6cc2d47e486558421b3d266d27b56627d70"
+    },
+    "wide-migrate": {
+      "console": "c193540d26e81eadc95f317082b29ca1ccd3f2fc4c8778c02d2e6f99bc991fd1",
+      "start.json": "50eea5ab11043c9bb26a0a0ab6cf3c3a2af1b7bb5144e189eacb03d83b6a45ef"
+    }
+  },
+  "rw_plan": {
+    "plan": "legacy",
+    "resync_offset": [
+      0,
+      0
+    ],
+    "save_mounted": "rejected",
+    "save_stopped": "legacy"
+  },
+  "scope": "QEMU ARM926 256 MiB / MD 1.0 RAID1 / ext4 65400 KiB / synthetic only",
+  "units": "512 B sectors except changed_bytes relative to superblock"
+}

@@ -1,0 +1,58 @@
+{
+  "calls": {
+    "plan-legacy": 8,
+    "plan-mixed": 2,
+    "plan-ready": 13,
+    "plan-refused": 2,
+    "plan-risk": 18,
+    "plan-unsupported": 55,
+    "reconcile-legacy": 1,
+    "reconcile-mixed": 2,
+    "reconcile-ready": 1,
+    "reconcile-refused": 17,
+    "save-legacy": 5,
+    "save-refused": 16,
+    "verify-ready": 5,
+    "verify-refused": 23
+  },
+  "proof": {
+    "guest-exact": {
+      "exact": [
+        "c7dc4157b3eab064bb204a7915140ecf20320081db11d988f8684c8a5f0a23df",
+        "e59addcec8e162a75e94ff9ca8c6aee8db9b80f7e00e3cf0825caf5fd440d42a"
+      ],
+      "exact-migrate": [
+        "25fcdb9e46e2b71842294cec7e53370abb382831d584aad79a904e7639bb115e",
+        "c94c1aeb7b050ffa58ed2ee59c59953347d87259f0a9b036b32061fa79d206e8"
+      ]
+    },
+    "guest-seed1": {
+      "m1": [
+        "f2ae62f880569841270ac45e87dcc2e37f286db8c8a4d94e89bb0f985ab49642",
+        "adb5a069eed6ad9024cb8ebce0220021f6e5d89883b64e5f2a9b5bd3f3540cc3"
+      ],
+      "seed1": [
+        "072a9d992d9ba6650572b0b60076510627569d0ab9639e9d83967e5e2505a14f",
+        "2ec5e52b1fea310855b2dd79313a5f5bbfc9d037609cb8432cdd843b173b29db"
+      ]
+    },
+    "guest-wide": {
+      "wide": [
+        "19936f4a8e2b6d57607197326d13b7cdb66309634ef0e403a335698ad1208a23",
+        "45139a5a0946767c39ea5c7d17c7e5d102869f424a7af96106e60c5b117d13fd"
+      ],
+      "wide-migrate": [
+        "a9da6d7091bb7da73a0a694a1173714f232659d74c67eafe63902497cb3e1704",
+        "2529412294db2a3ca47010e0c11e75c6a946a103f4a40d70f17e34f976c74602"
+      ]
+    },
+    "wide": {
+      "logical_sectors": 3903891384,
+      "size": 3903891112,
+      "super_offset": 3903891368,
+      "token": "3d7e76c5782b2c0f0828ddb7457c4d5733c582d628d1a563c9f85c96de06a5c7"
+    }
+  },
+  "result": "pass",
+  "total": 168
+}

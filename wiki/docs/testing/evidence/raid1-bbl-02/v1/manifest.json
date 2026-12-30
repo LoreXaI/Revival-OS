@@ -1,0 +1,41 @@
+{
+  "attachments": {
+    "boundary.json": "6b42766414cf21ed7ca2447e2aff2ce27208b98e718a4ed8304e2ce0129ca0d8",
+    "build.json": "a24cab38079f202b3f31d6875b62be81b4c6018ddde55ec43020b393524371b7",
+    "checks.json": "5a3664aaacef5ce4731912b4359584e7a708c95b6880f2703b2bf3f823a45f58",
+    "g13.json": "302753bba9e09dc5c2572b8c9014dd777818d61fc5a8ef4460e10ceee750a778",
+    "jobs.json": "ed52d8fc43a613dd0178cc23ff024651625b356d90aec472ec110b08f98cc65f",
+    "matrix.json": "fac8ec89e7cbde689ea77019d6365ab9559faf7d59c86631d85cfd1af33a35b2",
+    "md.json": "75b8bb1c9064a8d579dd5d6bfc6a462a4ef109defd4c5d77288d9fa7c44e9645",
+    "ui.json": "699f278516956d2c5bb234d5ceba9e9f25b7a5f2e6072c363fd51c0ff4357170",
+    "validator.json": "c9a5a0cb9ec4863eb0f62f5ff3c576a5e3678300545f9e262b5acb6056bd4239"
+  },
+  "code": "c158f4d6c1b663c0eb7680ff281cf441b8f51be5",
+  "reproduce": [
+    "python3 -B tools/raid1-bbl-02/review.py wiki/docs/testing/evidence/raid1-bbl-02/v1",
+    "tools/raid1-bbl-02/README.md",
+    "python3 -B tools/raid1-bbl-02/extract.py PRIVATE_INPUT NEW_OUTPUT srv10 srv11"
+  ],
+  "scope": "ARM926 QEMU, local CLI, emulated lifecycle integration, browser fixtures. No physical change. No recovery archive or disk identities distributed.",
+  "sources": {
+    "backend": "d3034d9086dd1e669de647845529b8dfcef9e770",
+    "base": "2c7ac27104ec13dcdff196102cd52e9c16ebeee6",
+    "candidate": "f0ca9462f2025a7ade51371bb96d4a884a4598ff",
+    "md_report_sha256": "75b8bb1c9064a8d579dd5d6bfc6a462a4ef109defd4c5d77288d9fa7c44e9645",
+    "method": "cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "p1_manifest": "9aa82c9b9b45f5fa65d87863c036234b49b3e83c9ba842bf3b689dfcdb662b40",
+    "private": "out/lab-results/raid1-bbl-02/c",
+    "screens": {
+      "raid1-bbl-02-mobile.png": "d78032547dd765db0f10192ee1e67dba57cb1df33b3ab95f12244f110820b90d",
+      "raid1-bbl-02-smart.png": "c545439575b1627853a30c0dde04bf6fe435f837cbc2568f983fc420a4670783"
+    },
+    "ui": "3d69dfed7c9d5026b5365fcf76ea4aba7145e665"
+  },
+  "topic": "raid1-bbl-02",
+  "units": {
+    "matched_bytes": "read and compared, separate from client exit",
+    "sector_bytes": 512,
+    "stop_start_uptime_ms": "guest clock, launcher stop entry and subsequent start return"
+  },
+  "version": "v1"
+}
