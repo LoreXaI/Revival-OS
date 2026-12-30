@@ -1,0 +1,141 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -381,6 +381,7 @@
+ 	u32 int_mask;
+ 	u8 oom;
+ 	u8 work_link;
++	bool map2; /* Fixed at probe, logical TX ring stays at index zero. */
+ 	u8 work_tx;
+ 	u8 work_tx_end;
+ 	u8 work_rx;
+@@ -464,6 +465,17 @@
+ 		udelay(10);
+ }
+ 
++/* Experimental H3 MAP2. Only register offsets and wire bits use HW IDs. */
++static inline int tx_hw_index(struct mv643xx_eth_private *mp, int sw)
++{
++	return mp->map2 ? 2 : sw;
++}
++
++static inline u32 tx_irq_mask(struct mv643xx_eth_private *mp)
++{
++	return mp->map2 ? BIT(2) : INT_EXT_TX;
++}
++
+ static void txq_reset_hw_ptr(struct tx_queue *txq)
+ {
+ 	struct mv643xx_eth_private *mp = txq_to_mp(txq);
+@@ -471,19 +483,19 @@
+ 
+ 	addr = (u32)txq->tx_desc_dma;
+ 	addr += txq->tx_curr_desc * sizeof(struct tx_desc);
+-	wrlp(mp, TXQ_CURRENT_DESC_PTR(txq->index), addr);
++	wrlp(mp, TXQ_CURRENT_DESC_PTR(tx_hw_index(mp, txq->index)), addr);
+ }
+ 
+ static void txq_enable(struct tx_queue *txq)
+ {
+ 	struct mv643xx_eth_private *mp = txq_to_mp(txq);
+-	wrlp(mp, TXQ_COMMAND, 1 << txq->index);
++	wrlp(mp, TXQ_COMMAND, 1 << tx_hw_index(mp, txq->index));
+ }
+ 
+ static void txq_disable(struct tx_queue *txq)
+ {
+ 	struct mv643xx_eth_private *mp = txq_to_mp(txq);
+-	u8 mask = 1 << txq->index;
++	u8 mask = 1 << tx_hw_index(mp, txq->index);
+ 
+ 	wrlp(mp, TXQ_COMMAND, mask << 8);
+ 	while (rdlp(mp, TXQ_COMMAND) & mask)
+@@ -1051,10 +1063,10 @@
+ 
+ 	__netif_tx_lock(nq, smp_processor_id());
+ 
+-	if (rdlp(mp, TXQ_COMMAND) & (1 << txq->index))
++	if (rdlp(mp, TXQ_COMMAND) & (1 << tx_hw_index(mp, txq->index)))
+ 		goto out;
+ 
+-	hw_desc_ptr = rdlp(mp, TXQ_CURRENT_DESC_PTR(txq->index));
++	hw_desc_ptr = rdlp(mp, TXQ_CURRENT_DESC_PTR(tx_hw_index(mp, txq->index)));
+ 	expected_ptr = (u32)txq->tx_desc_dma +
+ 				txq->tx_curr_desc * sizeof(struct tx_desc);
+ 
+@@ -1189,8 +1201,8 @@
+ 	if (bucket_size > 65535)
+ 		bucket_size = 65535;
+ 
+-	wrlp(mp, TXQ_BW_TOKENS(txq->index), token_rate << 14);
+-	wrlp(mp, TXQ_BW_CONF(txq->index), (bucket_size << 10) | token_rate);
++	wrlp(mp, TXQ_BW_TOKENS(tx_hw_index(mp, txq->index)), token_rate << 14);
++	wrlp(mp, TXQ_BW_CONF(tx_hw_index(mp, txq->index)), (bucket_size << 10) | token_rate);
+ }
+ 
+ static void txq_set_fixed_prio_mode(struct tx_queue *txq)
+@@ -1214,7 +1226,7 @@
+ 
+ 	if (off) {
+ 		val = rdlp(mp, off);
+-		val |= 1 << txq->index;
++		val |= 1 << tx_hw_index(mp, txq->index);
+ 		wrlp(mp, off, val);
+ 	}
+ }
+@@ -2192,17 +2204,18 @@
+ 
+ 	if (int_cause) {
+ 		wrlp(mp, INT_CAUSE, ~int_cause);
+-		mp->work_tx_end |= ((int_cause & INT_TX_END) >> 19) &
+-				~(rdlp(mp, TXQ_COMMAND) & 0xff);
++		/* Filter active hardware queues before normalising for NAPI. */
++		mp->work_tx_end |= (((int_cause & INT_TX_END) >> 19) &
++				    ~rdlp(mp, TXQ_COMMAND)) >> tx_hw_index(mp, 0);
+ 		mp->work_rx |= (int_cause & INT_RX) >> 2;
+ 	}
+ 
+-	int_cause_ext &= INT_EXT_LINK_PHY | INT_EXT_TX;
++	int_cause_ext &= INT_EXT_LINK_PHY | tx_irq_mask(mp);
+ 	if (int_cause_ext) {
+ 		wrlp(mp, INT_CAUSE_EXT, ~int_cause_ext);
+ 		if (int_cause_ext & INT_EXT_LINK_PHY)
+ 			mp->work_link = 1;
+-		mp->work_tx |= int_cause_ext & INT_EXT_TX;
++		mp->work_tx |= (int_cause_ext & INT_EXT_TX) >> tx_hw_index(mp, 0);
+ 	}
+ 
+ 	return 1;
+@@ -2522,7 +2535,7 @@
+ 				txq_deinit(mp->txq + i);
+ 			goto out_free;
+ 		}
+-		mp->int_mask |= INT_TX_END_0 << i;
++		mp->int_mask |= INT_TX_END_0 << tx_hw_index(mp, i);
+ 	}
+ 
+ 	add_timer(&mp->mib_counters_timer);
+@@ -2533,7 +2546,7 @@
+ 		add_timer(&mp->rx_oom);
+ 	}
+ 
+-	wrlp(mp, INT_MASK_EXT, INT_EXT_LINK_PHY | INT_EXT_TX);
++	wrlp(mp, INT_MASK_EXT, INT_EXT_LINK_PHY | tx_irq_mask(mp));
+ 	wrlp(mp, INT_MASK, mp->int_mask);
+ 
+ 	return 0;
+@@ -3247,6 +3260,15 @@
+ 	}
+ 
+ 	set_params(mp, pd);
++	/* Both controllers have a port zero. Only GE0 is under test. */
++	mp->map2 = mp->txq_count == 1 && mp->port_num == 0 &&
++		   mp->shared->tx_bw_control == TX_BW_CONTROL_NEW_LAYOUT &&
++		   of_machine_is_compatible("qnap,ts419") &&
++		   of_device_is_compatible(pdev->dev.of_node,
++					   "marvell,kirkwood-eth-port") &&
++		   of_node_name_eq(pdev->dev.of_node, "ethernet0-port");
++	if (mp->map2)
++		dev_info(&pdev->dev, "experimental MAP2: TX SW0 to HW2\n");
+ 	netif_set_real_num_tx_queues(dev, mp->txq_count);
+ 	netif_set_real_num_rx_queues(dev, mp->rxq_count);
+ 
