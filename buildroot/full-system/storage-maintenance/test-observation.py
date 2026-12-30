@@ -36,7 +36,7 @@ lock_volumes() { return 0; }
 cpu_busy_percent=60 network_busy_mib_s=2
 read_attribute() { if [ "$1" = "$md/sync_action" ]; then printf idle; else cat "$1"; fi; }
 same_topology() { return 0; }
-storage_guard() { protect_fresh=1; }
+storage_guard() { protect_fresh=1 protect_token=fixture; }
 check_members() {
     if [ -n "$FINAL" ]; then printf '%s\n' "$FINAL" > "$disk1/stat"; fi
     return 0
@@ -139,7 +139,8 @@ read_attribute() {
     case "$1" in */sync_action) printf idle;; *) printf active;; esac
 }
 same_topology() { [ ! -e "$PWD/replaced" ]; }
-storage_guard() { protect_fresh=${FRESH:-1} protect_maintenance=${PROTECTED:-0}; }
+maintenance_token=fixture
+storage_guard() { protect_fresh=${FRESH:-1} protect_maintenance=${PROTECTED:-0} protect_token=${TOKEN:-fixture}; }
 clear_active() { rm -f "$runtime/active"; }
 queue_reason() { [ "$1" = "$job" ] && [ "$2" = "$reason" ]; }
 prior_members_passed() {
@@ -228,6 +229,8 @@ fi
     run_case("quick-legacy", log(), log(PASSED), "parked", ROLE="0")
     run_case("protection-before-command", log(), log(PASSED), "status deferred storage_protection",
              issued=False, PROTECTED="1", admission="overdue")
+    run_case("changed-guard-before-command", log(), log(PASSED), "status deferred protection_pending",
+             issued=False, TOKEN="replacement", admission="ordinary")
     run_case("stale-protection-before-command", log(), log(PASSED), "status deferred protection_pending",
              issued=False, FRESH="0", admission="ordinary")
     run_case("stale-preferred-before-command", log(), log(PASSED), "status deferred protection_pending",
