@@ -9,6 +9,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"raid1-bbl-01"))
 from compose import H3, attributes, require, sha, verify_tree
+from image_ext4 import read_checked
 
 INPUT = "2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40"
 MANIFEST = "e6265a919a071811226214dfa2d8554f728eb60eda12847800feda1abdbe1fa0"
@@ -59,6 +60,8 @@ def compose(base,h3,ref,new,out):
     sp.run(["e2fsck","-fn",image],check=True,stdout=sp.DEVNULL)
     after = verify_tree(image)
     require(after==before|delta,"unexpected tree delta")
+    policy = "/usr/lib/revival/storage-protection.sh"
+    read_checked(image, policy, before[policy])
     for k in FILES:
         require(("0755" if k==HELPER else attributes(src,k))==attributes(image,k),k)
     post = image.read_bytes()
