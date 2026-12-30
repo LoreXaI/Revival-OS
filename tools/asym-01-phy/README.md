@@ -160,3 +160,12 @@ incrocia i contatori della porta con gli otto bordi e le due estremità TCP.
 I valori in frames.json sono estratti dai due file nas-frame di ogni indice
 con uptime in centesimi di secondo. La fotografia conclusiva ha contatori
 cumulativi. Nessuna interpolazione dei sottotipi hardware tra le finestre.
+
+## Come verificare le dipendenze di RX-PAGE?
+
+Dalla radice del ramo eseguire
+`python3 -B tools/asym-01-phy/availability.py wiki/docs/testing/evidence/asym-01-phy/v6/availability.json`.
+Il [procedimento](../../wiki/docs/testing/evidence/asym-01-phy/v6/method.txt)
+distingue la verifica dell'estratto pubblico, il replay del simulatore e
+il controllo dei simboli sugli oggetti ARM di laboratorio. Nessuna prova
+richiede il caricamento dei moduli.

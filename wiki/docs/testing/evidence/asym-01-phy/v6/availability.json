@@ -1,0 +1,195 @@
+{
+  "candidate": "a6c926c692ec84652811d394b080033b810ccab5",
+  "diag": {
+    "config": {
+      "CONFIG_CPU_CACHE_VIVT": "y",
+      "CONFIG_EXT4_FS": "m",
+      "CONFIG_MV643XX_ETH": "y",
+      "CONFIG_NFSD": "m",
+      "CONFIG_SHMEM": "y",
+      "CONFIG_SUNRPC": "m"
+    },
+    "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "exports": {},
+    "symvers_sha256": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb"
+  },
+  "driver_replay": {
+    "cases": 524288,
+    "controls": {
+      "copybreak": {
+        "patch": "1e3580717c4744fab22e26295c6b8186b55ac00a93b0148ac8944b493b4f4221",
+        "pins": [
+          "REF 8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a",
+          "CB128 32444c49a87cdd65010e61cf6abbb035523915bdf581e89a653fb167597a87b4",
+          "REF.o 79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+          "CB128.o fb2ce836d89c90cc70b5dbdaa50c9cc4dd84c70bfb2b2a5a7e3a81873aecd71b",
+          "size 21444 270 16",
+          "size 21904 270 16",
+          "rollback PASS"
+        ]
+      },
+      "rxsync": {
+        "patch": "6ac64bfd482968c3b5e8426fc62cff331cff064143958258cc755e2419df99fb",
+        "pins": [
+          "REF 8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a",
+          "RXSYNC 97c418c7906316894c46d09f35f0d1aff11a7dbc10a1526259f0462818984c2f",
+          "REF.o 79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+          "RXSYNC.o b1f20aeb6b4cc3cc0dc6bf564d93bf4ce3639f85c19afcc5ec2537010d9a7b65",
+          "size 21444 270 16",
+          "size 21624 270 16",
+          "rollback PASS"
+        ]
+      }
+    },
+    "fast": 1005,
+    "l2_pairs_17_slots": {
+      "1024": 21,
+      "128": 17,
+      "1536": 38,
+      "256": 17,
+      "512": 19,
+      "72": 17
+    }
+  },
+  "ext4": {
+    "config": {
+      "CONFIG_CPU_CACHE_VIVT": "y",
+      "CONFIG_EXT4_FS": "m",
+      "CONFIG_MV643XX_ETH": "y",
+      "CONFIG_NFSD": "m",
+      "CONFIG_SHMEM": "y",
+      "CONFIG_SUNRPC": "m"
+    },
+    "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "exports": {
+      "rxext_get_folio": "vmlinux",
+      "shmem_rx_register": "vmlinux",
+      "shmem_rx_withdraw": "vmlinux"
+    },
+    "symvers_sha256": "69f6757abeeb682dd0b6f092342c4123fac8251f42b1aa22ddcedd2929a1c4d0"
+  },
+  "input": {
+    "ether.json": "a322f25dfcc1e79184724eb253a01f4eb994b8be8cdf707e37d2628986d523a5",
+    "manifest.json": "d363be1fe07979b3c0e9cb7f59f372baeae4b39ebc1ffca3b757931e657cc2c4",
+    "observations.json": "b12ccd5690fec692110227a033892aa8670356f12b41a837b15c67a221954513",
+    "results.json": "80b486b4e5b827a02f9b016039fe0f92ce8e8d06fc80306e178bf4126d96be49"
+  },
+  "kit": "287551204b0400c9466209b3c3c659bc388af78f",
+  "objects": {
+    "combined_nfsd": {
+      "imports": [
+        "shmem_rx_register",
+        "shmem_rx_withdraw"
+      ],
+      "sha256": "fbc061dfd4050eaf7218aa2c178f5d67a084e9351d34d41049157d46b751711d"
+    },
+    "ext4": {
+      "imports": [
+        "rxext_get_folio"
+      ],
+      "sha256": "cd9fcb1ae2149350b512e3e3b3ef9e339e0fe2819799ee3ee15375c6c068b587"
+    },
+    "tmpfs_nfsd": {
+      "imports": [
+        "shmem_rx_register",
+        "shmem_rx_withdraw"
+      ],
+      "sha256": "5b1f368f2c77db4cfa23e457fe25755cd9dcce64010ed718594a4085e95cf30c"
+    }
+  },
+  "patches": {
+    "convergence/nfs/RX-EXT4.patch": "004bb43f49b8f76fb47e79005a642884d98dfb72de73ae885b30ad339762e165",
+    "convergence/nfs/RX-MISS.patch": "71d58f8acadf894bbc3f34c45a6fe8d05b4f36821a3c2718fb1daa729939c143",
+    "rxcopy/guest/RX-ALIGN.patch": "4a405f241aadcd091b57a14b565191c8a96d1dc6d8cab9f4f1d230d027eda26f",
+    "rxcopy/guest/RX-PAGE.patch": "962febef3eef3df98d3e50a2f6e14f1afa96d1d3c2e0cf01f13a0cecf092d892",
+    "rxsync/h3-rxsync.patch": "6ac64bfd482968c3b5e8426fc62cff331cff064143958258cc755e2419df99fb"
+  },
+  "series": {
+    "guard1_20_to_25": {
+      "first": [
+        -6.503,
+        -6.243
+      ],
+      "rewrite": [
+        0.223,
+        -2.83
+      ]
+    },
+    "pair1_0_to_20": {
+      "first": [
+        -6.575,
+        0.825
+      ],
+      "rewrite": [
+        1.176,
+        -0.893
+      ]
+    },
+    "pair1_20_to_21": {
+      "first": [
+        -0.815,
+        -6.289
+      ],
+      "rewrite": [
+        0.962,
+        1.535
+      ]
+    },
+    "pair1_20_to_22": {
+      "first": [
+        0.468,
+        -5.348
+      ],
+      "rewrite": [
+        3.559,
+        1.216
+      ]
+    },
+    "pair1_20_to_23": {
+      "first": [
+        -5.968,
+        -5.402
+      ],
+      "rewrite": [
+        1.869,
+        5.707
+      ]
+    },
+    "pair1_20_to_24": {
+      "first": [
+        -5.206,
+        -7.404
+      ],
+      "rewrite": [
+        0.059,
+        0.031
+      ]
+    },
+    "short1_20_to_23": {
+      "first": [
+        -5.744,
+        -6.004
+      ],
+      "rewrite": [
+        0.176,
+        -0.953
+      ]
+    }
+  },
+  "tmpfs": {
+    "config": {
+      "CONFIG_CPU_CACHE_VIVT": "y",
+      "CONFIG_EXT4_FS": "m",
+      "CONFIG_MV643XX_ETH": "y",
+      "CONFIG_NFSD": "m",
+      "CONFIG_SHMEM": "y",
+      "CONFIG_SUNRPC": "m"
+    },
+    "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "exports": {
+      "shmem_rx_register": "vmlinux",
+      "shmem_rx_withdraw": "vmlinux"
+    },
+    "symvers_sha256": "8753e5efe8779cd0630111b1c2810bb196c7299eff9a943a4de2dd5f9f360df8"
+  }
+}

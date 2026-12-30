@@ -8,6 +8,24 @@ fissa le ipotesi prima del banco. [Indice dei collaudi](index.md).
 
 La [qualificazione temporale HR-SOFTIRQ-01](hr-softirq-01.md) prosegue il confronto dei ring e delle pause con DIAG v2.
 
+## Quali altre finaliste possono entrare nella stessa immagine?
+
+Riesame al 30 dicembre sulla p1 N256, con il [kit consegnato da C](https://github.com/LoreXaI/Revival-OS/tree/287551204b0400c9466209b3c3c659bc388af78f/tools/kirkwood-sim/asym01) e il kernel di [DIAG v2](hr-softirq-01.md). Il [riscontro di compatibilità](evidence/asym-01-phy/v6/availability.json) confronta le funzioni richieste dagli oggetti ARM con i simboli pubblicati da ciascun kernel. Il replay ha ricostruito il bilancio Ethernet e i contrasti sul guest, superando anche le dieci controprove negative. Le percentuali NFS qui sotto sono variazioni della durata nel guest, rispetto al vettore unico se non diversamente indicato.
+
+| Proposta | Evidenza | Decisione e prova che manca |
+| --- | --- | --- |
+| RX-SYNC | 524.288 combinazioni del controllo geometrico. Patch applicata e rimossa esattamente sul sorgente H3. | **Sospensione tecnica.** Il limite delle scritture DMA e la proprietà CPU dell'intero buffer dopo SKIP restano da provare prima di esporlo allo stack. Confrontare anche gli ACK e il costo aggiunto sui pacchetti pieni. Il driver è integrato nel kernel. |
+| RX-ALIGN, modo 20 | Prima scrittura rispetto al modo 0, −6,575% e +0,825%. Il prefisso da 128 B ha riscontro sul NAS. | **Riferimento senza vantaggio autonomo ripetuto.** Conservare il vettore unico per discriminare la cessione, evitando di conteggiarlo due volte. |
+| RX-PAGE tmpfs, modo 23 | Adozione di 4.096 pagine nuove, ultimi 37 B copiati. Prima scrittura −5,968% e −5,402%. Riscrittura +1,869% e +5,707%. Nel misto, 4.032 adozioni. | **Qualifica fisica rinviata.** Verificare su kernel predisposto reintegro RPC sotto pressione, isolamento del parametro globale, scrittori concorrenti, troncamento e ripresa dopo ENOSPC. Replicare il profilo N256 con primo popolamento e riscrittura separati. |
+| Stop al primo riscontro, modo 24 | Perde tutte e 4.032 le opportunità del caso misto. | **Esclusione come politica generale** per l'effetto sul lavoro utile, anche se abbatte le offerte inutili sul file pieno. |
+| RX-PAGE ext4, modo 25 | 4.031 e 3.966 pagine adottate su 4.096 in estensione. Durata −6,503% e −6,243%. Scrittura su pagine presenti +0,223% e −2,830%. Journal, delayed allocation e writeback originari. | **Qualifica d'integrità indipendente.** Ripetere errori reali, concorrenza, file sparsi, truncate, interruzione e recupero del journal prima di qualunque uso su dischi reali. La prova ENOSPC forzata ha recuperato il donatore prima del retry nativo. Il controllo dopo uno smontaggio pulito non copre il recupero dopo interruzione. |
+
+In DIAG v2 NFSD, SUNRPC ed ext4 sono moduli. Shmem e il percorso di scrittura nelle pagine del kernel sono integrati. I due oggetti NFSD sperimentali importano `shmem_rx_register` e `shmem_rx_withdraw`. L'oggetto ext4 richiede anche `rxext_get_folio`. Queste funzioni sono esportate dai rispettivi kernel sperimentali e assenti nella tabella di DIAG v2. La sostituzione in RAM dei soli moduli lascerebbe riferimenti irrisolti. La raccolta fisica attuale si può usare per quantificare la copia e verificare la fixture originale. Non dimostra il rendimento delle pagine cedute sul Kirkwood.
+
+Per SDMA128 restano da verificare compatibilità del burst e coerenza sul 6282. CB128 richiede una misura del costo di copia e del ritorno di proprietà al dispositivo. L'anticipo fisso del refill resta fuori dalla selezione per l'aumento della permanenza in RX. Conservare separatamente il regolatore di porta, MAP2 ed EJP in attesa di identificazione hardware. I dati su ACK, TxEnd e recuperi sono trasferiti a TX-RECLAIM-01. Questa valutazione lascia invariati i crediti H3.
+
+Le [impronte](evidence/asym-01-phy/v6/SHA256SUMS.txt) collegano le verifiche di compatibilità al [metodo di riproduzione](evidence/asym-01-phy/v6/method.txt).
+
 ## Da dove vengono i 30 errori su GE1?
 
 **Il primo RX128 ha scartato 30 descrittori con `ERROR_SUMMARY`.**

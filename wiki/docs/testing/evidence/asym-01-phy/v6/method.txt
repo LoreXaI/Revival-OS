@@ -1,0 +1,33 @@
+ASYM-01-PHY v6 · Compatibilità, 30 dicembre 2026
+
+Riferimento H3 a6c926c, kernel diagnostico della 1.91 con modifica 9e868aab.
+Consegna del simulatore 287551204b0400c9466209b3c3c659bc388af78f.
+Origini private in hr-softirq-01/a/replica, asym-01-phy/a/tmpfs/h3only
+e asym-01/c/converge/h3-artifacts. Nessun caricamento di moduli sul NAS.
+
+Dalla radice della candidata, con sim impostato alla root del simulatore
+
+  d=wiki/docs/testing/evidence/asym-01-phy/v6
+  (cd "$d" && sha256sum -c SHA256SUMS.txt)
+  python3 -B tools/asym-01-phy/availability.py "$d/availability.json" --sim "$sim"
+
+Senza --sim verifica la sola coerenza interna. Con --sim verifica gli input,
+le patch e i contrasti archiviati, espressi in variazioni percentuali della
+durata nel guest, sempre con i due ordini separati. Per ricostruirli
+
+  e="$sim/wiki/docs/testing/evidence/asym01-selezione/v1"
+  cd "$sim/tools/kirkwood-sim/asym01/convergence"
+  python3 -B ether/ether.py "$sim" | cmp - "$e/ether.json"
+  python3 -B reduce.py "$e/observations.json" | cmp - "$e/results.json"
+  python3 -B check.py "$e"
+  python3 -B ../rxsync/test.py "$driver" | cmp - ../rxsync/expected.json
+
+driver è il percorso assoluto di mv643xx_eth.c H3, impronta REF in
+driver_replay. La prova geometrica è distinta dalla proprietà DMA sul 6282.
+Per ripetere il rilievo ABI aggiungere ad availability.py --objects e sei
+percorsi privati in ordine. Occorrono le directory di build con .config e
+Module.symvers di DIAG, H3 tmpfs e H3 combinata, poi nfsd.ko tmpfs ridotto,
+nfsd.ko combinato ed ext4.ko combinato. readelf -Ws estrae gli import UND
+dei due prefissi sperimentali. Gli SHA-256 identificano gli oggetti esatti.
+La prova basta a dimostrare la dipendenza mancante. Non certifica la
+compatibilità di tutte le altre interfacce o la correttezza dei moduli.
