@@ -92,6 +92,8 @@ def rebuild(path):
     ra = dict(physical_delta=resolution.storage(data), guest=grants, markers=readahead.evaluate(data))
     rx = dict(cb128=cb128.evaluate(data), memory=memory.evaluate(data))
     results = {'tx.json':tx,'read.json':ra,'rx.json':rx,'idle.json':background(data)}
+    results['idle.json']['sensitivity'] = resolution.sensitivity(
+        results['idle.json'], tx['guard'], rx['memory'])
     files = {k:h3.render(v) for k,v in results.items()}
     files.update({k:(HERE/k).read_bytes() for k in ('closed.json','edges.json')})
     rev = subprocess.check_output(['git','log','-1','--format=%H','--','sim09',

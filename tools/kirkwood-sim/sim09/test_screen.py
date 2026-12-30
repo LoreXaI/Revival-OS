@@ -47,3 +47,17 @@ class Screen(unittest.TestCase):
         data['ordinary']['closed']['tasks'] += 1
         with self.assertRaises(ValueError):
             quiet(data)
+
+    def test_scales_do_not_adjust_measurements(self):
+        from .resolution import sensitivity
+        idle = dict(intervals=[dict(busy_pct=v) for v in (1, 2, 3, 4)])
+        tx = dict(doses=[dict(mib=256, assumed_AA_ms_MiB=0, body_s=2,
+                              net_ms={'500':5})])
+        mem = dict(refill_ns=[100], page_vs_20=dict(tmpfs_first=dict(
+            margin_ns=[[4000000,3999999,0,-1]])))
+        x = sensitivity(idle, tx, mem)
+        self.assertEqual(x['guard_signal_pp_by_ns']['500'], .25)
+        self.assertEqual(x['constant_standby_equivalent_ms'], [20,40,60,80])
+        self.assertEqual(x['tmpfs_first_16MiB_plus_37_min_count_20ms']['100'], [5,6,None,None])
+        self.assertFalse(x['applied_to_loaded_measurements'])
+        self.assertNotIn('sensitivity',idle)

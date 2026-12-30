@@ -88,3 +88,24 @@ def storage(data):
                 rows[str(cap)] = [diff(ids[0],2),diff(ids[1],-1)]
         out[kind] = rows
     return out
+
+
+def sensitivity(idle, tx, memory):
+    """Independent scale comparisons. No subtraction from measured CPU time."""
+    rates = [r['busy_pct'] for r in idle['intervals']]
+    check(len(rates)==4 and min(rates)>=0 and max(rates)<=100, 'four backgrounds')
+    frame = tx['doses'][0]
+    check(frame['mib']==256 and frame['assumed_AA_ms_MiB']==0, 'body')
+    guard = {ns:round(ms/(10*frame['body_s']),6) for ns,ms in frame['net_ms'].items()}
+    # Number of first writes on separate fresh files at equal cost, with
+    # untouched eligibility. Not a forecast for one long stream or rewrites.
+    from math import ceil
+    case = memory['page_vs_20']['tmpfs_first']
+    repetitions = {
+        str(cost): [ceil(2*TICK_NS/saving) if saving>0 else None for saving in margins]
+        for cost,margins in zip(memory['refill_ns'],case['margin_ns'])}
+    return dict(observed_standby_pct=rates, duration_s=frame['body_s'],
+                constant_standby_equivalent_ms=[round(x*10*frame['body_s'],4) for x in rates],
+                guard_signal_pp_by_ns=guard, tmpfs_first_16MiB_plus_37_min_count_20ms=repetitions,
+                applied_to_loaded_measurements=False,
+                interpretation='Counterfactual constant rates only. No prediction of loaded noise or task timing.')
