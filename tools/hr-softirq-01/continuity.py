@@ -10,7 +10,7 @@ from math import hypot, sin, cos, tau
 from statistics import median
 
 MS = 10**6
-THRESHOLDS = (1, 2, 4, 6, 8, 10, 16, 32)
+THRESHOLDS = (1, 2, 4, 5, 6, 8, 10, 16, 32)
 
 
 def require(ok):
@@ -86,8 +86,8 @@ def rx84(record, *, control=16, burst=0, busy_ticks=None):
 
 
 def probe_cost(off1, obs, off2):
-    """16 MiB OFF/ON/OFF. Same mode and endpoint must be bound upstream."""
-    require(all(r['mib'] == 16 and r['control'] == off1['control'] and not r['burst']
+    """16 or 256 MiB OFF/ON/OFF. Same mode and endpoint must be bound upstream."""
+    require(all(r['mib'] == off1['mib'] and r['mib'] in (16, 256) and r['control'] == off1['control'] and not r['burst']
                 for r in (off1, obs, off2)))
     a, on, b = [r['elapsed_ns'] for r in (off1, obs, off2)]
     margin = max(max(a, b)*.05, abs(a-b))
