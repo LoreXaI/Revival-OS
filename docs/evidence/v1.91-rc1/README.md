@@ -1,5 +1,9 @@
 # Revival OS 1.91-rc1 · Evidenze della preview
 
+## H3 con BBL e LCD · 30 dicembre 2026
+
+La p1 installata `2dbe2c52` conserva il DTB SATA-01B nella NOR. [Distinta e ricevuta di avvio](../../../wiki/docs/testing/h3-191.md) · [Qualifica eSATA da completare](../../../wiki/docs/testing/sata-01-r.md#scheda). Le sezioni seguenti documentano avvii precedenti.
+
 ## Candidata 96 · 27 dicembre 2026
 
 La candidata sperimentale avviata sul TS-419P+ usa H3 con riarmo NAPI condizionale, DTB SATA-01B, ext4 modulare e P4 riconciliata. [Riscontro di avvio e limiti](../../../wiki/docs/testing/p4.md) · [Changelog](../../../wiki/docs/changelog.md) · [Ricostruzione e ripiego](../../../kernel/candidate-191/README.md). La stessa etichetta 1.91-rc1 compare sulle anteprime storiche. Verificare sempre le impronte.

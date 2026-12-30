@@ -2,7 +2,9 @@
 
 **SATA-01-R · TS-419P+ 6282 LCD · 30 dicembre 2026.** Il NAS espone due porte del Kirkwood e quattro del Marvell 7042. I due membri RAID1 restano sul 7042. La candidata standalone incorpora ora nella propria ricetta **H3-01B**, già caricato sul NAS. La ricostruzione restituisce gli stessi byte. Le due prese eSATA attendono la [prova con dischi dedicati](#scheda).
 
-[Collaudi](index.md) · [Installazione 96](p4.md) · [Immagine in servizio](opt-01.md) · [Identificazione in dashboard](console-191.md)
+[Collaudi](index.md) · [Installazione 96](p4.md) · [H3 installata](h3-191.md) · [Avvio storico OPT-01](opt-01.md) · [Identificazione in dashboard](console-191.md)
+
+Le due riletture della NOR al rientro da DIAG v2 contengono il DTB `5864b79f`. L’aggiornamento della p1 a `2dbe2c52` ha lasciato invariata la NOR. L’enumerazione dei PHY con prese vuote non dimostra il collegamento di un disco esterno.
 
 ## Perché mantenere 01B?
 

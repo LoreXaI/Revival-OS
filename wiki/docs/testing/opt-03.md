@@ -15,6 +15,8 @@ delle softirq, [NFS N256](opt-02-phy.md). Al termine di ciascun passaggio
 B ha riattivato il monitor normale e verificato identità, seriale e
 ritiro dei file temporanei. Nessun aggiornamento della root per queste prove.
 
+La [verifica fisica LCD-EVENT](h3-191.md#lcd-event) sulla p1 `2dbe2c52` conferma anche la reattività percepita durante la perdita e il ripristino della rete.
+
 ## Che cosa cambia se spostiamo la scadenza?
 
 Il confronto usa il medesimo processo di custodia, con tre prestiti

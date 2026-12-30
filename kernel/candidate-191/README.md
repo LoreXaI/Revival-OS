@@ -1,5 +1,7 @@
 # Candidata sperimentale 1.91 · composizione 96
 
+Questa ricetta descrive la base kernel H3 e il DTB SATA-01B. Per i moduli e la p1 della candidata installata consultare la [distinta aggiornata](../../wiki/docs/testing/h3-191.md).
+
 Ricetta privata riproducibile su file ordinari per il TS-419P+ 6282. Nessuna
 abilitazione del programma di scrittura. La serie comune 6.12 resta invariata.
 Vedere [distinta e limiti](../../wiki/docs/testing/p4.md).
@@ -55,7 +57,7 @@ comprende una prova senza gli ingressi privati.
 
 Questi comandi documentano la coppia **96**. Per riprodurre esattamente i
 suoi 50 moduli usare la serie del commit `ad9648d` nel checkout di prova.
-La serie corrente comprende anche 0010 e 0011. La [candidata integrata](../../wiki/docs/testing/opt-01.md)
+La serie corrente comprende anche 0010 e 0011. La [candidata integrata](../../wiki/docs/testing/h3-191.md)
 conserva la NOR della 96, con moduli RAID1 e componenti applicativi aggiornati
 in p1. Il ritorno storico qui sotto è riferito al profilo P4 originario.
 

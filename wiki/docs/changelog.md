@@ -1,6 +1,12 @@
 # Changelog 1.91 rispetto alla stabile 1.90
 
-**Candidata sperimentale · 30 dicembre 2026 · TS-419P+.** La [stabile 1.90](testing/v1.90.md) è il riferimento. La [composizione N256](testing/opt-02-phy.md) con LDMIA-U, CTR e MC-14 è la base del [profilo con LCD a eventi e supervisore nativo](testing/opt-03.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
+**Candidata installata il 30 dicembre 2026 sul TS-419P+.** La [stabile 1.90](testing/v1.90.md) resta il riferimento. La versione visualizzata `1.91-rc1` è comune a più revisioni. L’[avvio verificato](testing/h3-191.md) riguarda H3 con p1 `2dbe2c52`. L’anteprima sorgente pubblicata r4 è precedente.
+
+- **Storage e servizi.** [RAID1 LDMIA-U](testing/raid1-191.md), [CTR/CESA per Samba e MC-14 per rTorrent](testing/opt-01.md), [NFS con blocchi massimi di 256 KiB](testing/opt-02-phy.md). L’anticipo di lettura MD resta a 128 KiB.
+- **eSATA.** La patch [SATA-01B](testing/sata-01-r.md) abilita entrambe le porte Kirkwood con MPP15 e MPP16. DTB `5864b79f` verificato nella NOR. Resta la [prova di ciascuna presa con disco dedicato](testing/sata-01-r.md#scheda).
+- **Monitoraggio.** [OPT-03](testing/opt-03.md) porta il supervisore in C e il monitor LCD a eventi. La candidata mantiene RX128, TX512 e le temporizzazioni H3. Le varianti DIAG-V3 e RAID1-BBL-02 restano sperimentali.
+
+**[LCD-EVENT sul Feroceon](testing/h3-191.md#lcd-event).** Dopo la rimozione del polling del monitor da 300 ms, il display ha segnalato la disconnessione Ethernet, rilevato il ritorno del collegamento e aggiornato l’indirizzo IP senza ritardo percepibile né intervento manuale sul servizio.
 
 La [qualifica RAID1-READ](testing/raid1-read-phy.md) conferma
 l’anticipo di 128 KiB su md0. I valori superiori aumentano le letture
@@ -210,4 +216,4 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 
 ## Limiti della candidata
 
-La 1.90 resta la [stabile](testing/v1.90.md). La configurazione sperimentale SMB con limite READ da 1 MiB, la cessione RAID1 R, i prototipi di riciclo Ethernet e le sonde diagnostiche di ricerca restano fuori dalla composizione. Le prove residue di concorrenza, comprese le copie lunghe e la continuità video durante il completamento di aMule, passano alla qualifica integrata. L'identificazione fisica delle baie e il supporto eSATA richiedono riscontri sulla configurazione reale.
+La 1.90 resta la [stabile](testing/v1.90.md). La configurazione sperimentale SMB con limite READ da 1 MiB, la cessione RAID1 R, i prototipi di riciclo Ethernet e le sonde diagnostiche di ricerca restano fuori dalla composizione. Le prove residue di concorrenza, comprese le copie lunghe e la continuità video durante il completamento di aMule, passano alla qualifica integrata. Restano da verificare la corrispondenza fisica delle baie e i trasferimenti su entrambe le prese eSATA.

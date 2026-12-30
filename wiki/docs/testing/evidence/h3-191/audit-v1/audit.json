@@ -1,0 +1,147 @@
+{
+  "p1": [
+    {
+      "sha256": "2e6dee83c928385d2c5b20ad8fc68f05c1939c34c97551b95ae28e7bae9a7719",
+      "files_and_symlinks": 1378,
+      "changed": [],
+      "checked": 0
+    },
+    {
+      "sha256": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+      "files_and_symlinks": 1378,
+      "changed": [
+        "/usr/lib/libtorrent.so.21.0.0",
+        "/usr/lib/revival/samba-s1/tx.so",
+        "/usr/share/revival/samba-s1/SHA256SUMS"
+      ],
+      "checked": 3
+    },
+    {
+      "sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+      "files_and_symlinks": 1378,
+      "changed": [
+        "/usr/sbin/revival-nfs-read-only"
+      ],
+      "checked": 7
+    },
+    {
+      "sha256": "15f48fd49a89dfb23cb63842d48baa8e7992582166728f0e5dec9fc5e81bdbfa",
+      "files_and_symlinks": 1379,
+      "changed": [
+        "/usr/libexec/revival/chassis/a125-monitor.lua",
+        "/usr/libexec/revival/chassis/qcontrol-lcd",
+        "/usr/libexec/revival/supervise-native",
+        "/usr/sbin/revival-supervise"
+      ],
+      "checked": 14
+    },
+    {
+      "sha256": "162452671d958dcd62f2b15339bd646cca65e8cfecdc972cdab7282e5abb8ac3",
+      "files_and_symlinks": 1379,
+      "changed": [
+        "/usr/lib/revival/storage-alert-cache.sh",
+        "/usr/libexec/revival-telemetry",
+        "/usr/libexec/revival/health-compat.sh",
+        "/usr/libexec/revival/storage-event",
+        "/usr/libexec/revival/storage-layout",
+        "/usr/libexec/revival/storage-layout-managed",
+        "/usr/libexec/revival/storage-protection",
+        "/usr/libexec/revival/storage-raid-boot",
+        "/usr/libexec/revival/storage-raid-common.sh",
+        "/usr/libexec/revival/storage-raid-replace",
+        "/usr/libexec/revival/storage-volumes",
+        "/usr/sbin/revival-raid-read-write",
+        "/usr/sbin/revival-storage-health",
+        "/usr/sbin/revival-storage-health-c",
+        "/usr/sbin/revival-storage-maintenance",
+        "/usr/share/revival-observer/public/observer.js",
+        "/usr/share/revival-observer/public/view-layout.js",
+        "/usr/share/revival-observer/public/view-storage-recovery.js"
+      ],
+      "checked": 30
+    },
+    {
+      "sha256": "2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40",
+      "files_and_symlinks": 1379,
+      "changed": [
+        "/usr/libexec/revival/chassis/a125-monitor.lua"
+      ],
+      "checked": 30
+    }
+  ],
+  "nor": {
+    "H3-01B.dtb": [
+      3750528,
+      "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a"
+    ],
+    "revival-direct.uImage": [
+      2097152,
+      "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+    ],
+    "RootFS1-stock.bin": [
+      4194304,
+      "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b"
+    ]
+  },
+  "git": [
+    "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+    "a20428ddd41169b1a732d9a5d3fafd6b1979140d",
+    "8b29e065118d6c5cbf47646b90be5228896f5d58",
+    "9c82e36548dd7048754bc786d1abac712727e4dc",
+    "a2618a8920cd8aa95d0396f33a327b13b7d4be9c",
+    "9171739c8f142a2dcfc3f6a73fef52547e34094a",
+    "c2d0cab569d378afee69eaf8322e2450eb82db93",
+    "f0d34d4be4932b3bcae907a05a0158be960e203c",
+    "fb459837fbe2cf2bdddbf32a457ba9c283f4ec5d",
+    "85c4a56ea1b64bdcffd78e5ef6b3923533624447",
+    "11f8fafa92813adcd843e825a467538242bcfadb",
+    "db7732f14d93c5af056107148564c28b5e3ce757",
+    "9a8e73e16184e16a1b5879b95654eea0cff85bab",
+    "6c6458aff1f6f43839f5ce0285a31bc949374076",
+    "12ac0ed6d4614ac9cdee6a3e555db1816be0ec6c",
+    "206bdf8a9781123b5ecb075330c0e2bd6775335c"
+  ],
+  "commit": "f0ca9462f2025a7ade51371bb96d4a884a4598ff",
+  "date": "2026-12-30",
+  "campaign": "H3-191",
+  "nor_readbacks": 2,
+  "patch_files_vs_v1.90": {
+    "apps/amule/web/upstream-3.2.0.patch": "b246d74a1db4a303f4a993506d57c356ce51d4f211e4f697464dec0e37e16a9e",
+    "apps/media/engine-patches/0027-scanner-work-class.patch": "e4142b1590b71c5bc91f7b3909140fb60fb59f302ae5039b8710b5df719e2ed2",
+    "apps/media/engine-patches/0028-scanner-wakeup.patch": "e1080de274f77c779c76cd70ac978a23089ea862d714be53afc61db4df3a0f9e",
+    "apps/rtorrent/cesa/chunk-preload.patch": "9c6c2ece7dd54965dfea1966cf5a312147ad19bc745b9b3de8465ed0d63e2506",
+    "apps/rtorrent/cesa/created-files.patch": "e59dc435d258e5611c28da65c6aad8532c33cda381c94768d3e6630d29609324",
+    "apps/rtorrent/cesa/magnet-batch.patch": "89c6dcc94cd06822a45670234de283c027481a2f1f07c59c2e2a325bd3f47209",
+    "apps/rtorrent/cesa/magnet-buffered-bitfield.patch": "9cba5d4113ebb523bc760b745722bb58a14a8a681244aa269597bccbe820ccde",
+    "apps/rtorrent/cesa/magnet-mse.patch": "2b34dd8145b27ffcf3536f6e290281012fd3bd958bed8b8d324353193109e6c3",
+    "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
+    "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28",
+    "buildroot/board/ts419/patches/linux/0010-raid1-check-ldmia.patch": "8013b70a65a06f8870f90886b1ef957a19a0cde21c16399ed2826c48d96c6470",
+    "buildroot/board/ts419/patches/linux/0011-raid1-check-reuse.patch": "fa274e1a51f34512869e5c08c6dd26675b20f605730497063aa623970343ea6e",
+    "buildroot/full-system/rcS-rtorrent.patch": "8c03db16b655c3c43c8f65868ebd44c94f60f24f9a7b021081336f78e31b09eb",
+    "buildroot/thermal-autonomy/lcd/qcontrol-a125-events.patch": "1679a46c5339561b0bc58a5813d94718e93c7118592c8377de2f46a95392fc0f",
+    "docs/evidence/v1.91-rc1/storage-concurrency-data/linux-6.18.68-md-clone-accounting.patch": "d0bd2f0af55e06ca5eb4262da53b001151bf05c7fe68a064dc5d70115bf2d40a",
+    "docs/evidence/v1.91-rc1/storage-concurrency-data/linux-mainline-0150134-md-clone-accounting.patch": "2b7681dc14dcd79dbdf0893f23d2aae646f49aecf489ac3c547ad62c24f6804f",
+    "kernel/candidate-191/0001-ext4-sysfs.patch": "8789dda69f7b001d967119e3924b0b604ee77d7ba9ff7978f891f92fb499db05",
+    "kernel/candidate-191/0002-napi-rearm.patch": "beb18691c1f3b434c3530e971a3ae8d11ef4c186cc22b3defeef97f0fe996b04",
+    "kernel/candidate-191/sata/SATA-01B-ts419-6282.patch": "4790c1bb3053e47a63969d5eb73445cbb1c5a41f2a4004e48b2b0cd2ec10d673",
+    "kernel/hr-softirq-01/cause.patch": "f834c3045a2d7ed13975c0083ce41c1aa7e61a46e53e099f80a325a8f0c2e6d5",
+    "kernel/hr-softirq-01/events.patch": "493588d3101e223bddc07bb84f24c1dc692333e3c14ca34c5aa0fe8b23631188",
+    "kernel/hr-softirq-01/kick.patch": "3bbbe99befd55b62c2063fcd89f9ec0b5d3f743dd98d4b65d1eca01ccb2b2f3d",
+    "kernel/hr-softirq-01/softirq.patch": "56ba7f526a90cfe537b78cdcb04e738bc126c7e330e5b7aa7f55671ac872ff54",
+    "tools/asym-01-phy/rx84-13.patch": "9c1c0da6c834d44cdff29928bda43341b1bbae1940981e5e8148af946531850a",
+    "tools/asym-01-phy/rx84-16.patch": "4cc2f0b88338f584db4040711fd57fe30c9d85f3e8d9d62d17738f6f8c509019",
+    "tools/asym-01-phy/rx84-tcp.patch": "e14db5918e106c98701a8aac7478f193bdec4c62be323f7444e39c24f4f59705",
+    "tools/opt-03/discovery/revival-discovery.patch": "5ca1c54fd72cd2089aa5778f6121fc542f87e14e121818cd7af36bcdf3536d32",
+    "tools/opt-03/lcd/lcd-bbl.patch": "fcefc96c12ea55c06602e9be7f6cd0f78965c47ee17a7c1125f6c63abce090a7",
+    "tools/opt-03/lcd/lcd-cache.patch": "567c1211726a7325d6198d212dee808e2eb58e0b4350596bda58bebf6c716108",
+    "tools/opt-03/lcd/lcd-events.patch": "1679a46c5339561b0bc58a5813d94718e93c7118592c8377de2f46a95392fc0f",
+    "tools/opt-03/recover/nfs-fixture.patch": "3d812806c225881b852b94c3b2faf3248d5f14c0c1e34f598a7714a4de15dcac",
+    "tools/opt-03/recover/nfs.patch": "1ace8228137a1a054c0e185120a65b9bd8c50ba99bef2de1ec7e44b0bd0ce24c",
+    "tools/opt-03/recover/observer.patch": "650817c9ae87fa4114f0bf340386cb546f224830bbdc2b982b5c718a214875f0",
+    "tools/opt-03/recover/rt.patch": "8272f84e385ad291a444d8ce17e3e92b52f549dfa50ccd819f7ffb2017209517",
+    "tools/opt-03/recover/smb.patch": "2a53d35b62cc4c7118e7f8a5ec638cc22322c6b64ad68cdf7ca18af8c654fa1b",
+    "wiki/docs/testing/evidence/opt-02-phy/v1/N256.patch": "4d80bfe69bdb674ca38b16ba658b923e35e11117bbd58587da09fad6bfa5a147",
+    "wiki/docs/testing/evidence/opt-02-phy/v1/N512.patch": "d36e6e67b5b75bb9262a85c7e945649a5c35af0a0a99169e882f480775b988cf"
+  }
+}
