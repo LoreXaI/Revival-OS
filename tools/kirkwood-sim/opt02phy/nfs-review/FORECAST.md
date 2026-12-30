@@ -1,0 +1,7 @@
+# OPT-02-PHY · Concorrenza effettiva sul server
+
+Nella serie precedente il lettore RD non vede alcuna WRITE a NFSD in 12 intervalli su 12, mentre il processo concorrente alimenta la cache del client. Il p95 osservato non basta per attribuire il ritardo al lavoro in scrittura del server. A RA256 il p99 e il massimo miglioravano con N512 in entrambi gli ordini.
+
+Due processi su file distinti da 8 MiB si sincronizzano tramite FIFO prima del cronometro. Il client scrive a passi da 64 KiB e chiede fsync ogni MiB. Si prevede almeno una WRITE effettiva interna a RD. Prova conservativa con delta proc3 WRITE fra due campioni interamente compresi nelle 128 letture, su orologio monotono comune. Una variazione ai soli bordi esterni di RD non basta per dimostrare l'ordine esatto. Se manca una coppia interna con incremento, lasciare aperta l'attribuzione.
+
+N64 N256 N512 a RA128, N256 N512 a RA256, due ordini inversi. Con server N512 RA256 vincolare separatamente rsize o wsize a 256 KiB. Con passi da 64 KiB sono attese READ medie da 128 KiB a partire da N256. Previste 16 WRITE a N512 anche con rsize256 e 32 a N256 per 8 MiB, salvo frazionamenti. Se il malus di latenza segue wsize a parità di massimo server, considerare il limite selettivo su wsize. In caso contrario non generalizzare il vincolo. Valutare p95, p99, massimo, tempo fino all'ultimo completamento e persistenza. Conservare regressioni e segni discordi. Nessun NAS, nessuna promozione o riduzione delle garanzie. Client e server sullo stesso ARM926.

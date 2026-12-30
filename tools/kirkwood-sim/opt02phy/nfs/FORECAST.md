@@ -1,0 +1,5 @@
+# OPT-02-PHY · N512
+
+Guest ARM926 Linux 6.12.119 LDMIA-U su due membri sintetici ext4, pipe originale. Stessi due worker. Due ordini N64/N256/N512 e inverso. Lettura RO disallineata con EOF, scrittura RW corta sincronizzata e controllo dei byte dopo smontaggio client e rilascio cache, lettore e scrittore concorrenti su file distinti. N512 con client vincolato a 64 KiB come controprova. Attese circa 16 WRITE invece di 128 su 8 MiB allineati, nessun vantaggio sul numero di RPC a client vincolato. Accettabile per qualifica fisica solo con contenuti integri, assenza di errori, riattivazione e ripristino corretti. Un rallentamento sotto concorrenza va riportato separatamente dal conteggio delle RPC e dalla scelta lato server.
+
+Prima del primo boot si aggiungono N256 e N512 anche a RA md0 di 256 KiB e controllo di rilettura con posix_fadvise DONTNEED lato client, conservando il tempo di fsync separato. Attesi conteggi RPC analoghi fra RA128 e RA256 se il lettore consuma l'intero file. Variazioni di aggregazione sui dischi resteranno descrittive. Il primo tentativo di compilazione non ha prodotto guest per un confronto off_t non omogeneo.

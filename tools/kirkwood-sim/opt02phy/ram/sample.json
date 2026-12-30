@@ -1,0 +1,72 @@
+{
+  "events": [
+    "tmpfs /tmp/owner/root tmpfs rw,nosuid,nodev,noexec,relatime,size=49152k,nr_inodes=16,mode=550,gid=1000 0 0",
+    "PROBE prepare 33554569 OK",
+    "/tmp/owner/root  127.0.0.1(sync,wdelay,hide,no_subtree_check,fsid=43,mountpoint,anonuid=1000,anongid=1000,sec=sys,rw,secure,root_squash,all_squash)",
+    "BASE 32768",
+    "RAM 64",
+    "127.0.0.1:/tmp/owner/root /tmp/nfs-read nfs rw,nosuid,nodev,noexec,relatime,vers=3,rsize=65536,wsize=65536,namlen=255,hard,nolock,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=127.0.0.1,mountvers=3,mountport=20048,mountproto=tcp,local_lock=all,addr=127.0.0.1 0 0",
+    "PROBE read 33554569 OK",
+    "PROBE send 2097289 OK",
+    "PROBE verify 2097289 OK",
+    "READ: 513 513 0 55404 33620236 203 730 1025 0",
+    "WRITE: 33 33 0 2101120 4488 76 463 547 0",
+    "CREATE: 1 1 0 108 120 0 1 1 1",
+    "FSINFO: 2 2 0 168 160 0 5 6 0",
+    "COMMIT: 1 1 0 108 128 0 0 1 0",
+    "PROBE verify 2097289 OK",
+    "VERIFIED-RAM 64",
+    "RAM 256",
+    "127.0.0.1:/tmp/owner/root /tmp/nfs-read nfs rw,nosuid,nodev,noexec,relatime,vers=3,rsize=262144,wsize=262144,namlen=255,hard,nolock,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=127.0.0.1,mountvers=3,mountport=20048,mountproto=tcp,local_lock=all,addr=127.0.0.1 0 0",
+    "PROBE read 33554569 OK",
+    "PROBE send 2097289 OK",
+    "PROBE verify 2097289 OK",
+    "READ: 129 129 0 13932 33571084 17 145 199 0",
+    "WRITE: 9 9 0 2098336 1224 34 68 103 0",
+    "CREATE: 1 1 0 108 120 0 0 0 1",
+    "FSINFO: 2 2 0 168 160 0 1 1 0",
+    "COMMIT: 1 1 0 108 128 0 0 0 0",
+    "PROBE verify 2097289 OK",
+    "VERIFIED-RAM 256",
+    "RAM 512",
+    "127.0.0.1:/tmp/owner/root /tmp/nfs-read nfs rw,nosuid,nodev,noexec,relatime,vers=3,rsize=524288,wsize=524288,namlen=255,hard,nolock,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=127.0.0.1,mountvers=3,mountport=20048,mountproto=tcp,local_lock=all,addr=127.0.0.1 0 0",
+    "PROBE read 33554569 OK",
+    "PROBE send 2097289 OK",
+    "PROBE verify 2097289 OK",
+    "READ: 65 65 0 7020 33562892 12 120 190 0",
+    "WRITE: 5 5 0 2097872 680 1 15 17 0",
+    "CREATE: 1 1 0 108 120 0 0 0 1",
+    "FSINFO: 2 2 0 168 160 0 2 2 0",
+    "COMMIT: 1 1 0 108 128 0 0 0 0",
+    "PROBE verify 2097289 OK",
+    "VERIFIED-RAM 512",
+    "RETURN 32768",
+    "VETO-BUSY",
+    "RETURN 32768",
+    "RAM-CLOSED",
+    "VERIFIED LDMIA-U services raid1 2 1.0",
+    "FINISH rc=0"
+  ],
+  "excluded": {
+    "console": "1cefd0df24e7ee9dfc4cefaff0da4a897e8cf2e4ecd6a8a9da4cc0d366af9587",
+    "start.json": "dfbede9b6891d39eab0de7b79ab1af3b61d667bd803b5c9d3c8d1686221bc5fd"
+  },
+  "input": {
+    "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+    "kernel": "c646275046a2d25ce0dc8ced7fd4b296bf4aec557ccf00db4633c2ddf12ff67e",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+    "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+  },
+  "pins": {
+    "console": "3e0f3594e5149e4ab1f5df1c3890706eac7bcdc59471ca39fdaed5ea4144b338",
+    "start.json": "ce40dd0787275cca7c54dc3c435bb45a13edfb4ef1871ef69053a0fb4c04cbc9"
+  },
+  "sources": {
+    "guest.py": "2f8cdd1fe10ccb1b145d27b8c857cf213ed9b64dbc9cc3b88f1712e50099a39b",
+    "probe.c": "135832310e496c52d311d653c6e7ae1d6c4fa663e242d8e35ced42054525d638",
+    "services.sh": "a76171c52d81d0fa1a47ac432a92ff8beef07e03872355a7ad5622b3bce3a9fb"
+  }
+}

@@ -1,0 +1,22 @@
+MEDIA READY
+MEDIA GET id=1 status=200 offset=0 size=276824064
+MEDIA SF id=1 offset=0 ask=276824064 ret=276824064 errno=0 next=276824064
+MEDIA DONE id=1 sent=276824064 calls=1 fallback=0 errno=0 complete=1
+MEDIA GET id=2 status=206 offset=123 size=4877
+MEDIA SF id=2 offset=123 ask=4877 ret=4877 errno=0 next=5000
+MEDIA DONE id=2 sent=4877 calls=1 fallback=0 errno=0 complete=1
+MEDIA GET id=3 status=206 offset=276823040 size=1024
+MEDIA SF id=3 offset=276823040 ask=1024 ret=1024 errno=0 next=276824064
+MEDIA DONE id=3 sent=1024 calls=1 fallback=0 errno=0 complete=1
+MEDIA GET id=4 status=206 offset=276824032 size=32
+MEDIA SF id=4 offset=276824032 ask=32 ret=32 errno=0 next=276824064
+MEDIA DONE id=4 sent=32 calls=1 fallback=0 errno=0 complete=1
+MEDIA REJECT id=5 status=416
+MEDIA REJECT id=6 status=416
+MEDIA GET id=7 status=200 offset=0 size=276824064
+MEDIA SF id=7 offset=0 ask=276824064 ret=2684416 errno=0 next=2684416
+MEDIA SF id=7 offset=2684416 ask=274139648 ret=-1 errno=32 next=2684416
+MEDIA DONE id=7 sent=2684416 calls=2 fallback=0 errno=32 complete=0
+MEDIA GET id=8 status=206 offset=10 size=1
+MEDIA SF id=8 offset=10 ask=1 ret=1 errno=0 next=11
+MEDIA DONE id=8 sent=1 calls=1 fallback=0 errno=0 complete=1
