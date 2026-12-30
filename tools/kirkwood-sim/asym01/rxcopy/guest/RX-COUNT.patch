@@ -1,0 +1,135 @@
+--- a/net/sunrpc/svcsock.c
++++ b/net/sunrpc/svcsock.c
+@@ -434,7 +434,13 @@
+ 		iov_iter_advance(&msg.msg_iter, seek);
+ 		buflen -= seek;
+ 	}
+-	len = svc_tcp_sock_recvmsg(svsk, &msg);
++	{
++		extern void rxwatch(unsigned int, int);
++
++		rxwatch(0, 1);
++		len = svc_tcp_sock_recvmsg(svsk, &msg);
++		rxwatch(0, 0);
++	}
+ 	if (len > 0)
+ 		svc_flush_bvec(bvec, len, seek);
+ 
+--- a/net/sunrpc/svc_xprt.c
++++ b/net/sunrpc/svc_xprt.c
+@@ -669,6 +669,13 @@
+ 		pages = RPCSVC_MAXPAGES;
+ 	}
+ 
++	{
++		extern unsigned long rxholes;
++		unsigned long k;
++
++		for (k = 0; k < pages; k++)
++			rxholes += !rqstp->rq_pages[k];
++	}
+ 	for (filled = 0; filled < pages; filled = ret) {
+ 		ret = alloc_pages_bulk_array(GFP_KERNEL, pages,
+ 					     rqstp->rq_pages);
+--- a/lib/iov_iter.c
++++ b/lib/iov_iter.c
+@@ -13,6 +13,66 @@
+ #include <linux/instrumented.h>
+ #include <linux/iov_iter.h>
+ 
++#include <linux/proc_fs.h>
++#include <linux/seq_file.h>
++/* Diagnostic guest only, UP, nonpreemptible, exactly two nfsd. */
++static struct task_struct *watch[2][2];
++static unsigned long count_rx[2][10];
++unsigned long rxholes;
++void rxwatch(unsigned int stage, int active);
++void rxwatch(unsigned int stage, int active)
++{
++	struct task_struct **t = watch[stage];
++	unsigned int k;
++
++	for (k = 0; k < 2; k++) {
++		if (active ? !t[k] : t[k] == current) {
++			t[k] = active ? current : NULL;
++			count_rx[stage][0] += active;
++			return;
++		}
++	}
++	WARN_ON_ONCE(1);
++}
++
++static noinline void rxobserve(int stage, void *src, void *dst, size_t n)
++{
++	unsigned long *c = count_rx[stage], mix;
++
++	if ((watch[stage][0] != current && watch[stage][1] != current) ||
++	    in_interrupt() || !n)
++		return;
++	mix = (unsigned long)src | (unsigned long)dst;
++	c[1]++;
++	c[2] += n;
++	c[3] += n == PAGE_SIZE;
++	c[4] += n <= 512;
++	c[5] += !(mix & 3);
++	c[6] += !(mix & 7);
++	c[7] += !(mix & 31);
++	c[8] += !offset_in_page(src);
++	c[9] += !offset_in_page(dst);
++}
++
++static int rx_show(struct seq_file *m, void *v)
++{
++	unsigned int i, j;
++
++	seq_printf(m, "COPIES %lu", rxholes);
++	for (i = 0; i < 2; i++)
++		for (j = 0; j < 10; j++)
++			seq_printf(m, " %lu", count_rx[i][j]);
++	seq_putc(m, '\n');
++	return 0;
++}
++static int __init rxstat_init(void)
++{
++	return proc_create_single("rxcopy", 0400, NULL, rx_show) ? 0 : -ENOMEM;
++}
++late_initcall(rxstat_init);
++
++
++
+ static __always_inline
+ size_t copy_to_user_iter(void __user *iter_to, size_t progress,
+ 			 size_t len, void *from, void *priv2)
+@@ -62,6 +122,7 @@
+ size_t memcpy_to_iter(void *iter_to, size_t progress,
+ 		      size_t len, void *from, void *priv2)
+ {
++	rxobserve(0, from + progress, iter_to, len);
+ 	memcpy(iter_to, from + progress, len);
+ 	return 0;
+ }
+@@ -70,6 +131,7 @@
+ size_t memcpy_from_iter(void *iter_from, size_t progress,
+ 			size_t len, void *to, void *priv2)
+ {
++	rxobserve(1, iter_from, to + progress, len);
+ 	memcpy(to + progress, iter_from, len);
+ 	return 0;
+ }
+--- a/fs/nfsd/vfs.c
++++ b/fs/nfsd/vfs.c
+@@ -1280,7 +1280,13 @@
+ 	if (verf)
+ 		nfsd_copy_write_verifier(verf, nn);
+ #ifdef REVIVAL_RXPAGE
+-	host_err = rxpage_write(rqstp, file, &iter, &pos, flags);
++	{
++		extern void rxwatch(unsigned int, int);
++
++		rxwatch(1, 1);
++		host_err = rxpage_write(rqstp, file, &iter, &pos, flags);
++		rxwatch(1, 0);
++	}
+ #else
+ 	host_err = vfs_iter_write(file, &iter, &pos, flags);
+ #endif

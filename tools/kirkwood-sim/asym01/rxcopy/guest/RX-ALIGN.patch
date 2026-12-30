@@ -1,0 +1,206 @@
+--- a/include/linux/sunrpc/svcsock.h
++++ b/include/linux/sunrpc/svcsock.h
+@@ -38,6 +38,7 @@
+ 	/* Total length of the data (not including fragment headers)
+ 	 * received so far in the fragments making up this rpc: */
+ 	u32			sk_datalen;
++	u16			sk_rx_pad; /* private physical slack after head */
+ 
+ 	struct page_frag_cache  sk_frag_cache;
+ 
+--- a/net/sunrpc/svcsock.c
++++ b/net/sunrpc/svcsock.c
+@@ -410,7 +410,7 @@
+  * has been received into a partial page.
+  */
+ static ssize_t svc_tcp_read_msg(struct svc_rqst *rqstp, size_t buflen,
+-				size_t seek)
++				size_t seek, size_t head)
+ {
+ 	struct svc_sock *svsk =
+ 		container_of(rqstp->rq_xprt, struct svc_sock, sk_xprt);
+@@ -424,6 +424,8 @@
+ 
+ 	for (i = 0, t = 0; t < buflen; i++, t += PAGE_SIZE)
+ 		bvec_set_page(&bvec[i], rqstp->rq_pages[i], PAGE_SIZE, 0);
++	if (head)
++		bvec[0].bv_len = head; /* first call only, seek == 0 */
+ 	rqstp->rq_respages = &rqstp->rq_pages[i];
+ 	rqstp->rq_next_page = rqstp->rq_respages + 1;
+ 
+@@ -1079,7 +1081,7 @@
+ 
+ 	if (!len)
+ 		return 0;
+-	npages = (len + PAGE_SIZE - 1) >> PAGE_SHIFT;
++	npages = (len + svsk->sk_rx_pad + PAGE_SIZE - 1) >> PAGE_SHIFT;
+ 	for (i = 0; i < npages; i++) {
+ 		if (rqstp->rq_pages[i] != NULL)
+ 			put_page(rqstp->rq_pages[i]);
+@@ -1098,7 +1100,7 @@
+ 	if (svsk->sk_datalen == 0)
+ 		return;
+ 	len = svsk->sk_datalen;
+-	npages = (len + PAGE_SIZE - 1) >> PAGE_SHIFT;
++	npages = (len + svsk->sk_rx_pad + PAGE_SIZE - 1) >> PAGE_SHIFT;
+ 	for (i = 0; i < npages; i++) {
+ 		svsk->sk_pages[i] = rqstp->rq_pages[i];
+ 		rqstp->rq_pages[i] = NULL;
+@@ -1112,7 +1114,7 @@
+ 	if (svsk->sk_datalen == 0)
+ 		goto out;
+ 	len = svsk->sk_datalen;
+-	npages = (len + PAGE_SIZE - 1) >> PAGE_SHIFT;
++	npages = (len + svsk->sk_rx_pad + PAGE_SIZE - 1) >> PAGE_SHIFT;
+ 	for (i = 0; i < npages; i++) {
+ 		if (svsk->sk_pages[i] == NULL) {
+ 			WARN_ON_ONCE(1);
+@@ -1123,6 +1125,7 @@
+ 	}
+ out:
+ 	svsk->sk_tcplen = 0;
++	svsk->sk_rx_pad = 0;
+ 	svsk->sk_datalen = 0;
+ }
+ 
+@@ -1211,6 +1214,62 @@
+ 	svsk->sk_marker = xdr_zero;
+ }
+ 
++/* ARM926 guest only. 0 native, 1 prefix, 2 speculative vector. */
++static unsigned int rx_align;
++module_param(rx_align, uint, 0600);
++
++/* Layout filter only. The original RPC, auth, DRC and VFS checks still
++ * process the entire logical record. Validate AUTH_SYS geometry too. */
++static bool rx_write_shape(const __be32 *p, unsigned int h, unsigned int data)
++{
++	unsigned int name, groups, fh, i, words = h / 4;
++
++	if (h < 84 || h > 512 || (h & 3) || !data || (data & ~PAGE_MASK))
++		return false;
++	if (p[1] || ntohl(p[2]) != 2 || ntohl(p[3]) != 100003 ||
++	    ntohl(p[4]) != 3 || ntohl(p[5]) != 7 || ntohl(p[6]) != 1)
++		return false;
++	name = ntohl(p[9]);
++	if (name > 255)
++		return false;
++	i = 12 + DIV_ROUND_UP(name, 4);
++	if (i >= words)
++		return false;
++	groups = ntohl(p[i++]);
++	if (groups > 16 || i + groups + 8 >= words)
++		return false;
++	i += groups;
++	if (ntohl(p[7]) != (i - 8) * 4 || p[i] || p[i + 1])
++		return false;
++	fh = ntohl(p[i + 2]);
++	if (!fh || fh > 64 || i + 8 + DIV_ROUND_UP(fh, 4) != words)
++		return false;
++	return !(ntohl(p[words - 4]) & ~PAGE_MASK) &&
++	       ntohl(p[words - 3]) == data && ntohl(p[words - 2]) <= 2 &&
++	       ntohl(p[words - 1]) == data;
++}
++
++/* On a vector miss compact only the bytes received so far. */
++static void rx_compact(struct svc_rqst *rq, size_t h, size_t left)
++{
++	unsigned int i;
++	size_t gap = PAGE_SIZE - h;
++
++	for (i = 1; left; i++) {
++		void *prev = page_address(rq->rq_pages[i - 1]);
++		void *src = page_address(rq->rq_pages[i]);
++		size_t n = min_t(size_t, left, PAGE_SIZE);
++
++		memcpy(prev + h, src, min(n, gap));
++		flush_dcache_page(rq->rq_pages[i - 1]);
++		if (n > gap) {
++			memmove(src, src + gap, n - gap);
++			flush_dcache_page(rq->rq_pages[i]);
++		}
++		left -= n;
++	}
++}
++
+ /**
+  * svc_tcp_recvfrom - Receive data from a TCP socket
+  * @rqstp: request structure into which to receive an RPC Call
+@@ -1234,7 +1293,8 @@
+ 	struct svc_sock	*svsk =
+ 		container_of(rqstp->rq_xprt, struct svc_sock, sk_xprt);
+ 	struct svc_serv	*serv = svsk->sk_xprt.xpt_server;
+-	size_t want, base;
++	size_t want, base, head, pad;
++	unsigned int mode;
+ 	ssize_t len;
+ 	__be32 *p;
+ 	__be32 calldir;
+@@ -1246,7 +1306,33 @@
+ 
+ 	base = svc_tcp_restore_pages(svsk, rqstp);
+ 	want = len - (svsk->sk_tcplen - sizeof(rpc_fraghdr));
+-	len = svc_tcp_read_msg(rqstp, base + want, base);
++	mode = READ_ONCE(rx_align);
++	head = want & ~PAGE_MASK;
++	if (!base && svc_sock_final_rec(svsk) && want > PAGE_SIZE &&
++	    head >= 84 && head <= 512 && !(head & 3) &&
++	    serv->sv_programs && serv->sv_programs->pg_prog == 100003 &&
++	    (mode == 1 || mode == 2)) {
++		const __be32 *hdr = rqstp->rq_arg.head[0].iov_base;
++
++		len = mode == 1 ? svc_tcp_read_msg(rqstp, head, 0, 0) :
++				svc_tcp_read_msg(rqstp, want, 0, head);
++		if (len < (ssize_t)head)
++			goto received;
++		if (rx_write_shape(hdr, head, want - head))
++			svsk->sk_rx_pad = PAGE_SIZE - head;
++		else if (mode == 2)
++			rx_compact(rqstp, head, len - head);
++		if (mode == 2)
++			goto received;
++		trace_svcsock_tcp_recv(&svsk->sk_xprt, head);
++		svsk->sk_tcplen += head;
++		svsk->sk_datalen += head;
++		want -= head;
++		base += head;
++	}
++	pad = svsk->sk_rx_pad;
++	len = svc_tcp_read_msg(rqstp, base + want + pad, base + pad, 0);
++received:
+ 	if (len >= 0) {
+ 		trace_svcsock_tcp_recv(&svsk->sk_xprt, len);
+ 		svsk->sk_tcplen += len;
+@@ -1258,6 +1344,8 @@
+ 		goto err_nuts;
+ 
+ 	rqstp->rq_arg.len = svsk->sk_datalen;
++	if (svsk->sk_rx_pad)
++		rqstp->rq_arg.head[0].iov_len = PAGE_SIZE - svsk->sk_rx_pad;
+ 	rqstp->rq_arg.page_base = 0;
+ 	if (rqstp->rq_arg.len <= rqstp->rq_arg.head[0].iov_len) {
+ 		rqstp->rq_arg.head[0].iov_len = rqstp->rq_arg.len;
+@@ -1278,6 +1366,7 @@
+ 		len = receive_cb_reply(svsk, rqstp);
+ 
+ 	/* Reset TCP read info */
++	svsk->sk_rx_pad = 0;
+ 	svsk->sk_datalen = 0;
+ 	svc_tcp_fragment_received(svsk);
+ 
+@@ -1309,6 +1398,7 @@
+ 	trace_svcsock_tcp_recv_eagain(&svsk->sk_xprt, 0);
+ 	goto err_noclose;
+ err_nuts:
++	svsk->sk_rx_pad = 0;
+ 	svsk->sk_datalen = 0;
+ err_delete:
+ 	trace_svcsock_tcp_recv_err(&svsk->sk_xprt, len);
+@@ -1471,6 +1561,7 @@
+ 
+ 		svsk->sk_marker = xdr_zero;
+ 		svsk->sk_tcplen = 0;
++		svsk->sk_rx_pad = 0;
+ 		svsk->sk_datalen = 0;
+ 		memset(&svsk->sk_pages[0], 0, sizeof(svsk->sk_pages));
+ 

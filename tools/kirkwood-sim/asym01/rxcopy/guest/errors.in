@@ -1,0 +1,41 @@
+rx=$(echo /sys/module/*/parameters/rx_align)
+pg=$(echo /sys/module/*/parameters/rxpage)
+test -w "$rx"
+echo "RXCFG $rx $pg"
+set +x
+
+for b in 0 2 1; do
+    echo 2 > "$rx"
+    if test "$b" = 0; then echo 0 > "$rx"; fi
+    echo "$b" > "$pg"
+    echo 262144 > "$block"
+    start_n
+    echo "CONTROL $b"
+    if test -s "$dir/out"; then mv "$dir/out" "$dir/prev"; fi
+    rm -f "$dir/prev"
+    : > "$dir/out"
+    chown "$u:$g" "$dir/out"; chmod 0600 "$dir/out"
+        test "$(stat -c %s "$dir/out")" = 0
+    (cd "$dir"; /mnt/probe ctl fill)
+    /sbin/mount.nfs "127.0.0.1:$dir" "$cl" -o vers=3,tcp,nolock,rw,sec=sys,nosuid,nodev,noexec
+    (cd "$cl"; /mnt/probe ctl full)
+    (cd "$dir"; /mnt/probe ctl prefix)
+    rm "$dir/filler"
+    (cd "$cl"; /mnt/probe ctl reset)
+    sync
+    umount "$cl"
+    test "$(stat -c %s "$dir/out")" = 0
+    for part in unaligned duo; do
+        : > "$dir/out"
+        chown "$u:$g" "$dir/out"; chmod 0600 "$dir/out"
+        test "$(stat -c %s "$dir/out")" = 0
+        /sbin/mount.nfs "127.0.0.1:$dir" "$cl" -o vers=3,tcp,nolock,rw,sec=sys,nosuid,nodev,noexec
+        (cd "$cl"; /mnt/probe ctl "$part")
+        if test "$part" = unaligned; then (cd "$cl"; /mnt/probe read); fi
+        umount "$cl"
+        if test "$part" = duo; then (cd "$dir"; /mnt/probe ctl duoverify)
+        else (cd "$dir"; /mnt/probe ctl oddverify); fi
+    done
+    echo "STATS $(cat "${pg}_eligible") $(cat "${pg}_ok") $(cat "${pg}_cache") $(cat "${pg}_error") $(cat "${pg}_noslot")"
+    rpc.nfsd 0
+done

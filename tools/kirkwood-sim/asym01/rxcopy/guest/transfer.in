@@ -1,0 +1,37 @@
+rx=$(echo /sys/module/*/parameters/rx_align)
+pg=$(echo /sys/module/*/parameters/rxpage)
+test -w "$rx"
+echo "RXCFG $rx $pg"
+set +x
+for profile in @ORDER@; do
+    arm=${profile%%:*}
+    profile=${profile#*:}
+    a=${profile%:*}
+    b=${profile#*:}
+    if [ "$b" != 0 ] && [ ! -e "$pg" ]; then continue; fi
+    echo "$a" > "$rx"
+    if [ -e "$pg" ]; then echo "$b" > "$pg"; fi
+    echo "ARM $a $b $arm"
+    test "$(cat "$ctrl/threads")" = 0
+    echo $((arm*1024)) > "$block"
+    start_n
+    test "$(cat "$block")" = "$((arm*1024))"
+    : >"$dir/out"
+    /sbin/mount.nfs "127.0.0.1:$dir" "$cl" -o vers=3,tcp,nolock,rw,sec=sys,nosuid,nodev,noexec
+    for part in first rewrite; do
+        echo "PART $part"
+        if test -r /proc/rxcopy; then cat /proc/rxcopy; fi
+        (cd "$cl"; /mnt/probe send "$part")
+        if test -r /proc/rxcopy; then cat /proc/rxcopy; fi
+        (cd "$dir"; /mnt/probe verify "$part")
+        (cd "$cl"; /mnt/probe verify "$part")
+        if test -e "$pg"; then echo "STATS $(cat "${pg}_eligible") $(cat "${pg}_ok") $(cat "${pg}_cache") $(cat "${pg}_error") $(cat "${pg}_noslot")"; fi
+    done
+    grep -E 'WRITE:|COMMIT:' /proc/self/mountstats
+    umount "$cl"
+    rpc.nfsd 0
+    test "$(stat -c %i "$dir/out")" = "$ino"
+    test ! -e "$dir/missing"
+    (cd "$dir"; /mnt/probe verify rewrite)
+    echo "VERIFIED-RAM $profile"
+done

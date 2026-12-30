@@ -1,0 +1,275 @@
+--- a/include/linux/shmem_fs.h
++++ b/include/linux/shmem_fs.h
+@@ -11,6 +11,24 @@
+ #include <linux/fs_parser.h>
+ #include <linux/userfaultfd_k.h>
+ 
++/* RX-PAGE, guest-only synchronous NFSv3 TCP test. */
++#if defined(CONFIG_ARM) && defined(CONFIG_NFSD) && defined(CONFIG_TMPFS) && \
++    !defined(CONFIG_NUMA) && !defined(CONFIG_MEMCG) && !defined(CONFIG_TRANSPARENT_HUGEPAGE)
++#define REVIVAL_RXPAGE
++struct rxpage_offer {
++	struct list_head link;
++	struct task_struct *task;
++	struct file *file;
++	struct iov_iter *iter;
++	struct page **slots;
++	struct page *held;
++	unsigned int count, mode;
++	unsigned int ok, cache, noslot, error;
++};
++struct rxpage_offer *nfsd_rx_offer(struct file *, struct iov_iter *);
++int shmem_rx_page(struct rxpage_offer *, loff_t);
++#endif
++
+ /* inode in-kernel data */
+ 
+ #ifdef CONFIG_TMPFS_QUOTA
+--- a/fs/nfsd/vfs.c
++++ b/fs/nfsd/vfs.c
+@@ -32,6 +32,9 @@
+ #include <linux/writeback.h>
+ #include <linux/security.h>
+ 
++#include <linux/shmem_fs.h>
++#include <linux/moduleparam.h>
++#include <linux/sunrpc/svc_xprt.h>
+ #include "xdr3.h"
+ 
+ #ifdef CONFIG_NFSD_V4
+@@ -46,6 +49,79 @@
+ #include "filecache.h"
+ #include "trace.h"
+ 
++#ifdef REVIVAL_RXPAGE
++static LIST_HEAD(rxpage_writes);
++static DEFINE_SPINLOCK(rxpage_lock);
++static unsigned int rxpage;
++module_param(rxpage, uint, 0600);
++#define RXP_STAT(name) \
++	static atomic_t name = ATOMIC_INIT(0); \
++	module_param_named(name, name.counter, int, 0444)
++RXP_STAT(rxpage_eligible);
++RXP_STAT(rxpage_ok);
++RXP_STAT(rxpage_cache);
++RXP_STAT(rxpage_noslot);
++RXP_STAT(rxpage_error);
++
++/* The stack entry remains live only across this synchronous vfs_iter_write. */
++struct rxpage_offer *nfsd_rx_offer(struct file *file, struct iov_iter *iter)
++{
++	struct rxpage_offer *o;
++
++	spin_lock(&rxpage_lock);
++	list_for_each_entry(o, &rxpage_writes, link) {
++		if (o->task == current && o->file == file && o->iter == iter) {
++			spin_unlock(&rxpage_lock);
++			return o;
++		}
++	}
++	spin_unlock(&rxpage_lock);
++	return NULL;
++}
++
++static ssize_t rxpage_write(struct svc_rqst *rq, struct file *file,
++			   struct iov_iter *iter, loff_t *pos, rwf_t flags)
++{
++	unsigned int mode = READ_ONCE(rxpage);
++	unsigned int count = iov_iter_count(iter);
++	struct rxpage_offer o = {
++		.task = current, .file = file, .iter = iter,
++		.slots = rq->rq_pages + 1, .count = count >> PAGE_SHIFT,
++		.mode = mode,
++	};
++	ssize_t ret;
++
++	if ((mode != 1 && mode != 2) || !shmem_file(file) ||
++	    rq->rq_prog != NFS_PROGRAM || rq->rq_vers != NFS3_VERSION ||
++	    rq->rq_proc != NFS3PROC_WRITE || rq->rq_prot != IPPROTO_TCP ||
++	    rq->rq_cred.cr_flavor != RPC_AUTH_UNIX ||
++	    !rq->rq_xprt || strcmp(rq->rq_xprt->xpt_class->xcl_name, "tcp") ||
++	    !count || offset_in_page(count) || offset_in_page(*pos) ||
++	    rq->rq_arg.pages != o.slots || rq->rq_arg.page_base ||
++	    rq->rq_arg.page_len != count || rq->rq_arg.tail[0].iov_len ||
++	    !iov_iter_is_kvec(iter) || iter->kvec != rq->rq_vec ||
++	    o.count != iter->nr_segs || o.count >= RPCSVC_MAXPAGES ||
++	    o.slots + o.count != rq->rq_respages)
++		return vfs_iter_write(file, iter, pos, flags);
++
++	spin_lock(&rxpage_lock);
++	list_add(&o.link, &rxpage_writes);
++	spin_unlock(&rxpage_lock);
++	ret = vfs_iter_write(file, iter, pos, flags);
++	spin_lock(&rxpage_lock);
++	list_del(&o.link);
++	spin_unlock(&rxpage_lock);
++	if (o.held)
++		put_page(o.held);
++	atomic_add(o.count, &rxpage_eligible);
++	atomic_add(o.ok, &rxpage_ok);
++	atomic_add(o.cache, &rxpage_cache);
++	atomic_add(o.noslot, &rxpage_noslot);
++	atomic_add(o.error, &rxpage_error);
++	return ret;
++}
++#endif
++
+ #define NFSDDBG_FACILITY		NFSDDBG_FILEOP
+ 
+ /**
+@@ -1203,7 +1279,11 @@
+ 	since = READ_ONCE(file->f_wb_err);
+ 	if (verf)
+ 		nfsd_copy_write_verifier(verf, nn);
++#ifdef REVIVAL_RXPAGE
++	host_err = rxpage_write(rqstp, file, &iter, &pos, flags);
++#else
+ 	host_err = vfs_iter_write(file, &iter, &pos, flags);
++#endif
+ 	if (host_err < 0) {
+ 		commit_reset_write_verifier(nn, rqstp, host_err);
+ 		goto out_nfserr;
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -4038,6 +4038,10 @@
+ 	size_t chunk = mapping_max_folio_size(mapping);
+ 	long status = 0;
+ 	ssize_t written = 0;
++#ifdef REVIVAL_RXPAGE
++	struct rxpage_offer *rx = iov_iter_is_kvec(i) && shmem_file(file) ?
++				 nfsd_rx_offer(file, i) : NULL;
++#endif
+ 
+ 	do {
+ 		struct folio *folio;
+@@ -4068,6 +4072,19 @@
+ 			break;
+ 		}
+ 
++#ifdef REVIVAL_RXPAGE
++		if (rx && bytes == PAGE_SIZE && !offset_in_page(pos)) {
++			status = shmem_rx_page(rx, pos);
++			if (status < 0)
++				break;
++			if (status == PAGE_SIZE) {
++				written += status;
++				pos += status;
++				cond_resched();
++				continue;
++			}
++		}
++#endif
+ 		status = a_ops->write_begin(file, mapping, pos, bytes,
+ 						&folio, &fsdata);
+ 		if (unlikely(status < 0))
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -1848,7 +1848,8 @@
+ 
+ static struct folio *shmem_alloc_and_add_folio(struct vm_fault *vmf,
+ 		gfp_t gfp, struct inode *inode, pgoff_t index,
+-		struct mm_struct *fault_mm, unsigned long orders)
++		struct mm_struct *fault_mm, unsigned long orders,
++		struct folio *donor)
+ {
+ 	struct address_space *mapping = inode->i_mapping;
+ 	struct shmem_inode_info *info = SHMEM_I(inode);
+@@ -1882,7 +1883,7 @@
+ 		}
+ 	} else {
+ 		pages = 1;
+-		folio = shmem_alloc_folio(gfp, 0, info, index);
++		folio = donor ? donor : shmem_alloc_folio(gfp, 0, info, index);
+ 	}
+ 	if (!folio)
+ 		return ERR_PTR(-ENOMEM);
+@@ -2428,7 +2429,7 @@
+ 		huge_gfp = vma_thp_gfp_mask(vma);
+ 		huge_gfp = limit_gfp_mask(huge_gfp, gfp);
+ 		folio = shmem_alloc_and_add_folio(vmf, huge_gfp,
+-				inode, index, fault_mm, orders);
++				inode, index, fault_mm, orders, NULL);
+ 		if (!IS_ERR(folio)) {
+ 			if (folio_test_pmd_mappable(folio))
+ 				count_vm_event(THP_FILE_ALLOC);
+@@ -2439,7 +2440,7 @@
+ 			goto repeat;
+ 	}
+ 
+-	folio = shmem_alloc_and_add_folio(vmf, gfp, inode, index, fault_mm, 0);
++	folio = shmem_alloc_and_add_folio(vmf, gfp, inode, index, fault_mm, 0, NULL);
+ 	if (IS_ERR(folio)) {
+ 		error = PTR_ERR(folio);
+ 		if (error == -EEXIST)
+@@ -3180,6 +3181,71 @@
+ 	return copied;
+ }
+ 
++#ifdef REVIVAL_RXPAGE
++/*
++ * Only an unshared native receive page for a hole.  Keep the original
++ * source reference until insertion is certain or fallback has finished.
++ */
++int shmem_rx_page(struct rxpage_offer *o, loff_t pos)
++{
++	struct iov_iter *i = o->iter;
++	struct file *file = o->file;
++	struct address_space *mapping = file->f_mapping;
++	struct inode *inode = mapping->host;
++	pgoff_t index = pos >> PAGE_SHIFT;
++	struct page **slot, *p, *new = NULL;
++	struct folio *f;
++	int err;
++
++	if (o->held || !i->nr_segs || i->nr_segs > o->count ||
++	    i->iov_offset || i->kvec->iov_len != PAGE_SIZE ||
++	    (SHMEM_I(inode)->seals & ~F_SEAL_SEAL) || mapping_mapped(mapping) ||
++	    index > (MAX_LFS_FILESIZE >> PAGE_SHIFT))
++		return 0;
++	slot = o->slots + (o->count - i->nr_segs);
++	p = *slot;
++	if (!p || PageCompound(p) || PageHighMem(p) ||
++	    i->kvec->iov_base != page_address(p) || page_count(p) != 1 ||
++	    page_mapped(p) || p->mapping || page_is_pfmemalloc(p) ||
++	    PageLRU(p) || PagePrivate(p) || folio_test_swapbacked(page_folio(p)) ||
++	    PageLocked(p) || PageDirty(p) || PageUptodate(p) ||
++	    PageWriteback(p) || PageHWPoison(p))
++		return 0;
++	if (xa_load(&mapping->i_pages, index)) {
++		o->cache++;
++		return 0;
++	}
++	if (o->mode == 1) {
++		new = alloc_page(GFP_NOWAIT | __GFP_NOWARN | __GFP_NOMEMALLOC);
++		if (!new) {
++			o->noslot++;
++			return 0;
++		}
++	}
++	/* svc_alloc_arg refills a NULL slot before the next receive. */
++	get_page(p);
++	*slot = new;
++	f = shmem_alloc_and_add_folio(NULL, mapping_gfp_mask(mapping),
++				     inode, index, NULL, 0, page_folio(p));
++	if (IS_ERR(f)) {
++		err = PTR_ERR(f);
++		o->held = p;
++		o->error++;
++		/* A racing insertion can still use the original kvec. */
++		if (err == -EEXIST)
++			return 0;
++		shmem_recalc_inode(inode, 0, 0);
++		return err;
++	}
++	put_page(p);
++	folio_set_referenced(f);
++	iov_iter_advance(i, PAGE_SIZE);
++	flush_dcache_folio(f);
++	o->ok++;
++	return shmem_write_end(file, mapping, pos, PAGE_SIZE, PAGE_SIZE, f, NULL);
++}
++#endif
++
+ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ {
+ 	struct file *file = iocb->ki_filp;
