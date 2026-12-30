@@ -1,0 +1,69 @@
+{
+  "RootFS1_sha256": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "booted_h3": false,
+  "builds": 1,
+  "built_modules": 50,
+  "candidate": "a6c926c692ec84652811d394b080033b810ccab5",
+  "changed_modules": {
+    "nfsd": {
+      "after_sha256": "5b1f368f2c77db4cfa23e457fe25755cd9dcce64010ed718594a4085e95cf30c",
+      "before_sha256": "770e957fa7024952429f6393a0db0e2cd52ee700df0ec577841ee7f86fb6a8de",
+      "delta_B": 2404,
+      "note_gnu_build_id_sha256": "d6c2230ada082476fed2e73ea4180cd7720c934f0507df9db0e98db5ea1d99c6"
+    },
+    "sunrpc": {
+      "after_sha256": "d1063654fa154b61ee54e2a83ed18a47ab3e17d08745ccb733858f818b85a5ca",
+      "before_sha256": "41a21b99d0fc95c3b902a0928396172b90d4ca7a06072ad79eb398d66f0f380c",
+      "delta_B": 1500,
+      "note_gnu_build_id_sha256": "08252c910e1e87e9255140059788c3a85c6cab94fbec7f5f34e980f838b645af"
+    }
+  },
+  "compiler": "ARM GCC 13.3.0 binutils 2.41",
+  "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "decompressor_limit_B": 4194304,
+  "decompressor_workspace_B": 103448,
+  "dtb_B": 11828,
+  "dtb_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "free_B": 168916,
+  "free_before_RootFS1_B": 5078416,
+  "header_B": 64,
+  "image_check": "SATA-01B legacy CRC and RAM geometry in memory",
+  "installed": false,
+  "kernel": "6.12.119-lcd-lab-revival-direct-services",
+  "kernel_notes_sha256": "2e9c6e24fe8906e4cdb4e63f29d202b3129560ed16ef494d6ffbcab46c40bedc",
+  "kernel_prefix_B": 1835008,
+  "kit": "287551204b0400c9466209b3c3c659bc388af78f",
+  "limits": [
+    "One offline build",
+    "No H3 runtime or performance evidence",
+    "No update or rollback qualification"
+  ],
+  "mac_object_sha256": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+  "modules_stripped": true,
+  "new_exports_gpl": [
+    "shmem_rx_register",
+    "shmem_rx_withdraw"
+  ],
+  "p1_absent_before": [
+    "libsha256",
+    "sha256_generic"
+  ],
+  "p1_modules_matched_before": 48,
+  "p1_modules_unchanged": 46,
+  "p1_reference_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+  "patches_sha256": {
+    "RX-ALIGN": "4a405f241aadcd091b57a14b565191c8a96d1dc6d8cab9f4f1d230d027eda26f",
+    "RX-MISS": "71d58f8acadf894bbc3f34c45a6fe8d05b4f36821a3c2718fb1daa729939c143",
+    "RX-PAGE": "962febef3eef3df98d3e50a2f6e14f1afa96d1d3c2e0cf01f13a0cecf092d892"
+  },
+  "private_verification_sha256": "2b26a1d729d50cfcb2b9b4a96fcb8c9b263e3833fcaa9d4664b65144135de4c7",
+  "removed_exports": 0,
+  "resident_B": 5374576,
+  "rx_ext4": false,
+  "schema": "asym01phy-tmpfs-h3-v1",
+  "symvers_sha256": "8753e5efe8779cd0630111b1c2810bb196c7299eff9a943a4de2dd5f9f360df8",
+  "uImage_B": 1666092,
+  "uImage_change_B": 888,
+  "zImage_B": 1654200,
+  "zImage_sha256": "a33a1697d944d14f147d8d888a9b8695a6365b35d47fdb2d0443dfd45b1ef1f1"
+}

@@ -1,0 +1,57 @@
+{
+  "attachments": {
+    "cache.json": "b0e5bd888ace6b41679d2d71457003ff4de7eaaea4aefb796a5b992216acdf41",
+    "ext4.json": "939f27c77daf83afdc29d705b459ef6b84dd22ce837d7d0ee7cc2bdbe6533e48",
+    "h3-tmpfs.json": "f9a6ec53c1aac4fb760af2837a28de389ac9a77d99f4195058afe3e04547420c",
+    "host.json": "1c22b64745c84aa0c27f45fbfb5eb8ead6126b4837647b53b71a33913f4dc5ca",
+    "nfs.json": "d65752f92eae89b3454c6083efce331b409f1b6f01c13b2b93cfece9ce24bdb8",
+    "replay.py.txt": "9aa885be81b37a48ea6bb09163d6ac9766f6b279323635700c4d9a9a665a36fe",
+    "results.json": "ba8069d84a65f4a2952dd932e15ac679d3d59dd71cfa716e0ed9aa38e1b82d03",
+    "tmpfs.json": "e9ddf21188354bbf471badf6e59c0b5ccb0542984a3ba76abf47a7e5eebb8fbe"
+  },
+  "baseline": "a6c926c692ec84652811d394b080033b810ccab5",
+  "campaign": "ASYM-01-PHY",
+  "code": "2328028a7a1fc62676b734cb6e5a6264b6d51fe6",
+  "conditions": "TS-419P+ H3/96, Linux 6.12.119, fotografia passiva. Prove ARM926 su RAID1 sintetico, due membri metadata 1.0, LDMIA-U, N256 su loopback. La compilazione H3 per tmpfs \u00e8 distinta.",
+  "limits": "Nessuna stima fisica dai tempi di emulazione. Le tre famiglie di guest usano kernel diversi. Contenuto ext4 dopo smontaggio pulito. Le console, gli ELF e le identit\u00e0 del banco restano privati.",
+  "main": "cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+  "private": {
+    "a/FREEZE.md": "ef8d3ec0486228a120877b57e1aef32423c2db27d119fe89cf76f3164292de8c",
+    "a/driver/REVIEW.md": "7e10ffc703bdd7b5885e49c97e8fab1c20331ac9a818365e250b171729647b12",
+    "a/ext4/INTEGRITY.md": "03b66787479a01897ce24ce52ee3c331c94bd39028eafe7e180dbd068a7bbf04",
+    "a/ext4/REVIEW.md": "f3a2822407ad09224e23da828382b58c98cdff9e046c1a53770225da6bd77a76",
+    "a/ext4/SHA256SUMS": "1209d92cb529d8cbbc867338e504799618075c2fed49349e2510fbbe4ec4b5e5",
+    "a/nfs/guest/mk.py": "7a1b05d49e3e7e415cb201fbf90c8c8d693d301419368812965b926268d4a87e",
+    "a/nfs/guest/services.sh": "27de51e05f7386d1e2131c910ede087a4b57e6485b2305d9b50bd83b93367122",
+    "a/nfs/guest/test1/end.json": "6739517fb0d71e2461c874989eec0e95b96fb2522329b1420f4dc22591258b36",
+    "a/nfs/server/render_server.py": "cd9f26978751b2e86f938da2bb8f88dd1069dc77f309dbdbc79aac0ec8edd1e3",
+    "a/nfs/server/server-hook.sh": "f92067eef2e0b0fe236f53ed297aef1cac8c6dfffbd63ec84dc9497f6d160372",
+    "a/ram/run1/arm": "a2e88a27d58cf735ff263e279cf06d372f9fbcdbd5353c326faf633361d334ad",
+    "a/rx84/rebuilt.arm": "186dd830488f4812bb0666483fe34966b1be7115423a042c92bd10c8ac8ca90a",
+    "a/tmpfs/REVIEW.md": "a933b5a37865f1159f2f7c8fc9bae68a269d72c128ad4eaa1a00e17df08e37f5",
+    "a/tmpfs/h3only/SHA256SUMS": "1930cb26a041cf2c60328518e629006903c170dc8e6a7c97626caebf10559e5b",
+    "a/tmpfs/step1/SHA256SUMS": "96f04e640129a1c637b72930c88b09860ec22a45a4470d9e3d62fdc61c8f3be8",
+    "b/nfs-fixture.py": "9280fe14b7961acc66bb6af0e059626bfd0b91fabc03dde193850172f7d819bb",
+    "b/nfs-keeper.arm": "61212870f86b429178fe74a883f51b17a12b2fb235a896c7e2af32e2feff0c64",
+    "b/preflight.json": "23443df5cc508daa75fffde57c2c7ba3011a9142124dcff1e3c0cdaafdae69af"
+  },
+  "reproduce": "sha256sum -c SHA256SUMS.txt && python3 -B replay.py.txt | cmp - results.json",
+  "sources": [
+    {
+      "commit": "287551204b0400c9466209b3c3c659bc388af78f",
+      "path": "wiki/docs/testing/asym01-selezione.md",
+      "sha256": "8fbf60a4b5bc745595796b4f662a35ef33b41fb56e907b35913176d846374e7d"
+    },
+    {
+      "commit": "287551204b0400c9466209b3c3c659bc388af78f",
+      "path": "wiki/docs/testing/asym01-rx.md",
+      "sha256": "97068985c898cc8930639a52c374b97dad5ab216cc5c0c244b2532f4cf653ae3"
+    },
+    {
+      "commit": "287551204b0400c9466209b3c3c659bc388af78f",
+      "path": "wiki/docs/testing/asym01-crediti.md",
+      "sha256": "1a6920696e872d28bc23ef4ce7fdc60104bc0910d4f36f00f1e16df93cf4c8f5"
+    }
+  ],
+  "transformations": "tools/asym-01-phy nel commit indicato. Estratti limitati a marcatori, delta e hash. Il confronto integrale delle console richiede il deposito privato."
+}

@@ -1,0 +1,68 @@
+{
+  "aligned_B": 262181,
+  "boots": 1,
+  "close_after_error": 0,
+  "first_byte_after_sync": 0,
+  "fsync_after_error": 0,
+  "integral_checks": 3,
+  "kernel_sha256": "4ce0370fd08c9f7cb1e627599b4fc23cbfceaf6101b92569040656e348fd623b",
+  "local_prefix_B": 131072,
+  "offset1_B": 65539,
+  "phases": [
+    {
+      "page_deltas": {
+        "cache": 32,
+        "eligible": 128,
+        "error": 2,
+        "noslot": 0,
+        "ok": 32
+      },
+      "phase": "enospc",
+      "server_write_counter_B": 262144,
+      "timeouts": 0,
+      "transmissions": 3,
+      "write_rpc": 3,
+      "write_sent_B": 524684
+    },
+    {
+      "page_deltas": {
+        "cache": 0,
+        "eligible": 0,
+        "error": 0,
+        "noslot": 0,
+        "ok": 0
+      },
+      "phase": "offset1",
+      "server_write_counter_B": 327683,
+      "timeouts": 0,
+      "transmissions": 1,
+      "write_rpc": 1,
+      "write_sent_B": 65672
+    },
+    {
+      "page_deltas": {
+        "cache": 0,
+        "eligible": 64,
+        "error": 0,
+        "noslot": 0,
+        "ok": 64
+      },
+      "phase": "aligned",
+      "server_write_counter_B": 589864,
+      "timeouts": 0,
+      "transmissions": 2,
+      "write_rpc": 2,
+      "write_sent_B": 262448
+    }
+  ],
+  "profile": "ARM926 loopback NFSv3 TCP AUTH_SYS sync N256 two workers tmpfs 48 MiB",
+  "receipt": {
+    "console": "fdf9cca0f6207f32fd1a71fa547a214013d8ff3e7c70e43a5e4086df3fdbf2a9",
+    "start.json": "fc052e9dbd6fd257c9c3d8838ad79834f8577aca8b45282741d70f94b8ea7899"
+  },
+  "remote_reset_same_inode": true,
+  "return_verified": true,
+  "rx_align": 2,
+  "rxpage": 3,
+  "write_errno": 28
+}

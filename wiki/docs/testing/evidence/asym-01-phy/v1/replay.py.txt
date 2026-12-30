@@ -1,0 +1,38 @@
+"""Public-only validation. No access to equipment."""
+import json
+from hashlib import sha256
+from pathlib import Path
+import sys
+import re
+root=Path(__file__).resolve().parent
+def read(name): return json.loads((root/name).read_text())
+def require(cond):
+    if not cond: raise ValueError('inconsistent observation')
+if not __debug__: raise RuntimeError('checks required')
+for line in (root/'SHA256SUMS.txt').read_text().splitlines():
+    digest,name=line.split()
+    require(re.fullmatch(r'[a-z0-9._-]+',name) and sha256((root/name).read_bytes()).hexdigest()==digest)
+n=read('nfs.json')
+e=read('ext4.json')
+t=read('tmpfs.json')
+h=read('host.json')
+require(n['markers'][-1]=='FINISH rc=0')
+for s in ('early','interrupted','normal'): require(s+' RESTORED 0 256' in n['markers'])
+rpc=[]
+for i in range(1,6):
+    a,b=[n['frames'][f'nfs-{i}-{edge}'] for edge in ('before','after')]
+    row=[b['io'][1]-a['io'][1]]+[b['proc3'][k]-a['proc3'][k] for k in (8,22)]
+    require(row==([262144,1,0] if i==1 else [16777253,65,1]) and f'normal DRAINED {i} 256' in n['markers'])
+    rpc.append(row)
+saved=[]
+for name,expected in [('guard1-01',[0,0,4031,0,3966,0,0,0]),('fault2-03',[3902])]:
+    lines=e[name]['events']
+    require(lines[-1]=='FINISH rc=0' and lines.count('RESET 0 0 32768')==2 and 'EXT4-REMOUNTED' in lines)
+    count=[0]+[int(x.split()[2]) for x in lines if x.startswith('STATS ')]
+    require([b-a for a,b in zip(count,count[1:])]==expected)
+    if name.startswith('guard'): saved=[round(100*x/4096,2) for x in expected if x]
+    else: require('RXTEST retry=1' in lines and 'RXTEST zero=1 restored=1 private=1' in lines)
+require(h['legacy_alias']['equal'] and len({g['hash'] for g in h['groups'].values()})==8)
+require(t['write_errno']==28 and t['local_prefix_B']==131072 and t['return_verified'] and
+        [p['page_deltas']['ok'] for p in t['phases']]==[32,0,64])
+print(json.dumps(dict(RPC_B_WRITE_COMMIT=rpc,adoption_pct=saved,ext4_retry=1,tmpfs_prefix_B=t['local_prefix_B']),indent=2))
