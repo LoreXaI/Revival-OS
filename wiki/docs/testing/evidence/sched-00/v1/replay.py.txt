@@ -115,6 +115,17 @@ def replay(sample):
     require(0 == a["send_ns"] < a["reply_ns"] <= b["send_ns"] < b["reply_ns"]
             and b["irq"] >= a["irq"] and a["uptime_cs"] == b["uptime_cs"]
             and last["failures"] == [["irq","nonadvancing-uptime"]], "IRQ clock")
+    # Offline lower bound on the next send time. No synthetic NAS rate.
+    period, poll = 1_000_000_000, 50_000_000
+    due = a["send_ns"] + period
+    revised_due = max(due, a["reply_ns"] + poll)
+    require(b["send_ns"] >= due, "historical IRQ spacing")
+    out["irq_startup"] = dict(
+        first_rtt_ms=(a["reply_ns"]-a["send_ns"])/1e6,
+        late_ms=max(0, a["reply_ns"]-due)/1e6,
+        observed_gap_ms=(b["send_ns"]-a["reply_ns"])/1e6,
+        proposed_min_gap_ms=(revised_due-a["reply_ns"])/1e6,
+        earliest_shift_ms=max(0,revised_due-b["send_ns"])/1e6)
     out.update(irq_delta=b["irq"]-a["irq"], irq_rate=None,
                pc_reply_gap_ms=(b["reply_ns"]-a["reply_ns"])/1e6,
                mixed=None, before_stop=raid(last["before_stop"]))

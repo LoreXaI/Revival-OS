@@ -6,7 +6,7 @@
 
 **Decisione.** Conservare il regolatore nativo, la soglia 4 della 0009 e i limiti di sistema 1.000 e 200.000 KiB/s. La sufficienza per i servizi resta aperta. Dei tre turni fisici, due hanno misurato un check in avanzamento e uno si è fermato prima dell'avvio. Nessuno ha prodotto una READ SMB valida durante il check. Le due misure di banda in allegato sono i controlli isolati di OPT-01.
 
-La scelta più economica sul firmware è mantenere l'assetto corrente. Il riporto frazionario opera solo quando interviene il limite, la cessione R penalizza alcuni scrittori e manca una prova che giustifichi un nuovo coordinatore. La priorità prima di riesaminare questa decisione è qualificare la cadenza dell'osservatore IRQ e ottenere una finestra di lavoro simultaneo valida. Il confronto a velocità equivalente resta separato.
+La scelta più economica sul firmware è mantenere l'assetto corrente. Il riporto frazionario opera solo quando interviene il limite, la cessione R penalizza alcuni scrittori e manca una prova che giustifichi un nuovo coordinatore. La correzione della cadenza IRQ ha superato il replay offline. Per riesaminare questa decisione occorre verificarla sul NAS e ottenere una finestra di lavoro simultaneo valida. Il confronto a velocità equivalente resta separato.
 
 ## Quando decide il sistema?
 
@@ -72,7 +72,13 @@ Il supervisore IRQ ha invece impedito il lancio del client. Il primo scambio ric
 - **Telemetria.** Fra gli estremi dei marcatori il check avanza di 5.663.296 KiB in 96,19 s, circa **57,50 MiB/s**. Nella finestra interna di 74,825 s i due rilievi attivi mostrano il 99,93% di CPU occupata, 23.785 interrupt storage e zero incremento CESA. Ogni disco completa 11.910 letture e 56.454 fusioni, senza scritture o flush in questo intervallo. Il dato comprende osservatori, allestimento e chiusura del listener. Confrontarlo con i 76,58 MiB/s isolati non misura il costo di Samba.
 - **Rientro.** STOP, annullamento, rilascio nativo e due riscontri inattivi con minimo zero. Come nel turno 01, il canale si è chiuso fuori dalla sequenza ordinaria. Il recupero ha verificato il ritiro del listener e l'assenza di residui. La sessione dell'operatore si è interrotta. Il programma autonomo ha completato la chiusura. Alla scadenza la ricevuta locale attesta la ripresa di GVFS, con il solo automount sul PC.
 
-Prima di una nuova misura, verificare offline una cadenza minima fra la ricezione di una risposta e la richiesta successiva quando la prima lettura è tardiva. Conservare il veto su orologio fermo o regressivo, la soglia per gli interrupt e le scadenze di custodia. Il difetto osservato riguarda la disponibilità del campione. Non dimostra uno stallo del timer del kernel.
+### Come evitare due campioni IRQ nello stesso centesimo?
+
+Il supervisore calcola la scadenza seguente dall'invio. Nel turno 03 alla prima risposta la scadenza era già trascorsa da 754,167 ms. Il prototipo del laboratorio imposta soltanto dopo quella risposta IRQ valida il maggiore fra la scadenza esistente e la ricezione più un intervallo di controllo (50 ms). Sulla stessa traccia la seconda richiesta partirebbe almeno 49,761 ms più tardi. Il calcolo è nel campo `irq_startup` del replay.
+
+Il supervisore e il decodificatore originali con interlocutori simulati superano 12 regressioni e otto verifiche specifiche del confronto. La traccia a riposo rimane identica. Una prima risposta ritardata riproduce il rifiuto originario. Nel caso sintetico con orologio che riprende ad avanzare il prototipo permette la seconda lettura. Con orologio ancora fermo mantiene il veto. I due casi di silenzio, il termine assoluto e l'annullamento durante l'attesa conservano le protezioni.
+
+Il [manifesto](evidence/sched-00/v1/manifest.json) riporta i risultati e le impronte del collaudo privato. Il replay pubblico ricalcola l'intervallo dai tempi acquisiti. Manca una prova sul NAS del prototipo. Il difetto osservato riguarda la disponibilità del campione. Non dimostra uno stallo del timer del kernel.
 
 ## Cosa misura la prova fisica?
 
