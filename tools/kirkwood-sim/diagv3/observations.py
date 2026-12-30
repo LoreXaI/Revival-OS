@@ -97,6 +97,16 @@ def profiles(pins):
                 fit_allowed=False, cpu_cycles=None)
 
 
+def post_read(b, tail):
+    """Right-hand frame only. Never extrapolate this to a standby baseline."""
+    ticks = [y-x for x,y in zip(b['cpu'][:8], tail['cpu'][:8], strict=True)]
+    raw = {k: tail[k]-b[k] for k in ('NET_RX', 'NET_TX', 'irq7042', 'retrans')}
+    check(len(ticks) == 8 and min(ticks) >= 0 and sum(ticks) > 0 and min(raw.values()) >= 0,
+          'post-read counters')
+    return dict(raw, busy_ticks=sum(ticks[k] for k in (0,1,2,5,6)), total_ticks=sum(ticks),
+                iowait_ticks=ticks[4], idle_ticks=ticks[3], softirq_ticks=ticks[6])
+
+
 def storage(pins):
     data = {}
     for series, names in [('local', ['local', 'stop16x64']), ('nfs', ['single', 'tandem'])]:
@@ -148,7 +158,7 @@ def storage(pins):
                     metrics=dict(frame_busy_ms_MiB=busy*10/main, extra_kib=extra,
                                  first_ns=steps[0], step_p99_ns=sorted(steps[1:])[(99*(main-1)-1)//100],
                                  throughput_Bps=round(main*1048576*1e9/sum(steps))),
-                    span_ns=sum(steps), raw=raw)
+                    span_ns=sum(steps), raw=raw, post=post_read(b, tail))
     return data
 
 

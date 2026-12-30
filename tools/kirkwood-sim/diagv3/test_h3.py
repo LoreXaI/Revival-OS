@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from .timing import NetRx, dist, poll_stats
-from .observations import ORDINARY, update_idle
+from .observations import ORDINARY, update_idle, post_read
 
 
 class Timing(unittest.TestCase):
@@ -36,6 +36,15 @@ class Timing(unittest.TestCase):
         for bad in ([(2, 4)], [(12, 16)], [(5, 7), (6, 9)]):
             with self.assertRaises(ValueError):
                 poll_stats([a], bad)
+
+    def test_post_read(self):
+        left = dict(cpu=[0]*10, NET_RX=2, NET_TX=1, irq7042=5, retrans=0)
+        right = dict(left, cpu=[1, 0, 3, 92, 7, 0, 2, 0, 0, 0], NET_RX=10)
+        d = post_read(left, right)
+        self.assertEqual((d['busy_ticks'], d['total_ticks'], d['NET_RX'], d['irq7042']),
+                         (6, 105, 8, 0))
+        with self.assertRaises(ValueError):
+            post_read(left, dict(right, irq7042=4))
 
     def test_idle_identity_and_history(self):
         old = dict(ordinary=dict(closed=None, open=None), c96_open={'edges':[]})
