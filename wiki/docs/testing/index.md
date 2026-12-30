@@ -1,5 +1,7 @@
 # Collaudi
 
+**[RAID1-READ-02 · Come limitare l’anticipo durante la lettura?](raid1-read-02.md)** Confronti NFS, riduzioni dopo errore e pressione della memoria.
+
 **[RAID1-READ-01 · Quando aiuta leggere da due dischi?](raid1-read-01.md)** Anticipo sul volume e per file, modello HDD, modulo sperimentale e controlli sul secondo lettore.
 
 **[ASYM-01 · Selezione Ethernet e RX-PAGE](asym01-selezione.md)** · Riserva statica, tmpfs, ext4 modulare e ripristino su errore nel guest.

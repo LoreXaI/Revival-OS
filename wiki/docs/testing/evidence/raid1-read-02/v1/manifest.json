@@ -1,0 +1,26 @@
+{
+  "topic": "raid1-read-02",
+  "version": "v1",
+  "code": "0f941429c4636fd0c11ec1c071917b06cac20f10",
+  "sources": [
+    "main cde24dfb2c6046bbd2210ba141eaf0aff283e4ce",
+    "candidate/1.91 a6c926c692ec84652811d394b080033b810ccab5, c40c4bbd0f9ed6dc6d9bc0cddbd5d8b4e20d028a",
+    "READ-01 c48b8be3833044170469a6a97f72a5aece0d8b64",
+    "archive 11f62d77d875f4bd9d5f309120771cd2bef9480f",
+    "Synthetic guest, console and inputs pinned per run. H3 object only."
+  ],
+  "reproduce": [
+    "tools/kirkwood-sim/raid1read02/README.md",
+    "Python 3.11+, private build inputs required only for rebuild"
+  ],
+  "attachments": {
+    "adapt.json": "6ed234215e05dd5d4536794162e6ef39c2d609c614475ddf1ed7b2d9cca43203",
+    "arm.json": "dd89b02c467973380b3ed3cd78aa8e09d364a87a9be1ca7d482cb42eaef45c7f",
+    "baseline.json": "0c4c357bb01fa16873157093e6b3397e1a6073c459c9e5fec45632f9915dab34",
+    "elf.json": "cc984ee9741360110a4d71c7f603035f27f94b880b2881378b261075f54a32d1",
+    "geometries.json": "cfdd2a990be36f416264361bb7a5dc02ebbd0269a706a2de8a59d403aa4795cc",
+    "guest.json": "cb7d22a5328bd779aa86f4c380835b22ed080c4933cc523f979347f6083d388b",
+    "pressure.json": "3f946a023b4c7d4520a78ece248756c653fbbc01de464566d00c7c2d3c8c75fe",
+    "report.json": "fa396b7be6ef06c80f91ccc5ddea145c9eb10834e4a305dd63082b9c3a24881a"
+  }
+}

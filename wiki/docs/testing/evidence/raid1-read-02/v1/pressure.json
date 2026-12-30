@@ -1,0 +1,148 @@
+{
+  "synthetic": true,
+  "measured": false,
+  "cpu_pct": 96,
+  "member_busy_pct": 95,
+  "hypothetical_window_s": 2,
+  "rows": [
+    {
+      "case": "saturo",
+      "inputs": {
+        "available": 38,
+        "reclaim": 1024
+      },
+      "signal": "avanzamento",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "idle_secondo",
+      "inputs": {
+        "available": 38,
+        "reclaim": 1024,
+        "second_pending": false
+      },
+      "signal": "avanzamento",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "contesa",
+      "inputs": {
+        "available": 38,
+        "reclaim": 1024,
+        "second_pending": true
+      },
+      "signal": "attesa_secondo",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "dipendenza_remota",
+      "inputs": {
+        "available": 38,
+        "reclaim": 1024,
+        "second_pending": true
+      },
+      "signal": "attesa_secondo",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "equilibrato",
+      "inputs": {
+        "available": 38,
+        "reclaim": 1024,
+        "second_pending": true,
+        "second_progress": 4
+      },
+      "signal": "avanzamento",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "solo_refault",
+      "inputs": {
+        "available": 38,
+        "refault": 320
+      },
+      "signal": "avanzamento",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "traccia_0",
+      "inputs": {
+        "available": 38,
+        "reclaim": 1024,
+        "refault": 320
+      },
+      "signal": "rischio_cache",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "traccia_1",
+      "inputs": {
+        "available": 23,
+        "reclaim": 2048,
+        "refault": 512,
+        "direct": 128,
+        "stolen": 96,
+        "stalls": 1
+      },
+      "signal": "reclaim_diretto",
+      "direct_reclaim_ratio": 0.75
+    },
+    {
+      "case": "refault_altro_servizio",
+      "inputs": {
+        "available": 38,
+        "reclaim": 1024,
+        "refault": 320
+      },
+      "signal": "rischio_cache",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "scrittore",
+      "inputs": {
+        "available": 65,
+        "dirty": 4096,
+        "writeback": 512,
+        "reclaim": 512
+      },
+      "signal": "scrittura_presente",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "stall_senza_preavviso",
+      "inputs": {
+        "available": 115,
+        "movable": 1
+      },
+      "signal": "reclaim_diretto",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "check",
+      "inputs": {
+        "available": 38,
+        "maintenance": true
+      },
+      "signal": "manutenzione",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "senza_domanda",
+      "inputs": {
+        "available": 85,
+        "progress": 0
+      },
+      "signal": "indeterminato",
+      "direct_reclaim_ratio": null
+    },
+    {
+      "case": "reset",
+      "inputs": {
+        "available": 38,
+        "direct": -2
+      },
+      "signal": "invalido",
+      "direct_reclaim_ratio": null
+    }
+  ]
+}
