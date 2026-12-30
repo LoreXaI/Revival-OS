@@ -4,7 +4,7 @@
 le decisioni che sarebbero cambiate con la soglia a 2 ms non coincidono con
 l'inizio delle pause esaminate. A sonde spente il vantaggio di p99 non si
 ripete. Il monitor LCD e il supervisore contribuiscono alla contesa sul
-TS-419P+. La verifica del ring è ancora parziale.
+TS-419P+. [OPT-03](opt-03.md) separa il loro contributo. La verifica del ring è ancora parziale.
 Il riferimento ordinario della 1.91 resta H3 a 100 Hz, RX128, TX512 e N256.
 Il kit è sperimentale. La stabile 1.90 resta invariata.
 

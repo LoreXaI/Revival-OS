@@ -1,0 +1,50 @@
+OPT-03 · LCD e supervisione durante GE0
+TS-419P+, DIAG v2 ad72b9b9, H3 RX128/TX512 con HR disattivata,
+root N256 809b8018. Stesso avvio e configurazione del NAS.
+Revisione del riduttore c3e9d6aa0fed03aaa7eb17aa821e33ed43553717.
+
+Con Python 3.11 o successivo, dalla radice del progetto
+  p=wiki/docs/testing/evidence
+  (cd "$p/opt-03/lcd-v1" && sha256sum -c SHA256SUMS.txt)
+  python3 -B tools/opt-03/lcd_replay.py "$p/opt-03/lcd-v1/runs.json" "$p/hr-softirq-01/v2/ge0.json"
+  python3 -B -m unittest discover -s tools/opt-03
+
+L'opzione --details permette di consultare tutti i campi derivati.
+report.json è un estratto, trees contiene entrambe le analisi complete
+per processo. current_ns misura il tempo fra due cambi di contesto
+intersecato con i 4095 intervalli. residual_ns sottrae l'unione visibile
+delle softirq e dei tick, senza stimare IRQ non osservati. rx_ready_ns
+misura la sovrapposizione con il ricevitore eseguibile fuori CPU.
+I rami dello stesso giro possono contribuire alla medesima pausa.
+I nomi in hypothesis si deducono dalla forma ordinata di 70 nascite e
+dal percorso sano riprodotto in BusyBox. S7 registra il creatore.
+Identità del padre riscontrata prima e dopo sui bordi dello stesso boot.
+L'albero di event01 serve per l'attribuzione strutturale e l'esame della
+contesa osservata. L'esposizione ON è fuori dalla fascia OFF/ON/OFF.
+
+runs.json contiene estratti di tre sessioni distinte. Per ciascuna, in
+ordine nativo prima della sostituzione, alternativo prima e dopo il carico,
+due letture della stessa attività a distanza di circa 8 s. cs in centesimi
+da uptime, ticks in USER_HZ 100 nell'ordine utime stime cutime cstime RSS
+(pagine), context cambi volontari e involontari e RSS in KiB. CPU globale
+come in /proc/stat. Le finestre non equivalgono a una prova documentata
+dello stato luminoso del pannello. Sono vietati interventi sul pannello
+durante la misura. Il numero di cambi volontari non misura direttamente
+le notifiche periodiche.
+
+Stesso custode, sorgente e dose a 500 ms, dopo riapertura a 300 ms e
+a eventi. COPY GE0 con controllo ogni 16 blocchi, sonde OFF/ON/OFF.
+Un blocco è 65536 byte. COPY non verifica il contenuto. I FULL con
+verifica avvengono separatamente. S7/S8 più decisioni (mask 704) solo
+nel passaggio centrale. Profili senza cambi alla scadenza del kernel.
+Per serie e significato dei campi consultare anche HR-SOFTIRQ-01 v2.
+In reopen300 indice 0, rx_bytes e ge0_rx_bytes attraversano 2^32.
+Il riduttore corregge solo la copia di calcolo con doppio riscontro,
+incluso il delta good_octets_received di 281438576 byte.
+
+sources.json vincola fonti e ricevute private. Ogni sessione vincola i
+propri ingressi in inputs. Per riesportare dal deposito di B usare
+--private <directory B> e --roles <mappa privata>. I TID sono rinumerati
+a partire da ogni singola acquisizione. Il file esportato è creato solo
+se assente. I grezzi privati servono a riattestare identità, custodia,
+inventario e ritorno. Il replay pubblico non richiede NAS o credenziali.
