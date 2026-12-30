@@ -48,13 +48,14 @@ def compile_core(cc, target, headers_dir, *extra):
                     '-o', target], check=True)
 
 
-def build(cc, output):
+def build(cc, output, measure=False):
     with tempfile.TemporaryDirectory() as work:
         d = Path(work)
         headers(d, read(FULL/'storage-protection/admission.h', ADMIT),
                 read(FULL/'revival-supervise', SUP))
-        compile_core(cc, output, d)
+        compile_core(cc, output, d, *(['-DSN_MEASURE'] if measure else []))
         return {'sha256': sha(output), 'size': output.stat().st_size,
+                'measure': measure,
                 'inputs': {f: sha(HERE/f) for f in SOURCES + ['build.py']},
                 'reference': SUP, 'admission': ADMIT, 'locked_check': sha(d/'sn-check.h')}
 
@@ -62,6 +63,7 @@ def build(cc, output):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--cc', required=True)
+    ap.add_argument('--measure', action='store_true', help='emit cycle witnesses on pipe FD 7')
     ap.add_argument('output', type=Path)
     args = ap.parse_args()
-    print(json.dumps(build(args.cc, args.output), indent=2, sort_keys=True))
+    print(json.dumps(build(args.cc, args.output, args.measure), indent=2, sort_keys=True))

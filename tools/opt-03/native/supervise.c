@@ -7,6 +7,8 @@
 #include <fnmatch.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <signal.h>
+#include <time.h>
 #include <sys/file.h>
 #include <sys/wait.h>
 
@@ -32,6 +34,49 @@ int healthy_rtorrent(void);
 int healthy_observer(void);
 
 static struct revival_ticket gate;
+
+#ifdef SN_MEASURE
+/* Only the measurement build accepts the keeper's private nonblocking pipe.
+ * A missing witness excludes a measurement, never a service check. */
+static bool trace_cycle;
+
+static void prepare_trace(void)
+{
+    struct stat s;
+    int flags = fcntl(7, F_GETFL);
+    if (flags == -1) return;
+    if ((flags & (O_ACCMODE | O_NONBLOCK)) == (O_WRONLY | O_NONBLOCK) &&
+        !fstat(7, &s) && S_ISFIFO(s.st_mode) && !fcntl(7, F_SETFD, FD_CLOEXEC))
+        trace_cycle = true;
+    else
+        close(7);
+}
+
+static unsigned long long monotonic_ns(void)
+{
+    struct timespec t;
+    if (!trace_cycle || clock_gettime(CLOCK_MONOTONIC, &t)) return 0;
+    return (unsigned long long)t.tv_sec * 1000000000 + t.tv_nsec;
+}
+
+static void marker(unsigned long long begin, const char *why, unsigned mask,
+                   int fallback, int rc)
+{
+    unsigned long long end = monotonic_ns();
+    if (!begin || end < begin) return;
+    char row[192];
+    int n = snprintf(row, sizeof(row),
+        "SN_CYCLE start_ns=%llu stop_ns=%llu reason=%s mask=%u fallback=%d rc=%d\n",
+        begin, end, why, mask, fallback, rc);
+    if (n <= 0 || (size_t)n >= sizeof(row)) return;
+    struct sigaction old, ignore = {.sa_handler = SIG_IGN};
+    sigemptyset(&ignore.sa_mask);
+    if (sigaction(SIGPIPE, &ignore, &old)) return;
+    ssize_t delivered = write(7, row, (size_t)n);
+    if (delivered != n) trace_cycle = false;
+    sigaction(SIGPIPE, &old, NULL);
+}
+#endif
 
 int sn_storage_same(void)
 {
@@ -215,6 +260,9 @@ static int slow_path(void)
 
 static int cycle(bool observe)
 {
+#ifdef SN_MEASURE
+    unsigned long long start = monotonic_ns();
+#endif
     unsigned mask = 0;
     int locked = bind_lock(SUP "/check.lock", 9, !observe);
     const char *why = locked == 1 ? classify(&mask) : locked == 0 ? "busy" : "lock";
@@ -235,6 +283,9 @@ static int cycle(bool observe)
         rc = slow_path();
     }
     if (locked == 1 && close(9)) return 1;
+#ifdef SN_MEASURE
+    if (!observe) marker(start, why, mask, locked == 1 && !fast, rc);
+#endif
     return rc;
 }
 
@@ -257,6 +308,9 @@ int main(int argc, char **argv)
     if (chdir(SN_ROOT "/") || !safe_run()) return 65;
     if (!strcmp(argv[1], "observe")) return cycle(true);
     if (strcmp(argv[1], "run")) return 64;
+#ifdef SN_MEASURE
+    prepare_trace();
+#endif
     int lock = bind_lock(SUP "/worker.lock", 8, true);
     if (lock != 1) return lock ? 1 : 0;
     while (absent(SUP "/shutdown")) {
@@ -264,4 +318,3 @@ int main(int argc, char **argv)
     }
     return 0;
 }
-

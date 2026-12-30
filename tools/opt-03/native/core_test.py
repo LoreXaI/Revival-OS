@@ -20,7 +20,7 @@ if not __debug__:
     raise RuntimeError('Assertions required')
 
 
-def compile_fixture(cc, directory, root):
+def compile_fixture(cc, directory, root, *flags):
     assert re.fullmatch(r'/[a-zA-Z0-9._/-]+', str(root)) and root.parent == directory
     policy = build.read(build.FULL/'storage-protection/admission.h', build.ADMIT)
     policy = policy.replace('"/run/', f'"{root}/run/').replace('st_uid==0', 'st_uid==geteuid()')
@@ -29,7 +29,7 @@ def compile_fixture(cc, directory, root):
     # This mock exercises the inherited lock and records only entry to fallback.
     replacement = f'''set -eu
 run={root}/run/revival-supervision
-[ "$1" = check ] && [ ! -e /proc/self/fd/8 ]
+[ "$1" = check ] && [ ! -e /proc/self/fd/8 ] && [ ! -e /proc/self/fd/7 ] || exit 91
 check() (
     exec 9>"$run/check.lock"
     flock -n 9 || exit 0
@@ -44,14 +44,14 @@ check
 set -eu
 case "$1" in
   -c) exec /bin/busybox sh "$@" ;;
-  15) [ ! -e /proc/self/fd/8 ] && [ ! -e /proc/self/fd/9 ] || exit 94
+  15) [ ! -e /proc/self/fd/7 ] && [ ! -e /proc/self/fd/8 ] && [ ! -e /proc/self/fd/9 ] || exit 94
       : >"""+str(root)+"""/run/revival-supervision/shutdown ;;
   *) exit 95 ;;
 esac
 """)
     box.chmod(0o700)
     build.headers(directory, policy, replacement, str(box))
-    build.compile_core(cc, directory/'worker', directory, '-DSN_FIXTURE', f'-DSN_ROOT="{root}"')
+    build.compile_core(cc, directory/'worker', directory, '-DSN_FIXTURE', f'-DSN_ROOT="{root}"', *flags)
 
 
 def prepare(root):
