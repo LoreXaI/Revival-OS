@@ -34,6 +34,11 @@ cesa_gnutls=${REVIVAL_CESA_GNUTLS:-}
 cesa_skcipher=${REVIVAL_CESA_ALGIF_SKCIPHER:-}
 cesa_samba_manifest=${REVIVAL_CESA_SAMBA_MANIFEST:-}
 stable=${REVIVAL_STABLE:-0}
+native_supervision=${REVIVAL_NATIVE_SUPERVISION:-0}
+case "$native_supervision:$stable" in
+    0:*|1:1) ;;
+    *) printf '%s\n' 'REVIVAL_NATIVE_SUPERVISION must be 0 or 1 and requires the integrated profile when enabled.' >&2; exit 2 ;;
+esac
 stable_qcontrol=${REVIVAL_STABLE_QCONTROL:-}
 stable_ethtool=${REVIVAL_STABLE_ETHTOOL:-}
 lcd_qcontrol=${REVIVAL_LCD_QCONTROL:-}
@@ -244,7 +249,7 @@ fakeroot -- bash -se -- "$archive" "$host_key" "$authorized_key" "$scratch" "$mo
     "$ca_bundle" "$time_client" "$compat_modules" "$dropbear_binary" "$thermal_qcontrol" "$cesa_libtorrent" \
     "$cesa_gnutls" "$cesa_skcipher" "$observer_admin" "$stable" "$stable_qcontrol" "$stable_ethtool" "$lcd_qcontrol" \
     "$discovery_target" "$wsdd_binary" "$swupdate_runtime" "$cesa_torrent_opt_in" "$cesa_torrent_default" \
-    "$cesa_samba_manifest" "$release_template" "$samba_s1" <<'SCRIPT'
+    "$cesa_samba_manifest" "$release_template" "$samba_s1" "$native_supervision" <<'SCRIPT'
 set -euo pipefail
 archive=$1
 host_key=$2
@@ -279,6 +284,7 @@ cesa_torrent_default=${30}
 cesa_samba_manifest=${31}
 release_template=${32}
 samba_s1=${33}
+native_supervision=${34}
 mkdir "$scratch/root"
 cd "$scratch/root"
 gzip -dc -- "$archive" | cpio --quiet --extract --make-directories --unconditional --no-absolute-filenames
@@ -449,7 +455,12 @@ if [[ $stable == 1 ]]; then
         media_sysroot=$("$build_host/bin/arm-linux-gcc" -print-sysroot)
         sh "$here/../../apps/media/install-media-runtime.sh" "$scratch/root" "$observer_cc" "${REVIVAL_CONFIG_JANSSON:-}" "$media_sysroot"
     fi
-    sh "$here/install-supervision.sh" "$scratch/root"
+    if [[ $native_supervision == 1 ]]; then
+        native_pin=$(sh "$here/install-supervision.sh" "$scratch/root" "$observer_cc")
+        audit_options+=(--native-supervisor-sha256 "$native_pin")
+    else
+        sh "$here/install-supervision.sh" "$scratch/root"
+    fi
     sh "$here/install-orderly-power.sh" "$scratch/root"
     if [[ -n $lcd_qcontrol ]]; then
         sh "$here/../thermal-autonomy/lcd/install-lcd.sh" "$scratch/root" "$lcd_qcontrol"

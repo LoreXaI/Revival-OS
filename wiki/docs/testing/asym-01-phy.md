@@ -10,6 +10,12 @@ La [qualificazione temporale HR-SOFTIRQ-01](hr-softirq-01.md) prosegue il confro
 
 ## Quali altre finaliste possono entrare nella stessa immagine?
 
+**RX-SYNC e RX-PAGE avranno un turno dedicato dopo il consolidamento della 1.91.**
+Il confronto dei ring prosegue con H3 e con la gestione originale delle pagine.
+La sospensione di RX-SYNC riguarda la proprietà della memoria. Per RX-PAGE
+restano due qualifiche distinte, con prove di integrità specifiche per ext4.
+Le tre proposte conservano i risultati e le condizioni di ripresa riportati qui sotto.
+
 Riesame al 30 dicembre sulla p1 N256, con il [kit consegnato da C](https://github.com/LoreXaI/Revival-OS/tree/287551204b0400c9466209b3c3c659bc388af78f/tools/kirkwood-sim/asym01) e il kernel di [DIAG v2](hr-softirq-01.md). Il [riscontro di compatibilità](evidence/asym-01-phy/v6/availability.json) confronta le funzioni richieste dagli oggetti ARM con i simboli pubblicati da ciascun kernel. Il replay ha ricostruito il bilancio Ethernet e i contrasti sul guest, superando anche le dieci controprove negative. Le percentuali NFS qui sotto sono variazioni della durata nel guest, rispetto al vettore unico se non diversamente indicato.
 
 | Proposta | Evidenza | Decisione e prova che manca |

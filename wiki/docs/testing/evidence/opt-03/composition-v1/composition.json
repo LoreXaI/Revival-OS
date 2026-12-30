@@ -1,0 +1,168 @@
+{
+  "base_commit": "db7732f14d93c5af056107148564c28b5e3ce757",
+  "build": {
+    "added_blocks": 125,
+    "changed_blocks_count": 402,
+    "e2fsck": true,
+    "free_blocks": 2970,
+    "free_inodes": 31131,
+    "locked_shell_check": true,
+    "p1_sha256": "15f48fd49a89dfb23cb63842d48baa8e7992582166728f0e5dec9fc5e81bdbfa",
+    "reconstructed_rollback_sha256": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+    "size": 134217728,
+    "smb_manifest_entries": 8,
+    "static_arm": true,
+    "trace": false
+  },
+  "changed_files": [
+    "/usr/libexec/revival/chassis/a125-monitor.lua",
+    "/usr/libexec/revival/chassis/qcontrol-lcd",
+    "/usr/libexec/revival/supervise-native",
+    "/usr/sbin/revival-supervise"
+  ],
+  "fdt": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "files": {
+    "/etc/init.d/S58revival-supervise": "290187591f594c5e717211ca069ef89bf4bf7d22ac4ccbe0b3ee503aa25c508a",
+    "/lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/drivers/md/md-mod.ko": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+    "/lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/drivers/md/raid1.ko": "ed2943928439275a0230b677c9e223c97c02a59ea23ac0ca16b8433390924051",
+    "/usr/lib/libtorrent.so.21.0.0": "c7fb0ded80869adacf1cc2e5beb2d555aad811102635afaacec092d23258f8ec",
+    "/usr/lib/revival/samba-s1/tx.so": "03995260fc0fbe1f1ffc8035fd8397b122076142ef8dae6e198d2db9e44f4ec6",
+    "/usr/libexec/revival/chassis/a125-monitor.lua": "ea344440d3d8c7dcb5e02343a0783447cfbd1a1aa8a3f3ace2b323f014db7895",
+    "/usr/libexec/revival/chassis/qcontrol-lcd": "e2731b9f3574f2e6c2c0ed65846bb2aeffb268e14544af76cb65277060360c4c",
+    "/usr/libexec/revival/supervise-native": "78cc266fba8afdd201ae1991eaef9ffceff3baaf388206ec58080b4488a1e2eb",
+    "/usr/sbin/revival-nfs-read-only": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526",
+    "/usr/sbin/revival-raid-read-write": "09dae46812ea6f25d0f29dd8506108e27ed34a9812bfb6d8f35f33371598f24c",
+    "/usr/sbin/revival-raid-startup": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3",
+    "/usr/sbin/revival-storage-maintenance": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44",
+    "/usr/sbin/revival-supervise": "a0c0b1e9a2edd296b673aee5dd1609d2af6222e4841db2ebb5a764c0c0ac903a",
+    "/usr/share/revival/samba-s1/SHA256SUMS": "c858616f6a6cf3022f40604c5be1729b82484768b159eae1b0f380e4da363c67"
+  },
+  "kernel": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+  "modules": {
+    "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+    "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+  },
+  "p1": "15f48fd49a89dfb23cb63842d48baa8e7992582166728f0e5dec9fc5e81bdbfa",
+  "production": {
+    "checks": [
+      "shell",
+      "build",
+      "release",
+      "wrong receipt",
+      "instrumented",
+      "disabled",
+      "orphan",
+      "missing",
+      "link",
+      "rollback"
+    ],
+    "files": {
+      "etc/init.d/S58revival-supervise": "290187591f594c5e717211ca069ef89bf4bf7d22ac4ccbe0b3ee503aa25c508a",
+      "usr/libexec/revival/supervise-native": "78cc266fba8afdd201ae1991eaef9ffceff3baaf388206ec58080b4488a1e2eb",
+      "usr/sbin/revival-supervise": "a0c0b1e9a2edd296b673aee5dd1609d2af6222e4841db2ebb5a764c0c0ac903a"
+    },
+    "guest": {
+      "console": "8bfdcf60a24da630a1807e4cfc520927bae8d93a6d4d21b2b7bb9ff3fbc87035",
+      "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "kernel": "5368bec750d65a103147b91070e31d6b14765eeb9321084a045b56eafe97db0a",
+      "native": true,
+      "p1": "15f48fd49a89dfb23cb63842d48baa8e7992582166728f0e5dec9fc5e81bdbfa",
+      "shell": true
+    }
+  },
+  "rollback": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+  "roundtrips": [
+    {
+      "console": "fb68e0f8e8d583e778fe33c061c74953e7e42b2bddd9c3d9382d9d6ad8bf3994",
+      "elapsed_ns": 153689470093,
+      "kernel": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d",
+      "nice": 19,
+      "rejected_ed25519": 1,
+      "rejected_mounted_p2": 2,
+      "route": [
+        "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "15f48fd49a89dfb23cb63842d48baa8e7992582166728f0e5dec9fc5e81bdbfa",
+        "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90"
+      ],
+      "signed_for_device": false,
+      "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "verified_writes": 2,
+      "writer": "1d6514b53b8e23748d2cee9d1d7012b3ff384ce6717c321dfb8015f2a2a9e975"
+    },
+    {
+      "console": "958506745110330a035e06809469a9979b6be9934c20512387485ea0ebec2a1c",
+      "elapsed_ns": 156015004465,
+      "kernel": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d",
+      "nice": 19,
+      "rejected_ed25519": 1,
+      "rejected_mounted_p2": 2,
+      "route": [
+        "15f48fd49a89dfb23cb63842d48baa8e7992582166728f0e5dec9fc5e81bdbfa",
+        "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+        "15f48fd49a89dfb23cb63842d48baa8e7992582166728f0e5dec9fc5e81bdbfa"
+      ],
+      "signed_for_device": false,
+      "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "verified_writes": 2,
+      "writer": "1d6514b53b8e23748d2cee9d1d7012b3ff384ce6717c321dfb8015f2a2a9e975"
+    }
+  ],
+  "source": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+  "source_absent": [
+    "/usr/libexec/revival/supervise-native"
+  ],
+  "source_files": {
+    "/etc/init.d/S58revival-supervise": "290187591f594c5e717211ca069ef89bf4bf7d22ac4ccbe0b3ee503aa25c508a",
+    "/lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/drivers/md/md-mod.ko": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+    "/lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/drivers/md/raid1.ko": "ed2943928439275a0230b677c9e223c97c02a59ea23ac0ca16b8433390924051",
+    "/usr/lib/libtorrent.so.21.0.0": "c7fb0ded80869adacf1cc2e5beb2d555aad811102635afaacec092d23258f8ec",
+    "/usr/lib/revival/samba-s1/tx.so": "03995260fc0fbe1f1ffc8035fd8397b122076142ef8dae6e198d2db9e44f4ec6",
+    "/usr/libexec/revival/chassis/a125-monitor.lua": "de38edb6a1718c9a76ba8f8621e29fe2e28cabeb198bc5e9d9f832c583aa4ef0",
+    "/usr/libexec/revival/chassis/qcontrol-lcd": "aa0507823a49b44a53d7735a56c758c866d7a4af8f1f8f46fbef28d64bb9ecb8",
+    "/usr/sbin/revival-nfs-read-only": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526",
+    "/usr/sbin/revival-raid-read-write": "09dae46812ea6f25d0f29dd8506108e27ed34a9812bfb6d8f35f33371598f24c",
+    "/usr/sbin/revival-raid-startup": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3",
+    "/usr/sbin/revival-storage-maintenance": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44",
+    "/usr/sbin/revival-supervise": "313dfe956fca8536f8ebf1ee65e8ee9730d61bdf25a43e0c443898bc3979d2d9",
+    "/usr/share/revival/samba-s1/SHA256SUMS": "c858616f6a6cf3022f40604c5be1729b82484768b159eae1b0f380e4da363c67"
+  },
+  "sources": {
+    "SHA256SUMS": "c236aa4834d8d0f463f89bab369ee7a55d6c3c296b45f4eb7712e54bb207a7eb",
+    "compose.py": "da4c9511e444cb7ec9ffb4b7f7f53c8e49f5e5a8f1c3689ad29a3e287190f756",
+    "forward": "326aafe759d4af1cbedb550147098db41fe10cd0ff8ff80692bb458110c7a7e0",
+    "forward_manifest": "fc90133a897e018ea5de0a2a6fdb5bb30dccf1a4699678b9fa16ee657cf884b7",
+    "forward_times": "495d7d3939e810a3312fbc1ba666710141445f3d57f516169aca944ff4862eeb",
+    "guest/run-reverse.py": "c07dca7370baf2193d5af1110a36bd10ec2addcf81c84c9e34b5b272f9ca45ab",
+    "guest/run.py": "09099de268e0a4c9f3420d76569f18d56bd4deaf12db9a5101f26b001edf932c",
+    "p1": "20c09fba58599417447ed27c8d1948bb3f7554bfd25307efcab7a939695fa832",
+    "production": "0677cddea70296aa163969def422fa8db121c73949969fa0098b47372a47c883",
+    "rehearsal.py": "0eb25b64962971af759f4d878df97f8ee5057be13d7fd837952574ce99108a8d",
+    "reverse": "9faf4e685fb920502be171dcefe9b13b8f99c4ba0ecf18deb065a5fd42cfe8fe",
+    "reverse_manifest": "0d54e9f9fc6da5a1d0903b985a9144ade899fe3e0b6dadf2df5909b12408005f",
+    "reverse_times": "4ff80cbb4f3f21427d0e1f5a2870471727d018b133807e87ae35327186f84805",
+    "selftest": "269aaaea57c0d9d443433154fdc3cf67dfa8e44880896f53aa2018d70060691d",
+    "selftest.py": "27cc25f979113b5701ce62cc9cc4f48bfeedc1e1047eb9ef8901d1c5df9264ac"
+  },
+  "trials": {
+    "candidate": "15f48fd49a89dfb23cb63842d48baa8e7992582166728f0e5dec9fc5e81bdbfa",
+    "e2fsck": true,
+    "guest": false,
+    "original_bytes_recovered": true,
+    "physical": false,
+    "restored_blocks": 402,
+    "source": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+    "tampering_rejected": [
+      "superblock",
+      "group",
+      "bitmap",
+      "owner-mode",
+      "entry",
+      "LCD",
+      "Lua",
+      "launcher",
+      "native",
+      "free",
+      "N256"
+    ]
+  }
+}

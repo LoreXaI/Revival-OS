@@ -34,10 +34,14 @@ def build(work, archive, host):
         raise ValueError("Qcontrol input differs from the pinned 0.5.7 archive")
     subprocess.run(["tar", "-xJf", archive, "--strip-components=1", "-C", work], check=True, timeout=20)
     package = HERE.parent.parent / "package/revival-qcontrol"
-    patches = sorted(package.glob("*.patch")) + [HERE / "qcontrol-a125-power-phase.patch", HERE / "qcontrol-a125-monitor.patch"]
+    patches = sorted(package.glob("*.patch")) + [
+        HERE / "qcontrol-a125-power-phase.patch",
+        HERE / "qcontrol-a125-monitor.patch",
+        HERE / "qcontrol-a125-events.patch",
+    ]
     for patch in patches:
         with patch.open("rb") as source:
-            subprocess.run(["patch", "-s", "-p1"], cwd=work, stdin=source, check=True, timeout=10)
+            subprocess.run(["patch", "--batch", "--fuzz=0", "-s", "-p1"], cwd=work, stdin=source, check=True, timeout=10)
     compiler = host / "bin/arm-linux-gcc"
     sysroot = subprocess.check_output([compiler, "-print-sysroot"], text=True).strip()
     env = os.environ | {
@@ -47,11 +51,57 @@ def build(work, archive, host):
         "PKG_CONFIG_SYSROOT_DIR": sysroot,
         "PKG_CONFIG_LIBDIR": f"{sysroot}/usr/lib/pkgconfig",
     }
-    subprocess.run(["make", "-s", "LUA_PC=lua", "LDFLAGS=-static", "qcontrol-static"],
-                   cwd=work, env=env, check=True, timeout=40)
-    binary = work / "qcontrol-static"
-    subprocess.run([host / "bin/arm-linux-strip", binary], check=True, timeout=10)
-    return binary
+    def link(name):
+        subprocess.run(["make", "-B", "-s", "LUA_PC=lua", "LDFLAGS=-static", "qcontrol-static"],
+                       cwd=work, env=env, check=True, timeout=40)
+        binary = work / name
+        subprocess.run([host / "bin/arm-linux-strip", "-o", binary, work / "qcontrol-static"],
+                       check=True, timeout=10)
+        return binary
+
+    binary = link("qcontrol-events")
+    # Keep the host's /run entirely outside the PTY exercise.
+    header = work / "lcd-events.h"
+    text = header.read_text()
+    assert text.count('#define LCD_RUN "/run"') == 1
+    header.write_text(text.replace('#define LCD_RUN "/run"', '#define LCD_RUN "./monitor"'))
+    return binary, link("qcontrol-pty")
+
+
+def replay_pair(path):
+    # These hashes identify the physical B2 experiment and its PTY-only twin.
+    release, test = path / "qcontrol-events", path / "qcontrol-pty"
+    for file, pin in (
+        (release, "e2731b9f3574f2e6c2c0ed65846bb2aeffb268e14544af76cb65277060360c4c"),
+        (test, "58d4efeaa21a238f751b9a1556fee873b15026317ee0193b6d3f834bf7fc562d"),
+        (HERE / "a125-monitor.lua", "ea344440d3d8c7dcb5e02343a0783447cfbd1a1aa8a3f3ace2b323f014db7895"),
+    ):
+        if sha256(file.read_bytes()).hexdigest() != pin:
+            raise ValueError(f"Unexpected LCD B2 input: {file.name}")
+    return release, test
+
+
+def verify_staging(work, binary, monitor):
+    root = work / "staging"
+    runtime = root / "usr/libexec/revival/chassis"
+    init = root / "etc/inittab"
+    init.parent.mkdir(parents=True)
+    installer = ["sh", HERE / "install-lcd.sh", root]
+    # The PTY twin must not enter production, even when it can draw all screens.
+    getty = "ttyS0::respawn:/sbin/getty 1200 ttyS0 # GENERIC_SERIAL\n"
+    init.write_text(getty)
+    result = subprocess.run([*installer, monitor], capture_output=True, timeout=5)
+    assert result.returncode and init.read_text() == getty and not runtime.exists()
+    init.write_text("ttyS0::respawn:/sbin/getty 1200 ttyS0\n")
+    result = subprocess.run([*installer, binary], capture_output=True, timeout=5)
+    assert result.returncode and not runtime.exists()
+    init.write_text(getty)
+    subprocess.run([*installer, binary], check=True, timeout=5)
+    assert not init.read_bytes()
+    for source, target, mode in ((binary, "qcontrol-lcd", 0o755), (HERE / "a125-monitor.lua", "a125-monitor.lua", 0o644)):
+        assert (runtime / target).read_bytes() == source.read_bytes()
+        assert (runtime / target).stat().st_mode & 0o7777 == mode
+    print("PASS offline LCD installation, PTY binary and conflicting UART0 rejected")
 
 
 def verify_serial(work, ld, qemu):
@@ -179,6 +229,22 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
     def key(state):
         os.write(master, bytes((0x53, 0x05, 0, state)))
 
+    def publish_text(path, text):
+        temporary = path.with_suffix(".synthetic")
+        temporary.write_text(text)
+        temporary.replace(path)
+
+    def verify_watches(expected):
+        proc = Path("/proc") / str(worker.pid)
+        watches = []
+        for fd in (proc / "fd").iterdir():
+            try:
+                if os.readlink(fd) == "anon_inode:inotify":
+                    watches.append((proc / "fdinfo" / fd.name).read_text().count("inotify wd:"))
+            except FileNotFoundError:
+                continue
+        assert watches == expected, watches
+
     def uptime(seconds):
         temporary = fixture / "uptime.test"
         temporary.write_text(f"{seconds}.00 290.12\n")
@@ -218,12 +284,14 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
     try:
         rejected = subprocess.run([*cmd[:-1], "lcd-backlight", "off"], capture_output=True, timeout=3)
         assert rejected.returncode != 0 and not select.select([master], [], [], 0)[0], rejected
-        with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as worker:
+        with subprocess.Popen(cmd, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as worker:
             try:
                 assert read_exact(2) == b"M\x06"
                 key(0)
                 backlight(True)
                 screen("Avvio Revival", "Attendere...")
+                verify_watches([6])
+                storage.chmod(0o700)
                 stage("ready")
                 screen("Dischi standby", "192.168.50.50")
                 key(1)
@@ -255,14 +323,14 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
                 screen("Dischi standby", "192.168.50.50")
                 key(0)
 
-                (thermal / "chassis").write_text("fan=fault power=0 fan_last=fault uptime_s=295\n")
+                publish_text(thermal / "chassis", "fan=fault power=0 fan_last=fault uptime_s=295\n")
                 screen("Errore ventola", "192.168.50.50")
                 (thermal / "chassis").unlink()
                 screen("Dischi standby", "192.168.50.50")
-                (events / "lcd-alert").write_text("v1 305 warning scsi-timeouts\n")
+                publish_text(events / "lcd-alert", "v1 305 warning scsi-timeouts\n")
                 uptime(310)
                 screen("Timeout SCSI", "192.168.50.50")
-                (thermal / "chassis").write_text("fan=fault power=0 fan_last=fault uptime_s=309\n")
+                publish_text(thermal / "chassis", "fan=fault power=0 fan_last=fault uptime_s=309\n")
                 screen("Errore ventola", "192.168.50.50")
                 (thermal / "chassis").unlink()
                 screen("Timeout SCSI", "192.168.50.50")
@@ -273,7 +341,8 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
                 zero = "2: eth0 inet 192.168.50.50/24 scope global\n"
                 lan.write_text(one)
                 uptime(314)
-                assert not select.select([master], [], [], 0.6)[0], "Early cache replacement"
+                # Synthetic uptime is sampled on the one-second reconciliation.
+                assert not select.select([master], [], [], 1.15)[0], "Early cache replacement"
                 uptime(315)
                 screen("Timeout SCSI", "192.168.50.51")
                 lan.write_text("")
@@ -289,24 +358,26 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
                 screen("Timeout SCSI", "192.168.50.50")
                 uptime(426)
                 screen("Dischi standby", "192.168.50.50")
-                (events / "lcd-alert").write_text("v1 900 error ext4-errors\n")
+                publish_text(events / "lcd-alert", "v1 900 error ext4-errors\n")
                 uptime(431)
-                assert not select.select([master], [], [], 0.6)[0], "Future alert accepted"
-                (events / "active-alert").write_text(f"v2 90 warning disk-degrading 2 {alert_id}\n")
-                assert not select.select([master], [], [], 0.6)[0], "Expired advisory accepted"
-                (events / "active-alert").write_text(f"v2 90 error smart-failure 2 {alert_id}\n")
+                assert not select.select([master], [], [], 1.15)[0], "Future alert accepted"
+                publish_text(events / "active-alert", f"v2 90 warning disk-degrading 2 {alert_id}\n")
+                assert not select.select([master], [], [], 1.15)[0], "Expired advisory accepted"
+                publish_text(events / "active-alert", f"v2 90 error smart-failure 2 {alert_id}\n")
                 screen("Errore SMART", "Baia 2 OK: 1+2")
                 key(3)
                 screen("Errore SMART", "Baia 2 - visto")
                 key(0)
-                (events / "active-alert").write_text(f"v2 432 error smart-failure 2 {alert_id}\n")
+                publish_text(events / "active-alert", f"v2 432 error smart-failure 2 {alert_id}\n")
                 screen("Dischi standby", "192.168.50.50")
                 (events / "active-alert").unlink()
+                verify_watches([6])
                 stage("stopping")
                 screen("Arresto Revival", "Attendere...")
                 publish("stopping-services")
                 screen("Arresto servizi", "Attendere...")
                 check_ack("stopping-services")
+                verify_watches([])
                 publish("unmounting-volumes")
                 screen("Smontaggio dati", "Attendere...")
                 check_ack("unmounting-volumes")
@@ -320,6 +391,7 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
                 key(0)
                 key(2)
                 key(0)
+                verify_watches([])
                 stage("ready")
                 os.write(master, b"S\x05")  # A truncated press cannot erase the final display.
                 assert not select.select([master], [], [], 0.6)[0], "Unsafe redraw"
@@ -353,14 +425,14 @@ printf '%s\n' "$1" > '{events / "alert-acknowledged"}'
                 uptime(1036)
                 backlight(False)
 
-                (thermal / "state").write_text(
+                publish_text(thermal / "state",
                     "REVIVAL_THERMAL_CHECK pending fan-write=submitted sensor=high mC=80000 "
                     "level=full uptime_s=1036\n"
                 )
                 screen("Temperatura alta", "192.168.50.51")
                 backlight(True)
                 uptime(1037)
-                (thermal / "state").write_text(
+                publish_text(thermal / "state",
                     "REVIVAL_THERMAL_CHECK pending fan-write=submitted sensor=missing mC=- "
                     "level=full uptime_s=1036\n"
                 )
@@ -518,17 +590,29 @@ def verify_guard(work):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path)
-    parser.add_argument("host", type=Path)
+    if not __debug__:
+        raise RuntimeError("PTY assertions must be enabled")
+    parser.add_argument("archive", type=Path, nargs="?")
+    parser.add_argument("host", type=Path, nargs="?")
+    parser.add_argument("--replay-b2", type=Path, help="verify the pinned offline kit outputs instead of rebuilding")
     parser.add_argument("--qemu", default="qemu-arm")
     parser.add_argument("--output", type=Path, help="save the PTY-tested binary to a new file")
     args = parser.parse_args()
+    if args.replay_b2:
+        if args.archive or args.host:
+            parser.error("--replay-b2 cannot be used with archive or host")
+    elif not args.archive or not args.host:
+        parser.error("archive and host are required for an independent build")
     with tempfile.TemporaryDirectory(prefix="revival-lcd-") as temporary:
         work = Path(temporary)
-        binary = build(work, args.archive.resolve(), args.host.resolve())
+        if args.replay_b2:
+            binary, monitor = replay_pair(args.replay_b2.resolve())
+        else:
+            binary, monitor = build(work, args.archive.resolve(), args.host.resolve())
+        verify_staging(work, binary, monitor)
         verify_serial(work, binary, args.qemu)
         verify_guard(work)
-        verify_monitor(work, binary, args.qemu)
+        verify_monitor(work, monitor, args.qemu)
         if args.output:
             with binary.open("rb") as source, args.output.open("xb") as destination:
                 shutil.copyfileobj(source, destination)

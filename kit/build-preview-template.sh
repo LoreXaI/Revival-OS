@@ -85,6 +85,7 @@ environment=(
     REVIVAL_AMULE_RUNTIME=1
     REVIVAL_WEB_AUTOSTART=1
     REVIVAL_STABLE=1
+    REVIVAL_NATIVE_SUPERVISION=1
 )
 env "${environment[@]}" bash "$repo/buildroot/full-system/build-ext4-root.sh" "$work/services.cpio.gz" - - "$2" "$modules"
 python3 "$check_modules" --lcd-r4 "$modules" --image "$2"

@@ -1,0 +1,1351 @@
+{
+  "event": {
+    "attempts": 0,
+    "doses": [
+      {
+        "counts": {
+          "GE0_irq": 13181,
+          "NET_RX": 12741,
+          "NET_TX": 0,
+          "SCHED": 0,
+          "TIMER": 81,
+          "Tcp:RetransSegs": 0,
+          "TcpExt:TCPBacklogCoalesce": 151,
+          "TcpExt:TCPBacklogDrop": 0,
+          "TcpExt:TCPLossProbes": 0,
+          "TcpExt:TCPRcvQDrop": 0,
+          "TcpExt:TCPTimeouts": 0,
+          "TcpExt:TCPZeroWindowDrop": 0,
+          "busy": 241,
+          "dropped": 0,
+          "ge0_rx_bytes": 281416755,
+          "ge0_rx_dropped": 0,
+          "ge0_rx_errors": 0,
+          "ge0_rx_missed_errors": 0,
+          "ge0_rx_packets": 185440,
+          "ge0_tx_bytes": 344976,
+          "ge0_tx_dropped": 0,
+          "ge0_tx_errors": 0,
+          "ge0_tx_packets": 4684,
+          "idle": 0,
+          "io": 0,
+          "irq_ticks": 0,
+          "processed": 13426,
+          "softirq_ticks": 107,
+          "squeeze": 0
+        },
+        "mac": {
+          "bad_crc_event": 0,
+          "bad_fc_received": 0,
+          "bad_frames_received": 0,
+          "bad_octets_received": 0,
+          "broadcast_frames_received": 0,
+          "broadcast_frames_sent": 0,
+          "collision": 0,
+          "excessive_collision": 0,
+          "fc_sent": 0,
+          "fragments_received": 0,
+          "frames_1024_to_max_octets": 185409,
+          "frames_128_to_255_octets": 37,
+          "frames_256_to_511_octets": 9,
+          "frames_512_to_1023_octets": 2,
+          "frames_64_octets": 0,
+          "frames_65_to_127_octets": 4749,
+          "good_fc_received": 0,
+          "good_frames_received": 185473,
+          "good_frames_sent": 4733,
+          "good_octets_received": 281419101,
+          "good_octets_sent": 372886,
+          "internal_mac_transmit_err": 0,
+          "jabber_received": 0,
+          "late_collision": 0,
+          "mac_receive_error": 0,
+          "multicast_frames_received": 0,
+          "multicast_frames_sent": 0,
+          "oversize_received": 0,
+          "rx_bytes": 281419101,
+          "rx_discard": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "rx_packets": 185473,
+          "tx_bytes": 352898,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 4717,
+          "undersize_received": 0,
+          "unrec_mac_control_received": 0
+        },
+        "match": {
+          "complete": [
+            1
+          ],
+          "duration_ns": [
+            14616645
+          ],
+          "partial": []
+        },
+        "mode": "copy",
+        "nas": {
+          "bytes_retrans": 0,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 185385,
+          "segs_out": 4637,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "pairs_310": 1,
+        "profile": "ref",
+        "rx": {
+          "burst": 0,
+          "control": 16,
+          "delivered_MiB_s": 110.33769439694218,
+          "elapsed_ns": 2320149985,
+          "first_block_ns": 1607505,
+          "frame_ms_MiB": 9.4140625,
+          "max_ns": 11414300,
+          "median_ns": 520450,
+          "mib": 256,
+          "n": 4095,
+          "p95_ns": 697490,
+          "p999_ns": 7675690,
+          "p99_ns": 805735,
+          "process_ms_MiB": 8.474942421875,
+          "steady_MiB_s": 110.38723776154406,
+          "tails": {
+            "1": {
+              "cumulative_ns": 113100140,
+              "excess_ns": 86100140,
+              "n": 27
+            },
+            "2": {
+              "cumulative_ns": 97183745,
+              "excess_ns": 69183745,
+              "n": 14
+            },
+            "4": {
+              "cumulative_ns": 94440300,
+              "excess_ns": 42440300,
+              "n": 13
+            },
+            "5": {
+              "cumulative_ns": 85736470,
+              "excess_ns": 30736470,
+              "n": 11
+            },
+            "6": {
+              "cumulative_ns": 80249410,
+              "excess_ns": 20249410,
+              "n": 10
+            },
+            "8": {
+              "cumulative_ns": 37703505,
+              "excess_ns": 5703505,
+              "n": 4
+            },
+            "10": {
+              "cumulative_ns": 11414300,
+              "excess_ns": 1414300,
+              "n": 1
+            },
+            "16": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "32": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            }
+          }
+        },
+        "sender": {
+          "bytes_retrans": 0,
+          "data_segs_out": 185385,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 4638,
+          "segs_out": 185386,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      {
+        "counts": {
+          "GE0_irq": 12897,
+          "NET_RX": 12496,
+          "NET_TX": 0,
+          "SCHED": 0,
+          "TIMER": 87,
+          "Tcp:RetransSegs": 0,
+          "TcpExt:TCPBacklogCoalesce": 285,
+          "TcpExt:TCPBacklogDrop": 0,
+          "TcpExt:TCPLossProbes": 0,
+          "TcpExt:TCPRcvQDrop": 0,
+          "TcpExt:TCPTimeouts": 0,
+          "TcpExt:TCPZeroWindowDrop": 0,
+          "busy": 258,
+          "dropped": 0,
+          "ge0_rx_bytes": 281430932,
+          "ge0_rx_dropped": 0,
+          "ge0_rx_errors": 0,
+          "ge0_rx_missed_errors": 0,
+          "ge0_rx_packets": 185593,
+          "ge0_tx_bytes": 311024,
+          "ge0_tx_dropped": 0,
+          "ge0_tx_errors": 0,
+          "ge0_tx_packets": 4167,
+          "idle": 0,
+          "io": 0,
+          "irq_ticks": 0,
+          "processed": 13622,
+          "softirq_ticks": 135,
+          "squeeze": 0
+        },
+        "mac": {
+          "bad_crc_event": 0,
+          "bad_fc_received": 0,
+          "bad_frames_received": 0,
+          "bad_octets_received": 0,
+          "broadcast_frames_received": 0,
+          "broadcast_frames_sent": 0,
+          "collision": 0,
+          "excessive_collision": 0,
+          "fc_sent": 0,
+          "fragments_received": 0,
+          "frames_1024_to_max_octets": 185367,
+          "frames_128_to_255_octets": 68,
+          "frames_256_to_511_octets": 68,
+          "frames_512_to_1023_octets": 97,
+          "frames_64_octets": 2,
+          "frames_65_to_127_octets": 4240,
+          "good_fc_received": 0,
+          "good_frames_received": 185626,
+          "good_frames_sent": 4216,
+          "good_octets_received": 281433322,
+          "good_octets_sent": 337152,
+          "internal_mac_transmit_err": 0,
+          "jabber_received": 0,
+          "late_collision": 0,
+          "mac_receive_error": 0,
+          "multicast_frames_received": 2,
+          "multicast_frames_sent": 0,
+          "oversize_received": 0,
+          "rx_bytes": 281433322,
+          "rx_discard": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "rx_packets": 185626,
+          "tx_bytes": 319214,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 4200,
+          "undersize_received": 0,
+          "unrec_mac_control_received": 0
+        },
+        "match": {
+          "complete": [
+            2
+          ],
+          "duration_ns": [
+            13965510
+          ],
+          "partial": []
+        },
+        "mode": "copy",
+        "nas": {
+          "bytes_retrans": 0,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 185532,
+          "segs_out": 4116,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "pairs_310": 1,
+        "profile": "obs",
+        "residents": {
+          "lcd": {
+            "all": {
+              "created_task_ns": 0,
+              "current_ns": 5476425,
+              "excess_ns": 149945000,
+              "gap_ns": 2476169625,
+              "interrupt_ns": 1431730,
+              "n": 4095,
+              "net_rx_ns": 1408100,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 1431730,
+              "rx_ready_ns": 5476425
+            },
+            "family": {
+              "all": {
+                "n": 4095,
+                "ready_ns": 5476425,
+                "ready_vector_tick_ns": 1431730,
+                "resident_ns": 5476425,
+                "seen": 4
+              },
+              "slow_excluding_task": {
+                "n": 24,
+                "ready_ns": 0,
+                "ready_vector_tick_ns": 0,
+                "resident_ns": 0,
+                "seen": 0
+              }
+            },
+            "new_direct": 0,
+            "new_total": 0,
+            "pairs": 1,
+            "pairs_510": 1,
+            "pairs_510_both": 0,
+            "pairs_both": 0,
+            "short_with": {
+              "created_task_ns": 0,
+              "current_ns": 0,
+              "excess_ns": 0,
+              "gap_ns": 0,
+              "interrupt_ns": 0,
+              "n": 0,
+              "net_rx_ns": 0,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 0,
+              "rx_ready_ns": 0
+            },
+            "slow_with": {
+              "created_task_ns": 0,
+              "current_ns": 5476425,
+              "excess_ns": 23648885,
+              "gap_ns": 31648885,
+              "interrupt_ns": 1431730,
+              "n": 4,
+              "net_rx_ns": 1408100,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 1431730,
+              "rx_ready_ns": 5476425
+            },
+            "slow_without": {
+              "created_task_ns": 0,
+              "current_ns": 0,
+              "excess_ns": 126296115,
+              "gap_ns": 174296115,
+              "interrupt_ns": 0,
+              "n": 24,
+              "net_rx_ns": 0,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 0,
+              "rx_ready_ns": 0
+            },
+            "switch_ins": 5,
+            "tick_spacing": {
+              "2": 1,
+              "7": 1,
+              "100": 1
+            },
+            "wakes": [
+              {
+                "block": 1677,
+                "gap_ns": 2604140,
+                "inside": true,
+                "onset_to_wake_ns": 556970,
+                "tick": 110,
+                "tick_to_wake_ns": 23520,
+                "wake_to_next_in_ns": 161790
+              },
+              {
+                "block": 3425,
+                "gap_ns": 2279680,
+                "inside": true,
+                "onset_to_wake_ns": 139620,
+                "tick": 210,
+                "tick_to_wake_ns": 22625,
+                "wake_to_next_in_ns": 609875
+              },
+              {
+                "block": 3523,
+                "gap_ns": 11371075,
+                "inside": true,
+                "onset_to_wake_ns": 3946820,
+                "tick": 217,
+                "tick_to_wake_ns": 3580225,
+                "wake_to_next_in_ns": 6141485
+              },
+              {
+                "block": 3540,
+                "gap_ns": 15393990,
+                "inside": true,
+                "onset_to_wake_ns": 2211845,
+                "tick": 219,
+                "tick_to_wake_ns": 1935060,
+                "wake_to_next_in_ns": 6849525
+              }
+            ]
+          },
+          "supervise": {
+            "all": {
+              "created_task_ns": 6109500,
+              "current_ns": 9950930,
+              "excess_ns": 149945000,
+              "gap_ns": 2476169625,
+              "interrupt_ns": 2835245,
+              "n": 4095,
+              "net_rx_ns": 2831110,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 2835245,
+              "rx_ready_ns": 9950930
+            },
+            "family": {
+              "all": {
+                "n": 4095,
+                "ready_ns": 16060430,
+                "ready_vector_tick_ns": 4626650,
+                "resident_ns": 16060430,
+                "seen": 3
+              },
+              "slow_excluding_task": {
+                "n": 24,
+                "ready_ns": 16060430,
+                "ready_vector_tick_ns": 4626650,
+                "resident_ns": 16060430,
+                "seen": 3
+              }
+            },
+            "new_direct": 1,
+            "new_total": 1,
+            "pairs": 1,
+            "pairs_510": 1,
+            "pairs_510_both": 0,
+            "pairs_both": 0,
+            "short_with": {
+              "created_task_ns": 0,
+              "current_ns": 0,
+              "excess_ns": 0,
+              "gap_ns": 0,
+              "interrupt_ns": 0,
+              "n": 0,
+              "net_rx_ns": 0,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 0,
+              "rx_ready_ns": 0
+            },
+            "slow_with": {
+              "created_task_ns": 6109500,
+              "current_ns": 9950930,
+              "excess_ns": 14682885,
+              "gap_ns": 20682885,
+              "interrupt_ns": 2835245,
+              "n": 3,
+              "net_rx_ns": 2831110,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 2835245,
+              "rx_ready_ns": 9950930
+            },
+            "slow_without": {
+              "created_task_ns": 0,
+              "current_ns": 0,
+              "excess_ns": 135262115,
+              "gap_ns": 185262115,
+              "interrupt_ns": 0,
+              "n": 25,
+              "net_rx_ns": 0,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 0,
+              "rx_ready_ns": 0
+            },
+            "switch_ins": 3,
+            "tick_spacing": {},
+            "wakes": [
+              {
+                "block": 483,
+                "gap_ns": 7185705,
+                "inside": true,
+                "onset_to_wake_ns": 1481720,
+                "tick": 39,
+                "tick_to_wake_ns": 1388165,
+                "wake_to_next_in_ns": 10405
+              }
+            ]
+          }
+        },
+        "rx": {
+          "burst": 0,
+          "control": 16,
+          "delivered_MiB_s": 103.3193006283446,
+          "elapsed_ns": 2477755835,
+          "first_block_ns": 1586210,
+          "frame_ms_MiB": 10.078125,
+          "max_ns": 15393990,
+          "median_ns": 534630,
+          "mib": 256,
+          "n": 4095,
+          "p95_ns": 720315,
+          "p999_ns": 9676855,
+          "p99_ns": 1197760,
+          "process_ms_MiB": 8.719859453125,
+          "steady_MiB_s": 103.36024536283536,
+          "tails": {
+            "1": {
+              "cumulative_ns": 233218520,
+              "excess_ns": 184218520,
+              "n": 49
+            },
+            "2": {
+              "cumulative_ns": 205945000,
+              "excess_ns": 149945000,
+              "n": 28
+            },
+            "4": {
+              "cumulative_ns": 193606605,
+              "excess_ns": 101606605,
+              "n": 23
+            },
+            "5": {
+              "cumulative_ns": 188935545,
+              "excess_ns": 78935545,
+              "n": 22
+            },
+            "6": {
+              "cumulative_ns": 188935545,
+              "excess_ns": 56935545,
+              "n": 22
+            },
+            "8": {
+              "cumulative_ns": 118512855,
+              "excess_ns": 22512855,
+              "n": 12
+            },
+            "10": {
+              "cumulative_ns": 47046280,
+              "excess_ns": 7046280,
+              "n": 4
+            },
+            "16": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "32": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            }
+          }
+        },
+        "scheduled": {
+          "children": 1,
+          "direct": 1,
+          "events": 40549,
+          "family": {
+            "current_ns": 16060430,
+            "residual_ns": 11433780,
+            "rx_ready_ns": 16060430,
+            "rx_ready_residual_ns": 11433780,
+            "slow_gaps": 3,
+            "slow_ready_ns": 16060430,
+            "vector_tick_ns": 4626650
+          }
+        },
+        "sender": {
+          "bytes_retrans": 3112,
+          "data_segs_out": 185532,
+          "dsack_dups": 3,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 4117,
+          "segs_out": 185533,
+          "total_retrans": 3,
+          "total_rto": 0
+        }
+      },
+      {
+        "counts": {
+          "GE0_irq": 15168,
+          "NET_RX": 15105,
+          "NET_TX": 0,
+          "SCHED": 0,
+          "TIMER": 115,
+          "Tcp:RetransSegs": 0,
+          "TcpExt:TCPBacklogCoalesce": 1148,
+          "TcpExt:TCPBacklogDrop": 0,
+          "TcpExt:TCPLossProbes": 0,
+          "TcpExt:TCPRcvQDrop": 0,
+          "TcpExt:TCPTimeouts": 0,
+          "TcpExt:TCPZeroWindowDrop": 0,
+          "busy": 349,
+          "dropped": 0,
+          "ge0_rx_bytes": 281496084,
+          "ge0_rx_dropped": 0,
+          "ge0_rx_errors": 0,
+          "ge0_rx_missed_errors": 0,
+          "ge0_rx_packets": 186438,
+          "ge0_tx_bytes": 248095,
+          "ge0_tx_dropped": 0,
+          "ge0_tx_errors": 0,
+          "ge0_tx_packets": 3178,
+          "idle": 0,
+          "io": 0,
+          "irq_ticks": 0,
+          "processed": 14528,
+          "softirq_ticks": 138,
+          "squeeze": 0
+        },
+        "mac": {
+          "bad_crc_event": 0,
+          "bad_fc_received": 0,
+          "bad_frames_received": 0,
+          "bad_octets_received": 0,
+          "broadcast_frames_received": 0,
+          "broadcast_frames_sent": 0,
+          "collision": 0,
+          "excessive_collision": 0,
+          "fc_sent": 0,
+          "fragments_received": 0,
+          "frames_1024_to_max_octets": 185090,
+          "frames_128_to_255_octets": 204,
+          "frames_256_to_511_octets": 498,
+          "frames_512_to_1023_octets": 584,
+          "frames_64_octets": 0,
+          "frames_65_to_127_octets": 3316,
+          "good_fc_received": 0,
+          "good_frames_received": 186465,
+          "good_frames_sent": 3227,
+          "good_octets_received": 281497904,
+          "good_octets_sent": 269981,
+          "internal_mac_transmit_err": 0,
+          "jabber_received": 0,
+          "late_collision": 0,
+          "mac_receive_error": 0,
+          "multicast_frames_received": 0,
+          "multicast_frames_sent": 0,
+          "oversize_received": 0,
+          "rx_bytes": 281497904,
+          "rx_discard": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "rx_packets": 186465,
+          "tx_bytes": 255951,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 3210,
+          "undersize_received": 0,
+          "unrec_mac_control_received": 0
+        },
+        "match": {
+          "complete": [],
+          "duration_ns": [],
+          "partial": []
+        },
+        "mode": "full",
+        "nas": {
+          "bytes_retrans": 0,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 186392,
+          "segs_out": 3127,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "pairs_310": 0,
+        "profile": "ref",
+        "rx": {
+          "burst": 0,
+          "control": 16,
+          "delivered_MiB_s": 75.0505615779934,
+          "elapsed_ns": 3411033770,
+          "first_block_ns": 2221585,
+          "frame_ms_MiB": 13.6328125,
+          "max_ns": 11370995,
+          "median_ns": 784855,
+          "mib": 256,
+          "n": 4095,
+          "p95_ns": 1172775,
+          "p999_ns": 10182325,
+          "p99_ns": 1302785,
+          "process_ms_MiB": 12.69447443359375,
+          "steady_MiB_s": 75.08113856381325,
+          "tails": {
+            "1": {
+              "cumulative_ns": 1816811490,
+              "excess_ns": 246811490,
+              "n": 1570
+            },
+            "2": {
+              "cumulative_ns": 143241605,
+              "excess_ns": 103241605,
+              "n": 20
+            },
+            "4": {
+              "cumulative_ns": 128783385,
+              "excess_ns": 72783385,
+              "n": 14
+            },
+            "5": {
+              "cumulative_ns": 124404125,
+              "excess_ns": 59404125,
+              "n": 13
+            },
+            "6": {
+              "cumulative_ns": 124404125,
+              "excess_ns": 46404125,
+              "n": 13
+            },
+            "8": {
+              "cumulative_ns": 110650530,
+              "excess_ns": 22650530,
+              "n": 11
+            },
+            "10": {
+              "cumulative_ns": 54724040,
+              "excess_ns": 4724040,
+              "n": 5
+            },
+            "16": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "32": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            }
+          }
+        },
+        "sender": {
+          "bytes_retrans": 9160,
+          "data_segs_out": 186392,
+          "dsack_dups": 12,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 3128,
+          "segs_out": 186393,
+          "total_retrans": 12,
+          "total_rto": 0
+        }
+      }
+    ],
+    "markers": 3,
+    "phase_qualification": true,
+    "reasons": {
+      "ok": 3
+    }
+  },
+  "native": {
+    "attempts": 0,
+    "doses": [
+      {
+        "counts": {
+          "GE0_irq": 13327,
+          "NET_RX": 12827,
+          "NET_TX": 0,
+          "SCHED": 0,
+          "TIMER": 75,
+          "Tcp:RetransSegs": 0,
+          "TcpExt:TCPBacklogCoalesce": 196,
+          "TcpExt:TCPBacklogDrop": 0,
+          "TcpExt:TCPLossProbes": 0,
+          "TcpExt:TCPRcvQDrop": 0,
+          "TcpExt:TCPTimeouts": 0,
+          "TcpExt:TCPZeroWindowDrop": 0,
+          "busy": 242,
+          "dropped": 0,
+          "ge0_rx_bytes": 281419649,
+          "ge0_rx_dropped": 0,
+          "ge0_rx_errors": 0,
+          "ge0_rx_missed_errors": 0,
+          "ge0_rx_packets": 185473,
+          "ge0_tx_bytes": 360137,
+          "ge0_tx_dropped": 0,
+          "ge0_tx_errors": 0,
+          "ge0_tx_packets": 4886,
+          "idle": 1,
+          "io": 0,
+          "irq_ticks": 0,
+          "processed": 13491,
+          "softirq_ticks": 116,
+          "squeeze": 0
+        },
+        "mac": {
+          "bad_crc_event": 0,
+          "bad_fc_received": 0,
+          "bad_frames_received": 0,
+          "bad_octets_received": 0,
+          "broadcast_frames_received": 0,
+          "broadcast_frames_sent": 0,
+          "collision": 0,
+          "excessive_collision": 0,
+          "fc_sent": 0,
+          "fragments_received": 0,
+          "frames_1024_to_max_octets": 185399,
+          "frames_128_to_255_octets": 51,
+          "frames_256_to_511_octets": 24,
+          "frames_512_to_1023_octets": 25,
+          "frames_64_octets": 6,
+          "frames_65_to_127_octets": 4933,
+          "good_fc_received": 0,
+          "good_frames_received": 185506,
+          "good_frames_sent": 4932,
+          "good_octets_received": 281422422,
+          "good_octets_sent": 388487,
+          "internal_mac_transmit_err": 0,
+          "jabber_received": 0,
+          "late_collision": 0,
+          "mac_receive_error": 0,
+          "multicast_frames_received": 3,
+          "multicast_frames_sent": 0,
+          "oversize_received": 0,
+          "rx_bytes": 281421793,
+          "rx_discard": 3,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "rx_packets": 185503,
+          "tx_bytes": 367685,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 4916,
+          "undersize_received": 0,
+          "unrec_mac_control_received": 0
+        },
+        "match": {
+          "complete": [],
+          "duration_ns": [],
+          "partial": []
+        },
+        "mode": "copy",
+        "nas": {
+          "bytes_retrans": 0,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 185411,
+          "segs_out": 4832,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "pairs_310": 5,
+        "profile": "ref",
+        "rx": {
+          "burst": 0,
+          "control": 16,
+          "delivered_MiB_s": 111.37534258549623,
+          "elapsed_ns": 2298533895,
+          "first_block_ns": 1594000,
+          "frame_ms_MiB": 9.453125,
+          "max_ns": 7715595,
+          "median_ns": 520995,
+          "mib": 256,
+          "n": 4095,
+          "p95_ns": 700730,
+          "p999_ns": 4547625,
+          "p99_ns": 793980,
+          "process_ms_MiB": 8.47659494140625,
+          "steady_MiB_s": 111.42542325862645,
+          "tails": {
+            "1": {
+              "cumulative_ns": 86544950,
+              "excess_ns": 58544950,
+              "n": 28
+            },
+            "2": {
+              "cumulative_ns": 66843350,
+              "excess_ns": 40843350,
+              "n": 13
+            },
+            "4": {
+              "cumulative_ns": 59632375,
+              "excess_ns": 15632375,
+              "n": 11
+            },
+            "5": {
+              "cumulative_ns": 28508330,
+              "excess_ns": 8508330,
+              "n": 4
+            },
+            "6": {
+              "cumulative_ns": 28508330,
+              "excess_ns": 4508330,
+              "n": 4
+            },
+            "8": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "10": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "16": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "32": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            }
+          }
+        },
+        "sender": {
+          "bytes_retrans": 0,
+          "data_segs_out": 185411,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 4833,
+          "segs_out": 185412,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      {
+        "counts": {
+          "GE0_irq": 12910,
+          "NET_RX": 12491,
+          "NET_TX": 0,
+          "SCHED": 0,
+          "TIMER": 79,
+          "Tcp:RetransSegs": 0,
+          "TcpExt:TCPBacklogCoalesce": 166,
+          "TcpExt:TCPBacklogDrop": 0,
+          "TcpExt:TCPLossProbes": 0,
+          "TcpExt:TCPRcvQDrop": 0,
+          "TcpExt:TCPTimeouts": 0,
+          "TcpExt:TCPZeroWindowDrop": 0,
+          "busy": 240,
+          "dropped": 0,
+          "ge0_rx_bytes": 281419452,
+          "ge0_rx_dropped": 0,
+          "ge0_rx_errors": 0,
+          "ge0_rx_missed_errors": 0,
+          "ge0_rx_packets": 185469,
+          "ge0_tx_bytes": 321619,
+          "ge0_tx_dropped": 0,
+          "ge0_tx_errors": 0,
+          "ge0_tx_packets": 4341,
+          "idle": 1,
+          "io": 0,
+          "irq_ticks": 0,
+          "processed": 13481,
+          "softirq_ticks": 125,
+          "squeeze": 0
+        },
+        "mac": {
+          "bad_crc_event": 0,
+          "bad_fc_received": 0,
+          "bad_frames_received": 0,
+          "bad_octets_received": 0,
+          "broadcast_frames_received": 1,
+          "broadcast_frames_sent": 0,
+          "collision": 0,
+          "excessive_collision": 0,
+          "fc_sent": 0,
+          "fragments_received": 0,
+          "frames_1024_to_max_octets": 185395,
+          "frames_128_to_255_octets": 40,
+          "frames_256_to_511_octets": 19,
+          "frames_512_to_1023_octets": 28,
+          "frames_64_octets": 1,
+          "frames_65_to_127_octets": 4407,
+          "good_fc_received": 0,
+          "good_frames_received": 185501,
+          "good_frames_sent": 4389,
+          "good_octets_received": 281421692,
+          "good_octets_sent": 348087,
+          "internal_mac_transmit_err": 0,
+          "jabber_received": 0,
+          "late_collision": 0,
+          "mac_receive_error": 0,
+          "multicast_frames_received": 0,
+          "multicast_frames_sent": 0,
+          "oversize_received": 0,
+          "rx_bytes": 281421692,
+          "rx_discard": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "rx_packets": 185501,
+          "tx_bytes": 329475,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 4373,
+          "undersize_received": 0,
+          "unrec_mac_control_received": 0
+        },
+        "match": {
+          "complete": [
+            2
+          ],
+          "duration_ns": [
+            12564685
+          ],
+          "partial": []
+        },
+        "mode": "copy",
+        "nas": {
+          "bytes_retrans": 0,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 185416,
+          "segs_out": 4297,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "pairs_310": 7,
+        "profile": "obs",
+        "residents": {
+          "supervise": {
+            "all": {
+              "created_task_ns": 4107835,
+              "current_ns": 7623090,
+              "excess_ns": 47988530,
+              "gap_ns": 2317643385,
+              "interrupt_ns": 817490,
+              "n": 4095,
+              "net_rx_ns": 817490,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 817490,
+              "rx_ready_ns": 7623090
+            },
+            "family": {},
+            "new_direct": 1,
+            "new_total": 1,
+            "pairs": 7,
+            "pairs_510": 0,
+            "pairs_510_both": 0,
+            "pairs_both": 0,
+            "short_with": {
+              "created_task_ns": 0,
+              "current_ns": 46965,
+              "excess_ns": 0,
+              "gap_ns": 714935,
+              "interrupt_ns": 0,
+              "n": 1,
+              "net_rx_ns": 0,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 0,
+              "rx_ready_ns": 46965
+            },
+            "slow_with": {
+              "created_task_ns": 4107835,
+              "current_ns": 7576125,
+              "excess_ns": 12403220,
+              "gap_ns": 16403220,
+              "interrupt_ns": 817490,
+              "n": 2,
+              "net_rx_ns": 817490,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 817490,
+              "rx_ready_ns": 7576125
+            },
+            "slow_without": {
+              "created_task_ns": 0,
+              "current_ns": 0,
+              "excess_ns": 35585310,
+              "gap_ns": 61585310,
+              "interrupt_ns": 0,
+              "n": 13,
+              "net_rx_ns": 0,
+              "rx_blocked_ns": 0,
+              "rx_ready_interrupt_ns": 0,
+              "rx_ready_ns": 0
+            },
+            "switch_ins": 3,
+            "tick_spacing": {},
+            "wakes": [
+              {
+                "block": 780,
+                "gap_ns": 6598255,
+                "inside": true,
+                "onset_to_wake_ns": 2000825,
+                "tick": 56,
+                "tick_to_wake_ns": 1413070,
+                "wake_to_next_in_ns": 179820
+              }
+            ]
+          }
+        },
+        "rx": {
+          "burst": 0,
+          "control": 16,
+          "delivered_MiB_s": 110.38062968617918,
+          "elapsed_ns": 2319247505,
+          "first_block_ns": 1604120,
+          "frame_ms_MiB": 9.375,
+          "max_ns": 9804965,
+          "median_ns": 524865,
+          "mib": 256,
+          "n": 4095,
+          "p95_ns": 697850,
+          "p999_ns": 5625965,
+          "p99_ns": 769155,
+          "process_ms_MiB": 8.606494765625,
+          "steady_MiB_s": 110.43006083526521,
+          "tails": {
+            "1": {
+              "cumulative_ns": 87734915,
+              "excess_ns": 65734915,
+              "n": 22
+            },
+            "2": {
+              "cumulative_ns": 77988530,
+              "excess_ns": 47988530,
+              "n": 15
+            },
+            "4": {
+              "cumulative_ns": 68105945,
+              "excess_ns": 20105945,
+              "n": 12
+            },
+            "5": {
+              "cumulative_ns": 41402440,
+              "excess_ns": 11402440,
+              "n": 6
+            },
+            "6": {
+              "cumulative_ns": 30731715,
+              "excess_ns": 6731715,
+              "n": 4
+            },
+            "8": {
+              "cumulative_ns": 17997000,
+              "excess_ns": 1997000,
+              "n": 2
+            },
+            "10": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "16": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "32": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            }
+          }
+        },
+        "scheduled": {
+          "children": 1,
+          "direct": 1,
+          "events": 39859,
+          "family": {
+            "current_ns": 11730925,
+            "residual_ns": 10855175,
+            "rx_ready_ns": 11730925,
+            "rx_ready_residual_ns": 10855175,
+            "slow_gaps": 2,
+            "slow_ready_ns": 11683960,
+            "vector_tick_ns": 875750
+          }
+        },
+        "sender": {
+          "bytes_retrans": 744,
+          "data_segs_out": 185416,
+          "dsack_dups": 1,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 4298,
+          "segs_out": 185417,
+          "total_retrans": 1,
+          "total_rto": 0
+        }
+      },
+      {
+        "counts": {
+          "GE0_irq": 14799,
+          "NET_RX": 14726,
+          "NET_TX": 0,
+          "SCHED": 0,
+          "TIMER": 115,
+          "Tcp:RetransSegs": 0,
+          "TcpExt:TCPBacklogCoalesce": 900,
+          "TcpExt:TCPBacklogDrop": 0,
+          "TcpExt:TCPLossProbes": 0,
+          "TcpExt:TCPRcvQDrop": 0,
+          "TcpExt:TCPTimeouts": 0,
+          "TcpExt:TCPZeroWindowDrop": 0,
+          "busy": 341,
+          "dropped": 0,
+          "ge0_rx_bytes": 281469948,
+          "ge0_rx_dropped": 0,
+          "ge0_rx_errors": 0,
+          "ge0_rx_missed_errors": 0,
+          "ge0_rx_packets": 186163,
+          "ge0_tx_bytes": 270446,
+          "ge0_tx_dropped": 0,
+          "ge0_tx_errors": 0,
+          "ge0_tx_packets": 3516,
+          "idle": 0,
+          "io": 0,
+          "irq_ticks": 0,
+          "processed": 14237,
+          "softirq_ticks": 130,
+          "squeeze": 0
+        },
+        "mac": {
+          "bad_crc_event": 0,
+          "bad_fc_received": 0,
+          "bad_frames_received": 0,
+          "bad_octets_received": 0,
+          "broadcast_frames_received": 0,
+          "broadcast_frames_sent": 0,
+          "collision": 0,
+          "excessive_collision": 0,
+          "fc_sent": 0,
+          "fragments_received": 0,
+          "frames_1024_to_max_octets": 185127,
+          "frames_128_to_255_octets": 153,
+          "frames_256_to_511_octets": 287,
+          "frames_512_to_1023_octets": 593,
+          "frames_64_octets": 0,
+          "frames_65_to_127_octets": 3600,
+          "good_fc_received": 0,
+          "good_frames_received": 186193,
+          "good_frames_sent": 3567,
+          "good_octets_received": 281472322,
+          "good_octets_sent": 294360,
+          "internal_mac_transmit_err": 0,
+          "jabber_received": 0,
+          "late_collision": 0,
+          "mac_receive_error": 0,
+          "multicast_frames_received": 1,
+          "multicast_frames_sent": 0,
+          "oversize_received": 0,
+          "rx_bytes": 281472068,
+          "rx_discard": 1,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "rx_packets": 186192,
+          "tx_bytes": 278970,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_packets": 3550,
+          "undersize_received": 0,
+          "unrec_mac_control_received": 0
+        },
+        "match": {
+          "complete": [],
+          "duration_ns": [],
+          "partial": []
+        },
+        "mode": "full",
+        "nas": {
+          "bytes_retrans": 0,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 186116,
+          "segs_out": 3465,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "pairs_310": 9,
+        "profile": "ref",
+        "rx": {
+          "burst": 0,
+          "control": 16,
+          "delivered_MiB_s": 77.07794348814694,
+          "elapsed_ns": 3321313315,
+          "first_block_ns": 2097645,
+          "frame_ms_MiB": 13.3203125,
+          "max_ns": 9724170,
+          "median_ns": 742260,
+          "mib": 256,
+          "n": 4095,
+          "p95_ns": 1223855,
+          "p999_ns": 3239640,
+          "p99_ns": 1411790,
+          "process_ms_MiB": 12.64925046875,
+          "steady_MiB_s": 77.10782469281365,
+          "tails": {
+            "1": {
+              "cumulative_ns": 1628398310,
+              "excess_ns": 252398310,
+              "n": 1376
+            },
+            "2": {
+              "cumulative_ns": 70310165,
+              "excess_ns": 34310165,
+              "n": 18
+            },
+            "4": {
+              "cumulative_ns": 28496870,
+              "excess_ns": 16496870,
+              "n": 3
+            },
+            "5": {
+              "cumulative_ns": 28496870,
+              "excess_ns": 13496870,
+              "n": 3
+            },
+            "6": {
+              "cumulative_ns": 28496870,
+              "excess_ns": 10496870,
+              "n": 3
+            },
+            "8": {
+              "cumulative_ns": 28496870,
+              "excess_ns": 4496870,
+              "n": 3
+            },
+            "10": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "16": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            },
+            "32": {
+              "cumulative_ns": 0,
+              "excess_ns": 0,
+              "n": 0
+            }
+          }
+        },
+        "sender": {
+          "bytes_retrans": 2168,
+          "data_segs_out": 186116,
+          "dsack_dups": 2,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "segs_in": 3466,
+          "segs_out": 186117,
+          "total_retrans": 2,
+          "total_rto": 0
+        }
+      }
+    ],
+    "markers": 3,
+    "phase_qualification": false,
+    "reasons": {
+      "ok": 3
+    }
+  }
+}

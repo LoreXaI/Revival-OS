@@ -11,6 +11,12 @@ import sys
 
 # Pinned Buildroot dispatchers. Review changes to the glob, .sh subshells,
 # argument passing and reverse shutdown order when upgrading Buildroot.
+NATIVE = "usr/libexec/revival/supervise-native"
+NATIVE_SHA256 = "78cc266fba8afdd201ae1991eaef9ffceff3baaf388206ec58080b4488a1e2eb"
+NATIVE_DISPATCH = {
+    "etc/init.d/S58revival-supervise": "290187591f594c5e717211ca069ef89bf4bf7d22ac4ccbe0b3ee503aa25c508a",
+    "usr/sbin/revival-supervise": "a0c0b1e9a2edd296b673aee5dd1609d2af6222e4841db2ebb5a764c0c0ac903a",
+}
 DISPATCH = {
     "etc/init.d/rcS": "fe972753ee864f1276a2242be93b45ef5854ce54ce828b0c68f51f833b92ae9f",
     "etc/init.d/rcK": "5219dbe517144b4330bbe7c4af184bee47c141849459ac5f3c03c09af3644779",
@@ -88,7 +94,21 @@ ALTERNATE = (
 )
 
 
-def audit(root, required_overlays=()):
+def production_worker(data):
+    # ELF32, little-endian ARM executable without an interpreter or dynamic section.
+    if (len(data) < 52 or data[:7] != b"\x7fELF\x01\x01\x01" or
+            data[16:20] != b"\x02\x00\x28\x00" or b"SN_CYCLE" in data):
+        return False
+    offset = int.from_bytes(data[28:32], "little")
+    size = int.from_bytes(data[42:44], "little")
+    count = int.from_bytes(data[44:46], "little")
+    if offset < 52 or size != 32 or offset + size * count > len(data):
+        return False
+    types = {int.from_bytes(data[i:i+4], "little") for i in range(offset, offset + size * count, size)}
+    return 1 in types and not types.intersection({2, 3})
+
+
+def audit(root, required_overlays=(), native_pin=None):
     errors = []
 
     def fail(path, reason):
@@ -124,7 +144,7 @@ def audit(root, required_overlays=()):
         for name in directories:
             target = Path(parent) / name
             path = str(target.relative_to(root))
-            if target.is_symlink() or path in optional_files:
+            if target.is_symlink() or path in optional_files or path == NATIVE:
                 files.add(path)
 
     # A linked hook directory would hide its contents from the walk.
@@ -141,6 +161,18 @@ def audit(root, required_overlays=()):
     # Only the S53 profile carries the boot-only recovery hook. Do not
     # allow the old dispatcher to pass the audit on a composed image.
     dispatch = DISPATCH.copy()
+    if NATIVE in files or native_pin is not None:
+        # A separate build may provide its pre-installation receipt. A release
+        # audit without overrides always checks the independently reviewed pin.
+        dispatch.update(NATIVE_DISPATCH)
+        dispatch[NATIVE] = NATIVE_SHA256 if native_pin is None else native_pin
+        for path in (NATIVE, *NATIVE_DISPATCH):
+            if path not in files:
+                fail(path, "incomplete native supervisor profile")
+        worker = root / NATIVE
+        if (NATIVE in files and not worker.is_symlink() and worker.is_file()
+                and not production_worker(worker.read_bytes())):
+            fail(NATIVE, "expected production static ARM supervisor")
     s53 = "etc/init.d/S53revival-rtorrent"
     if s53 in files:
         dispatch["etc/init.d/rcS"] = "c202d087452aa5b47cf63732bd68257e89c74d440aa944b1a0e26026c60a17ce"
@@ -258,7 +290,9 @@ def audit(root, required_overlays=()):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
+    parser.add_argument("--native-supervisor-sha256",
+                        help="require the native profile with this independent build digest")
     parser.add_argument("--require-overlay", action="append", choices=("storage", "media"), default=[],
                         help="require this overlay's cron jobs even if the entire overlay is absent (repeatable)")
     args = parser.parse_args()
-    raise SystemExit(audit(args.root.resolve(strict=True), args.require_overlay))
+    raise SystemExit(audit(args.root.resolve(strict=True), args.require_overlay, args.native_supervisor_sha256))

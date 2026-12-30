@@ -109,12 +109,19 @@ local function previous_alert(now)
     if age(now, alert_stamp, 120) then return alert_label end
 end
 
-local function info(now)
-    -- Consume existing RAM telemetry. Reading the panel never polls a drive.
+-- Cache parsed fields only, keyed by complete bytes. Every refresh samples
+-- each source again and evaluates age, alert priority and UI state afresh.
+local health, therm, pic = {}, {}, {}
+
+local function storage(now)
     local raw = sample("/run/revival-storage-health/status.json", 24576)
-    local stamp, raid = raw:match('^{"schema":1,"uptime_seconds":(%d+),"raid":{"state":"([a-z]+)"')
-    local standby, known, disks, disk_alarm = 0, 0, 0, nil
-    if age(now, tonumber(stamp), 330) then
+    if raw ~= health.raw then
+        local stamp, raid = raw:match('^{"schema":1,"uptime_seconds":(%d+),"raid":{"state":"([a-z]+)"')
+        health = {raw=raw, stamp=tonumber(stamp), raid=raid}
+    end
+    if not age(now, health.stamp, 330) then return nil, 0, 0, 0, nil end
+    if not health.disks then
+        local standby, known, disks, disk_alarm = 0, 0, 0, nil
         for disk in raw:gmatch('{"name":"[a-z0-9]+".-}') do
             disks = disks + 1
             local power = disk:match('"power_state":"([a-z%-]+)"')
@@ -124,20 +131,32 @@ local function info(now)
             if smart == "failed" then disk_alarm = "Errore SMART"
             elseif smart == "warning" and not disk_alarm then disk_alarm = "Allarme SMART" end
         end
-    else
-        raid = nil
+        health.standby, health.known = standby, known
+        health.disks, health.disk_alarm = disks, disk_alarm
     end
+    return health.raid, health.standby, health.known, health.disks, health.disk_alarm
+end
 
+local function info(now)
+    -- Consume existing RAM telemetry. Reading the panel never polls a drive.
+    local raid, standby, known, disks, disk_alarm = storage(now)
     local thermal = sample("/run/revival-thermal/state", 256)
-    local sensor, mC, thermal_time = thermal:match(" sensor=([a-z]+) mC=([%d%-]+) .-uptime_s=(%d+)\n$")
-    local thermal_fresh = age(now, tonumber(thermal_time), 15)
-    local temp = thermal_fresh and sensor == "ok" and tonumber(mC) or nil
-    local fan = thermal:match(" level=([a-z]+) ")
-    if not fan and thermal:match(" full%-write=submitted ") then fan = "full" end
-    if not temp then fan = nil end
+    if thermal ~= therm.raw then
+        local sensor, mC, thermal_time = thermal:match(" sensor=([a-z]+) mC=([%d%-]+) .-uptime_s=(%d+)\n$")
+        local level = thermal:match(" level=([a-z]+) ")
+        if not level and thermal:match(" full%-write=submitted ") then level = "full" end
+        therm = {raw=thermal, sensor=sensor, temp=tonumber(mC), stamp=tonumber(thermal_time), fan=level}
+    end
+    local sensor = therm.sensor
+    local thermal_fresh = age(now, therm.stamp, 15)
+    local temp = thermal_fresh and sensor == "ok" and therm.temp or nil
+    local fan = temp and therm.fan or nil
     local chassis = sample("/run/revival-thermal/chassis", 256)
-    local fan_time = chassis:match("uptime_s=(%d+)\n$")
-    local fan_fault = age(now, tonumber(fan_time), 15) and chassis:match(" fan_last=fault ") ~= nil
+    if chassis ~= pic.raw then
+        local fan_time = chassis:match("uptime_s=(%d+)\n$")
+        pic = {raw=chassis, stamp=tonumber(fan_time), fault=chassis:match(" fan_last=fault ") ~= nil}
+    end
+    local fan_fault = age(now, pic.stamp, 15) and pic.fault
 
     local alarm, detail, id, code = active_alert(now)
     if not alarm and code == "raid-rebuild" and (raid == "busy" or raid == "healthy") then raid = "rebuild" end

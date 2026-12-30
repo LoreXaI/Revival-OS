@@ -1,12 +1,12 @@
 # OPT-03 · Monitor LCD A125, prototipi B2
 
-Questa ricetta riproduce offline i controlli a 300 e 500 ms e la variante
-ad eventi del [piano OPT-03](../PLAN.md). Usa i sorgenti della candidata
-1.91 N256 verificati al commit `2909ec9b23211f825eafa9c7d06091de7f23d9f9`.
-Si esegue dal checkout che contiene anche questo kit. La procedura non
-installa nulla, non avvia il monitor e non accede alla seriale o al NAS.
-I soli programmi eseguiti sono gli strumenti di costruzione e le verifiche
-su directory e telemetria sintetiche.
+La candidata 1.91 adotta LCD-EVENT B2 sul solo profilo A125. La ricetta
+riproduce anche il riferimento a 300 ms e la controprova a 500 ms del
+[piano OPT-03](../PLAN.md). I sorgenti di partenza N256 sono quelli del
+commit `2909ec9b23211f825eafa9c7d06091de7f23d9f9`. Per ripetere l’intera
+ricetta di laboratorio prima dell’integrazione, il commit
+`e46979a250daada4ab2beb228da2820d1259d2e3` contiene già il kit e il
+profilo Lua originale. La procedura non richiede il NAS.
 
 ## Come si riproduce?
 
@@ -43,13 +43,45 @@ nice -n 19 bash "$kit/build.sh" \
 (cd "$lavoro/risultato" && sha256sum -c "$kit/outputs.sha256")
 ```
 
-[inputs.sha256](inputs.sha256) identifica le patch di produzione in ordine,
-il profilo Lua di partenza e i sorgenti sperimentali. Gli ingressi mancanti
-o discordanti e la destinazione già esistente bloccano la procedura.
-Non sono previsti download, sostituzioni o sovrascritture. In caso di
-interruzione si conserva il tentativo e si riparte in una directory nuova.
-Se la candidata evolve, riprodurre dal commit contenente la versione del
-kit usata per la prova. Non aggiornare i digest per fare passare il replay.
+[inputs.sha256](inputs.sha256) resta il manifesto storico N256. Lo
+script applica la patch Lua al contrario nella sola directory di prova
+prima di verificare le impronte del manifesto. Poi riapplica la patch e
+confronta il risultato con il profilo della candidata. Verifica anche
+l’identità della [patch di produzione](../../../buildroot/thermal-autonomy/lcd/qcontrol-a125-events.patch)
+con la copia del laboratorio. I controlli usano i digest originari dei
+risultati. Se un ingresso manca o diverge la procedura si ferma.
+Dopo un’interruzione scegliere una destinazione nuova.
+
+## Quale coppia destinare all’immagine?
+
+Su host Linux con BusyBox e procfs, dopo il comando precedente, eseguire
+
+```bash
+python3 -B buildroot/thermal-autonomy/lcd/test-lcd-phase.py \
+    --replay-b2 "$lavoro/risultato" --qemu "$QEMU" \
+    --output "$lavoro/qcontrol-lcd"
+export REVIVAL_LCD_QCONTROL="$lavoro/qcontrol-lcd"
+```
+
+La prova usa l’ELF della candidata per i messaggi di arresto e una
+variante ricompilata con `LCD_RUN="./monitor"` per i test continui
+sulla pseudoterminale. Verifica le sei osservazioni inotify, il ritorno
+al periodo originale durante l’arresto, i pulsanti, gli avvisi, il
+timeout della luce, il vincolo UART0 e le ricevute. La variante PTY
+rimane sul PC. Il percorso storico con gli argomenti `archive host`
+resta disponibile per una compilazione indipendente con Buildroot.
+
+Per l’immagine LCD, [build-ext4-root.sh](../../../buildroot/full-system/build-ext4-root.sh)
+passa l’eseguibile a [install-lcd.sh](../../../buildroot/thermal-autonomy/lcd/install-lcd.sh),
+che installa anche [a125-monitor.lua](../../../buildroot/thermal-autonomy/lcd/a125-monitor.lua).
+L’installatore controlla la compatibilità dei percorsi del monitor per
+evitare gli scambi con le varianti periodiche o PTY. Verificare anche
+le impronte dei due file nella radice finale contro le righe
+`qcontrol-events` e `a125-events.lua` di [outputs.sha256](outputs.sha256).
+Se si prepara il kit LCD Net, fornire lo stesso eseguibile come
+`panel/qcontrol-lcd` e come `--lcd-panel`. Per tornare alla coppia
+precedente ripristinare insieme ELF e Lua dall’immagine N256 verificata.
+L’attivazione del pannello rimane subordinata al profilo hardware.
 
 ## Quali artefatti confrontare?
 

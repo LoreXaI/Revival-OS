@@ -1,0 +1,38 @@
+OPT-03 · Ricezione GE0 sul TS-419P+ · 1.91 DIAG v2
+
+Riesame locale dalla radice della candidata.
+
+    d=wiki/docs/testing/evidence/opt-03/load-v1
+    (cd "$d" && sha256sum -c SHA256SUMS.txt)
+    python3 -B tools/opt-03/loaded.py "$d/ge0.json" | cmp - "$d/report.json"
+    python3 -B -m unittest discover -s tools/opt-03 -p test_loaded.py
+
+Per configurazione, tre ricezioni RX84 da 256 MiB, 4096 blocchi da 64 KiB, 4095 intervalli.
+Ordine COPY senza sonde, COPY con maschera 704, FULL senza sonde con verifica integrale.
+Il controllo del canale resta attivo ogni 16 blocchi. H3 RX128/TX512, decisione a jiffies
+anche durante l’osservazione. Profilo temporale a 2 ms disattivato. La prova in modalità
+COPY discrimina il costo del percorso. Solo FULL verifica ogni blocco nella ricezione.
+
+Il deposito privato di B conserva i file integrali per tentativo. Il riduttore physical.py
+estrae i dati necessari all'analisi e sostituisce le identità dei task nelle tracce.
+I digest dei verbali e delle sorgenti di misura permettono il riscontro nell'archivio.
+I tempi locali e gli intervalli sono espressi in ns. I campioni di TCP_INFO riportano
+variazioni per socket. Gli scarti MIB e i delta globali sono misure ai bordi.
+
+L'intervallo di ogni controllo precede l'avvio del timer. L'attribuzione richiede
+che entrambi i marcatori cadano nella stessa ricezione. Il replay controlla anche
+che i cambi di contesto identifichino il processo ai due istanti nelle finestre
+osservate. Il residuo di famiglia fra la prima e l'ultima consegna sottrae
+l'unione dei vettori e dei tick osservati, comprende il timer e può contenere
+IRQ non separabili. La presenza dei marcatori non misura da sola il tempo CPU.
+
+Nelle prove preliminari di passaggio al supervisore, l'uscita senza proprietario
+attestato e il margine di 558 ms sul timer hanno impedito due aperture prima
+del traffico. L'ultimo protocollo acquisisce il timer con pidfd e attende, quando
+serve, una sola scadenza naturale prima della verifica del nuovo timer. Il margine
+richiesto è 9 s. Le due aperture senza traffico non entrano nelle statistiche.
+
+Prima ricezione con il solo supervisore C fuori fase. La prima finestra combinata
+si chiude prima dell'avvio del supervisore per margine LCD insufficiente. La seconda
+usa il verificatore sul PC in attesa della chiusura del piano. Le decisioni iniziali
+sulla validità di fase restano nel campo phase_qualification di ciascun turno.

@@ -42,7 +42,11 @@ check a6b36a7420d4cbe7e0becb4159ff27467ff37f110721e6080d8b8a00cb93a303 "$cross.b
 check 388b93a515fca9c9da85ad8dd7215a577d740ecc8cb4f32920b46e4dfb04069d "${prefix}strip"
 check bc7933d589c67b74c9bed936381143c5098b931c5c78004e86d3c4f2f6ee277c "${prefix}ar"
 check 881fce09b003c0aa4718f60f6f769769620c0a20fa7ba37f438f4ab9db6b7ec4 "${prefix}ranlib"
-(cd "$root" && sha256sum -c "$kit/inputs.sha256")
+# Keep the N256 input manifest immutable. Reconstruct the old Lua profile
+# from the installed candidate, then verify both sides against the B2 kit.
+cmp "$lcd/qcontrol-a125-events.patch" "$kit/lcd-events.patch"
+check ea344440d3d8c7dcb5e02343a0783447cfbd1a1aa8a3f3ace2b323f014db7895 "$lcd/a125-monitor.lua"
+check 567c1211726a7325d6198d212dee808e2eb58e0b4350596bda58bebf6c716108 "$kit/lcd-cache.patch"
 [[ -r $kit/outputs.sha256 ]] || fail 'Manca outputs.sha256'
 sha256sum "$emu"
 "$emu" --version
@@ -50,6 +54,14 @@ mkdir -- "$dest"
 cd "$dest"
 export TMPDIR="$PWD"
 mkdir ref
+cp "$lcd/a125-monitor.lua" .
+patch --batch --fuzz=0 -R -s -p4 < "$kit/lcd-cache.patch"
+while read -r hash file; do
+    case "$file" in
+        buildroot/thermal-autonomy/lcd/a125-monitor.lua) check "$hash" a125-monitor.lua ;;
+        *) check "$hash" "$root/$file" ;;
+    esac
+done < "$kit/inputs.sha256"
 tar xf "$qcontrol" --strip-components=1 -C ref
 # Keep the original application order, independent of any later package patches.
 while read -r hash file; do
@@ -58,12 +70,11 @@ while read -r hash file; do
     esac
 done < "$kit/inputs.sha256"
 cp -a ref events
-patch --batch --fuzz=0 -s -p1 -d events < "$kit/lcd-events.patch"
+patch --batch --fuzz=0 -s -p1 -d events < "$lcd/qcontrol-a125-events.patch"
 cp -a events pty
 sed -i 's@^#define LCD_RUN "/run"@#define LCD_RUN "./monitor"@' pty/lcd-events.h
-cp "$lcd/a125-monitor.lua" .
-patch --batch --fuzz=0 -s -p4 < "$kit/lcd-cache.patch"
-mv a125-monitor.lua a125-events.lua
+patch --batch --fuzz=0 -s -p4 -o a125-events.lua < "$kit/lcd-cache.patch"
+cmp a125-events.lua "$lcd/a125-monitor.lua"
 
 tar xf "$lua"
 tar xf "$br" --strip-components=3 buildroot-2025.02.20/package/lua/5.4.8
@@ -93,7 +104,6 @@ gcc -O2 -Wall -Wextra -Werror -Ievents "$kit/test-events.c" -o host/check
 "$cross" -mcpu=arm926ej-s -marm -Os -static -Wall -Wextra -Werror -Ievents "$kit/test-events.c" -o arm/check
 make -s -j2 -C lua-host CC=gcc CFLAGS="-O2 -DLUA_USE_POSIX -DLUA_COMPAT_5_3" lua
 "$cross" -mcpu=arm926ej-s -marm -Os -static "$lib/lua.c" "$lib/liblua.a" -lm -ldl -o arm/lua
-cp "$lcd/a125-monitor.lua" .
 for kind in host arm; do
     cp a125-events.lua "$kind/"
     printf 'Inotify + Lua (%s)\n' "$kind"

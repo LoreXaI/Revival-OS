@@ -1,6 +1,6 @@
 # Changelog 1.91 rispetto alla stabile 1.90
 
-**Candidata sperimentale · 30 dicembre 2026 · TS-419P+.** Il confronto parte dalla [stabile 1.90](testing/v1.90.md) e arriva alla composizione **LDMIA-U, CTR, MC-14 e NFS a 256 KiB** di [candidate/1.91](testing/opt-02-phy.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
+**Candidata sperimentale · 30 dicembre 2026 · TS-419P+.** La [stabile 1.90](testing/v1.90.md) è il riferimento. La [composizione N256](testing/opt-02-phy.md) con LDMIA-U, CTR e MC-14 è la base del [profilo con LCD a eventi e supervisore nativo](testing/opt-03.md). Il sistema riporta ancora `1.91-rc1`. I tag delle anteprime precedenti identificano immagini diverse.
 
 [Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...db7732f14d93c5af056107148564c28b5e3ce757) · [Inventario dei file modificati](testing/evidence/opt-02-phy/v6/changes.tsv) · [Verifiche e limiti](testing/index.md)
 
@@ -185,7 +185,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 
 ## Sviluppo e verifica
 
-- **[OPT-03](testing/opt-03.md)** — In RAM con DIAG v2, LCD-EVENT elimina i 125 intervalli di circa 310 ms delle finestre di controllo. Nel ciclo sano il supervisore C passa da 70 creazioni a una, il timer. BusyBox invariata. Verificato il rientro dei due originali.
+- **[OPT-03](testing/opt-03.md)** — Il profilo integrato della 1.91 include il monitor A125 a eventi e il supervisore C. In RAM su DIAG v2 scompaiono i 125 intervalli periodici del monitor attorno a 310 ms. Il supervisore riduce le creazioni per ciclo sano da 70 a una, il timer. BusyBox resta invariata. Il confronto congiunto su GE0 verifica i due cicli durante la ricezione e il rientro degli originali. Aggiornamento e ritorno della radice USB sono verificati in ARM926. Rimane la conferma sulla macchina con il firmware ordinario.
 - **[HR-SOFTIRQ-01](testing/hr-softirq-01.md)** — Le misure sul TS-419P+ conservano la scadenza a jiffies e RX128. Il confronto a 2 ms non dà un beneficio ripetibile. La prova RX256 è incompleta.
 - **[ASYM-01-PHY](testing/asym-01-phy.md)** — Il replay offline confronta i contatori MAC di GE1 con le ricezioni su RX128, RX160 e RX256. La candidata mantiene RX128. Il controllo dei simboli esportati da DIAG v2 documenta le dipendenze mancanti per RX-PAGE.
 - **Controllo dei lanci** — La build verifica punti di avvio, configurazioni shell, hook facoltativi e incarichi cron della root assemblata.

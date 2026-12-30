@@ -217,3 +217,77 @@ python3 -B tools/opt-03/lcd_idle.py "$d/lcd.json"
 python3 -B tools/opt-03/idle_report.py "$d/native.json" --markers "$d/windows.json"
 python3 -B tools/opt-03/fallback.py "$d/native.json" --session "$d/session.json"
 ```
+
+## Il percorso sano resta breve durante la ricezione?
+
+**Sì, nei due cicli osservati con S7.** Con il supervisore in C la famiglia
+occupa 10,86 ms di tempo residuo. Con LCD-EVENT attivo nello stesso turno
+occupa 11,43 ms. Nel riferimento con la shell erano 440,87 e 441,45 ms.
+I due cicli nuovi creano un figlio ciascuno, il timer, e completano i cinque
+controlli. Nessun ripiego tra i sei marcatori registrati nelle due sessioni.
+Il dato riguarda cicli sani e include solo la parte della famiglia osservata
+nella ricezione. L’assenza di ripieghi in questo campione non ne stima la
+frequenza in presenza di guasti.
+
+B ha mantenuto configurazione, porta GE0 e dose di 256 MiB uguali. I tempi
+di ogni controllo si confrontano con le consegne sul clock del NAS. Il
+ricevitore è un processo distinto. Le righe FULL includono il confronto
+integrale del contenuto e rimangono controlli di integrità separati.
+
+| Configurazione | Ricezione | Cicli interi | MiB/s a regime | p95 / p99 / massimo, ms | Pause >2 ms | Eccesso, ms | Ritrasmissioni / DSACK |
+| --- | --- | ---: | ---: | --- | ---: | ---: | ---: |
+| C | COPY | 0 | 111,43 | 0,701 / 0,794 / 7,716 | 13 | 40,84 | 0 / 0 |
+| C | COPY osservata | 1 | 110,43 | 0,698 / 0,769 / 9,805 | 15 | 47,99 | 1 / 1 |
+| C | FULL | 0 | 77,11 | 1,224 / 1,412 / 9,724 | 18 | 34,31 | 2 / 2 |
+| C e LCD-EVENT | COPY | 1 | 110,39 | 0,697 / 0,806 / 11,414 | 14 | 69,18 | 0 / 0 |
+| C e LCD-EVENT | COPY osservata | 1 | 103,36 | 0,720 / 1,198 / 15,394 | 28 | 149,95 | 3 / 3 |
+| C e LCD-EVENT | FULL | 0 | 75,08 | 1,173 / 1,303 / 11,371 | 20 | 103,24 | 12 / 12 |
+
+Il primo controllo senza sonde del supervisore singolo è terminato prima
+della ricezione. La sessione conserva la mancata coincidenza nel giudizio di
+fase. Nella prova congiunta il primo invio è stato anticipato di un secondo.
+I due giri durano 14,617 e 13,966 ms prima della creazione del timer. La
+durata a calendario comprende le interruzioni del lavoro. Nella seconda
+COPY della coppia la traccia contiene 40.549 eventi e nessuna perdita.
+La durata aumenta di circa il 6,8% rispetto alla sola COPY senza sonde.
+Manca un secondo controllo COPY senza sonde nello stesso turno. La misura
+descrive il lavoro dei processi ma non permette di attribuire al monitor
+il divario di banda o il cambiamento delle pause.
+
+Il contatore MAC `rx_discard` aumenta di 3 nella prima COPY e di 1 nella
+FULL con il solo supervisore. Nei tre passaggi combinati il delta è zero.
+La coincidenza dei conteggi di ritrasmissioni e DSACK non identifica la
+causa dei singoli eventi. Entrambi i controlli FULL verificano tutti i
+byte. I custodi hanno verificato il rientro degli originali e il ritiro dei
+file in RAM.
+
+Il [replay](evidence/opt-03/load-v1/method.txt) legge le [acquisizioni
+anonimizzate](evidence/opt-03/load-v1/ge0.json) e riproduce il
+[rapporto](evidence/opt-03/load-v1/report.json) con durate cumulative,
+eccessi, CPU e contatori dei due estremi. Sono disponibili le
+[impronte](evidence/opt-03/load-v1/SHA256SUMS.txt).
+
+## Che cosa contiene la radice candidata?
+
+La radice USB di prova per H3 deriva dalla composizione N256. Cambiano
+l’eseguibile A125, lo script Lua e il launcher del supervisore. Si aggiunge
+un solo eseguibile statico ARM, privo dei marcatori FD7. L'ingresso
+`run` del launcher avvia il supervisore nativo quando installato. Le
+azioni di controllo e recupero restano disponibili nella shell.
+Gli strumenti diagnostici e la variante a 500 ms restano nel laboratorio.
+Il profilo ordinario conserva BusyBox e la configurazione termica.
+
+Due generazioni della radice da 128 MiB danno lo stesso SHA-256,
+`15f48fd4…`. Cambiano 402 blocchi, con 125 blocchi da 4 KiB e un inode
+in più. L’immagine di partenza `809b8018…` è ricostruibile byte per
+byte. I due avvii di soccorso ARM926 provano le sequenze N256 → OPT-03 →
+N256 e OPT-03 → N256 → OPT-03. Le quattro scritture verificate preservano
+p2 e le copie GPT. Ogni avvio respinge la firma errata e due tentativi
+con p2 montata. Il test di avvio S58 sulla radice combinata verifica
+l’esclusione del doppio worker, la manutenzione, la precedenza dello
+shutdown e la ripresa della shell in assenza dell’eseguibile C.
+
+Le [istruzioni di verifica](evidence/opt-03/composition-v1/method.txt),
+il [manifesto delle prove](evidence/opt-03/composition-v1/composition.json)
+e le [impronte](evidence/opt-03/composition-v1/SHA256SUMS.txt) documentano
+le prove offline. Le immagini e le chiavi restano fuori dal repository.

@@ -1,0 +1,33 @@
+OPT-03 · Radice USB candidata · 1.91
+
+Lettura offline delle prove, dalla radice di candidate/1.91 con Python 3.11 o successivo.
+
+    d=wiki/docs/testing/evidence/opt-03/composition-v1
+    (cd "$d" && sha256sum -c SHA256SUMS.txt)
+    python3 -B tools/opt-03/composition.py "$d/composition.json"
+    python3 -B -m unittest discover -s tools/opt-03 -p test_composition.py
+
+Con le immagini private, aggiungere al comando composition.py l'opzione
+--files N256.ext4 OPT03.ext4. Il verificatore accetta soltanto due file ordinari da 128 MiB
+con le impronte previste. Non contatta il dispositivo e non attiva alcun servizio.
+
+Derivazione. La base N256 utilizza H3, due worker NFSD e l'assetto del ramo indicato nel
+manifesto. Nell'immagine ext4 di prova quattro percorsi cambiano. L'eseguibile A125 e lo
+script Lua usano il protocollo A125 ad eventi. Il launcher conserva le azioni della
+shell. Il comando run passa all'eseguibile nativo, compilato senza i marcatori di misura.
+La distinta source_files include un insieme di sentinelle che devono restare invariate.
+La tabella changed_files deriva dal confronto con i percorsi della radice prodotta.
+Il test locale ricostruisce la radice iniziale applicando i blocchi di ritorno e ne
+confronta il digest. Dimensioni in byte, blocchi da 4096 byte.
+
+Due esecuzioni del soccorso ARM926 con radici di partenza opposte effettuano due scritture
+verificate ciascuna. In entrambi i versi restano identici p2 e le due copie GPT. Ogni avvio
+ha respinto la firma errata e due tentativi con p2 montata. Le chiavi sono di prova.
+La ricezione di questo estratto non consente di ripetere una scrittura. Console, immagini,
+manifesti estesi, dati relativi ai dispositivi e strumenti di installazione associati alle
+immagini rimangono nel deposito privato opt-03/a/composition. Il rapporto production/report1.json si trova sotto opt-03/a/native.
+Le relative impronte sono raccolte in sources.
+
+Il controllo guest di produzione avvia S58 dalla radice combinata e verifica i due
+percorsi del supervisore. La prova in macchina virtuale non misura costi sul Feroceon,
+non usa il MAC Marvell e non certifica la NOR o il rilascio sul dispositivo.
