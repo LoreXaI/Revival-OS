@@ -1,0 +1,100 @@
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -27,6 +27,7 @@
+ #include <linux/delay.h>
+ #include <linux/blkdev.h>
+ #include <linux/module.h>
++#include <linux/major.h>
+ #include <linux/seq_file.h>
+ #include <linux/ratelimit.h>
+ #include <linux/interval_tree_generic.h>
+@@ -755,6 +756,56 @@
+ 	return true;
+ }
+ 
++/* Lab-only discriminator. A region boundary never splits a bio. */
++static unsigned int read_region_kb;
++module_param(read_region_kb, uint, 0600);
++MODULE_PARM_DESC(read_region_kb,
++		 "md0 read regions in KiB (powers of two 128..32768, else native)");
++
++static int raid1_region_disk(struct r1conf *conf, struct r1bio *r1_bio,
++			     unsigned int kb)
++{
++	struct mddev *mddev = conf->mddev;
++	struct md_rdev *rdev;
++	int count = 0, disk;
++
++	if (kb < 128 || kb > 32768 || !is_power_of_2(kb) ||
++	    !mddev->gendisk || mddev->unit != MKDEV(MD_MAJOR, 0) ||
++	    mddev->external || mddev_is_clustered(mddev) ||
++	    conf->raid_disks != 2 || mddev->raid_disks != 2 ||
++	    READ_ONCE(mddev->degraded) || READ_ONCE(mddev->recovery) ||
++	    READ_ONCE(mddev->resync_offset) != MaxSector ||
++	    READ_ONCE(mddev->reshape_position) != MaxSector ||
++	    READ_ONCE(conf->nonrot_disks) ||
++	    conf->mirrors[2].rdev || conf->mirrors[3].rdev)
++		return -1;
++
++	/* Exclude unassigned spares as well as active replacements. */
++	rcu_read_lock();
++	rdev_for_each_rcu(rdev, mddev)
++		if (++count > 2)
++			break;
++	rcu_read_unlock();
++	if (count != 2)
++		return -1;
++
++	for (disk = 0; disk < 2; disk++) {
++		rdev = conf->mirrors[disk].rdev;
++		if (r1_bio->bios[disk] == IO_BLOCKED ||
++		    !rdev_readable(rdev, r1_bio) || rdev->raid_disk != disk ||
++		    !test_bit(In_sync, &rdev->flags) ||
++		    (READ_ONCE(rdev->flags) &
++		     (BIT(Nonrot) | BIT(FailFast) | BIT(Replacement) |
++		      BIT(WantReplacement) | BIT(Blocked) | BIT(BlockedBadBlocks) |
++		      BIT(WriteErrorSeen) | BIT(Bitmap_sync))) ||
++		    READ_ONCE(rdev->badblocks.count) || bdev_nonrot(rdev->bdev))
++			return -1;
++	}
++
++	/* First MD sector, in 512-byte units. No division or stream state. */
++	return !!(r1_bio->sector & (kb << 1));
++}
++
+ struct read_balance_ctl {
+ 	sector_t closest_dist;
+ 	int closest_dist_disk;
+@@ -861,8 +912,9 @@
+  * The rdev for the device selected will have nr_pending incremented.
+  */
+ static int read_balance(struct r1conf *conf, struct r1bio *r1_bio,
+-			int *max_sectors)
++			int *max_sectors, bool retry)
+ {
++	unsigned int kb;
+ 	int disk;
+ 
+ 	clear_bit(R1BIO_FailFast, &r1_bio->state);
+@@ -871,7 +923,10 @@
+ 				    r1_bio->sectors))
+ 		return choose_first_rdev(conf, r1_bio, max_sectors);
+ 
+-	disk = choose_best_rdev(conf, r1_bio);
++	kb = READ_ONCE(read_region_kb);
++	disk = unlikely(kb && !retry) ? raid1_region_disk(conf, r1_bio, kb) : -1;
++	if (disk < 0)
++		disk = choose_best_rdev(conf, r1_bio);
+ 	if (disk >= 0) {
+ 		*max_sectors = r1_bio->sectors;
+ 		update_read_sectors(conf, disk, r1_bio->sector,
+@@ -1361,7 +1416,8 @@
+ 	 * make_request() can abort the operation when read-ahead is being
+ 	 * used and no empty request is available.
+ 	 */
+-	rdisk = read_balance(conf, r1_bio, &max_sectors);
++	rdisk = read_balance(conf, r1_bio, &max_sectors,
++			     err_path || r1bio_existed);
+ 	if (rdisk < 0) {
+ 		/* couldn't find anywhere to read from */
+ 		if (r1bio_existed)

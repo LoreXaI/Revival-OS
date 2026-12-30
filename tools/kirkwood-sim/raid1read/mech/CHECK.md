@@ -1,0 +1,3 @@
+# Controllo esplorativo dopo i primi 233 scenari
+
+I bracci con concorrenti superano il limite di latenza. Per separare l'accodamento anticipato dalla cooperazione, in un controllo si permette solo al concorrente di sorpassare le richieste software ancora in attesa. Nessuna revoca di comandi attivi. Prevediamo attese inferiori, da verificare insieme al costo di riposizionamento. Provare su una e due copie. Controllare anche abbandono con finestre da 4 e 16 MiB, costo delle pubblicazioni e sensibilità all'avvio di DMA dopo fine del servizio meccanico. Questi controlli si aggiungono ai 233 scenari senza sostituire i contrasti né le previsioni del primo piano.

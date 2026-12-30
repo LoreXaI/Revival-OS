@@ -1,0 +1,112 @@
+{
+  "parity_cases": 2359296,
+  "reference_restored": true,
+  "scope": "source and arithmetic only",
+  "sha256": {
+    "0008": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
+    "0009": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28",
+    "0010": "8013b70a65a06f8870f90886b1ef957a19a0cde21c16399ed2826c48d96c6470",
+    "0011": "fa274e1a51f34512869e5c08c6dd26675b20f605730497063aa623970343ea6e",
+    "RR-LBA.patch": "a739f33542e5c62194d48df776120ed30c1e446a128287f685a10e468bb01d1b",
+    "ldmia_u": "ecbacf2f132297f75130fde5dcd03d97db181f8ab1557c77afc153804efa3615",
+    "md.c": "a35c725362a78ab10d8df88ec8b8823107c49895931f9a8905f97bde1112ced1",
+    "md.h": "565409d156dd35bc098cc9090e8728c0e56633c9507b5e5f20d2c059a75c4dab",
+    "modules": "ec47b5b9e887a18fd83c60cecf42e53324d4d8f382069812869d70432f3c56f9",
+    "raid1-10.c": "8dc5d835ab007bc2d36ca02206a3e371b4b8693af88ec2f5c39656591dfe7b0c",
+    "raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+    "raid1.h": "fe4831cd3b81710fae1966dd90319f4e1dd593ba4237aa7ad5c2ee5884ceef20",
+    "rr": "bd6052a0c627fc7e290baddbfcca8cac64d2e9bc4a7ad6e972d994b88048710a"
+  },
+  "synthetic_128MiB": [
+    {
+      "bio_KiB": 256,
+      "first_KiB": 0,
+      "region_KiB": 128,
+      "sectors": [
+        262144,
+        0
+      ]
+    },
+    {
+      "bio_KiB": 256,
+      "first_KiB": 128,
+      "region_KiB": 128,
+      "sectors": [
+        512,
+        261632
+      ]
+    },
+    {
+      "bio_KiB": 256,
+      "first_KiB": 0,
+      "region_KiB": 256,
+      "sectors": [
+        131072,
+        131072
+      ]
+    },
+    {
+      "bio_KiB": 256,
+      "first_KiB": 256,
+      "region_KiB": 256,
+      "sectors": [
+        131072,
+        131072
+      ]
+    },
+    {
+      "bio_KiB": 1024,
+      "first_KiB": 0,
+      "region_KiB": 512,
+      "sectors": [
+        262144,
+        0
+      ]
+    },
+    {
+      "bio_KiB": 1024,
+      "first_KiB": 512,
+      "region_KiB": 512,
+      "sectors": [
+        2048,
+        260096
+      ]
+    },
+    {
+      "bio_KiB": 256,
+      "first_KiB": 0,
+      "region_KiB": 1024,
+      "sectors": [
+        131072,
+        131072
+      ]
+    },
+    {
+      "bio_KiB": 256,
+      "first_KiB": 1024,
+      "region_KiB": 1024,
+      "sectors": [
+        131072,
+        131072
+      ]
+    },
+    {
+      "bio_KiB": 256,
+      "first_KiB": 0,
+      "region_KiB": 16384,
+      "sectors": [
+        131072,
+        131072
+      ]
+    },
+    {
+      "bio_KiB": 256,
+      "first_KiB": 16384,
+      "region_KiB": 16384,
+      "sectors": [
+        131072,
+        131072
+      ]
+    }
+  ]
+}
