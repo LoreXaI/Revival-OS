@@ -1,0 +1,38 @@
+{
+  "cases": 524288,
+  "controls": {
+    "copybreak": {
+      "patch": "1e3580717c4744fab22e26295c6b8186b55ac00a93b0148ac8944b493b4f4221",
+      "pins": [
+        "REF 8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a",
+        "CB128 32444c49a87cdd65010e61cf6abbb035523915bdf581e89a653fb167597a87b4",
+        "REF.o 79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+        "CB128.o fb2ce836d89c90cc70b5dbdaa50c9cc4dd84c70bfb2b2a5a7e3a81873aecd71b",
+        "size 21444 270 16",
+        "size 21904 270 16",
+        "rollback PASS"
+      ]
+    },
+    "rxsync": {
+      "patch": "6ac64bfd482968c3b5e8426fc62cff331cff064143958258cc755e2419df99fb",
+      "pins": [
+        "REF 8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a",
+        "RXSYNC 97c418c7906316894c46d09f35f0d1aff11a7dbc10a1526259f0462818984c2f",
+        "REF.o 79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+        "RXSYNC.o b1f20aeb6b4cc3cc0dc6bf564d93bf4ce3639f85c19afcc5ec2537010d9a7b65",
+        "size 21444 270 16",
+        "size 21624 270 16",
+        "rollback PASS"
+      ]
+    }
+  },
+  "fast": 1005,
+  "l2_pairs_17_slots": {
+    "72": 17,
+    "128": 17,
+    "256": 17,
+    "512": 19,
+    "1024": 21,
+    "1536": 38
+  }
+}

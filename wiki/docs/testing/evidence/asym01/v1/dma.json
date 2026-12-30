@@ -1,0 +1,104 @@
+{
+  "model": [
+    {
+      "extra": 0,
+      "mean_pairs_rx": 4.470588,
+      "pairs_per_pass": {
+        "2": 13,
+        "3": 4
+      },
+      "pool": 32768,
+      "slots": 17,
+      "stride": 1824
+    },
+    {
+      "extra": 96,
+      "mean_pairs_rx": 4.235294,
+      "pairs_per_pass": {
+        "2": 15,
+        "3": 2
+      },
+      "pool": 32768,
+      "slots": 17,
+      "stride": 1920
+    },
+    {
+      "extra": 224,
+      "mean_pairs_rx": 4.0,
+      "pairs_per_pass": {
+        "2": 16
+      },
+      "pool": 32768,
+      "slots": 16,
+      "stride": 2048
+    },
+    {
+      "extra": 0,
+      "mean_pairs_rx": 4.0,
+      "pairs_per_pass": {
+        "2": 2
+      },
+      "pool": 4096,
+      "slots": 2,
+      "stride": 1824
+    },
+    {
+      "extra": 96,
+      "mean_pairs_rx": 4.0,
+      "pairs_per_pass": {
+        "2": 2
+      },
+      "pool": 4096,
+      "slots": 2,
+      "stride": 1920
+    },
+    {
+      "extra": 224,
+      "mean_pairs_rx": 4.0,
+      "pairs_per_pass": {
+        "2": 2
+      },
+      "pool": 4096,
+      "slots": 2,
+      "stride": 2048
+    }
+  ],
+  "windows": [
+    {
+      "MiB": 32,
+      "case": "tx-single",
+      "index": 2,
+      "per_MiB": {
+        "rx_L1_pairs": 70.0,
+        "rx_L2_pairs_max": 420.0,
+        "rx_L2_pairs_min": 280.0,
+        "rx_interval_B_per_pass": 107520,
+        "rx_maps": 70.0,
+        "rx_ns_for_1_ms_MiB": 14285.71,
+        "tx_maps": 764.34375
+      },
+      "retrans": 99,
+      "rx_maps": 2240,
+      "tx_coherent": 23621,
+      "tx_maps": 24459
+    },
+    {
+      "MiB": 32,
+      "case": "rx-single",
+      "index": 6,
+      "per_MiB": {
+        "rx_L1_pairs": 742.40625,
+        "rx_L2_pairs_max": 4454.4375,
+        "rx_L2_pairs_min": 2969.625,
+        "rx_interval_B_per_pass": 1140336,
+        "rx_maps": 742.40625,
+        "rx_ns_for_1_ms_MiB": 1346.97,
+        "tx_maps": 41.40625
+      },
+      "retrans": 7,
+      "rx_maps": 23757,
+      "tx_coherent": 12,
+      "tx_maps": 1325
+    }
+  ]
+}

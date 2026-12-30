@@ -1,0 +1,41 @@
+{
+  "attachments": {
+    "budget.json": "604c84d9fdc395c5b5d1fc7c4222180d9db4ed78ec78c23a59f3d40a6f68ae0c",
+    "copybreak.json": "150e3984bdaa5c9e9a4c56aa51ecb007274f698e93b0125d23d4a01da594bb19",
+    "dma.json": "86105c24b93e7624464d50168b0941c6a12016be6226cd1196325738df28b1bc",
+    "flows.json": "a19cf5dc750e55d7f388f865379a1778f99ee6cac5bda42dae7f7eb70137a135",
+    "map2.json": "e4db34244be82190db90b63fb73d39372233832af177efcec108c594546eef57",
+    "model.json": "103864597421285584e979636717b0a326e641d4ee83e5989680005e820feac7",
+    "rx.json": "a4215780401b372622e8dbd14d968b94819fd480d852d946d7b295b62ae15709",
+    "rxsync.json": "67e7f4af8c696ef001280f8551eefbd0db53c58fbe00cc40acffe4d446add283",
+    "txdma.json": "3348479d3659309457f590c53dec5d6a0c5a46a4496fc7c6f9b27f2d074e08c3"
+  },
+  "candidate": "e49d96ba9c1443d2604ba14f1a1b95cbba32e39e",
+  "code": "118cfd2a89869d1e3d8dd65944d8e84c37381db9",
+  "conditions": "H3/96, MTU 1500. Historical clocks and two-port runs. Synthetic endpoints, finite ownership checks. No change on NAS.",
+  "limits": "No live MAC, no CPU calibration or guaranteed silicon behavior. Partial DMA sync remains conditional on CPU ownership and writes within the stated range.",
+  "main": "dede857544d6acf3e9f1bfb91a962b63cadbb3fe",
+  "mapping": {
+    "copybreak": "copybreak/expected",
+    "dma": "dma/expected",
+    "flows": "flows/replay",
+    "map2": "map2/expected",
+    "rx": "rx/results",
+    "rxsync": "rxsync/expected",
+    "txdma": "txdma/expected"
+  },
+  "reproduce": [
+    "cd tools/kirkwood-sim/asym01",
+    "./check.sh",
+    "model.json from study.py, budget.json from budget.py. Compare remaining attachments to kit JSON by name using mapping."
+  ],
+  "sources": [
+    "7f28d58faefa5c9be93c1d14d5ce8d599387732b ETH06, SIM07, OPT02PHY, HW-TX and PHY01. Source pins inside each replay.",
+    "H3 8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a. Kbuild, output object hashes and exact source rollback in arm.txt, private build tree needed for object verification.",
+    "sim07c/ackclock.py 981054def90394718423801bff00c4bdce2c2212179f2434c846bd34081a22cb",
+    "opt02phy/v1/layout.json 100a6941c83ce2115df0ec40003b98836b7e6fe3c65306d17ac02a1545e7e8e5"
+  ],
+  "topic": "asym01",
+  "units": "Binary MiB and KiB, integer ns unless indicated, p50/95/99/max nearest rank in model. Group KiB, mib in tenths of MiB/s. CPU and per-flow definitions in README files.",
+  "version": "v1"
+}
