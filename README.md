@@ -1,5 +1,7 @@
 # Revival OS
 
+**Firmware status.** 1.90 remains stable. The [1.91 development build](wiki/docs/testing/laboratorio.md#h3-191) installed on the test TS-419P+ includes RAID1-BBL-01 and LCD alerts. The r4 source preview predates this build.
+
 [Code signing policy](manager/docs/code-signing.md) · [Test results and limits](manager/docs/candidate-0.4.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
 
 Revival OS brings a current Linux and Buildroot system to the QNAP TS-419P+. It includes a web dashboard, RAID and SMART monitoring, Samba, NFS, SFTP, a download station, and signed system updates with rollback.

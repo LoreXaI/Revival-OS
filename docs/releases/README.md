@@ -36,6 +36,6 @@ Nel Manager apri **Aggiornamenti** e seleziona prima il prodotto. **Ultima pubbl
 
 La 0.4.1 incorpora la radice pubblica TUF e le impronte SHA-256 della stabile 1.90. Targets 3 autorizza gli archivi sorgente di `v1.91-rc1` e `v1.91-rc1-r2`. Per r4 usa la release GitHub e le relative impronte. Anche RC25 e le release del Manager si scaricano da GitHub.
 
-La [r5 sul ramo di sviluppo](../../wiki/docs/testing/laboratorio.md#candidata-191-r5) ha un dossier di qualifica separato. Per identificare la revisione installata confronta l’impronta della root oltre alla stringa comune `1.91-rc1`.
+La [candidata H3 con BBL e LCD](../../wiki/docs/testing/laboratorio.md#h3-191) è successiva alle anteprime pubblicate. La [r5 sul ramo di sviluppo](../../wiki/docs/testing/laboratorio.md#candidata-191-r5) ha un dossier di qualifica separato. Per identificare la revisione installata confronta l’impronta della root oltre alla stringa comune `1.91-rc1`.
 
 Il template RC25 produce una RC25. Per preparare una 1.90 servono gli input della 1.90. Non inviare gli archivi sorgente o un bundle Revival a QTS.

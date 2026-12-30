@@ -8,6 +8,17 @@ Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno
 
 **Sigle del registro.** RX e TX indicano ricezione e trasmissione. NAPI è il meccanismo Linux che elabora gli eventi di rete con un budget per ciclo. MD gestisce il RAID software di Linux. C2 è il profilo Ethernet con crediti separati per ricezione, recupero TX e rifornimento dei buffer RX. H3 aggiunge le guardie usate nella r5. S0 è il percorso Samba precedente. S1 usa il percorso incrementale di cifratura delle risposte idonee. QK-01 collega le catture del guest ARM926 al simulatore Kirkwood. K5 e K6 identificano le campagne e i relativi contratti di scambio dati.
 
+## Candidata 1.91 · H3 installata sul TS-419P+ {#h3-191}
+
+**30 dicembre 2026.** La [candidata](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/wiki/docs/testing/h3-191.md) con p1 `2dbe2c52` ha completato l’avvio ordinario. La stabile resta 1.90. La sigla `1.91-rc1` da sola non distingue questa installazione dalle anteprime. Il [changelog](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/wiki/docs/changelog.md) riepiloga le modifiche.
+
+La composizione conserva RAID1 LDMIA-U, CTR/CESA, MC-14 e NFS N256. Include il supervisore C, il monitor LCD a eventi e RAID1-BBL-01 con gli avvisi sulle copie. RAID1-READ mantiene l’anticipo MD a 128 KiB. DIAG-V3 e RAID1-BBL-02 restano separati. La qualifica ordinaria prosegue con l’operatore.
+
+- **LCD-EVENT.** Sul Feroceon l’operatore ha visto sul display la perdita della rete, il ritorno del collegamento e il nuovo indirizzo IP senza ritardi percepibili né interventi sul servizio. La prova è qualitativa. La rimozione del polling a 300 ms è documentata in [OPT-03](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/wiki/docs/testing/opt-03.md).
+- **eSATA.** SATA-01B abilita due porte Kirkwood. DTB `5864b79f` presente nelle due riletture della NOR. Restano da [provare le prese con disco dedicato](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/wiki/docs/testing/sata-01-r.md#scheda).
+
+L’[estratto](evidence/laboratorio/h3-191-v1/status.json) identifica la [ricevuta di installazione](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/wiki/docs/testing/evidence/h3-191/installation-v1/status.json) e il resoconto della verifica LCD con le rispettive impronte. Verificare l’estratto con `sha256sum -c SHA256SUMS.txt` nella cartella delle [impronte](evidence/laboratorio/h3-191-v1/SHA256SUMS.txt).
+
 ## Candidata 1.91 · CTR, MC-14 e SATA {#opt-01}
 
 La [1.91 Standalone di OPT-01](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/opt-01.md) conserva RAID1 LDMIA-U. Il [riscontro del riavvio](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/evidence/opt-01/v1/install.json) identifica la p1 `f831bdda` con CTR in C e MC-14, precaricamento disabilitato. La coppia NOR della 96 conserva il DTB SATA-01B. Il [changelog](https://github.com/LoreXaI/Revival-OS/blob/8c18797d74b81813ff5fdf2dbec0e931226179e3/wiki/docs/changelog.md) distingue la candidata dalla stabile.

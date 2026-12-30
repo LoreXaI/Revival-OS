@@ -4,6 +4,8 @@
 
 Il [censimento ARMv5](costi-armv5.md) collega le istruzioni della 96 alle modifiche integrate e alle prove che ne isolano il costo. Il [registro delle campagne](laboratorio.md) documenta i risultati. Qui si sceglie la prossima prova secondo il [Metodo 1.1](metodo-laboratorio.md#dallevidenza-allintervento-minimo). Le quattro viste distinguono [modifiche formulabili](#formulabili), [confronti differiti](#pronte), [misure mancanti](#misure) e [decisioni già prese](#decisioni). I codici riportano allo stesso intervento nella [mappa delle 66 verifiche PHY-01 e delle 23 ipotesi DEP e DOM](evidence/opportunita/v1/incrocio.tsv).
 
+Per lo stato successivo a queste prove vedere [H3 installata](laboratorio.md#h3-191). N256, supervisore C e LCD a eventi sono integrati. RAID1-READ conferma MD128 come riferimento.
+
 **Come leggere le tabelle.** Le impronte p1 distinguono tre composizioni con la stessa versione visibile. La [96][p4] dei [due turni PHY-01][phy] usa `b4a5403a` e configurazione H3 `e6f1dd08`. Il confronto SMB è avvenuto su `2e6dee83` con LDMIA-U e librerie isolate. L’[installazione OPT-01][opt] ha portato la p1 a `f831bdda`. I tempi guest ARM926, le sensibilità del simulatore e i valori fisici del Feroceon hanno ambiti distinti. [DIAG][diag] resta qualificata offline sul riferimento precedente. Prima di usarla per la nuova 1.91 verificare che serva davvero una sonda e che coincidano moduli, funzioni e punti osservati.
 
 ## In quale ordine investire le prossime prove? {#ordine}

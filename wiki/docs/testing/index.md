@@ -5,7 +5,7 @@
 | Stabile 1.90 | [Aggiornamento dalla RC25 sul TS-419P+ e prove in QEMU](v1.90.md) |
 | Anteprima sorgente 1.91-rc1 r4 | [Qualifica storage del tag pubblicato](https://github.com/LoreXaI/Revival-OS/blob/v1.91-rc1-r4/docs/evidence/v1.91-rc1/storage-r4.md) |
 | Laboratori e archivi | [Consolidamento 02 e replay R-ML-03](consolidamento-02.md) |
-| Candidata 1.91 | [NFS e interrupt del 7042](laboratorio.md#opt-02-phy) · [CTR, MC-14 e SATA](laboratorio.md#opt-01) · [Check e servizi](laboratorio.md#sched-00) · [RAID1 LDMIA-U e installazione](laboratorio.md#raid1-191) · [Changelog rispetto alla 1.90](https://github.com/LoreXaI/Revival-OS/blob/9b26a3348e6188a10e50f35fa5820e375d6f7bf5/wiki/docs/changelog.md) |
+| Candidata 1.91 | [H3 installata, LCD-EVENT ed eSATA](laboratorio.md#h3-191) · [NFS e interrupt del 7042](laboratorio.md#opt-02-phy) · [CTR, MC-14 e SATA](laboratorio.md#opt-01) · [Check e servizi](laboratorio.md#sched-00) · [RAID1 LDMIA-U e installazione](laboratorio.md#raid1-191) · [Changelog rispetto alla 1.90](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/wiki/docs/changelog.md) |
 | Base sperimentale 96 | [Composizione 96 e avvio fisico](laboratorio.md#candidata-191-composizione-96) · [Rami attivi e archivio](laboratorio.md#dove-prosegue-il-lavoro) |
 | Base storica 1.91 r5 | [Componenti integrati, verifiche e limiti della r5](laboratorio.md#candidata-191-r5) · [Storage e prove Samba su H3](laboratorio.md#sincronizzazione-storage-e-prove-samba-su-h3) · [F1111, riposo e servizi](laboratorio.md#f1111-riposo-e-servizi-della-candidata) |
 | Codice macchina della 96 | [Costi ARMv5 e verifiche sugli ELF](costi-armv5.md) |
