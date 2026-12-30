@@ -1,8 +1,18 @@
 # SCHED-00 · Serve cambiare la manutenzione dopo LDMIA-U?
 
-**Conservare il comportamento nativo in attesa del confronto misto sul Kirkwood.** Sulla candidata 1.91 a `4734d02` il check isolato è molto più economico, ma può ancora occupare quasi tutto il core. Un servizio che parte dopo l'ammissione non fa cambiare il limite di velocità. La cessione condizionata R aiuta alcuni lettori e può rallentare uno scrittore. Nessun coordinatore generale introdotto.
+**Conservare il comportamento nativo dopo tre tentativi senza una misura congiunta valida sul Kirkwood.** Sulla candidata 1.91 a `4734d02` il check isolato è molto più economico, ma può ancora occupare quasi tutto il core. Un servizio che parte dopo l'ammissione non fa cambiare il limite di velocità. La cessione condizionata R aiuta alcuni lettori e può rallentare uno scrittore. Nessun coordinatore generale introdotto.
 
 [Indice](index.md) · [Quaderno SCHED-01](sched01.md) · [Modello, nuovi confronti e identità](https://github.com/LoreXaI/Revival-OS/tree/2b32f9b6967db76c309d5821d7f9e137fd2c0692/tools/kirkwood-sim/sched00) · [Metodo 1.1](https://github.com/LoreXaI/Revival-OS/blob/55dcc629b39a96f81bf3f073cee593295fa0ff97/wiki/docs/testing/metodo-laboratorio.md)
+
+## Cosa resta dei tre tentativi con CTR?
+
+Il turno 01 si ferma sul controllo di identità prima della prima READ registrata. La riproduzione della collisione fra variabili nella shell del laboratorio spiega un possibile falso veto. La ricevuta originale non identifica il campo discordante. Il turno 02 trova il lock occupato prima di avviare il check. Nel turno 03 passano due rinnovi della protezione dopo la correzione, uno prima di READY e uno durante il controllo attivo. Due letture IRQ ricadono nello stesso centesimo di uptime. I tempi delle risposte sul PC non permettono di ricostruire il tasso IRQ sul NAS. Nessun GET utile. Nei turni con check, annullamento confermato e due controlli finali in idle.
+
+Il progresso fra primo e ultimo marcatore misura **53,42 e 57,50 MiB/s di check** durante la preparazione, rispettivamente nei turni 01 e 03. Restano indeterminati banda e pause SMB, avanzamento RAID durante la lettura e recupero dopo il servizio. Mantenere la politica attuale senza dichiararla sufficiente sotto carico.
+
+Per U-02 isolata il numeratore è 4.862 tick occupati, esclusi idle e iowait. La quota sui 4.939 tick di sistema è **98,44%**. Rapportare 48,62 s CPU ai 49,40 s trascorsi dà **98,42%**. Lo scarto fra i denominatori vale un tick nominale. Entrambe le letture conservano 12,852 ms CPU/MiB.
+
+[Marcatori del simulatore e procedura](https://github.com/LoreXaI/Revival-OS/blob/experimental/kirkwood-sim/wiki/docs/testing/sched00.md#cosa-resta-dei-tre-tentativi-con-ctr)
 
 ## Cosa succede se un servizio parte durante il check?
 
