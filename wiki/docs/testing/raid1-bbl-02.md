@@ -165,6 +165,10 @@ La finestra di autorizzazione locale per NFS si è chiusa senza conferma del tra
 
 Una prova separata NFSv3 su TCP ha usato un montaggio privato. Il client ha letto un file di 4096 byte preparato sul server, scritto un secondo file di 4096 byte, eseguito `fsync` e riletto il contenuto. Dopo lo smontaggio ordinario, il controllo sul NAS ha confrontato entrambi i file con le impronte attese prima di rimuoverli. Il montaggio abituale sul PC è rimasto inattivo. I due protocolli hanno quindi superato verifiche distinte. La prova non attesta un passaggio diretto dello stesso file da SMB a NFS.
 
+### Standby da confermare dall’operatore
+
+Prima dell’ultima prova NFS entrambi i dischi erano in rotazione, con timer ATA 241 (30 minuti), ultimo SMART sano e nessun avviso LCD attivo. I contatori MD e dei membri erano invariati nel secondo di osservazione. L’operatore ha preso in carico il riscontro successivo all’ultima attività. Il campione iniziale non dimostra l’ingresso in standby né l’assenza di risvegli. Annotare l’ora, lo stato di entrambi i dischi e le eventuali attività intervenute, senza aprire condivisioni per controllare il riposo.
+
 ## Riproduzione e limiti
 
 La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/tree/818fee736b27b6f822be6cc7f5a94b4e970e3d58/tools/raid1-bbl-02) separa test dei metadati, gestore, browser e composizione. Il [manifesto](evidence/raid1-bbl-02/v1/manifest.json) fissa la revisione del Metodo 1.1, le fonti della candidata, i commit, gli ingressi privati e le due schermate. I file binari di sistema, i dettagli dei dischi e le console complete restano in laboratorio. Confrontare le [impronte](evidence/raid1-bbl-02/v1/SHA256SUMS.txt) e rieseguire la verifica pubblica dalla radice.
