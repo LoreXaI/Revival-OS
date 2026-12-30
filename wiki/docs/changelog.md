@@ -10,11 +10,11 @@ MiB e il p99 nei due ordini. Con due lettori MD512 risparmia circa
 il 75% degli interrupt SATA, mentre la banda cambia segno fra gli ordini.
 Il parametro del firmware resta invariato.
 
-**Composizione in qualifica** · [RAID1-BBL-01](testing/raid1-bbl-01.md) distingue la sincronizzazione dai settori difettosi residui su RAID1 a due dischi e vincola protezioni, manutenzione e chiusura del ricambio alla verifica delle copie.
+**Integrità delle copie RAID1.** [RAID1-BBL-01](testing/raid1-bbl-01.md) distingue la sincronizzazione dai settori difettosi residui su RAID1 a due dischi e vincola protezioni, manutenzione e chiusura del ricambio alla verifica delle copie. Il pannello LCD riusa gli eventi attivi e mostra «Copia a rischio», «Rischio 2 copie» o «Verifica copie». La presa visione conserva i comandi esistenti. Non si aggiungono letture dei dischi o timer.
 
-[Confronto completo dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...db7732f14d93c5af056107148564c28b5e3ce757) · [Inventario dei file modificati](testing/evidence/opt-02-phy/v6/changes.tsv) · [Verifiche e limiti](testing/index.md)
+[Confronto dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...f0ca9462f2025a7ade51371bb96d4a884a4598ff) · [Inventario](testing/evidence/h3-191/composizione-v1/changes.tsv) · [Composizione e prove residue](testing/h3-191.md)
 
-Il confronto tra `v1.90` e `db7732f` comprende 606 file aggiunti, 181 modificati, 4 rimossi e 1 rinominato. L’inventario include anche prove e documentazione.
+Il confronto tra `v1.90` e `f0ca946` comprende 965 file aggiunti, 186 modificati, 4 rimossi e 1 rinominato. L’inventario include anche prove e documentazione.
 
 Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abilitazione indicata. I componenti per PC e gli strumenti di sviluppo sono elencati a parte.
 

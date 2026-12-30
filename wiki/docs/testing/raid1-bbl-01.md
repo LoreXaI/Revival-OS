@@ -1,6 +1,6 @@
 # RAID1-BBL-01 · Quando il RAID appare completo ma resta una sola copia valida
 
-**Proposta 1.91 su `experimental/raid1-bbl-01`, 30 dicembre 2026.** La nuova p1 ordinaria riconosce i settori esclusi da MD anche dopo un riavvio a due membri sincronizzati. Qualifica funzionale ARM926 completata sul caso di regressione. Per la promozione restano revisione di A e qualifica fisica di B. La [1.90](v1.90.md) e le immagini diagnostiche restano invariate.
+**Candidata 1.91, da `experimental/raid1-bbl-01`, 30 dicembre 2026.** La nuova p1 ordinaria riconosce i settori esclusi da MD anche dopo un riavvio a due membri sincronizzati. Qualifica funzionale ARM926 completata sul caso di regressione. La [composizione H3](h3-191.md) riporta la revisione indipendente, il completamento LCD e lo stato della prova fisica. La [1.90](v1.90.md) e le immagini diagnostiche restano invariate.
 
 ## Che cosa fare davanti all'avviso?
 
@@ -64,7 +64,7 @@ La lettura usa attributi MD residenti senza accessi ai dati, nuovi demoni o time
 
 In tre lotti da 256 scansioni per profilo, su file sintetici in tmpfs, la mediana del costo CPU di scansione più formattazione è circa 92 µs a liste vuote e 94 µs con 15 intervalli su host, circa 199 e 214 µs con QEMU user ARM926. Sono costi del processo di prova su PC, esclusi avvio CLI e servizi. Restano da misurare sul Feroceon CPU globale, latenza dei servizi, standby e assenza di nuovi risvegli. Nessuna stima di banda o di energia deriva dal guest.
 
-La matrice di 12 configurazioni più due con bitmap ha usato la p1 `e0f56823` a parità di ELF e di tutti gli script storage. La p1 finale `16245267` differisce nel solo `observer.js` per escludere un falso avviso senza array gestito. Firefox e G13 sono stati ripetuti su questa revisione. Il guest usa inizializzazione isolata e supporti sintetici, senza la sequenza operativa integrale NAS. Il check della matrice controlla contenuti, riassemblaggio RO quando applicabile, e2fsck e ambito del classificatore. Nessun errore viene iniettato al di fuori della fixture dedicata.
+La matrice di 12 configurazioni più due con bitmap ha usato la p1 `e0f56823` a parità di ELF e di tutti gli script storage. La p1 di consegna `16245267` differisce nel solo `observer.js` per escludere un falso avviso senza array gestito. Firefox e G13 sono stati ripetuti su questa revisione. Il guest usa inizializzazione isolata e supporti sintetici, senza la sequenza operativa integrale NAS. Il check della matrice controlla contenuti, riassemblaggio RO quando applicabile, e2fsck e ambito del classificatore. Nessun errore viene iniettato al di fuori della fixture dedicata.
 
 ## Consegna e ripristino
 
@@ -76,4 +76,4 @@ B verifica con i gate propri che l'immagine di ritorno corrisponda alla p1 realm
 
 [Composizione](evidence/raid1-bbl-01/v1/summary.json) · [G13](evidence/raid1-bbl-01/v1/g13.json) · [Matrice](evidence/raid1-bbl-01/v1/matrix.json) · [QNAP storico](evidence/raid1-bbl-01/v1/legacy.json) · [Costo](evidence/raid1-bbl-01/v1/cost.json) · [Manifesto](evidence/raid1-bbl-01/v1/manifest.json) · [Impronte](evidence/raid1-bbl-01/v1/SHA256SUMS.txt)
 
-Dalla radice del ramo eseguire `python3 -B tools/raid1-bbl-01/review.py wiki/docs/testing/evidence/raid1-bbl-01/v1`. La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/tree/experimental/raid1-bbl-01/tools/raid1-bbl-01) distingue la verifica pubblica dalle repliche che richiedono immagini, registri e toolchain privati.
+Dalla radice del ramo eseguire `python3 -B tools/raid1-bbl-01/review.py wiki/docs/testing/evidence/raid1-bbl-01/v1`. La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/tree/6c6458aff1f6f43839f5ce0285a31bc949374076/tools/raid1-bbl-01) distingue la verifica pubblica dalle repliche che richiedono immagini, registri e toolchain privati.

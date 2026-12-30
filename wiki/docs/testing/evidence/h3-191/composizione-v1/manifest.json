@@ -1,0 +1,54 @@
+{
+  "commit": "f0ca9462f2025a7ade51371bb96d4a884a4598ff",
+  "entries": 1625,
+  "firmware": {
+    "a/obj/vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+    "dtb-a/H3-01B.dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+    "kit/pair-forward/RootFS1-stock.bin": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+    "kit/pair-forward/revival-direct.uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+  },
+  "g13_boots": 3,
+  "g13_sha256": "0ebacf42850fd850dc4a381161363e04cf359abc4565be26f0aef706401a6d56",
+  "limits": "Nessuna scrittura sul NAS. Le console integrali e le immagini restano private.",
+  "method": "ARM926 VersatilePB, soccorso H3, USB e firme sintetiche",
+  "p1_sha256": "2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40",
+  "recipe_sha256": "e6265a919a071811226214dfa2d8554f728eb60eda12847800feda1abdbe1fa0",
+  "rehearsal_sha256": {
+    "forward": "a3b57c555db8db5ba1888f61af4e036ea4a1effd9f2b8ae98f98e0689e18dc3d",
+    "inverse": "1f002bc3723b449df2ae6d2ae1116a7bc0f924b92774c91b36b2ed2aa5eefdac"
+  },
+  "source": "RAID1-BBL-01/A/usb-lcd, DIAG-V3/A/plan/integrata",
+  "units": "Durata host in ns, immagini da 134217728 byte",
+  "usb": {
+    "forward": {
+      "console": "ce9e10f6f925d081259b248372e56a49051b46fe8f1e239c9a79211eef09d53e",
+      "guest_test": "84f07dd44c5bdf2fe3f639e2112bcfb93f4e6c0821845adcf28671c86fb32dc5",
+      "initial_final_p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+      "kernel": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d",
+      "monotonic_elapsed_ns": 159572947652,
+      "original_test": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+      "rejected_ed25519": 1,
+      "rejected_mounted_p2": 2,
+      "rootfs1": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+      "source_script": "2cb22aedac98c0feb0d1142c94d92da20557996138900a81ba42602bcc26bab3",
+      "variant_p1": "2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40",
+      "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "verified_writes": 2
+    },
+    "inverse": {
+      "console": "42d588d84a1d0281d97dedc2a8ff19269dc2901a698c583f46a2ff69ce6f3ef1",
+      "guest_test": "84f07dd44c5bdf2fe3f639e2112bcfb93f4e6c0821845adcf28671c86fb32dc5",
+      "initial_final_p1": "2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40",
+      "kernel": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d",
+      "monotonic_elapsed_ns": 160186994740,
+      "original_test": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+      "rejected_ed25519": 1,
+      "rejected_mounted_p2": 2,
+      "rootfs1": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+      "source_script": "2cb22aedac98c0feb0d1142c94d92da20557996138900a81ba42602bcc26bab3",
+      "variant_p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90",
+      "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "verified_writes": 2
+    }
+  }
+}
