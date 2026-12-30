@@ -1,0 +1,60 @@
+--- a/rx84.c
++++ b/rx84.c
+@@ -7,6 +7,7 @@
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <netinet/in.h>
++#include <netinet/tcp.h>
+ #include <poll.h>
+ #include <signal.h>
+ #include <stdint.h>
+@@ -24,6 +25,19 @@
+ static unsigned char expected[BLOCK], received[BLOCK];
+ static ull marks[4096];
+ 
++struct edge { unsigned char bytes[256]; socklen_t len; };
++static struct edge pre, post;
++
++static void snap(int fd, struct edge *e) {
++    e->len = sizeof e->bytes;
++    if (getsockopt(fd, IPPROTO_TCP, TCP_INFO, e->bytes, &e->len) ||
++        e->len < 104 || e->len > sizeof e->bytes) e->len = 0;
++}
++static void emit(const struct edge *e) {
++    if (!e->len) putchar('-');
++    for (unsigned j=0; j<e->len; ++j) printf("%02x", (unsigned)e->bytes[j]);
++}
++
+ static ull ns(clockid_t id) {
+     struct timespec t;
+     CHECK(!clock_gettime(id,&t));
+@@ -82,6 +96,7 @@
+         struct pollfd s={.fd=fd,.events=POLLIN};
+         CHECK(poll(&s,1,0)==0);
+     }
++    if (mode<SCAN) snap(fd,&pre);
+     memset(marks,0,sizeof marks);
+     CHECK(!getrusage(RUSAGE_SELF,&a));
+     ull cpu=ns(CLOCK_PROCESS_CPUTIME_ID),start=ns(CLOCK_MONOTONIC),first=0;
+@@ -131,6 +146,7 @@
+     if (mode<SCAN) {
+         unsigned char extra;
+         CHECK(recv(fd,&extra,1,0)==0);
++        snap(fd,&post);
+         if (mode==SPLICE)
+             CHECK(!close(pipefd[0]) && !close(pipefd[1]) && !close(sink));
+     }
+@@ -146,6 +162,13 @@
+            first?first-start:0,marks[mib*16-1]-start,b.ru_majflt-a.ru_majflt);
+     for(unsigned i=1;i<mib*16;i++) printf("%s%llu",i==1?"":",",marks[i]-marks[i-1]);
+     puts("]}");
++    if (mode<SCAN) {
++        fputs("TCPINFO ",stdout);
++        emit(&pre);
++        putchar(' ');
++        emit(&post);
++        putchar('\n');
++    }
+     CHECK(!fflush(stdout));
+     return 0;
+ }

@@ -1,4 +1,5 @@
 """Offline diagnostic summaries. No endpoints or interpolation across arms."""
+from transport import segments
 from replay import cpu,require,parse,contrasts,NET,RAM
 import json
 from pathlib import Path
@@ -66,7 +67,11 @@ def all_rows(folder):
         if not get('rx').exists(): break
         r=parse(json.loads(get('rx').read_bytes()),mode)
         if get('counters').exists(): r['frame']=frame(json.loads(get('counters').read_bytes()))
-        if get('tx').exists(): r['sender']=peer(json.loads(get('tx').read_bytes()))
+        if get('tx').exists():
+            tx=json.loads(get('tx').read_bytes())
+            r['sender']=peer(tx)
+            rx=json.loads(get('nas-tcp').read_bytes()) if get('nas-tcp').exists() else {}
+            r['tcp']=segments(tx,rx)
         result.append(r)
     return result
 

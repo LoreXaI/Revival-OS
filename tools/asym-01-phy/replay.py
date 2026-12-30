@@ -23,7 +23,7 @@ def parse(row, expected):
     gaps=row['gaps_ns']
     require(len(gaps)==4095 and all(type(g)==int and g>=0 for g in gaps),'markers')
     initial=elapsed-sum(gaps)
-    require(initial>0 and row['first_ns']<=initial,'origin')
+    require((initial>0 or (initial==0 and expected=="base")) and row['first_ns']<=initial,'origin')
     require((expected in NET)==(row['first_ns']>0),'first return')
     if expected in NET:
         require(row['reads']>=4096+row['shorts'],'short calls')

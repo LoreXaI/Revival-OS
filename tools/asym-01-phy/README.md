@@ -60,3 +60,18 @@ guest 23 con gli oggetti privati del test di esaurimento. La funzione
 `reduce_console` è riutilizzabile sull'estratto pubblico degli eventi.
 `python3 -B geometry.py` calcola il numero di coppie di operazioni L2
 per intervallo. La geometria non fornisce né cicli né durata sul 6282.
+
+## Conteggi TCP
+
+Applicare `rx84-tcp.patch` con `patch -p1` nella copia isolata di
+`tools/kirkwood-sim/asym01/rx84` alla revisione 2875512. Il sorgente risultante
+ha SHA256 `9f12023a0444347d343d366db5db28deaf7e467f28d35d2fa006a65e2ae7892d`.
+Le due letture sono esterne al tratto cronometrato. La riga TCPINFO segue il
+JSON. Ogni trattino vale dato assente. I file facoltativi NN-modo.nas-tcp.json
+conservano i due prefissi binari come raw_hex in before e after.
+
+`transport.py` decodifica i soli campi presenti nei due estremi little-endian.
+Il denominatore è la dose di 256 MiB, verificata byte per byte solo in full.
+Accodamento e drenaggio hanno bordi separati. I contatori del namespace
+restano distinti da quelli del socket. Eseguire `python3 -B -m unittest`
+da questa directory anche senza il deposito privato.
