@@ -366,3 +366,87 @@ dell'orologio. Nel tratto ARM esaminato la variante a 16 blocchi conserva
 volume occorre verificare se gli inizi seguono l'orologio assoluto o
 si spostano con l'indice del blocco. La seconda variante introduce
 più lavoro. Nessuna delle due sostituisce il ricevitore del lotto GE1.
+
+## Il tick spiega le pause?
+
+**La fase degli inizi è concentrata. Manca l'evento di riferimento per attribuirla al tick.**
+La H3 di Linux 6.12.119 ha timer periodico a 100 Hz, PREEMPT_NONE e
+nessun timer ad alta risoluzione. Timer0 di Orion fornisce il tempo,
+Timer1 genera gli eventi. L'origine monotona assoluta serve ad allineare
+le sonde, ma non dà la fase del secondo timer.
+
+| GE0 COPY su 256 MiB | 06 | 11 |
+|---|---:|---:|
+| IRQ 30 | 12.941 | 13.216 |
+| Attivazioni NET_RX | 12.649 | 12.772 |
+| Tick CPU in tutte le softirq | 112 | 138 |
+| Tick CPU occupati / totali | 255/255 | 291/292 |
+| CPU processo ricevente, ms/MiB | 8,763 | 8,388 |
+
+Le cornici comprendono le operazioni di misura ai bordi. Le attivazioni
+NET_RX aumentano dello 0,97%, il tempo contabile di tutte le softirq del
+23,2%. Il secondo dato non è attribuibile per intero a NET_RX. In tutte
+le otto dosi TCP, delta zero per scarti e time_squeeze nelle colonne 2 e 3
+di softnet_stat e per NET_TX. Il driver serve anche TX nel poll combinato.
+Il ricevitore controlla la custodia ogni MiB, il mittente anche sui ritorni
+parziali. Il supervisore PC attende fino a un secondo e i contatori NAS
+sono presi ai bordi. Non emerge una sonda periodica NAS da 10 ms nel kit.
+Mancano TIMER, SCHED, i cambi di contesto del ricevitore e il dettaglio
+di ksoftirqd/0. Il risultato di getrusage conserva solo i tempi CPU.
+
+### Cosa può accadere anche con time_squeeze a zero?
+
+- In `kernel/softirq.c` (488–501, 536–541, 598–602) i 2 ms diventano un
+  jiffy. Il tempo fino alla scadenza varia indicativamente fra 0 e 10 ms.
+  Dopo le azioni, se rimane lavoro, contano anche need_resched e il limite
+  di dieci giri. È possibile risvegliare ksoftirqd. La scadenza non
+  interrompe l'azione già in corso.
+- In `net/core/hotdata.c` e `sysctl_net_core.c` i valori iniziali sono 300
+  e 20.000 µs, due jiffy. Il controllo dopo il poll può superare i circa
+  10–20 ms disponibili. In `net/core/dev.c` (6954–7024, 7120–7180) un
+  singolo NAPI può esaurire il proprio peso di 64, finire nella lista di
+  ripetizione e riattivare NET_RX senza esaurire il budget globale.
+  H3 conserva crediti TX e refill di 64 e quanti di 16. Il recupero RX
+  per memoria esaurita a 100 ms, il watchdog a 2 s e i MIB a 30 s
+  hanno altre condizioni di intervento.
+- Il valore iniziale di tcp_backlog_ack_defer è 1. Il percorso di
+  svuotamento può cedere la CPU ogni 16 skb e differire un ACK fino
+  al rilascio del socket. Non impone una pausa fissa di 10 ms.
+  I valori effettivi dei tre sysctl e la moderazione non sono stati
+  letti nel turno. L'inventario ETH-06 riportava RX 250 e TX 0 µs
+  sulle due porte, riferimento storico.
+
+### Quanto rimane visibile in ETH-06 84a?
+
+Su GE0 singola con verifica, 84a raggiunge 71,61 MiB/s fra primo e
+ultimo blocco completo, contro 72,23 e 74,73 nelle due FULL. Conserva
+il massimo da 64 KiB di 16,685 ms, ma solo 256 marcatori da 1 MiB.
+Nei 255 intervalli fra marcatori, 27 superano 16 ms con concentrazione
+circolare degli inizi R10 pari a 0,471 (zero per fasi uniformi in
+media, uno fase identica). Le 28 ritrasmissioni e i 28 DSACK sono totali.
+
+La controprova usa solo finestre da 1 MiB che contengono davvero un
+intervallo da 64 KiB oltre 2 ms. Sui casi 05, 06, 11 e 12 le rispettive
+23, 25, 57 e 33 finestre danno R10 pari a 0,246, 0,193, 0,104 e 0,136.
+Alla granularità originale gli inizi superano 0,97 su tutti e quattro.
+La decimazione può quindi nascondere la fase. Da 84a non si può
+stabilire se il fenomeno fosse già presente.
+
+Riprodurre con `python3 phase.py.txt` nella directory v4 mantenendo
+v2 accanto. [Marcatori e impronta della riduzione](evidence/asym-01-phy/v4/coarse.json),
+[calcolo](evidence/asym-01-phy/v4/phase.py.txt) e
+[impronte](evidence/asym-01-phy/v4/SHA256SUMS.txt). Le origini private
+sono le quattro coppie plateau-84a e i quattro flussi FULL e COPY di v2.
+
+### Come separare esecuzione e attesa?
+
+Prima recuperare i due contatori di cambio contesto già restituiti da
+getrusage e i contatori aggregati ai bordi. S7 (01728f3, maschera 64)
+è una sonda diagnostica storica, assente dalla H3 ordinaria. Per
+riqualificarla servono controlli spento/acceso/spento, intervalli chiusi,
+identità del thread e nessuna perdita. I cambi di processo, risvegli e
+ingressi e uscite del vettore 3 distinguono tempo eseguibile, esecuzione
+e softirq su ksoftirqd. Da soli non identificano l'attesa sul socket.
+Con il limite di 65.535 eventi in 4 MiB e 30 s, le sole coppie di
+ingresso e uscita NET_RX richiederebbero circa 25–33 mila eventi per dose.
+Nessuna variazione di HZ, scheduler, moderazione o budget.

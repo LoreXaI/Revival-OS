@@ -1,0 +1,26 @@
+"""Confronto 84a e RX84, marcatori relativi in ns, frequenza di prova 100 Hz."""
+from pathlib import Path
+import cmath
+import itertools
+import json
+
+root = Path(__file__).resolve().parent
+traces = json.loads((root.parent/'v2/traces.json').read_text())
+data = json.loads((root/'coarse.json').read_text())
+def concentration(ns):
+    return round(abs(sum(cmath.exp(2j*cmath.pi*(t%10000000)/10000000) for t in ns))/len(ns),5)
+
+for row in data['rows']:
+    m = row['marks_1MiB_ns']
+    assert len(m)==256 and m[0]==0 and all(b>a for a,b in zip(m,m[1:]))
+    large = [a for a,b in zip(m,m[1:]) if b-a>16000000]
+    print(row['id'],len(large),concentration(large))
+    if row['id'].startswith('eth06'):
+        continue
+    idx = int(row['id'].split('/')[1][:2])-5
+    gaps = traces[idx]['rx']['gaps']
+    marks = list(itertools.accumulate(gaps,initial=0))
+    assert len(marks)==4096 and m==[t-marks[15] for t in marks[15::16]]
+    pauses = [a for a,g in zip(marks,gaps) if g>2000000]
+    coarse = [marks[j] for j in range(15,4095,16) if max(gaps[j:j+16])>2000000]
+    print('  64 KiB',len(pauses),concentration(pauses),'1 MiB',len(coarse),concentration(coarse))
