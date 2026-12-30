@@ -1,0 +1,39 @@
+diff --git a/buildroot/thermal-autonomy/lcd/a125-monitor.lua b/buildroot/thermal-autonomy/lcd/a125-monitor.lua
+index f73ddf7..7f2b46d 100644
+--- a/buildroot/thermal-autonomy/lcd/a125-monitor.lua
++++ b/buildroot/thermal-autonomy/lcd/a125-monitor.lua
+@@ -80,6 +80,13 @@ local storage_alert_labels = {
+     ["fan-fault"] = "Errore ventola",
+     ["protective-shutdown"] = "Arresto protetto",
+ }
++-- Only v2 carries the current mirror alert and its acknowledgement ID.
++-- Never replay a cleared mirror alert via the v1 history cache.
++local mirror_alerts = {
++    ["raid-bbl"] = {"error", "Copia a rischio"},
++    ["raid-bbl-overlap"] = {"error", "Rischio 2 copie"},
++    ["raid-bbl-unknown"] = {"warning", "Verifica copie"},
++}
+ local alert_probe, alert_stamp, alert_label
+ local event_dir = "/run/revival-storage-events/"
+ 
+@@ -88,14 +95,18 @@ local function active_alert(now)
+     local raw = sample(event_dir .. "active-alert", 100)
+     local stamp, level, code, bay, id = raw:match("^v2 (%d+) ([a-z]+) ([a-z0-9%-]+) ([1-4%-]) ([0-9a-f]+)\n$")
+     if not stamp or #stamp > 12 or (#stamp > 1 and stamp:sub(1, 1) == "0") or #id ~= 32 or
+-        not age(now, tonumber(stamp), level == "error" and now or 330) or not storage_alert_labels[code] then return end
++        not age(now, tonumber(stamp), level == "error" and now or 330) then return end
++    local mirror = mirror_alerts[code]
++    if mirror and (level ~= mirror[1] or bay ~= "-") then return end
++    local label = mirror and mirror[2] or storage_alert_labels[code]
++    if not label then return end
+     if level == "info" then return nil, nil, nil, code end
+     if level ~= "warning" and level ~= "error" then return end
+     local remembered = sample(event_dir .. "alert-acknowledged", 1056)
+     local acknowledged = ("\n" .. remembered):find("\n" .. id .. "\n", 1, true) ~= nil
+     local detail = bay == "-" and (acknowledged and "Gia visto" or "Due tasti: OK")
+         or ("Baia " .. bay .. (acknowledged and " - visto" or " OK: 1+2"))
+-    return storage_alert_labels[code], detail, not acknowledged and id or nil, code
++    return label, detail, not acknowledged and id or nil, code
+ end
+ 
+ local function previous_alert(now)
