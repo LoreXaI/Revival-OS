@@ -77,3 +77,13 @@ confermato nel lotto breve 04. Un rifiuto della funzione ra_lock prima
 della quarta dose ha interrotto la sequenza. Il replay controlla ordine,
 eccesso e contatori del tratto valido senza usarlo nel confronto appaiato.
 L'uguaglianza osservata tra IRQ e letture non è un vincolo del controller.
+
+Con python3 -IB cost.py si verificano le differenze MD512 meno MD128.
+Usare python3 -IB cost.py --print per rigenerare cost.json. La quota
+aggiuntiva usa come denominatore i byte richiesti. Le sezioni successive
+a 16 e 32 MiB sono somme di step_ns delle dosi lunghe a profilo fisso.
+Lo scarto A/A è descrittivo. Non si stima da queste somme il tempo di
+una crescita selettiva in prova. Sorgente TX-RA del simulatore 258e5d8,
+ra.patch SHA-256 2f9c1b1e6fcd4bab784ecd361b8b0319eb4e3be4cea43f23a80d89f11e1cb8ac,
+composizione privata diag-v3/c/tx-ra-final/diag.json SHA-256
+9ed16e98d3b0e1d4865f2867030d156820599d07a50ca4a66c279072e85418a6.

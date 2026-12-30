@@ -252,6 +252,69 @@ il trasferimento e l’integrità. Il passaggio attraverso ext4 e i dischi
 richiede prove dedicate. DIAG v2 rimane installata. La composizione
 ordinaria con LCD a eventi e supervisore nativo attende la sua qualifica.
 
+## Quanto costa davvero anticipare a 512 KiB?
+
+**I 2 KiB sono il margine per distinguere un cambiamento nei settori.**
+Il costo operativo dipende dalla quantità di dati effettivamente
+consumata, dal lavoro risparmiato e dall’effetto sugli altri lettori.
+Nella tabella, ogni differenza è MD512 meno MD128 nello stesso ordine.
+I due valori di ogni riga corrispondono all’ordine crescente e decrescente.
+
+| Differenza | Lettura di 264 MiB | Chiusura a 16 MiB |
+|---|---:|---:|
+| Traffico aggiuntivo | 768 / 756 KiB | 768 / 768 KiB |
+| Rispetto ai byte utili | 0,284 / 0,280% | 4,688 / 4,688% |
+| Letture dei membri | −1.582 / −1.584 | −94 / −94 |
+| Interrupt 7042 | −1.582 / −1.584 | −94 / −94 |
+| CPU del lettore | −260,48 / −282,24 ms | −16,52 / −20,90 ms |
+| Tempo di consegna | −858,34 / −790,68 ms | +437,98 / +20,44 ms |
+
+Nelle letture lunghe la CPU globale occupata scende di 5,11 e 6,82 ms/MiB.
+Solo il secondo scarto supera il margine di 6,76 ms/MiB. Nelle brevi
+entrambi gli scarti restano entro l’incertezza della finestra che
+include i controlli. La CPU del lettore fa parte del costo globale.
+Sommare le due riduzioni conterebbe due volte parte del lavoro.
+
+Il trasferimento breve risparmia richieste anche quando carica pagine
+poi inutilizzate. Il picco isolato da 440 ms spiega gran parte del
+primo scarto di durata. Queste prove non quantificano il tempo meccanico
+del traffico aggiuntivo, il consumo energetico o l’effetto netto sul
+carico di un utente. Per questo **MD512 è il riferimento competitivo**
+del confronto NFS e MD128 resta la base ordinaria.
+
+## Quando avrebbe senso crescere per file?
+
+Un’analisi successiva delle stesse letture lunghe separa il tempo dopo
+i primi 16 MiB. Con MD512 fisso i restanti 248 MiB impiegano 435 e
+731 ms in meno rispetto a MD128, con uno scarto fra controlli di 252 ms.
+Spostando il taglio a 32 MiB i vantaggi residui diventano 259 e 630 ms.
+Sono due viste dello stesso trasferimento. La cache si era già formata
+con il rispettivo anticipo fisso. Non conosciamo il tempo che avrebbe
+richiesto un cambio di finestra a lettura avviata.
+
+Per una qualifica separata proponiamo come primo punto **16 MiB di
+progressione fra marcatori consecutivi attesi sulla stessa apertura**.
+Questo preserva il controllo breve e lascia gran parte del flusso lungo
+da accelerare. Un salto interrompe la sequenza. La distanza si misura
+dal primo marcatore valido, indipendentemente dall’offset assoluto del
+file. Il marcatore attesta un accesso, senza dimostrare il consumo di
+ogni byte intermedio. Con NFSD occorre anche verificare che si ottengano
+concessioni effettive e che l’apertura non sia riutilizzata impropriamente.
+
+La [variante TX-RA verificata da C](https://github.com/LoreXaI/Revival-OS/blob/258e5d8422b94901dc077da18a8e95a4d0bef497/tools/kirkwood-sim/diagv3/ra/README.md)
+con impronta di composizione `9ed16e98` concede soltanto 1.024 KiB
+partendo da MD128. Il [percorso di crescita](https://github.com/LoreXaI/Revival-OS/blob/258e5d8422b94901dc077da18a8e95a4d0bef497/tools/kirkwood-sim/diagv3/ra/ra.patch)
+richiede un file di almeno 32 MiB e richieste interne fino a 32 pagine.
+Per concedere 512 KiB serve una variante distinta con 128 pagine da
+4 KiB per concessione, coda nativa da 32 e controllo di spazio residuo
+per 160 pagine. La composizione verificata resta invariata. Prima
+del banco vanno provati il marcatore successivo, la coda del file,
+l’interruzione, i salti, la seconda apertura e il ritorno a MD128.
+Questa è una proposta per DIAG v3, senza effetti sulla prova NFS in v2.
+
+Vedi il [bilancio per ordine](evidence/raid1-read-phy/local-v1/cost.json)
+e il [calcolo dalle letture originali](evidence/raid1-read-phy/local-v1/cost.py).
+
 ## Come riprodurre i risultati?
 
 Vedi [condizioni, unità e comandi](evidence/raid1-read-phy/local-v1/METHOD.txt),
