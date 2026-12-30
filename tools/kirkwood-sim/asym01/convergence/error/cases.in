@@ -1,0 +1,61 @@
+mount_cl(){
+    /sbin/mount.nfs "127.0.0.1:$dir" "$cl" -o vers=3,tcp,nolock,rw,sec=sys,nosuid,nodev,noexec
+}
+local_case(){ (cd "$dir"; /mnt/probe case "$1"); }
+remote_case(){ (cd "$cl"; /mnt/probe case "$1"); }
+counts(){
+    awk '$1=="bytes:" {print "BYTES",$2,$3,$4,$5,$6,$7} $1=="WRITE:" {print "WRPC",$2,$3,$4,$5}' /proc/self/mountstats
+    if test -r /proc/net/rpc/nfsd; then awk '$1=="io" {print "NFSD",$2,$3}' /proc/net/rpc/nfsd; fi
+}
+fresh(){
+    rm "$dir/out"
+    : > "$dir/out"
+    chown "$u:$g" "$dir/out"
+    chmod 0600 "$dir/out"
+}
+for id in EL SL EF EU EA ER ET EN EL2; do
+    echo 262144 > "$block"
+    start_n
+    echo "CASE $id"
+    fresh
+    local_case fill
+    mount_cl
+    case "$id" in
+        SL) remote_case ok;;
+        EF) remote_case fs;;
+        *) remote_case fail;;
+    esac
+    local_case snapP
+    counts
+    case "$id" in
+        EU) sync;;
+        ER|ET) rm "$dir/filler"; remote_case reset; sync;;
+    esac
+    umount "$cl"
+    local_case snapU
+    case "$id" in
+        ER|ET) :;;
+        *) rm "$dir/filler";;
+    esac
+    if test "$id" = EA; then sync; fi
+    case "$id" in
+        EN) fresh;;
+        ET) :;;
+        *) : > "$dir/out";;
+    esac
+    chown "$u:$g" "$dir/out"; chmod 0600 "$dir/out"
+    test "$(stat -c '%u:%g:%a:%s' "$dir/out")" = "$u:$g:600:0"
+    local_case snapL
+    mount_cl
+    local_case snapM
+    counts
+    remote_case odd
+    local_case snapW
+    counts
+    remote_case gate
+    umount "$cl"
+    local_case snapZ
+    test ! -e "$dir/missing"
+    rpc.nfsd 0
+    echo "DONE $id"
+done

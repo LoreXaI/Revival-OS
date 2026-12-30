@@ -1,0 +1,426 @@
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -42,6 +42,7 @@
+ #include <linux/bitops.h>
+ #include <linux/iomap.h>
+ #include <linux/iversion.h>
++#include <linux/revival_rxpage.h>
+ 
+ #include "ext4_jbd2.h"
+ #include "xattr.h"
+@@ -1022,9 +1023,31 @@
+ 					    EXT4_JTR_NONE);
+ }
+ 
+-int ext4_block_write_begin(handle_t *handle, struct folio *folio,
+-			   loff_t pos, unsigned len,
+-			   get_block_t *get_block)
++#ifdef REVIVAL_RXPAGE
++/* No blocking allocation here. The original source is still intact:
++ * one whole 4K block, no reads, partial zeroing or crypto. Restore a
++ * private kvec before any zero, unlock, truncate or ENOSPC retry.
++ */
++static void ext4_rx_restore(struct rxext_offer *e)
++{
++	struct rxpage_offer *o = &e->offer;
++	struct page *p = e->spare;
++
++	copy_page(page_address(p), page_address(o->held));
++	flush_dcache_page(p);
++	e->vec[e->index].iov_base = page_address(p);
++	o->slots[e->index] = p;
++	e->spare = NULL;
++	put_page(o->held);
++	o->held = NULL;
++	o->error++;
++}
++#endif
++
++static int __ext4_block_write_begin(handle_t *handle, struct folio *folio,
++				    loff_t pos, unsigned len,
++				    get_block_t *get_block,
++				    struct rxext_offer *adopted)
+ {
+ 	unsigned from = pos & (PAGE_SIZE - 1);
+ 	unsigned to = from + len;
+@@ -1112,6 +1135,10 @@
+ 			err = -EIO;
+ 	}
+ 	if (unlikely(err)) {
++#ifdef REVIVAL_RXPAGE
++		if (adopted)
++			ext4_rx_restore(adopted);
++#endif
+ 		if (should_journal_data)
+ 			ext4_journalled_zero_new_buffers(handle, inode, folio,
+ 							 from, to);
+@@ -1133,6 +1160,12 @@
+ 	return err;
+ }
+ 
++int ext4_block_write_begin(handle_t *handle, struct folio *folio,
++			   loff_t pos, unsigned len, get_block_t *get_block)
++{
++	return __ext4_block_write_begin(handle, folio, pos, len, get_block, NULL);
++}
++
+ /*
+  * To preserve ordering, it is essential that the hole instantiation and
+  * the data write be encapsulated in a single transaction.  We cannot
+@@ -2928,6 +2961,10 @@
+ 			       struct folio **foliop, void **fsdata)
+ {
+ 	int ret, retries = 0;
++	struct rxext_offer *adopted = NULL;
++#ifdef REVIVAL_RXPAGE
++	bool tried_inline = false;
++#endif
+ 	struct folio *folio;
+ 	pgoff_t index;
+ 	struct inode *inode = mapping->host;
+@@ -2946,6 +2983,9 @@
+ 	trace_ext4_da_write_begin(inode, pos, len);
+ 
+ 	if (ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) {
++#ifdef REVIVAL_RXPAGE
++		tried_inline = true;
++#endif
+ 		ret = ext4_da_write_inline_data_begin(mapping, inode, pos, len,
+ 						      foliop, fsdata);
+ 		if (ret < 0)
+@@ -2955,13 +2995,24 @@
+ 	}
+ 
+ retry:
+-	folio = __filemap_get_folio(mapping, index, FGP_WRITEBEGIN,
+-			mapping_gfp_mask(mapping));
++	adopted = NULL;
++#ifdef REVIVAL_RXPAGE
++	if (file && file->f_mapping == mapping && !retries && !tried_inline && PAGE_SIZE == 4096 &&
++	    inode->i_sb->s_blocksize == PAGE_SIZE && len == PAGE_SIZE &&
++	    !offset_in_page(pos) && pos == i_size_read(inode) &&
++	    !IS_ENCRYPTED(inode) && !IS_VERITY(inode) && !IS_DAX(inode) &&
++	    !ext4_has_inline_data(inode) && !ext4_should_journal_data(inode) &&
++	    !mapping_mapped(mapping))
++		folio = rxext_get_folio(file, pos, &adopted);
++	else
++#endif
++		folio = __filemap_get_folio(mapping, index, FGP_WRITEBEGIN,
++					    mapping_gfp_mask(mapping));
+ 	if (IS_ERR(folio))
+ 		return PTR_ERR(folio);
+ 
+-	ret = ext4_block_write_begin(NULL, folio, pos, len,
+-				     ext4_da_get_block_prep);
++	ret = __ext4_block_write_begin(NULL, folio, pos, len,
++				       ext4_da_get_block_prep, adopted);
+ 	if (ret < 0) {
+ 		folio_unlock(folio);
+ 		folio_put(folio);
+--- a/fs/nfsd/vfs.c
++++ b/fs/nfsd/vfs.c
+@@ -34,6 +34,7 @@
+ 
+ #include <linux/shmem_fs.h>
+ #include <linux/revival_rxpage.h>
++#include <linux/magic.h>
+ #include <linux/moduleparam.h>
+ #include <linux/sunrpc/svc_xprt.h>
+ #include "xdr3.h"
+@@ -67,36 +68,52 @@
+ {
+ 	unsigned int mode = READ_ONCE(rxpage);
+ 	unsigned int count = iov_iter_count(iter);
+-	struct rxpage_offer o = {
+-		.task = current, .file = file, .iter = iter,
+-		.slots = rq->rq_pages + 1, .count = count >> PAGE_SHIFT,
+-		.mode = mode,
++	struct rxext_offer e = {
++		.offer = {
++			.task = current, .file = file, .iter = iter,
++			.slots = rq->rq_pages + 1, .count = count >> PAGE_SHIFT,
++			.mode = mode,
++		},
++		.vec = rq->rq_vec,
+ 	};
++	struct rxpage_offer *o = &e.offer;
+ 	ssize_t ret;
+ 
+-	if ((!mode || mode > 4) || !shmem_mapping(file->f_mapping) ||
++	if (!mode || mode > 5 ||
++	    (mode == 5 ? file_inode(file)->i_sb->s_magic != EXT4_SUPER_MAGIC :
++			 !shmem_mapping(file->f_mapping)) ||
+ 	    rq->rq_prog != NFS_PROGRAM || rq->rq_vers != NFS3_VERSION ||
+ 	    rq->rq_proc != NFS3PROC_WRITE || rq->rq_prot != IPPROTO_TCP ||
+ 	    rq->rq_cred.cr_flavor != RPC_AUTH_UNIX ||
+ 	    !rq->rq_xprt || strcmp(rq->rq_xprt->xpt_class->xcl_name, "tcp") ||
+ 	    !count || offset_in_page(count) || offset_in_page(*pos) ||
+-	    rq->rq_arg.pages != o.slots || rq->rq_arg.page_base ||
++	    rq->rq_arg.pages != o->slots || rq->rq_arg.page_base ||
+ 	    rq->rq_arg.page_len != count || rq->rq_arg.tail[0].iov_len ||
+ 	    !iov_iter_is_kvec(iter) || iter->kvec != rq->rq_vec ||
+-	    o.count != iter->nr_segs || o.count >= RPCSVC_MAXPAGES ||
+-	    o.slots + o.count != rq->rq_respages)
++	    o->count != iter->nr_segs || o->count >= RPCSVC_MAXPAGES ||
++	    o->slots + o->count != rq->rq_respages)
+ 		return vfs_iter_write(file, iter, pos, flags);
+ 
+-	shmem_rx_register(&o);
++	if (mode == 5) {
++		/* No allocation is allowed on the recovery path. */
++		e.spare = alloc_page(GFP_NOWAIT | __GFP_NOWARN | __GFP_NOMEMALLOC);
++		if (!e.spare) {
++			atomic_inc(&rxpage_noslot);
++			return vfs_iter_write(file, iter, pos, flags);
++		}
++	}
++	shmem_rx_register(o);
+ 	ret = vfs_iter_write(file, iter, pos, flags);
+-	shmem_rx_withdraw(&o);
+-	if (o.held)
+-		put_page(o.held);
+-	atomic_add(o.count, &rxpage_eligible);
+-	atomic_add(o.ok, &rxpage_ok);
+-	atomic_add(o.cache, &rxpage_cache);
+-	atomic_add(o.noslot, &rxpage_noslot);
+-	atomic_add(o.error, &rxpage_error);
++	shmem_rx_withdraw(o);
++	if (e.spare)
++		put_page(e.spare);
++	if (o->held)
++		put_page(o->held);
++	atomic_add(o->count, &rxpage_eligible);
++	atomic_add(o->ok, &rxpage_ok);
++	atomic_add(o->cache, &rxpage_cache);
++	atomic_add(o->noslot, &rxpage_noslot);
++	atomic_add(o->error, &rxpage_error);
+ 	return ret;
+ }
+ #endif
+--- a/include/linux/revival_rxpage.h
++++ b/include/linux/revival_rxpage.h
+@@ -4,6 +4,7 @@
+ #include <linux/shmem_fs.h>
+ 
+ struct rxpage_offer;
++struct rxext_offer;
+ /* Mirror RX-PAGE's built-in definition for modular NFSD. */
+ #if defined(CONFIG_ARM) && defined(CONFIG_NFSD_MODULE) && defined(CONFIG_TMPFS) && \
+     !defined(CONFIG_NUMA) && !defined(CONFIG_MEMCG) && !defined(CONFIG_TRANSPARENT_HUGEPAGE)
+@@ -23,6 +24,19 @@
+ #endif
+ 
+ #ifdef REVIVAL_RXPAGE
++/* Mode 5 embeds the existing synchronous offer as its first member.
++ * State is private to the matching worker for the duration of one RPC.
++ */
++struct rxext_offer {
++	struct rxpage_offer offer;
++	struct page *spare;
++	struct kvec *vec;
++	loff_t pos;
++	unsigned int index;
++	bool armed;
++};
++struct rxext_offer *rxext_take(struct file *, loff_t);
++struct folio *rxext_get_folio(struct file *, loff_t, struct rxext_offer **);
+ void shmem_rx_register(struct rxpage_offer *);
+ void shmem_rx_withdraw(struct rxpage_offer *);
+ int shmem_rx_begin(struct rxpage_offer *, loff_t, struct folio **, void **);
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -38,6 +38,7 @@
+ #include <linux/memcontrol.h>
+ #include <linux/shmem_fs.h>
+ #include <linux/revival_rxpage.h>
++#include <linux/magic.h>
+ #include <linux/rmap.h>
+ #include <linux/delayacct.h>
+ #include <linux/psi.h>
+@@ -1995,6 +1996,72 @@
+ }
+ EXPORT_SYMBOL(__filemap_get_folio);
+ 
++#ifdef REVIVAL_RXPAGE
++/* Exactly FGP_WRITEBEGIN, order zero. A miss does not allocate until
++ * filemap_add_folio has had the opportunity to accept the donor.
++ * The native lookup owns all normal hits, including waits and retries.
++ */
++struct folio *rxext_get_folio(struct file *file, loff_t pos,
++			      struct rxext_offer **adopted)
++{
++	struct address_space *mapping = file->f_mapping;
++	pgoff_t index = pos >> PAGE_SHIFT;
++	gfp_t gfp = mapping_gfp_mask(mapping);
++	struct rxext_offer *e = rxext_take(file, pos);
++	struct rxpage_offer *o;
++	struct iov_iter *i;
++	struct page *p;
++	struct folio *f;
++	unsigned int k;
++	int err;
++
++	if (!e || !e->spare || mapping_mapped(mapping) ||
++	    mapping_max_folio_order(mapping) || mapping_min_folio_order(mapping))
++		goto native;
++	o = &e->offer;
++	i = o->iter;
++	if (o->held || !i->nr_segs || i->nr_segs > o->count ||
++	    i->iov_offset || i->kvec->iov_len != PAGE_SIZE)
++		goto native;
++	k = o->count - i->nr_segs;
++	p = o->slots[k];
++	if (!p || i->kvec != &e->vec[k] || PageCompound(p) || PageHighMem(p) ||
++	    i->kvec->iov_base != page_address(p) || page_count(p) != 1 ||
++	    page_mapped(p) || p->mapping || page_is_pfmemalloc(p) ||
++	    PageLRU(p) || PagePrivate(p) || folio_test_swapbacked(page_folio(p)) ||
++	    PageLocked(p) || PageDirty(p) || PageUptodate(p) ||
++	    PageWriteback(p) || PageHWPoison(p))
++		goto native;
++
++	f = __filemap_get_folio(mapping, index, FGP_WRITEBEGIN & ~FGP_CREAT, gfp);
++	if (!IS_ERR(f)) {
++		o->cache++;
++		return f;
++	}
++	if (PTR_ERR(f) != -ENOENT)
++		return f;
++
++	f = page_folio(p);
++	folio_get(f); /* write_begin reference, original remains in the slot */
++	err = filemap_add_folio(mapping, f, index, gfp | __GFP_WRITE);
++	if (err) {
++		folio_put(f);
++		if (err == -EEXIST)
++			goto native;
++		o->error++;
++		return ERR_PTR(err);
++	}
++	e->index = k;
++	o->held = p;
++	o->slots[k] = NULL;
++	*adopted = e;
++	return f;
++native:
++	return __filemap_get_folio(mapping, index, FGP_WRITEBEGIN, gfp);
++}
++EXPORT_SYMBOL_GPL(rxext_get_folio);
++#endif
++
+ static inline struct folio *find_get_entry(struct xa_state *xas, pgoff_t max,
+ 		xa_mark_t mark)
+ {
+@@ -4040,8 +4107,11 @@
+ 	long status = 0;
+ 	ssize_t written = 0;
+ #ifdef REVIVAL_RXPAGE
+-	struct rxpage_offer *rx = iov_iter_is_kvec(i) && shmem_file(file) ?
+-				 nfsd_rx_offer(file, i) : NULL;
++	struct rxpage_offer *rx = iov_iter_is_kvec(i) &&
++		(shmem_file(file) || file_inode(file)->i_sb->s_magic == EXT4_SUPER_MAGIC) ?
++		nfsd_rx_offer(file, i) : NULL;
++	struct rxext_offer *ext = rx && rx->mode == 5 ?
++		container_of(rx, struct rxext_offer, offer) : NULL;
+ #endif
+ 
+ 	do {
+@@ -4050,6 +4120,9 @@
+ 		size_t bytes;		/* Bytes to write to folio */
+ 		size_t copied;		/* Bytes copied from user */
+ 		void *fsdata = NULL;
++#ifdef REVIVAL_RXPAGE
++		bool transferred = false;
++#endif
+ 
+ 		bytes = iov_iter_count(i);
+ retry:
+@@ -4085,7 +4158,12 @@
+ 				continue;
+ 			}
+ 		}
+-		if (rx && rx->mode >= 3 && !rx->held &&
++		if (ext && ext->spare && !rx->held && bytes == PAGE_SIZE &&
++		    !offset_in_page(pos) && i_size_read(mapping->host) == pos) {
++			ext->pos = pos;
++			ext->armed = true;
++		}
++		if (rx && !ext && rx->mode >= 3 && !rx->held &&
+ 		    !(rx->mode == 4 && rx->cache) &&
+ 		    bytes == PAGE_SIZE && !offset_in_page(pos))
+ 			status = shmem_rx_begin(rx, pos, &folio, &fsdata);
+@@ -4093,6 +4171,10 @@
+ #endif
+ 			status = a_ops->write_begin(file, mapping, pos, bytes,
+ 						    &folio, &fsdata);
++#ifdef REVIVAL_RXPAGE
++		if (ext)
++			ext->armed = false;
++#endif
+ 		if (unlikely(status < 0))
+ 			break;
+ 
+@@ -4108,6 +4190,7 @@
+ 			/* The folio is now locked in the page cache. */
+ 			put_page(rx->held);
+ 			rx->held = NULL;
++			transferred = !!ext;
+ 			rx->ok++;
+ 			iov_iter_advance(i, bytes);
+ 			copied = bytes;
+@@ -4119,6 +4202,21 @@
+ 		status = a_ops->write_end(file, mapping, pos, bytes, copied,
+ 						folio, fsdata);
+ 		if (unlikely(status != copied)) {
++#ifdef REVIVAL_RXPAGE
++			/* Full ext4_da_write_end returns len or a negative error.
++			 * Its page has been unlocked. Never reuse that kvec.
++			 */
++			if (transferred) {
++				if (WARN_ON_ONCE(status > (long)copied) || !status)
++					status = -EIO;
++				/* KVEC revert touches lengths only, never payload. */
++				iov_iter_revert(i, copied - max(status, 0L));
++				if (status > 0)
++					written += status;
++				rx->error++;
++				break;
++			}
++#endif
+ 			iov_iter_revert(i, copied - max(status, 0L));
+ 			if (unlikely(status < 0))
+ 				break;
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -2368,6 +2368,32 @@
+ 	return NULL;
+ }
+ 
++/* Only generic_perform_write may arm a mode 5 offer. Consume it once,
++ * after ext4 has decided to stay on the delayed-allocation path.
++ */
++struct rxext_offer *rxext_take(struct file *file, loff_t pos)
++{
++	struct rxpage_offer *o;
++	struct rxext_offer *e = NULL;
++
++	if (list_empty(&rxpage_writes))
++		return NULL;
++	spin_lock(&rxpage_lock);
++	list_for_each_entry(o, &rxpage_writes, link) {
++		if (o->task == current && o->file == file && o->mode == 5) {
++			struct rxext_offer *t = container_of(o, struct rxext_offer, offer);
++
++			if (t->armed && t->pos == pos) {
++				t->armed = false;
++				e = t;
++				break;
++			}
++		}
++	}
++	spin_unlock(&rxpage_lock);
++	return e;
++}
++
+ static struct page **shmem_rx_slot(struct rxpage_offer *o)
+ {
+ 	struct iov_iter *i = o->iter;

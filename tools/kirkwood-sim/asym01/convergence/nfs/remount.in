@@ -1,0 +1,6 @@
+sync
+umount "$dir"
+e2fsck -fn "$dev"
+mount -t ext4 -o ro,noload "$dev" "$data"
+(cd "$data"; /mnt/probe verify rewrite; sha256sum -c /mnt/payload.sha)
+echo EXT4-REMOUNTED

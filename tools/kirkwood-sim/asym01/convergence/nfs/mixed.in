@@ -1,0 +1,13 @@
+static int seed(const char *arg)
+{
+    check(!strcmp(arg,"mixed"));
+    int fd=open("out",O_WRONLY);
+    check(fd>=0);
+    for(int j=0;j<64;j++)
+        check(pwrite(fd,buf,4096,(off_t)j*262144)==4096);
+    check(ftruncate(fd,WRITELEN)==0 && fsync(fd)==0 && close(fd)==0);
+    struct stat s;
+    check(stat("out",&s)==0 && s.st_size==WRITELEN && s.st_blocks==512);
+    printf("SEED %ld %lld\n",(long)s.st_size,(long long)s.st_blocks);
+    return 0;
+}

@@ -1,0 +1,9 @@
+umount "$data"
+mount -t ext4 -o noatime,nosuid,nodev,noexec,delalloc,data=ordered "$dev" "$dir"
+(cd "$dir"; /mnt/probe storage)
+grep ' /tmp/owner/root ext4 ' /proc/mounts
+chown "0:$g" "$dir"
+chmod 0550 "$dir"
+touch "$dir/out"
+chown "$u:$g" "$dir/out"
+chmod 0600 "$dir/out"

@@ -1,0 +1,53 @@
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -1059,6 +1059,8 @@
+ 	unsigned bbits;
+ 	struct buffer_head *bh, *head, *wait[2];
+ 	int nr_wait = 0;
++	static atomic_t once = ATOMIC_INIT(1);
++	bool forced = false;
+ 	int i;
+ 	bool should_journal_data = ext4_should_journal_data(inode);
+ 
+@@ -1134,6 +1136,12 @@
+ 		if (!buffer_uptodate(wait[i]))
+ 			err = -EIO;
+ 	}
++	/* Guest-only. A new complete block has already been prepared. */
++	if (!err && adopted && buffer_new(head) &&
++	    atomic_cmpxchg(&once, 1, 0) == 1) {
++		forced = true;
++		err = -ENOSPC;
++	}
+ 	if (unlikely(err)) {
+ #ifdef REVIVAL_RXPAGE
+ 		if (adopted)
+@@ -1144,6 +1152,15 @@
+ 							 from, to);
+ 		else
+ 			folio_zero_new_buffers(folio, from, to);
++		if (forced) {
++			void *base = adopted->vec[adopted->index].iov_base;
++
++			pr_err("RXTEST zero=%d restored=%d private=%d\n",
++			       !memchr_inv(folio_address(folio), 0, PAGE_SIZE),
++			       !!memchr_inv(base, 0, PAGE_SIZE),
++			       base == page_address(adopted->offer.slots[adopted->index]) &&
++			       base != folio_address(folio));
++		}
+ 	} else if (fscrypt_inode_uses_fs_layer_crypto(inode)) {
+ 		for (i = 0; i < nr_wait; i++) {
+ 			int err2;
+@@ -3025,8 +3042,11 @@
+ 			ext4_truncate_failed_write(inode);
+ 
+ 		if (ret == -ENOSPC &&
+-		    ext4_should_retry_alloc(inode->i_sb, &retries))
++		    ext4_should_retry_alloc(inode->i_sb, &retries)) {
++			if (adopted)
++				pr_err("RXTEST retry=%d\n", retries);
+ 			goto retry;
++		}
+ 		return ret;
+ 	}
+ 
