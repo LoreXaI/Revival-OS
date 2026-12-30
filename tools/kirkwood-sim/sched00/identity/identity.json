@@ -1,0 +1,107 @@
+{
+  "code": {
+    "LDMIA-U": "fb459837fbe2cf2bdddbf32a457ba9c283f4ec5d",
+    "OPT-01": "85c4a56ea1b64bdcffd78e5ef6b3923533624447",
+    "REF": "c2d0cab569d378afee69eaf8322e2450eb82db93"
+  },
+  "config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "diag_md_mod_sha256": "0605f9ac71631c2376597631318813c49dc1b9d322a9289019eb71449f6e45fc",
+  "dtb_96_diag_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "maintenance_tree": "348dd68e39536ee6b1befacb8b8c9809bef20ed6",
+  "modules_sha256": {
+    "LDMIA": {
+      "md-mod": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "raid1": "f0c88ebc429789028ccc377d7a8c728cb8c64af87a254ed7ece925d5bdd9016e"
+    },
+    "LDMIA-R": {
+      "md-mod": "655547eb08fa5802da790cbd552127f6a473f254d075bbd9d1ce3d84bf6e6fdb",
+      "raid1": "f0c88ebc429789028ccc377d7a8c728cb8c64af87a254ed7ece925d5bdd9016e"
+    },
+    "LDMIA-R-U": {
+      "md-mod": "655547eb08fa5802da790cbd552127f6a473f254d075bbd9d1ce3d84bf6e6fdb",
+      "raid1": "ed2943928439275a0230b677c9e223c97c02a59ea23ac0ca16b8433390924051"
+    },
+    "LDMIA-U": {
+      "md-mod": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "raid1": "ed2943928439275a0230b677c9e223c97c02a59ea23ac0ca16b8433390924051"
+    },
+    "REF": {
+      "md-mod": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "raid1": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073"
+    }
+  },
+  "nor_96_pair_sha256": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "opt01_files_sha256": {
+    "/usr/lib/libtorrent.so.21.0.0": "c7fb0ded80869adacf1cc2e5beb2d555aad811102635afaacec092d23258f8ec",
+    "/usr/lib/revival/samba-s1/tx.so": "03995260fc0fbe1f1ffc8035fd8397b122076142ef8dae6e198d2db9e44f4ec6",
+    "/usr/share/revival/samba-s1/SHA256SUMS": "c858616f6a6cf3022f40604c5be1729b82484768b159eae1b0f380e4da363c67"
+  },
+  "opt01_live_notes_sha256": {
+    "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+    "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+  },
+  "p1_sha256": {
+    "96-initial": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d",
+    "LDMIA": "fa8d7e5148ceb31fcec34e20c157c1d6e6c2cad0d6dd247e17d225fbacf319b8",
+    "LDMIA-R": "69e8c7e7f061c85581cc240376818e4b901191e7fd55ee8e6d272f8d010d30f4",
+    "LDMIA-R-U": "079beea46553f352eeb7762785176b54319a2ffaeef9662fa5b6542c8990e23e",
+    "LDMIA-U": "2e6dee83c928385d2c5b20ad8fc68f05c1939c34c97551b95ae28e7bae9a7719",
+    "OPT-01": "f831bdda496c5810944a636d13891a41aab83ffcf882fc860a6902069ecc951e",
+    "PHY-01-DIAG-offline": "9e3f6bfd7f5dfa35168f81ee76fd5cb8217c99cc7bb89273610dbb14cecdd35c",
+    "REF": "b4a5403abf2528fe82fd61ae058fe2ba23d5756993fce432f3ccea2c14aa54c2"
+  },
+  "ref_window_md_mod_note": null,
+  "schema": "sched00-identity-v1",
+  "sources_sha256": {
+    "01728f3fee48c6d4e506a11a4c54e12a95b4410a": {
+      "wiki/docs/testing/evidence/phy01-diag/raid1-v1/result.json": "e9297e2037f722774b2b631a7945a5593670153097422e35d6eebcbbe7a7eb89",
+      "wiki/docs/testing/evidence/phy01-diag/v1/diag.json": "2fe13b19800af8ee00a8c58ee32520ec727dac1659eaeb833a8e210968250e1a",
+      "wiki/docs/testing/evidence/phy01-diag/v1/review.json": "ca19254698827887d7a5b538e4f9971ef77552d0f955462ab92cab4bbca858a7"
+    },
+    "11f62d77d875f4bd9d5f309120771cd2bef9480f": {
+      "wiki/docs/testing/evidence/raid1-opt-02/v1/modules.json": "3112661cca12219b13db9f27f56234dd217567a2e3b046196a86ab9a5371ddb8",
+      "wiki/docs/testing/evidence/raid1-opt-02/v2/ref-solo-01.json": "b28058bb8c7674e9f5d09926d101e22d121649e52ce29b2a56dd060be7f44989",
+      "wiki/docs/testing/evidence/raid1-opt-02/v3/ldmia-solo-01.json": "8155c7a7ae388546b82b0919337eea37b917cc7b9140306875a0efada39d7a4c",
+      "wiki/docs/testing/evidence/raid1-opt-02/v5/r-solo-02.json": "bc4d7675e6e243c52c8d096ca7149235383a9591c778e2b54b239df0fc54ad6c",
+      "wiki/docs/testing/evidence/raid1-opt-02/v5/ru-solo-03.json": "a6603b08e4f08f02452157623f3e2f0b81d7fd6aaf478e09fceb3d6939289d1b",
+      "wiki/docs/testing/evidence/raid1-opt-02/v6/boots-7.json": "8631149b07f27b4638bcab70471163ea5e4695967aa4c4403b420ee8c1efcf6e",
+      "wiki/docs/testing/evidence/raid1-opt-02/v6/u-solo.json": "ad993117875a2736914767679cf3395fbe2b2767af2f4441cd1555e8df542689"
+    },
+    "4734d020ddaf403c74d56a5a42178eb82eaf291a": {
+      "wiki/docs/testing/evidence/opt-01/v1/guest.json": "efee822b615b248153551aefc130c1ae79289db93f80b90887169b126ca65a04",
+      "wiki/docs/testing/evidence/opt-01/v1/install.json": "d879461840b30ce5c0e89c9109356e574a3634fd4fe8c913fa110f064c2f388f",
+      "wiki/docs/testing/evidence/opt-01/v1/libraries.json": "cfc4bc794e5573ce417540cf8e737cafb529eb89070e7300201753eb4d4921d8",
+      "wiki/docs/testing/evidence/opt-01/v1/manifest.json": "be344b62ad0c99f1b863677b80e5be3572e8c26407854c3dc02d082b964ef1d6",
+      "wiki/docs/testing/evidence/opt-01/v1/mc14.json": "07a4436b850446744748a0e2f4f701a54ece6c4dd3c74976b1530056d9f86594",
+      "wiki/docs/testing/evidence/opt-01/v1/root.json": "016f52f5617a94948206262801224b4490f26f3932a1391510c029fd8241802d",
+      "wiki/docs/testing/evidence/opt-01/v1/smb.json": "00d6f2395e8416f03aff78a3b13a4a77f684efd6ef4254e7ba2b25cb8fce568f",
+      "wiki/docs/testing/evidence/p4/consolidamento-96-v1/composition.json": "8753aeb4cb1dd0a606d899ade4aa7a28f24e6b627808a97a394b85085f6eab60",
+      "wiki/docs/testing/evidence/p4/installazione-96-v1/avvio.json": "91f6eee434b35bf294e24824a62dcaf41993127ba9cfd2325ecdc52481e2c2fc",
+      "wiki/docs/testing/evidence/raid1-191/v1/candidate-release.json": "46bdbf1007f82f069f0dd5af9886e47f7b0d3eff675599dcdf089bc107e7940b",
+      "wiki/docs/testing/evidence/raid1-191/v1/install.json": "ce4c052f94235b0b39f1ad85d4dc88d4da2d8a61f10b2e6d308068eca21b67c6",
+      "wiki/docs/testing/evidence/raid1-191/v1/modules.json": "ec47b5b9e887a18fd83c60cecf42e53324d4d8f382069812869d70432f3c56f9"
+    },
+    "85c4a56ea1b64bdcffd78e5ef6b3923533624447": {
+      "apps/rtorrent/cesa/build.sh": "293fb8dc4763ef2e62ec553985051c4d7285c65ce27987af2c25268941401473",
+      "apps/rtorrent/cesa/chunk-preload.patch": "9c6c2ece7dd54965dfea1966cf5a312147ad19bc745b9b3de8465ed0d63e2506",
+      "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
+      "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28",
+      "buildroot/board/ts419/patches/linux/0010-raid1-check-ldmia.patch": "8013b70a65a06f8870f90886b1ef957a19a0cde21c16399ed2826c48d96c6470",
+      "buildroot/board/ts419/patches/linux/0011-raid1-check-reuse.patch": "fa274e1a51f34512869e5c08c6dd26675b20f605730497063aa623970343ea6e",
+      "buildroot/full-system/samba-s1/format.h": "41b415382bd3e7cf6fde460f46c61e37c0be540cd120e478bce9add2d5efaf93",
+      "kernel/patches/6.12/series": "463e439d8fe666b30d664c6bc35c0cce641f1bf8001045466194175332123c5d"
+    },
+    "c2d0cab569d378afee69eaf8322e2450eb82db93": {
+      "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
+      "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28",
+      "kernel/patches/6.12/series": "3e3dcfb6b6b03493262bad90c8be5c99521d0f090da9b0f212345c8b5ac01197"
+    },
+    "e6eb48382773b84af0e2c61d062f452ffea8f821": {
+      "tools/kirkwood-sim/raid1_opt02/opt02.py": "525424ee2bc97af4b698ae5b9e2711495e1df5f776980bc20e5a532b2118135a",
+      "wiki/docs/testing/evidence/mem04c-pcie/opt02-v2/data.json": "40d8a85aab94c5d6f6425028b7b14ea755f45c82df85674000b82f9dc058364d"
+    },
+    "fb459837fbe2cf2bdddbf32a457ba9c283f4ec5d": {
+      "kernel/patches/6.12/series": "463e439d8fe666b30d664c6bc35c0cce641f1bf8001045466194175332123c5d"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+--- measure.c
++++ measure.c
+@@ -41,11 +41,11 @@
+ 
+ int main(int argc,char **argv){
+     struct utsname u;
+-    OK(argc==2 && !uname(&u) && !strcmp(u.release,"6.12.119-opt01"));
++    OK(argc==3 && !uname(&u) && !strcmp(u.release,"6.12.119-opt01"));
+     OK(!strcmp(get(DIR "level"),"raid1\n") && idle());
+-    int mixed=!strcmp(argv[1],"mixed");
+-    int repair=!strcmp(argv[1],"repair");
+-    OK(mixed || repair || !strcmp(argv[1],"check"));
++    int cap=atoi(argv[1]), delay=atoi(argv[2]), mixed=delay>=0;
++    OK(atoi(get(DIR "sync_speed_max"))==(cap?cap:200000));
++    number before=0,after=0,ready=0,done=0;
+     int input=-1;
+     if(mixed){
+         input=open("/tmp/data/payload",O_RDONLY|O_DIRECT);
+@@ -54,14 +54,23 @@
+     int fd=open(DIR "sync_action",O_WRONLY);
+     OK(fd>=0);
+     number chunks[64]={0};
+-    printf("BEGIN %s %s",argv[1],get("/sys/block/md0/size"));
++    printf("BEGIN %d %d %s",cap,delay,get("/sys/block/md0/size"));
+     snap();
+     number start=now(),last=start,max=0;
+-    OK(write(fd,repair?"repair":"check",repair?6:5)==(repair?6:5));
++    if(cap) OK(write(fd,"check",5)==5);
+     OK(!close(fd));
+-    OK(!idle());
++    OK(idle()==!cap);
+     unsigned overlap=0;
+     if(mixed){
++        usleep(delay*1000);
++        OK(idle()==!cap);
++        before=now();
++        for(int i=0;i<2;i++){
++            number n;
++            OK(sscanf(get(i?"/sys/block/sdc/stat":"/sys/block/sdb/stat"),"%*u %*u %llu",&n)==1);
++            ready+=n;
++        }
++        last=now();
+         for(unsigned i=0;i<64;i++){
+             OK(read(input,buf,sizeof(buf))==(ssize_t)sizeof(buf));
+             for(unsigned j=0;j<sizeof(buf);j++)
+@@ -70,9 +79,15 @@
+             chunks[i]=t-last;
+             if(chunks[i]>max)max=chunks[i];
+             last=t;
+-            if(!idle())overlap++;
++            if(cap && !idle())overlap++;
++        }
++        after=now();
++        for(int i=0;i<2;i++){
++            number n;
++            OK(sscanf(get(i?"/sys/block/sdc/stat":"/sys/block/sdb/stat"),"%*u %*u %llu",&n)==1);
++            done+=n;
+         }
+-        OK(!close(input) && overlap);
++        OK(!close(input) && (!cap || overlap));
+     }
+     unsigned polls=0;
+     while(!idle()){
+@@ -83,11 +98,12 @@
+     snap();
+     printf("RESULT %llu %llu %llu %u %u\n",stop-start,last-start,max,overlap,polls);
+     if(mixed){
++        printf("RANGE %llu %llu %llu %llu\n",before-start,after-start,ready,done);
+         printf("READER");
+         for(unsigned i=0;i<64;i++)printf(" %llu",chunks[i]);
+         puts("");
+     }
+-    OK(!strcmp(get(DIR "last_sync_action"),repair?"repair\n":"check\n"));
++    if(cap) OK(!strcmp(get(DIR "last_sync_action"),"check\n"));
+     OK(!strcmp(get(DIR "mismatch_cnt"),"0\n"));
+     return 0;
+ }
