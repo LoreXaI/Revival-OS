@@ -1,0 +1,1277 @@
+{
+  "constant_cost": {
+    "16": {
+      "cpu_pct": 20.563234152224553,
+      "interval_extremes_pct": [
+        18.013193256779868,
+        24.33087818696884
+      ],
+      "residual_points_at_control": [
+        37.302933643235704,
+        35.01420852974657
+      ],
+      "sustained_worker_only_ceiling": [
+        23.44820196711444,
+        23.734155649640226
+      ]
+    },
+    "24": {
+      "cpu_pct": 30.84485122833683,
+      "interval_extremes_pct": [
+        27.019789885169804,
+        36.496317280453255
+      ],
+      "residual_points_at_control": [
+        27.021316567123428,
+        24.732591453634292
+      ],
+      "sustained_worker_only_ceiling": [
+        20.413266806093347,
+        20.662209084216435
+      ]
+    },
+    "32": {
+      "cpu_pct": 41.126468304449105,
+      "interval_extremes_pct": [
+        36.026386513559736,
+        48.66175637393768
+      ],
+      "residual_points_at_control": [
+        16.73969949101115,
+        14.450974377522016
+      ],
+      "sustained_worker_only_ceiling": [
+        17.378331645072254,
+        17.59026251879265
+      ]
+    },
+    "40": {
+      "cpu_pct": 51.40808538056139,
+      "interval_extremes_pct": [
+        45.03298314194967,
+        60.8271954674221
+      ],
+      "residual_points_at_control": [
+        6.458082414898866,
+        4.16935730140973
+      ],
+      "sustained_worker_only_ceiling": [
+        14.343396484051157,
+        14.518315953368853
+      ]
+    },
+    "48": {
+      "cpu_pct": 61.68970245667366,
+      "interval_extremes_pct": [
+        54.03957977033961,
+        72.99263456090651
+      ],
+      "residual_points_at_control": [
+        -3.8235346612134093,
+        -6.112259774702546
+      ],
+      "sustained_worker_only_ceiling": [
+        11.308461323030064,
+        11.446369387945065
+      ]
+    },
+    "64": {
+      "cpu_pct": 82.25293660889821,
+      "interval_extremes_pct": [
+        72.05277302711947,
+        97.32351274787536
+      ],
+      "residual_points_at_control": [
+        -24.38676881343796,
+        -26.675493926927096
+      ],
+      "sustained_worker_only_ceiling": [
+        5.238591000987878,
+        5.302476257097486
+      ]
+    },
+    "8": {
+      "cpu_pct": 10.281617076112276,
+      "interval_extremes_pct": [
+        9.006596628389934,
+        12.16543909348442
+      ],
+      "residual_points_at_control": [
+        47.58455071934797,
+        45.29582560585884
+      ],
+      "sustained_worker_only_ceiling": [
+        26.483137128135535,
+        26.806102215064016
+      ]
+    }
+  },
+  "guest": [
+    [
+      {
+        "all_busy_ms_per_raid_MiB": 3.126526624328285,
+        "arrival_ms": -1,
+        "busy_pct": 92.23305448206528,
+        "cap_KiB_s": 200000,
+        "joint_ms": 430.045,
+        "member_reads": 868,
+        "merged": 3226,
+        "polls": 21,
+        "raid_MiB_s": 297.49793626248413,
+        "ticks": 40
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.5793844650708353,
+        "arrival_ms": -1,
+        "busy_pct": 2.1799622232364553,
+        "cap_KiB_s": 8192,
+        "joint_ms": 15135.991,
+        "member_reads": 764,
+        "merged": 3330,
+        "polls": 758,
+        "raid_MiB_s": 8.45253541707312,
+        "ticks": 33
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.7357107962872496,
+        "arrival_ms": -1,
+        "busy_pct": 4.63024209551528,
+        "cap_KiB_s": 16384,
+        "joint_ms": 7556.92,
+        "member_reads": 836,
+        "merged": 3258,
+        "polls": 378,
+        "raid_MiB_s": 16.92984708055663,
+        "ticks": 35
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.8138739618954567,
+        "arrival_ms": -1,
+        "busy_pct": 6.513687881808409,
+        "cap_KiB_s": 24576,
+        "joint_ms": 5524.096,
+        "member_reads": 894,
+        "merged": 3200,
+        "polls": 276,
+        "raid_MiB_s": 23.159898017702805,
+        "ticks": 36
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.8138739618954567,
+        "arrival_ms": -1,
+        "busy_pct": 10.31811611835911,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3487.306,
+        "member_reads": 904,
+        "merged": 3190,
+        "polls": 175,
+        "raid_MiB_s": 36.68662858951867,
+        "ticks": 36
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.892037127503664,
+        "arrival_ms": -1,
+        "busy_pct": 10.487525372016618,
+        "cap_KiB_s": 40960,
+        "joint_ms": 3526.171,
+        "member_reads": 964,
+        "merged": 3130,
+        "polls": 176,
+        "raid_MiB_s": 36.2822733214016,
+        "ticks": 37
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.8138739618954567,
+        "arrival_ms": -1,
+        "busy_pct": 14.513197132353504,
+        "cap_KiB_s": 49152,
+        "joint_ms": 2478.41,
+        "member_reads": 886,
+        "merged": 3208,
+        "polls": 124,
+        "raid_MiB_s": 51.62079720465944,
+        "ticks": 36
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.970200293111871,
+        "arrival_ms": -1,
+        "busy_pct": 25.890655585466074,
+        "cap_KiB_s": 65536,
+        "joint_ms": 1465.889,
+        "member_reads": 1008,
+        "merged": 3086,
+        "polls": 73,
+        "raid_MiB_s": 87.27638995858486,
+        "ticks": 38
+      },
+      {
+        "all_busy_ms_per_raid_MiB": null,
+        "arrival_ms": 0,
+        "busy_pct": 63.578179968634764,
+        "cap_KiB_s": 0,
+        "joint_ms": 92.479,
+        "member_reads": 64,
+        "merged": 0,
+        "polls": 0,
+        "raid_MiB_s": 0.0,
+        "reader": {
+          "MiB_s": 96.79136621013406,
+          "active": 0,
+          "begin_ms": 6.54,
+          "end_ms": 91.415,
+          "mirror_equivalent_MiB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p50_p95_p99_max_ms": [
+            1.238,
+            1.355,
+            3.887,
+            3.887
+          ]
+        },
+        "ticks": 6
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.9081582804103565,
+        "arrival_ms": 80,
+        "busy_pct": 94.01641902741895,
+        "cap_KiB_s": 200000,
+        "joint_ms": 529.775,
+        "member_reads": 952,
+        "merged": 3206,
+        "polls": 11,
+        "raid_MiB_s": 241.4940304846397,
+        "reader": {
+          "MiB_s": 35.32383122273442,
+          "active": 64,
+          "begin_ms": 91.75,
+          "end_ms": 319.103,
+          "mirror_equivalent_MiB": [
+            28.0,
+            43.125,
+            56.8125
+          ],
+          "p50_p95_p99_max_ms": [
+            3.274,
+            7.328,
+            7.986,
+            7.986
+          ]
+        },
+        "ticks": 50
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.7518319491939423,
+        "arrival_ms": 80,
+        "busy_pct": 13.805182983386326,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3475.121,
+        "member_reads": 938,
+        "merged": 3220,
+        "polls": 164,
+        "raid_MiB_s": 36.8152648497707,
+        "reader": {
+          "MiB_s": 81.359517538061,
+          "active": 64,
+          "begin_ms": 95.55,
+          "end_ms": 194.712,
+          "mirror_equivalent_MiB": [
+            31.9375,
+            0.1875,
+            95.8125
+          ],
+          "p50_p95_p99_max_ms": [
+            1.442,
+            1.964,
+            3.061,
+            3.061
+          ]
+        },
+        "ticks": 48
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.595505617977528,
+        "arrival_ms": 650,
+        "busy_pct": 13.153251969985423,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3495.455,
+        "member_reads": 980,
+        "merged": 3178,
+        "polls": 137,
+        "raid_MiB_s": 36.601100572028535,
+        "reader": {
+          "MiB_s": 89.38946992044337,
+          "active": 64,
+          "begin_ms": 665.514,
+          "end_ms": 755.757,
+          "mirror_equivalent_MiB": [
+            32.125,
+            0.0,
+            95.8125
+          ],
+          "p50_p95_p99_max_ms": [
+            1.335,
+            1.678,
+            2.318,
+            2.318
+          ]
+        },
+        "ticks": 46
+      }
+    ],
+    [
+      {
+        "all_busy_ms_per_raid_MiB": 3.517342452369321,
+        "arrival_ms": 650,
+        "busy_pct": 12.93194863774853,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3476.302,
+        "member_reads": 988,
+        "merged": 3170,
+        "polls": 136,
+        "raid_MiB_s": 36.80275764303562,
+        "reader": {
+          "MiB_s": 90.57971014492753,
+          "active": 64,
+          "begin_ms": 666.302,
+          "end_ms": 756.425,
+          "mirror_equivalent_MiB": [
+            32.125,
+            0.0,
+            95.8125
+          ],
+          "p50_p95_p99_max_ms": [
+            1.318,
+            1.59,
+            3.487,
+            3.487
+          ]
+        },
+        "ticks": 45
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.517342452369321,
+        "arrival_ms": 80,
+        "busy_pct": 12.836926531702074,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3503.749,
+        "member_reads": 974,
+        "merged": 3184,
+        "polls": 166,
+        "raid_MiB_s": 36.514459226388645,
+        "reader": {
+          "MiB_s": 85.66869772870865,
+          "active": 64,
+          "begin_ms": 94.026,
+          "end_ms": 188.16,
+          "mirror_equivalent_MiB": [
+            32.125,
+            0.0,
+            95.8125
+          ],
+          "p50_p95_p99_max_ms": [
+            1.43,
+            1.604,
+            2.208,
+            2.208
+          ]
+        },
+        "ticks": 45
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.7518319491939423,
+        "arrival_ms": 80,
+        "busy_pct": 94.76876421531463,
+        "cap_KiB_s": 200000,
+        "joint_ms": 504.663,
+        "member_reads": 960,
+        "merged": 3198,
+        "polls": 10,
+        "raid_MiB_s": 253.51075866469307,
+        "reader": {
+          "MiB_s": 37.87089810834864,
+          "active": 64,
+          "begin_ms": 94.555,
+          "end_ms": 306.554,
+          "mirror_equivalent_MiB": [
+            31.25,
+            38.25,
+            58.4375
+          ],
+          "p50_p95_p99_max_ms": [
+            3.038,
+            7.115,
+            7.549,
+            7.549
+          ]
+        },
+        "ticks": 48
+      },
+      {
+        "all_busy_ms_per_raid_MiB": null,
+        "arrival_ms": 0,
+        "busy_pct": 90.75233687267448,
+        "cap_KiB_s": 0,
+        "joint_ms": 85.933,
+        "member_reads": 64,
+        "merged": 0,
+        "polls": 0,
+        "raid_MiB_s": 0.0,
+        "reader": {
+          "MiB_s": 99.29130828710082,
+          "active": 0,
+          "begin_ms": 4.17,
+          "end_ms": 85.333,
+          "mirror_equivalent_MiB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p50_p95_p99_max_ms": [
+            1.215,
+            1.478,
+            1.647,
+            1.647
+          ]
+        },
+        "ticks": 8
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.892037127503664,
+        "arrival_ms": -1,
+        "busy_pct": 25.561118361103993,
+        "cap_KiB_s": 65536,
+        "joint_ms": 1445.831,
+        "member_reads": 946,
+        "merged": 3148,
+        "polls": 72,
+        "raid_MiB_s": 88.48717450379748,
+        "ticks": 37
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.5793844650708353,
+        "arrival_ms": -1,
+        "busy_pct": 13.422502133364354,
+        "cap_KiB_s": 49152,
+        "joint_ms": 2456.346,
+        "member_reads": 930,
+        "merged": 3164,
+        "polls": 123,
+        "raid_MiB_s": 52.084478326750386,
+        "ticks": 33
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.970200293111871,
+        "arrival_ms": -1,
+        "busy_pct": 10.894729674519951,
+        "cap_KiB_s": 40960,
+        "joint_ms": 3486.143,
+        "member_reads": 926,
+        "merged": 3168,
+        "polls": 174,
+        "raid_MiB_s": 36.69886748765039,
+        "ticks": 38
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.970200293111871,
+        "arrival_ms": -1,
+        "busy_pct": 10.919063305280918,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3478.399,
+        "member_reads": 890,
+        "merged": 3204,
+        "polls": 174,
+        "raid_MiB_s": 36.780570601589986,
+        "ticks": 38
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.7357107962872496,
+        "arrival_ms": -1,
+        "busy_pct": 6.3421353716110795,
+        "cap_KiB_s": 24576,
+        "joint_ms": 5516.815,
+        "member_reads": 892,
+        "merged": 3202,
+        "polls": 276,
+        "raid_MiB_s": 23.19046406305087,
+        "ticks": 35
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.5793844650708353,
+        "arrival_ms": -1,
+        "busy_pct": 4.654778362728258,
+        "cap_KiB_s": 16384,
+        "joint_ms": 7087.741,
+        "member_reads": 834,
+        "merged": 3260,
+        "polls": 355,
+        "raid_MiB_s": 18.050532602700915,
+        "ticks": 33
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 2.892037127503664,
+        "arrival_ms": -1,
+        "busy_pct": 2.4359964963786607,
+        "cap_KiB_s": 8192,
+        "joint_ms": 15187.046,
+        "member_reads": 758,
+        "merged": 3336,
+        "polls": 760,
+        "raid_MiB_s": 8.424120135015064,
+        "ticks": 37
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.126526624328285,
+        "arrival_ms": -1,
+        "busy_pct": 90.94360814218123,
+        "cap_KiB_s": 200000,
+        "joint_ms": 438.117,
+        "member_reads": 1064,
+        "merged": 3030,
+        "polls": 22,
+        "raid_MiB_s": 292.01674438563214,
+        "ticks": 40
+      }
+    ],
+    [
+      {
+        "all_busy_ms_per_raid_MiB": 3.673668783585735,
+        "arrival_ms": 20,
+        "busy_pct": 13.278797969304504,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3535.984,
+        "member_reads": 980,
+        "merged": 3178,
+        "polls": 167,
+        "raid_MiB_s": 36.181583400829865,
+        "reader": {
+          "MiB_s": 48.47397856238298,
+          "active": 64,
+          "begin_ms": 36.43,
+          "end_ms": 203.435,
+          "mirror_equivalent_MiB": [
+            10.1875,
+            21.9375,
+            95.8125
+          ],
+          "p50_p95_p99_max_ms": [
+            1.838,
+            5.168,
+            11.287,
+            11.287
+          ]
+        },
+        "ticks": 47
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.3610161211529066,
+        "arrival_ms": 650,
+        "busy_pct": 12.226336210597788,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3514.592,
+        "member_reads": 982,
+        "merged": 3176,
+        "polls": 138,
+        "raid_MiB_s": 36.40180709453615,
+        "reader": {
+          "MiB_s": 89.66297927664391,
+          "active": 64,
+          "begin_ms": 664.581,
+          "end_ms": 754.523,
+          "mirror_equivalent_MiB": [
+            32.125,
+            0.0,
+            95.8125
+          ],
+          "p50_p95_p99_max_ms": [
+            1.343,
+            1.738,
+            2.142,
+            2.142
+          ]
+        },
+        "ticks": 43
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.4391792867611137,
+        "arrival_ms": 1020,
+        "busy_pct": 12.584300513096252,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3494.443,
+        "member_reads": 1014,
+        "merged": 3144,
+        "polls": 118,
+        "raid_MiB_s": 36.61170034823862,
+        "reader": {
+          "MiB_s": 79.17969832534938,
+          "active": 64,
+          "begin_ms": 1034.465,
+          "end_ms": 1136.222,
+          "mirror_equivalent_MiB": [
+            32.125,
+            4.375,
+            91.4375
+          ],
+          "p50_p95_p99_max_ms": [
+            1.339,
+            2.733,
+            5.155,
+            5.155
+          ]
+        },
+        "ticks": 44
+      }
+    ],
+    [
+      {
+        "all_busy_ms_per_raid_MiB": 3.595505617977528,
+        "arrival_ms": 1020,
+        "busy_pct": 13.102225270546711,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3507.009,
+        "member_reads": 982,
+        "merged": 3176,
+        "polls": 119,
+        "raid_MiB_s": 36.48051658835207,
+        "reader": {
+          "MiB_s": 89.87552240147396,
+          "active": 64,
+          "begin_ms": 1037.187,
+          "end_ms": 1128.134,
+          "mirror_equivalent_MiB": [
+            32.125,
+            0.25,
+            95.5625
+          ],
+          "p50_p95_p99_max_ms": [
+            1.326,
+            1.587,
+            3.784,
+            3.784
+          ]
+        },
+        "ticks": 46
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.4391792867611137,
+        "arrival_ms": 650,
+        "busy_pct": 12.656534727086278,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3474.748,
+        "member_reads": 994,
+        "merged": 3164,
+        "polls": 136,
+        "raid_MiB_s": 36.81921681802537,
+        "reader": {
+          "MiB_s": 90.40671721908937,
+          "active": 64,
+          "begin_ms": 664.766,
+          "end_ms": 753.977,
+          "mirror_equivalent_MiB": [
+            32.125,
+            0.0,
+            95.8125
+          ],
+          "p50_p95_p99_max_ms": [
+            1.332,
+            1.654,
+            1.75,
+            1.75
+          ]
+        },
+        "ticks": 44
+      },
+      {
+        "all_busy_ms_per_raid_MiB": 3.595505617977528,
+        "arrival_ms": 20,
+        "busy_pct": 13.042308397857319,
+        "cap_KiB_s": 32768,
+        "joint_ms": 3525.164,
+        "member_reads": 900,
+        "merged": 3258,
+        "polls": 167,
+        "raid_MiB_s": 36.292637732599104,
+        "reader": {
+          "MiB_s": 51.414873037397896,
+          "active": 64,
+          "begin_ms": 34.993,
+          "end_ms": 191.326,
+          "mirror_equivalent_MiB": [
+            11.9375,
+            20.1875,
+            95.8125
+          ],
+          "p50_p95_p99_max_ms": [
+            1.618,
+            5.655,
+            7.59,
+            7.59
+          ]
+        },
+        "ticks": 46
+      }
+    ]
+  ],
+  "physical": {
+    "ctr": [
+      {
+        "max_ms": 768.065968,
+        "rate": 12.437095048327999,
+        "retrans": 452,
+        "worker_ms_MiB": 33.87755102040816
+      },
+      {
+        "max_ms": 653.272061,
+        "rate": 13.272593345020825,
+        "retrans": 0,
+        "worker_ms_MiB": 33.46938775510204
+      }
+    ],
+    "u02": {
+      "busy_pct": 98.42105263157895,
+      "cpu_ms_MiB": 12.852021345140345,
+      "logical_MiB": 3783.0625,
+      "mean_KiB": 217.03677130044844,
+      "physical_MiB_s": 153.08451417004048,
+      "queue": [
+        4.2736032388663965,
+        4.29336032388664
+      ],
+      "rate_MiB_s": 76.58021255060729,
+      "reads_MiB": 9.431512167721257,
+      "reads_plus_merges_MiB": 31.986783194832228,
+      "storage_irq_MiB": 9.326570734689158
+    },
+    "worker_only_md_ceiling": [
+      45.02495462890032,
+      43.244125721115665
+    ]
+  },
+  "retrospective": {
+    "cases": [
+      {
+        "cap": 8192,
+        "constant_cost_error_ticks": 7,
+        "model_error_pct": -0.8873363242184684,
+        "observed": 8.45253541707312,
+        "predicted": 8.377533
+      },
+      {
+        "cap": 16384,
+        "constant_cost_error_ticks": 5,
+        "model_error_pct": 6.229677766284292,
+        "observed": 16.92984708055663,
+        "predicted": 17.984522
+      },
+      {
+        "cap": 24576,
+        "constant_cost_error_ticks": 4,
+        "model_error_pct": 8.92430087868843,
+        "observed": 23.159898017702805,
+        "predicted": 25.226757
+      },
+      {
+        "cap": 32768,
+        "constant_cost_error_ticks": 4,
+        "model_error_pct": -1.7180771680359586,
+        "observed": 36.68662858951867,
+        "predicted": 36.056324
+      },
+      {
+        "cap": 40960,
+        "constant_cost_error_ticks": 3,
+        "model_error_pct": 15.177887641759447,
+        "observed": 36.2822733214016,
+        "predicted": 41.789156
+      },
+      {
+        "cap": 49152,
+        "constant_cost_error_ticks": 4,
+        "model_error_pct": -2.741391612084021,
+        "observed": 51.62079720465944,
+        "predicted": 50.205669
+      },
+      {
+        "cap": 65536,
+        "constant_cost_error_ticks": 2,
+        "model_error_pct": -4.020383932298188,
+        "observed": 87.27638995858486,
+        "predicted": 83.767544
+      },
+      {
+        "cap": 65536,
+        "constant_cost_error_ticks": 3,
+        "model_error_pct": -5.333688786271429,
+        "observed": 88.48717450379748,
+        "predicted": 83.767544
+      },
+      {
+        "cap": 49152,
+        "constant_cost_error_ticks": 7,
+        "model_error_pct": -3.607234606371079,
+        "observed": 52.084478326750386,
+        "predicted": 50.205669
+      },
+      {
+        "cap": 40960,
+        "constant_cost_error_ticks": 2,
+        "model_error_pct": 13.870423968975487,
+        "observed": 36.69886748765039,
+        "predicted": 41.789156
+      },
+      {
+        "cap": 32768,
+        "constant_cost_error_ticks": 2,
+        "model_error_pct": -1.9691010491247773,
+        "observed": 36.780570601589986,
+        "predicted": 36.056324
+      },
+      {
+        "cap": 24576,
+        "constant_cost_error_ticks": 5,
+        "model_error_pct": 8.780733888777714,
+        "observed": 23.19046406305087,
+        "predicted": 25.226757
+      },
+      {
+        "cap": 16384,
+        "constant_cost_error_ticks": 7,
+        "model_error_pct": -0.3656989195489957,
+        "observed": 18.050532602700915,
+        "predicted": 17.984522
+      },
+      {
+        "cap": 8192,
+        "constant_cost_error_ticks": 3,
+        "model_error_pct": -0.5530207816175858,
+        "observed": 8.424120135015064,
+        "predicted": 8.377533
+      }
+    ],
+    "prior_guest_MiB_s": 248.4609375
+  },
+  "sim08": {
+    "31": {
+      "16": {
+        "carry": {
+          "median100_MiB": 1.5,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 2.75,
+          "rate_MiB_s": 16.01274807893159,
+          "suspensions": 358,
+          "waits_per_s": 11.19778061239411
+        },
+        "native": {
+          "median100_MiB": 0.0,
+          "no_progress_fraction": 0.6939980321416858,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 16.209689188441676,
+          "suspensions": 50,
+          "waits_per_s": 1.5831707179530388
+        },
+        "smooth": {
+          "median100_MiB": 1.5,
+          "no_progress_fraction": 0.37524240465416936,
+          "peak100_MiB": 4.0,
+          "rate_MiB_s": 15.981937581353545,
+          "suspensions": 266,
+          "waits_per_s": 8.30412969676971
+        }
+      },
+      "24": {
+        "carry": {
+          "median100_MiB": 2.25,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 3.0625,
+          "rate_MiB_s": 24.041743252332978,
+          "suspensions": 235,
+          "waits_per_s": 11.036131684626053
+        },
+        "native": {
+          "median100_MiB": 0.0,
+          "no_progress_fraction": 0.5958702064896755,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 23.880338367864148,
+          "suspensions": 30,
+          "waits_per_s": 1.399409402585129
+        },
+        "smooth": {
+          "median100_MiB": 2.625,
+          "no_progress_fraction": 0.002474022761009401,
+          "peak100_MiB": 4.625,
+          "rate_MiB_s": 24.024708863116636,
+          "suspensions": 187,
+          "waits_per_s": 8.775720781155533
+        }
+      },
+      "32": {
+        "carry": {
+          "median100_MiB": 3.25,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 3.25,
+          "rate_MiB_s": 31.998119630949134,
+          "suspensions": 160,
+          "waits_per_s": 10.000633165087265
+        },
+        "native": {
+          "median100_MiB": 0.75,
+          "no_progress_fraction": 0.48464163822525597,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 32.51252885442281,
+          "suspensions": 18,
+          "waits_per_s": 1.1431581382094702
+        },
+        "smooth": {
+          "median100_MiB": 3.375,
+          "no_progress_fraction": 0.004032258064516129,
+          "peak100_MiB": 6.375,
+          "rate_MiB_s": 32.04629627600988,
+          "suspensions": 116,
+          "waits_per_s": 7.261375398397552
+        }
+      },
+      "40": {
+        "carry": {
+          "median100_MiB": 3.8125,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 5.625,
+          "rate_MiB_s": 39.977255474682835,
+          "suspensions": 106,
+          "waits_per_s": 8.277551615805407
+        },
+        "native": {
+          "median100_MiB": 5.25,
+          "no_progress_fraction": 0.37598597721297106,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 40.935832205927895,
+          "suspensions": 12,
+          "waits_per_s": 0.9595506999802412
+        },
+        "smooth": {
+          "median100_MiB": 3.8125,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 6.5,
+          "rate_MiB_s": 39.990521401798276,
+          "suspensions": 80,
+          "waits_per_s": 6.249281820815749
+        }
+      },
+      "48": {
+        "carry": {
+          "median100_MiB": 4.5625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 48.19450476030615,
+          "suspensions": 70,
+          "waits_per_s": 6.589896878469404
+        },
+        "native": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.29811715481171547,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 48.04284556102641,
+          "suspensions": 8,
+          "waits_per_s": 0.7507611075340472
+        },
+        "smooth": {
+          "median100_MiB": 4.8125,
+          "no_progress_fraction": 0.005230125523012552,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 48.03018878262476,
+          "suspensions": 48,
+          "waits_per_s": 4.503379927366111
+        }
+      },
+      "64": {
+        "carry": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 64.18909557431115,
+          "suspensions": 23,
+          "waits_per_s": 2.8838465598030156
+        },
+        "native": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.15070422535211267,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 62.47592034177524,
+          "suspensions": 3,
+          "waits_per_s": 0.3661145374685889
+        },
+        "smooth": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 63.95741864828732,
+          "suspensions": 16,
+          "waits_per_s": 1.998913340735143
+        }
+      },
+      "8": {
+        "carry": {
+          "median100_MiB": 0.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 1.25,
+          "rate_MiB_s": 8.001217396313873,
+          "suspensions": 819,
+          "waits_per_s": 12.800384905542302
+        },
+        "native": {
+          "median100_MiB": 0.0,
+          "no_progress_fraction": 0.8034215622982569,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 8.119358547558708,
+          "suspensions": 114,
+          "waits_per_s": 1.8080466354226692
+        },
+        "smooth": {
+          "median100_MiB": 0.0,
+          "no_progress_fraction": 0.6078993470297818,
+          "peak100_MiB": 2.75,
+          "rate_MiB_s": 8.01353733093305,
+          "suspensions": 575,
+          "waits_per_s": 9.000676772626546
+        }
+      },
+      "None": {
+        "carry": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 76.49938800489596,
+          "suspensions": 0,
+          "waits_per_s": 0.0
+        },
+        "native": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 76.49938800489596,
+          "suspensions": 0,
+          "waits_per_s": 0.0
+        },
+        "smooth": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 76.49938800489596,
+          "suspensions": 0,
+          "waits_per_s": 0.0
+        }
+      }
+    },
+    "4": {
+      "16": {
+        "carry": {
+          "median100_MiB": 1.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 2.3125,
+          "rate_MiB_s": 16.005189691061815,
+          "suspensions": 329,
+          "waits_per_s": 10.28584037770106
+        },
+        "native": {
+          "median100_MiB": 0.0,
+          "no_progress_fraction": 0.6914191419141914,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 16.306303789700465,
+          "suspensions": 49,
+          "waits_per_s": 1.5607547516939524
+        },
+        "smooth": {
+          "median100_MiB": 2.0,
+          "no_progress_fraction": 0.07704758821625121,
+          "peak100_MiB": 2.25,
+          "rate_MiB_s": 16.00620353628332,
+          "suspensions": 246,
+          "waits_per_s": 7.691419499305474
+        }
+      },
+      "24": {
+        "carry": {
+          "median100_MiB": 2.875,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 3.0,
+          "rate_MiB_s": 24.07218493268722,
+          "suspensions": 177,
+          "waits_per_s": 8.322845529162523
+        },
+        "native": {
+          "median100_MiB": 0.0,
+          "no_progress_fraction": 0.5913343180699163,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 23.921764224942315,
+          "suspensions": 29,
+          "waits_per_s": 1.3551090953941196
+        },
+        "smooth": {
+          "median100_MiB": 2.875,
+          "no_progress_fraction": 0.06696208764155588,
+          "peak100_MiB": 3.75,
+          "rate_MiB_s": 23.915921721667,
+          "suspensions": 143,
+          "waits_per_s": 6.680457685163484
+        }
+      },
+      "32": {
+        "carry": {
+          "median100_MiB": 3.0,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 4.5,
+          "rate_MiB_s": 32.04550992915513,
+          "suspensions": 114,
+          "waits_per_s": 7.136004164421799
+        },
+        "native": {
+          "median100_MiB": 0.75,
+          "no_progress_fraction": 0.48464163822525597,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 32.51252885442281,
+          "suspensions": 18,
+          "waits_per_s": 1.1431581382094702
+        },
+        "smooth": {
+          "median100_MiB": 3.125,
+          "no_progress_fraction": 0.0013422818791946308,
+          "peak100_MiB": 6.0,
+          "rate_MiB_s": 32.00374064378007,
+          "suspensions": 94,
+          "waits_per_s": 5.8764040933030435
+        }
+      },
+      "40": {
+        "carry": {
+          "median100_MiB": 3.8125,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 6.875,
+          "rate_MiB_s": 40.07871575249029,
+          "suspensions": 75,
+          "waits_per_s": 5.871622378584831
+        },
+        "native": {
+          "median100_MiB": 4.8125,
+          "no_progress_fraction": 0.3813632441760138,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 40.35499228944242,
+          "suspensions": 12,
+          "waits_per_s": 0.9459356024384012
+        },
+        "smooth": {
+          "median100_MiB": 3.8125,
+          "no_progress_fraction": 0.037574722459436376,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 39.9827631384209,
+          "suspensions": 61,
+          "waits_per_s": 4.764152951177976
+        }
+      },
+      "48": {
+        "carry": {
+          "median100_MiB": 4.8125,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 48.27321562723096,
+          "suspensions": 50,
+          "waits_per_s": 4.714756745426049
+        },
+        "native": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.3024948024948025,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 47.773844975290345,
+          "suspensions": 8,
+          "waits_per_s": 0.7465574602413826
+        },
+        "smooth": {
+          "median100_MiB": 5.3125,
+          "no_progress_fraction": 0.03537981269510926,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 47.81147538916708,
+          "suspensions": 40,
+          "waits_per_s": 3.7357275362064377
+        }
+      },
+      "64": {
+        "carry": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 64.47334400715741,
+          "suspensions": 16,
+          "waits_per_s": 2.0150379765391646
+        },
+        "native": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.15070422535211267,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 62.47592034177524,
+          "suspensions": 3,
+          "waits_per_s": 0.3661145374685889
+        },
+        "smooth": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 63.45226425194715,
+          "suspensions": 14,
+          "waits_per_s": 1.7352346712777635
+        }
+      },
+      "8": {
+        "carry": {
+          "median100_MiB": 0.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 1.25,
+          "rate_MiB_s": 8.001217396313873,
+          "suspensions": 819,
+          "waits_per_s": 12.800384905542302
+        },
+        "native": {
+          "median100_MiB": 0.0,
+          "no_progress_fraction": 0.8030764300592854,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 8.061090940789523,
+          "suspensions": 112,
+          "waits_per_s": 1.7635789239280704
+        },
+        "smooth": {
+          "median100_MiB": 0.875,
+          "no_progress_fraction": 0.0011119936457505957,
+          "peak100_MiB": 1.125,
+          "rate_MiB_s": 7.993109410782363,
+          "suspensions": 582,
+          "waits_per_s": 9.087026594213816
+        }
+      },
+      "None": {
+        "carry": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 76.49938800489596,
+          "suspensions": 0,
+          "waits_per_s": 0.0
+        },
+        "native": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 76.49938800489596,
+          "suspensions": 0,
+          "waits_per_s": 0.0
+        },
+        "smooth": {
+          "median100_MiB": 7.625,
+          "no_progress_fraction": 0.0,
+          "peak100_MiB": 7.6875,
+          "rate_MiB_s": 76.49938800489596,
+          "suspensions": 0,
+          "waits_per_s": 0.0
+        }
+      }
+    }
+  }
+}

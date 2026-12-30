@@ -1,0 +1,82 @@
+{
+  "attachments": {
+    "forecast.txt": "2443010c24ec44a4281bc7cc849699038bda772f7910c666e8dd47c69784305e",
+    "identity.json": "7b44cbabdf1c345dc872d1df47bc79e1e84fb2e03587e77989b52cba3b7d732e",
+    "results.json": "e3a7d31a6fe0dd108cbaf37bc43e568aea69f1233e27586f414596efb04d830b",
+    "samples.json": "513f05d07947a4a8203231d97ed8968868c6c8b7a3f7625fe7fd0ee9548ddc33"
+  },
+  "candidate": "4734d020ddaf403c74d56a5a42178eb82eaf291a",
+  "conditions": "ARM926 UP HZ100, LDMIA-U, 4 boots, 30 phases. TS-419P+ isolated U-02 and two separate RAM CTR transfers.",
+  "limits": "No joint physical observation. Raw consoles and images private. No firmware change.",
+  "method": "55dcc629b39a96f81bf3f073cee593295fa0ff97",
+  "reproduce": [
+    "cd tools/kirkwood-sim",
+    "python3 -B -m sched00.replay | cmp - sched00/results.json",
+    "python3 -B sched00/identity/verify.py"
+  ],
+  "sources": [
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/FORECAST.md",
+      "sha256": "2443010c24ec44a4281bc7cc849699038bda772f7910c666e8dd47c69784305e"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/README.md",
+      "sha256": "38276dda651fdad3b070a0ac0041c6b0639ad39139bec0da3ffdf35d4c8c9018"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/extract.py",
+      "sha256": "7d398a753216994c4af0c48adb1f2f97db749c3b6aad7c8b3b906370fdce3f66"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/guest.py",
+      "sha256": "7b46afd4caf0b7c0bc1dd987217b10995c46cd8375f47ef19252ce8904fd85a4"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/identity/README.md",
+      "sha256": "5dda15284f9f46909300fc48b76ca0ad45314e7367c21fdfbebf11f870e72853"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/identity/identity.json",
+      "sha256": "7b44cbabdf1c345dc872d1df47bc79e1e84fb2e03587e77989b52cba3b7d732e"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/identity/verify.py",
+      "sha256": "f0cda2d1532740e5e36a22c207722bbaabe2300b6074467c4a11c8bea1178d09"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/late.patch",
+      "sha256": "a4f6a940636534db04901b751a47a42199ca166aad0f3537f186e295688bc053"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/replay.py",
+      "sha256": "ce66ed31cb0352364382782b9814df371bd541c08d7dec18305a1655acfff62b"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/results.json",
+      "sha256": "e3a7d31a6fe0dd108cbaf37bc43e568aea69f1233e27586f414596efb04d830b"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/samples.json",
+      "sha256": "513f05d07947a4a8203231d97ed8968868c6c8b7a3f7625fe7fd0ee9548ddc33"
+    },
+    {
+      "commit": "2b32f9b6967db76c309d5821d7f9e137fd2c0692",
+      "path": "tools/kirkwood-sim/sched00/test_replay.py",
+      "sha256": "c0f329376e8137e59982eedb094c89b79d65af1298f7788aeb49c73f4b0a6bf8"
+    }
+  ],
+  "topic": "sched00",
+  "units": "KiB/s limits, MiB/s observed, ms latency, 10 ms ticks, 512-byte sectors",
+  "version": "v1"
+}

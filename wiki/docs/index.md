@@ -1,5 +1,7 @@
 # Revival OS
 
+**[SCHED-00 · Quando avanza il check?](testing/sched00.md)** · Candidata 1.91 e riscontri nel guest ARM926.
+
 **ETH-06 · Turno 95 chiuso.** [Confronti e risultati inconclusivi](testing/eth06-f6.md#quali-patch-superano-il-confronto-applicativo) · [Esiti fisici e patrimonio del laboratorio](testing/eth06.md)
 
 **Ethernet del TS-419P+** · [22 flussi TCP sulle due Gigabit](testing/eth06.md#misure-tcp-per-porta-e-direzione) · [Copia SMB su RAID1](testing/eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) · [Prove con i servizi in ARM926](testing/eth06.md#servizi-su-due-interfacce-emulati-in-arm926)

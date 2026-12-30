@@ -4,6 +4,8 @@
 
 Il TS-419P+ dispone di due controller SATA. Sulla r4 osservata, **tutte e quattro le porte ATA registrate appartengono al Marvell 88SX7042 PCIe**. Il controller integrato nel Kirkwood non ha completato l’inizializzazione.
 
+**Candidata 1.91** · Il [DTB della 96](https://github.com/LoreXaI/Revival-OS/blob/4734d020ddaf403c74d56a5a42178eb82eaf291a/wiki/docs/testing/p4.md) è SATA-01B, impronta `5864b79f`. Conserva due PHY e assegna a SATA MPP15 e MPP16 lasciando MPP20–23 a GE1. La patch SATA-01 storica elimina entrambe le proprietà pinctrl. Non va sovrapposta a 01B. [SATA-02](https://github.com/LoreXaI/Revival-OS/blob/8b29e065118d6c5cbf47646b90be5228896f5d58/tools/dashboard-191/sata02/README.md) riguarda separatamente la corrispondenza tra porte del 7042 e LED verdi. Nessuna prova del cablaggio delle prese eSATA. [Identità del profilo](sched00.md).
+
 **Aggiornamento PHY-01 sulla 96.** La r4 resta il riferimento storico per i parametri attivi. Per la candidata con DTB SATA-01B consultare la [verifica delle notifiche del check](phy01.md#cosa-misurano-i-28998-irq-storage) e i [limiti di S5 e SATA-00](phy01-sonde.md#quanto-si-puo-misurare-sul-7042). La prova ARM926 usa registri simulati. La qualifica fisica di baie, LED ed eSATA rimane separata.
 
 La [fase 4 sul core condiviso](kirkwood-sim.md) integra il 7042 e il MAC Ethernet in un laboratorio offline separato.

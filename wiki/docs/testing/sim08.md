@@ -1,5 +1,7 @@
 # Il check RAID può provocare pause anche senza perdita TCP?
 
+**Aggiornamento sulla 1.91** · [SCHED-00, check LDMIA-U e domanda dopo la partenza](sched00.md). I risultati storici seguenti conservano i riferimenti originali.
+
 **Sì, nel guest ARM926 quando il limite di velocità entra in funzione.** Il regolatore concentra il lavoro, e il servizio SMB rallenta durante le raffiche. Cambiando insieme la risoluzione del calcolo e la durata dell'attesa, la pausa massima scende del **16,37% e del 21,60%** nei due confronti principali. Si perde fino al 2,13% di banda MD. Il beneficio osservato riguarda la regolarità. Resta da dimostrare un aumento del rendimento complessivo.
 
 **Decisione del 28 dicembre 2026.** Conservare il regolatore della candidata 1.91 composizione 96. La prova riguarda Linux 6.12.119 del laboratorio R4, servizi P4, ARM926 virtuale e RAID1. Prima di considerare una variante sul TS-419P+ serve osservare se la manutenzione raggiunge effettivamente il limite durante le pause. Sul banco non è intervenuta SIM-08.
