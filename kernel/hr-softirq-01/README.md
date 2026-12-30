@@ -85,6 +85,18 @@ Per `--tid` occorre il PID del ricevitore verificato per tutta la finestra.
 L'intervallo in cui il processo è corrente include lavoro in interrupt.
 Il tempo fuori CPU prima del risveglio non identifica da solo il socket.
 
+Su COPY o FULL monothread con S7 completo, `--rx84 record.json --infer-current`
+controlla che l'origine, la prima ricezione e tutti i completamenti di
+64 KiB ricadano nello stesso task su UP. Richiede una creazione osservata,
+cambi di contesto coerenti prima e dopo, nessun marcatore a pari tempo
+con uno switch o interno a un'azione softirq. Il TID è inferito. Quando
+disponibile, `--tid` aggiunge il confronto con un'identità esterna.
+Il riduttore separa per intervallo il tempo bloccato, eseguibile in attesa
+e corrente sul core, e verifica che la somma coincida con la durata.
+NET_RX può sovrapporsi a ciascuno di questi stati. Tenerlo fuori dalla
+somma. Se l'inferenza è indeterminata, conservare il replay senza
+`--infer-current` per le altre conclusioni.
+
 S1.9 e S1.7 conservano ingresso e cause dopo gli acknowledge. La raccolta
 durante il poll registra soltanto cause non vuote. S1.16 distingue coda
 attiva, puntatore uguale e comando di riattivazione emesso. La durata

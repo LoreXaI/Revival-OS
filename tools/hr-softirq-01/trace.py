@@ -289,6 +289,17 @@ if __name__ == '__main__':
     parser.add_argument('capture', type=Path)
     parser.add_argument('--rx84', type=Path, help='validated phase record for this same transfer')
     parser.add_argument('--tid', type=int, help='externally bound receiver PID')
+    parser.add_argument('--infer-current', action='store_true',
+                        help='require agreement of all RX84 clocks with the UP S7 timeline')
     a = parser.parse_args()
-    result = report(a.capture.read_bytes(), json.loads(a.rx84.read_text()) if a.rx84 else None, a.tid)
+    if a.infer_current and not a.rx84:
+        parser.error('--infer-current requires --rx84')
+    blob = a.capture.read_bytes()
+    record = json.loads(a.rx84.read_text()) if a.rx84 else None
+    result = report(blob, record, a.tid)
+    if a.infer_current:
+        import dispatch
+        derived = dispatch.report(*unpack(blob), record)
+        require(a.tid is None or a.tid == derived['inferred_tid'], 'receiver identity disagreement')
+        result['dispatch'] = derived
     print(json.dumps(result, indent=2, allow_nan=False, sort_keys=True))
