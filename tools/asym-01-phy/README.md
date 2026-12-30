@@ -153,3 +153,10 @@ con i JSON pubblici in ordine. Il calcolo usa i 4.095 intervalli in libera
 e i 3.584 interni ai gruppi nel traffico intermittente. Conserva a parte
 i 511 confini imposti. Le frequenze di attivazione di softirq non forniscono
 i tempi CPU di ciascun vettore. Eseguire anche `python3 -B ge1frame.py`.
+
+Per il confronto GE1 interrotto usare gli estremi 0 6 e 6 8. Il programma
+`python3 -B ge1_mac.py ../../wiki/docs/testing/evidence/asym-01-phy/v5`
+incrocia i contatori della porta con gli otto bordi e le due estremità TCP.
+I valori in frames.json sono estratti dai due file nas-frame di ogni indice
+con uptime in centesimi di secondo. La fotografia conclusiva ha contatori
+cumulativi. Nessuna interpolazione dei sottotipi hardware tra le finestre.

@@ -185,6 +185,7 @@ Le voci descrivono le modifiche integrate nel ramo. Le opzioni richiedono l'abil
 
 ## Sviluppo e verifica
 
+- **[ASYM-01-PHY](testing/asym-01-phy.md)** — Il replay offline confronta i contatori MAC di GE1 con le ricezioni su RX128, RX160 e RX256. La candidata mantiene RX128.
 - **Controllo dei lanci** — La build verifica punti di avvio, configurazioni shell, hook facoltativi e incarichi cron della root assemblata.
 - **Controllo delle patch** — Il verificatore prova l'applicazione della serie anche sul percorso di primo avvio.
 - **Regressioni RAID** — Le prove ARM926 coprono geometrie MD, recupero, interruzione e riassemblaggio su volumi sintetici.

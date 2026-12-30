@@ -6,6 +6,149 @@ SATA-01B, RAID1 LDMIA-U, Samba CTR e MC-14. La stabile 1.90 resta invariata.
 Il [dossier del simulatore](https://github.com/LoreXaI/Revival-OS/blob/287551204b0400c9466209b3c3c659bc388af78f/wiki/docs/testing/asym01-selezione.md)
 fissa le ipotesi prima del banco. [Indice dei collaudi](index.md).
 
+## Da dove vengono i 30 errori su GE1?
+
+**Il primo RX128 ha scartato 30 descrittori con `ERROR_SUMMARY`.**
+Nello stesso avvio la lettura cumulativa del MAC mostra 30 trame errate,
+26 eventi CRC e 4 errori MAC. Zero overrun. L'insieme dei riscontri indica
+errori in ricezione prima della consegna a TCP. Manca una fotografia MIB
+iniziale per attribuire i sottotipi alla finestra. La causa fisica e
+l'eventuale ruolo della prima apertura rimangono indeterminati.
+
+### Quali contatori coprono le prove?
+
+B ha eseguito una sola lettura [ethtool -S eth1](evidence/asym-01-phy/v5/ethtool-S-eth1.txt)
+a 10.749,24–10.749,32 s di avvio, dopo entrambe le serie e il recupero dei
+registri. La portante era già presente. Nessuna riattivazione, riavvio,
+lettura MMIO diretta o nuova dose. L'impronta di avvio delle otto ricevute
+coincide con quella della lettura. Stesso dispositivo `mv643xx_eth_port.1`,
+ifindex 3 e contatori crescenti o stabili. Queste verifiche sostengono
+la continuità del dispositivo senza osservare un indirizzo kernel.
+
+| GE1 cumulativa | Trame o descrittori | Ottetti |
+|---|---:|---:|
+| MAC validi | 1.489.872 | 2.252.744.542 |
+| MAC errati | 30 | 45.552 |
+| Totale MAC RX | 1.489.902 | 2.252.790.094 |
+| Driver RX | 1.489.846 | 2.252.785.714 |
+| Differenza MAC meno driver | 56 | 4.380 |
+| Driver nelle sei esposizioni iniziali | 1.116.646 | 1.688.914.204 |
+| Driver nelle due esposizioni successive | 372.484 | 562.962.126 |
+| Driver fuori dalle otto finestre | 716 | 909.384 |
+
+Le sei finestre iniziali comprendono anche il trasferimento il cui controllo
+finale ha fermato la serie. Il totale delle otto comprende 2 GiB utili.
+Le differenze fra letture di porta e carico utile comprendono intestazioni,
+FCS, ripetizioni e traffico di controllo. L'istogramma per dimensione
+totalizza 1.517.810 trame, pari alle 1.489.902 RX più le 27.908 TX valide.
+I volumi e la successione dei [contatori di inizio e fine](evidence/asym-01-phy/v5/frames.json)
+sono coerenti con la copertura di entrambe le serie.
+
+- `bad_crc_event` 26 e `mac_receive_error` 4 sommano a 30. I 45.552 ottetti
+  errati danno 1.518,4 B in media, 12 B oltre l'ipotesi di 30 trame da
+  1.518 B identiche. Mancano lunghezze e cause per singola trama.
+- `rx_discard` 56 coincide con il residuo in trame. È un contatore
+  hardware separato. Anche `multicast_frames_received` vale 56. Il solo
+  conteggio non identifica le stesse trame. Le letture sono sequenziali.
+- `rx_overrun`, `fragments_received`, `oversize_received`, `undersize_received`,
+  `jabber_received`, `fc_sent`, `good_fc_received` e `bad_fc_received` sono a zero.
+  Nessuna indicazione di overrun o PAUSE nei contatori disponibili.
+
+In H3 `mv643xx_eth.c` (SHA-256 in frames.json), righe 543–593, il driver
+conta il descrittore prima della validazione, include FCS ed esclude il
+prefisso DMA da due byte. Nel ramo di scarto incrementa `rx_dropped` e,
+solo con il bit di errore, `rx_errors`. I due incrementi di 30 riguardano
+quindi gli stessi scarti. `rx_missed_errors` resta zero e il percorso di
+statistica del driver non lo alimenta dai contatori hardware.
+
+Alle righe 1294–1351, 1723–1747, 2552–2599 e 3282–3287, la pulizia
+iniziale avviene al probe. `port_reset()` disabilita le code e azzera
+`SERIAL_PORT_ENABLE` e i flag di forzatura del link. La chiusura esegue
+`mib_counters_update()`, così come il timer a 30 s e la richiesta ethtool.
+Queste operazioni accumulano le letture in memoria. I cambi ordinari del
+ring non azzerano esplicitamente gli accumulatori. Le vecchie misure
+ETH-06 appartengono ad altre finestre.
+
+### Il primo e il secondo RX128
+
+La prima dose libera, fra 9.396,84 e 9.401,00 s di avvio, precede ogni
+riallocazione della serie. Il collegamento risultava già a 1 Gbit/s
+full duplex. Gli errori e gli scarti del driver passano da 0 a 30 e vi
+restano anche durante il secondo RX128, dopo 128 → 160 → 128, fra
+9.436,07 e 9.439,87 s. L'istante della negoziazione non è disponibile.
+
+Sul primo socket il mittente conta 185.975 segmenti dati e il ricevitore
+185.945. Il divario di 30 coincide con 32 ritrasmissioni meno 2 duplicati
+segnalati via DSACK. I 46.336 B ritrasmessi equivalgono a 32 MSS da 1.448 B.
+Il NAS registra 1.158 segmenti fuori ordine sul socket e 100 accodamenti
+OFO globali. I due contatori usano unità diverse. Negli altri sette
+passaggi il divario fra segmenti dati è zero. Mancano sequenze e tempi
+delle singole ritrasmissioni. La concordanza sostiene l'ipotesi di due
+popolazioni senza assegnare ogni replica a una causa.
+
+### Quale riserva RX scegliere?
+
+**Conservare RX128.** RX256 mostra il p99 più breve nella singola prova
+libera, ma manca il ritorno previsto e già il secondo RX128 cambia rispetto
+al primo. Nessun vantaggio ripetuto dimostrato a parità di domanda.
+H3, TX512, crediti NAPI, offload e moderazione invariati. GE0 gestisce
+il banco. Il portatile i3 è collegato direttamente a GE1.
+
+| Indice | RX | Profilo | MiB/s | p99 ms | Max ms | Pause >2 ms | Ritrasmissioni / DSACK | Errori RX |
+|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| 0 | 128 | Libero | 69,86 | 2,40 | 11,05 | 42 | 32 / 2 | 30 |
+| 1 | 128 | Raffiche | 49,32 | 1,93 | 17,05 | 33 | 1 / 1 | 0 |
+| 2 | 128 riaperto | Libero | 71,94 | 1,98 | 18,84 | 38 | 3 / 3 | 0 |
+| 3 | 128 riaperto | Raffiche | 47,46 | 8,24 | 26,66 | 66 | 35 / 35 | 0 |
+| 4 | 256 | Libero | 74,37 | 1,46 | 9,96 | 16 | 3 / 3 | 0 |
+| 5 | 256 | Raffiche, diagnostico | 46,23 | 6,97 | 28,43 | 54 | 38 / 38 | 0 |
+| 6 | 160 | Libero | 71,71 | 1,67 | 14,54 | 33 | 15 / 15 | 0 |
+| 7 | 160 | Raffiche, diagnostico | 49,27 | 1,96 | 18,64 | 35 | 0 / 0 | 0 |
+
+Ogni trasferimento FULL verifica 256 MiB. La velocità esclude il primo
+blocco da 64 KiB. I percentili usano 4.095 intervalli in libera e 3.584
+interni ai gruppi da otto nelle raffiche. I 511 confini imposti hanno una
+riduzione separata. Il ritmo di 10 ms rimane visibile anche senza errori.
+`time_squeeze` e gli scarti softnet restano a zero. La fase assoluta del
+tick e l'ordine causale fra pause e ritrasmissioni restano aperti.
+
+Due sessioni distinte sono terminate con il veto di protezione
+`closing-token` dopo i trasferimenti 5 e 7. Sei conferme DRAINED,
+otto verifiche integrali. Il primo tentativo di prosecuzione ha usato
+il programma precedente sul portatile. La ricevuta iniziale riportava il
+prefisso previsto senza conferma completa dell'operatore. Il protocollo
+ha respinto la sessione prima dei dati. La prosecuzione ha richiesto il
+prefisso realmente visualizzato. Ripristino a RX128, ritiro dell'indirizzo
+temporaneo e verifica indipendente confermati. Gli indici 8–13 restano
+non eseguiti. Nessuna promozione o replica automatica.
+
+Se servirà distinguere le cause per descrittore, conservare S2.10 per
+HR-SOFTIRQ-01, DIAG v2. Il prototipo storico `01728f3` registra `cmd_sts`,
+`byte_cnt` e posizione dopo unmap. Valutare il filtro GE1 con
+`ERROR_SUMMARY` prima della registrazione e verificare perdite e costo
+OFF/ON/OFF. La decodifica Marvell storica dei bit di causa richiede
+conferma sul 6282. Nessuna sonda installata.
+
+### Come riprodurre il bilancio GE1
+
+Salvare nella stessa directory la [prima serie](evidence/asym-01-phy/v5/first.json),
+la [seconda serie](evidence/asym-01-phy/v5/tail.json), i contatori e i bordi
+collegati sopra, il [calcolo MAC](evidence/asym-01-phy/v5/mac.py.txt),
+il [calcolo delle pause](evidence/asym-01-phy/v5/replay.py.txt) e le
+[impronte](evidence/asym-01-phy/v5/SHA256SUMS.txt). Usare Python 3 dalla directory.
+
+```sh
+sha256sum -c SHA256SUMS.txt
+python3 -B mac.py.txt .
+python3 -B replay.py.txt first.json tail.json
+```
+
+Estrattore `tools/asym-01-phy/ge1.py` a `6cfebb4`. Ogni riga conserva le
+impronte del risultato NAS, dei due bordi e del risultato i3, in ordine.
+I tempi relativi sono in ns, gli estremi di uptime in centesimi di secondo.
+La verifica delle identità, dei log completi e del rientro richiede il
+deposito privato di B. Il replay pubblico opera solo sui file locali.
+
 ## Cosa misura il ricevitore?
 
 RX84 ricostruito coincide con l'eseguibile della consegna. Per distinguere il
@@ -30,7 +173,7 @@ servono la sequenza e il contesto temporale dei segmenti.
 Due porte con 256 descrittori ciascuna costano circa 509 KiB nominali in più
 di RX128. La taglia letta con ethtool non dimostra che tutti gli slot siano
 stati riforniti. Su GE1 isolata il controllo 128 → 160 → 128 separa la riapertura
-dal cambio di taglia. Segue 128 → 256 → 160 → 160 → 256 → 128 con tratto
+dal cambio di taglia. Il piano prevede 128 → 256 → 160 → 160 → 256 → 128 con tratto
 centrale senza riallocazione. La gestione resta su GE0. Cambi solo a porta
 amministrativamente disattivata, ripristino di taglia, indirizzo e stato
 iniziali. Crediti, moderazione, offload e TX512 restano fissi.

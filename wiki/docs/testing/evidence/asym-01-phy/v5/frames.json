@@ -1,0 +1,275 @@
+{
+  "campaign": "ASYM-01-PHY GE1",
+  "release": "a6c926c",
+  "driver_sha256": "8686333b897d10e6ce4a6503f9dad0fc454e607c0fff950aa093466bda5b342a",
+  "extractor": "6cfebb4fae032c3005d3312fc7ea5fdb92a23c49",
+  "same_boot_and_device": true,
+  "ifindex": 3,
+  "snapshot": {
+    "uptime_cs": [
+      1074924,
+      1074932
+    ],
+    "carrier": [
+      1,
+      1
+    ],
+    "operstate": [
+      "up",
+      "up"
+    ],
+    "rx_errors": [
+      30,
+      30
+    ],
+    "rx_dropped": [
+      30,
+      30
+    ],
+    "rx_missed_errors": [
+      0,
+      0
+    ],
+    "pins": {
+      "receipt.json": "72e41ab77c09fb5007ab773c9c3eed28e1e7caf2417d1ed3fe449a67df2616e6",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.log": "e2ad991faa69375ae22cf10b99b4a25805f87c5637692678fce439a999bdc160",
+      "ethtool-S-eth1.txt": "5840c6d6267d73f917ba53fea3dd4cac22322e9a0eef168d301ded3dc579b7f3",
+      "command.sh": "d6bf52406d532c95a62074b56539a80d3482743671b8173a8fc10c1eac7ea6ff"
+    }
+  },
+  "frames": [
+    {
+      "index": 0,
+      "pins": [
+        "c43ae326e7409715c61fd355ac0b4c2c373ca8e32f0ee86a6dd269758d8f92a9",
+        "055599c81d679b47b3c4c3bef33c87c306404902f64773563b6b841e22320996"
+      ],
+      "before": {
+        "rx_bytes": 14034,
+        "rx_packets": 48,
+        "rx_errors": 0,
+        "rx_dropped": 0,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          939684,
+          939689
+        ]
+      },
+      "after": {
+        "rx_bytes": 281514731,
+        "rx_packets": 186030,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          940095,
+          940100
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "pins": [
+        "2381f74a27b3ac9330beb378a1794a4eea7217b9fbc1b5c1d6fb4bd098069827",
+        "53c49d82529a39f55979fdd0f41198773c0d91cd8878c7f518c8d1f9de43af8b"
+      ],
+      "before": {
+        "rx_bytes": 281514731,
+        "rx_packets": 186030,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          940944,
+          940949
+        ]
+      },
+      "after": {
+        "rx_bytes": 562961800,
+        "rx_packets": 371891,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          941473,
+          941478
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "pins": [
+        "fed5ba810062c15df1c82e7bc8c29c0302d0a3f52157d6577655b495e71be091",
+        "735303c3aacec13284504cb640fd11124ebec4e98728cc5b7c7df95b7673aa94"
+      ],
+      "before": {
+        "rx_bytes": 562962474,
+        "rx_packets": 371893,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          943607,
+          943620
+        ]
+      },
+      "after": {
+        "rx_bytes": 844427328,
+        "rx_packets": 557972,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          943981,
+          943987
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "pins": [
+        "b7ea29a70893c2693df40f0c9d7f1cd989356f41af49c3879e707e4f26247ae5",
+        "9963d78ea1ed564c98dc205ea014e0eebcb21f81298e060476efe153dc574e49"
+      ],
+      "before": {
+        "rx_bytes": 844427665,
+        "rx_packets": 557973,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          944820,
+          944825
+        ]
+      },
+      "after": {
+        "rx_bytes": 1125923653,
+        "rx_packets": 743984,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          945369,
+          945374
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "pins": [
+        "fb4b61ded93992c52d35e1fbca66e2608d744bd2787e8dcff46a8165da38804a",
+        "183a8464c0211fc7464511100a7d01687f73e1efe30afc0e82679703bd813179"
+      ],
+      "before": {
+        "rx_bytes": 1125923990,
+        "rx_packets": 743985,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          946984,
+          946989
+        ]
+      },
+      "after": {
+        "rx_bytes": 1407413543,
+        "rx_packets": 930424,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          947338,
+          947343
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "pins": [
+        "6f4b32ad8c243289923dc7b57dfbbaa3fb04cb298f0b95c5955b1dcbdb563b18",
+        "b844780e54c2b7122f4b0509c577014fcb1b8e8eb558d67b0d1086c3ef60adb0"
+      ],
+      "before": {
+        "rx_bytes": 1407413880,
+        "rx_packets": 930425,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          948203,
+          948208
+        ]
+      },
+      "after": {
+        "rx_bytes": 1688929923,
+        "rx_packets": 1116699,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          948766,
+          948771
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "pins": [
+        "d70b2f376f947da3391c73c3db5a8225ca54e90a2bbf0b9d4a54be96ea805b05",
+        "4b46424f25eeb854b167d2f406120bd441050903d725681e02f669ef1c61b06f"
+      ],
+      "before": {
+        "rx_bytes": 1689596927,
+        "rx_packets": 1117185,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          1045043,
+          1045048
+        ]
+      },
+      "after": {
+        "rx_bytes": 1971092671,
+        "rx_packets": 1303519,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          1045410,
+          1045415
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "pins": [
+        "21341e78b05eb2e66482d97d1354e45802fc2a5c2399b1250412d83848d60893",
+        "646a3d60c3c398b5ef7ca52785cb3a76dae56af4e4d46d06bc45233ccd915525"
+      ],
+      "before": {
+        "rx_bytes": 1971093008,
+        "rx_packets": 1303520,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          1046271,
+          1046276
+        ]
+      },
+      "after": {
+        "rx_bytes": 2252559390,
+        "rx_packets": 1489670,
+        "rx_errors": 30,
+        "rx_dropped": 30,
+        "rx_missed_errors": 0,
+        "uptime_cs": [
+          1046801,
+          1046806
+        ]
+      }
+    }
+  ]
+}

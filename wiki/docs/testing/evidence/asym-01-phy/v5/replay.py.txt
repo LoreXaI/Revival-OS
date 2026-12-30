@@ -1,0 +1,139 @@
+"""Analyse completed 64 KiB blocks on one clock. No live probes."""
+from collections import Counter
+from itertools import accumulate
+from math import gcd, hypot, cos, sin, tau
+
+UNIT=65536
+MS=1000000
+LIMITS=(1,2,4,6,8,10,16,32)
+
+def check(test):
+    if not test:
+        raise ValueError('invalid block trace')
+
+def phase(stamps,period):
+    if not stamps:
+        return None
+    angles=[tau*(t%period)/period for t in stamps]
+    return round(hypot(sum(map(cos,angles)),sum(map(sin,angles)))/len(angles),5)
+
+def correlation(x,y):
+    if len(x)<3:
+        return None
+    a,b=sum(x)/len(x),sum(y)/len(y)
+    scale=(sum((u-a)**2 for u in x)*sum((v-b)**2 for v in y))**.5
+    return round(sum((u-a)*(v-b) for u,v in zip(x,y))/scale,5) if scale else None
+
+def association(starts,durations):
+    # Phase relative to circular mean, wrapped symmetrically at ±5 ms.
+    from math import atan2
+    if not starts:
+        return {}
+    ang=[tau*(t%(10*MS))/(10*MS) for t in starts]
+    mean=atan2(sum(map(sin,ang)),sum(map(cos,ang)))%tau
+    x=[((a-mean+tau/2)%tau-tau/2)*10/tau for a in ang]
+    y=[d/MS for d in durations]
+    core=[(u,v) for u,v in zip(x,y) if abs(u)<=.5]
+    return dict(mean_phase_ms=round(mean*10/tau,6),n=len(x),r=correlation(x,y),
+                near_center_n=len(core),near_center_r=correlation([u for u,v in core],[v for u,v in core]),
+                duration_near_period={str(t):sum(abs(v-t)<=.5 for v in y) for t in (5,10,15,20,25,30)})
+
+def histogram(ids,m):
+    counts=Counter((i-1)%m for i in ids)
+    return [counts[k] for k in range(m)]
+
+def locations(hits,ids,start,stamps):
+    return dict(block_zero_based={str(m):histogram(hits,m) for m in (16,32,64,128)},
+                eligible_zero_based={str(m):histogram(ids,m) for m in (16,32,64,128)},
+                duration_phase=association(start,[v-u for u,v in zip(start,stamps)]))
+
+def analyse(gaps,first,mss=None,burst=False):
+    check(len(gaps)==4095 and type(first) is int and first>=0)
+    check(all(type(t) is int and t>=0 for t in gaps))
+    check(mss is None or type(mss) is int and mss>0)
+    end=list(accumulate(gaps,initial=first))
+    # i counts completed blocks at end of interval. Separate paced boundaries.
+    sets={'all':list(range(2,4097))}
+    if burst:
+        sets.update(inside=[i for i in sets['all'] if i%8!=1],boundary=list(range(9,4097,8)))
+    result={}
+    for name,ids in sets.items():
+        cuts={}
+        for limit in LIMITS:
+            hits=[i for i in ids if gaps[i-2]>limit*MS]
+            duration=sum(gaps[i-2] for i in hits)
+            cuts[str(limit)]=dict(count=len(hits),sum_ns=duration,excess_ns=duration-len(hits)*limit*MS)
+        hits=[i for i in ids if gaps[i-2]>2*MS]
+        blocks=[j-i for i,j in zip(hits,hits[1:])]
+        stamps=[end[i-1] for i in hits]
+        spacing=[v-u for u,v in zip(stamps,stamps[1:])]
+        bins=Counter((i-1)//256 for i in hits)
+        start=[end[i-2] for i in hits]
+        start_distances=[v-u for u,v in zip(start,start[1:])]
+        result[name]=dict(**locations(hits,ids,start,stamps),observations=len(ids),thresholds=cuts,
+            pre_poll_count=sum(i%16==1 for i in hits),
+            per_16MiB=[bins[i] for i in range(16)],
+            intervals=[[i,end[i-2],end[i-1]] for i in hits],
+            spacing_blocks=sorted(Counter(blocks).items()),
+            exact_mss_steps=None if not mss else sum(b*UNIT%mss==0 for b in blocks),
+            other_R10=phase([end[i-2] for i in ids if gaps[i-2]<=2*MS],10*MS),
+            start_near_tick=sum(abs((s+5*MS)%(10*MS)-5*MS)<=MS//2 and s>=5*MS for s in start_distances),
+            start_near_ms={str(p):sum(abs(s-p*MS)<=MS//2 for s in start_distances) for p in (10,20,30,40)},
+            end_near_ms={str(p):sum(abs(s-p*MS)<=MS//2 for s in spacing) for p in (10,20,30,40)},
+            phases={str(p):[phase([end[i-2] for i in hits],p*MS),phase(stamps,p*MS)]
+                    for p in (2,2.5,5,9,10,11,20,30,40)})
+    return dict(block_bytes=UNIT,mss=mss,blocks_per_alignment=None if not mss else mss//gcd(mss,UNIT),
+                first_ns=first,total_ns=end[-1],groups=result)
+
+RINGS=(128,128,256,160,160,256,128)
+def require(ok, text):
+    if not ok:
+        raise ValueError(text)
+
+"""Reproduce the GE1 comparison from relative block times, excluding paced boundaries."""
+import json
+from pathlib import Path
+import sys
+
+
+def reduce_row(row):
+    i = row['index']
+    paced = i % 2 == 1
+    require(0 <= i < 14 and row['cap'] == RINGS[i//2], 'ring')
+    require(row['mode'] == ('burst' if paced else 'free'), 'profile')
+    stats = row['stats']
+    require(stats['full_match'] and stats['timing_eligible'], 'dose')
+    starts = row['starts']
+    require(len(starts) == (512 if paced else 0), 'starts')
+    require(all(b-a >= 10000000 for a,b in zip(starts, starts[1:])), 'pacing')
+    rec = dict(index=i, cap=row['cap'], mode=row['mode'], drained=row['drained'])
+    for side in ('rx','tx'):
+        trace = row[side]
+        # Use the same mask on free traffic as a separate phase control.
+        groups = analyse(**trace, burst=True)['groups']
+        primary = 'inside' if paced else 'all'
+        sample = groups[primary]
+        selected = sorted(v for j,v in enumerate(trace['gaps'],2) if not paced or j%8 != 1)
+        n = len(selected)
+        require(n == sample['observations'] == (3584 if paced else 4095), 'size')
+        rec[side] = dict(n=n, cuts=sample['thresholds'], poll=sample['pre_poll_count'],
+                         phase=sample['phases']['10'], masked=groups['inside']['phases'],
+                         boundary=groups['boundary']['thresholds'] if paced else None,
+                         gaps_ms=[selected[(n*q-1)//100]/1e6 for q in (50,95,99,100)])
+    gaps = row['rx']['gaps']
+    require(abs(sum(gaps)+row['rx']['first']-1e6*stats['elapsed_ms']) < 1, 'elapsed')
+    rec['steady'] = round((4095/16)*1e9/sum(gaps),3)
+    rec['transport'] = row['sender']
+    rec['irq'] = row['edge']['irq'].get('31')
+    return rec
+
+
+def report(sources):
+    rows = [r for source in sources for r in source['rows']]
+    require(len(rows)<=14 and [r['index'] for r in rows] == list(range(len(rows))), 'order')
+    return [reduce_row(r) for r in rows]
+
+
+if __name__ == '__main__':
+    print(json.dumps(report([json.loads(Path(p).read_bytes()) for p in sys.argv[1:]]),
+                     sort_keys=True,indent=2))
