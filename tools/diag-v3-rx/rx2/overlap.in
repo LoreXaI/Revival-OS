@@ -1,0 +1,21 @@
+echo 262144 > "$block"
+memstats(){
+    grep -E '^(MemAvailable|MemFree|Shmem|SUnreclaim|Dirty|Writeback):' /proc/meminfo
+    grep -E '^(pgscan_kswapd|pgscan_direct|pgsteal_kswapd|pgsteal_direct|oom_kill|workingset_refault_file|allocstall_normal) ' /proc/vmstat
+}
+for spec in 0 23; do
+    : >"$dir/out"
+    memstats
+    arm "$spec"
+    start_n
+    mount_client
+    (cd "$cl"; /mnt/probe pressure)
+    stats
+    memstats
+    umount "$cl"
+    rpc.nfsd 0
+    off
+    test "$(stat -c %b "$dir/out")" = 0
+    memstats
+    echo "DONE $spec"
+done

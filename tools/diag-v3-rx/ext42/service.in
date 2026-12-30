@@ -1,0 +1,82 @@
+test -e /proc/revival_rx2
+test ! -e /proc/revival_rx
+test "$(cat /sys/block/md0/dev)" = 9:0
+test "$(cat "$md/degraded")" = 0
+test "$(cat "$md/sync_action")" = idle
+echo "DEVICE $dev 9:0 UUID=@UUID@"
+reject() {
+    if echo Q | /mnt/control "$@" >/tmp/reject 2>&1; then exit 31; fi
+    cat /tmp/reject
+    grep -q '^REJECT ' /tmp/reject
+    if grep -q '^ARMED' /tmp/reject; then exit 32; fi
+}
+reject 25 "$dir/out" 9:31 @UUID@
+reject 25 "$dir/out" 9:0 5a72d149-ccea-40f5-85d5-f176f4e3e5ab
+ln "$dir/out" "$dir/alias"
+reject 25 "$dir/out" 9:0 @UUID@
+rm "$dir/alias"
+chmod 0640 "$dir/out"
+reject 25 "$dir/out" 9:0 @UUID@
+chmod 0600 "$dir/out"
+chown "0:$g" "$dir/out"
+reject 25 "$dir/out" 9:0 @UUID@
+chown "$u:$g" "$dir/out"
+echo x >"$dir/out"
+reject 25 "$dir/out" 9:0 @UUID@
+: >"$dir/out"
+echo ADMISSION-NEGATIVE-6
+arm 25
+kill -KILL "$owner"
+wait "$owner" || :
+exec 7>&-
+arm 0
+off
+echo OWNER-DEATH-OK
+touch "$dir/other"
+chown "$u:$g" "$dir/other"
+chmod 0600 "$dir/other"
+stats
+for spec in @ORDER@; do
+    echo 262144 >"$block"
+    : >"$dir/out"
+    : >"$dir/other"
+    arm "$spec"
+    if test @CASE@ = degraded; then
+        mdadm --manage "$dev" --fail /dev/sdc3
+        mdadm --manage "$dev" --remove /dev/sdc3
+        grep -qx 1 "$md/degraded"
+        grep -F '[U_]' /proc/mdstat
+        echo DEGRADED-AFTER-ARM
+    fi
+    start_n
+    test "$(cat "$block")" = 262144
+    mount_client
+    for part in other @PARTS@; do
+        echo "PART $part"
+        (cd "$cl"; /mnt/probe send "$part")
+        (cd "$dir"; /mnt/probe verify "$part")
+        if test "$part" != eio; then (cd "$cl"; /mnt/probe verify "$part"); fi
+        stats
+    done
+    grep -E 'WRITE:|COMMIT:' /proc/self/mountstats
+    umount "$cl"
+    rpc.nfsd 0
+    off
+    test "$(stat -c %i "$dir/out")" = "$ino"
+    (cd "$dir"; /mnt/probe verify @LAST@; /mnt/probe verify other)
+    if test @CASE@ = degraded; then
+        grep -qx 1 "$md/degraded"
+        mdadm --manage "$dev" --add /dev/sdc3
+        n=0
+        until grep -qx 0 "$md/degraded"; do
+            n=$((n+1))
+            test "$n" -lt 600
+            sleep .1
+        done
+        wait_done
+        grep -F '[UU]' /proc/mdstat
+        grep -qx recover "$md/last_sync_action"
+        echo MD-RECOVERED
+    fi
+    echo "DONE $spec"
+done

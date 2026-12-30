@@ -1,5 +1,8 @@
 # DIAG-V3-RX · replica isolata
 
+La [seconda composizione RX2-BBL](rx2/README.md) è indipendente.
+La procedura seguente rimane quella di RX1, con i controlli originari.
+
 La [decisione e le prove](../../wiki/docs/testing/diag-v3-rx.md) riguardano il solo ramo
 experimental/diag-v3-rx. Usare [criteri congelati](PLAN.md) e [perimetro del kit](pack/REVIEW.md).
 Prima di qualsiasi prova consultare il metodo della versione e il registro locale di compilazione.

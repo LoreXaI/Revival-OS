@@ -1,0 +1,19 @@
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -4190,6 +4190,16 @@
+ 		status = a_ops->write_end(file, mapping, pos, bytes, copied,
+ 						folio, fsdata);
++#ifdef REVIVAL_RXPAGE
++		/* Guest only. write_end already released the transferred page. */
++		if (transferred && status == PAGE_SIZE && copied == PAGE_SIZE) {
++			static atomic_t once = ATOMIC_INIT(1);
++			if (atomic_cmpxchg(&once, 1, 0) == 1) {
++				pr_err("RX2TEST EIO after write_end pos=%lld\n", pos);
++				status = -EIO;
++			}
++		}
++#endif
+ 		if (unlikely(status != copied)) {
+ #ifdef REVIVAL_RXPAGE
+ 			/* Full ext4_da_write_end returns len or a negative error.
+ 			 * Its page has been unlocked. Never reuse that kvec.
