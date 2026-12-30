@@ -136,3 +136,20 @@ del blocco e con l'origine locale, riportando gli istanti iniziali e finali.
 Separare l'effetto del lavoro supplementare e del diverso codice macchina
 dalla periodicità osservata. Mantenere il controllo originale. Questi
 derivati offline non fanno parte del confronto fisico fra ring.
+
+### GE1 in collegamento diretto
+
+`ge1.py` lavora sulle sole copie private locali. Specificare directory NAS,
+directory dei JSON del mittente, primo indice ed estremo escluso.
+Usare 0 6 per il primo lotto e 6 14 per la prosecuzione completa.
+Le impronte per riga coprono, nell'ordine, risultato NAS con TCP_INFO,
+fotografia iniziale, fotografia finale e ricevuta i3. Il parser verifica
+corrispondenza fra i nomi, hash, marker, profilo, intervalli e chiusura.
+Il controllo indipendente del trasporto e del ripristino resta al custode.
+Un record senza DRAINED conserva soltanto valore diagnostico.
+
+Per il replay senza archivi originali usare `python3 -B ge1_report.py`
+con i JSON pubblici in ordine. Il calcolo usa i 4.095 intervalli in libera
+e i 3.584 interni ai gruppi nel traffico intermittente. Conserva a parte
+i 511 confini imposti. Le frequenze di attivazione di softirq non forniscono
+i tempi CPU di ciascun vettore. Eseguire anche `python3 -B ge1frame.py`.
