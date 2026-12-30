@@ -165,9 +165,9 @@ La finestra di autorizzazione locale per NFS si è chiusa senza conferma del tra
 
 Una prova separata NFSv3 su TCP ha usato un montaggio privato. Il client ha letto un file di 4096 byte preparato sul server, scritto un secondo file di 4096 byte, eseguito `fsync` e riletto il contenuto. Dopo lo smontaggio ordinario, il controllo sul NAS ha confrontato entrambi i file con le impronte attese prima di rimuoverli. Il montaggio abituale sul PC è rimasto inattivo. I due protocolli hanno quindi superato verifiche distinte. La prova non attesta un passaggio diretto dello stesso file da SMB a NFS.
 
-### Standby da confermare dall’operatore
+### Standby dopo le prove di servizio
 
-Prima dell’ultima prova NFS entrambi i dischi erano in rotazione, con timer ATA 241 (30 minuti), ultimo SMART sano e nessun avviso LCD attivo. I contatori MD e dei membri erano invariati nel secondo di osservazione. L’operatore ha preso in carico il riscontro successivo all’ultima attività. Il campione iniziale non dimostra l’ingresso in standby né l’assenza di risvegli. Annotare l’ora, lo stato di entrambi i dischi e le eventuali attività intervenute, senza aprire condivisioni per controllare il riposo.
+Prima dell’ultima prova NFS entrambi i dischi erano in rotazione, con timer ATA 241 (30 minuti), ultimo SMART sano e nessun avviso LCD attivo. I contatori MD e dei membri erano invariati nel secondo di osservazione. La successiva [misura CPU a dashboard chiusa](opt-03.md#quanto-assorbe-la-macchina-a-riposo) ha confermato lo standby di entrambi i dischi ai cinque campioni. I contatori di md0 e dei due membri sono rimasti invariati. Il riscontro copre 120,45 s e non ricostruisce l’istante di ingresso in standby o eventuali risvegli fuori finestra.
 
 ## Riproduzione e limiti
 

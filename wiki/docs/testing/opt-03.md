@@ -196,7 +196,7 @@ python3 -B tools/opt-03/native/bench.py "$d/fork.txt"
 
 ## Quanto assorbe la macchina a riposo?
 
-I due riferimenti storici disponibili misurano il tempo CPU globale
+Le tre finestre misurano il tempo CPU globale
 sul TS-419P+. Si sommano i primi otto campi della riga aggregata di
 `/proc/stat` e si sottraggono idle e iowait per calcolare i tick occupati.
 
@@ -204,15 +204,12 @@ sul TS-419P+. Si sommano i primi otto campi della riga aggregata di
 |---|---|---:|---:|---:|---:|
 | [P4 derivata](p4.md) | Chiusa | circa 300 s | 2.727 / 30.000 | 9,09% | 4.444 |
 | Composizione 96 | Una scheda Panoramica visibile | 150,95 s | 1.533 / 15.093 | 10,16% | 2.376 |
+| H3 con BBL-02 `bfbc1f3f` | Chiusa | 120,45 s | 692 / 12.045 | 5,75% | 1.099 |
 
 Cambiano immagine, durata e modalità di acquisizione. La differenza fra
 le percentuali non stima il costo della dashboard. Le finestre S7 da
 20 secondi isolano le famiglie dei processi e hanno un altro denominatore.
-Il prossimo aggiornamento richiede solo due finestre da 120 secondi sulla
-candidata ordinaria con LCD a eventi e supervisore nativo. Prima dashboard
-chiusa, poi una sola Panoramica in primo piano. Si campionano cinque bordi
-separati da attese di 30 secondi e si documentano durata reale, standby
-e I/O. I due valori mancanti nel dataset rimangono espliciti.
+Il [campione SIM09](evidence/raid1-bbl-02/phy-v1/services.json) è in `final.closed`. Le [impronte](evidence/raid1-bbl-02/phy-v1/SHA256SUMS.txt) coprono l’estratto. Sottrarre il primo campione dall’ultimo per ciascun campo CPU e per `processes`. I cinque campioni distano circa 30 secondi. Il tempo di attività è espresso in centesimi di secondo. Entrambi i membri risultano in standby, senza incremento dei contatori di I/O o di iowait. La differenza di −3,345 punti percentuali rispetto alla P4 con dashboard chiusa riguarda l’intera composizione. Non permette di isolare il contributo del supervisore C. La misura con Panoramica aperta sulla stessa p1 rimane assente.
 
 Il [metodo](evidence/opt-03/cpu-v1/METHOD.txt) collega i
 [campioni storici](evidence/opt-03/cpu-v1/samples.json) ai

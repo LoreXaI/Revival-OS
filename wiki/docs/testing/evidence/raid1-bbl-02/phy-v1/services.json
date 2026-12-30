@@ -31,7 +31,105 @@
     "uptime_s": 2236.32
   },
   "commit": "8a5b391b6cf66c88f5856e6afa7e86045aa1368f",
-  "final": null,
+  "final": {
+    "closed": {
+      "block_io_zero": true,
+      "edges": [
+        {
+          "cpu": [
+            26122,
+            0,
+            29554,
+            400144,
+            4599,
+            0,
+            300,
+            0
+          ],
+          "processes": 66865,
+          "uptime_cs": 460719
+        },
+        {
+          "cpu": [
+            26183,
+            0,
+            29716,
+            402933,
+            4599,
+            0,
+            300,
+            0
+          ],
+          "processes": 67209,
+          "uptime_cs": 463731
+        },
+        {
+          "cpu": [
+            26197,
+            0,
+            29777,
+            405869,
+            4599,
+            0,
+            300,
+            0
+          ],
+          "processes": 67368,
+          "uptime_cs": 466742
+        },
+        {
+          "cpu": [
+            26264,
+            0,
+            29954,
+            408633,
+            4599,
+            0,
+            303,
+            0
+          ],
+          "processes": 67759,
+          "uptime_cs": 469753
+        },
+        {
+          "cpu": [
+            26322,
+            0,
+            30041,
+            411497,
+            4599,
+            0,
+            305,
+            0
+          ],
+          "processes": 67964,
+          "uptime_cs": 472764
+        }
+      ],
+      "guards_ok": true,
+      "operator_confirmed": true,
+      "standby": true,
+      "view": "closed"
+    },
+    "cpu_order": [
+      "user",
+      "nice",
+      "system",
+      "idle",
+      "iowait",
+      "irq",
+      "softirq",
+      "steal"
+    ],
+    "open": null,
+    "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+    "private_sha256": {
+      "edges-evidence.json": "24b490ddcfea8a0ffb1a603b99e6cc41394ee18c3f5833b713052797782c7041",
+      "receipt.json": "2bb385734aeac7f6cf56cdde6d2586a5fe716da8920aa5a11b104f5b84e83d51",
+      "samples-for-simulator.json": "78a8a37cdd528590ce7cc3dc291692efc261764c151e875222e227c4bea75034"
+    },
+    "source": "SIM09"
+  },
   "first_isolated_setup": false,
   "first_smb_transfer": false,
   "isolated": {
@@ -61,6 +159,5 @@
     "nfs-only-01": "8db54a73fcc42111d4920f45f92f6e3a81bf0bbb0281037de59e17736b5b4c7c",
     "service-check-01": "c30a2e9263c1681acf697947ec6318430bfb161d62d9ec6c12c3ebb8d279c91f",
     "standby-baseline": "3838f75925342e2a7a63fd8eb119cd1696bc441e4bf3432c1552c8ea2a570e35"
-  },
-  "standby_follow_up": "pending_operator"
+  }
 }
