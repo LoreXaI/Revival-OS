@@ -1,8 +1,12 @@
 # DIAG v3 · prima scheda per A e B
 
-**Immagine TX sola.** Vale il pacchetto privato di C identificato dal
-manifesto `bdd81c71`, note `7fdcfd28`. Non usarlo come identità di una
-composizione diversa. B mantiene l'esclusiva. Nessun programma di scrittura
+**Immagine TX sola.** Usare esclusivamente il derivato V3-TX di A
+`diag-v3/a/tx/diag.json` con SHA-256
+`377a61ca5cb926fc5e712fa9f07065fe8caa5df3d1050d1aefd8b98e2cd54271`.
+Forward `15d95cdd`, immagine `952d7e42`, note `7fdcfd28`, ritorno `ec53dde3`.
+Il kit storico `bdd81c71` conserva la vecchia etichetta v2 ed è soltanto
+l’ingresso della replica. Il payload è invariato. La variante RA `fe802db1`
+rimane separata e fuori da questa procedura. B mantiene l'esclusiva. Nessun programma di scrittura
 NOR in questo kit. Usare il contratto di custodia, identificazione, recupero
 e riavvio di A e B già qualificato per DIAG v2. Non sostituire moduli.
 Richiedere verifica indipendente di A su immagine, DTB, margini, base di
@@ -63,7 +67,7 @@ Prima ultimo invio isolato, pause, ripartenza, brevi raffiche, RX COPY
 e SPLICE, TX con TSO, bidi. Usare la stessa fixture di HR, contenuto
 distinto per offset e verificato fuori dal tratto utile. Dosi brevi
 compatibili con la scadenza. Riferimenti a entrambi i lati, ordini AB e BA
-e soglie del piano. T1 64 µs a parte solo con RX invariato e ritorno
+e soglie del piano. T1 64 µs è rinviata e fuori dal lotto guard. Richiedere RX invariato e ritorno
 confermato secondo [TX-RECLAIM](../txreclaim01/BANK.md). Non confondere
 la durata del processo con il tempo di servizio. Rilevare preambolo,
 tempo utile e drenaggio separatamente. Conservare la provenienza di ogni
@@ -77,3 +81,23 @@ Su riferimento e guard controllare nuovi eventi dopo ACK, eventi ripetuti
 o mancanti, repoll, errori, riattivazioni, ultimo SKB e coda arrestata.
 Dove le sonde non bastano a provare una relazione lasciare aperto il dato.
 Il ritorno completo a H3 resta obbligatorio per chiudere la qualifica.
+
+## Cosa ha verificato la revisione finale?
+
+* Dopo aver separato EXT (bit 1), la sola causa estesa conserva il percorso
+  v2. Con qualsiasi END resta la lettura del comando. Con causa principale
+  senza END il ramo guard usa U32_MAX, che non può creare lavoro END.
+  I completamenti estesi e il lavoro RX mantengono le rispettive maschere.
+* Né 4 né 8 impostano PHY_HR. Il kernel respinge PHY_DECIDE in entrambi.
+  La diagnosi con 451 è separata. Il guest ha registrato 454 eventi S7
+  ed S8 con guard e nessun S1.7 del Marvell. La verifica della sentinella
+  sugli eventi di porta è quindi sintetica.
+* receipt.py valida il formato, il motivo di chiusura e la scadenza,
+  riportando margin_ns. Il custode deve imporre anche margin_ns >= 100000000,
+  evidenza dei bordi e drenaggio. Il riempimento del buffer incrementa
+  lost al primo evento in eccesso e non disarma da solo il profilo.
+* Resta decisivo l'ordine tra ACK del registro delle cause e nuova
+  asserzione. Un'eventuale lettura che drenava scritture pendenti potrebbe
+  contare anche con zero bit END. Nessuna stima di IRQ risparmiati.
+  Il riferimento appaiato 8 ha il nuovo ramo di controllo. La differenza
+  rispetto alla v2 va misurata a parte.
