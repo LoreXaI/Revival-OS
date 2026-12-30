@@ -1,0 +1,248 @@
+--- a/a125.c
++++ b/a125.c
+@@ -417,10 +417,13 @@
+ 	return (int64_t)now.tv_sec * 1000 + now.tv_nsec / 1000000;
+ }
+ 
++#include "lcd-events.h"
++
+ static int a125_monitor(int argc, const char **argv UNUSED)
+ {
+ 	struct sigaction action = { .sa_handler = stop_monitor }, term;
+ 	int64_t next = 0;
++	struct lcd_events ev = { .fd = -1 };
+ 	int result = -1;
+ 
+ 	if (argc != 0 || sigemptyset(&action.sa_mask) < 0 ||
+@@ -432,24 +435,34 @@
+ 		goto close_monitor;
+ 
+ 	monitor_active = 1;
++	lcd_arm(&ev);
+ 	while (!monitor_stop) {
+ 		int64_t now = milliseconds();
+ 		if (now < 0)
+ 			goto close_monitor;
+ 		if (now >= next) {
++			next = lcd_deadline(&ev, now);
+ 			monitor_drawn = 0;
+ 			if (call_function("lcd_refresh", "") < 0 || monitor_failed)
+ 				goto close_monitor;
+ 			if (monitor_drawn && call_function("lcd_drawn", "") < 0)
+ 				goto close_monitor;
+-			next = now + 300;
+-		}
+-		struct pollfd waiting = { .fd = serial, .events = POLLIN };
+-		int ready = poll(&waiting, 1, (int)(next - now));
++			/* With inotify disabled keep the original relative wait. */
++			if (ev.fd >= 0 && (now = milliseconds()) < 0)
++				goto close_monitor;
++		}
++		struct pollfd waiting[] = {
++			{ .fd = serial, .events = POLLIN },
++			{ .fd = ev.fd, .events = POLLIN }
++		};
++		if (monitor_stop)
++			break;
++		int ready = poll(waiting, ev.fd < 0 ? 1 : 2,
++				 now >= next ? 0 : (int)(next - now));
+ 		if (ready < 0 && errno != EINTR)
+ 			goto close_monitor;
+-		if (ready > 0) {
+-			if (!(waiting.revents & POLLIN))
++		if (ready > 0 && waiting[0].revents) {
++			if (!(waiting[0].revents & POLLIN))
+ 				goto close_monitor;
+ 			a125_read_serial_events();
+ 			if (a125_detected < 0)
+@@ -457,10 +470,18 @@
+ 			/* A button edge can request a different page immediately. */
+ 			next = 0;
+ 		}
++		if (ready > 0 && waiting[1].revents) {
++			int changed = lcd_ready(&ev, waiting[1].revents, now);
++			if (changed < 0)
++				lcd_close(&ev);
++			if (changed)
++				next = 0;
++		}
+ 	}
+ 	result = 0;
+ 
+ close_monitor:
++	lcd_close(&ev);
+ 	monitor_active = 0;
+ 	serial_close();
+ restore:
+--- /dev/null
++++ b/lcd-events.h
+@@ -0,0 +1,169 @@
++/* SPDX-License-Identifier: GPL-3.0-or-later
++ * One monitor, one auxiliary descriptor. As for web-watch-events.h,
++ * notifications are hints only. Arm before sampling. On any loss,
++ * reconcile immediately and stay on the original period until restart.
++ * Never read data or acknowledge a transition from a notification. */
++#ifndef REVIVAL_LCD_EVENTS_H
++#define REVIVAL_LCD_EVENTS_H
++#include <errno.h>
++#include <poll.h>
++#include <stdint.h>
++#include <string.h>
++#include <sys/inotify.h>
++#include <time.h>
++#include <unistd.h>
++
++#ifndef LCD_RUN
++#define LCD_RUN "/run"
++#endif
++
++struct lcd_watch {
++	const char *path;
++	const char *names[4];
++};
++enum { LCD_ROOT, LCD_PANEL, LCD_POWER, LCD_THERMAL, LCD_HEALTH, LCD_EVENTS, LCD_N };
++static const struct lcd_watch lcd_dirs[LCD_N] = {
++	[LCD_ROOT]    = {LCD_RUN, {"interface"}},
++	[LCD_PANEL]   = {LCD_RUN "/revival-lcd", {"stage", "backlight-timeout"}},
++	[LCD_POWER]   = {LCD_RUN "/revival-orderly-power", {"status", "safe-poweroff"}},
++	[LCD_THERMAL] = {LCD_RUN "/revival-thermal", {"state", "chassis"}},
++	[LCD_HEALTH]  = {LCD_RUN "/revival-storage-health", {"status.json"}},
++	[LCD_EVENTS]  = {LCD_RUN "/revival-storage-events", {"active-alert", "alert-acknowledged", "lcd-alert"}}
++};
++struct lcd_events {
++	int fd, wd[LCD_N];
++	int64_t until;
++	unsigned wakes;
++};
++
++static void lcd_close(struct lcd_events *w)
++{
++	if (w->fd >= 0)
++		close(w->fd);
++	w->fd = -1;
++}
++
++static int lcd_attach(struct lcd_events *w, int i)
++{
++	uint32_t mask = IN_DONT_FOLLOW | IN_ONLYDIR | IN_MOVE_SELF | IN_DELETE_SELF |
++		IN_DELETE | IN_MOVED_FROM | IN_MOVED_TO;
++	if (i == LCD_ROOT)
++		mask |= IN_CREATE;
++	else
++		mask |= IN_CLOSE_WRITE | IN_ATTRIB;
++	int wd = inotify_add_watch(w->fd, lcd_dirs[i].path, mask);
++	if (wd < 0)
++		return -1;
++	for (int k = 0; k < LCD_N; k++)
++		if (wd == w->wd[k])
++			return -1;
++	w->wd[i] = wd;
++	return 0;
++}
++
++static void lcd_arm(struct lcd_events *w)
++{
++	w->fd = inotify_init1(IN_CLOEXEC | IN_NONBLOCK);
++	if (w->fd < 0)
++		return;
++	for (int i = 0; i < LCD_N; i++)
++		w->wd[i] = -1;
++	/* Some publishers start after S29. Their creation is covered by
++	 * the parent before the first child lookup and subsequent sample. */
++	for (int i = 0; i < LCD_N; i++) {
++		errno = 0;
++		if (lcd_attach(w, i) < 0 && (i <= LCD_PANEL || errno != ENOENT)) {
++			lcd_close(w);
++			return;
++		}
++	}
++	/* Final screens require periodic revalidation even if no file
++	 * changes. Start with the legacy cadence if a transaction exists. */
++	if (access(LCD_RUN "/revival-orderly-power/status", F_OK) == 0 || errno != ENOENT)
++		lcd_close(w);
++}
++
++/* Zero for an unrelated name, positive to resample, negative for loss.
++ * One bounded batch. No loop draining inotify at the expense of UART. */
++static int lcd_changed(struct lcd_events *w, const char *buf, size_t size)
++{
++	int dirty = 0;
++	while (size) {
++		struct inotify_event note;
++		if (size < sizeof(note))
++			return -1;
++		memcpy(&note, buf, sizeof(note));
++		if (note.len > size - sizeof(note) || note.wd < 0 ||
++		    (note.mask & (IN_Q_OVERFLOW | IN_IGNORED | IN_UNMOUNT |
++				  IN_DELETE_SELF | IN_MOVE_SELF)))
++			return -1;
++		const char *name = buf + sizeof(note);
++		if (note.len && !memchr(name, 0, note.len))
++			return -1;
++		int i = 0;
++		while (i < LCD_N && w->wd[i] != note.wd)
++			i++;
++		if (i == LCD_N)
++			return -1;
++		if (!note.len) {
++			/* The storage-health publisher repeats chmod on its
++			 * directory. This does not invalidate the watch. */
++			if (note.mask != (IN_ATTRIB | IN_ISDIR))
++				return -1;
++			size -= sizeof(note);
++			buf = name;
++			continue;
++		}
++		if (i == LCD_ROOT) {
++			for (int k = 1; k < LCD_N; k++) {
++				if (strcmp(name, lcd_dirs[k].path + sizeof(LCD_RUN)))
++					continue;
++				if (w->wd[k] >= 0 || !(note.mask & IN_ISDIR) ||
++				    !(note.mask & (IN_CREATE | IN_MOVED_TO)) ||
++				    lcd_attach(w, k) < 0 || k == LCD_POWER)
++					return -1;
++				dirty = 1;
++			}
++		}
++		for (int k = 0; lcd_dirs[i].names[k]; k++) {
++			if (!strcmp(name, lcd_dirs[i].names[k])) {
++				if (i == LCD_POWER)
++					return -1;
++				dirty = 1;
++			}
++		}
++		size -= sizeof(note) + note.len;
++		buf = name + note.len;
++	}
++	return dirty;
++}
++
++static int lcd_ready(struct lcd_events *w, short flags, int64_t now)
++{
++	char buf[4096];
++	if (now >= w->until) {
++		w->wakes = 0;
++		w->until = now + 1000;
++	}
++	if (flags != POLLIN || ++w->wakes > 32)
++		return -1;
++	ssize_t n = read(w->fd, buf, sizeof(buf));
++	if (n <= 0 || (size_t)n == sizeof(buf))
++		return -1;
++	return lcd_changed(w, buf, (size_t)n);
++}
++
++/* Lua consumes integer uptime seconds from /proc/uptime (CLOCK_BOOTTIME).
++ * Reconcile every second boundary, including when the panel is dark.
++ * An early unrelated wake must never postpone an existing deadline. */
++static int64_t lcd_deadline(struct lcd_events *w, int64_t now)
++{
++	struct timespec up;
++	if (w->fd >= 0) {
++		if (clock_gettime(CLOCK_BOOTTIME, &up) == 0)
++			return now + 1000 - up.tv_nsec / 1000000;
++		lcd_close(w);
++	}
++	return now + 300;
++}
++#endif
