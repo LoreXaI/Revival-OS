@@ -1,5 +1,7 @@
 # Collaudi
 
+**[OPT-02-PHY · Dove conviene anticipare?](opt02phy.md)** · Letture lunghe, cancellazioni, concorrenza NFS e stato del banco.
+
 **[OPT-02 · Quale limite conviene cambiare?](opt02.md)** · NFSD, anticipo di md0, Lighttpd e sensibilità TX.
 
 **[SCHED-00 · Quando avanza il check?](sched00.md)** · Misure isolate, carico tardivo e limiti del confronto.

@@ -1,0 +1,542 @@
+[
+  {
+    "client_write_steps_by_last_read": 66,
+    "fsync_ms": 242.543,
+    "io_written_in_rd": 0,
+    "order": "fw",
+    "pair_ms": 606.939,
+    "profile": "64",
+    "rd_ms": 233.573,
+    "rd_stop_to_first_fsync_ms": 130.823,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.747,
+        9.928,
+        11.615,
+        22.969,
+        22.969
+      ],
+      "256": [
+        4.667,
+        12.518,
+        16.001,
+        34.228,
+        34.228
+      ],
+      "512": [
+        13.426,
+        20.724,
+        38.715,
+        38.715,
+        38.715
+      ],
+      "64": [
+        0.428,
+        4.117,
+        9.737,
+        12.515,
+        20.786
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 128,
+    "start_skew_ms": 26.029,
+    "write_md_sectors_during_rd": 12
+  },
+  {
+    "client_write_steps_by_last_read": 57,
+    "fsync_ms": 197.427,
+    "io_written_in_rd": 0,
+    "order": "fw",
+    "pair_ms": 525.74,
+    "profile": "256",
+    "rd_ms": 189.56,
+    "rd_stop_to_first_fsync_ms": 138.753,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.337,
+        6.058,
+        7.898,
+        11.623,
+        11.623
+      ],
+      "256": [
+        4.323,
+        10.12,
+        12.26,
+        13.61,
+        13.61
+      ],
+      "512": [
+        11.492,
+        16.41,
+        17.819,
+        17.819,
+        17.819
+      ],
+      "64": [
+        0.258,
+        3.779,
+        5.845,
+        11.241,
+        11.421
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 32,
+    "start_skew_ms": 1.2,
+    "write_md_sectors_during_rd": 0
+  },
+  {
+    "client_write_steps_by_last_read": 43,
+    "fsync_ms": 196.526,
+    "io_written_in_rd": 0,
+    "order": "fw",
+    "pair_ms": 571.661,
+    "profile": "512",
+    "rd_ms": 201.052,
+    "rd_stop_to_first_fsync_ms": 174.083,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.606,
+        7.886,
+        8.535,
+        13.433,
+        13.433
+      ],
+      "256": [
+        4.814,
+        10.844,
+        13.757,
+        14.071,
+        14.071
+      ],
+      "512": [
+        12.995,
+        17.555,
+        18.387,
+        18.387,
+        18.387
+      ],
+      "64": [
+        0.433,
+        3.573,
+        7.137,
+        11.343,
+        13.244
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 16,
+    "start_skew_ms": 54.755,
+    "write_md_sectors_during_rd": 12
+  },
+  {
+    "client_write_steps_by_last_read": 59,
+    "fsync_ms": 211.032,
+    "io_written_in_rd": 0,
+    "order": "fw",
+    "pair_ms": 544.897,
+    "profile": "256ra",
+    "rd_ms": 185.682,
+    "rd_stop_to_first_fsync_ms": 148.183,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.264,
+        5.676,
+        8.234,
+        12.458,
+        12.458
+      ],
+      "256": [
+        4.25,
+        8.857,
+        14.548,
+        14.65,
+        14.65
+      ],
+      "512": [
+        10.408,
+        18.962,
+        23.14,
+        23.14,
+        23.14
+      ],
+      "64": [
+        0.281,
+        4.291,
+        5.414,
+        11.33,
+        12.177
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 32,
+    "start_skew_ms": 12.677,
+    "write_md_sectors_during_rd": 12
+  },
+  {
+    "client_write_steps_by_last_read": 56,
+    "fsync_ms": 188.934,
+    "io_written_in_rd": 0,
+    "order": "fw",
+    "pair_ms": 514.551,
+    "profile": "512ra",
+    "rd_ms": 182.094,
+    "rd_stop_to_first_fsync_ms": 143.523,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.36,
+        7.195,
+        8.816,
+        10.952,
+        10.952
+      ],
+      "256": [
+        3.968,
+        9.463,
+        10.186,
+        13.956,
+        13.956
+      ],
+      "512": [
+        10.775,
+        16.749,
+        17.399,
+        17.399,
+        17.399
+      ],
+      "64": [
+        0.261,
+        3.474,
+        6.997,
+        9.352,
+        10.752
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 16,
+    "start_skew_ms": 16.44,
+    "write_md_sectors_during_rd": 12
+  },
+  {
+    "client_write_steps_by_last_read": 67,
+    "fsync_ms": 256.323,
+    "io_written_in_rd": 0,
+    "order": "fw",
+    "pair_ms": 601.162,
+    "profile": "locked",
+    "rd_ms": 232.65,
+    "rd_stop_to_first_fsync_ms": 112.189,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        3.513,
+        9.514,
+        12.094,
+        19.546,
+        19.546
+      ],
+      "256": [
+        4.494,
+        13.07,
+        16.735,
+        22.12,
+        22.12
+      ],
+      "512": [
+        11.81,
+        26.891,
+        29.87,
+        29.87,
+        29.87
+      ],
+      "64": [
+        0.445,
+        4.163,
+        9.315,
+        12.495,
+        17.269
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 128,
+    "start_skew_ms": 31.62,
+    "write_md_sectors_during_rd": 12
+  },
+  {
+    "client_write_steps_by_last_read": 51,
+    "fsync_ms": 237.577,
+    "io_written_in_rd": 0,
+    "order": "rv",
+    "pair_ms": 609.559,
+    "profile": "locked",
+    "rd_ms": 218.976,
+    "rd_stop_to_first_fsync_ms": 153.006,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        3.336,
+        6.731,
+        11.825,
+        17.796,
+        17.796
+      ],
+      "256": [
+        5.282,
+        13.201,
+        13.957,
+        18.751,
+        18.751
+      ],
+      "512": [
+        12.414,
+        18.645,
+        25.431,
+        25.431,
+        25.431
+      ],
+      "64": [
+        0.447,
+        4.389,
+        6.523,
+        12.717,
+        17.605
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 128,
+    "start_skew_ms": 53.257,
+    "write_md_sectors_during_rd": 12
+  },
+  {
+    "client_write_steps_by_last_read": 74,
+    "fsync_ms": 209.416,
+    "io_written_in_rd": 0,
+    "order": "rv",
+    "pair_ms": 502.218,
+    "profile": "512ra",
+    "rd_ms": 193.294,
+    "rd_stop_to_first_fsync_ms": 99.508,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.256,
+        8.263,
+        11.122,
+        13.685,
+        13.685
+      ],
+      "256": [
+        3.923,
+        12.63,
+        13.749,
+        14.305,
+        14.305
+      ],
+      "512": [
+        12.531,
+        17.642,
+        17.923,
+        17.923,
+        17.923
+      ],
+      "64": [
+        0.405,
+        3.111,
+        8.074,
+        11.824,
+        12.932
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 16,
+    "start_skew_ms": 2.681,
+    "write_md_sectors_during_rd": 2
+  },
+  {
+    "client_write_steps_by_last_read": 66,
+    "fsync_ms": 211.156,
+    "io_written_in_rd": 0,
+    "order": "rv",
+    "pair_ms": 510.508,
+    "profile": "256ra",
+    "rd_ms": 187.518,
+    "rd_stop_to_first_fsync_ms": 111.834,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.172,
+        6.664,
+        10.857,
+        14.138,
+        14.138
+      ],
+      "256": [
+        3.968,
+        12.867,
+        14.157,
+        14.754,
+        14.754
+      ],
+      "512": [
+        10.938,
+        17.943,
+        19.145,
+        19.145,
+        19.145
+      ],
+      "64": [
+        0.416,
+        3.189,
+        6.38,
+        13.319,
+        13.95
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 32,
+    "start_skew_ms": 7.459,
+    "write_md_sectors_during_rd": 2
+  },
+  {
+    "client_write_steps_by_last_read": 62,
+    "fsync_ms": 188.391,
+    "io_written_in_rd": 0,
+    "order": "rv",
+    "pair_ms": 529.1,
+    "profile": "512",
+    "rd_ms": 207.439,
+    "rd_stop_to_first_fsync_ms": 133.27,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.265,
+        8.228,
+        9.678,
+        18.715,
+        18.715
+      ],
+      "256": [
+        4.131,
+        11.027,
+        13.837,
+        21.49,
+        21.49
+      ],
+      "512": [
+        12.558,
+        17.714,
+        28.17,
+        28.17,
+        28.17
+      ],
+      "64": [
+        0.412,
+        3.329,
+        8.028,
+        13.026,
+        18.139
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 16,
+    "start_skew_ms": 30.723,
+    "write_md_sectors_during_rd": 12
+  },
+  {
+    "client_write_steps_by_last_read": 54,
+    "fsync_ms": 209.528,
+    "io_written_in_rd": 0,
+    "order": "rv",
+    "pair_ms": 576.94,
+    "profile": "256",
+    "rd_ms": 214.321,
+    "rd_stop_to_first_fsync_ms": 153.091,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.629,
+        9.087,
+        10.445,
+        17.311,
+        17.311
+      ],
+      "256": [
+        4.342,
+        13.374,
+        14.991,
+        19.318,
+        19.318
+      ],
+      "512": [
+        10.936,
+        19.316,
+        24.917,
+        24.917,
+        24.917
+      ],
+      "64": [
+        0.416,
+        3.68,
+        8.773,
+        12.166,
+        17.073
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 32,
+    "start_skew_ms": 46.11,
+    "write_md_sectors_during_rd": 12
+  },
+  {
+    "client_write_steps_by_last_read": 60,
+    "fsync_ms": 237.213,
+    "io_written_in_rd": 0,
+    "order": "rv",
+    "pair_ms": 596.494,
+    "profile": "64",
+    "rd_ms": 226.164,
+    "rd_stop_to_first_fsync_ms": 133.117,
+    "reader_p50_90_95_99_max_ms_by_KiB": {
+      "128": [
+        2.985,
+        8.083,
+        12.881,
+        22.145,
+        22.145
+      ],
+      "256": [
+        4.854,
+        13.524,
+        14.009,
+        24.609,
+        24.609
+      ],
+      "512": [
+        12.273,
+        18.68,
+        31.505,
+        31.505,
+        31.505
+      ],
+      "64": [
+        0.444,
+        4.398,
+        7.877,
+        13.153,
+        18.277
+      ]
+    },
+    "rpc_commit_in_rd": 0,
+    "rpc_write_in_rd": 0,
+    "rpc_write_pair": 128,
+    "start_skew_ms": 37.09,
+    "write_md_sectors_during_rd": 12
+  }
+]

@@ -1,0 +1,972 @@
+{
+  "down": [
+    {
+      "client_cpu_ms": [
+        46.001337,
+        152.614292
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 317.46,
+      "fsync_to_sample_ms": 0.194,
+      "longest_read_during_fsync_ms": 4.051,
+      "overlap_ms": 219.801,
+      "pair_cpu_ticks_union_edges": 57,
+      "pair_ms": 586.261,
+      "paired_read_write_commit": [
+        64,
+        32,
+        8
+      ],
+      "profile": "w256ra",
+      "ra_KiB": 256,
+      "rd_ms": 229.405,
+      "reader_during_fsync_ms": 103.302,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.383,
+          9.97,
+          11.382,
+          14.882,
+          14.882
+        ],
+        "256": [
+          4.32,
+          13.618,
+          15.541,
+          21.971,
+          21.971
+        ],
+        "512": [
+          15.351,
+          22.229,
+          26.038,
+          26.038,
+          26.038
+        ],
+        "64": [
+          0.257,
+          6.092,
+          9.768,
+          12.748,
+          14.682
+        ]
+      },
+      "rsize_wsize_B": [
+        524288,
+        262144
+      ],
+      "sampled_proc_ms": 3.091,
+      "server_KiB": 512,
+      "start_skew_ms": 9.604,
+      "strict": {
+        "min_inner_ms": 94.841,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 4,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 576.657,
+      "write_rd_outer": 8,
+      "write_steps_ms": 255.912
+    },
+    {
+      "client_cpu_ms": [
+        45.728499,
+        148.390169
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 265.275,
+      "fsync_to_sample_ms": 0.199,
+      "longest_read_during_fsync_ms": 9.155,
+      "overlap_ms": 209.863,
+      "pair_cpu_ticks_union_edges": 53,
+      "pair_ms": 540.87,
+      "paired_read_write_commit": [
+        64,
+        16,
+        8
+      ],
+      "profile": "r256ra",
+      "ra_KiB": 256,
+      "rd_ms": 213.622,
+      "reader_during_fsync_ms": 82.501,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.406,
+          7.94,
+          12.152,
+          16.478,
+          16.478
+        ],
+        "256": [
+          4.473,
+          13.719,
+          17.074,
+          17.152,
+          17.152
+        ],
+        "512": [
+          12.923,
+          20.259,
+          22.397,
+          22.397,
+          22.397
+        ],
+        "64": [
+          0.31,
+          4.43,
+          7.718,
+          14.627,
+          16.258
+        ]
+      },
+      "rsize_wsize_B": [
+        262144,
+        524288
+      ],
+      "sampled_proc_ms": 3.334,
+      "server_KiB": 512,
+      "start_skew_ms": 3.759,
+      "strict": {
+        "min_inner_ms": 79.181,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 2,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 537.111,
+      "write_rd_outer": 4,
+      "write_steps_ms": 268.303
+    },
+    {
+      "client_cpu_ms": [
+        46.620244,
+        150.693748
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 285.696,
+      "fsync_to_sample_ms": 0.199,
+      "longest_read_during_fsync_ms": 10.319,
+      "overlap_ms": 195.989,
+      "pair_cpu_ticks_union_edges": 54,
+      "pair_ms": 555.37,
+      "paired_read_write_commit": [
+        64,
+        16,
+        8
+      ],
+      "profile": "512ra",
+      "ra_KiB": 256,
+      "rd_ms": 203.183,
+      "reader_during_fsync_ms": 103.212,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.318,
+          6.761,
+          8.309,
+          13.782,
+          13.782
+        ],
+        "256": [
+          5.356,
+          10.406,
+          14.118,
+          15.686,
+          15.686
+        ],
+        "512": [
+          12.099,
+          20.415,
+          20.679,
+          20.679,
+          20.679
+        ],
+        "64": [
+          0.425,
+          4.072,
+          6.501,
+          13.111,
+          13.56
+        ]
+      },
+      "rsize_wsize_B": [
+        524288,
+        524288
+      ],
+      "sampled_proc_ms": 2.839,
+      "server_KiB": 512,
+      "start_skew_ms": 7.194,
+      "strict": {
+        "min_inner_ms": 93.664,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 2,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 548.176,
+      "write_rd_outer": 4,
+      "write_steps_ms": 259.442
+    },
+    {
+      "client_cpu_ms": [
+        43.456043,
+        146.041583
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 269.834,
+      "fsync_to_sample_ms": 0.242,
+      "longest_read_during_fsync_ms": 11.441,
+      "overlap_ms": 205.166,
+      "pair_cpu_ticks_union_edges": 53,
+      "pair_ms": 538.259,
+      "paired_read_write_commit": [
+        64,
+        32,
+        8
+      ],
+      "profile": "256ra",
+      "ra_KiB": 256,
+      "rd_ms": 213.813,
+      "reader_during_fsync_ms": 91.985,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.235,
+          9.236,
+          12.607,
+          17.099,
+          17.099
+        ],
+        "256": [
+          4.344,
+          13.239,
+          14.65,
+          17.719,
+          17.719
+        ],
+        "512": [
+          13.086,
+          21.409,
+          21.935,
+          21.935,
+          21.935
+        ],
+        "64": [
+          0.268,
+          3.681,
+          9.037,
+          13.821,
+          16.898
+        ]
+      },
+      "rsize_wsize_B": [
+        262144,
+        262144
+      ],
+      "sampled_proc_ms": 2.903,
+      "server_KiB": 256,
+      "start_skew_ms": 8.647,
+      "strict": {
+        "min_inner_ms": 86.373,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 4,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 529.612,
+      "write_rd_outer": 9,
+      "write_steps_ms": 256.633
+    },
+    {
+      "client_cpu_ms": [
+        44.164212,
+        145.831662
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 266.269,
+      "fsync_to_sample_ms": 0.195,
+      "longest_read_during_fsync_ms": 3.861,
+      "overlap_ms": 229.738,
+      "pair_cpu_ticks_union_edges": 52,
+      "pair_ms": 536.629,
+      "paired_read_write_commit": [
+        64,
+        16,
+        8
+      ],
+      "profile": "512",
+      "ra_KiB": 128,
+      "rd_ms": 233.421,
+      "reader_during_fsync_ms": 104.87,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          3.076,
+          9.351,
+          11.11,
+          12.38,
+          12.38
+        ],
+        "256": [
+          5.56,
+          13.018,
+          14.321,
+          14.455,
+          14.455
+        ],
+        "512": [
+          14.54,
+          19.417,
+          19.74,
+          19.74,
+          19.74
+        ],
+        "64": [
+          0.42,
+          6.545,
+          9.152,
+          11.985,
+          12.181
+        ]
+      },
+      "rsize_wsize_B": [
+        524288,
+        524288
+      ],
+      "sampled_proc_ms": 3.047,
+      "server_KiB": 512,
+      "start_skew_ms": 3.683,
+      "strict": {
+        "min_inner_ms": 83.236,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 2,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 532.946,
+      "write_rd_outer": 6,
+      "write_steps_ms": 263.435
+    },
+    {
+      "client_cpu_ms": [
+        44.891878,
+        147.008544
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 287.633,
+      "fsync_to_sample_ms": 0.195,
+      "longest_read_during_fsync_ms": 4.913,
+      "overlap_ms": 211.249,
+      "pair_cpu_ticks_union_edges": 54,
+      "pair_ms": 545.295,
+      "paired_read_write_commit": [
+        64,
+        32,
+        8
+      ],
+      "profile": "256",
+      "ra_KiB": 128,
+      "rd_ms": 221.769,
+      "reader_during_fsync_ms": 92.86,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.564,
+          10.65,
+          11.407,
+          17.345,
+          17.345
+        ],
+        "256": [
+          4.38,
+          14.185,
+          17.607,
+          20.068,
+          20.068
+        ],
+        "512": [
+          8.963,
+          23.86,
+          31.792,
+          31.792,
+          31.792
+        ],
+        "64": [
+          0.278,
+          3.643,
+          10.42,
+          13.635,
+          17.135
+        ]
+      },
+      "rsize_wsize_B": [
+        262144,
+        262144
+      ],
+      "sampled_proc_ms": 2.689,
+      "server_KiB": 256,
+      "start_skew_ms": 10.52,
+      "strict": {
+        "min_inner_ms": 74.951,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 4,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 534.775,
+      "write_rd_outer": 8,
+      "write_steps_ms": 244.258
+    },
+    {
+      "client_cpu_ms": [
+        46.713044,
+        149.9065
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 317.299,
+      "fsync_to_sample_ms": 0.199,
+      "longest_read_during_fsync_ms": 4.88,
+      "overlap_ms": 252.772,
+      "pair_cpu_ticks_union_edges": 60,
+      "pair_ms": 598.668,
+      "paired_read_write_commit": [
+        128,
+        128,
+        8
+      ],
+      "profile": "64",
+      "ra_KiB": 128,
+      "rd_ms": 261.465,
+      "reader_during_fsync_ms": 118.451,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          3.621,
+          11.861,
+          14.395,
+          16.578,
+          16.578
+        ],
+        "256": [
+          5.193,
+          16.539,
+          17.092,
+          17.273,
+          17.273
+        ],
+        "512": [
+          15.15,
+          24.337,
+          30.087,
+          30.087,
+          30.087
+        ],
+        "64": [
+          0.465,
+          4.474,
+          11.132,
+          14.41,
+          15.692
+        ]
+      },
+      "rsize_wsize_B": [
+        65536,
+        65536
+      ],
+      "sampled_proc_ms": 3.294,
+      "server_KiB": 64,
+      "start_skew_ms": 8.693,
+      "strict": {
+        "min_inner_ms": 88.931,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 16,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 589.975,
+      "write_rd_outer": 47,
+      "write_steps_ms": 269.183
+    }
+  ],
+  "up": [
+    {
+      "client_cpu_ms": [
+        50.5025,
+        154.077288
+      ],
+      "commit_rd_outer": 3,
+      "fsync_ms": 377.225,
+      "fsync_to_sample_ms": 0.222,
+      "longest_read_during_fsync_ms": 21.946,
+      "overlap_ms": 312.926,
+      "pair_cpu_ticks_union_edges": 65,
+      "pair_ms": 652.296,
+      "paired_read_write_commit": [
+        128,
+        128,
+        8
+      ],
+      "profile": "64",
+      "ra_KiB": 128,
+      "rd_ms": 312.926,
+      "reader_during_fsync_ms": 188.357,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          3.652,
+          10.803,
+          14.399,
+          23.041,
+          23.041
+        ],
+        "256": [
+          7.928,
+          15.435,
+          23.066,
+          30.895,
+          30.895
+        ],
+        "512": [
+          17.966,
+          28.057,
+          38.849,
+          38.849,
+          38.849
+        ],
+        "64": [
+          0.462,
+          8.158,
+          10.351,
+          21.386,
+          21.946
+        ]
+      },
+      "rsize_wsize_B": [
+        65536,
+        65536
+      ],
+      "sampled_proc_ms": 3.182,
+      "server_KiB": 64,
+      "start_skew_ms": -12.122,
+      "strict": {
+        "min_inner_ms": 215.775,
+        "rpc_COMMIT": 2,
+        "rpc_WRITE": 32,
+        "strict_samples": 3
+      },
+      "sync_inside": 3,
+      "wr_ms": 652.296,
+      "write_rd_outer": 48,
+      "write_steps_ms": 271.667
+    },
+    {
+      "client_cpu_ms": [
+        46.792622,
+        148.631003
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 292.506,
+      "fsync_to_sample_ms": 0.192,
+      "longest_read_during_fsync_ms": 0.0,
+      "overlap_ms": 222.434,
+      "pair_cpu_ticks_union_edges": 53,
+      "pair_ms": 557.28,
+      "paired_read_write_commit": [
+        64,
+        32,
+        8
+      ],
+      "profile": "256",
+      "ra_KiB": 128,
+      "rd_ms": 222.434,
+      "reader_during_fsync_ms": 90.668,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.363,
+          9.01,
+          11.793,
+          13.815,
+          13.815
+        ],
+        "256": [
+          5.059,
+          14.044,
+          14.384,
+          14.436,
+          14.436
+        ],
+        "512": [
+          14.288,
+          21.486,
+          25.272,
+          25.272,
+          25.272
+        ],
+        "64": [
+          0.413,
+          4.568,
+          8.788,
+          13.235,
+          13.613
+        ]
+      },
+      "rsize_wsize_B": [
+        262144,
+        262144
+      ],
+      "sampled_proc_ms": 2.93,
+      "server_KiB": 256,
+      "start_skew_ms": -4.469,
+      "strict": {
+        "min_inner_ms": 98.064,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 4,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 557.28,
+      "write_rd_outer": 8,
+      "write_steps_ms": 261.652
+    },
+    {
+      "client_cpu_ms": [
+        47.70671,
+        149.121454
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 280.958,
+      "fsync_to_sample_ms": 0.198,
+      "longest_read_during_fsync_ms": 13.862,
+      "overlap_ms": 222.734,
+      "pair_cpu_ticks_union_edges": 52,
+      "pair_ms": 550.396,
+      "paired_read_write_commit": [
+        64,
+        16,
+        8
+      ],
+      "profile": "512",
+      "ra_KiB": 128,
+      "rd_ms": 222.734,
+      "reader_during_fsync_ms": 92.61,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          3.056,
+          6.65,
+          9.81,
+          14.194,
+          14.194
+        ],
+        "256": [
+          5.431,
+          11.432,
+          13.447,
+          14.869,
+          14.869
+        ],
+        "512": [
+          14.344,
+          20.37,
+          21.138,
+          21.138,
+          21.138
+        ],
+        "64": [
+          0.419,
+          4.579,
+          6.42,
+          12.408,
+          13.862
+        ]
+      },
+      "rsize_wsize_B": [
+        524288,
+        524288
+      ],
+      "sampled_proc_ms": 2.762,
+      "server_KiB": 512,
+      "start_skew_ms": -4.509,
+      "strict": {
+        "min_inner_ms": 94.682,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 2,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 550.396,
+      "write_rd_outer": 5,
+      "write_steps_ms": 266.478
+    },
+    {
+      "client_cpu_ms": [
+        46.461205,
+        150.269082
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 284.978,
+      "fsync_to_sample_ms": 0.201,
+      "longest_read_during_fsync_ms": 3.463,
+      "overlap_ms": 209.161,
+      "pair_cpu_ticks_union_edges": 54,
+      "pair_ms": 548.601,
+      "paired_read_write_commit": [
+        64,
+        32,
+        8
+      ],
+      "profile": "256ra",
+      "ra_KiB": 256,
+      "rd_ms": 212.936,
+      "reader_during_fsync_ms": 87.032,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.649,
+          6.769,
+          8.256,
+          14.275,
+          14.275
+        ],
+        "256": [
+          5.573,
+          10.996,
+          12.481,
+          16.119,
+          16.119
+        ],
+        "512": [
+          11.424,
+          20.937,
+          25.072,
+          25.072,
+          25.072
+        ],
+        "64": [
+          0.432,
+          4.604,
+          6.547,
+          11.503,
+          14.049
+        ]
+      },
+      "rsize_wsize_B": [
+        262144,
+        262144
+      ],
+      "sampled_proc_ms": 2.698,
+      "server_KiB": 256,
+      "start_skew_ms": 3.775,
+      "strict": {
+        "min_inner_ms": 92.448,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 4,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 544.826,
+      "write_rd_outer": 8,
+      "write_steps_ms": 256.949
+    },
+    {
+      "client_cpu_ms": [
+        47.808127,
+        148.196166
+      ],
+      "commit_rd_outer": 3,
+      "fsync_ms": 266.883,
+      "fsync_to_sample_ms": 0.193,
+      "longest_read_during_fsync_ms": 1.813,
+      "overlap_ms": 242.053,
+      "pair_cpu_ticks_union_edges": 54,
+      "pair_ms": 535.542,
+      "paired_read_write_commit": [
+        64,
+        16,
+        8
+      ],
+      "profile": "512ra",
+      "ra_KiB": 256,
+      "rd_ms": 242.053,
+      "reader_during_fsync_ms": 103.99,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.376,
+          9.935,
+          12.141,
+          16.259,
+          16.259
+        ],
+        "256": [
+          4.991,
+          14.845,
+          18.602,
+          19.526,
+          19.526
+        ],
+        "512": [
+          16.092,
+          24.064,
+          27.147,
+          27.147,
+          27.147
+        ],
+        "64": [
+          0.364,
+          6.238,
+          9.711,
+          12.271,
+          16.035
+        ]
+      },
+      "rsize_wsize_B": [
+        524288,
+        524288
+      ],
+      "sampled_proc_ms": 2.737,
+      "server_KiB": 512,
+      "start_skew_ms": -3.578,
+      "strict": {
+        "min_inner_ms": 156.499,
+        "rpc_COMMIT": 2,
+        "rpc_WRITE": 4,
+        "strict_samples": 3
+      },
+      "sync_inside": 3,
+      "wr_ms": 535.542,
+      "write_rd_outer": 6,
+      "write_steps_ms": 265.729
+    },
+    {
+      "client_cpu_ms": [
+        49.270913,
+        154.751668
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 298.49,
+      "fsync_to_sample_ms": 0.199,
+      "longest_read_during_fsync_ms": 3.495,
+      "overlap_ms": 220.952,
+      "pair_cpu_ticks_union_edges": 55,
+      "pair_ms": 567.225,
+      "paired_read_write_commit": [
+        64,
+        16,
+        8
+      ],
+      "profile": "r256ra",
+      "ra_KiB": 256,
+      "rd_ms": 225.001,
+      "reader_during_fsync_ms": 108.777,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.589,
+          8.148,
+          11.389,
+          14.948,
+          14.948
+        ],
+        "256": [
+          4.424,
+          15.018,
+          16.395,
+          17.629,
+          17.629
+        ],
+        "512": [
+          13.652,
+          22.075,
+          22.976,
+          22.976,
+          22.976
+        ],
+        "64": [
+          0.419,
+          4.617,
+          7.926,
+          13.848,
+          14.727
+        ]
+      },
+      "rsize_wsize_B": [
+        262144,
+        524288
+      ],
+      "sampled_proc_ms": 3.223,
+      "server_KiB": 512,
+      "start_skew_ms": 4.049,
+      "strict": {
+        "min_inner_ms": 107.203,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 2,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 563.176,
+      "write_rd_outer": 4,
+      "write_steps_ms": 261.264
+    },
+    {
+      "client_cpu_ms": [
+        44.378745,
+        142.308501
+      ],
+      "commit_rd_outer": 2,
+      "fsync_ms": 296.113,
+      "fsync_to_sample_ms": 0.172,
+      "longest_read_during_fsync_ms": 14.738,
+      "overlap_ms": 208.369,
+      "pair_cpu_ticks_union_edges": 54,
+      "pair_ms": 542.809,
+      "paired_read_write_commit": [
+        64,
+        32,
+        8
+      ],
+      "profile": "w256ra",
+      "ra_KiB": 256,
+      "rd_ms": 213.93,
+      "reader_during_fsync_ms": 88.43,
+      "reader_p50_90_95_99_max_ms_by_KiB": {
+        "128": [
+          2.728,
+          8.215,
+          10.505,
+          15.064,
+          15.064
+        ],
+        "256": [
+          4.675,
+          13.127,
+          15.712,
+          16.487,
+          16.487
+        ],
+        "512": [
+          13.476,
+          21.184,
+          23.782,
+          23.782,
+          23.782
+        ],
+        "64": [
+          0.326,
+          3.865,
+          8.017,
+          14.33,
+          14.738
+        ]
+      },
+      "rsize_wsize_B": [
+        524288,
+        262144
+      ],
+      "sampled_proc_ms": 2.731,
+      "server_KiB": 512,
+      "start_skew_ms": 5.561,
+      "strict": {
+        "min_inner_ms": 83.06,
+        "rpc_COMMIT": 1,
+        "rpc_WRITE": 4,
+        "strict_samples": 2
+      },
+      "sync_inside": 2,
+      "wr_ms": 537.248,
+      "write_rd_outer": 8,
+      "write_steps_ms": 238.232
+    }
+  ]
+}

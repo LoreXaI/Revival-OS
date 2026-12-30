@@ -1,0 +1,199 @@
+{
+  "ejp_ipg_6281": {
+    "field_max_ns": 81915,
+    "queues": [
+      2,
+      3
+    ],
+    "step_ns": 5
+  },
+  "interpretation": "200 MHz, 8 cycles/tick, no PTP. Hypotheses, no register access.",
+  "readback": null,
+  "scenarios": {
+    "100": {
+      "equivalent_ns_at_requested_rate": 655360,
+      "initial_B": 8192,
+      "packed10": {
+        "capacity_B": 16776960,
+        "outside_fields": "0x0",
+        "saturated_count": "0x3fffc000",
+        "token": 32
+      },
+      "request": {
+        "capacity_blocks": 65535,
+        "queue_config": "0x3fffc20",
+        "queue_initial": "0x80000",
+        "rate": 32,
+        "rounded_mtu_blocks": 6
+      },
+      "table457": {
+        "capacity_B": 261888,
+        "outside_fields": "0x8000",
+        "saturated_count": "0xffc000",
+        "token": 31776
+      }
+    },
+    "250": {
+      "equivalent_ns_at_requested_rate": 655360,
+      "initial_B": 20480,
+      "packed10": {
+        "capacity_B": 16776960,
+        "outside_fields": "0x0",
+        "saturated_count": "0x3fffc000",
+        "token": 80
+      },
+      "request": {
+        "capacity_blocks": 65535,
+        "queue_config": "0x3fffc50",
+        "queue_initial": "0x140000",
+        "rate": 80,
+        "rounded_mtu_blocks": 6
+      },
+      "table457": {
+        "capacity_B": 261888,
+        "outside_fields": "0x8000",
+        "saturated_count": "0xffc000",
+        "token": 31824
+      }
+    },
+    "500": {
+      "equivalent_ns_at_requested_rate": 655360,
+      "initial_B": 40960,
+      "packed10": {
+        "capacity_B": 16776960,
+        "outside_fields": "0x0",
+        "saturated_count": "0x3fffc000",
+        "token": 160
+      },
+      "request": {
+        "capacity_blocks": 65535,
+        "queue_config": "0x3fffca0",
+        "queue_initial": "0x280000",
+        "rate": 160,
+        "rounded_mtu_blocks": 6
+      },
+      "table457": {
+        "capacity_B": 261888,
+        "outside_fields": "0x8000",
+        "saturated_count": "0xffc000",
+        "token": 31904
+      }
+    },
+    "750": {
+      "equivalent_ns_at_requested_rate": 655360,
+      "initial_B": 61440,
+      "packed10": {
+        "capacity_B": 16776960,
+        "outside_fields": "0x0",
+        "saturated_count": "0x3fffc000",
+        "token": 240
+      },
+      "request": {
+        "capacity_blocks": 65535,
+        "queue_config": "0x3fffcf0",
+        "queue_initial": "0x3c0000",
+        "rate": 240,
+        "rounded_mtu_blocks": 6
+      },
+      "table457": {
+        "capacity_B": 261888,
+        "outside_fields": "0x8000",
+        "saturated_count": "0xffc000",
+        "token": 31984
+      }
+    },
+    "900": {
+      "equivalent_ns_at_requested_rate": 655360,
+      "initial_B": 73728,
+      "packed10": {
+        "capacity_B": 16384,
+        "outside_fields": "0x0",
+        "saturated_count": "0x100000",
+        "token": 288
+      },
+      "request": {
+        "capacity_blocks": 64,
+        "queue_config": "0x10120",
+        "queue_initial": "0x480000",
+        "rate": 288,
+        "rounded_mtu_blocks": 6
+      },
+      "table457": {
+        "capacity_B": 256,
+        "outside_fields": "0x0",
+        "saturated_count": "0x4000",
+        "token": 288
+      }
+    },
+    "1000": {
+      "equivalent_ns_at_requested_rate": 655360,
+      "initial_B": 81920,
+      "packed10": {
+        "capacity_B": 16776960,
+        "outside_fields": "0x0",
+        "saturated_count": "0x3fffc000",
+        "token": 320
+      },
+      "request": {
+        "capacity_blocks": 65535,
+        "queue_config": "0x3fffd40",
+        "queue_initial": "0x500000",
+        "rate": 320,
+        "rounded_mtu_blocks": 6
+      },
+      "table457": {
+        "capacity_B": 261888,
+        "outside_fields": "0x8000",
+        "saturated_count": "0xffc000",
+        "token": 32064
+      }
+    }
+  },
+  "sensitivity": {
+    "cap16384_threshold0_clamp": {
+      "duration_ns": 79077840,
+      "first_pause_after_B": 154936,
+      "ineligible": false,
+      "max_train_B": 154936
+    },
+    "cap16384_threshold0_retain": {
+      "duration_ns": 78568120,
+      "first_pause_after_B": 695400,
+      "ineligible": false,
+      "max_train_B": 695400
+    },
+    "cap16384_threshold1536_clamp": {
+      "duration_ns": 79091480,
+      "first_pause_after_B": 140456,
+      "ineligible": false,
+      "max_train_B": 140456
+    },
+    "cap16384_threshold1536_retain": {
+      "duration_ns": 78581760,
+      "first_pause_after_B": 680920,
+      "ineligible": false,
+      "max_train_B": 680920
+    },
+    "cap256_threshold0_clamp": {
+      "duration_ns": 79221200,
+      "first_pause_after_B": 2896,
+      "ineligible": false,
+      "max_train_B": 2896
+    },
+    "cap256_threshold0_retain": {
+      "duration_ns": 78568120,
+      "first_pause_after_B": 695400,
+      "ineligible": false,
+      "max_train_B": 695400
+    },
+    "cap256_threshold1536_clamp": {
+      "bytes_before_stop": 0,
+      "ineligible": true
+    },
+    "cap256_threshold1536_retain": {
+      "bytes_before_stop": 680920,
+      "ineligible": true
+    }
+  },
+  "tclk_Hz": 200000000
+}

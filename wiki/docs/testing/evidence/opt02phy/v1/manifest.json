@@ -1,0 +1,34 @@
+{
+  "attachments": {
+    "contrast.json": "ef8747bc1fd29321ba0538539292d5e3d436dd762afdb292b0463b75ce050d44",
+    "http-results.json": "2a1f5efceb233f957a81b8538900e77085c99477459616bcdd93406309827747",
+    "http.json": "12e9f00ce31942e674ac6a4fdb0488f7d3c9fbd4cb4034a526d5552a4ce74341",
+    "layout.json": "100a6941c83ce2115df0ec40003b98836b7e6fe3c65306d17ac02a1545e7e8e5",
+    "observer.json": "d0f3b59f3cfa481b67af25c882d03d35662bcda3b354d70d9167e7aa483a94c9",
+    "overlap.json": "954556c5453499ad6fb44de64cfba40dd44ee29033529d08cc7dafe5992548a5",
+    "preflight.json": "89c0bebedef4dc00f9204fc60f878fdd334295e830808cc1c9b11f01a44f5e70",
+    "prior.json": "6b154e89d0b8d872e98edb02e46a79784cd6cca2ef90b1de19e3805d2a6fed4f",
+    "qmap.json": "bff052493da6b598ad8e24fca06169374a22d2ef32c8f0a291d993ae288d18f0",
+    "ram.json": "dee84ccd0a3689e969ba66fb6db6385bdb345af7301365910f7ed28eda07aed9"
+  },
+  "candidate": "b91e2f88ebcf1495e5d9201666c8a39709bf2191",
+  "code": "eae04971c89307a01b80a892004079ae797d9bd2",
+  "conditions": "Linux 6.12.119 LDMIA-U, ARM926 256 MiB RAM, 100 Hz, 2 virtual disks, MD RAID1 metadata 1.0, NFSv3 TCP on loopback or isolated HTTP, verification of bytes, EOF, guest teardown.",
+  "forecast": "a36f4eb3ae8f174231dce1d3c749a21c3896e816d80023c45e6d5defe9e2df4a",
+  "limits": "B preflight only. No physical service results. IRQ, throughput and worst pauses are not calibrated forecasts. MAC layouts are simulated alternatives.",
+  "main": "dede857544d6acf3e9f1bfb91a962b63cadbb3fe",
+  "reproduce": [
+    "cd tools/kirkwood-sim/opt02phy",
+    "bash check.sh",
+    "See README.md for private acquisition and extraction"
+  ],
+  "sources": [
+    "ARM926 guest RAID1-OPT-02 11f62d77d875f4bd9d5f309120771cd2bef9480f, LDMIA-U, private console and input hashes in http.json, ram.json and NFS records",
+    "opt02phy/nfs/records.json 7e5b68c4e29bbb9e357d40d55a42906c42a5fd976fdf693da8c97447cd69ae7c",
+    "opt02phy/nfs-review/samples.json 8065f280e19c3fcd0895a5849603b7c53f7a49c1f2ef8e0c4123f752eade5a18",
+    "OPT-02 and HW-TX-01 at ba616bf2e97c6f21c811730357ea5429ffc26e71. Derived clocks and SIM-07C mac.json. Preflight B and extract A hashes in preflight.json. Only selected sysfs and NFS fields."
+  ],
+  "topic": "opt02phy",
+  "units": "Binary MiB and KiB, 512 B sectors. CPU guest busy ticks exclude idle and iowait. Gaps nearest rank p50,p95,p99,max in ms. Doses, diagnostics, write and veto fields defined in kit.",
+  "version": "v1"
+}
