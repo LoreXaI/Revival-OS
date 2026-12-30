@@ -1,12 +1,187 @@
 # Le pause di ricezione dipendono dalla scadenza delle softirq?
 
-**L'attribuzione è aperta.** HR-SOFTIRQ-01 usa DIAG v2 per distinguere il
-limite generico di 2 ms, il lavoro NAPI e la contesa sul core del TS-419P+.
+**Manteniamo il limite originale.** Nelle due COPY osservate con DIAG v2
+le decisioni che sarebbero cambiate con la soglia a 2 ms non coincidono con
+l'inizio delle pause esaminate. A sonde spente il vantaggio di p99 non si
+ripete. Il monitor LCD e il supervisore contribuiscono alla contesa sul
+TS-419P+. La verifica del ring è ancora parziale.
 Il riferimento ordinario della 1.91 resta H3 a 100 Hz, RX128, TX512 e N256.
 Il kit è sperimentale. La stabile 1.90 resta invariata.
 
 [Indice dei collaudi](index.md) · [Origine delle pause e bilancio MAC](asym-01-phy.md) ·
 [Composizione N256](opt-02-phy.md) · [Piano e criteri iniziali](evidence/hr-softirq-01/v1/plan.txt)
+
+## Cosa spiega le pause su GE0?
+
+**Il limite generale delle softirq a 2 ms non supera la selezione.** Sul
+Feroceon a 100 Hz il primo controllo è già abbastanza frequente nei due
+trasferimenti osservati. Non c'è evidenza per spostare la scadenza dentro
+`net_rx_action()`, leggere il tempo per ogni pacchetto o modificare i
+crediti di H3.
+
+Il passaggio fisico ha conservato la p1 N256, USB e vassoi estratti a
+macchina spenta durante la programmazione. Il kernel H3 non espone MTD.
+Per il confronto precedente al recupero vendor era disponibile la copia
+dell'installazione H3. A partire dal soccorso QTS sono disponibili due
+letture identiche prima e due dopo. U-Boot, ambiente, coda e RootFS2
+coincidevano con il riferimento, la configurazione NAS dopo normalizzazione
+di quattro campi dei metadati ext2. La scrittura ha conservato tutta la
+configurazione al bordo QTS. Il modello del writer sul banco usa padding
+zero, distinto da quello generico a FF. RootFS1 è stata ripristinata dopo
+il passaggio vendor. TFTP ritirato, soccorso in RAM verificato senza supporti,
+quindi avvio installato con i supporti originali. Media, con avvio automatico
+disabilitato, è stata ripristinata con il comando nativo dopo il primo veto
+sulla presenza del processo. Nessuna modifica alle sue impostazioni.
+
+### Cosa cambia con lo stesso ricevitore e le sonde spente?
+
+Quattro COPY su GE0, 256 MiB per passaggio, 4.096 blocchi da 64 KiB.
+Il tempo di trasferimento include l'avvio. I quantili e la somma
+dell'eccesso oltre 2 ms si riferiscono ai 4.095 intervalli fra consegne.
+Il processo verifica l'uscita del custode ogni 16 blocchi. HR usa il
+regolatore senza sonde. REF nella DIAG conserva la decisione originale,
+ma il codice diagnostico compilato può avere un costo residuo. Il controllo
+FULL separato con HR ha verificato tutti i byte a 74,32 MiB/s.
+
+| Ordine | Modo | MiB/s | Processo ms/MiB | CPU globale ms/MiB | p99 ms | Oltre 2 ms | Eccesso ms | Ritrasmissioni / DSACK |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | REF | 107,907 | 8,574 | 9,688 | 1,262 | 23 | 72,53 | 1 / 1 |
+| 2 | HR | 108,224 | 8,468 | 9,766 | 0,889 | 21 | 97,51 | 2 / 2 |
+| 3 | HR | 111,461 | 8,447 | 9,453 | 0,786 | 17 | 45,67 | 0 / 0 |
+| 4 | REF | 111,410 | 8,293 | 9,258 | 0,785 | 12 | 39,55 | 0 / 0 |
+
+La CPU globale include gli altri lavori entro i bordi e la risoluzione di
+10 ms dei contatori. HR guadagna 0,29% e 0,05% in banda, sotto il 2% e
+sotto lo scarto fra riferimenti. Il beneficio di p99 scompare nel ritorno.
+L'eccesso cresce con HR in entrambi i confronti, entro la dispersione delle
+REF. Manca una prova di peggioramento sistematico. Nessun errore MAC,
+overrun o scarto nei cinque passaggi. I due zeri non dimostrano un effetto
+sulle ritrasmissioni.
+
+70 dei 73 intervalli oltre 2 ms iniziano tra 7 e 9 ms del ciclo monotono
+assoluto modulo 10 ms. Solo tre coincidono con il controllo ogni MiB.
+Si contano 25 coppie di inizi distanti 310 ± 1 ms entro la stessa dose,
+contro 2, 2, 3 e 3 a 290, 300, 320 e 330 ms. Non sono 25 episodi indipendenti.
+La fase del tick reale e il processo coinvolto non si deducono da questi
+soli tempi.
+
+### Quali attività coincidono con le pause?
+
+Una prima ammissione del controllo a 16 e 13 blocchi si è fermata prima
+dei dati, al controllo storage. Dopo la verifica del punto di arresto e
+il rinnovo nativo con i dischi già attivi è stata ammessa una nuova
+finestra. Sei COPY da 256 MiB, sequenza REF, OBS, REF per ciascun periodo
+di custodia. La modalità OBS 704 mantiene il comportamento a jiffies.
+
+| Controllo ogni | REF iniziale | OBS | REF finale | p99 nelle tre dosi, ms | Ritrasmissioni nelle tre dosi |
+|---|---:|---:|---:|---|---|
+| 16 blocchi | 92,45 | 111,22 | 105,40 | 8,15 / 0,77 / 1,26 | 12 / 0 / 1 |
+| 13 blocchi | 51,77 | 86,69 | 80,98 | 20,57 / 9,41 / 10,36 | 63 / 24 / 23 |
+
+Le velocità sono in MiB/s. Le due OBS non sono più lente di entrambe le
+proprie REF. La dispersione e il lavoro concorrente impediscono di
+stimare finemente il costo della sonda o di preferire uno dei due periodi.
+Le tracce contengono 41.235 e 42.502 record senza perdite. Fra la prima e
+l'ultima consegna il primo controllo per ciclo ha richiesto al massimo
+0,342 e 0,340 ms. Su 12.762 e 13.009 controlli, solo 77 e 144 avevano
+lavoro pendente e lasciavano spazio alla scelta temporale. La decisione
+virtuale sarebbe cambiata 38 e 25 volte. Nessuna di queste divergenze
+cade nei 2 ms prima o dopo gli inizi delle pause lunghe coperti dal
+confronto con intervalli brevi. Il controllo richiede i 2 ms precedenti coperti da intervalli brevi e considera il primo disaccordo di ogni ciclo.
+
+Il monitor LCD è corrente in 7 pause su 10 e 9 su 73. Dei 14 periodi
+fra risvegli osservati, 12 durano 31 tick e due 32. Nella prima traccia
+tutte e quattro le coppie a 310 ms vedono il monitor alle due estremità.
+Nella seconda accade per 6 coppie su 31 e le quattro distanze di controllo
+producono 29, 24, 26 e 26 coppie. La semplice ricorrenza è poco specifica
+durante una concentrazione di pause.
+
+Nella seconda traccia, in 55 delle 64 pause senza LCD è corrente la
+famiglia di `revival-supervise`. In queste pause alla famiglia competono
+448 ms di calendario, incluse interruzioni. Anche il processo di controllo
+termico compare in 16 intervalli. I gruppi possono sovrapporsi nella stessa
+pausa. Una residenza durante l'attesa del ricevitore pronto misura un
+contributo potenziale. Nessuno di questi tempi rappresenta automaticamente
+lavoro evitabile.
+
+### Che cosa dicono le cause di interrupt?
+
+Nel primo controllo diagnostico a 16 MiB sono stati completati tre COPY
+e un FULL integro. Il turno è **escluso dalla graduatoria**. Il preambolo
+aveva usato un trattino in due assegnazioni di shell superflue e ha emesso
+due errori. Il trasferimento e la verifica degli eseguibili hanno usato
+una tabella separata. Il replay della shell ARM ha riprodotto i due errori
+e poi l'assenza di errori con le assegnazioni rimosse e arresto anticipato
+su errore. Nessuna ripetizione del lotto.
+
+La traccia 963 da 7.229 eventi resta descrittiva. Su 971 IRQ complessivi
+602 presentano solo RX, 349 TxEnd e completamento insieme senza RX,
+17 le tre cause, 3 solo TxEnd. Nessun completamento isolato. Si contano
+altri 39 TxEnd rilevati nei poll. Su 408 controlli di riavvio della coda
+i puntatori coincidono sempre. Il tempo inclusivo dei controlli è 231 µs,
+nessuna riattivazione. Dei 482 descrittori recuperati normalmente, 37
+ricadono in 36 poll attribuibili a un'origine RX esclusiva. Il conteggio
+non dimostra che si sarebbero potuti risparmiare altrettanti interrupt.
+
+Nel solo regime fra prima e ultima consegna la classe più popolata per gli
+IRQ con RX è centrata a 248 µs con ampiezza 8 µs, 513 su 552 intervalli.
+Nessuno entro 192 ± 8 µs. Per i lotti positivi la moda è 20 descrittori,
+104 su 577, con soli quattro lotti da 16. Descrittori, segmenti TCP,
+quanti H3 e IRQ sono unità diverse. La configurazione rilevata è RX250/TX0.
+Non si giustifica una modifica della moderazione con queste sole osservazioni.
+
+### Che cosa resta utilizzabile su GE1?
+
+Il confronto con l'i3 diretto ha isolato RX128 dopo una riapertura
+a capacità invariata, con GE0 riservata alla gestione. Entrambe le FULL
+da 256 MiB sono integre. Il custode ha convalidato soltanto quella libera.
+
+| RX128 | MiB/s | p95 ms | p99 ms | Massimo ms | Pause >2 ms | Ritrasmissioni / DSACK |
+|---|---:|---:|---:|---:|---:|---:|
+| Libera | 76,49 | 1,184 | 1,323 | 9,76 | 17 / 4.095 | 1 / 1 |
+| Raffiche, diagnostica | 49,26 | 1,226 | 1,473 | 16,08 | 21 / 3.584 | 3 / 3 |
+
+Le raffiche hanno 8 blocchi ogni 10 ms o più. I quantili interni escludono
+le 511 frontiere, 491 delle quali superano 2 ms. Il mittente ha drenato il
+TCP in entrambi i casi. Sulla seconda dose il controllo storage successivo
+ha rifiutato il confronto dell'intera sestupla di protezione prima di
+`READBACK` e `DRAINED`. Il codice 1 è lo stato di uscita del confronto.
+Non è stato salvato il bit che lo ha causato. Sono compatibili con il
+risultato una protezione attiva e una decisione provvisoria in attesa di
+pubblicazione. Il riscontro indipendente ha poi verificato protezioni
+ordinarie, indirizzo temporaneo ritirato e RX128 ripristinato.
+
+I 40 contatori prima e dopo riapertura, trasferimenti e rientro non
+mostrano nuovi errori MAC o overrun. `rx_discard` e multicast aumentano
+entrambi di uno alla riapertura e di uno durante il primo passaggio.
+Non si può identificare il pacchetto scartato. I segmenti dati emessi
+e ricevuti coincidono nei due passaggi. **Nessun dato RX256 in questo
+lotto**. Il vantaggio storico di RX256 resta da confermare in ordine inverso.
+Non si attribuisce al nuovo controllo la classificazione dei 30 errori
+della prima campagna.
+
+### Come ripetere i confronti fisici dai dati conservati?
+
+Con gli [strumenti al commit 2e81950](https://github.com/LoreXaI/Revival-OS/tree/2e8195058c159830c6c4479236646f329540b555/tools/hr-softirq-01)
+usare le [serie GE0 e le tracce con TID rinumerati](evidence/hr-softirq-01/v2/ge0.json),
+il [metodo e le impronte delle fonti](evidence/hr-softirq-01/v2/method.txt)
+e il [manifesto GE0](evidence/hr-softirq-01/v2/SHA256SUMS.txt). Il campo
+`steady` limita il conteggio dei controlli al tratto fra prima e ultima
+consegna, mentre `trace` copre anche il lavoro ai bordi.
+
+Su GE1 sono disponibili [campioni](evidence/hr-softirq-01/ge1-v1/samples.json),
+[risultati](evidence/hr-softirq-01/ge1-v1/report.json),
+[istruzioni e limiti](evidence/hr-softirq-01/ge1-v1/METHOD.txt),
+[impronte dei riduttori](evidence/hr-softirq-01/ge1-v1/sources.json)
+e [manifesto GE1](evidence/hr-softirq-01/ge1-v1/SHA256SUMS.txt).
+
+```sh
+e=wiki/docs/testing/evidence/hr-softirq-01
+(cd "$e/v2" && sha256sum -c SHA256SUMS.txt)
+(cd "$e/ge1-v1" && sha256sum -c SHA256SUMS.txt)
+python3 -B tools/hr-softirq-01/physical.py "$e/v2/ge0.json"
+python3 -B tools/hr-softirq-01/ge1_replay.py report "$e/ge1-v1/samples.json" | cmp - "$e/ge1-v1/report.json"
+```
 
 ## Che cosa sappiamo prima delle prove?
 

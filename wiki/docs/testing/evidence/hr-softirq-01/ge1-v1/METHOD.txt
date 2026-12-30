@@ -1,0 +1,34 @@
+HR-SOFTIRQ-01 · GE1 REF 01 · RX128 riaperto, TX512
+
+Il confronto riguarda la sola coppia iniziale a 128 descrittori dello stesso avvio diagnostico. Nessuna osservazione RX256 in questo lotto. Ogni dose riceve 256 MiB e controlla i dati (FULL). Il custode ha ammesso soltanto 00 free. In 01 burst, il payload è verificato e sono disponibili entrambi i frame e le due letture MAC. La guardia storage successiva ha restituito 64 (protection-bits), prima di READBACK e DRAINED. I dati della seconda dose sono diagnostici. Il codice non identifica il bit o la causa. Rientro verificato separatamente, identità originale ristabilita, custodia ritirata.
+
+Confronto                        free ammessa      burst diagnostica
+MiB/s RX dal primo istante             76,489               49,258
+ms CPU processo per MiB                12,667               12,001
+Intervalli principali                    4095                 3584
+Oltre 2 ms                                 17                   21
+Oltre 5 ms                                  3                    7
+p95 in ms                            1,183935             1,225505
+p99 in ms                            1,322990             1,472560
+Massimo in ms                        9,759620            16,077645
+RTX TCP_INFO mittente                       1                    3
+Byte ritrasmessi                         1056                 3552
+DSACK duplicati                             1                    3
+RTO totali                                  0                    0
+TCPLossProbes globali mittente              2                    4
+
+Il primo blocco di 64 KiB concorre alla durata totale, ma non ai 4095 intervalli fra completamenti. La dose burst è composta da 512 gruppi di otto blocchi, con partenze separate da almeno 10 ms sul mittente. I 3584 intervalli interni e le 511 frontiere sono assegnati per posizione, mai per durata. 491 delle frontiere superano 2 ms. Sul mittente le partenze hanno mediana 10,158382 ms e massimo 10,222091 ms. La stessa maschera su free è un controllo. I tempi TX riguardano l'accodamento locale. Nessuna sottrazione fra clock. I percentili usano il rango superiore, la mediana dei gruppi pari usa i due campioni centrali. Soglie strettamente superiori, durate e somme in ns, tick CPU da 10 ms. I frame globali includono le acquisizioni e altri lavori.
+
+Il mittente ha completato il drenaggio TCP in entrambe le dosi. DRAINED nel protocollo del custode è un altro evento. Le differenze fra data_segs_out del mittente e data_segs_in lato ricevitore sono zero in entrambi i casi. Le quantità uguali di DSACK e ritrasmissioni non provano corrispondenze individuali o cause. TCPLossProbes è un contatore globale.
+
+Ogni acquisizione ethtool -S espone 40 campi nell'ordine nativo. Le parentesi temporali dell'acquisizione sono in centesimi di secondo dal primo bordo. Si distinguono riapertura 128→128, dosi, rientro senza nuova riapertura e tre tratti esterni. Differenze aritmetiche tra letture cumulative senza decrementi osservati. rx_discard e multicast_frames_received seguono entrambi 8→9 alla riapertura, 11→12 su free, 13→13 su burst e 13→13 al rientro. Non identificano le stesse trame con certezza. rx_overrun, rx_errors e rx_dropped restano a zero. Il frame esterno free comprende un pacchetto RX e 337 byte in più della finestra MIB interna. Evitare di attribuire gli scarti MAC al flusso di prova.
+
+Riproduzione offline dalla radice. D indica la directory di questo estratto.
+(cd "$D" && sha256sum -c SHA256SUMS.txt)
+python3 -B tools/hr-softirq-01/ge1_replay.py report "$D/samples.json" | cmp - "$D/report.json"
+python3 -B tools/hr-softirq-01/test_ge1_replay.py
+
+Solo per chi custodisce i due archivi originali, N per il NAS e P per il mittente.
+python3 -B tools/hr-softirq-01/ge1_replay.py export "$N" "$P" | cmp - "$D/samples.json"
+
+La modalità export riusa tools/asym-01-phy/ge1.py del riferimento 2909ec9b23211f825eafa9c7d06091de7f23d9f9. Verifica marcatori di ambito, ricevute, abbinamento mittente, cronologia e chiusura. La modalità report usa solo continuity.py e la libreria standard. L'estratto conserva ingressi temporali relativi, contatori, differenze TCP e globali già normalizzate, sequenza del custode e impronte. L'ordine SHA di ogni dose è RX, frame prima, frame dopo, TX. Il riesame della sessione e dei file di rete originali richiede gli archivi privati.

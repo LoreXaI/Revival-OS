@@ -1,0 +1,32 @@
+HR-SOFTIRQ-01, serie GE0 su DIAG v2. Commit degli strumenti 2e8195058c159830c6c4479236646f329540b555.
+Riferimento H3 e N256, 100 Hz, GE0 1 Gb/s RX128 TX512 e moderazione 250/0 µs.
+Stesso avvio delle serie GE0 e GE1. Qcontrol-LCD nativo a 300 ms.
+
+Il file ge0.json contiene le tre serie. Sono conservati i marcatori di completamento a 64 KiB in ns, gli estremi dei contatori MIB, TCP_INFO e i contatori di sistema selezionati, la CPU del processo in ns, la CPU globale in tick. Le letture comprendono il lavoro concorrente presente ai bordi e la risoluzione di due letture in tick. La capacità in MiB/s usa anche il primo blocco. I quantili interni usano il rango superiore. Le soglie in ms sono strette. Le due serie lunghe sono ammesse. La prima, 16 MiB, è esclusa formalmente per stderr. Il primo tentativo di controllo delle cadenze, senza dati o staging, non alimenta il replay.
+
+Ogni traccia ABI 2 è compressa zlib e codificata base64 dopo rimappatura locale dei TID, incluso il campo specifico degli eventi scheduler e il destinatario del tentativo di risveglio. Zero rimane idle. Gli indici non sono confrontabili fra tracce. Le chiavi tasks derivano dai controlli esterni di avvio e identità, che rimangono nel deposito privato. Il consumer usa gli stessi controlli ABI su ciascuna traccia ridotta. Il file dei dati include impronte degli ingressi privati e ridotti. Per rifare l'esportazione completa servono i depositi privati b/hr-softirq-01-ge0-{01,hr-01,cadence-02} e la mappa dei processi dello stesso boot. Nessuna interpolazione dei periodi non osservati. Non sono presenti istanti delle singole ritrasmissioni.
+
+Dalla radice del checkout, con Python 3.10 o successivo
+  d=wiki/docs/testing/evidence/hr-softirq-01/v2
+  (cd "$d" && sha256sum -c SHA256SUMS.txt)
+  python3 -B tools/hr-softirq-01/physical.py "$d/ge0.json" --details
+  (cd tools/hr-softirq-01 && python3 -B -m unittest discover)
+
+Solo dal deposito privato, destinazione nuova
+  python3 -B tools/hr-softirq-01/physical.py nuova.json --private "$H/b" --roles "$H/a/private-roles.json"
+  cmp nuova.json "$d/ge0.json"
+
+Impronte aggiuntive in archivio, incluse esclusioni, avvio e identificazione dei processi
+6169c3e7a6c80b10db1044c5036007375ee70569a3bdda36c5b6ae1600232558  nor-01/poweroff.json
+3b24c368bf4eb809ed6790009b2a3101965fc3d1b3ed8fe4fbec95209574bb80  nor-01/physical.json
+1598cf10950de26b7616fcd6a22b9839e5f919f59bdb61f1ae940aa9afc19f47  nor-01/router-ready.json
+1bfc5a6c3a2195199a92268f4e87d498c07f08e8588d8876e84caa58a8cbedab  nor-01/qts-forward/program-verified.json
+f78dd798421c4d5fc08938058c4253659104003d1c789dcb0f55b20a3f245ff3  nor-01/router-released.json
+69a4adae170da659f9ccfabdb8ba366141bd325127c7267efd38916b85c07b8b  nor-01/rescue.json
+906b192138c4fb31e0382eed0fbe0949e4194cdd7fce7e6733b5a8b1ac27e6ce  nor-01/installed-early-veto.json
+2fbf301d0bc84e8a31bdccc2647763426e704c7a430492895c8613f52339334d  nor-01/media-restore.json
+623eb081e12c80a18577ae5ca07ad11791b0f1f29759e9ea2ebdcd34d049267f  nor-01/installed.json
+cd623733c9d7f559125aabd8da5ed53aee2bea881982afce0c3fbd66a8ddd2d9  hr-softirq-01-ge0-cadence-01/result.json
+39882567a4038b806c08486809ad4a49e0df7b6747971e1609d4bbc876e35dc2  hr-softirq-01-ge0-cadence-01/independent-post.json
+1bf757a633bf50236f67290e1eb97bcd71b74646ffd87535cfa11762f977ae84  ge0-cadence-02-edge.json
+f8a95b4dd9ae8d9aaca36b8e21233b78612afcaf8425422b0153aa3980534406  trace-tasks-01.json
