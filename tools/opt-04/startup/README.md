@@ -35,3 +35,15 @@ Il prefisso `+` mantiene la lettura del database. Il file vuoto senza `+` introd
 Tutte le sonde usano `-d sat,16 -n standby,90,91` con il solo file sintetico. Tre tentativi SG_IO restituiscono ENOTTY e smartctl stampa `Device is in SLEEP mode, exit(90)`. Il ramo nativo di health.c richiede una stringa STANDBY o STANDBY_Y oltre al codice 90. Qui l'esito rimane sconosciuto. Il solo codice di uscita non dimostra lo standby.
 
 I 169–170 ms osservati altrove nei tracciati fisici S7 fino al cambio di contesto in stato 2 non identificano la syscall. I dati QEMU dimostrano un costo consistente prima dell'apertura, senza attribuirgli una frazione precisa di S7. Rimane da verificare su risposte controllate equivalenti la parità dei comandi e degli esiti energetici, incluse condizioni attive, standby, errori, timeout e riuso. L'eventuale specializzazione dovrebbe restare confinata alla sonda energetica con tipo SAT esplicito, conservando il database ordinario per le acquisizioni SMART.
+
+## Controlli incrociati di Health e manutenzione
+
+Le controprove successive usano parity.py per i 256 valori energetici e
+smart.py per le due richieste SMART con e senza un'opzione di presentazione.
+Per ciascuna combinazione di stato attivo, standby, standby_y e sconosciuto
+con 29, 33 e 40 °C sintetici si confrontano richieste e codici di uscita.
+Il percorso del manutentore conserva la lettura dello stato durante il test
+quando si aggiunge -A. Quello di Health conserva l'output dell'attuale
+decodificatore BusyBox quando si aggiunge -c. Il mock esercita i registri
+standard di errore e autotest vuoti. Non simula tutti i firmware, errori
+hardware e contenuti dei log. Vedere la ricetta nella cartella superiore.

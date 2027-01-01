@@ -16,9 +16,11 @@ static enum reply_kind data_reply(sg_io_hdr_t *io)
         p[510]=0xa5;
     } else if (c[14]==0xb0 && c[4]==0xd0) {
         p[0]=1; p[2]=194; p[3]=0x22; p[5]=p[6]=105;
-        p[7]=atoi(getenv("TEMP")); p[363]=0xf7; p[367]=0x10;
+        p[7]=atoi(getenv("TEMP")); p[363]=0xf7; p[367]=0x10; p[370]=1;
     } else if (c[14]==0xb0 && c[4]==0xd1) {
         p[0]=1; p[2]=194;
+    } else if (c[14]==0xb0 && c[4]==0xd5 && (c[8]==1 || c[8]==6)) {
+        p[0]=1;
     } else _exit(123);
     for (unsigned i=0;i<511;i++) p[511]-=p[i];
     return DATA;
