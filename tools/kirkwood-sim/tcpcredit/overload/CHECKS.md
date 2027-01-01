@@ -20,3 +20,15 @@ di sviluppo, senza cambiare la regola di ammissione.
 
 Queste verifiche sono descrittive. Nessuna selezione di una nuova soglia,
 di una nuova durata del profilo o di una politica diversa nella riserva.
+
+## Controprova dopo la riserva
+
+Le sei fasi di sviluppo con attesa ACK 12 ms a partire da 20 ms hanno
+superato il criterio di protezione con recupero guidato dagli ACK.
+Verificare il carattere circoscritto di questa eccezione a blocco
+invariato di 1.800 µs ogni 8 ms. Esaminare attese di 4, 8, 10, 12, 14,
+16 e 20 ms, ai due ritmi di rientro (insieme o almeno quattro slot fra ACK
+alla riapertura, con ordine conservato). A 12 ms ritardare inoltre l'inizio
+del blocco ACK di 2 e 4 ms. La durata del blocco CPU rimane uguale.
+I quattro slot, circa 49 µs, sono una perturbazione del modello. Nessuna
+ipotesi sul router. Non cambiare politica, durata, criterio o riserva.
