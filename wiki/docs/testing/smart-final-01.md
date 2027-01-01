@@ -18,7 +18,28 @@ La revisione sperimentale [7248ef2f](https://github.com/LoreXaI/Revival-OS/blob/
 
 I sei avvii ARM926 distinti sono partiti dalla p1 reale `bfbc1f3f`. Nel primo avvio, stop nativo S46 senza lavori attivi prima del sigillo, perdita forzata del custode e due tick vecchi senza ripartenza. **Start sul vecchio sistema rimuoverebbe la barriera.** Nel secondo avvio la combinata ha subito un'interruzione dopo la scrittura dei membri. Nel terzo il recupero protetto ha rispettato la pausa. Il quarto ha rifiutato l'inversione dei ruoli e accettato la ripresa corretta. Nel quinto, dopo la perdita della generazione, sono occorse nuova pausa e ripresa. È partito solo rd1, con certificazione finale da log. Il sesto ha ritrovato 2/2 sulla p1 originale. In 13 percorsi sul PC ogni ruolo è partito una volta. Rifiutati 9 ingressi legacy, 30 riprese incoerenti e 4 casi con marcatori attivi.
 
-La fixture usa una p2 ext4 sintetica persistente e una mappa MBR ricreata dal PC. Verifica p1, mappa, sincronizzazione, smontaggio e controllo filesystem. Dischi, SMART, orologi, ammissione e fattori di carico sono simulati. I tick vengono invocati esplicitamente. Il taglio avviene dopo sincronizzazione, senza perdita di alimentazione. **Il writer richiede una prova indipendente.** Con installazione interrotta e recupero simulato, il ramo finale di `maintenance-worker` restituisce zero pur avendo ripristinato `bfbc1f3f`. Servono soccorso senza accesso ai dischi dati, rimozione del passaggio automatico alla root e attestazione della p1 prima del boot. A e B restano responsabili di revisione, firme, verifica GPT e USB, soccorso e autorizzazione fisica.
+La fixture usa una p2 ext4 sintetica persistente e una mappa MBR ricreata dal PC. Verifica p1, mappa, sincronizzazione, smontaggio e controllo filesystem. Dischi, SMART, orologi, ammissione e fattori di carico sono simulati. I tick vengono invocati esplicitamente. Il taglio avviene dopo sincronizzazione, senza perdita di alimentazione. La prova del writer è separata dalla migrazione del turno.
+
+### Perché il ritorno ordinario resta escluso a 1/2?
+
+**Il codice zero del gestore può indicare che è tornata la vecchia p1.** A 1/2 il recupero previsto è la p1 protetta `14b5581b`. Il percorso ordinario può invece ripristinare `bfbc1f3f` e consentire il passaggio a una versione che al riavvio ignora la pausa. Prima di ricollegare i dischi dati occorrono una rilettura indipendente di p1 e il controllo del turno e dei record di aggiornamento. Il ritorno ordinario provato riguarda 2/2.
+
+Cinque ulteriori avvii ARM926 hanno usato il codice di soccorso H3 `217a0435`, un PID 1 di laboratorio e una GPT sintetica. In ogni avvio il guest ha consumato la richiesta iniziale senza supporti. Il PC ha collegato la sola USB emulata dopo la permanenza in soccorso. Il passaggio alla root operativa era inibito nella prova.
+
+**La sola scomparsa della richiesta non basta per inserire la USB.** Nella [controprova di B sulla sequenza di avvio](evidence/smart-final-01/rescue-v1/handoff.json) la selezione può ancora riuscire nei dieci secondi di rilevamento, anche a richiesta già consumata. Occorre osservare il ritorno di `/dev` in sola lettura e il messaggio `REVIVAL_USB_ROOT_RESCUE retained` prima dell'inserimento. Questa discriminante deriva dalla simulazione della shell di B. Il guest di C omette l'attesa e collega la USB soltanto dopo quel messaggio.
+
+| Condizione | Osservazione dopo smontaggio |
+| --- | --- |
+| 1/2, pacchetto assente in entrambi i versi | Lo strumento reale rifiuta entrambe le preparazioni. Rimane solo `held` nella directory di aggiornamento. |
+| Riavvio sullo stesso disco | Il gestore rispetta `held`. Simulando il successo del ripristino esplicito, poi un errore di installazione con autoripristino riuscito, rimane solo `result=rolled-back`. In entrambi i casi il gestore consente il passaggio. |
+| 1/2, due copie pulite con p1 protetta e combinata | Le due letture passive conservano byte per byte il filesystem p2 di partenza. |
+| 2/2, p1 originale | La lettura passiva conserva il filesystem p2 finale. Il sesto avvio applicativo della migrazione ha verificato il ritorno con entrambi gli esiti. |
+
+In tutti e cinque i casi sono rimasti invariati i registri SMART, le impostazioni, gli avvii dei membri e le regioni esterne al filesystem p2. Solo i primi due hanno modificato i record di aggiornamento. Il verificatore ha respinto la sostituzione della p2 al riavvio e il riuso di 1/2 al controllo finale.
+
+B ha esercitato separatamente il writer ARM926 con tre coppie di scrittura e rilettura su GPT, compreso il recupero protetto da una p1 ibrida con intestazione ext4 azzerata. La corruzione è stata introdotta sul PC a guest spento. Il writer usava un'altra p2 sintetica. Restano da verificare la sequenza integrata sul supporto reale e il soccorso fisico con A e B. Nessun permesso di intervento discende dal replay.
+
+[Procedura e limiti](https://github.com/LoreXaI/Revival-OS/blob/acce8f92/tools/smart-final-01/README.md) · [Risultati incrociati](evidence/smart-final-01/rescue-v1/verified.json) · [Manifesto del recupero](evidence/smart-final-01/rescue-v1/manifest.json) · [Impronte del recupero](evidence/smart-final-01/rescue-v1/SHA256SUMS.txt)
 
 ### Che costo rimane?
 

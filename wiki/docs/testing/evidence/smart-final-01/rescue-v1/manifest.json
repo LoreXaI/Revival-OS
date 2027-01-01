@@ -1,0 +1,44 @@
+{
+  "attachments": {
+    "handoff.json": "2699c89cfdaf6181d90aaf9fd583ee73b140496239192764a3685065ad546223",
+    "verified.json": "c09c617b46a70094787f9d324a4dc7cb3862ac5458d2d113e974a275e1199769"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Solo ARM926 e simulazione shell. Prove disgiunte del coordinatore e del writer. Nessun avvio fisico, nessuna autorizzazione. La risposta positiva del tool è simulata nella prova del coordinatore.",
+  "reproduce": "Dalla radice sperimentale seguire tools/smart-final-01/README.md, recupero del turno su p2. verify-rescue.py richiede migrazione C, cinque console e immagini p2 C, tre ricevute e console GPT B. Per handoff.json verificare nel deposito smart-final-01/b il digest di ram-recovery-sim.json e confrontare il campo handoff e la RootFS1.",
+  "sources": [
+    {
+      "commit": "acce8f92c7bed4c93d1be31efc5ca7883cf774f6",
+      "path": "tools/smart-final-01/rescue-turn.py",
+      "sha256": "3a2a3f34ebb9cad98e603ecd35d61309078c4e5d65a4a414423d1166abfc994c"
+    },
+    {
+      "commit": "acce8f92c7bed4c93d1be31efc5ca7883cf774f6",
+      "path": "tools/smart-final-01/rescue-turn.sh",
+      "sha256": "b54cd9e61e4edd4f2328b93d28a8c5b3d47200c3c0906b65831499a36d0f7384"
+    },
+    {
+      "commit": "acce8f92c7bed4c93d1be31efc5ca7883cf774f6",
+      "path": "tools/smart-final-01/verify-rescue.py",
+      "sha256": "b9dd0657394ec175d8fb7975773205ef7a14b3be1946f34237f70c76faddac39"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/migration.py",
+      "sha256": "0c31dea1d6a3472bfa00d5e6eab577c60b27ccbccb7c4241bc5b7cbede0fd256"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/verify-turn.py",
+      "sha256": "a8ffb2c3f913e19bdaa69eede4e7f1cab36a35eff004419f3d762a0e021af6e9"
+    },
+    {
+      "commit": "acce8f92c7bed4c93d1be31efc5ca7883cf774f6",
+      "path": "tools/smart-final-01/README.md",
+      "sha256": "399c99745c2e07f68734b05b241ddd75ba6e3f8d007490991d3177b47359e7df"
+    }
+  ],
+  "topic": "smart-final-01",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "rescue-v1"
+}

@@ -1,0 +1,72 @@
+{
+  "scheduler": "d24466d67d684752e0841115bec9f7f4906d7f41c3b15141a8cdf2f2c51edcb6",
+  "coordinator": "fcb08c6a8e87c69eefe5ae28741dcb8813291e77681fdb6692dfed5cc5997a86",
+  "observations": {
+    "invalid": {
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "console": "3405f65c15552af293aaf5691c8159f502470402b2ebb8ee62c70a5ae6c95809",
+      "state": [
+        "held"
+      ],
+      "journal": "01e0be312abe8e4267dab46e62502c0d13ee14edeede758ad2bafd985d7f6d47",
+      "unchanged_ext4": false
+    },
+    "held": {
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "console": "fcff519206a3411b7db0796393cc639d36b867342f1a69ce7a6a28aa14d4ae98",
+      "state": [
+        "held",
+        "restored",
+        "restored"
+      ],
+      "journal": "01e0be312abe8e4267dab46e62502c0d13ee14edeede758ad2bafd985d7f6d47",
+      "unchanged_ext4": false
+    },
+    "protect": {
+      "p1": "14b5581bea0d399d727119bcaa5658b8a63861f5108f1716288cfec29cef37da",
+      "console": "81231361529a5323fd7f931c4ddbb4b9f8ddab3559f93e7d60b86a1c55df7649",
+      "state": [
+        "clear"
+      ],
+      "journal": "01e0be312abe8e4267dab46e62502c0d13ee14edeede758ad2bafd985d7f6d47",
+      "unchanged_ext4": true
+    },
+    "combined": {
+      "p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "console": "5a1189119a3e2d36bbb64310f6f7744dca84648387c44ba794ca5cffd9304e6b",
+      "state": [
+        "clear"
+      ],
+      "journal": "01e0be312abe8e4267dab46e62502c0d13ee14edeede758ad2bafd985d7f6d47",
+      "unchanged_ext4": true
+    },
+    "final": {
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "console": "a213ba1f0b45f6bcaa5efeb2bff33fcc700a395a5acefc97a564b624790d8204",
+      "state": [
+        "clear"
+      ],
+      "journal": "ef790ae696cc3215d81d566375565e3babc085abf1611a42de5e8f2e76893244",
+      "unchanged_ext4": true
+    }
+  },
+  "independent_writer": {
+    "protected-combined-8": {
+      "receipt": "92b52cb8603fb16adc6b201f7a08d149b2a45e3295027158523badbfd30ad065",
+      "console": "53c3d98f6e416575497397b121168034e4720aff6877fea030ed6e644ae794fc",
+      "initial_final_p1": "14b5581bea0d399d727119bcaa5658b8a63861f5108f1716288cfec29cef37da"
+    },
+    "original-combined-8": {
+      "receipt": "21c9158b2ac8e6b1ebac99e32c973ad918f637339e887d00d71668e1766e5ebb",
+      "console": "5deb01acf5fbf070fc89d04d089dd8144226c55900149494033b16cc8f7bd0e1",
+      "initial_final_p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe"
+    },
+    "protected-interrupted-8": {
+      "receipt": "36eff5ba0dde9e4e5a00cca38fee8183cd94b6bacf47456790ade97803511969",
+      "console": "fcbb0bc142ac0280287f9308942f5b27a57b22d4e97a31c06300c7efb48deaf1",
+      "initial_final_p1": "14b5581bea0d399d727119bcaa5658b8a63861f5108f1716288cfec29cef37da"
+    }
+  },
+  "operational_bfbc_at_half": false,
+  "scope": "Separate offline ARM926 fixtures. No physical handoff or end-to-end writer with SMART p2."
+}

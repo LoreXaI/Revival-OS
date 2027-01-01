@@ -1,0 +1,38 @@
+{
+  "source": "89ad5f9b35e243d8df5d90441cc35fca5d79ca1612556a2b62de779fa02065d6",
+  "fixture": "42669a18f39043ce588d2a790a5d56158c96b6cd7fc026ef6af4d0f0e91ce775",
+  "scope": "Offline shell simulation B, no physical USB",
+  "rootfs1": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "handoff": {
+    "after-retained": [
+      "REVIVAL_USB_ROOT_AUTO_ATTEMPT",
+      "REVIVAL_USB_ROOT_WAITING",
+      "dev rw",
+      "module loader fixture",
+      "native 10 second discovery",
+      "select_usb absent",
+      "gate no-device",
+      "dev ro",
+      "REVIVAL_USB_ROOT_RESCUE retained",
+      "late usb attached"
+    ],
+    "before-attempt": [
+      "REVIVAL_USB_ROOT_AUTO_ATTEMPT",
+      "REVIVAL_USB_ROOT_WAITING",
+      "dev rw",
+      "module loader fixture",
+      "native 10 second discovery",
+      "select_usb fixture-usb",
+      "FIXTURE_EARLY_USB_VETO"
+    ],
+    "during-discovery": [
+      "REVIVAL_USB_ROOT_AUTO_ATTEMPT",
+      "REVIVAL_USB_ROOT_WAITING",
+      "dev rw",
+      "module loader fixture",
+      "native 10 second discovery",
+      "select_usb fixture-usb",
+      "FIXTURE_EARLY_USB_VETO"
+    ]
+  }
+}
