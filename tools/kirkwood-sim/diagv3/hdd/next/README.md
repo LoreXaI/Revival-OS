@@ -65,3 +65,17 @@ all'interno della riga. Nessuna stima di fusione, coda reale, cache HDD,
 latenza NFS o guadagno CPU. La sovrapposizione fra finestre può cambiare
 il verdetto. Una nuova misura discriminante dovrebbe provare anticipo
 effettivamente simultaneo oltre al solo numero di richieste.
+
+## Sensibilità alla posizione
+
+La prima finestra estesa parte 32 pagine dopo il marcatore.
+Per la partenza a 4128, 4192 o 6528 pagine usiamo rispettivamente
+16640, 16896 o 26240 KiB. Manteniamo il passo fino a fine dose come
+ipotesi favorevole. Le concessioni vere possono cessare prima.
+Il replay sottrae solo le intersezioni fra trasferimenti di dati dei due
+membri. Registra separatamente la parte dei riposizionamenti coperta
+dal trasferimento dell'altro disco. Due seek sovrapposti non costituiscono
+consegna utile. Il tempo senza trasferimento include anche i comandi.
+Il test verifica per ogni caso la conservazione del tempo totale.
+Per tre e quattro membri, esclusioni, flag di errore e mapping RAID10
+vedere [geometrie](../layouts/README.md).

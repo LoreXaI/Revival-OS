@@ -55,6 +55,7 @@ def run(sel, policy, budget, cost, rates, threshold=4096, *, start=16640, cmd=12
     last = [None,None]
     prev = None
     data, marks, count = [], [], [0,0]
+    seeks = []
     while pos < 264*M:
         width = 128 if pos < start else budget
         width = min(width,264*M-pos)
@@ -77,6 +78,8 @@ def run(sel, policy, budget, cost, rates, threshold=4096, *, start=16640, cmd=12
             jumps += jump
             last[d] = lba+step
             a = queues[d]+50000+jump*cost*10**6
+            if jump and cost:
+                seeks.append((d,a-cost*10**6,a))
             b = a+duration(step,rates[d])
             queues[d] = b
             data.append((d,a,b))
@@ -88,8 +91,18 @@ def run(sel, policy, budget, cost, rates, threshold=4096, *, start=16640, cmd=12
         pos += width
     assert sum(count)==264*M
     both = overlap(data,now)['both_ns']
+    # Each seek may overlap real bytes on the other member. Two simultaneous
+    # seeks do not hide behind useful data. Do not double count either.
+    hidden = 0
+    for disk in (0,1):
+        intervals = [x for x in seeks if x[0]==disk]+[x for x in data if x[0]!=disk]
+        hidden += overlap(intervals,now)['both_ns']
+    outside = now-overlap(data,now)['union_ns']
+    assert 0<=hidden<=jumps*cost*10**6
+    assert now==sum(b-a for _,a,b in data)-both+outside
     return [round(now/1e6,3),round(both/1e6,3),changes,jumps,count[1],
-            round(percentile([b-a for a,b in zip([0]+marks,marks)],99)/1e6,3)]
+            round(percentile([b-a for a,b in zip([0]+marks,marks)],99)/1e6,3),
+            jumps*cost,round(hidden/1e6,3),round(outside/1e6,3)]
 
 
 def history(n,h):
@@ -126,7 +139,7 @@ def suite(src,tmp):
     h = selector(src/'next/raid1.c',tmp,False)
     checks(n,h)
     res = {}
-    for budget,start,cmd,gap in [(512,16640,128,0),(512,0,512,0),(512,16640,512,0),(512,16640,128,3072),
+    for budget,start,cmd,gap in [(512,16640,128,0),(512,16896,128,0),(512,26240,128,0),(512,0,512,0),(512,16640,512,0),(512,16640,128,3072),
                                  (512,0,128,0),(1024,0,128,0),(8192,0,128,0)]:
         for rates in [(80,80),(80,40)]:
             for cost in (0,2,10):
@@ -141,7 +154,7 @@ def suite(src,tmp):
                     res[key]=rows
     return dict(model='grant barrier; 264 MiB; both eligible; no fit',
                 key='window_KiB-first_grow_KiB-bio_KiB-gap_per_MiB_KiB-rd1_MiB_s-jump_ms',
-                columns=['end_ms','overlap_data_ms','changes','jumps','rd1_KiB','p99_grant_ms'],
+                columns=['end_ms','overlap_data_ms','changes','jumps','rd1_KiB','p99_grant_ms','seek_sum_ms','seek_during_peer_data_ms','neither_transfers_ms'],
                 cases=res,history=history(n,h))
 
 
