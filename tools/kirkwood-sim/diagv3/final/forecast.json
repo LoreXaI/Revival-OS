@@ -1,0 +1,117 @@
+{
+  "aa_ticks": 0,
+  "cb128_best_case": {
+    "TX_reverse_only": {
+      "copied": 14140,
+      "minimum_integer_net_ns_per_copy": 1415,
+      "tested": 14140
+    },
+    "large_RX": {
+      "copied": 2428,
+      "minimum_integer_net_ns_per_copy": 8238,
+      "tested": 185440
+    }
+  },
+  "dataset": "d44b5f220eee937ad262c08dd783e7a799d9e5ae9813fb291fe72f99c487d66c",
+  "fit_allowed": false,
+  "floor_ticks": 2,
+  "guard": [
+    {
+      "assumed_AA_ms_MiB": 0.0,
+      "body_s": 2.3191,
+      "estimated_events": 9991,
+      "mib": 256,
+      "min_net_ns_per_event": 2001.796,
+      "net_ms": {
+        "100": 0.9991,
+        "1000": 9.991,
+        "2000": 19.9821,
+        "500": 4.9955
+      },
+      "ordering_proven": false,
+      "physical_admission": false,
+      "remaining_s_before_drain": 27.5809,
+      "signal_above_floor": false,
+      "threshold_ns": 20000000
+    },
+    {
+      "assumed_AA_ms_MiB": 0.0,
+      "body_s": 4.6382,
+      "estimated_events": 19982,
+      "mib": 512,
+      "min_net_ns_per_event": 1000.898,
+      "net_ms": {
+        "100": 1.9982,
+        "1000": 19.9821,
+        "2000": 39.9641,
+        "500": 9.991
+      },
+      "ordering_proven": false,
+      "physical_admission": false,
+      "remaining_s_before_drain": 25.2618,
+      "signal_above_floor": false,
+      "threshold_ns": 20000000
+    },
+    {
+      "assumed_AA_ms_MiB": 0.0,
+      "body_s": 9.2764,
+      "estimated_events": 39964,
+      "mib": 1024,
+      "min_net_ns_per_event": 500.449,
+      "net_ms": {
+        "100": 3.9964,
+        "1000": 39.9641,
+        "2000": 79.9282,
+        "500": 19.9821
+      },
+      "ordering_proven": false,
+      "physical_admission": false,
+      "remaining_s_before_drain": 20.6236,
+      "signal_above_floor": false,
+      "threshold_ns": 20000000
+    }
+  ],
+  "guard_net_ns": 500,
+  "guest_36MiB_grant_first_page": {
+    "local": [
+      40,
+      4128
+    ],
+    "nfs": [
+      22,
+      6528
+    ]
+  },
+  "local64_ideal": {
+    "stop16": {
+      "grants": 0,
+      "tail_kib": 128
+    },
+    "stop16plus192": {
+      "grants": 1,
+      "tail_kib": 576
+    }
+  },
+  "mmio": "Unresolved ordering. No guard trial recommended.",
+  "primary": "local and NFS long throughput separately, short total sectors beyond useful bytes",
+  "sim09_sha256": "f906ee0940ad20d3a8e3ee39d78172b2efc286cc722af51e57cc53c79f4f14e0",
+  "tmpfs": {
+    "equivalent_first_writes_needed": 6,
+    "page_minus_align_saved_ns": [
+      24330630,
+      23733720
+    ],
+    "page_minus_ref_saved_ns": [
+      22729800,
+      25936860
+    ],
+    "repeats": 6,
+    "signal_above_floor": true,
+    "threshold_ns": 20000000,
+    "tmpfs_data_if_retained_B": 100687872,
+    "useful_B": 100663518
+  },
+  "tmpfs_refill_ns": 1500,
+  "units": "1 tick = 10 ms. For each sensitivity supply A/A at that exact dose.",
+  "veto": "Integrity, recovery or concurrent service regression. No deployment decision."
+}
