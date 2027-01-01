@@ -10,6 +10,8 @@
 
 **[TCP-CREDIT-01 · Credito RX e pacing TX](tcp-credit-01.md)** · Verifica ARM, NFS persistente e selezione delle politiche.
 
+**[TCP-CREDIT-03 · Si può intervenire prima del lavoro costoso?](tcp-credit-03.md)** · Servizi, ritardo del lettore, credito e ammissione.
+
 **[TCP-CREDIT-02B · Quando il credito protegge dal sovraccarico?](tcp-credit-02b.md)** · Scarti, recupero e tempi del mittente.
 
 **[TCP-CREDIT-02 · Conviene anticipare la decisione?](tcp-credit-02.md)** · Timer, domanda applicativa e riuso della cache.
