@@ -43,15 +43,21 @@ const maintenanceReasons = new Map([
   ["rescheduled", "Pianificazione aggiornata"], ["retry_cooldown", "Intervallo di attesa prima del nuovo tentativo"],
   ["retry_daily", "Riprova giornaliera del turno RAID"], ["retry_exhausted", "Tentativi automatici esauriti"],
   ["failed", "Controllo fallito"], ["mismatch", "Discrepanze rilevate"],
-  ["slow_smart", "Test SMART ancora attivo oltre la durata prevista"],
 ]);
+function maintenanceReason(entry) {
+  if (entry.reason === "slow_smart") {
+    if (entry.job === "smart-long") return "Soglia di sorveglianza raggiunta (48 ore)";
+    if (entry.job === "smart-short") return "Soglia di sorveglianza raggiunta (45 minuti)";
+  }
+  return maintenanceReasons.get(entry.reason);
+}
 const maintenanceAdmission = new Map([
   ["ordinary", "Avvio possibile con attività ordinaria"],
   ["overdue", "Recupero del turno in ritardo"],
 ]);
 const maintenanceJobStates = new Map([
   ["disabled", "Disabilitato"], ["scheduled", "Pianificato"], ["pending", "In attesa"],
-  ["running", "In corso"], ["observing", "In attesa di verifica"],
+  ["running", "In corso"], ["observing", "In attesa di verifica"], ["paused", "In pausa"],
   ["retry_wait", "In attesa di riprova"], ["attention", "Da verificare"],
 ]);
 const maintenanceNumber = new Intl.NumberFormat("it-IT");
@@ -130,16 +136,18 @@ function maintenanceJobRows(sample, volumeName) {
     const job = byJob.get(key);
     if (!maintenanceJobStates.has(job?.state)) return [title, ["Stato non disponibile"], ["—"]];
     const mode = job.state === "running" && key !== activeJob ? "observing" : job.state;
-    const state = maintenanceJobStates.get(mode);
-    const waiting = mode === "pending" && activeJob !== key && maintenanceJobs.has(activeJob)
+    const paused = key !== "raid-check" && job.paused === true;
+    const state = paused && ["scheduled","pending","retry_wait"].includes(mode) ? "In pausa" : maintenanceJobStates.get(mode);
+    const waiting = !paused && mode === "pending" && activeJob !== key && maintenanceJobs.has(activeJob)
       ? `${maintenanceJobs.get(activeJob)} in corso` : "";
     return [title, [
       job.overdue === true ? state + " · In ritardo" : state,
-      waiting, maintenanceReasons.get(job.reason), maintenanceProgress(job, mode, members), maintenanceAdmission.get(job.admission),
+      paused && state !== "In pausa" ? "Nuovi avvii sospesi" : "",
+      waiting, maintenanceReason(job), maintenanceProgress(job, mode, members), !paused && maintenanceAdmission.get(job.admission),
       maintenanceLine("Turno previsto", scheduleDate(job.due)),
       maintenanceLine("Finestra preferita fino a", scheduleDate(job.preferred_until)),
       maintenanceLine("Soglia di ritardo", Number.isSafeInteger(job.overdue_at) ? scheduleDate(job.overdue_at) : ""),
-      maintenanceLine(mode === "pending" ? "Rivalutazione da" : "Riprova da", scheduleDate(job.next_retry)),
+      !paused && maintenanceLine(mode === "pending" ? "Rivalutazione da" : "Riprova da", scheduleDate(job.next_retry)),
       maintenanceLine("Prossimo appuntamento di calendario", scheduleDate(job.next_appointment)),
     ], [
       maintenanceLine("Ultimo tentativo", maintenanceOutcome(job.last_attempt, mode === "running")),
@@ -225,7 +233,7 @@ function renderStorageMaintenance(sample, canConfigure, workload, uptime, elapse
   maintenanceLast.hidden = !available || jobs;
   const activeVolumes = volumes.filter(volume => volume.status === "running" && maintenanceJobs.has(volume.job));
   const statusLine = available
-    ? [maintenanceJobs.get(sample.job), maintenanceStates.get(sample.status), maintenanceReasons.get(sample.reason),
+    ? [maintenanceJobs.get(sample.job), maintenanceStates.get(sample.status), maintenanceReason(sample),
       primaryRaidRunning && "Gestione automatica Linux"].filter(Boolean).join(" · ")
     : "Stato della manutenzione non disponibile";
   const message = [statusLine, ...activeVolumes.map(volume =>

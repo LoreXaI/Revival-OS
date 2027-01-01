@@ -7,6 +7,7 @@
 
 /* Never run a real storage helper from a broker test. */
 static const char identify_body[] = "{\"disk\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"revision\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"wake\":false}";
+static int schedule_error;
 static const char identify_reply[] = "{\"error\":\"wake_confirmation_required\"}";
 
 int fixture_execve(const char *path, char *const argv[], char *const envp[])
@@ -20,6 +21,11 @@ int fixture_execve(const char *path, char *const argv[], char *const envp[])
         ssize_t size = read(STDIN_FILENO,input,sizeof input);
         if (!strcmp(argv[6],"smart-db")) assert(!size);
         else assert(size==2 && !memcmp(input,"{}",2));
+        if (schedule_error) {
+            dprintf(STDOUT_FILENO,"{\"ok\":false,\"error\":\"%s\"}\n",
+                    schedule_error == 3 ? "busy" : "schedule_unavailable");
+            _exit(schedule_error);
+        }
         dprintf(STDOUT_FILENO,"{\"operation\":\"%s\"}\n",argv[6]);
         _exit(0);
     }
@@ -85,6 +91,17 @@ static void smart_contract(void)
         int n=snprintf(expected,sizeof expected,"{\"operation\":\"%s\"}",names[i]);
         assert(recv(sockets[0],reply,sizeof reply,0)==n+1 && reply[0]==CONFIG_OK);
         assert(!memcmp(expected,reply+1,n));
+        if (r[1] >= MANAGEMENT_SMART_SHORT_PAUSE) {
+            for (schedule_error=3; schedule_error<=4; ++schedule_error) {
+                handle_management(sockets[1],r,sizeof r,-1);
+                n=snprintf(expected,sizeof expected,"{\"ok\":false,\"error\":\"%s\"}",
+                           schedule_error == 3 ? "busy" : "schedule_unavailable");
+                assert(recv(sockets[0],reply,sizeof reply,0)==n+1);
+                assert(reply[0]==(schedule_error == 3 ? CONFIG_CONFLICT : CONFIG_UNAVAILABLE));
+                assert(!memcmp(expected,reply+1,n));
+            }
+            schedule_error=0;
+        }
     }
     close(sockets[0]);
     close(sockets[1]);

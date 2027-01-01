@@ -538,6 +538,7 @@ dialog.identify { width:min(94vw,32rem); border-radius:1.35rem; }
 .smart-test details { margin-top: 6px; }
 .smart-test summary { cursor: pointer; width: fit-content; color: var(--accent); }
 .smart-test-info p, #smart-db p.field-hint, #smart-test-message { margin: 5px 0 0; }
+#smart-test-message[data-error], #smart-db-message[data-error] { color: var(--warning); font-weight: 600; }
 #smart-test-message:empty, #smart-db-message:empty { display: none; }
 .smart-test-meter { align-items: center; gap: 8px; margin: 9px 0; }
 .smart-test-meter progress { flex: 1; min-width: 64px; height: 9px; accent-color: var(--accent); }

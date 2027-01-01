@@ -923,7 +923,9 @@ const renderSmartTests = (() => {
     ["storage_lock","Accesso allo storage in attesa"], ["storage_layout","Volume in preparazione"],
     ["storage_protection","Protezione del volume attiva"], ["protection_pending","Verifica protezioni in corso"],
     ["settling","In attesa di carico stabile"], ["clock","Orario da verificare"],
-    ["slow_smart","Durata raccomandata superata"], ["unsupported","Test non supportato"],
+    ["unsupported","Test non supportato"], ["readonly","Scrittura sul volume da verificare"],
+    ["disk_stats","Contatori dei dischi non disponibili"], ["disk_stalled","Operazioni sui dischi in attesa"],
+    ["retry_cooldown","Attesa prima di riprovare"], ["retry_exhausted","Tentativi automatici esauriti"],
   ]);
   const api = "/api/storage-layout?action=";
   let active = false, queried = false, supported = false, pending = false, generation = 0, choice;
@@ -973,17 +975,18 @@ const renderSmartTests = (() => {
     const {completed, total} = job.progress ?? {};
     const counted = valid(completed) && valid(total) && total > 0 && total <= 4 && total === sample.member_count &&
       completed <= total;
-    const historic = ["disabled","scheduled"].includes(phase);
+    const historic = ["disabled","scheduled"].includes(job.state);
     row.querySelector("h3").textContent = labels.get(job.job) + " · " + (states.get(phase) ?? "Stato non disponibile");
     row.querySelector(".smart-test-title span").textContent = counted
       ? (historic ? "Ultimo turno " : "Turno ") + completed + "/" + total + " superati" : "";
     const parts = [];
     if (running) {
-      const now = timestamp(t.now) ? t.now + (valid(t.uptime_seconds) && data.uptime_seconds >= t.uptime_seconds
-        ? Math.floor(data.uptime_seconds - t.uptime_seconds) : 0) : null;
+      const now = timestamp(t.now) && valid(t.uptime_seconds) && finite(data.uptime_seconds) &&
+        data.uptime_seconds >= t.uptime_seconds ? t.now + Math.floor(data.uptime_seconds - t.uptime_seconds) : null;
       const age = timestamp(t.observed) && t.observed <= now ? now - t.observed : null;
-      const fresh = valid(age) && age <= 300;
-      const disk = roleLabel(t.role) || "Disco da confermare";
+      const identified = valid(sample.member_count) && valid(t.role) && t.role < sample.member_count && roleLabel(t.role);
+      const fresh = valid(age) && age <= 300 && identified;
+      const disk = identified || "Disco da confermare";
       const done = fresh && valid(t.remaining_percent) && t.remaining_percent <= 100
         ? 100 - t.remaining_percent : null;
       const meter = element("div", undefined, "smart-test-meter");
@@ -996,12 +999,12 @@ const renderSmartTests = (() => {
         meter.append(bar, element("strong", done + "%"));
       } else meter.append(element("span", done === 100 ? "Esito da confermare" : "Avanzamento non disponibile", "field-hint"));
       const metrics = element("dl", undefined, "smart-key-metrics");
-      const finish = fresh && roleLabel(t.role) ? estimate(t, history, now, done) : "";
+      const finish = fresh ? estimate(t, history, now, done) : "";
       for (const [name,value] of [
         ["Trascorso", timestamp(t.started) && now >= t.started ? time(now - t.started) : "n.d."],
         ["Durata raccomandata", recommended(t)], ["Fine stimata", finish || "Dati insufficienti"],
         ["Temperatura", fresh && finite(t.temperature) ? measurement(t.temperature,"°C") :
-          valid(age) && !fresh ? "Campione scaduto" : "n.d."],
+          valid(age) && age > 300 ? "Campione scaduto" : "n.d."],
       ]) {
         const pair = element("div");
         pair.append(element("dt",name), element("dd",value));
@@ -1019,18 +1022,22 @@ const renderSmartTests = (() => {
     const notes = [];
     if (running && counted && valid(t.role) && t.role + 1 < total)
       notes.push(roleLabel(t.role + 1) + " in attesa dell’esito di " + roleLabel(t.role));
-    if (job.paused === true) notes.push("Nuovi avvii sospesi. Un test già avviato continua nel disco.");
+    if (job.paused === true && running) notes.push("Nuovi avvii sospesi. Il test continua nel disco.");
     if (!historic && counted && completed > 0 && completed < total && Array.isArray(job.members)) {
       job.members.slice(0,total).forEach((value,i) => {
         if (value !== "passed") return;
-        const entry = history.find(item => item.role === i && item.result === "passed" && item.started >= job.due);
+        const entry = timestamp(job.due) && history.find(item => item.role === i && item.result === "passed" &&
+          item.started >= job.due && interval(item));
         notes.push(roleLabel(i) + " superato" + (entry ? " in " + measured(entry) : ""));
       });
       const next = job.members.findIndex(value => value === null || value === "pending");
       if (!running && next >= 0 && next < total) notes.push(roleLabel(next) + " in attesa");
-      if (!running) notes.push("Ripresa dopo la verifica di identità e disponibilità del disco");
+      if (!running && phase === "paused") notes.push("Ripresa su richiesta, dopo verifica del turno e dei dischi");
+      else if (!running && phase === "pending") notes.push("Ripresa dopo la verifica di identità e disponibilità del disco");
     }
-    if (!historic && reasons.has(job.reason)) notes.push(reasons.get(job.reason));
+    if (running && (job.reason === "slow_smart" || sample.reason === "slow_smart"))
+      notes.push("Soglia di sorveglianza raggiunta (" + (job.job === "smart-long" ? "48 ore" : "45 minuti") + ")");
+    else if (!historic && reasons.has(job.reason)) notes.push(reasons.get(job.reason));
     if (phase === "scheduled" && scheduleDate(job.next_appointment)) notes.push(scheduleDate(job.next_appointment));
     if (notes.length) parts.push(element("p", notes.join(" · "), "field-hint"));
     info.replaceChildren(...parts);
@@ -1121,6 +1128,8 @@ const renderSmartTests = (() => {
     const token = generation;
     const db = button === update || button === restore;
     const feedback = db ? status : message;
+    if (!db) button.closest(".smart-test").querySelector(".smart-test-info").before(message);
+    delete feedback.dataset.error;
     feedback.textContent = db ? "Operazione sul database in corso…" : "Salvataggio in corso…";
     try {
       const result = await panelRequest(api + action, {});
@@ -1129,9 +1138,16 @@ const renderSmartTests = (() => {
       if (db) showDatabase(result);
       feedback.textContent = db ? "Operazione sul database completata." :
         "Richiesta registrata. Lo stato sarà confermato dal pianificatore.";
-    } catch {
-      if (token === generation && allowed()) feedback.textContent =
-        "Operazione non confermata. Verifica lo stato prima di riprovare.";
+    } catch (error) {
+      if (token !== generation || !allowed()) return;
+      const operation = db ? "Operazione" : action.endsWith("-pause") ? "Pausa" : "Ripresa";
+      const reason = error.status === 403 ? "Autorizzazione amministrativa richiesta." :
+        error.code === "busy" ? "Servizio occupato. Riprova più tardi." :
+        error.code === "schedule_unavailable" ? "Verifica il turno e l’identità dei dischi prima di riprovare." :
+        "Verifica lo stato prima di riprovare.";
+      feedback.dataset.error = "";
+      feedback.textContent = operation + " non confermata. " + reason;
+      feedback.scrollIntoView({block:"nearest"});
     } finally {
       pending = false;
       controls();
@@ -1184,7 +1200,7 @@ const renderSmartTests = (() => {
         const button = row.querySelector("button");
         button.addEventListener("click", () => confirmAction(button));
         rows.set(key,row);
-        tests.insertBefore(row,message);
+        tests.append(row);
       }
       row.hidden = false;
       const job = matches[0];
