@@ -3,7 +3,7 @@
 /* Included by storage-layout.c. The green activity signal is an explicit,
  * bounded read of one verified member, never a GPIO or a RAID operation. */
 #include "../storage-protection/admission.h"
-#include <linux/hdreg.h>
+#include "../storage-power.h"
 #include <sys/resource.h>
 
 #ifndef REVIVAL_IDENTIFY_PORT_MASK
@@ -156,12 +156,10 @@ static bool identify_ready(const struct identify_request *q)
 enum identify_power { POWER_UNKNOWN, POWER_SPINNING, POWER_STANDBY };
 static enum identify_power identify_power(int fd)
 {
-    unsigned char args[4]={WIN_CHECKPOWERMODE1,0,0,0};
-    if (ioctl(fd,HDIO_DRIVE_CMD,args)!=0 || (args[0]&0xe9)!=0x40 || args[1])
-        return POWER_UNKNOWN;
-    switch (args[2]) {
-    case 0xff: case 0x80: return POWER_SPINNING;
-    case 0: case 1: return POWER_STANDBY;
+    /* Only these states passed the existing bay identification gate. */
+    switch (storage_check_power(fd,STORAGE_HDIO)) {
+    case DISK_ACTIVE_OR_IDLE: case DISK_IDLE: return POWER_SPINNING;
+    case DISK_STANDBY: case DISK_STANDBY_Y: return POWER_STANDBY;
     default: return POWER_UNKNOWN;
     }
 }

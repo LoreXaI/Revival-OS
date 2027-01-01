@@ -130,6 +130,10 @@ static int fake_ioctl(int fd,unsigned int op,void *arg)
     if (CASE("ata_error")) return -1;
     if (CASE("untouched")) return 0;
     a[0]=CASE("fault")?0x51:0x50;
+    if (CASE("nv_down") || CASE("nv_up") || CASE("idle_a") || CASE("idle_b") || CASE("idle_c")) {
+        a[2]=CASE("nv_down")?0x40:CASE("nv_up")?0x41:CASE("idle_a")?0x81:CASE("idle_b")?0x82:0x83;
+        return 0;
+    }
     a[2]=CASE("unknown")?0x12:CASE("stuck") || (CASE("sleep") && probes==1)?0:0xff;
     return 0;
 }
