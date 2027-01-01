@@ -1,0 +1,43 @@
+{
+  "attachments": {
+    "result.json": "a7aee393d344015af0cb6db72b4dc4f85fbd5f8dbbb97e64c9452ef06e478176"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Kbuild M= esterno, qemu-arm con driver simulato, nessun caricamento, nessuna misura GE0/GE1.",
+  "reproduce": "Replay in tools/kirkwood-sim/hw-tx-02/README.md. Serve il deposito privato H3 96 e 03B-C. Confrontare result.json byte per byte.",
+  "sources": [
+    {
+      "commit": "f3dc9358d73c1ffe5788cb360029ad24aeec328d",
+      "path": "tools/kirkwood-sim/hw-tx-02/Makefile",
+      "sha256": "1e34c551f74b55f3cdc22190c24c3914261cf02f21132b41605654fc44f6ccfd"
+    },
+    {
+      "commit": "f3dc9358d73c1ffe5788cb360029ad24aeec328d",
+      "path": "tools/kirkwood-sim/hw-tx-02/README.md",
+      "sha256": "e3e8de83764d68ae85b39e48c51946732c2f0b02c0364f11fcf672156efca42d"
+    },
+    {
+      "commit": "f3dc9358d73c1ffe5788cb360029ad24aeec328d",
+      "path": "tools/kirkwood-sim/hw-tx-02/check.py",
+      "sha256": "06bcae631e2c60c0c6a67500045142af68f3ec3289eec8713c21d939868e1acd"
+    },
+    {
+      "commit": "f3dc9358d73c1ffe5788cb360029ad24aeec328d",
+      "path": "tools/kirkwood-sim/hw-tx-02/fixture.c",
+      "sha256": "ca51223e0c098242497ea8902045fb3c98dc52c3aaa48dbde54ee938a0dd18bb"
+    },
+    {
+      "commit": "f3dc9358d73c1ffe5788cb360029ad24aeec328d",
+      "path": "tools/kirkwood-sim/hw-tx-02/hw_tx_observe.c",
+      "sha256": "939925395c8bd5ec7971ef833cb732083ded1d5c2f75863a563324012c50b8ba"
+    },
+    {
+      "commit": "73f57418624e48b51efdaf6a2a362b4ecf8a1b81",
+      "path": "tools/kirkwood-sim/hw-tx-01/h3-96-hw-tx-profile.patch",
+      "sha256": "105857108f866ab7caf1dfcbf8f48119a36285b4f5e2c6f00ce9f916320d7c60"
+    }
+  ],
+  "topic": "hw-tx-01",
+  "units": "byte, conteggi, SHA256",
+  "version": "passive-v1"
+}

@@ -50,7 +50,7 @@
 
 **[SIM-07 · Concorrenza su un core](sim07.md)** · Tempo fra consegne SMB e avanzamento degli altri servizi durante la verifica RAID. [SIM-07B](sim07.md#sim-07b-quali-attese-riusciamo-a-spiegare) approfondisce le pause TCP e i segnali di saturazione.
 
-**[HW-TX-01](hw-tx-01.md)** · Clock fisico, regolazione delle raffiche e limiti del 6282 per ASYM-01.
+**[HW-TX-01](hw-tx-01.md)** · Clock fisico, raffiche e limiti del 6282. [HW-TX-02](hw-tx-01.md#hw-tx-02) verifica la lettura del risultato del probe in RAM.
 
 **ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) Lotti S1 Direct, pause, duplicati TCP e costo delle due porte.
 

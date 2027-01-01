@@ -74,3 +74,73 @@ Il [preflight della 1.91](evidence/opt02phy/v1/preflight.json) conferma una sola
 | EJP2 | Stessa mappa di MAP2. Solo dopo verifica di completamenti, TSO, reclaim, bilanci NAPI, errori, reset e riavvio. Misurare prima raffica e regime separatamente. |
 
 [Prototipo offline](https://github.com/LoreXaI/Revival-OS/tree/eae04971c89307a01b80a892004079ae797d9bd2/tools/kirkwood-sim/hw-tx-01) e [8.192 combinazioni](evidence/opt02phy/v1/qmap.json). Verificata la prima azione su eventi sintetici, inclusi bit estranei, credito TX, refill, RX e link. Una causa HW2 grezza selezionerebbe erroneamente l'anello software 2. Il modello non esegue il driver. Conservare per B i soli dati già esposti di code, clock, profilo, PAUSE e link. Crediti, registri e tempi sul filo restano ignoti. Nessun accesso MMIO o attivazione. Replay e impronte in [OPT-02-PHY](opt02phy.md).
+
+## HW-TX-02
+
+**Il risultato è recuperabile in RAM su entrambi i kernel, ma le interfacce già presenti non lo pubblicano.**
+La verifica offline riguarda H3 1.91 e RAID1-READ-03B-C, Linux 6.12.119 su Kirkwood.
+GE0 e GE1 restano entrambi da osservare. Non caricare il prototipo durante una qualifica che richiede
+il kernel intatto. Per una prossima compilazione diagnostica resta preferibile l'attributo di HW-TX-01.
+
+[Esiti e impronte delle due build](evidence/hw-tx-01/passive-v1/result.json) ·
+[Manifesto](evidence/hw-tx-01/passive-v1/manifest.json) ·
+[Verifica](evidence/hw-tx-01/passive-v1/SHA256SUMS.txt)
+
+### Quale dato conserva il driver?
+
+In `drivers/net/ethernet/marvell/mv643xx_eth.c`, `infer_hw_params()` scrive registri
+durante il probe e conserva la classificazione nel controller. Non richiamarlo.
+`tx_set_rate()` e `txq_set_fixed_prio_mode()` consumano il campo. Né le operazioni
+ethtool della build, né gli attributi sysfs, le code esposte o i contatori pubblicano
+questo risultato. Gli indirizzi del DT identificano i controller, senza predire il layout.
+Non ricavarlo dal clock, dal numero di code o dal carrier. Nessun accesso ai registri
+è necessario per leggere la classificazione software.
+
+| Controller nel DTB SATA-01B | Risorsa descritta | Figlio con reg 0 | Esito fisico |
+| --- | --- | --- | --- |
+| GE0 | 0xf1072000, 0x4000 byte | ethernet0-port@0 | ignoto |
+| GE1 | 0xf1076000, 0x4000 byte | ethernet1-port@0 | ignoto |
+
+L'osservatore distingue i nodi genitore sotto `/ocp@f1000000`. Entrambi i figli hanno
+numero di porta locale zero. Prende un riferimento al platform device, tenta il lock
+senza attesa, verifica binding completato, nome del driver e risorsa, poi legge una volta
+`tx_bw_control` e rilascia tutto. Questo ordine evita di scambiare per esito 0 la memoria
+azzerata già pubblicata da `platform_set_drvdata()` prima di `infer_hw_params()`.
+Le due osservazioni sono indipendenti. Una sola riga risultante se entrambe valide.
+0 significa controllo assente secondo Linux, 1 layout vecchio, 2 nuovo. Resta distinta
+la prova del funzionamento sul filo.
+
+### Quanto dipende dalla build?
+
+Riferimento documentale main `64feeda2`, codice su experimental/kirkwood-sim
+`f3dc9358`, confronto con il kit congelato `1f98ffba`. Le immagini di ritorno H3
+`6f23c4f9` e diagnostica `86dc41a5` contengono ciascuna la propria zImage e il DTB
+`5864b79f`. Note diverse, oggetto Marvell identico `79f6b2c8`. La p1 storica
+`464d73db` del kit resta separata dalla RC2 `67d1d758`. Nessuna transizione.
+
+Il replay `tools/kirkwood-sim/hw-tx-02/check.py` ricava la dichiarazione dai due
+sorgenti fissati e usa le intestazioni generate e gli export di ogni build.
+Struttura privata condivisa di 24 byte su ARM, intero a offset 12 confermato da
+store del probe nei due vmlinux e load del lettore. Non serve duplicare la struttura
+privata di porta. Tutti gli 11 import sono esportati nei due kernel, compresi quelli
+GPL. Moduli esterni identici di 4.032 byte, SHA256 abbreviato `6467bba7`.
+`CONFIG_MODVERSIONS=n` e vermagic comune non proteggono da altri layout privati.
+Una build diversa richiede nuova verifica. Il modulo non attesta da solo l'immagine.
+Il replay ARM926 in spazio utente con primitive simulate copre 9 coppie e 28 rifiuti,
+compresi nodo o driver assenti, lock occupato, risorsa errata e campo invalido.
+Non copre caricamento, gara reale di rimozione o accesso al silicio.
+
+### Quale costo rimane dopo la lettura?
+
+Con `CONFIG_MODULE_UNLOAD=n` un init riuscito resterebbe residente. Il prototipo
+restituisce invece deliberatamente `-ECANCELED` dopo la riga completa, senza registrare
+callback, timer o file. In `kernel/module/main.c` il ramo di errore di `do_init_module()`
+sincronizza RCU e chiama `free_module()`. La verifica è sul sorgente. Un eventuale
+riscontro richiederebbe una nuova riga correlata, il ritorno previsto e assenza del modulo
+residente. Un errore del caricatore da solo non prova nulla. Nessuna ripetizione automatica.
+
+Il caricamento esterno imposta il flag di taint `O` prima dell'init, anche su un possibile
+rifiuto successivo. Restano anche i messaggi del kernel. Solo il riavvio ripristina
+una sessione senza quel flag. Nessun invio al banco. Se in futuro il dato diventasse
+necessario prima di una ricompilazione, rivalutare con A e B il costo residuo soltanto
+a prove concluse e prima di un riavvio già previsto.
