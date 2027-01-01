@@ -1,5 +1,7 @@
 # RAID1-READ-03 · Quando conviene allungare la lettura anticipata?
 
+**Esito [03C](#conviene-evitare-il-reclaim-diretto-nel-supplemento).** Conservare il kit 03B-C `1f98ffba`. Il supplemento opportunistico evita il reclaim diretto delle sue allocazioni, ma aumenta le letture ai membri e il beneficio di latenza rimane incerto.
+
 **Aggiornamento [03B](#come-recuperare-la-crescita-senza-replicare-il-selettore).** Per una sola transizione proporre READ-03B-C con COMPACT e GROW512. Mantenere MD128 ordinaria. Il p99 NFS richiede una verifica specifica.
 
 **Prima selezione 03, conservata per confronto.** Portare GROW512 e ADAPTIVE sulla stessa immagine, con MD128 all’avvio. A parità di servizio scegliere GROW512. ADAPTIVE ha interrotto l’anticipo sotto pressione e lo ha ripreso più spesso su NFS, ma nel confronto a due worker ha peggiorato il p99 in entrambi gli ordini. Conservare il riferimento nativo finché il Feroceon non conferma il beneficio.
@@ -149,3 +151,65 @@ Una transizione con READ-03B-C `1f98ffba`, avvio REF, confronti 3 e 8 sulla stes
 **Criterio per il banco.** Conservare MD128 fino alla verifica di almeno il 75% del margine locale realmente separabile da MD512 e della continuità dei servizi. Rifiutare l'estensione generale se il peggioramento del p99 si ripete oltre la dispersione A/A. Nel caso di equivalenza favorire il minor costo permanente a parità di protezioni. Nessuna banda ARM926 è una previsione per il Feroceon.
 
 Dalla radice del ramo eseguire `python3 -B tools/raid1-read-03b/checks.py`. [Ricetta](https://github.com/LoreXaI/Revival-OS/blob/45807250b1bc8618d27bafc7d0cf2f9b151b57a9/tools/raid1-read-03b/README.md) · [Manifesto](evidence/raid1-read-03/native-v1/manifest.json) · [Impronte](evidence/raid1-read-03/native-v1/SHA256SUMS.txt). Patch autonome su H3 da applicare singolarmente dopo decompressione. [COMPACT](evidence/raid1-read-03/native-v1/compact.patch.gz) · [Diagnostica C](evidence/raid1-read-03/native-v1/trial.patch.gz) · [NATIVE512](evidence/raid1-read-03/native-v1/native.patch.gz) · [BOUNDED](evidence/raid1-read-03/native-v1/bounded.patch.gz) · [NEAR](evidence/raid1-read-03/native-v1/near.patch.gz) · [Diagnostica larga](evidence/raid1-read-03/native-v1/diag.patch.gz). Grezzi privati in raid1-read-03/c-b. A curerà l'eventuale trasferimento delle conoscenze consolidate a main.
+
+## Conviene evitare il reclaim diretto nel supplemento?
+
+**Conservare COMPACT e il kit 03B-C.** Nel guest la variante 9 è la migliore delle due alternative. Il p99 migliora rispetto alla media dei riferimenti adiacenti in quattro confronti su quattro. Solo una volta il guadagno supera la differenza tra quei riferimenti. In tutte le coppie aumentano le richieste di lettura sui dischi. La rimozione della protezione sulla cache, modo 10, non offre un vantaggio stabile.
+
+Esperimento separato su `experimental/raid1-read-03`, base `b1230b60`, [sorgenti e protocollo](https://github.com/LoreXaI/Revival-OS/tree/b0c2c440a2fd998a4cce2ed2e239072a153f2d92/tools/raid1-read-03c), Metodo 1.1 di main `64feeda2`. P1 combined-8 `464d73db`, Linux 6.12.119 H3. Il guest COMPACT di partenza ha riprodotto il kernel `e0160017`. Il kernel strumentato `d436ba12` serve solo alla verifica ARM926. Sette avvii, 36 casi, contenuti verificati. Il confronto con 03B riguarda il comportamento. I tempi si confrontano solo fra le nuove dosi con sonde equivalenti.
+
+### Confine fra domanda e anticipo
+
+In [filemap_get_pages](https://github.com/gregkh/linux/blob/v6.12.119/mm/filemap.c#L2520-L2608), con I indice della pagina marcata, la richiesta passata al percorso asincrono vale last_index meno I. Il limite di 32 pagine di COMPACT garantisce che la chiamata corrente finisca entro I+32 esclusa. Una READ concorrente o un tratto successivo della medesima RPC possono già volere altre pagine.
+
+- Conservare il percorso sincrono, compreso il recupero con filemap_create_folio. A marcatore atteso, il nuovo lotto inizia da I+32. Le prime 32 posizioni restano native anche se alcune pagine sono residenti.
+- A partire da I+64 rimuovere soltanto `__GFP_DIRECT_RECLAIM` dalla [maschera di readahead](https://github.com/gregkh/linux/blob/v6.12.119/include/linux/pagemap.h#L680-L683) del lotto COMPACT. Conservare NORETRY, NOWARN e il comportamento di kswapd. Stessa maschera per folio e inserimento, inclusi i tentativi XArray attraverso [filemap_add_folio](https://github.com/gregkh/linux/blob/v6.12.119/mm/filemap.c#L839-L980). Nessun cambiamento alle allocazioni di ext4 e BIO. L'operazione completa può ancora attendere.
+- Il [ciclo Linux](https://github.com/gregkh/linux/blob/v6.12.119/mm/readahead.c#L205-L320) invia le pagine già preparate quando manca memoria. Se si perde il marcatore lasciamo intervenire il miss ordinario. Se è stato inserito prima dell'interruzione rimane disponibile. Nessun recupero a posteriori su pagine altrui. Nessuna nuova soglia di memoria o contabilità permanente.
+
+### Risultati NFS N256
+
+Due avvii con due worker e cache client e server nei medesimi 256 MiB. Letture da 264 MiB, 2.112 richieste applicative di 128 KiB per dose. Primo ordine 8–9–10–8–10–9–8, secondo 8–10–9–8–9–10–8. Le colonne riportano medie descrittive per dose, anche per il p99. La stima del beneficio usa invece le differenze rispetto alla media dei due 8 che racchiudono ciascuna coppia. I riferimenti centrali sono condivisi.
+
+| Indicatore | 8 COMPACT | 9 Opportunistico con guardia | 10 Solo allocatore |
+|---|---:|---:|---:|
+| Dosi | 6 | 4 | 4 |
+| p99 per richiesta, ms | 6,334 | 5,959 | 6,264 |
+| Massimo per dose, ms | 11,460 | 8,831 | 9,338 |
+| Banda guest, MiB/s | 50,43 | 50,31 | 50,41 |
+| CPU occupata, tick/MiB a 100 Hz | 2,022 | 2,026 | 2,024 |
+| Letture sui membri | 790,8 | 873,3 | 891,8 |
+| Finestre parziali | 31,3 | 50,3 | 53,5 |
+| Pagine supplementari inserite | 43.355 | 41.293 | 40.833 |
+| Di cui usate almeno una volta sul server | 43.273 | 41.200 | 40.752 |
+| Ingressi diretti nel supplemento | 44,83 | 0 | 0 |
+| Pagine scansionate in reclaim diretto | 20.070 | 18.575 | 21.539 |
+| Pagine scansionate da kswapd | 58.199 | 59.551 | 56.249 |
+| allocstall normal + movable | 469,8 | 432,8 | 504,0 |
+| Refault di file | 21,5 | 21,5 | 21,5 |
+
+Complessivamente 269 ingressi in try_to_free_pages sul cammino di allocazione del supplemento in 8 e zero nei modi 9 e 10. Nessun ingresso osservato durante l'inserimento supplementare anche nel riferimento. I contatori di scansione e allocstall includono il resto del guest. I conteggi per task sono attribuzioni distinte, da non sommare ai totali. Le pagine usate sono quelle aggiunte con successo per cui è stato poi copiato o passato alla pipe almeno un byte prima dell'ultimo bordo. Il client può anticipare oltre l'utile. A 17 MiB locali tutte le varianti hanno usato 48 delle 128 pagine aggiuntive inserite, con 320 KiB extra. La rinuncia è efficace sotto pressione, non prevede la fine di una lettura breve.
+
+| Coppia | Δ p99 modo 9, µs | Dispersione fra gli 8, µs | Δ letture membri | Δ pagine reclaim diretto | Δ allocstall |
+|---|---:|---:|---:|---:|---:|
+| Primo avvio, prima | −513,5 | 973 | +25 | −4.466 | −107 |
+| Primo avvio, seconda | −196,5 | 751 | +66 | −2.371,5 | −57 |
+| Secondo avvio, prima | −733,5 | 211 | +53,5 | −3.885 | −92,5 |
+| Secondo avvio, seconda | −133 | 436 | +158,5 | +4.475,5 | +100,5 |
+
+L'ultima concessione supera 263 MiB in tutte le dosi NFS. Parte delle attese si sposta verso la porzione nativa. Nel modo 10 si osservano anche 25 ingressi sul percorso di recupero della domanda nelle quattro dosi. Dai totali non si deduce la causa della singola pausa. Il loopback rende costoso il ricambio delle due cache e non misura i riposizionamenti degli HDD reali.
+
+### Pressione, finestre interrotte e ritorno
+
+In locale su 544 MiB, in ordine 8–9–10–8, le letture sono 1.204, 1.347, 1.373, 1.212. Il p99 è 3,265, 3,001, 3,008, 3,271 ms. La riduzione delle attese locali va pesata contro il maggiore lavoro storage. Con 228 MiB anonimi, nei primi 72 MiB le concessioni sono rispettivamente 4, 3 e 113 nei modi 8, 9 e 10. Dopo il rilascio riprendono in tutti i casi. La guardia limita la crescita senza assicurare uno zero assoluto. Superati check MD, riduzione su EIO e ripresa dopo NORMAL per tutti e tre i modi.
+
+Interruzione singola agli indici relativi 32 e 80 prima del marcatore, 100 dopo il marcatore e ritorno sintetico di ENOMEM a 64 al posto dell'inserimento. Per ogni prova una finestra parziale e 55 complete entro 44 MiB. Il caso 14 esercita la gestione dell'errore nel chiamante, senza provocare un guasto interno di XArray. Il primo riscaldamento sparso ha ritardato la crescita senza centrare il marcatore. La controprova mirata ha incontrato due pagine residenti, una proprio sul marcatore. La crescita ha ripreso con dati integri.
+
+### Trasferibilità a RX-PAGE
+
+**Solo prima della cessione.** Sul miss tmpfs del [modo 23](https://github.com/LoreXaI/Revival-OS/blob/9631e2c27a49d1c1ab11ed4c15f1ef25c1a11441/tools/kirkwood-sim/asym01/convergence/nfs/RX-MISS.patch#L229-L242) l'eventuale ricambio opportunistico va tentato dopo la verifica dello slot e prima di trasferire proprietà e riferimenti. In caso di rinuncia conservare lo slot, il vettore RPC e la copia nativa. Dopo la cessione il [reintegro SUNRPC](https://github.com/gregkh/linux/blob/v6.12.119/net/sunrpc/svc_xprt.c#L658-L701) deve continuare a garantire avanzamento o arresto controllato. La [riserva ext4](https://github.com/LoreXaI/Revival-OS/blob/9631e2c27a49d1c1ab11ed4c15f1ef25c1a11441/tools/kirkwood-sim/asym01/convergence/nfs/RX-EXT4.patch#L171) serve al recupero dagli errori. Nessun riuso per il normale ricambio. Prima di introdurre un'altra allocazione per pagina, misurare gli stalli attribuibili a svc_alloc_arg. Verifica statica, nessuna modifica o nuova prova RX.
+
+### Materiale per la revisione
+
+[Console ridotte e impronte](evidence/raid1-read-03/opportunity-v1/guest.json) · [Dosi](evidence/raid1-read-03/opportunity-v1/doses.tsv) · [Confronti](evidence/raid1-read-03/opportunity-v1/contrast.json) · [Oggetti ARM](evidence/raid1-read-03/opportunity-v1/objects.json) · [Patch modo 9](evidence/raid1-read-03/opportunity-v1/guarded.patch.gz) · [Patch modo 10](evidence/raid1-read-03/opportunity-v1/allocator.patch.gz) · [Manifesto](evidence/raid1-read-03/opportunity-v1/manifest.json) · [Impronte](evidence/raid1-read-03/opportunity-v1/SHA256SUMS.txt).
+
+Replay pubblico con `python3 -B tools/raid1-read-03c/checks.py`. [Ricetta privata](https://github.com/LoreXaI/Revival-OS/blob/b0c2c440a2fd998a4cce2ed2e239072a153f2d92/tools/raid1-read-03c/README.md), grezzi sotto raid1-read-03/c-c. Le due patch autonome si applicano singolarmente alla H3 originale. Riprodotti gli oggetti Kirkwood da entrambi gli alberi 03B, con testo 3.300, 3.376 e 3.292 byte per COMPACT, 9 e 10. Nessun nuovo firmware. Rivalutare 9 soltanto se il client esterno conferma il problema di latenza con pressione sul server. Custodia, disarmo e rientro restano quelli del kit 03B-C, previa revisione di A e B. Nessuna modifica alla candidata.
