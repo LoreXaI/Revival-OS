@@ -1,0 +1,96 @@
+{
+  "03_adaptive": {
+    "net": {
+      "lines": 108,
+      "branches": 22,
+      "decisions": 52
+    },
+    "adaptive_helpers": {
+      "lines": 51,
+      "branches": 13,
+      "decisions": 24
+    },
+    "selector_and_hooks": {
+      "lines": 57,
+      "branches": 9,
+      "decisions": 28
+    },
+    "separate_control_estimate": {
+      "lines": 158,
+      "branches": 34,
+      "decisions": 45
+    }
+  },
+  "5_native": {
+    "sha256": "6dcec15c532eef33388ab44f072c1e92c31ae633a195c352997df5d91aeaa17f",
+    "net": {
+      "lines": 77,
+      "branches": 22,
+      "decisions": 48
+    },
+    "reduction_pct": {
+      "lines": 28.7,
+      "branches": 0.0,
+      "decisions": 7.69
+    },
+    "halved": {
+      "lines": false,
+      "branches": false,
+      "decisions": false
+    }
+  },
+  "6_bounded": {
+    "sha256": "68b45b6c7d4536f41abdf8571883cb64946e40605b4cca147ec5c4dca7336b68",
+    "net": {
+      "lines": 78,
+      "branches": 23,
+      "decisions": 50
+    },
+    "reduction_pct": {
+      "lines": 27.78,
+      "branches": -4.55,
+      "decisions": 3.85
+    },
+    "halved": {
+      "lines": false,
+      "branches": false,
+      "decisions": false
+    }
+  },
+  "7_near": {
+    "sha256": "0db260fca72010325b1f76f20f88c8a6f8ba7de1e741f5a33d889ab8669d0a08",
+    "net": {
+      "lines": 83,
+      "branches": 24,
+      "decisions": 57
+    },
+    "reduction_pct": {
+      "lines": 23.15,
+      "branches": -9.09,
+      "decisions": -9.62
+    },
+    "halved": {
+      "lines": false,
+      "branches": false,
+      "decisions": false
+    }
+  },
+  "8_compact": {
+    "sha256": "781fca193fe681fc992272bccc5e2349afeeef16e64057f57c2b3f4778cd6f3c",
+    "net": {
+      "lines": 52,
+      "branches": 8,
+      "decisions": 35
+    },
+    "reduction_pct": {
+      "lines": 51.85,
+      "branches": 63.64,
+      "decisions": 32.69
+    },
+    "halved": {
+      "lines": true,
+      "branches": true,
+      "decisions": false
+    }
+  }
+}

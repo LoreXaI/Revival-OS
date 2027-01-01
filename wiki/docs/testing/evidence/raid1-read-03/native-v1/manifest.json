@@ -1,0 +1,269 @@
+{
+  "attachments": {
+    "bounded.patch.gz": "c161bf7741b6558f0d614cccf36fd34c85b49d9eeeb6b15c4d7795b5ade512e7",
+    "compact.patch.gz": "bee7f4edab2ef8757367428c947902547a2c588542d76579f7ca6e5b6418c1b3",
+    "complexity.json": "9381e52961d90602d1cd5d9e672382cdb08fa5fce70aa45386d048513eb8626b",
+    "diag.patch.gz": "3eb8b252df0437c4f2778a36ed83348dab0b5d554df775b03f893bf58a7a0179",
+    "failures.json": "9807bded864402cb2f9fa986e71e32bef6ee4817e9ed928a037f076dcb938b6d",
+    "guest.json": "6b69f6bf4cabde8b932fc2e803f86207d0153621668aecc1019b42d54c4d3850",
+    "kits.json": "2794f30b8003c732d944d20b15719b4922315baa5f7c34b53485f55b2bd48eb7",
+    "native.patch.gz": "1e56c15b2055964a8deca0d7967b6eb75e5164a9e5742cdae50a2e901af00ae0",
+    "near.patch.gz": "ce7920b655af9d1f108c9a4c0221cbaa8c47ad67fd912aa6e069992d13e22070",
+    "objects.json": "21226c306cd4d77d1a63ee1d051b3a3f13135e7d15a5b1132f000d951b6e7f44",
+    "precedents.json": "3613e86542ea97c017f616d00182c3859d54ad45a7b9661b69236b6313ce1307",
+    "trial.patch.gz": "c16d7208933ea901ba6c72e26922f2e7b2ef4aefd354c4ea4f67ded6b04b0bed"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "ARM926 160/256 MiB e loopback. Nessuna previsione di banda Kirkwood. Rientro simbolico.",
+  "reproduce": "python3 -B tools/raid1-read-03b/checks.py, README.md, export.py con archivio privato",
+  "sources": [
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/HANDOFF.md",
+      "sha256": "f85d77d627b5e92238e2527a5c6fa8fd4524ee538ce6b47c7096f8b12819065b"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/README.md",
+      "sha256": "468fb4ea12e47d87011dfddbf0cf3ae697d2058100b72fa56325789c2f0fc70d"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/adaptive.inc",
+      "sha256": "072a44fc6fe1d5d29e2e495dc19a6ae954995b7c625c02ea513f5abdee18fb3b"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/apply.py",
+      "sha256": "f2596d962bb44891386a445dc7997a40f92670cf95b1f85933d86a7842b3aaf7"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/build.sh",
+      "sha256": "9a910dcc570c291bec535f2c1f7b3d9d472b9fdf1f931002f8e5ddba6fc8a45a"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/build_report.py",
+      "sha256": "733367ad3107cca8f85d885f7eca147e53c319c74754b161b7a09f86c7bed2ac"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/cache.inc",
+      "sha256": "87b5b21d7d9f099c60209f32a2fea473b06300d88fc85cd6107db68c3f5c6d56"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/checks.py",
+      "sha256": "6c2161e12d188c389afcfa9d4477d8b994dd628e0664456a6a97931f17a944bf"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/dual.inc",
+      "sha256": "1b22c8b1f2ad3fcaba2b58aa53e39b3d41ae96ad9673db9ebe3ea365cf6388d8"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/guest.py",
+      "sha256": "3675311ab965cb622fd2b1f69fb75f642c05cb81104247569a0a51682bcf39c9"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/hold.c",
+      "sha256": "748ac0f8ae5eb8bc3e45e3bc7286b411028dd78fff3a09d8e8215e3792fcc1af"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/http.inc",
+      "sha256": "ec9f7429ef7306764cad5425c7ac489bc9cba71b5ac3a5e5c101ce6f7e28b2b6"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/http.sh",
+      "sha256": "4a7d353838447b851498ee80875a611ad068a08492748d761739826c0bdab10a"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/keeper.sh",
+      "sha256": "cafc1fb9eb06bbc6c585a4b792f158a1635ae30bcc470643ead8d7263e9ba16e"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/package.py",
+      "sha256": "033772987a7e612d98d81e6dc14b260297f290570b6b5b1c7ca840ec237adc65"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/probe.c",
+      "sha256": "11d0d422e095ab82fcce686985fee69aa980753dc22f7f707f95ebefd12e52a3"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/ra.inc",
+      "sha256": "1d64b4cdf1458b39e89a6484083906e7f57d81f8cf760c0a8b2c96ecc4b68413"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/rca117.py",
+      "sha256": "1c2a68c450784aefaa367ac2328629afb3bf7d89a3230058ad32df446709a59b"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/reduce.py",
+      "sha256": "fe926a9f91592bf3c5c1aee2d5061256fb73fe0e257a319d0a6c75a3f364da1d"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/run.sh",
+      "sha256": "d0b5cea83f95a6955f0eb0291750f6124008b082d782901bf51f9e1d8b77ac17"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/series.py",
+      "sha256": "8128b72f9afbfecdbe987700d3cf6292d807ebec0f9e4d35c3e1ba4155e1747c"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/stress.inc",
+      "sha256": "04e4ff2d6349e54af1a6e3bb89b5701eafa13ba0051d96b485198f1054850b71"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/stress.sh",
+      "sha256": "429cff18719495954365186d498cc2fa595dc5fdf1c87c8948a9cf3d5fb49823"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/test_rca117.py",
+      "sha256": "5236dba4cc2a9fa65821b280b1d94a62c310f81ca19f70c41329d5f06edb5ab6"
+    },
+    {
+      "commit": "6a2a6033ad689614963ece247006e35aec393f4e",
+      "path": "tools/raid1-read-03/verify_pack.py",
+      "sha256": "e29e01e5f38dccade3e13ba9e31dbf001d1ff060e0e53fcd4517bbc67b6270b8"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/HANDOFF-B.md",
+      "sha256": "36d9645ce8e141d9bf04a995ba637304895cb815e5c87a27e58cba79c060d965"
+    },
+    {
+      "commit": "55d9c7b117ce4aa2d4a82c06f0bb27ec665be4b3",
+      "path": "tools/raid1-read-03b/PRECEDENTS.md",
+      "sha256": "6f34acba608c572b3f045b878d4f7753b0ec1b976f7b95f1b5b31cfe66c40a88"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/README.md",
+      "sha256": "3b54f4b6b516b026866a5834af35f77c4ab91c2214ed43853643a30ef6621dbd"
+    },
+    {
+      "commit": "d75d8de9b5a178874334353d5fb6499f7ce0e8b4",
+      "path": "tools/raid1-read-03b/VM.md",
+      "sha256": "6c7ec15ce4fe225a432f64f0d3532c8f7858fae55bcae47dfe0020576ea104b3"
+    },
+    {
+      "commit": "d75d8de9b5a178874334353d5fb6499f7ce0e8b4",
+      "path": "tools/raid1-read-03b/apply.py",
+      "sha256": "425dff14272c6826fea685460b243cc28de3aee8bf4fc47d25637031d93b1d1b"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/automatic.inc",
+      "sha256": "387992cb32e952e2c02e149c33f0d6e38dc7960a96b75e01d1fce17b4ff15b04"
+    },
+    {
+      "commit": "55d9c7b117ce4aa2d4a82c06f0bb27ec665be4b3",
+      "path": "tools/raid1-read-03b/build.sh",
+      "sha256": "e1872d28de88aa201bcb129b4cac69f1147de271d9a8b08e8eb344d4755e7f0d"
+    },
+    {
+      "commit": "d48156cb6a9f253e9318a10260aa7461cc671de2",
+      "path": "tools/raid1-read-03b/call.inc",
+      "sha256": "ed0e91e72228f4734d6c61b9e86d825b3be79a27cdfc52b9db2c6ecd3498f6af"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/checks.py",
+      "sha256": "f6d2c63e4bf8dfe37af440e3350e52736adb8d0ef54a8caa3dbb93d82805397b"
+    },
+    {
+      "commit": "30b3bbc84af18c57452ebfeb6d82803829e14b8b",
+      "path": "tools/raid1-read-03b/compact.inc",
+      "sha256": "5ba61f01fc9a54fd49f4cf00ea8bd00cb66964cdc2f6f4fefc172fcca0e549c6"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/compact.py",
+      "sha256": "ae8755d5ccd9a3e38e7309aeaf9a6f23998f74777c46fd3f682674d79cf69b9f"
+    },
+    {
+      "commit": "30b3bbc84af18c57452ebfeb6d82803829e14b8b",
+      "path": "tools/raid1-read-03b/complexity.py",
+      "sha256": "adfd2d8f60c4fe1218a6fa8a56029fb7189444391ad6ce80029207232a0916a8"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/edges.inc",
+      "sha256": "cc695fce0d5d8d0ff612e73932f0d2b0c19407cc1fc2b30b2fc97965f4e4ccaf"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/export.py",
+      "sha256": "e6c6f8fd8698af6d52b2c4934124694e0fa1b738571bfc1d3e6ba7c358fd86cf"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/guest.py",
+      "sha256": "aeef4f95ac458bc7db672ddb91b9e565094d348e390b94141188bdb056bebf54"
+    },
+    {
+      "commit": "d48156cb6a9f253e9318a10260aa7461cc671de2",
+      "path": "tools/raid1-read-03b/hot.inc",
+      "sha256": "c376556310cb87a25cc9e5560ba3d7997e15ee7a23b28a43f1823914bd8884e4"
+    },
+    {
+      "commit": "d48156cb6a9f253e9318a10260aa7461cc671de2",
+      "path": "tools/raid1-read-03b/instrument.inc",
+      "sha256": "8f1727eec366022c08eeb3d5c4f4fc5ac316f27cf1db73d9b07d15411cf7be9f"
+    },
+    {
+      "commit": "d75d8de9b5a178874334353d5fb6499f7ce0e8b4",
+      "path": "tools/raid1-read-03b/native.inc",
+      "sha256": "1c224efeb38f67eb7ba5d24ada3fe5eb516e2e0e385b90fdece3bbefde80b2bb"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/package.py",
+      "sha256": "c94745be0bc4c18644de605129fbb2f5bf4051f328f073227e1740ec08e50831"
+    },
+    {
+      "commit": "55d9c7b117ce4aa2d4a82c06f0bb27ec665be4b3",
+      "path": "tools/raid1-read-03b/precedents.py",
+      "sha256": "6e9ce41cc032b05fa3c7a0970324f081abf832e9b8d145c344d8fd47ad3465fe"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/reduce.py",
+      "sha256": "8618c82109b46694031569660f1493fb446b65d80d946acf9c836afc7b17e2e5"
+    },
+    {
+      "commit": "30b3bbc84af18c57452ebfeb6d82803829e14b8b",
+      "path": "tools/raid1-read-03b/series.py",
+      "sha256": "afc2e3bc71d13e98954840595520af4a460b27a3396491cf173ed82372d6701d"
+    },
+    {
+      "commit": "55d9c7b117ce4aa2d4a82c06f0bb27ec665be4b3",
+      "path": "tools/raid1-read-03b/source.sh",
+      "sha256": "4975b09291fadf11e6c0d19e0fd91f369851eea38e889a3ad5862fe2573df4a0"
+    },
+    {
+      "commit": "45807250b1bc8618d27bafc7d0cf2f9b151b57a9",
+      "path": "tools/raid1-read-03b/verify_pack.py",
+      "sha256": "4c57e836255863c50eef74165569d3da0eac3ff3e22fa229882fb6b3c1ef2f32"
+    }
+  ],
+  "topic": "raid1-read-03",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "native-v1"
+}

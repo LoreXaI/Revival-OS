@@ -1,6 +1,8 @@
 # RAID1-READ-03 · Quando conviene allungare la lettura anticipata?
 
-**Portare GROW512 e ADAPTIVE sulla stessa immagine, con MD128 all’avvio.** A parità di servizio scegliere GROW512. ADAPTIVE ha interrotto l’anticipo sotto pressione e lo ha ripreso più spesso su NFS, ma nel confronto a due worker ha peggiorato il p99 in entrambi gli ordini. Conservare il riferimento nativo finché il Feroceon non conferma il beneficio.
+**Aggiornamento [03B](#come-recuperare-la-crescita-senza-replicare-il-selettore).** Per una sola transizione proporre READ-03B-C con COMPACT e GROW512. Mantenere MD128 ordinaria. Il p99 NFS richiede una verifica specifica.
+
+**Prima selezione 03, conservata per confronto.** Portare GROW512 e ADAPTIVE sulla stessa immagine, con MD128 all’avvio. A parità di servizio scegliere GROW512. ADAPTIVE ha interrotto l’anticipo sotto pressione e lo ha ripreso più spesso su NFS, ma nel confronto a due worker ha peggiorato il p99 in entrambi gli ordini. Conservare il riferimento nativo finché il Feroceon non conferma il beneficio.
 
 Sviluppo sperimentale per 1.91 sul Kirkwood 88F6282, Linux 6.12.119 H3. Base Git `0e5b5064`, USB SMART-FINAL-01 combined-8 `464d73db` attestata da B, distinta dalla p1 storica del ramo. Metodo Revival 1.1 di main `cde24dfb`. [Indice](index.md) · [Confronti fisici storici](raid1-read-phy.md) · [LDMIA-U](raid1-191.md) · [SIM-09 e matrice aggiornata](https://github.com/LoreXaI/Revival-OS/blob/c28a82f38ed49ad455df9dd41fdeb941e0b7fe0e/wiki/docs/testing/raid1-read-03.md).
 
@@ -83,3 +85,67 @@ Due alberi oggetto su sorgente comune producono gli stessi ELF e zImage. Il tota
 [Procedura e sorgenti](https://github.com/LoreXaI/Revival-OS/blob/6a2a6033ad689614963ece247006e35aec393f4e/tools/raid1-read-03/README.md) · [Manifesto](evidence/raid1-read-03/v1/manifest.json) · [Impronte](evidence/raid1-read-03/v1/SHA256SUMS.txt).
 
 Dalla radice sperimentale eseguire `python3 -B tools/raid1-read-03/checks.py` e `python3 -B tools/raid1-read-03/test_rca117.py`. I grezzi privati sono in raid1-read-03/c e la console storica in diag-v3-final/c/one/bridge3. Le righe di stato sono ordinate secondo words. I campioni a modo zero vanno ignorati per l’attività della prova precedente. Al consolidamento A riconcilia la pagina e il simulatore con il laboratorio di main.
+
+## Come recuperare la crescita senza replicare il selettore?
+
+**READ-03B semplifica la ripresa dopo una discontinuità.** COMPACT sottrae un passo di credito per un piccolo scostamento e lascia a Linux il recupero del marcatore. Un salto ampio azzera il credito. Si evita così sia di certificare una lettura mai osservata sia di ripartire sempre da zero. La soglia è espressa in pagine equivalenti, senza timer. Questo migliora la continuità dell'anticipo nel guest. La latenza applicativa resta la discriminante per la 1.91.
+
+Sorgenti [45807250](https://github.com/LoreXaI/Revival-OS/tree/45807250b1bc8618d27bafc7d0cf2f9b151b57a9/tools/raid1-read-03b), base 03 invariata `865bcfd6`, stessa p1 combined-8. Il [simulatore](https://github.com/LoreXaI/Revival-OS/blob/9631e2c27a49d1c1ab11ed4c15f1ef25c1a11441/wiki/docs/testing/raid1-read-03b.md) conserva separati previsione, prove fisiche storiche e convalida su tracce note. La [raccolta ARM926](evidence/raid1-read-03/native-v1/guest.json) contiene 139 casi in 29 avvii di sette kernel, inclusi i prototipi intermedi. Due [prove fallite](evidence/raid1-read-03/native-v1/failures.json) sono conservate a parte. Solo cinque avvii appartengono al gruppo finale compact. Le 18 dosi della serie qualify condividono un avvio. Il tempo del guest include la verifica dei contenuti.
+
+### Quali idee hanno resistito alle controprove?
+
+- **Riordino.** Sullo storico bridge3, un solo intervallo futuro porta da 351 a 1.960 i ritorni NFSD riconosciuti su 2.117. Il primo 292144 è l'attesa, le tre visite successive sono 292176, 292144, 292192. Rimane invisibile l'intervallo di pagine da 292160 a 292175. Il riordino applicato alle sole visite produce zero eventi eleggibili. Accreditare il salto alla cieca accetta anche una lettura sintetica a buchi. Conservare il principio di OpenZFS per i percorsi che vedono la domanda completa. [Replay](evidence/raid1-read-03/native-v1/precedents.json) e [fonti OpenZFS, JuiceFS, FreeBSD, Ceph e Linux](https://github.com/LoreXaI/Revival-OS/blob/45807250b1bc8618d27bafc7d0cf2f9b151b57a9/tools/raid1-read-03b/PRECEDENTS.md).
+- **Limite nativo.** NATIVE512 delega la crescita a Linux. La finestra interamente asincrona anticipa troppo il rinnovo. A 17 MiB il guest legge 704 KiB in eccesso contro 192 di BOUNDED e REF, confermando il differenziale previsto di 512 KiB. A 16 MiB + 192 KiB tutti e tre leggono 128 KiB extra. Il totale dei settori può includere metadati. Conservare solo 32 pagine asincrone riduce l'esposizione. Il solo abbassamento del tetto non assicura la contrazione della finestra già cresciuta.
+- **Credito e anticipo separati.** NEAR tollera piccoli arretramenti. COMPACT usa un unico credito saturante per descrizione aperta e conserva la forma nativa 32/32 nel percorso del marcatore. Dopo 130 rinnovi da 32 pagine concede 64 pagine, poi 128, conservando una coda asincrona di 32. Le visite inattese e gli scostamenti vicini sfavorevoli consumano fino a 32 crediti. Oltre 64 pagine di distanza da prev_pos riparte da freddo. La distanza è un indizio, non una misura dei byte effettivamente consumati. Le richieste esplicite restano native.
+- **Memoria.** Prima della crescita si verifica se le pagine libere scendono sotto le riserve più 256 pagine e contemporaneamente le pagine file inattive scendono sotto RAM/32 più dirty e writeback. È una stima prudenziale della cache disponibile. Nessuna scansione di zone, allocazione per flusso o lettura aggregata di tutti i contatori a ogni visita. La telemetria ai bordi distingue reclaim diretto, kswapd, refault, dirty e attese. [Disassemblati e costo dei prototipi](https://github.com/LoreXaI/Revival-OS/blob/45807250b1bc8618d27bafc7d0cf2f9b151b57a9/tools/raid1-read-03b/VM.md). Il conteggio di istruzioni di rr_decide riguarda i modi 5–7.
+- **Apprendimento.** Separando gli avvii da 160 e 256 MiB, l'albero distillato sceglie una sola soglia di 4.096 pagine libere. Prevede il calo sotto 32 concessioni nei successivi 16 MiB con 0/28 e 1/28 errori, gli stessi della regola manuale. La soglia predice un comportamento della vecchia politica su quattro dosi. Non dimostra quando convenga contrarre. Nessuna dipendenza ML nel kernel.
+
+### Che cosa succede oltre la RAM?
+
+La prova wide/hot legge 544 MiB dopo avere scaldato un altro file da 8 MiB. Le 2.048 pagine di quest'ultimo restano residenti ai dieci bordi in tutte e sette le dosi. Il totale extra comprende il riscaldamento. GROW512 e ADAPTIVE mostrano distanze massime fra concessioni di 10.783 e 4.219 pagine. NATIVE512, BOUNDED e NEAR scendono rispettivamente a 156, 160 e 155. Questa prova non include COMPACT e non prova l'assenza di espulsioni fra bordi.
+
+Su NFS con un worker, 256 MiB e client nello stesso guest, NATIVE512 e BOUNDED concedono 371 e 265 volte. A 160 MiB si osservano 304 e 252 concessioni. Rilasciando la cache client ogni 8 MiB a 256 MiB si arriva a 497 per entrambi. Il rilascio modifica anche la temporizzazione. Resta distinto da un client esterno. Con 512 MiB nominali e 64 riservati ad altro, il modello richiede almeno 80 MiB di ricambio per due copie di 264 MiB. Il server separato può contenerne una. Non si presume che scompaiano le inversioni. Il flag NOREUSE non impedisce da solo la marcatura dei folio acceduti nelle letture buffered e splice di Linux 6.12.119. Nessuna espulsione forzata in produzione.
+
+### Quanto lavoro rimane nella serie finale?
+
+Lettura locale con richieste da 128 KiB su RAID1 sintetico ext4. Ogni coppia REF indica il prima e il dopo. Banda del guest in MiB/s, valori dei membri sommati.
+
+| Dose | REF MD128 | MD512 globale | GROW512 | COMPACT |
+|---|---:|---:|---:|---:|
+| 264 MiB, letture | 2114 / 2113 | 533 | 633 | 639 |
+| 264 MiB, banda | 118,02 / 119,27 | 138,98 | 136,02 | 138,99 |
+| 544 MiB, letture | 4359 / 4363 | 1105 | 1593 | 1208 |
+| 544 MiB, banda | 112,24 / 115,29 | 132,97 | 130,24 | 130,61 |
+| 544 MiB, massimo per richiesta in ms | 7,87 / 7,95 | 7,77 | 7,93 | 16,70 |
+
+A 544 MiB COMPACT concede 1.057 volte, con distanza massima di 128 pagine. GROW512 concede 929 volte, con un massimo di 4.253 pagine. La differenza di banda fra le due è di appena 0,37 MiB/s. A 16 MiB COMPACT non concede alcuna crescita. L'eccesso osservato è 204 KiB. Nel pilota compact0 a 16 MiB + 192 KiB era 140 KiB. Ripetere i due tagli a parità di contesto prima della selezione fisica.
+
+NFS N256, due worker, 264 MiB, 2.112 letture applicative per dose. Si contano da 2.118 a 2.127 READ del client. Il massimo tra due concessioni può occultare una lunga coda priva di crescita. La posizione finale è relativa al primo GiB, con risoluzione di una pagina.
+
+| Modo in ordine | Ultima a MiB | Concessioni | Letture membri | MiB/s guest | p99 ms | Max ms | allocstall_normal |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| REF | — | — | 2181 | 46,50 | 6,257 | 13,325 | 360 |
+| GROW512 | 113,69 | 196 | 1602 | 48,01 | 6,527 | 11,654 | 284 |
+| COMPACT | 264,11 | 494 | 867 | 49,58 | 6,305 | 9,305 | 431 |
+| REF | — | — | 2191 | 46,06 | 6,080 | 9,481 | 315 |
+| COMPACT | 264,07 | 492 | 876 | 49,03 | 6,484 | 11,062 | 382 |
+| GROW512 | 163,08 | 204 | 1579 | 47,62 | 5,948 | 8,971 | 323 |
+| REF | — | — | 2195 | 46,36 | 6,012 | 9,614 | 289 |
+
+Il client può anticipare oltre l'ultimo byte utile. Su COMPACT il p99 supera il maggiore dei tre REF di 48 e 227 µs. I conteggi di pagine scansionate dal reclaim diretto sono 22.962 e 21.289 contro 16.699–20.158 su REF. I refault file aumentano di 22 in tutte le dosi. NET_RX aumenta di 7.969 e 7.956 contro 8.175–8.278, senza ritrasmissioni. La coincidenza di più attese e p99 maggiore suggerisce di misurare la pressione con il client esterno. I totali non localizzano le pause e non attestano un effetto sul MAC Marvell. Il primo lotto compact0 aveva p99 peggiore in un ordine e migliore nell'altro.
+
+### Quali garanzie e quali limiti rimangono?
+
+Il nuovo campo occupa quattro byte liberi nella struttura ARM EABI da 32 byte. La variante automatica ammette file regolari ext4 su RAID1 MD, senza vincolo al nome md0, con pagine da 4 KiB, limiti individuale e del volume pari a 32 pagine e richieste fino a 32. Mantiene i percorsi ordinari per EIO, scrittura sullo stesso inode, mapping scrivibile, degradazione, recupero MD, consigli incompatibili ed EOF vicino. La diagnostica limita la prova a un inode ma non sceglie un lettore esclusivo nei nuovi modi. I worker che condividono una descrizione condividono anche il credito indicativo. Nessuna rilevazione autonoma del test SMART interno, nessuna politica per altri livelli, nessuna modifica a LDMIA-U, FailFast o al selettore. RR-LBA e rivalutazione HDD restano congelate.
+
+Il primo NEAR manteneva credito attraverso un salto seguito da accessi isolati. Dopo la correzione, gli ingressi sincroni invalidano o riducono il credito anche nel ramo forzato. Su COMPACT le concessioni restano a 12 attraverso RANDOM e i successivi 9 MiB normali, riprendono fino a 26, restano a 26 attraverso i buchi e i primi 10 MiB contigui, quindi riprendono. Superate le controprove con scrittore, due lettori, troncamento, consigli, cambio del limite, check MD, EIO e 228 MiB anonimi. Durante la pressione zero concessioni fino a 72 MiB e 29 dopo il rilascio a 96 MiB. La prova automatica su due file e riaperture aveva campionato solo la fase minima. Quattro bordi mincore mostrano 32, 128, 96, 64 pagine davanti a entrambi i lettori. La suite completa del diagnostico non è stata replicata sulla variante senza controllore.
+
+[Complessità](evidence/raid1-read-03/native-v1/complexity.json) e [oggetti Kirkwood](evidence/raid1-read-03/native-v1/objects.json) distinguono codice permanente e osservazione. Da 108 a 52 righe sostanziali rispetto ad ADAPTIVE, da 22 a 8 diramazioni esplicite e da 52 a 35 decisioni includendo gli operatori logici. Il dimezzamento riguarda righe e diramazioni. L'oggetto automatico aggiunge 688 byte di testo a 2.612, con dati invariati. Il diagnostico C occupa 6.596 byte di testo nello stesso oggetto. Nessuna stima di cicli a partire dai byte.
+
+### Quale kit proporre ad A e B?
+
+Una transizione con READ-03B-C `1f98ffba`, avvio REF, confronti 3 e 8 sulla stessa immagine. Conservare 4 per un dubbio residuo. Il kit largo `05afbd41` resta offline. [Identità e prove del ritorno](evidence/raid1-read-03/native-v1/kits.json) e [procedura per A e B](https://github.com/LoreXaI/Revival-OS/blob/45807250b1bc8618d27bafc7d0cf2f9b151b57a9/tools/raid1-read-03b/HANDOFF-B.md). Due alberi oggetto per kit, 50 moduli verificati, sette file riprodotti, 60 controlli negativi per coppia e quattro sequenze simboliche di 258 interruzioni per kit. La p1 resta invariata. Il transito vendor coinvolge anche RootFS1. È richiesta una verifica indipendente prima di qualsiasi uso. Rientro H3 `ec53dde3` su USB `464d73db`.
+
+**Criterio per il banco.** Conservare MD128 fino alla verifica di almeno il 75% del margine locale realmente separabile da MD512 e della continuità dei servizi. Rifiutare l'estensione generale se il peggioramento del p99 si ripete oltre la dispersione A/A. Nel caso di equivalenza favorire il minor costo permanente a parità di protezioni. Nessuna banda ARM926 è una previsione per il Feroceon.
+
+Dalla radice del ramo eseguire `python3 -B tools/raid1-read-03b/checks.py`. [Ricetta](https://github.com/LoreXaI/Revival-OS/blob/45807250b1bc8618d27bafc7d0cf2f9b151b57a9/tools/raid1-read-03b/README.md) · [Manifesto](evidence/raid1-read-03/native-v1/manifest.json) · [Impronte](evidence/raid1-read-03/native-v1/SHA256SUMS.txt). Patch autonome su H3 da applicare singolarmente dopo decompressione. [COMPACT](evidence/raid1-read-03/native-v1/compact.patch.gz) · [Diagnostica C](evidence/raid1-read-03/native-v1/trial.patch.gz) · [NATIVE512](evidence/raid1-read-03/native-v1/native.patch.gz) · [BOUNDED](evidence/raid1-read-03/native-v1/bounded.patch.gz) · [NEAR](evidence/raid1-read-03/native-v1/near.patch.gz) · [Diagnostica larga](evidence/raid1-read-03/native-v1/diag.patch.gz). Grezzi privati in raid1-read-03/c-b. A curerà l'eventuale trasferimento delle conoscenze consolidate a main.

@@ -1,0 +1,264 @@
+{
+  "trace_sha256": "24eae96240a43e3eaea8d645139833e35f04dfad2b278256fd6e8c5a41765795",
+  "units": "pages of 4096 B, event indices from 1",
+  "ready": 4160,
+  "request_pages": 67620,
+  "recorded_grow512_grants": {
+    "16": 0,
+    "96": 160,
+    "112": 192,
+    "116": 200,
+    "117": 202,
+    "118": 202,
+    "128": 202,
+    "192": 202,
+    "264": 202
+  },
+  "counterexamples": {
+    "visit_frontiers": [
+      292144,
+      292144,
+      292160,
+      292160
+    ],
+    "duplicate_final_credit": 16,
+    "synthetic_pressure_steps": [
+      64,
+      128,
+      128,
+      64,
+      32,
+      32,
+      64,
+      128
+    ],
+    "sparse_false_eligible": 95,
+    "one_page_first": {
+      "strict": 4160,
+      "blocks": 1040,
+      "requests": 130
+    },
+    "two_streams_one_then_two_slots": [
+      0,
+      62
+    ]
+  },
+  "triggers": {
+    "0": {
+      "planned_pages": 63488,
+      "peak_ahead": 128,
+      "last_ahead": 32
+    },
+    "32": {
+      "planned_pages": 63616,
+      "peak_ahead": 160,
+      "last_ahead": 156
+    },
+    "64": {
+      "planned_pages": 63616,
+      "peak_ahead": 192,
+      "last_ahead": 156
+    },
+    "128": {
+      "planned_pages": 63616,
+      "peak_ahead": 256,
+      "last_ahead": 156
+    }
+  },
+  "entry": {
+    "strict": {
+      "events": 2117,
+      "resets": 0,
+      "held": 0,
+      "old": 0,
+      "eligible": 1988,
+      "first": 130,
+      "end_credit": 4160,
+      "end_page": 329764
+    },
+    "future": {
+      "events": 2117,
+      "resets": 0,
+      "held": 0,
+      "old": 0,
+      "eligible": 1988,
+      "first": 130,
+      "end_credit": 4160,
+      "end_page": 329764
+    },
+    "near": {
+      "events": 2117,
+      "resets": 0,
+      "held": 0,
+      "old": 0,
+      "eligible": 1988,
+      "first": 130,
+      "end_credit": 4160,
+      "end_page": 329764
+    },
+    "blocks": {
+      "events": 2117,
+      "resets": 0,
+      "held": 0,
+      "old": 0,
+      "eligible": 1988,
+      "first": 130,
+      "end_credit": 4160,
+      "end_page": 329764
+    },
+    "draw": {
+      "events": 2117,
+      "resets": 0,
+      "held": 0,
+      "old": 0,
+      "eligible": 1988,
+      "first": 130,
+      "end_credit": 4160,
+      "end_page": 329764
+    },
+    "requests": {
+      "events": 2117,
+      "resets": 0,
+      "held": 0,
+      "old": 0,
+      "eligible": 1988,
+      "first": 130,
+      "end_credit": 4160,
+      "end_page": 329764
+    }
+  },
+  "return": {
+    "strict": {
+      "events": 2117,
+      "resets": 84,
+      "held": 0,
+      "old": 0,
+      "eligible": 351,
+      "first": 130,
+      "end_credit": 1280,
+      "end_page": 329764
+    },
+    "future": {
+      "events": 2117,
+      "resets": 0,
+      "held": 28,
+      "old": 0,
+      "eligible": 1960,
+      "first": 130,
+      "end_credit": 4160,
+      "end_page": 329764
+    },
+    "near": {
+      "events": 2117,
+      "resets": 0,
+      "held": 0,
+      "old": 28,
+      "eligible": 1960,
+      "first": 130,
+      "end_credit": 4160,
+      "end_page": 329764
+    },
+    "blocks": {
+      "events": 2117,
+      "resets": 84,
+      "held": 0,
+      "old": 0,
+      "eligible": 351,
+      "first": 130,
+      "end_credit": 1280,
+      "end_page": 329764
+    },
+    "draw": {
+      "events": 2117,
+      "resets": 84,
+      "held": 0,
+      "old": 0,
+      "eligible": 347,
+      "first": 130,
+      "end_credit": 1248,
+      "end_page": 329764
+    },
+    "requests": {
+      "events": 2117,
+      "resets": 84,
+      "held": 0,
+      "old": 0,
+      "eligible": 351,
+      "first": 130,
+      "end_credit": 1280,
+      "end_page": 329764
+    }
+  },
+  "visits_only": {
+    "strict": {
+      "events": 1586,
+      "resets": 1541,
+      "held": 0,
+      "old": 0,
+      "eligible": 0,
+      "first": null,
+      "end_credit": 11,
+      "end_page": 329764
+    },
+    "future": {
+      "events": 1586,
+      "resets": 847,
+      "held": 682,
+      "old": 22,
+      "eligible": 0,
+      "first": null,
+      "end_credit": 11,
+      "end_page": 329764
+    },
+    "near": {
+      "events": 1586,
+      "resets": 216,
+      "held": 0,
+      "old": 51,
+      "eligible": 246,
+      "first": 132,
+      "end_credit": 2443,
+      "end_page": 329764
+    },
+    "blocks": {
+      "events": 1586,
+      "resets": 1541,
+      "held": 0,
+      "old": 0,
+      "eligible": 0,
+      "first": null,
+      "end_credit": 12,
+      "end_page": 329764
+    },
+    "draw": {
+      "events": 1586,
+      "resets": 1541,
+      "held": 0,
+      "old": 0,
+      "eligible": 0,
+      "first": null,
+      "end_credit": 0,
+      "end_page": 329764
+    },
+    "requests": {
+      "events": 1586,
+      "resets": 1541,
+      "held": 0,
+      "old": 0,
+      "eligible": 0,
+      "first": null,
+      "end_credit": 32,
+      "end_page": 329764
+    }
+  },
+  "slots": {
+    "entry": [
+      1988,
+      1988
+    ],
+    "return": [
+      351,
+      360
+    ]
+  }
+}

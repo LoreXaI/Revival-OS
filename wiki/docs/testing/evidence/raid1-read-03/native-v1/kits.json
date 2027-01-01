@@ -1,0 +1,276 @@
+{
+  "compact": {
+    "audit": {
+      "forward": "bf9575a766b8952bab309eff54f61e4d7f6d00a82ca72fa2bd1ce554bada8477",
+      "independent_files": 7,
+      "manifest": "1f98ffba7957ca6a80ded6bd6f07b2c2e29c8a6051ca51e85318a0b8c96b3b04",
+      "negative_controls": 60,
+      "p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+      "scope": "symbolic vendor, protected sentinels, no physical operations",
+      "simulations": {
+        "00_forward": {
+          "boundaries": {
+            "kernel_block": 14,
+            "kernel_erased": 14,
+            "kernel_partial": 14,
+            "root_block": 72,
+            "root_erased": 72,
+            "root_partial": 72
+          },
+          "exact_before_commit": 1,
+          "interrupted_recovery_cases": 258
+        },
+        "00_return": {
+          "boundaries": {
+            "kernel_block": 14,
+            "kernel_erased": 14,
+            "kernel_partial": 14,
+            "root_block": 72,
+            "root_erased": 72,
+            "root_partial": 72
+          },
+          "exact_before_commit": 1,
+          "interrupted_recovery_cases": 258
+        },
+        "ff_forward": {
+          "boundaries": {
+            "kernel_block": 14,
+            "kernel_erased": 14,
+            "kernel_partial": 14,
+            "root_block": 72,
+            "root_erased": 72,
+            "root_partial": 72
+          },
+          "exact_before_commit": 1,
+          "interrupted_recovery_cases": 258
+        },
+        "ff_return": {
+          "boundaries": {
+            "kernel_block": 14,
+            "kernel_erased": 14,
+            "kernel_partial": 14,
+            "root_block": 72,
+            "root_erased": 72,
+            "root_partial": 72
+          },
+          "exact_before_commit": 1,
+          "interrupted_recovery_cases": 258
+        }
+      },
+      "simulator": "c3ade1a09bf4d7a1b2cf98d91062a92d18df8f7415a3208f376f0f7e6837caaa"
+    },
+    "build": {
+      "artifacts": {
+        "notes": "5a688da9f33e72f2db282f38a2706d0ab676f5f4e0accd421f93f23c0c03e1d4",
+        "obj/System.map": "2434df1e02d83355c7c3c2da3d02be074ea7d459428088d15726813e1ce3bb01",
+        "obj/arch/arm/boot/compressed/vmlinux": "db66a4577720bd017387724ac2593b279f169a4b35acdaa1ccc83d8d3d378ed5",
+        "obj/arch/arm/boot/zImage": "5c79535651009d64e08009c8880433a2d70c13c27e871bf2506a0a1a85f76042",
+        "obj/drivers/md/raid1.o": "80bcf0622ca5aaed6ef6c07d79e04da8c43244ccc71f80335c53a179d0b62232",
+        "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+        "obj/fs/ext4/inode.o": "623e7bcac212d74715f1558b6dff291964143b3a3f8ff874d9cc059571323ad1",
+        "obj/fs/nfsd/vfs.o": "29f30b59126456221027bccd241552c4c4d6f4fcd40b08fd9c74b1fb7c9075f3",
+        "obj/mm/filemap.o": "e3f025c7eb69e20dcfafdc95ff53852f340ec89cb460c313666d2ba843c64d27",
+        "obj/mm/readahead.o": "c1d3d8be4a0cc7fbd464c051ca4d8cbcfd4e4d61b8f997c671c1836d2749f032",
+        "obj/mm/shmem.o": "d89bc77cc44c7a7b62b99ae872409c704e6a0882648e2cace8f2d784b1918e36",
+        "obj/net/sunrpc/svcsock.o": "4f3b8731fe136553353d78ef02ece8af9817ccc258d8927d4cf9613fafb58bb2",
+        "obj/vmlinux": "f747210e6050d1f9b9bff4b94122f4bfdb535d93afb0d0844ef143f57ed3aefc",
+        "src/include/linux/fs.h": "4c13e275a4525af5cbb5be31e35b4df6daf28c61809ba621b1aed5963d87e536",
+        "src/mm/readahead.c": "779ce6946986e57c489b9d08771bd46630e6ae4d68268d0a4ea6c8354de62098"
+      },
+      "baseline": {
+        "before_rootfs_free_B": 5094800,
+        "image_B": 1665204,
+        "prefix_free_B": 169804,
+        "resident_B": 5358192,
+        "uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+      },
+      "before_rootfs_free_B": 5078288,
+      "compared_modules": 50,
+      "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+      "controller": "4a2fbc3affd0ef99aa73228864cf836c1b1e83abffcb93edeeadc962259377c2",
+      "device_authorized": false,
+      "disarmed": true,
+      "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+      "endpoint": "/proc/revival_ra",
+      "forward": "bf9575a766b8952bab309eff54f61e4d7f6d00a82ca72fa2bd1ce554bada8477",
+      "image_B": 1666924,
+      "label": "Revival 1.91 DIAG READ-03B-C",
+      "modes": [
+        0,
+        1,
+        3,
+        4,
+        8
+      ],
+      "modules_digest": "feb25f6a9d438df54959ee269281cd6dfedeb10ecaa60f70a02724cc4bbd0d5c",
+      "p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "p1_manifest": "57705fb9cb666ac8685d0c02a26f2ca5d3d94c742a1c18d054b8edac48005414",
+      "prefix_free_B": 168084,
+      "profile": "raid1-read-03b-compact",
+      "resident_B": 5374704,
+      "return_notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+      "return_p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+      "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+      "rootfs_identical": true,
+      "series": {
+        "bounded.o": "4e9cdfe760bcc529852e79278c88e13d67a1f20c1c483692d0d332afd19ce82a",
+        "bounded.patch": "68b45b6c7d4536f41abdf8571883cb64946e40605b4cca147ec5c4dca7336b68",
+        "compact.o": "ff8a1f668f35acec11095b1df5894f36cfbbd00782fb969eb074fa0d07fdc9ad",
+        "compact.patch": "781fca193fe681fc992272bccc5e2349afeeef16e64057f57c2b3f4778cd6f3c",
+        "diag.o": "022c6121586f67ee7bdd6fbb3d570d45195c03a406628b2d356d82d522adaf66",
+        "diag.patch": "a84a9a30b61f999df349b1da8fc60a71ad7fb15067af38c3ced8000daa533256",
+        "native.o": "a3254528818f8916baf4a315316f14597364e62509a7477ae1372b29e198fd12",
+        "native.patch": "6dcec15c532eef33388ab44f072c1e92c31ae633a195c352997df5d91aeaa17f",
+        "near.o": "58d76bf7b7d16f47d36ebbfd09dbb5f48396cca704b39612a2d98f784bf96d9d",
+        "near.patch": "0db260fca72010325b1f76f20f88c8a6f8ba7de1e741f5a33d889ab8669d0a08",
+        "original.o": "56139cce6517fdd6f5fd02f78ae05da04a8c3afb7ae0518223963d14cbe696d4",
+        "trial.o": "c1d3d8be4a0cc7fbd464c051ca4d8cbcfd4e4d61b8f997c671c1836d2749f032",
+        "trial.patch": "0937fa01e3a70918e5ea343676ed8d21a15f2e49c90a3bb3afd4d7dd3a6da203"
+      },
+      "signed_for_device": false,
+      "symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+      "uImage": "86dc41a5075e690f405ce826f6d756156251b6cfc00191bd13c31f9485947047",
+      "usb_write": false
+    }
+  },
+  "wide": {
+    "audit": {
+      "forward": "df512b5e428f89620832c85623c6b9d38f9f55ec06263fc1ec96f254035c92ef",
+      "independent_files": 7,
+      "manifest": "05afbd41efc8b91c6cb345dad91dd6d8f2020f838c757ec80af80e22a193a6d7",
+      "negative_controls": 60,
+      "p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+      "scope": "symbolic vendor, protected sentinels, no physical operations",
+      "simulations": {
+        "00_forward": {
+          "boundaries": {
+            "kernel_block": 14,
+            "kernel_erased": 14,
+            "kernel_partial": 14,
+            "root_block": 72,
+            "root_erased": 72,
+            "root_partial": 72
+          },
+          "exact_before_commit": 1,
+          "interrupted_recovery_cases": 258
+        },
+        "00_return": {
+          "boundaries": {
+            "kernel_block": 14,
+            "kernel_erased": 14,
+            "kernel_partial": 14,
+            "root_block": 72,
+            "root_erased": 72,
+            "root_partial": 72
+          },
+          "exact_before_commit": 1,
+          "interrupted_recovery_cases": 258
+        },
+        "ff_forward": {
+          "boundaries": {
+            "kernel_block": 14,
+            "kernel_erased": 14,
+            "kernel_partial": 14,
+            "root_block": 72,
+            "root_erased": 72,
+            "root_partial": 72
+          },
+          "exact_before_commit": 1,
+          "interrupted_recovery_cases": 258
+        },
+        "ff_return": {
+          "boundaries": {
+            "kernel_block": 14,
+            "kernel_erased": 14,
+            "kernel_partial": 14,
+            "root_block": 72,
+            "root_erased": 72,
+            "root_partial": 72
+          },
+          "exact_before_commit": 1,
+          "interrupted_recovery_cases": 258
+        }
+      },
+      "simulator": "c3ade1a09bf4d7a1b2cf98d91062a92d18df8f7415a3208f376f0f7e6837caaa"
+    },
+    "build": {
+      "artifacts": {
+        "notes": "07eb67fc67e0ccbaeec20543944c01c308aeecea7ab50d2977447b7ed209bd00",
+        "obj/System.map": "31a42c288cf32c263dc7471d44321d768892564d65756bcbcc1dd2c5f9ee37a6",
+        "obj/arch/arm/boot/compressed/vmlinux": "25f61b671499ae133c98608a4203166bad559bfdd078b901c541a8466cef7050",
+        "obj/arch/arm/boot/zImage": "77eb8729504e5668625720c6d2c1fece5a1382640079349692aa19b8e7804e6c",
+        "obj/drivers/md/raid1.o": "80bcf0622ca5aaed6ef6c07d79e04da8c43244ccc71f80335c53a179d0b62232",
+        "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+        "obj/fs/ext4/inode.o": "623e7bcac212d74715f1558b6dff291964143b3a3f8ff874d9cc059571323ad1",
+        "obj/fs/nfsd/vfs.o": "29f30b59126456221027bccd241552c4c4d6f4fcd40b08fd9c74b1fb7c9075f3",
+        "obj/mm/filemap.o": "e3f025c7eb69e20dcfafdc95ff53852f340ec89cb460c313666d2ba843c64d27",
+        "obj/mm/readahead.o": "022c6121586f67ee7bdd6fbb3d570d45195c03a406628b2d356d82d522adaf66",
+        "obj/mm/shmem.o": "d89bc77cc44c7a7b62b99ae872409c704e6a0882648e2cace8f2d784b1918e36",
+        "obj/net/sunrpc/svcsock.o": "4f3b8731fe136553353d78ef02ece8af9817ccc258d8927d4cf9613fafb58bb2",
+        "obj/vmlinux": "02c5d40060c49d49e401411bfb8794ec516fa80ae05c1e3fb6ede1ed46b149e8",
+        "src/include/linux/fs.h": "4c13e275a4525af5cbb5be31e35b4df6daf28c61809ba621b1aed5963d87e536",
+        "src/mm/readahead.c": "a22bbc3c1c97218b9366db6889b5a8b7b2e6239846348295d3d8ffd050075f98"
+      },
+      "baseline": {
+        "before_rootfs_free_B": 5094800,
+        "image_B": 1665204,
+        "prefix_free_B": 169804,
+        "resident_B": 5358192,
+        "uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+      },
+      "before_rootfs_free_B": 5078288,
+      "compared_modules": 50,
+      "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+      "controller": "c11d7a9cf5b881562f0c03f75ce63161465ed69b489c4b49e545a4db2293654f",
+      "device_authorized": false,
+      "disarmed": true,
+      "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+      "endpoint": "/proc/revival_ra",
+      "forward": "df512b5e428f89620832c85623c6b9d38f9f55ec06263fc1ec96f254035c92ef",
+      "image_B": 1666932,
+      "label": "Revival 1.91 DIAG READ-03B",
+      "modes": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "modules_digest": "feb25f6a9d438df54959ee269281cd6dfedeb10ecaa60f70a02724cc4bbd0d5c",
+      "p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "p1_manifest": "57705fb9cb666ac8685d0c02a26f2ca5d3d94c742a1c18d054b8edac48005414",
+      "prefix_free_B": 168076,
+      "profile": "raid1-read-03b",
+      "resident_B": 5374704,
+      "return_notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+      "return_p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+      "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+      "rootfs_identical": true,
+      "series": {
+        "bounded.o": "4e9cdfe760bcc529852e79278c88e13d67a1f20c1c483692d0d332afd19ce82a",
+        "bounded.patch": "68b45b6c7d4536f41abdf8571883cb64946e40605b4cca147ec5c4dca7336b68",
+        "compact.o": "ff8a1f668f35acec11095b1df5894f36cfbbd00782fb969eb074fa0d07fdc9ad",
+        "compact.patch": "781fca193fe681fc992272bccc5e2349afeeef16e64057f57c2b3f4778cd6f3c",
+        "diag.o": "022c6121586f67ee7bdd6fbb3d570d45195c03a406628b2d356d82d522adaf66",
+        "diag.patch": "a84a9a30b61f999df349b1da8fc60a71ad7fb15067af38c3ced8000daa533256",
+        "native.o": "a3254528818f8916baf4a315316f14597364e62509a7477ae1372b29e198fd12",
+        "native.patch": "6dcec15c532eef33388ab44f072c1e92c31ae633a195c352997df5d91aeaa17f",
+        "near.o": "58d76bf7b7d16f47d36ebbfd09dbb5f48396cca704b39612a2d98f784bf96d9d",
+        "near.patch": "0db260fca72010325b1f76f20f88c8a6f8ba7de1e741f5a33d889ab8669d0a08",
+        "original.o": "56139cce6517fdd6f5fd02f78ae05da04a8c3afb7ae0518223963d14cbe696d4",
+        "trial.o": "c1d3d8be4a0cc7fbd464c051ca4d8cbcfd4e4d61b8f997c671c1836d2749f032",
+        "trial.patch": "0937fa01e3a70918e5ea343676ed8d21a15f2e49c90a3bb3afd4d7dd3a6da203"
+      },
+      "signed_for_device": false,
+      "symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+      "uImage": "c1809075d24bb7772f5788ab04465af82611f3a7dd8bbac84a0b6136baf30ff9",
+      "usb_write": false
+    }
+  }
+}

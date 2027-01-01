@@ -1,6 +1,6 @@
 # Collaudi
 
-[RAID1-READ-03 · Anticipo adattivo su H3 e combined-8](raid1-read-03.md) · Ramo sperimentale, qualifica fisica aperta
+[RAID1-READ-03 e 03B · Anticipo adattivo su H3 e combined-8](raid1-read-03.md) · Ramo sperimentale, qualifica fisica aperta
 
 [1.91 · H3 installata e ripresa delle prove](h3-191.md) · [LCD-EVENT sul Feroceon](h3-191.md#lcd-event) · [Qualifica eSATA](sata-01-r.md#scheda)
 
