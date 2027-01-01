@@ -1,0 +1,47 @@
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -28,6 +28,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/module.h>
++#include <linux/major.h>
+ #include <linux/seq_file.h>
+ #include <linux/ratelimit.h>
+ #include <linux/interval_tree_generic.h>
+ 
+@@ -718,6 +719,11 @@
+ 	       conf->mirrors[disk].head_position == r1_bio->sector;
+ }
+ 
++/* Offline probe only. Zero keeps the original rotational policy. */
++static unsigned int hdd_next_kib;
++module_param(hdd_next_kib, uint, 0600);
++MODULE_PARM_DESC(hdd_next_kib, "md0 only, 128..8192 KiB powers of two, 0 native");
++
+ /*
+  * If buffered sequential IO size exceeds optimal iosize, check if there is idle
+  * disk. If yes, choose the idle disk.
+@@ -727,10 +733,21 @@
+ 	struct raid1_info *mirror = &conf->mirrors[disk];
+ 	int opt_iosize;
+ 
+-	if (!test_bit(Nonrot, &mirror->rdev->flags))
+-		return false;
++	if (!test_bit(Nonrot, &mirror->rdev->flags)) {
++		unsigned int kib = READ_ONCE(hdd_next_kib);
+ 
+-	opt_iosize = bdev_io_opt(mirror->rdev->bdev) >> 9;
++		if (!kib || kib < 128 || kib > 8192 || !is_power_of_2(kib) ||
++		    conf->mddev->unit != MKDEV(MD_MAJOR, 0) ||
++		    conf->raid_disks != 2 || READ_ONCE(conf->nonrot_disks) ||
++		    READ_ONCE(conf->mddev->degraded) ||
++		    READ_ONCE(conf->mddev->recovery) ||
++		    conf->mirrors[2].rdev || conf->mirrors[3].rdev)
++			return false;
++		opt_iosize = kib << 1;
++	} else {
++		opt_iosize = bdev_io_opt(mirror->rdev->bdev) >> 9;
++	}
++
+ 	return opt_iosize > 0 && mirror->seq_start != MaxSector &&
+ 	       mirror->next_seq_sect > opt_iosize &&
+ 	       mirror->next_seq_sect - opt_iosize >= mirror->seq_start;
