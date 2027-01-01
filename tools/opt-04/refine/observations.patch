@@ -1,0 +1,53 @@
+--- a/buildroot/full-system/storage-health-native/health.c
++++ b/buildroot/full-system/storage-health-native/health.c
+@@ -480,14 +480,14 @@
+ }
+ struct observation {
+     char stats[128],timeouts[32],pm[64],powerfile[128],prev[512],*old[15],probe_at[32];
+-    bool reuse,valid;
++    bool valid;
+ };
+ static struct observation observations[2];
+ static void observe(int role)
+ {
+     struct disk *d=&disks[role];
+     struct observation *o=&observations[role];
+-    char path[128],b[1024],*v[32];
++    char b[1024],*v[32];
+     REQ(unchanged(d));
+     if (!ATTR(d->dir,"device/power/runtime_status",o->pm)) o->pm[0]=0;
+     FORMAT(o->timeouts,"null");
+@@ -503,16 +503,6 @@
+     char **p=o->old;
+     o->valid=LINE(o->powerfile,o->prev) && FIELDS(o->prev,o->old)==15 &&
+         SAME(p[0],d->seq) && SAME(p[4],d->key);
+-    if (!o->valid) return;
+-    FORMAT(path,RUN "/notice-probe-%d",role);
+-    char available[64]; FORMAT(available,"%s available",d->name);
+-    /* Retain the qualified observation sequence. Eligibility here is
+-     * informational only. The power probe below always uses the 15 s limit. */
+-    o->reuse=raid_quiet && *d->id && SAME(o->pm,"active") && SAME(p[2],"standby") &&
+-        SAME(p[1],o->stats) && SAME(v[8],"0") && !SAME(o->timeouts,"null") &&
+-        SAME(p[3],o->timeouts) && digits(p[5]) && now>=integer(p[5]) && now-integer(p[5])<60;
+-    char previous[64];
+-    o->reuse=o->reuse && LINE(path,previous) && SAME(previous,available);
+ }
+ static bool recent_io(const char *old,const char *cur)
+ {
+@@ -653,10 +643,12 @@
+          elapsed>=period*60)) deferred++;
+     record(o->powerfile,"%s %s %s %s %s %s %lld %s %s %lld %lld %lld %s %lld %lld\n",
+         d->seq,o->stats,power,o->timeouts,d->key,pat,quiet,activity,attempt,acqs,deferred,wakes,cause,probes,attempts);
+-    FORMAT(path,RUN "/notice-probe-%d",role);
+-    FORMAT(msg,"%s unavailable",d->name);
+-    bool unavailable=LINE(path,prev) && SAME(prev,msg);
+-    bool spin=SAME(power,"spinning");
++    bool spin=SAME(power,"spinning"),unavailable=false;
++    if (spin) {
++        FORMAT(path,RUN "/notice-probe-%d",role);
++        FORMAT(msg,"%s unavailable",d->name);
++        unavailable=LINE(path,prev) && SAME(prev,msg);
++    }
+     char *fan=(complete && !(spin && (SAME(last,"failed") || unavailable)))?temp:"null";
+     if (SAME(fan,"null")) FORMAT(until,"-");
+     REQ(fprintf(thermal,"%d %s %s %s %s %s %s\n",role,d->name,d->seq,power,fan,samp,until)>0);
