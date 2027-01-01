@@ -1,0 +1,173 @@
+{
+  "commit": "57502cc2a34a9f1dad0ee3502554d20d5699aa83",
+  "continuous_overlap_s": null,
+  "limits": [
+    "not_continuous",
+    "workload_history_not_instantaneous",
+    "health_only_not_scheduler_or_system_cpu",
+    "no_idle_permission"
+  ],
+  "observations": [
+    {
+      "host_signal": "quiet",
+      "members": [
+        {
+          "active": [
+            "internal"
+          ],
+          "host_history": false,
+          "power": "spinning",
+          "power_age_s": 26.75,
+          "role": 0,
+          "state": "internal",
+          "uncertain": []
+        },
+        {
+          "active": [],
+          "host_history": false,
+          "power": "standby",
+          "power_age_s": 26.75,
+          "role": 1,
+          "state": "standby",
+          "uncertain": []
+        }
+      ],
+      "receipt": "2b12705910e17ea39adf0feadbe82db20fc3db76e8cb0436678dfdbf9d8d63bd",
+      "uptime_s": 128324.75,
+      "workload_age_s": 211.75,
+      "workload_window_s": 301
+    },
+    {
+      "host_signal": "quiet",
+      "members": [
+        {
+          "active": [
+            "internal"
+          ],
+          "host_history": false,
+          "power": "spinning",
+          "power_age_s": 11.15,
+          "role": 0,
+          "state": "internal",
+          "uncertain": []
+        },
+        {
+          "active": [],
+          "host_history": false,
+          "power": "standby",
+          "power_age_s": 11.15,
+          "role": 1,
+          "state": "standby",
+          "uncertain": []
+        }
+      ],
+      "receipt": "050b0390e9ea145ff73c3e9927f276ccbffd814ede0900bfd2ece0f8ae444ce1",
+      "uptime_s": 128632.15,
+      "workload_age_s": 219.15,
+      "workload_window_s": 300
+    },
+    {
+      "host_signal": "quiet",
+      "members": [
+        {
+          "active": [
+            "internal"
+          ],
+          "host_history": false,
+          "power": "spinning",
+          "power_age_s": 25.88,
+          "role": 0,
+          "state": "internal",
+          "uncertain": []
+        },
+        {
+          "active": [],
+          "host_history": false,
+          "power": "standby",
+          "power_age_s": 25.88,
+          "role": 1,
+          "state": "standby",
+          "uncertain": []
+        }
+      ],
+      "receipt": "8aa78d9702045586fb524ac6ba2482f68e197889df38c8214da4bec660feddbf",
+      "uptime_s": 128938.88,
+      "workload_age_s": 225.88,
+      "workload_window_s": 300
+    }
+  ],
+  "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+  "path": "wiki/docs/testing/evidence/opt-04/v1/long.json",
+  "pooled": {
+    "counts": {
+      "observed_wakes": 0,
+      "power_probes": 38,
+      "smart_acquisitions": 0,
+      "smart_attempts": 0
+    },
+    "elapsed_s": 614.13,
+    "global_births": 7956,
+    "health_cpu_ms": 21520,
+    "health_cpu_pct": 3.499187,
+    "health_span_s": 615,
+    "power_cpu_ms_per_probe": 188.684,
+    "smart_cpu_ms_per_attempt": null,
+    "ticks": {
+      "cache_and_policy_ticks": 1435,
+      "power_probe_ticks": 717,
+      "smart_acquisition_ticks": 0
+    }
+  },
+  "schema": "opt04-sched-1",
+  "sha256": "a47614a20da132a3339d846db86b2b98f9cbe5ea9749c03f16e3f5776592657d",
+  "windows": [
+    {
+      "counts": {
+        "observed_wakes": 0,
+        "power_probes": 20,
+        "smart_acquisitions": 0,
+        "smart_attempts": 0
+      },
+      "elapsed_s": 307.4,
+      "global_births": 3997,
+      "health_cpu_ms": 11300,
+      "health_cpu_pct": 3.498452,
+      "health_span_s": 323,
+      "host_io": [
+        false,
+        false
+      ],
+      "power_cpu_ms_per_probe": 189.0,
+      "smart_cpu_ms_per_attempt": null,
+      "ticks": {
+        "cache_and_policy_ticks": 752,
+        "power_probe_ticks": 378,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": {
+        "observed_wakes": 0,
+        "power_probes": 18,
+        "smart_acquisitions": 0,
+        "smart_attempts": 0
+      },
+      "elapsed_s": 306.73,
+      "global_births": 3959,
+      "health_cpu_ms": 10220,
+      "health_cpu_pct": 3.5,
+      "health_span_s": 292,
+      "host_io": [
+        false,
+        false
+      ],
+      "power_cpu_ms_per_probe": 188.333,
+      "smart_cpu_ms_per_attempt": null,
+      "ticks": {
+        "cache_and_policy_ticks": 683,
+        "power_probe_ticks": 339,
+        "smart_acquisition_ticks": 0
+      }
+    }
+  ]
+}

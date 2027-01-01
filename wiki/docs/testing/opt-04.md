@@ -43,3 +43,32 @@ coefficiente del simulatore è stato modificato.
 [Intervalli e sensibilità](evidence/opt-04/v1/extract.json) ·
 [Manifesto](evidence/opt-04/v1/manifest.json) ·
 [Impronte](evidence/opt-04/v1/SHA256SUMS.txt)
+
+## La coda vuota implica inattività?
+
+No. In tre osservazioni su H3 ordinaria 1.91 con p1 `bfbc1f3f`, il ruolo 0
+eseguiva l'autotest esteso mentre il ruolo 1 risultava in standby. I contatori
+del block layer sono rimasti fermi. Un servizio che pianifica lavoro sul
+disco deve considerare anche l'attività interna.
+
+Il modello `tools/kirkwood-sim/opt04/sched.py` conserva separatamente i segnali
+di I/O host, manutenzione MD e attività interna. Distingue inoltre standby,
+quiete osservata e stato incerto. Mantiene i segnali concomitanti e non
+concede accessi al disco. La durata della sovrapposizione resta ignota.
+Nessuna nuova interrogazione periodica.
+
+Le 38 sonde consumano 717 tick su 615 s fra pubblicazioni Health a 100 Hz,
+pari a 188,68 ms CPU per sonda in media e all'1,17% di un core. Health nel
+complesso conta 2.152 tick inclusi quei 717. Fra i bordi di sistema passano
+614,13 s. Le due basi temporali restano distinte. I tentativi SMART di Health
+sono zero, il manutentore ha contabilità separata. Il risparmio netto di una
+sonda sostitutiva è ancora da misurare.
+
+Per riprodurre usare `python3 -B -m opt04.sched` da `tools/kirkwood-sim`
+con l'oggetto Git `57502cc2` disponibile. In alternativa passare con
+`--input` l'estratto pubblico `long.json` di OPT-04 della stessa revisione.
+Per i controlli eseguire `python3 -B -m unittest opt04.test_sched opt04.test_replay`.
+
+[Replay del turno](evidence/opt-04/smart-v1/sched-sim.json) ·
+[Manifesto SMART](evidence/opt-04/smart-v1/manifest.json) ·
+[Impronte SMART](evidence/opt-04/smart-v1/SHA256SUMS.txt)

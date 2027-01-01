@@ -1,0 +1,28 @@
+{
+  "attachments": {
+    "sched-sim.json": "ee26fec35da514248ace31652ec4f34795c19d568eae32595a58544eaa0713a6"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Osservazione passiva a tre bordi, nessuna ricostruzione delle durate del lavoro interno.",
+  "reproduce": "Da tools/kirkwood-sim, python3 -B -m opt04.sched e python3 -B -m unittest opt04.test_sched opt04.test_replay. Serve oggetto git 57502cc2 di experimental/opt-04 oppure --input con il long.json indicato.",
+  "sources": [
+    {
+      "commit": "48b52642d40f74e6d7e265d890959c345a50e2b7",
+      "path": "tools/kirkwood-sim/opt04/sched.py",
+      "sha256": "63a11d292c4e3a107640c6dbf9cf1c3320170b185489d093263326a82d3ded54"
+    },
+    {
+      "commit": "48b52642d40f74e6d7e265d890959c345a50e2b7",
+      "path": "tools/kirkwood-sim/opt04/test_sched.py",
+      "sha256": "e949c9a4e8b897e262120f4df54be6c034869388f4b9c10819e9f081972670a5"
+    },
+    {
+      "commit": "48b52642d40f74e6d7e265d890959c345a50e2b7",
+      "path": "tools/kirkwood-sim/opt04/SCHED.md",
+      "sha256": "b513f008c3c3b8f6bbf3e87e2ee2a2316cbb7a10fbd7ee6bb0b8aedeed2ee5bb"
+    }
+  ],
+  "topic": "opt-04",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "smart-v1"
+}
