@@ -35,7 +35,33 @@ def run(kernel, dest, case):
         plan='less' if case=='less' else 'cache'
         script=once(script,'nfs=[dose(3),dose(3)]','nfs=[dose(5),dose(6)]')
         script=once(script,"if i and plan in ('cache','less'):","if "+str(case=='release')+":")
-    elif case=='stress':
+    elif case in ('near','far'):
+        pairs=[(0,128),(6,128),(7,128)]
+        nfs=doses(pairs if case=='near' else pairs[::-1])
+    elif case=='hot':
+        probe=probe.replace('264*M','544*M').replace('266*M','546*M')
+        probe=once(probe,'static void scan(', (HERE/'hot.inc').read_text()+'\nstatic void scan(')
+        probe=once(probe,'fd=open(PATH,O_CREAT','heat(1); fd=open(PATH,O_CREAT')
+        probe=once(probe,'unsigned long long begin=us();','heat(0); hot(0); unsigned long long begin=us();')
+        probe=once(probe,'p+=request;', 'p+=request; if(!(p%(64*M)) || p==total) hot(p/1024);')
+        local=doses(modes+[(7,128)],544*1024)
+    elif case=='auto':
+        probe=once(probe,'int main(', (HERE/'automatic.inc').read_text()+'\nint main(')
+        probe=once(probe,'    OK(argc==6);','    OK(argc==6); automatic(); return 0;')
+        probe=once(probe,'    if(!strcmp(argv[1],"seed")){','''    if(!strcmp(argv[1],"seed")){
+        for(unsigned j=0;j<2;j++){''')
+        probe=once(probe,'fd=open(PATH,O_CREAT','fd=open(j?"/tmp/data/second":PATH,O_CREAT')
+        probe=once(probe,'BEGIN+266*M','BEGIN+36*M')
+        probe=once(probe,'        return 0;\n    }\n    OK(argc==6);','        }\n        return 0;\n    }\n    OK(argc==6);')
+        # Sample just after a multiple of the native asynchronous threshold.
+        local=doses([(0,128)],1)
+    elif case=='edges':
+        probe=probe[:probe.index('static void edges(')]+(HERE/'edges.inc').read_text()+probe[probe.index('int main('):]
+        local=doses([(7,128)],0)
+    elif case=='dual':
+        plan='dual'
+        script=once(script,'local=[dose(4,128,1)]','local=[dose(7,128,1)]')
+    elif case in ('stress','stress7'):
         plan='severe'
     else:
         raise ValueError(case)
@@ -44,9 +70,17 @@ def run(kernel, dest, case):
         script=once(script, 'nfs=[dose(i) for i in [4,3]]', 'nfs='+repr(nfs))
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         tmp=Path(tmp)
+        mode=7 if case in ('edges','dual','stress7') else 6
+        if plan=='dual':
+            dual=(OLD/'dual.inc').read_text().replace('cmd(4,fd)','cmd(7,fd)').replace('state(4,','state(7,')
+            dual=once(dual,'OK(status[13]>b && status[3]<=g+2);','if(writing) OK(status[13]>b && status[3]<=g+2);')
+            dual=once(dual,'if(!writing) OK(status[7]);','if(!writing) OK(status[3]>g+40 && !status[7]);')
+            dual=dual.replace('OK(status[6] && status[3]==g);','OK(!status[6] && status[3]==g);',1)
+            dual=dual.replace('OK(status[6] && status[3]==g);','OK(!status[6] && status[3]>g);')
+            (tmp/'dual.inc').write_text(dual)
         for name in ('stress.inc','stress.sh','cache.inc'):
-            (tmp/name).write_text((OLD/name).read_text().replace('cmd(4,fd)','cmd(6,fd)').replace('local 4 ','local 6 '))
-        (tmp/'probe.c').write_text(probe.replace('state(4,end*1024)','state(6,end*1024)'))
+            (tmp/name).write_text((OLD/name).read_text().replace('cmd(4,fd)',f'cmd({mode},fd)').replace('local 4 ',f'local {mode} '))
+        (tmp/'probe.c').write_text(probe.replace('state(4,end*1024)',f'state({mode},end*1024)'))
         (tmp/'run.sh').write_text(runner)
         ns={'__file__':str(tmp/'guest.py'),'__name__':'fixture'}
         exec(compile(script,'READ-03/guest.py','exec'),ns)

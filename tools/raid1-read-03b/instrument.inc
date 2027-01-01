@@ -21,5 +21,6 @@
 				v3_stat.md += why == RR_MD;
 				v3_stat.busy += why == RR_BUSY;
 				v3_stat.rejected += why == RR_BREAK;
+				v3_breaks += why == RR_BREAK;
 			}
 			spin_unlock(&v3_lock);

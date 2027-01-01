@@ -47,3 +47,18 @@ static noinline enum rr_reason rr_decide(struct readahead_control *rac,
 		return RR_EOF;
 	return RR_GO;
 }
+
+/* Never grant on a gap. Preserve only evidence from earlier windows.
+ * Exactly one previous 128 KiB read may be late. */
+static inline unsigned int rr_left(struct file_ra_state *ra, pgoff_t index,
+				   bool tolerant)
+{
+	unsigned int earned = READ_ONCE(ra->seq_pages) & ~RR_OWN;
+	u64 prev = (u64)ra->prev_pos >> PAGE_SHIFT;
+
+	if (index >= prev && index - prev <= 32)
+		return earned;
+	if (tolerant && prev > index && prev - index <= 32 && earned >= 32)
+		return earned - 32;
+	return 0;
+}
