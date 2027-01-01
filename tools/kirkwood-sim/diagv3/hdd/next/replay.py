@@ -47,7 +47,7 @@ def checks(n, h):
     assert h.issue(2304,256,0,-1)==1  # change even if both disks were idle
 
 
-def run(sel, policy, budget, cost, rates, threshold=4096, *, start=16640, cmd=128, gap=0):
+def run(sel, policy, budget, cost, rates, threshold=4096, *, start=16640, cmd=128, gap=0, stop=264*M):
     # Simultaneous, complete grants and drained between grants, as fronts/order_model.
     # GROW512 uses 128 KiB up to 4160 pages (first local window), then 512 KiB.
     sel.reset(threshold if policy=='next' else 0,0,0,0)
@@ -57,9 +57,10 @@ def run(sel, policy, budget, cost, rates, threshold=4096, *, start=16640, cmd=12
     data, marks, count = [], [], [0,0]
     seeks = []
     while pos < 264*M:
-        width = 128 if pos < start else budget
+        width = min(128,start-pos) if pos < start else (budget if pos < stop else 128)
         width = min(width,264*M-pos)
         step = min(cmd,width)
+        assert width % step == 0
         items = list(range(pos,pos+width,step))
         if policy=='inter' and width >= 4*step:
             q = width//4

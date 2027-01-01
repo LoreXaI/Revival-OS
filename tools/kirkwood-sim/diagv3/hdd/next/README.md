@@ -79,3 +79,17 @@ consegna utile. Il tempo senza trasferimento include anche i comandi.
 Il test verifica per ogni caso la conservazione del tempo totale.
 Per tre e quattro membri, esclusioni, flag di errore e mapping RAID10
 vedere [geometrie](../layouts/README.md).
+
+## Treno limitato dalle concessioni osservate
+
+Da tools/kirkwood-sim, eseguire anche il confronto che usa la sola
+sequenza di concessioni del guest lungo. Il modello impone i confini
+a tutte le politiche, senza dedurre i BIO da una READ. Lo spostamento
+di 64 KiB richiede un ultimo tratto più corto. Il limite di 512 KiB per
+BIO permette una sola richiesta per concessione. Le durate vere dei
+salti, l'ordine delle emissioni e i completamenti fisici restano ignoti.
+
+```bash
+P=../../wiki/docs/testing/evidence/diag-v3-storage/next-v1
+python3 -B -m diagv3.hdd.next.bounded "$OUT/a" "$P/markers.json" | cmp - "$P/bounded.json"
+```
