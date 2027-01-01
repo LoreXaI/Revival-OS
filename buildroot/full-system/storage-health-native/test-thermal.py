@@ -192,7 +192,8 @@ if [ "$1:$2:$3" = "-H:-c:-A" ]; then
 fi
 if [ "$3" = -c ]; then
     printf 'Self-test execution status:      ( 248)  Self-test routine in progress...\n'
-    set -- "$1" "$2" "$4" "$5" "$6" "$7" "$8"
+    [ "$4:$5" = -b:exit ] || exit 99
+    set -- "$1" "$2" "$6" "$7" "$8" "$9" "${10}"
 fi
 if [ "$#" = 1 ]; then'''))
     hint = job / "smart-thermal"

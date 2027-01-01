@@ -773,7 +773,7 @@ sample_disk() {
             if [ "$cpu_started" = yes ] && storage_cpu_ticks; then phase_cpu=$cpu_ticks; fi
             status=0
             if [ -n "$job_key" ]; then
-                output=$(storage_smart -H -A -c -l error -l selftest "$dev/$name" 2>&1) || status=$?
+                output=$(storage_smart -H -A -c -b exit -l error -l selftest "$dev/$name" 2>&1) || status=$?
             else
                 output=$(storage_smart -H -A -l error -l selftest "$dev/$name" 2>&1) || status=$?
             fi

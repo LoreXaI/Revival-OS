@@ -636,7 +636,7 @@ smart_status() {
         suspended|suspending|resuming) printf standby; return 0 ;;
     esac
     if [ "${2:-}" = share ]; then
-        output=$(storage_smart -H -c -A "$dev/${disk##*/}" 2>&1) || rc=$?
+        output=$(storage_smart -H -c -A -b exit "$dev/${disk##*/}" 2>&1) || rc=$?
     else
         output=$(storage_smart -H -c "$dev/${disk##*/}" 2>&1) || rc=$?
     fi
