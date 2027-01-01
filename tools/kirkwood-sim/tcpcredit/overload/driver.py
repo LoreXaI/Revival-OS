@@ -32,14 +32,21 @@ def run(case, policy, cost, recovery, wire):
     def add(slot, kind, i, data):
         events.setdefault(slot, []).append((kind,i,data))
 
+    hold_start = T0 + case.ack_offset_us*1000
+    last_ack = [-1]*case.flows
+
     def ack(slot, i):
         t = slot*FRAME
         extra = 0
-        if case.ack_hold_us and 0 <= t-T0 < case.ack_hold_us*1000:
-            extra = ceil((T0 + case.ack_hold_us*1000-t)/FRAME)
+        if case.ack_hold_us and 0 <= t-hold_start < case.ack_hold_us*1000:
+            extra = ceil((hold_start + case.ack_hold_us*1000-t)/FRAME)
         if flows[i].next==flows[i].size:
             extra += ceil(case.tail_ack_us*1000/FRAME)
-        add(slot+link+extra,'ack',i,flows[i].ack(t))
+        release = slot+link+extra
+        if case.gap_slots and t>=hold_start:
+            release = max(release,last_ack[i]+case.gap_slots)
+            last_ack[i] = release
+        add(release,'ack',i,flows[i].ack(t))
 
     def drop(i,pkt,where):
         nonlocal first_drop,before_signal

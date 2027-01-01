@@ -1,17 +1,18 @@
-"""Reproduce the two stages separately, using a fresh directory per stage."""
+"""Reproduce the stages separately, using a fresh directory per stage."""
 import argparse
 from dataclasses import replace
 from pathlib import Path
 from hashlib import sha256
 from .recovery import Load
+from .driver import run
 from .series import (PHASES, BLIND, METRICS, POLICIES, PRICES, FRAME,
-                     grid, reserve, controls, trial, group, attachment, historical,
+                     grid, reserve, controls, group, attachment, historical,
                      save, summary, check)
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['dev','checks','reserve'])
+    parser.add_argument('stage',choices=['dev','checks','reserve','ack'])
     parser.add_argument('dest',type=Path)
     parser.add_argument('--learning',type=Path)
     out=parser.parse_args()
@@ -23,7 +24,7 @@ def main():
         if not out.learning:
             parser.error('specify --learning for dev')
         report['phases_us']=PHASES
-        report['controls']={c.name:trial(c,'rack')['ref'] for c in controls()}
+        report['controls']={c.name:run(c,'ref',PRICES,'rack',[]) for c in controls()}
         for delay,c in grid():
             key=f'{delay}/{c.name}'
             data[key]=group(c,delay,PHASES)
@@ -34,6 +35,14 @@ def main():
         (folder/'replica.txt').write_text(text)
         report['replica_sha256']=sha256(text.encode()).hexdigest()
         report['paired']={str(k):data[f'{k}/b1800'][:2] for k in (20,5,1,'rack','uncut')}
+    elif out.stage=='ack':
+        report['phases_us']=PHASES
+        for hold in (4,8,10,12,14,16,20):
+            for spacing in (0,4):
+                for offset in ((0,2,4) if hold==12 else (0,)):
+                    c=Load('ack',block_us=1800,ack_hold_us=hold*1000,gap_slots=spacing,
+                           ack_offset_us=offset*1000)
+                    data[f'{hold}/{spacing}/{offset}']=group(c,'rack',PHASES)
     elif out.stage=='checks':
         report['phases_us']=PHASES
         base=Load('extra',block_us=1800)

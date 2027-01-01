@@ -2,7 +2,6 @@
 """Fixed scenarios, original objective and separate overload guard."""
 from dataclasses import replace
 from hashlib import sha256
-from pathlib import Path
 from statistics import median
 import json
 from ..model.learning import compare, costs
@@ -13,7 +12,7 @@ PHASES = [0,193,400,800,1200,1600]
 BLIND = [71,617,1379,2671]
 METRICS = ['drops','horizon_ns','rx_ns','rx_p99_ns','sensitive_p99_ns','sensitive_max_ns']
 POLICIES = ['ref','ideal','gate']
-ARM = {'ideal':1,'gate':2}
+ARMS = POLICIES[1:]
 PRICES = costs()[0]
 ORIGINAL = 'c39adb09c744035b6bf54df97e9c7c5a766398ec1014cc39eb854b17e68e66cb'
 
@@ -117,7 +116,7 @@ def attachment(groups):
 
 def summary(rows):
     out={}
-    for policy in ARM:
+    for policy in ARMS:
         votes=[r[policy]['guard'] for r in rows]
         out[policy]=dict(
             **{k:sum(v[k] for v in votes) for k in ('win','veto','pareto')},

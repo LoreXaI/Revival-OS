@@ -3,7 +3,7 @@
 import unittest
 from .series import PRICES, METRICS, trial, score, controls
 from .driver import run, FRAME, T0, MS, MSS
-from .recovery import Gate, Load, Recovery
+from .recovery import Gate, Load, Recovery, Receiver
 from ..model.learning import trial as original
 
 
@@ -70,3 +70,20 @@ class Sensitivity(unittest.TestCase):
         gate.update(T0,True)
         gate.update(T0+MS,True)
         self.assertEqual((gate.hits,gate.until,gate.elapsed),(2,T0+17*MS,17*MS))
+
+    def test_capacity_before_cleanup(self):
+        f=Receiver(Load('small',capacity_kib=128),'ref',Gate(),0,'rack')
+        f.read=f.next=128*1024
+        f.limit=f.next+70*1024
+        f.next+=16*1024
+        self.assertTrue(f.consume(2*MS,16*1024))
+        self.assertLessEqual(max(f.choice),128*1024)
+        self.assertEqual(f.cnt['growth'],0)
+        self.assertEqual(f.space,128*1024)
+
+    def test_ack_spacing(self):
+        for gap in (0,4):
+            c=Load('spacing',block_us=1800,ack_hold_us=12000,gap_slots=gap)
+            r=trial(c,'rack')
+            self.assertTrue(all(x['completed']==[x['rx_ns']] for x in r.values()))
+            self.assertGreaterEqual(r['gate']['times'][0]['accepted'],T0+12*MS)

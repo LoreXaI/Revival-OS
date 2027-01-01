@@ -2,7 +2,7 @@
 """Receiver and sender for the RX-only 02B sensitivity. All times in ns."""
 from collections import Counter, deque
 from dataclasses import dataclass
-from ..model.loop import Case, Flow, K, MSS, MS, FRAME, PERIOD, align, check
+from ..model.loop import Case, Flow, K, MSS, MS, FRAME, PERIOD, align, T0
 
 
 @dataclass(frozen=True)
@@ -15,6 +15,8 @@ class Load(Case):
     tick_us: int = 10000
     tail: int = 0             # withhold last N original segments, one flow
     lose_probe: bool = False  # also lose the first tail replica
+    ack_offset_us: int = 0
+    gap_slots: int = 0
     tail_ack_us: int = 0      # hold final ACKs
     reorder_slots: int = 0
 
@@ -130,7 +132,18 @@ class Recovery:
         return None
 
 
+def bounded(field):
+    # Flow.consume may test a cleanup ACK immediately after growing both
+    # fields. Apply the memory ceiling at assignment, before that test.
+    def store(flow,value):
+        setattr(flow,field,min(value,flow.case.capacity_kib*K))
+    return property(lambda flow:getattr(flow,field),store)
+
+
 class Receiver(Flow):
+    space = bounded('_space')
+    clamp = bounded('_clamp')
+
     def __init__(self,case,policy,gate,read_cost,recovery):
         super().__init__(case,('REF',0) if policy=='ref' else ('C2',128),
                          case.dose//case.flows,read_cost)
@@ -145,12 +158,12 @@ class Receiver(Flow):
     def requested(self,t):
         if self.policy=='gate':
             return t < self.gate.until
-        if self.case.at_pulse and t < 20*MS + self.case.phase_us*1000:
+        if self.case.at_pulse and t < T0 + self.case.phase_us*1000:
             return False
         return super().requested(t)
 
     def consume(self,t,n):
-        before = self.space
+        before,changes = self.space,self.cnt['growth']
         self.choice = None
         ack = super().consume(t,n)
         if not ack and self.choice is not None:
@@ -159,10 +172,8 @@ class Receiver(Flow):
                 # The cap can prevent a cleanup ACK instead of changing its value.
                 self.cnt['withheld'] += 1
                 self.times.setdefault('withheld',t)
-        if self.space > self.case.capacity_kib*K:
-            self.space = self.clamp = self.case.capacity_kib*K
-            if before == self.space:
-                self.cnt['growth'] -= 1
+        if self.space == before and self.cnt['growth'] > changes:
+            self.cnt['growth'] -= 1
         return ack
 
     def receive(self,start,n):
