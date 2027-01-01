@@ -61,6 +61,51 @@ fi
                     "-fno-sanitize-recover=all", "-I", HERE, "-o", work / "native", fixture], check=True)
 
 
+def mixed(work, busybox, marker, members, write, sample, command_log):
+    """No disk activity from the host, internal test on a single member."""
+    role = int(work.name[-1])
+    peer = 1 - role
+    write(marker, "smart-long\n")
+    write(work / (members[peer].name + "-mode"), "standby\n")
+    baseline = command_log()
+    probes = len(command_log(power=True))
+    stats = [(m / "stat").read_bytes() for m in members]
+    fan = HERE.parents[1] / "thermal-autonomy/stable"
+
+    def target(at):
+        script = """
+        set -eu
+        . "$1/fan-sensors.sh"
+        . "$1/fan-policy.sh"
+        production=0 run=$2/run sys=$2/sys md=$2/sys/class/block/md7/md
+        if ! fan_cached_pair "$3"; then hdd0= hdd1=; fi
+        fan_target medium 36000 "$hdd0" "$hdd1" normal
+        """
+        return subprocess.check_output([busybox, "sh", "-c", script, "fan", fan, work, str(at)],
+                                       text=True).strip()
+
+    for n, at in enumerate(range(6050, 6351, 30), 1):
+        d = sample(at, "thermal")["disks"]
+        active, resting = d[role], d[peer]
+        assert active["power_state"] == "spinning" and resting["power_state"] == "standby"
+        assert active["energy"]["smart_refresh"] == "maintenance"
+        assert resting["energy"]["smart_refresh"] == "standby"
+        assert active["sampled_uptime_seconds"] == 6020
+        assert command_log() == baseline
+        assert len(command_log(power=True)) == probes + 2 * n
+        assert target(at) == ("medium" if at <= 6320 else "full"), at
+        if at == 6320:
+            assert target(6321) == "full"
+    assert stats == [(m / "stat").read_bytes() for m in members]
+    marker.unlink()
+    d = sample(6380, "thermal")["disks"]
+    assert d[role]["sampled_uptime_seconds"] == 6380
+    assert d[peer]["power_state"] == "standby" and d[peer]["sampled_uptime_seconds"] == 6020
+    assert len(command_log()) == len(baseline) + 1 and command_log()[-1].endswith("/" + members[role].name)
+    assert target(6380) == "medium"
+    print(f"PASS smart-long role {role}, peer standby, 11 cycles x 2 passive, stale 301 s full, active refresh")
+
+
 def main():
     busybox = shutil.which("busybox")
     assert busybox and __debug__
@@ -76,6 +121,32 @@ def main():
         ('    def sample(uptime,', '    prepare(work, replacements, busybox)\n\n    def sample(uptime,'),
         ('[busybox, "sh", script, action],',
          '([work / "native", action] if action == "thermal" else [busybox, "sh", script, action]),'),
+        ('    before_idle = command_log()', '''    if work.name in ("mixed0", "mixed1"):
+        return mixed(work, busybox, marker, members, write, sample, command_log)
+    if work.name == "extended":
+        # A long test reserves the volume. The full compatibility path
+        # keeps passive checks but defers ordinary SMART during quiet.
+        write(marker, "smart-long\\n")
+        before = command_log()
+        probes = len(command_log(power=True))
+        for at in (6050, 6051, 6230, 6350):
+            disks = sample(at, "thermal")["disks"]
+            assert all(d["power_state"] == "spinning" for d in disks)
+            assert all(d["energy"]["smart_refresh"] == "maintenance" for d in disks), disks
+            assert command_log() == before
+        assert len(command_log(power=True)) == probes + 6
+        # Timeout increases must still force a guarded temperature refresh.
+        write(members[0] / "device/iotmo_cnt", "0x1\\n")
+        disks = sample(6380, "thermal")["disks"]
+        assert [d["sampled_uptime_seconds"] for d in disks] == [6380, 6020], disks
+        assert len(command_log()) == len(before) + 1
+        marker.unlink()
+        disks = sample(6410, "thermal")["disks"]
+        assert [d["sampled_uptime_seconds"] for d in disks] == [6380, 6410], disks
+        assert len(command_log()) == len(before) + 2
+        print("PASS smart-long, passive reuse, guarded refresh on timeout, release")
+        return
+    before_idle = command_log()'''),
         ('    observed_wake = sample(8600)["disks"][0]',
          '    (work / "race").touch()\n    observed_wake = sample(8600, "thermal")["disks"][0]\n'
          '    assert not (work / "race").exists()'),
@@ -84,9 +155,12 @@ def main():
     ):
         assert old in source
         source = source.replace(old, new, 1)
-    namespace = {"__file__": str(fixture), "__name__": "fixture", "prepare": prepare}
+    namespace = {"__file__": str(fixture), "__name__": "fixture", "prepare": prepare, "mixed": mixed}
     exec(compile(source, str(fixture), "exec"), namespace)
     with tempfile.TemporaryDirectory() as directory:
+        for name in ("mixed0", "mixed1"):
+            namespace["exercise"](Path(directory) / name, busybox)
+        namespace["exercise"](Path(directory) / "extended", busybox)
         namespace["exercise"](Path(directory), busybox)
         namespace["exercise"](Path(directory) / "wakes", busybox, wakes=True)
         namespace["exercise"](Path(directory) / "residual", busybox, bbl=True)

@@ -128,6 +128,16 @@ def run(image, qemu, root):
         raise ValueError('noncanonical uptime and recovery')
     data['noncanonical_rejected'] = 2
 
+    publication = root / 'revival-storage-health/thermal'
+    original = publication.read_text()
+    for i, bad in enumerate((original.replace('sdc 21 spinning','sdc 21 unknown'),
+                             original + '2 sdd 22 standby null null -\n',
+                             original + 'partial')):
+        publication.write_text(bad)
+        if probe(shell, SOURCE, root, ':', trace=root/f'bad{i}') != 0:
+            raise ValueError('rejected sample opened external helpers')
+    publication.write_text(original)
+    data['early_rejections_without_fork'] = 3
     sys = root / 'sys'
     link = sys / 'class/block/md0/md/rd1/block'
     disk = link.resolve().parent

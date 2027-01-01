@@ -60,11 +60,10 @@ fan_disk_pair() {
     hdd0=$(fan_disk_temp 0 "${1:-no}") && hdd1=$(fan_disk_temp 1 "${1:-no}")
 }
 
-# Assign the local cached value in fan_cached_pair without a subshell.
-fan_cached_temp() {
-    local role=$1 name=$2 sequence=$3 power=$4 temperature=$5 sampled=$6 now=$7 quiet_until=$8 disk
-    fan_disk_path "$role" || return 1
-    [ "$name" = "${disk##*/}" ] && fan_attribute_is "$disk/diskseq" "$sequence" || return 1
+# Reject an unusable pair from the RAM snapshot before any sysfs work.
+# A usable value still requires both role and generation checks below.
+fan_cached_value() {
+    local power=$1 temperature=$2 sampled=$3 now=$4 quiet_until=$5
     case "$temperature" in ''|*[!0-9]*|????*) temperature= ;; esac
     if [ -n "$temperature" ] && { [ "$temperature" -lt 1 ] || [ "$temperature" -gt 100 ]; }; then
         temperature=
@@ -85,7 +84,7 @@ fan_cached_temp() {
             else
                 # The sampler vouches for a quiet disk until its native timer
                 # should have expired. Keep age provenance for the fan policy.
-                case "$quiet_until" in ''|*[!0-9]*|????????????*) return 1 ;; esac
+                case "$quiet_until" in ''|0?*|*[!0-9]*|????????????*) return 1 ;; esac
                 [ "$now" -lt "$quiet_until" ] || return 1
                 cached=quiet:$temperature
             fi
@@ -94,19 +93,27 @@ fan_cached_temp() {
     esac
 }
 
+fan_cached_identity() {
+    local disk
+    fan_disk_path "$1" && [ "$2" = "${disk##*/}" ] &&
+        fan_attribute_is "$disk/diskseq" "$3"
+}
+
 fan_cached_pair() {
     local now=$1 stamp extra0 extra1 role0 name0 id0 power0 temp0 stamp0
-    local role1 name1 id1 power1 temp1 stamp1 quiet0 quiet1 cached first
+    local role1 name1 id1 power1 temp1 stamp1 quiet0 quiet1 cached first tail=
     {
         read -r stamp &&
             read -r role0 name0 id0 power0 temp0 stamp0 quiet0 extra0 &&
             read -r role1 name1 id1 power1 temp1 stamp1 quiet1 extra1 &&
-            [ "$role0:$role1:$extra0:$extra1" = 0:1:: ] || return 1
+            [ "$role0:$role1:$extra0:$extra1" = 0:1:: ] &&
+            ! IFS= read -r tail && [ -z "$tail" ] || return 1
     } <"$run/revival-storage-health/thermal" 2>/dev/null || return 1
     case "$stamp" in ''|0?*|*[!0-9]*|????????????*) return 1 ;; esac
     [ "$now" -ge "$stamp" ] && [ "$((now - stamp))" -le 75 ] || return 1
-    fan_cached_temp 0 "$name0" "$id0" "$power0" "$temp0" "$stamp0" "$now" "$quiet0" || return 1
+    fan_cached_value "$power0" "$temp0" "$stamp0" "$now" "$quiet0" || return 1
     first=$cached
-    fan_cached_temp 1 "$name1" "$id1" "$power1" "$temp1" "$stamp1" "$now" "$quiet1" || return 1
+    fan_cached_value "$power1" "$temp1" "$stamp1" "$now" "$quiet1" || return 1
+    fan_cached_identity 0 "$name0" "$id0" && fan_cached_identity 1 "$name1" "$id1" || return 1
     hdd0=$first hdd1=$cached
 }
