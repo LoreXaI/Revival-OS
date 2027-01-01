@@ -12,6 +12,29 @@ Dopo il marcatore a pagina 292016, il selettore attende 292144. Osserva tre rifi
 
 Con una ripresa a 512 pagine, **23 sequenze** hanno distanza sufficiente, 12 arrivano a 1024. I 170 scarti ai rifiuti e alle ripartenze, calcolati rispetto al prossimo indice o in sua assenza all’ultimo osservato, stanno fra −80 e +80 pagine. Due superano ±64, nessuno supera ±96. Questi sono candidati alla ripresa. La console non ha un orologio per evento, quindi il limite di due secondi resta indeterminato. Dopo la prima concessione cambierebbero anche i marcatori. Evitare di sommare questi casi come nuove concessioni previste.
 
+## Il limite segue la RAM del guest?
+
+**Sì, nelle quattro dosi il punto di perdita della crescita cambia con la memoria e con il rilascio delle pagine client.** Su ARM926, p1 `464d73db`, RAID1 ext4, MD128 e GROW512, un solo worker NFSD riproduce la discontinuità. Client e server condividono la RAM. La lettura NFSv3 N256 è di 264 MiB a passi di 128 KiB dall’offset 1 GiB. La seconda dose di ogni avvio applica `POSIX_FADV_DONTNEED` agli ultimi 8 MiB del client ogni 8 MiB dopo il consumo. Ordine fisso, server riavviato fra le dosi. È una controprova del laboratorio, senza proposta di modifica ai client.
+
+| RAM nominale | Rilascio client | Primo aumento pgscan, MiB | Primo deficit di concessioni, MiB | Concessioni finali | READ client |
+|---|---|---:|---:|---:|---:|
+| 256 MiB | Ordinario | 112–120 | 117–118 | 225 | 2115 |
+| 256 MiB | Ogni 8 MiB | 216–224 | 224–240 | 426 | 2115 |
+| 160 MiB | Ordinario | 64–72 | 64–80 | 200 | 2115 |
+| 160 MiB | Ogni 8 MiB | 120–128 | 144–160 | 320 | 2114 |
+
+Gli intervalli vanno dall’ultimo bordo senza scarto al primo con scarto. Il deficit è rispetto a due concessioni per MiB dopo 16 MiB. La prima scansione è un incremento di `pgscan_kswapd` o `pgscan_direct` sull’intera macchina. A 64 MiB l’incremento di `nr_inactive_file` per pagina utile vale 2,008 in entrambe le letture ordinarie, 1,008 con rilascio. Il raddoppio è compatibile con le due cache. La scansione può precedere di più bordi il primo deficit. Il cambio di memoria non isola la causa di ogni singolo marcatore perso.
+
+Si osservano anche riprese. A 256 MiB ordinari le concessioni a 118 e 224 MiB sono 203, a fine dose 225. Con rilascio alla stessa RAM la massima distanza fra concessioni è solo di 128 pagine, eppure dall’ultimo marcatore al termine rimangono 9040 pagine, circa 35,3 MiB. **Misurare anche il tratto finale** oltre alla distanza massima. La distanza dall’ultimo marcatore include la sua finestra, quindi non coincide con i byte privi di anticipo.
+
+### Sensibilità separata dalle osservazioni
+
+Il modello valuta ogni 8 MiB il primo superamento di un budget ipotetico pari alle pagine libere iniziali meno 0, 8 o 16 MiB. Per una dose D la domanda cumulata, prima di riuso o recupero, è 2D sul loopback ordinario, D + min(D, 8 MiB) al picco prima del rilascio, D con memoria client separata. Per esempio con 128 MiB di budget i primi superamenti cadono rispettivamente a 72, 128 e 136 MiB. Questi valori esprimono una sensibilità alle copie residenti. Il kernel può recuperare altre pagine e il filesystem può conservarne di ulteriori. Sul Feroceon il client è remoto e rimane da misurare la pressione effettiva.
+
+[Quattro dosi](evidence/raid1-read-03/cache-v1/arms.json) · [Sensibilità](evidence/raid1-read-03/cache-v1/sensitivity.json) · [Manifesto](evidence/raid1-read-03/cache-v1/manifest.json) · [Impronte](evidence/raid1-read-03/cache-v1/SHA256SUMS.txt)
+
+Da `tools/kirkwood-sim` eseguire `python3 -B -m raid1read03.cache` e `python3 -B -m unittest raid1read03.test_cache`. Il [riduttore](https://github.com/LoreXaI/Revival-OS/blob/e4900741eeb1759d9df032aadc1db71b294d1749/tools/kirkwood-sim/raid1read03/cache.py) accetta anche `--guest` con il percorso locale di `cache-public.json` di RAID1-READ-03, SHA-256 nel manifesto. La prima matrice v1 resta invariata.
+
 ## Che cosa cambia sui tagli e sotto pressione?
 
 Il [modello dei marcatori](https://github.com/LoreXaI/Revival-OS/blob/4acb27f9389edd4f12b175f3a5e0ca88bc3c6d87/tools/kirkwood-sim/raid1read03/policy.py) riusa la crescita di SIM-09. Pagine da 4 KiB, lettura a freddo, prima posizione eleggibile 32, dimensione minima del file 32 MiB. A ogni rinnovo si aggiunge il passo e resta una coda nativa di 32 pagine. GROW512 e GROW1024 richiedono 4096 pagine consecutive e spazio per coda e passo fino a EOF. ADAPTIVE richiede 4160 pagine, passa a 256 KiB e dopo altre 512 pagine sale a 512 KiB. Dopo una concessione, una ripartenza vicina richiede 512 pagine consecutive per il primo gradino. Oltre 96 pagine di distanza o 200 tick a HZ100 riparte da freddo.

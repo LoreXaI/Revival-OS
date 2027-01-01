@@ -1,0 +1,38 @@
+{
+  "attachments": {
+    "arms.json": "46fafdf2e7a6b6fa3e57e0589e4a84bc9541327419e2a6381a44d92c67d8526b",
+    "sensitivity.json": "a7ecd98780577534b49dcaa1d6f302e351c272b24b6b3f1d199df33c910684c1"
+  },
+  "conditions": "ARM926 160/256 MiB, 1 NFSD loopback, ext4 RAID1, p1 464d73db, mode 3, 264 MiB, offset 1 GiB",
+  "limits": "Un solo ordine, ipotesi di budget senza taratura, nessuna previsione fisica",
+  "reproduce": "cd tools/kirkwood-sim && python3 -B -m raid1read03.cache && python3 -B -m unittest raid1read03.test_cache",
+  "sources": [
+    {
+      "commit": "e4900741eeb1759d9df032aadc1db71b294d1749",
+      "path": "tools/kirkwood-sim/raid1read03/cache.py",
+      "sha256": "c4080f5864db99fd1a31b3db3bd7442a8c03460487f8bc79a2676cab4f9550b7"
+    },
+    {
+      "commit": "e4900741eeb1759d9df032aadc1db71b294d1749",
+      "path": "tools/kirkwood-sim/raid1read03/test_cache.py",
+      "sha256": "efe321d3d5f7714d30012891dec0286bf4a5f5462dfb55649a64160af2c395a5"
+    },
+    {
+      "commit": "4acb27f9389edd4f12b175f3a5e0ca88bc3c6d87",
+      "path": "tools/kirkwood-sim/raid1read03/policy.py",
+      "sha256": "6c09196d0fd5ef9682fa53f5f3eb2955cb6cbc8d6ff85f3b176666b307b3551f"
+    },
+    {
+      "commit": "e4900741eeb1759d9df032aadc1db71b294d1749",
+      "path": "wiki/docs/testing/evidence/raid1-read-03/cache-v1/arms.json",
+      "sha256": "46fafdf2e7a6b6fa3e57e0589e4a84bc9541327419e2a6381a44d92c67d8526b"
+    },
+    {
+      "path": "experimental/raid1-read-03/wiki/docs/testing/evidence/raid1-read-03/v1/cache-public.json",
+      "sha256": "4f45ce09a674615fc955d10ea4e3c2f95d4ec1d14407da3731e5d5fac3886372"
+    }
+  ],
+  "topic": "raid1-read-03",
+  "units": "cache rows [KiB, pgscan_kswapd, pgscan_direct, nr_free_pages, nr_inactive_file], 4 KiB pages, grants [KiB,count], MiB",
+  "version": "cache-v1"
+}
