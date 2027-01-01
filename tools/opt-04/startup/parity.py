@@ -6,12 +6,15 @@ from check import check,prepare,SMART,DEFAULT
 here=Path(__file__).resolve().parent
 names={0:'STANDBY',1:'STANDBY_Y',64:'ACTIVE_NV_DOWN',65:'ACTIVE_NV_UP',
        128:'IDLE',129:'IDLE_A',130:'IDLE_B',131:'IDLE_C',255:'ACTIVE or IDLE'}
-def observe(root,code,opts):
+def query(root,code,opts,temp=33):
     cmd=['bwrap','--unshare-user','--unshare-all','--disable-userns','--die-with-parent',
          '--new-session','--cap-drop','ALL','--clearenv','--ro-bind',str(root),'/',
          '/qemu-arm','-cpu','arm926','-E','LD_PRELOAD=/reply.so','-E',f'REPLY={code}',
-         SMART,*opts,'-d','sat,16','-n','standby,90,91','/disk']
-    r=sp.run(cmd,capture_output=True,timeout=4,text=True)
+         '-E',f'TEMP={temp}',SMART,*opts,'-d','sat,16','-n','standby,90,91','/disk']
+    return sp.run(cmd,capture_output=True,timeout=4,text=True)
+
+def observe(root,code,opts):
+    r=query(root,code,opts)
     name=names.get(code)
     rc=91 if not name else (90 if code<2 else 0)
     match=(f'Device is in {name} mode'+(', exit(90)' if rc==90 else '')

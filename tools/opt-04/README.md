@@ -59,3 +59,40 @@ differente tra i due lati. La latenza del 7042 resta sconosciuta.
 Non usare queste librerie fuori dalle fixture. Vedere anche
 [worker](passive/README.md), [identità](identity/README.md),
 [sensori](sensors/README.md) e [consegna](HANDOFF.md).
+
+## Caso SMART lungo con secondo disco fermo
+
+Il riferimento è H3 ordinaria, senza custode in RAM. Riprodurre il
+profilo sintetico con test-thermal.py come sopra. Il test esegue il
+percorso compatibile di Health e le funzioni reali fan_cached_pair e
+fan_target su due ruoli alternati. Il firmware dei dischi, il PIC e la
+ventola fisica sono esclusi. Le risposte 31 °C, SoC 36 °C, curva predefinita
+e assenza di I/O rendono evidente la scadenza della temperatura.
+
+```sh
+cd tools/opt-04
+python3 -B startup/smart.py "$CC" "$img" "$QEMU"
+python3 -B -m unittest test_long
+m="$R/out/lab-results/diag-v3-final/b/smart-monitor"
+python3 -B long_test.py "$m/sample-01" "$m/sample-02"
+```
+
+smart.py confronta il binario smartctl della p1, in isolamento come
+parity.py, su risposte ATA sintetiche. Confronta CDB, dimensioni e
+timeout, codice di ritorno, testo di stato e attributo 194. Il modello
+ha un solo attributo e non riproduce le particolarità dei firmware WD.
+L'eventuale riuso di questo valore richiede ruolo, generazione, validazione
+e scadenza propri. Non aggiornare il timestamp della diagnosi SMART
+completa usando il solo attributo. Nessuna modifica del manutentore.
+
+long_test.py usa soltanto gli archivi privati di B già acquisiti. Verifica
+le impronte e allinea il ruolo fra contatori e Health prima di calcolare
+i costi specifici di Health e l'età degli attributi. Il confronto di B
+resta la fonte per la CPU dell'host e per le transizioni di turno.
+Separare boot, pubblicazioni ripetute, ruoli e finestre oltre 365 s.
+Il parametro smart_cpu_ms_per_attempt resta nullo se non ci sono tentativi.
+Le nascite nel periodo sono globali e includono anche la raccolta.
+Il controllo dello scheduler e la scansione interna al disco rimangono
+fuori dalla contabilità dei tick di Health.
+
+Le [letture ridondanti](refine/README.md) hanno una controprova separata.

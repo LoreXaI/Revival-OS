@@ -9,12 +9,29 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <errno.h>
+static unsigned char *taskfile(sg_io_hdr_t *io)
+{
+    io->status=2; io->masked_status=1; io->driver_status=8;
+    io->info=SG_INFO_CHECK; io->sb_len_wr=22;
+    unsigned char *b=io->sbp;
+    memset(b,0,io->mx_sb_len);
+    b[0]=0x72; b[1]=1; b[3]=0x1d; b[7]=14; b[8]=9;
+    b[9]=12; b[21]=0x50;
+    return b;
+}
+
+#ifdef SMART_DATA
+#include "smart-data.h"
+#endif
 int ioctl(int fd, unsigned long op, ...)
 {
     struct stat s;
     if (fstat(fd,&s) || !S_ISREG(s.st_mode) || op!=SG_IO) _exit(119);
     va_list ap; va_start(ap,op);
     sg_io_hdr_t *io=va_arg(ap,sg_io_hdr_t *); va_end(ap);
+#ifdef SMART_DATA
+    if (data_reply(io)) return 0;
+#endif
     static const unsigned char expected[16]={0x85,6,0x2c,[14]=0xe5};
     if (io->cmd_len!=16 || memcmp(expected,io->cmdp,16) || io->dxfer_len ||
         io->dxfer_direction!=SG_DXFER_NONE || io->mx_sb_len<22) {
@@ -23,11 +40,6 @@ int ioctl(int fd, unsigned long op, ...)
     }
     fprintf(stderr,"SAT16 %u\n",io->timeout);
     unsigned value=atoi(getenv("REPLY"));
-    io->status=2; io->masked_status=1; io->driver_status=8;
-    io->info=SG_INFO_CHECK; io->sb_len_wr=22;
-    unsigned char *b=io->sbp;
-    memset(b,0,io->mx_sb_len);
-    b[0]=0x72; b[1]=1; b[3]=0x1d; b[7]=14; b[8]=9;
-    b[9]=12; b[13]=value; b[21]=0x50;
+    taskfile(io)[13]=value;
     return 0;
 }
