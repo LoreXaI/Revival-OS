@@ -1,0 +1,81 @@
+{
+  "attachments": {
+    "checks.txt": "f5ba69000b2aac3fe02f1a69be8c3ce17d533483abdf91c4561dbaf4fb810a8b",
+    "deadlines.json": "2bbba46dc9ef2bf6081bdd42bfee9e95e5d91396821c8463782c72a83a86559b",
+    "evidence.json": "ca3f08776c38e249243f464449342d26d38f2cae94e2ac0cc2780941e50e1f22",
+    "pins.json": "978e5e8073649b24ec57e9c9ea67a36d00315c99ec21d6740c162d7dd2fcf551"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Risposte SAT sintetiche. Sei osservazioni fisiche del solo riferimento. Nessuna prova del guadagno CPU, del cambio livello fisico o del ripristino sul NAS.",
+  "reproduce": "Vedere testing/smart-01. In tools/smart-01 usare deadlines.py, evidence.py con le ricevute B e arm.py con una nuova destinazione. Test shell e consumatori riportati nella pagina.",
+  "sources": [
+    {
+      "commit": "04d26e916c7685789dee45be2b7115f6c905e4db",
+      "path": "tools/smart-01/arm.py",
+      "sha256": "0da39cd5d664ecd2c8b6b0bb25a2ee7153e3e3b7f96c8dc97f598a842cd7b26d"
+    },
+    {
+      "commit": "04d26e916c7685789dee45be2b7115f6c905e4db",
+      "path": "tools/smart-01/evidence.py",
+      "sha256": "882b29d580968f3ebc71eaa8c0425906ec4c4c7e60e5ef1b657d4ced4d177b00"
+    },
+    {
+      "commit": "04d26e916c7685789dee45be2b7115f6c905e4db",
+      "path": "tools/smart-01/contract.sh",
+      "sha256": "631a9edc72ad7a588a184939bb8c49aeee6c31e792e5927a0ac266c095c79273"
+    },
+    {
+      "commit": "04d26e916c7685789dee45be2b7115f6c905e4db",
+      "path": "tools/smart-01/guest.sh",
+      "sha256": "287f88b52d69d73910bf9c0d34e0d05eb6f975a7910a0b02a2085de9011a2018"
+    },
+    {
+      "commit": "ba00a220fb76e037eacff493c1944af42859184e",
+      "path": "tools/smart-01/stage.py",
+      "sha256": "5d4c9f3965403496d47ee6e8a568486c1f7ec4f50168177f030d555603aa089f"
+    },
+    {
+      "commit": "04d26e916c7685789dee45be2b7115f6c905e4db",
+      "path": "tools/smart-01/deadlines.py",
+      "sha256": "0b8dad9905a13ccababd1cceabbe231316a54644be2d579a017ae5f6cae5de93"
+    },
+    {
+      "commit": "45d039fa5e53e4128b13b8e9afeb5772fac99187",
+      "path": "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+      "sha256": "15d1199148ebb25e2df3fc4bb15d6565602573810f3d54d075b9471eb14ab9b1"
+    },
+    {
+      "commit": "45d039fa5e53e4128b13b8e9afeb5772fac99187",
+      "path": "buildroot/full-system/storage-maintenance/test-scheduler.py",
+      "sha256": "7d5d5bd9aea6ab8c12d3af1d4015892b3c65945b36b280f695290958a3e0316a"
+    },
+    {
+      "commit": "5363df02456d08f4d5b42c25b94599f6fc9aef47",
+      "path": "buildroot/full-system/revival-storage-health",
+      "sha256": "acd8295fe9fb2374a96029289c5a9216f6f20d586db9b7f053ae6329185c6630"
+    },
+    {
+      "commit": "5363df02456d08f4d5b42c25b94599f6fc9aef47",
+      "path": "buildroot/full-system/storage-health-native/generate.py",
+      "sha256": "2c70737f27a5f58aca61b064af985273cbf4f0498765a85033cbfa343907fcf6"
+    },
+    {
+      "commit": "5363df02456d08f4d5b42c25b94599f6fc9aef47",
+      "path": "buildroot/full-system/storage-health-native/test-thermal.py",
+      "sha256": "0f123157d6d401f23d46e8767dc68f436af373dba669d95d185111e1d3cc4aa8"
+    },
+    {
+      "commit": "9679191972e3b6a6bc9a1525c666c05b72f5219b",
+      "path": "buildroot/thermal-autonomy/stable/fan-policy.sh",
+      "sha256": "3e75acc6b58724b29834ce15bb401e667b0dd5b1670aea484c53c48852304098"
+    },
+    {
+      "commit": "857cd0a4bfd96457a832a6a5ec7992f06a2c9d73",
+      "path": "buildroot/thermal-autonomy/stable/fan-sensors.sh",
+      "sha256": "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc"
+    }
+  ],
+  "topic": "smart-01",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "v1"
+}

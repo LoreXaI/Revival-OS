@@ -1,0 +1,250 @@
+{
+  "cases": {
+    "A-300-miss0": {
+      "acquisition_cdb": [
+        30,
+        30
+      ],
+      "age_max_s": [
+        299,
+        328
+      ],
+      "polls": [
+        6,
+        6
+      ],
+      "refreshes": [
+        0,
+        0
+      ],
+      "running_under_15s": [
+        0,
+        0
+      ],
+      "stale_phases_per_role": 28,
+      "stale_s": [
+        0,
+        140
+      ]
+    },
+    "A-300-miss600": {
+      "acquisition_cdb": [
+        25,
+        25
+      ],
+      "age_max_s": [
+        599,
+        628
+      ],
+      "polls": [
+        5,
+        5
+      ],
+      "refreshes": [
+        0,
+        0
+      ],
+      "running_under_15s": [
+        0,
+        0
+      ],
+      "stale_phases_per_role": 30,
+      "stale_s": [
+        299,
+        412
+      ]
+    },
+    "A-320-miss0": {
+      "acquisition_cdb": [
+        30,
+        30
+      ],
+      "age_max_s": [
+        339,
+        348
+      ],
+      "polls": [
+        6,
+        6
+      ],
+      "refreshes": [
+        0,
+        0
+      ],
+      "running_under_15s": [
+        0,
+        0
+      ],
+      "stale_phases_per_role": 30,
+      "stale_s": [
+        155,
+        220
+      ]
+    },
+    "AB-300-miss0": {
+      "acquisition_cdb": [
+        72,
+        72
+      ],
+      "age_max_s": [
+        209,
+        238
+      ],
+      "polls": [
+        6,
+        6
+      ],
+      "refreshes": [
+        6,
+        6
+      ],
+      "running_under_15s": [
+        0,
+        0
+      ],
+      "stale_phases_per_role": 0,
+      "stale_s": [
+        0,
+        0
+      ]
+    },
+    "AB-300-miss600": {
+      "acquisition_cdb": [
+        60,
+        60
+      ],
+      "age_max_s": [
+        389,
+        389
+      ],
+      "polls": [
+        5,
+        5
+      ],
+      "refreshes": [
+        5,
+        5
+      ],
+      "running_under_15s": [
+        0,
+        0
+      ],
+      "stale_phases_per_role": 30,
+      "stale_s": [
+        89,
+        89
+      ]
+    },
+    "AB-320-miss0": {
+      "acquisition_cdb": [
+        72,
+        72
+      ],
+      "age_max_s": [
+        229,
+        238
+      ],
+      "polls": [
+        6,
+        6
+      ],
+      "refreshes": [
+        6,
+        6
+      ],
+      "running_under_15s": [
+        0,
+        0
+      ],
+      "stale_phases_per_role": 0,
+      "stale_s": [
+        0,
+        0
+      ]
+    },
+    "ref-300-miss0": {
+      "acquisition_cdb": [
+        30,
+        30
+      ],
+      "age_max_s": [
+        1800,
+        1800
+      ],
+      "polls": [
+        6,
+        6
+      ],
+      "refreshes": [
+        0,
+        0
+      ],
+      "running_under_15s": [
+        0,
+        0
+      ],
+      "stale_phases_per_role": 30,
+      "stale_s": [
+        1500,
+        1500
+      ]
+    },
+    "ref-300-miss600": {
+      "acquisition_cdb": [
+        25,
+        25
+      ],
+      "age_max_s": [
+        1800,
+        1800
+      ],
+      "polls": [
+        5,
+        5
+      ],
+      "refreshes": [
+        0,
+        0
+      ],
+      "running_under_15s": [
+        0,
+        0
+      ],
+      "stale_phases_per_role": 30,
+      "stale_s": [
+        1500,
+        1500
+      ]
+    },
+    "ref-320-miss0": {
+      "acquisition_cdb": [
+        30,
+        30
+      ],
+      "age_max_s": [
+        1920,
+        1920
+      ],
+      "polls": [
+        6,
+        6
+      ],
+      "refreshes": [
+        0,
+        0
+      ],
+      "running_under_15s": [
+        0,
+        0
+      ],
+      "stale_phases_per_role": 30,
+      "stale_s": [
+        1620,
+        1620
+      ]
+    }
+  },
+  "limits": "Synthetic seconds, 30 phases, two roles, poll first, no service delay. CDB exclude independent passive probes and start/finish.",
+  "periods": 6,
+  "trials": 540
+}

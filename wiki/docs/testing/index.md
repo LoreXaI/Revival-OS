@@ -1,5 +1,7 @@
 # Collaudi
 
+[SMART-01 · Temperatura durante gli autotest](smart-01.md) · Ramo sperimentale per la 1.91
+
 [1.91 · H3 installata e ripresa delle prove](h3-191.md) · [LCD-EVENT sul Feroceon](h3-191.md#lcd-event) · [Qualifica eSATA](sata-01-r.md#scheda)
 
 [RAID1-BBL-01 · Integrità residua dopo il recupero](raid1-bbl-01.md) · [RAID1-BBL-02 · Ispezione e attivazione assistita](raid1-bbl-02.md)

@@ -1,5 +1,7 @@
 # Revival OS
 
+**Ramo experimental/smart-01** · [Temperatura durante gli autotest](testing/smart-01.md) · [Wiki consolidata su main](https://github.com/LoreXaI/Revival-OS/tree/main/wiki/docs)
+
 [1.91 · Composizione H3 e ripresa delle prove](testing/h3-191.md)
 
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
