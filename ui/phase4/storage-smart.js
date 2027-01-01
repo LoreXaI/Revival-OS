@@ -393,6 +393,7 @@ function storageHealth(data) {
     ["Tick al secondo",cpu?.clock_ticks_per_second > 0 ? cpu.clock_ticks_per_second : null],
   ]);
   smartCpu.hidden = smartTicks.hidden;
+  renderSmartTests(data);
   renderHardwareAlert(data.storage_alert);
   renderStorageProtection(data.storage_protection, data.uptime_seconds, hasHardwareAlert ? data.storage_alert.code : null);
   window.revivalDashboard.showSmartRaidContext?.(data);
@@ -890,4 +891,314 @@ window.revivalDashboard.bblPhases = Object.freeze({
     discard();
     perform("commit", body);
   });
+})();
+
+// This module loads with storage. Earlier maintenance snapshots have no
+// telemetry field and require neither an API call nor an administrative UI.
+const renderSmartTests = (() => {
+  const tests = document.querySelector("#smart-tests");
+  const database = document.querySelector("#smart-db");
+  const dialog = document.querySelector("#smart-admin-confirm");
+  if (!tests || !database || !dialog) return () => {};
+  const help = database.querySelector("dialog");
+  const submit = dialog.querySelector(".primary");
+  const update = database.querySelector("#smart-db-update");
+  const restore = database.querySelector("#smart-db-restore");
+  const version = database.querySelector("#smart-db-version");
+  const status = database.querySelector("#smart-db-message");
+  const message = tests.querySelector("#smart-test-message");
+  const labels = new Map([["smart-long", "Test SMART esteso"], ["smart-short", "Test SMART breve"]]);
+  const actions = new Map();
+  const rows = new Map();
+  const states = new Map([
+    ["disabled", "Disabilitato"], ["scheduled", "Pianificato"], ["pending", "In attesa"],
+    ["running", "In corso"], ["observing", "In attesa di verifica"], ["retry_wait", "In attesa di riprova"],
+    ["attention", "Da verificare"], ["paused", "In pausa"],
+  ]);
+  const outcomes = new Map([["passed","Superato"], ["failed","Fallito"], ["interrupted","Interrotto"],
+    ["unverified","Esito da verificare"]]);
+  const reasons = new Map([
+    ["standby","Disco in standby"], ["busy","Volume occupato"], ["load","Carico elevato"],
+    ["network","Traffico di rete elevato"], ["identity","Identità da verificare"],
+    ["storage_lock","Accesso allo storage in attesa"], ["storage_layout","Volume in preparazione"],
+    ["storage_protection","Protezione del volume attiva"], ["protection_pending","Verifica protezioni in corso"],
+    ["settling","In attesa di carico stabile"], ["clock","Orario da verificare"],
+    ["slow_smart","Durata raccomandata superata"], ["unsupported","Test non supportato"],
+  ]);
+  const api = "/api/storage-layout?action=";
+  let active = false, queried = false, supported = false, pending = false, generation = 0, choice;
+  const allowed = () => active && administrator && canRead() && !tests.hidden;
+  const valid = value => Number.isSafeInteger(value) && value >= 0;
+  const roleLabel = role => valid(role) && role < 4 ? "HDD " + (role + 1) : "";
+  const time = seconds => valid(seconds) ? (seconds < 60 ? seconds + " s" : duration(seconds)) : "n.d.";
+  const recommended = entry => valid(entry.recommended_minutes) && entry.recommended_minutes > 0
+    ? time(60 * entry.recommended_minutes) : "n.d.";
+  const interval = row => valid(row.duration_min_seconds) && valid(row.duration_max_seconds) &&
+    row.duration_min_seconds <= row.duration_max_seconds && row.duration_max_seconds > 0;
+  const measured = row => interval(row)
+    ? [...new Set([time(row.duration_min_seconds), time(row.duration_max_seconds)])].join(" – ") : "n.d.";
+
+  // History is already restricted to the same drive identity and test type
+  // by the scheduler. Never combine roles or currently running observations.
+  function estimate(t, history, now, done) {
+    if (!timestamp(t.started) || now < t.started) return "";
+    const prior = history.filter(row => row.role === t.role && row.result === "passed" &&
+      row.started < t.started && interval(row));
+    let lower, upper, source;
+    if (prior.length) {
+      lower = Math.min(...prior.map(row => row.duration_min_seconds));
+      upper = Math.max(...prior.map(row => row.duration_max_seconds));
+      source = "storico HDD";
+    } else if (done >= 10 && done < 100 && t.observed > t.started) {
+      // ATA reports in tenths. A constant pace within the adjacent tenths
+      // is only an indicative range, never a successful completion.
+      lower = 100 * (t.observed - t.started) / Math.min(100, done + 10);
+      upper = 100 * (t.observed - t.started) / done;
+      source = "ritmo indicativo";
+    } else return "";
+    const end = t.started + upper;
+    if (!timestamp(end) || end <= now) return "In attesa di conferma";
+    const start = Math.max(now, t.started + lower);
+    const from = scheduleDate(start).replace(" UTC","");
+    const to = scheduleDate(end);
+    return from + " – " + (from.split(" ")[0] === to.split(" ")[0] ? to.slice(to.indexOf(" ") + 1) : to) +
+      " · " + source;
+  }
+
+  function detail(row, sample, job, data, history) {
+    const t = job.telemetry;
+    const running = job.state === "running" && sample.status === "running" && sample.job === job.job;
+    const phase = running ? "running" : job.paused === true ? "paused" : job.state === "running" ? "observing" : job.state;
+    const info = row.querySelector(".smart-test-info");
+    const {completed, total} = job.progress ?? {};
+    const counted = valid(completed) && valid(total) && total > 0 && total <= 4 && total === sample.member_count &&
+      completed <= total;
+    const historic = ["disabled","scheduled"].includes(phase);
+    row.querySelector("h3").textContent = labels.get(job.job) + " · " + (states.get(phase) ?? "Stato non disponibile");
+    row.querySelector(".smart-test-title span").textContent = counted
+      ? (historic ? "Ultimo turno " : "Turno ") + completed + "/" + total + " superati" : "";
+    const parts = [];
+    if (running) {
+      const now = timestamp(t.now) ? t.now + (valid(t.uptime_seconds) && data.uptime_seconds >= t.uptime_seconds
+        ? Math.floor(data.uptime_seconds - t.uptime_seconds) : 0) : null;
+      const age = timestamp(t.observed) && t.observed <= now ? now - t.observed : null;
+      const fresh = valid(age) && age <= 300;
+      const disk = roleLabel(t.role) || "Disco da confermare";
+      const done = fresh && valid(t.remaining_percent) && t.remaining_percent <= 100
+        ? 100 - t.remaining_percent : null;
+      const meter = element("div", undefined, "smart-test-meter");
+      meter.append(element("strong", disk));
+      if (done !== null && done < 100) {
+        const bar = element("progress");
+        bar.max = 100;
+        bar.value = done;
+        bar.setAttribute("aria-label", labels.get(job.job) + " su " + disk);
+        meter.append(bar, element("strong", done + "%"));
+      } else meter.append(element("span", done === 100 ? "Esito da confermare" : "Avanzamento non disponibile", "field-hint"));
+      const metrics = element("dl", undefined, "smart-key-metrics");
+      const finish = fresh && roleLabel(t.role) ? estimate(t, history, now, done) : "";
+      for (const [name,value] of [
+        ["Trascorso", timestamp(t.started) && now >= t.started ? time(now - t.started) : "n.d."],
+        ["Durata raccomandata", recommended(t)], ["Fine stimata", finish || "Dati insufficienti"],
+        ["Temperatura", fresh && finite(t.temperature) ? measurement(t.temperature,"°C") :
+          valid(age) && !fresh ? "Campione scaduto" : "n.d."],
+      ]) {
+        const pair = element("div");
+        pair.append(element("dt",name), element("dd",value));
+        metrics.append(pair);
+      }
+      const fan = Array.isArray(data.sensors) && data.sensors.find(sensor => valid(sensor?.fan_rpm));
+      const note = element("p", [valid(age) ? "Aggiornamento " + elapsedText(age) : "Campione assente",
+        "Test interno al disco anche in assenza di I/O del NAS",
+        data.storage_cooling_request === "full" ? "Raffreddamento massimo richiesto dalla protezione" :
+          !fresh || !finite(t.temperature) ? "Raffreddamento cautelativo da verificare" : "",
+        fan ? "Ventola misurata " + measurement(fan.fan_rpm,"RPM") : ""].filter(Boolean).join(" · "), "field-hint");
+      if (!fresh) note.dataset.stale = "";
+      parts.push(meter, metrics, note);
+    }
+    const notes = [];
+    if (running && counted && valid(t.role) && t.role + 1 < total)
+      notes.push(roleLabel(t.role + 1) + " in attesa dell’esito di " + roleLabel(t.role));
+    if (job.paused === true) notes.push("Nuovi avvii sospesi. Un test già avviato continua nel disco.");
+    if (!historic && counted && completed > 0 && completed < total && Array.isArray(job.members)) {
+      job.members.slice(0,total).forEach((value,i) => {
+        if (value !== "passed") return;
+        const entry = history.find(item => item.role === i && item.result === "passed" && item.started >= job.due);
+        notes.push(roleLabel(i) + " superato" + (entry ? " in " + measured(entry) : ""));
+      });
+      const next = job.members.findIndex(value => value === null || value === "pending");
+      if (!running && next >= 0 && next < total) notes.push(roleLabel(next) + " in attesa");
+      if (!running) notes.push("Ripresa dopo la verifica di identità e disponibilità del disco");
+    }
+    if (!historic && reasons.has(job.reason)) notes.push(reasons.get(job.reason));
+    if (phase === "scheduled" && scheduleDate(job.next_appointment)) notes.push(scheduleDate(job.next_appointment));
+    if (notes.length) parts.push(element("p", notes.join(" · "), "field-hint"));
+    info.replaceChildren(...parts);
+    const details = row.querySelector("details");
+    details.hidden = history.length === 0;
+    const revision = JSON.stringify(history);
+    if (revision !== details.dataset.revision) {
+      details.dataset.revision = revision;
+      details.querySelector("summary").textContent = "Storico " + labels.get(job.job).replace("Test", "test");
+      details.querySelector("div").replaceChildren(smartTable("Storico " + labels.get(job.job),
+        ["Disco", "Avvio", "Esito", "Durata raccomandata", "Durata rilevata"],
+        history.map(entry => [roleLabel(entry.role),scheduleDate(entry.started),
+          outcomes.get(entry.result) ?? "Da verificare", recommended(entry), measured(entry)])));
+    }
+  }
+
+  function controls() {
+    for (const [button,action] of actions) {
+      button.disabled = pending || !supported || !allowed();
+      button.hidden = !action || !administrator || !supported;
+    }
+  }
+
+  function showDatabase(value) {
+    const source = value?.source;
+    // Only a positive reply from SMART-ADMIN enables any mutation, including
+    // scheduler controls. SMART-CORE can be staged alone on a legacy broker.
+    supported = value?.ok === true && ["builtin","updated"].includes(source) &&
+      typeof value.available === "boolean" && typeof value.rollback === "boolean" && valid(value.revision);
+    database.hidden = !supported || !administrator;
+    if (!supported) {
+      version.textContent = "Informazioni non disponibili";
+      actions.delete(update);
+      actions.delete(restore);
+      update.hidden = restore.hidden = true;
+      controls();
+      return;
+    }
+    version.textContent = [source === "builtin" ? "Incorporato" : "Aggiornato",
+      valid(value.revision) ? "Versione " + value.revision : "Versione non disponibile",
+      scheduleDate(value.updated_at),
+      valid(value.recognized) && valid(value.total) && value.recognized <= value.total && value.total > 0
+        ? "Dischi riconosciuti " + value.recognized + "/" + value.total : "Riconoscimento dischi non disponibile",
+      value.available === false ? "Aggiornamento non disponibile" : "",
+    ].filter(Boolean).join(" · ");
+    actions.set(update, value.available === true ? "smart-update" : null);
+    actions.set(restore, value.rollback === true ? "smart-rollback" : null);
+    controls();
+  }
+
+  async function loadDatabase() {
+    if (!allowed() || queried || pending) return;
+    queried = true;
+    const token = generation;
+    try {
+      const result = await panelRequest(api + "smart-db");
+      if (token === generation && allowed()) showDatabase(result);
+    } catch {
+      if (token === generation && allowed()) showDatabase(null);
+    }
+  }
+
+  function confirmAction(button) {
+    const action = actions.get(button);
+    if (!allowed() || !supported || pending || !action || dialog.open || button.closest("[hidden]")) return;
+    choice = {button, action};
+    const pause = action.endsWith("-pause");
+    const db = button === update || button === restore;
+    dialog.querySelector("h3").textContent = db ? button.textContent + "?" :
+      labels.get(action.slice(0, action.lastIndexOf("-"))) + " · " + (pause ? "Sospendere gli avvii?" : "Riprendere gli avvii?");
+    dialog.querySelector("p").textContent = db
+      ? (button === update ? "Il NAS userà Internet per scaricare il database. " : "") +
+        "Il firmware dei dischi resta invariato. Non è necessario riavviare il NAS."
+      : pause ? "La pausa riguarda i prossimi avvii. Un test già avviato continua nel disco."
+        : "Il pianificatore controllerà disponibilità e identità dei dischi prima di avviare il prossimo test.";
+    submit.textContent = button.textContent;
+    button.focus({preventScroll:true});
+    dialog.showModal();
+  }
+
+  submit.addEventListener("click", async () => {
+    if (!dialog.open || !choice) return;
+    const {button, action} = choice;
+    dialog.close();
+    if (!allowed() || !supported || pending || actions.get(button) !== action || button.closest("[hidden]")) return;
+    pending = true;
+    controls();
+    const token = generation;
+    const db = button === update || button === restore;
+    const feedback = db ? status : message;
+    feedback.textContent = db ? "Operazione sul database in corso…" : "Salvataggio in corso…";
+    try {
+      const result = await panelRequest(api + action, {});
+      if (result?.ok !== true) throw new Error();
+      if (token !== generation || !allowed()) return;
+      if (db) showDatabase(result);
+      feedback.textContent = db ? "Operazione sul database completata." :
+        "Richiesta registrata. Lo stato sarà confermato dal pianificatore.";
+    } catch {
+      if (token === generation && allowed()) feedback.textContent =
+        "Operazione non confermata. Verifica lo stato prima di riprovare.";
+    } finally {
+      pending = false;
+      controls();
+      loadDatabase();
+    }
+  });
+
+  for (const button of [update, restore]) button.addEventListener("click", () => confirmAction(button));
+  database.querySelector(".smart-help").addEventListener("click", event => {
+    event.currentTarget.focus({preventScroll:true});
+    help.showModal();
+  });
+  function reset() {
+    generation++;
+    active = queried = false;
+    choice = null;
+    dialog.close();
+    help.close();
+    status.textContent = message.textContent = "";
+    tests.hidden = database.hidden = true;
+    showDatabase(null);
+  }
+  document.addEventListener("revival-view", ({detail}) => {
+    if (detail.view !== "storage" || detail.page !== "disks") reset();
+  });
+  document.addEventListener("revival-session-paused", reset);
+
+  return data => {
+    const sample = data.storage_maintenance;
+    const jobs = sample?.schema === 1 && sample.volume === "primary" && Array.isArray(sample.jobs)
+      ? sample.jobs.filter(job => labels.has(job?.job) && job.telemetry && typeof job.telemetry === "object") : [];
+    if (!jobs.length) {
+      if (active) reset();
+      return;
+    }
+    active = true;
+    tests.hidden = false;
+    for (const [key,label] of labels) {
+      const matches = jobs.filter(job => job.job === key);
+      let row = rows.get(key);
+      if (matches.length !== 1) {
+        if (row) {
+          row.hidden = true;
+          actions.delete(row.querySelector("button"));
+        }
+        continue;
+      }
+      if (!row) {
+        row = tests.querySelector("template").content.firstElementChild.cloneNode(true);
+        const button = row.querySelector("button");
+        button.addEventListener("click", () => confirmAction(button));
+        rows.set(key,row);
+        tests.insertBefore(row,message);
+      }
+      row.hidden = false;
+      const job = matches[0];
+      const button = row.querySelector("button");
+      const history = job.telemetry.history;
+      detail(row,sample,job,data,Array.isArray(history) ? history.filter(item => roleLabel(item?.role)) : []);
+      actions.set(button, typeof job.paused === "boolean" && (job.enabled || job.paused)
+        ? key + (job.paused ? "-resume" : "-pause") : null);
+      button.textContent = job.paused ? "Riprendi avvii" : "Pausa avvii";
+      button.setAttribute("aria-label",button.textContent + " · " + label);
+    }
+    if (choice && (choice.button.closest("[hidden]") || actions.get(choice.button) !== choice.action)) dialog.close();
+    database.hidden = !administrator || !supported;
+    controls();
+    loadDatabase();
+  };
 })();

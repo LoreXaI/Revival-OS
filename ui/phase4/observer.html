@@ -166,6 +166,19 @@
               </dl>
             </div>
             </template>
+            <section id="smart-tests" aria-label="Test SMART del volume primario" hidden>
+              <template id="smart-test-template">
+                <section class="smart-test">
+                  <div class="bbl-row">
+                    <div class="smart-test-title"><h3></h3><span></span></div>
+                    <button class="button" type="button" hidden></button>
+                  </div>
+                  <div class="smart-test-info"></div>
+                  <details hidden><summary>Storico</summary><div></div></details>
+                </section>
+              </template>
+              <p id="smart-test-message" role="status" class="field-hint"></p>
+            </section>
             <div id="smart-raid-recovery" class="smart-raid-context" hidden></div>
             <details id="storage-protection" class="smart-protection" hidden>
               <summary>Array, filesystem e protezioni</summary>
@@ -225,6 +238,36 @@
             </div>
             <p id="storage-standby-policy" class="field-hint" hidden></p>
             <div id="storage-smart"></div>
+            <section id="smart-db" aria-labelledby="smart-db-heading" hidden>
+              <div class="bbl-row">
+                <div>
+                  <div class="bbl-title">
+                    <h3 id="smart-db-heading">Database compatibilità SMART</h3>
+                    <button type="button" class="smart-help" aria-label="Informazioni sul database SMART" aria-controls="smart-db-help" aria-haspopup="dialog">i</button>
+                  </div>
+                  <p id="smart-db-version" class="field-hint"></p>
+                </div>
+                <div class="bbl-actions">
+                  <button type="button" class="button" id="smart-db-restore" hidden>Ripristina database precedente</button>
+                  <button type="button" class="button" id="smart-db-update" hidden>Aggiorna database</button>
+                </div>
+              </div>
+              <p id="smart-db-message" role="status" class="field-hint"></p>
+              <dialog id="smart-db-help" class="storage-help-dialog" aria-labelledby="smart-db-question">
+                <h3 id="smart-db-question">A cosa serve il database SMART?</h3>
+                <p>Aiuta Revival a riconoscere i modelli di disco e a interpretare i loro parametri SMART. Aggiornarlo può essere utile dopo aver installato nuovi dischi.</p>
+                <p>Per scaricare il database serve Internet. L’operazione lascia invariato il firmware dei dischi e non richiede il riavvio del NAS.</p>
+                <form method="dialog"><button class="button" autofocus>Chiudi</button></form>
+              </dialog>
+            </section>
+            <dialog id="smart-admin-confirm" class="storage-help-dialog" aria-labelledby="smart-admin-title">
+              <h3 id="smart-admin-title"></h3>
+              <p></p>
+              <form method="dialog">
+                <button class="button" autofocus>Annulla</button>
+                <button class="button primary" type="button"></button>
+              </form>
+            </dialog>
             <div id="storage-system-device" class="smart-system-device" hidden></div>
             <template id="smart-legend-template">
             <dialog id="smart-legend" class="storage-help-dialog" aria-labelledby="smart-legend-heading">

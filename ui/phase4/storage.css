@@ -524,3 +524,33 @@ dialog.identify { width:min(94vw,32rem); border-radius:1.35rem; }
 @keyframes identify-activity { to { opacity:.28; } }
 @media (prefers-reduced-motion: reduce) { .identify .identify-running { animation:none; } }
 .identify-panel:empty { display:none; }
+
+.smart-test, #smart-db {
+  padding: 12px 0; border-block-end: 1px solid var(--line); min-width: 0;
+}
+.smart-test:first-of-type { padding-top: 0; }
+#smart-tests { margin-bottom: 16px; }
+.smart-test-title, .smart-test-meter {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline;
+}
+.smart-test-title h3 { margin: 0; font-size: 1rem; }
+.smart-test-title span, .smart-test details { color: var(--muted); font-size: .88rem; }
+.smart-test details { margin-top: 6px; }
+.smart-test summary { cursor: pointer; width: fit-content; color: var(--accent); }
+.smart-test-info p, #smart-db p.field-hint, #smart-test-message { margin: 5px 0 0; }
+#smart-test-message:empty, #smart-db-message:empty { display: none; }
+.smart-test-meter { align-items: center; gap: 8px; margin: 9px 0; }
+.smart-test-meter progress { flex: 1; min-width: 64px; height: 9px; accent-color: var(--accent); }
+.smart-test-meter strong { font-variant-numeric: tabular-nums; }
+#smart-admin-confirm form { gap: 8px; flex-wrap: wrap; }
+.smart-test-info .smart-key-metrics {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, .8fr);
+  gap: 8px 32px; margin-block: 10px; }
+.smart-test-info .smart-key-metrics dd { font-size: .95rem; }
+.smart-test-info [data-stale] { color: var(--warning); }
+@media (max-width: 560px) {
+  .smart-test .bbl-row { gap: 8px; }
+}
+@media (max-width: 820px) {
+  .smart-test-info .smart-key-metrics { gap: 8px 14px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+}

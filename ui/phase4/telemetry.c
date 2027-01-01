@@ -460,6 +460,14 @@ static void snapshot(const char *field, const char *path, const char *file, size
             if (!strncmp(data, "{\"schema\":1,", 12) && data[n - 1] == '}')
                 value = data;
         }
+        /* A storage cooling request is not an actuator acknowledgement.
+         * Reuse the public RAM directory. Missing never implies fan speed. */
+        if (!strcmp(field, "storage_protection")) {
+            char command[6];
+            bool full = cache_read(dir, "cooling", command, sizeof(command)-1) &&
+                        !strcmp(command, "full\n");
+            printf(",\"storage_cooling_request\":%s", full ? "\"full\"" : "null");
+        }
         if (dir >= 0)
             close(dir);
     }
