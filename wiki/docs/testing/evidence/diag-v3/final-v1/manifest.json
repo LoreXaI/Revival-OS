@@ -1,16 +1,17 @@
 {
   "attachments": {
     "combined.json": "950a9ab45d36ae4b46ef33f42e0bf4f453f58f463d11aca0952e26949b05b37d",
+    "duration.json": "2893a931316a26f23d80327804488f9811f5162dba919f277cd55eee1e695111",
     "forecast.json": "5ef5b7f7e0b7f07d43e4a6764926cffeee7091b2d103ae3e9d45e63cab8a3477"
   },
   "conditions": "1.91 H3 Linux 6.12.119, offline",
   "limits": "Rientro su immagini, nessun accesso al banco. Dati di sviluppo congelati e misure successive separate.",
-  "reproduce": "tools/kirkwood-sim, python3 -B -m diagv3.final verify e diagv3.rebase.transitions con --combined e --manifest come nel dossier",
+  "reproduce": "tools/kirkwood-sim, python3 -B -m diagv3.final verify, diagv3.final.duration guest su console 8cf19531 e diagv3.rebase.transitions con --combined e --manifest come nel dossier",
   "sources": [
     {
-      "commit": "b38420d505bd6bd6a48097fc8c8742b54470d61f",
+      "commit": "e17d7ea8f6ccc379b06d5c1edad3e1c4cf9d975e",
       "path": "tools/kirkwood-sim/diagv3/final/README.md",
-      "sha256": "b5cb8e6d995abe4de6a6dfe0b8417dd3c589d69f6113248681254a104de6f5ac"
+      "sha256": "7e49b3450439c6acfba98fa69edb11be77b08ceb98020aae6a7384ccb5b431ab"
     },
     {
       "commit": "fef37b5a333975244a33265df78416a7d344ef4d",
@@ -21,6 +22,11 @@
       "commit": "6eb611c9be2f79befd4768d74636ad8c8dccf968",
       "path": "tools/kirkwood-sim/diagv3/final/__main__.py",
       "sha256": "9ba44307e23fcdf42c3eeed21c8ef3d464dd038d1b83707d855e9ae7c60561c4"
+    },
+    {
+      "commit": "e17d7ea8f6ccc379b06d5c1edad3e1c4cf9d975e",
+      "path": "tools/kirkwood-sim/diagv3/final/duration.py",
+      "sha256": "6b0fc29fccc039ef67824423f873b8a5584c8b31f5500cfdd6a208146d7a10a2"
     },
     {
       "commit": "fef37b5a333975244a33265df78416a7d344ef4d",
@@ -51,6 +57,11 @@
       "commit": "fef37b5a333975244a33265df78416a7d344ef4d",
       "path": "tools/kirkwood-sim/diagv3/final/sizing.py",
       "sha256": "6e114162659cec439f2fe0b524923d40082cc38a3b405cc0fbcd3182b73dad5b"
+    },
+    {
+      "commit": "e17d7ea8f6ccc379b06d5c1edad3e1c4cf9d975e",
+      "path": "tools/kirkwood-sim/diagv3/final/test_duration.py",
+      "sha256": "5bdd0ab7efe34d737ba49c203957dbbe03689654df086209caaef93200716cb0"
     },
     {
       "commit": "b38420d505bd6bd6a48097fc8c8742b54470d61f",

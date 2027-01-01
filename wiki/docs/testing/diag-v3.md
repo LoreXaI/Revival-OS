@@ -1,5 +1,52 @@
 # DIAG v3 · Quale immagine sottoporre ad A e B?
 
+## GROW512 continua dopo 117 MiB?
+
+**Nel singolo guest lungo osservato, no. Sul Feroceon la durata resta
+da misurare.** Il replay del 1 gennaio 2027 conta le concessioni al
+passaggio di soglie dei byte già restituiti da nfsd_read. Non misura il
+tempo o la consegna al client. [Geometria e marcatori](diag-v3-storage.md)
+e [intervalli del guest](evidence/diag-v3/final-v1/duration.json).
+
+| Progresso nominale NFSD | Concessioni cumulate | Incremento dalla riga precedente |
+|---|---:|---:|
+| 16 MiB | 0 | 0 |
+| 96 MiB | 160 | 160 |
+| 112 MiB | 192 | 32 |
+| 116 MiB | 200 | 8 |
+| 117 MiB | 202 | 2 |
+| 118 MiB | 202 | 0 |
+| 128 MiB | 202 | 0 |
+| 192 MiB | 202 | 0 |
+| Fine dose utile 264 MiB e drenaggio | 202 | 0 |
+
+Il 202º grant cade fra 116 e 117 MiB, con 122.290.176 B già restituiti
+dal server. Dopo l'inversione fra pagine 292176 e 292144 le visite
+continuano ma la crescita non riparte. Restano circa 147 MiB utili.
+La prima concessione a pagina relativa 4144 e i 101 MiB nominali
+(38,26% della dose) da soli non descrivono questa discontinuità.
+
+### Verifica richiesta ad A e B
+
+Solo diagnosi separata NFS singola in modo 3 sullo stesso avvio,
+senza altri lettori. Conservare la misura primaria e il suo custode
+a cinque bordi. Sul medesimo descrittore già aperto, acquisire istantanee
+di 32 B durante il trasferimento sfruttando il ciclo di attesa da 100 ms.
+Registrare orologio monotono NAS, incremento del primo contatore io di
+`/proc/net/rpc/nfsd` rispetto alla base, ultimo bordo prima del disarmo
+e stato finale. Controllare identità, assenza di conflitti e altre
+aperture, byte e numero READ contro i bordi della dose. Conservare
+i tempi effettivi dei campioni, compresi eventuali intervalli maggiori.
+I due contatori non sono letti atomicamente. Nessun allineamento fra
+orologi diversi. Evitare di fermare il lettore per acquisire i campioni.
+
+Riportare il primo e ultimo intervallo con incremento, i tratti con byte in
+avanzamento e grant fermi, ed eventuali riprese. Separare il drenaggio e
+l'attesa finale. A 100 MiB/s un intervallo da 100 ms copre circa 10 MiB.
+Non richiedere una coincidenza esatta con 117 MiB e non interpolare il
+punto di arresto. Senza campioni intermedi la durata è indeterminata.
+[Replay e limiti](https://github.com/LoreXaI/Revival-OS/tree/e17d7ea8f6ccc379b06d5c1edad3e1c4cf9d975e/tools/kirkwood-sim/diagv3/final).
+
 ## Un'unica immagine per la qualifica ridotta
 
 **Scelta offline del 1 gennaio 2027 per la 1.91 H3 BBL-02.** Proposto ad
