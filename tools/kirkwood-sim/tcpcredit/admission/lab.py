@@ -10,6 +10,7 @@ class Case(Load):
     service: str = 'stopped'
     action: str = 'now'
     overhead_us: int = 0
+    skip_jobs: int = 0          # eligibility starts at a later release
     stall_us: int = 0           # independent one-off RX exclusion during pause
     lead_us: int = 0            # positive = before release, idealized signal
 
@@ -51,11 +52,12 @@ class Work:
         if i==len(self.due) or t<self.due[i]:
             return
         c=self.c
+        action='now' if i<c.skip_jobs else c.action
         if self.eligible is None:
             self.eligible=t
-            if c.action in ('defer','always'):
+            if action in ('defer','always'):
                 self.decisions+=1
-                if c.action=='always' or any(f.queued() for f in backlog):
+                if action=='always' or any(f.queued() for f in backlog):
                     self.eligible+=400000
                 if c.overhead_us:
                     self.overhead+=1000*c.overhead_us
@@ -64,7 +66,7 @@ class Work:
             return
         if net and (c.service=='normal' or self.turn):
             return
-        if self.turn and c.action=='split':
+        if self.turn and action=='split':
             if self.turn==1:
                 self.turn=2
                 if query:
@@ -75,7 +77,7 @@ class Work:
                     return
         self.turn=0
         if not self.slice_left:
-            if c.action=='split':
+            if action=='split':
                 self.slice_left=min(300000,self.pending)
                 self.decisions+=1
                 if c.overhead_us:
