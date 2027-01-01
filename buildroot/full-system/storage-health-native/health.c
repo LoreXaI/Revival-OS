@@ -275,9 +275,13 @@ static bool no_extra(const char *pattern)
     globfree(&g);
     return ok;
 }
+#include "identity.h"
 static void fingerprint(struct disk *d)
 {
     if (*d->wwid && !SAME(disks[0].wwid,disks[1].wwid)) {
+#ifdef HEALTH_NETTLE
+        REQ(!stopped && health_identity(d->wwid,d->id) && !stopped);
+#else
         int p[2]; char out[256];
         REQ(pipe(p)==0);
         size_t n=strlen(d->wwid);
@@ -288,6 +292,7 @@ static void fingerprint(struct disk *d)
         REQ(run(LIST("sha256sum"),out,sizeof(out),false)==0 && strspn(out,"0123456789abcdef")==64);
         REQ(dup2(in,0)==0); close(in);
         out[64]=0; FORMAT(d->id,"%s",out);
+#endif
         FORMAT(d->key,"w%s",d->id);
     } else FORMAT(d->key,"v%s",d->seq);
 }
