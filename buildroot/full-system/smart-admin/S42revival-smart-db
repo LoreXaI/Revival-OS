@@ -1,0 +1,13 @@
+#!/bin/sh
+# After RTC and p2. Never contact an external service or a drive at boot.
+case "${1-}" in
+    start)
+        if [ -f /var/lib/revival-state/smart-drivedb/state ]; then
+            /bin/busybox timeout -k 2 45 /usr/libexec/revival/smart-admin restore ||
+                echo 'SMART database restore failed. Check the active database before retrying.' >&2
+        fi
+        ;;
+    stop) ;;
+    *) exit 2 ;;
+esac
+exit 0

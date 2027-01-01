@@ -103,6 +103,11 @@ int main(void)
         [MANAGEMENT_HEADER_SIZE] = '{', [MANAGEMENT_HEADER_SIZE + 1] = '}',
     };
     assert(exchange(identify, sizeof(identify), uid, gid) == ADMIN_DENIED);
+    for (unsigned char op = MANAGEMENT_SMART_DB; op <= MANAGEMENT_SMART_LONG_RESUME; ++op) {
+        unsigned char r[MANAGEMENT_HEADER_SIZE + 2] = {MANAGEMENT_VERSION, op};
+        memcpy(r + MANAGEMENT_HEADER_SIZE, "{}", 2);
+        assert(exchange(r, MANAGEMENT_HEADER_SIZE + (management_read(op) ? 0 : 2), uid, gid) == ADMIN_DENIED);
+    }
     identify_contract();
     upload_contract();
     const unsigned char native_network[MANAGEMENT_HEADER_SIZE] = {

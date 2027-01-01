@@ -370,6 +370,13 @@ static void handle_management(int client, unsigned char *request, size_t length,
         [MANAGEMENT_SFTP_DATA_SAVE] = "save",
         [MANAGEMENT_STORAGE_STATUS] = "status",
         [MANAGEMENT_STORAGE_INSPECT] = "inspect",
+        [MANAGEMENT_SMART_DB] = "smart-db",
+        [MANAGEMENT_SMART_UPDATE] = "smart-update",
+        [MANAGEMENT_SMART_ROLLBACK] = "smart-rollback",
+        [MANAGEMENT_SMART_SHORT_PAUSE] = "smart-short-pause",
+        [MANAGEMENT_SMART_LONG_PAUSE] = "smart-long-pause",
+        [MANAGEMENT_SMART_SHORT_RESUME] = "smart-short-resume",
+        [MANAGEMENT_SMART_LONG_RESUME] = "smart-long-resume",
         [MANAGEMENT_STORAGE_IDENTIFY] = "identify",
         [MANAGEMENT_STORAGE_PLAN] = "plan",
         [MANAGEMENT_STORAGE_COMMIT] = "commit",
@@ -503,7 +510,7 @@ static void handle_management(int client, unsigned char *request, size_t length,
     bool update = management_update(operation);
     bool amule = management_amule(operation);
     bool media = management_media(operation);
-    if ((amule || media) && !management_read(operation) &&
+    if ((amule || media || management_smart(operation)) && !management_read(operation) &&
         (body_length != 2 || memcmp(body, "{}", 2))) {
         config_error(client, CONFIG_INVALID);
         return;
@@ -528,6 +535,8 @@ static void handle_management(int client, unsigned char *request, size_t length,
     else if ((operation >= MANAGEMENT_STORAGE_STATUS && operation <= MANAGEMENT_STORAGE_COMMIT) ||
              operation == MANAGEMENT_STORAGE_IDENTIFY)
         path = "/usr/libexec/revival/storage-layout";
+    else if (management_smart(operation))
+        path = "/usr/libexec/revival/smart-admin";
     else if (management_accounts(operation))
         path = "/usr/sbin/revival-accounts";
     else if (management_sftp_data(operation))
@@ -564,7 +573,7 @@ static void handle_management(int client, unsigned char *request, size_t length,
                           torrent ? "12" : catalog ? "5" : "120", (char *)path,
                           (char *)operations[operation], argument, native_network ? port_text : *offset ? offset : NULL, NULL};
     run_json_tool(client, "/bin/busybox", args, body, body_length,
-                  apps || update || amule || media ? TOOL_APPS : torrent ? TOOL_TORRENTS : TOOL_MANAGEMENT,
+                  apps || update || amule || media || management_smart(operation) ? TOOL_APPS : torrent ? TOOL_TORRENTS : TOOL_MANAGEMENT,
                   management_reply_limit(operation), file);
     explicit_bzero(request, length);
 }
@@ -685,7 +694,8 @@ static void handle(int client, uid_t uid, gid_t gid, uid_t native_uid)
                                management_apps(request[1]) || management_update(request[1]) ||
                                management_sftp_data(request[1]) ||
                                request[1] == MANAGEMENT_STORAGE_ALERT_ACK ||
-                               request[1] == MANAGEMENT_STORAGE_IDENTIFY) && !authenticated_native) {
+                               request[1] == MANAGEMENT_STORAGE_IDENTIFY ||
+                               management_smart(request[1])) && !authenticated_native) {
                 reply = ADMIN_DENIED;
                 goto respond;
             }

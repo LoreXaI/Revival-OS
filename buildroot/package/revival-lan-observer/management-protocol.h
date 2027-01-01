@@ -116,8 +116,20 @@ enum management_operation {
     MANAGEMENT_STORAGE_CLEAR_HISTORY,
     MANAGEMENT_ACCESS_SETUP,
     MANAGEMENT_STORAGE_IDENTIFY,
+    MANAGEMENT_SMART_DB,
+    MANAGEMENT_SMART_UPDATE,
+    MANAGEMENT_SMART_ROLLBACK,
+    MANAGEMENT_SMART_SHORT_PAUSE,
+    MANAGEMENT_SMART_LONG_PAUSE,
+    MANAGEMENT_SMART_SHORT_RESUME,
+    MANAGEMENT_SMART_LONG_RESUME,
     MANAGEMENT_OPERATION_COUNT
 };
+
+static inline bool management_smart(unsigned char operation)
+{
+    return operation >= MANAGEMENT_SMART_DB && operation <= MANAGEMENT_SMART_LONG_RESUME;
+}
 
 static inline bool management_apps(unsigned char operation)
 {
@@ -228,7 +240,7 @@ static inline bool management_native_network(unsigned char operation)
 static inline bool management_read(unsigned char operation)
 {
     return operation == MANAGEMENT_NETWORK_STATUS || operation == MANAGEMENT_ACCESS_GET ||
-           operation == MANAGEMENT_SHARE_PERMISSIONS_GET ||
+           operation == MANAGEMENT_SHARE_PERMISSIONS_GET || operation == MANAGEMENT_SMART_DB ||
            operation == MANAGEMENT_LOGS || operation == MANAGEMENT_POWER_STATUS ||
            operation == MANAGEMENT_REMOTE_STATUS || operation == MANAGEMENT_STORAGE_STATUS ||
            operation == MANAGEMENT_ACCOUNTS_GET || operation == MANAGEMENT_TORRENT_LIST ||

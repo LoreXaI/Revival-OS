@@ -53,6 +53,16 @@ int main(void)
     assert(!management_action("/api/storage-layout", "action=identify", false));
     assert(!management_action("/api/storage-layout", "action=identify&wake=true", true));
     assert(!management_action("/api/storage-layout", "action=identify&action=commit", true));
+    assert(management_action("/api/storage-layout", "action=smart-db", false) == MANAGEMENT_SMART_DB);
+    assert(management_action("/api/storage-layout", "action=smart-update", true) == MANAGEMENT_SMART_UPDATE);
+    assert(management_action("/api/storage-layout", "action=smart-rollback", true) == MANAGEMENT_SMART_ROLLBACK);
+    assert(management_action("/api/storage-layout", "action=smart-short-pause", true) == MANAGEMENT_SMART_SHORT_PAUSE);
+    assert(management_action("/api/storage-layout", "action=smart-long-pause", true) == MANAGEMENT_SMART_LONG_PAUSE);
+    assert(management_action("/api/storage-layout", "action=smart-short-resume", true) == MANAGEMENT_SMART_SHORT_RESUME);
+    assert(management_action("/api/storage-layout", "action=smart-long-resume", true) == MANAGEMENT_SMART_LONG_RESUME);
+    assert(!management_action("/api/storage-layout", "action=smart-update", false));
+    assert(!management_action("/api/storage-layout", "action=smart-db", true));
+    assert(!management_action("/api/storage-layout", "action=smart-update&url=x", true));
     assert(!management_queued(MANAGEMENT_STORAGE_IDENTIFY));
     assert(!management_upload_limit(MANAGEMENT_STORAGE_IDENTIFY));
     assert(management_body_limit(MANAGEMENT_STORAGE_IDENTIFY) == CONFIG_MAX_BODY);

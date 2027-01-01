@@ -39,6 +39,13 @@ static unsigned char management_action(const char *path, const char *query, bool
         {"/api/remote", "action=telnet-password", MANAGEMENT_REMOTE_TELNET_PASSWORD},
         {"/api/sftp-data", "", MANAGEMENT_SFTP_DATA_GET},
         {"/api/sftp-data", "action=save", MANAGEMENT_SFTP_DATA_SAVE},
+        {"/api/storage-layout", "action=smart-db", MANAGEMENT_SMART_DB},
+        {"/api/storage-layout", "action=smart-update", MANAGEMENT_SMART_UPDATE},
+        {"/api/storage-layout", "action=smart-rollback", MANAGEMENT_SMART_ROLLBACK},
+        {"/api/storage-layout", "action=smart-short-pause", MANAGEMENT_SMART_SHORT_PAUSE},
+        {"/api/storage-layout", "action=smart-long-pause", MANAGEMENT_SMART_LONG_PAUSE},
+        {"/api/storage-layout", "action=smart-short-resume", MANAGEMENT_SMART_SHORT_RESUME},
+        {"/api/storage-layout", "action=smart-long-resume", MANAGEMENT_SMART_LONG_RESUME},
         {"/api/storage-layout", "", MANAGEMENT_STORAGE_STATUS},
         {"/api/storage-layout", "action=inspect", MANAGEMENT_STORAGE_INSPECT},
         {"/api/storage-layout", "action=identify", MANAGEMENT_STORAGE_IDENTIFY},
@@ -191,7 +198,7 @@ int main(void)
          management_update(request[1]) || management_amule(request[1]) ||
          management_media(request[1]) || management_sftp_data(request[1]) ||
          request[1] == MANAGEMENT_STORAGE_ALERT_ACK ||
-         request[1] == MANAGEMENT_STORAGE_IDENTIFY) && !native_web())
+         request[1] == MANAGEMENT_STORAGE_IDENTIFY || management_smart(request[1])) && !native_web())
         return error_reply("403 Forbidden", "{\"error\":\"native_listener_required\"}");
     if (post && !admin_content_origin(upload ? "application/octet-stream" : "application/json"))
         return error_reply("403 Forbidden", "{\"error\":\"origin\",\"message\":\"Origine della richiesta non ammessa.\"}");
