@@ -1,0 +1,41 @@
+# RAID1-READ-03B · Quale evento dimostra la continuità del lettore?
+
+Sulla traccia NFS a 117 MiB, **un intervallo futuro basta a riordinare i ritorni di due worker**. Applicare lo stesso criterio alle visite del selettore perderebbe la sequenza. Queste visite non descrivono ogni pagina consumata. Per la prima composizione H3 conviene mantenere separati credito per apertura, validità del marcatore e coda anticipata. Riservare il riordino per intervalli a un eventuale percorso che conosca le porzioni effettivamente restituite.
+
+## Riproduzione
+
+Dalla radice di `experimental/raid1-read-03`, con Python 3.11 o successivo e senza rete, eseguire `python3 -B tools/raid1-read-03b/precedents.py`. Il programma controlla l’impronta dell’[estratto anonimizzato](../../wiki/docs/testing/evidence/raid1-read-03/v1/bridge3.csv.gz), richiama il [riduttore precedente](../raid1-read-03/rca117.py) e verifica anche i controesempi prima di emettere il JSON. Revisione di partenza `9ebaf4a66dc27cc995234d1dca9040ff2ba38622`. SHA-256 dell’estratto compresso `24eae96240a43e3eaea8d645139833e35f04dfad2b278256fd6e8c5a41765795`, dell’uscita `3613e86542ea97c017f616d00182c3859d54ad45a7b9661b69236b6313ce1307`.
+
+La [RCA](../../wiki/docs/testing/raid1-read-03.md) registra 202 concessioni GROW512 a 117 MiB, ancora 202 a 264 MiB. Il guest ARM926 riceve 2.117 READ per 67.620 pagine da 4 KiB, 36 pagine oltre i 264 MiB utili. I codici 1 e 2 danno gli intervalli delle richieste all’ingresso e all’uscita di nfsd_read. Il 3 identifica 1.586 visite al selettore. Il ritorno NFSD non attesta l’istante di consegna al client.
+
+## Ablazioni
+
+Le prove isolano singole idee su ingressi congelati. I programmi upstream non sono rieseguiti. La soglia comune di confronto è 4.160 pagine. Un evento è eleggibile quando avanza il fronte, raggiunge o mantiene la soglia e non lascia intervalli in sospeso. I numeri misurano il riconoscimento, non contano invii di I/O. Cambiare l’anticipo modificherebbe anche la traccia.
+
+| Variante | Ingressi eleggibili | Ritorni eleggibili | Visite trattate come richieste, controllo negativo |
+|---|---:|---:|---:|
+| Contiguità stretta, pagine esatte | 1.988 | 351 | 0 |
+| Un intervallo futuro | 1.988 | 1.960 | 0 |
+| Salto vicino accreditato immediatamente | 1.988 | 1.960 | 246 |
+| Blocchi da 16 KiB arrotondati per eccesso | 1.988 | 351 | 0 |
+| Stessi blocchi con riduzione a 1 o 0 al salto | 1.988 | 347 | 0 |
+| 32 pagine convenzionali per richiesta | 1.988 | 351 | 0 |
+
+- **[OpenZFS 2.4.0, dmu_zfetch_future](https://github.com/openzfs/zfs/blob/743334913e5a5f60baf287bcc6d8a23515b02ac5/module/zfs/dmu_zfetch.c#L392-L453)** fonde intervalli futuri. [La selezione del flusso](https://github.com/openzfs/zfs/blob/743334913e5a5f60baf287bcc6d8a23515b02ac5/module/zfs/dmu_zfetch.c#L516-L569) gestisce anche sovrapposizioni e accessi precedenti. Il modello locale ammette un solo intervallo futuro entro 32 pagine di salto e 64 di orizzonte, senza oltrepassare lacune. In ordine di ritorno vengono attesi 28 eventi. Tutte le inversioni si chiudono con copertura contigua, evitando 84 reset del criterio stretto. Sulle READ di 32 pagine il fronte 292128 resta fermo dopo la READ a 292160, avanza a 292192 dopo quella tardiva a 292128 e poi a 292224.
+- **[JuiceFS, guessSession e checkReadahead](https://github.com/juicedata/juicefs/blob/8118e01a701842707ecd4b8830aa620ea1c763ba/pkg/vfs/reader.go#L383-L451)** scelgono una sessione vicina e modulano l’anticipo secondo progresso e memoria disponibile. Tre controlli separati. Accreditare il salto in avanti fino a 32 pagine e ignorare il ritorno fino a 64 produce 95 false occasioni su 160 letture da 32 ogni 64 pagine, contro zero con l’intervallo sospeso. Passare da una a due sessioni esatte produce 351 e 360 ritorni eleggibili, oppure 0 e 62 su due flussi sintetici interlacciati di 160 richieste ciascuno. Infine il raddoppio con margine superiore a quattro finestre e dimezzamento sotto mezza finestra, fra 32 e 128 pagine, restituisce 64, 128, 128, 64, 32, 32, 64, 128 su margini sintetici 1024, 1024, 256, 63, 31, 0, 256, 1024. La memoria disponibile nel guest storico non è ricostruibile da questi eventi.
+- **[FreeBSD, sequential_heuristic](https://github.com/freebsd/freebsd-src/blob/e504d69580e2a2bbd54cf51f42964f611018a326/sys/kern/vfs_vnops.c#L659-L703)** mantiene per apertura e direzione un contatore saturato in unità di 16 KiB con rapida contrazione. Su letture di una pagina, il primo evento eleggibile arriva alla richiesta 4.160 con le pagine esatte, 1.040 con arrotondamento per blocchi e 130 con il conteggio a richieste normalizzato sulle 32 pagine. La dimensione delle READ conta anche a volume totale uguale.
+- **[Ceph, Readahead](https://github.com/ceph/ceph/blob/764a27d2e60b1fa4bf4da618e5123eaac2ec3b5e/src/common/Readahead.cc#L59-L140)** distingue posizione osservata, limite di emissione e soglia di rinnovo a metà finestra. Isolando la sola soglia sugli ingressi contigui, con lotti fissi da 128 pagine e spazio sufficiente prima di EOF, il picco logico è di 128, 160, 192 e 256 pagine per 0, 32, 64 e 128 residue. La metà finestra costa fino a 128 KiB in più rispetto a 32 residue. Lotti pianificati e coda logica non provano letture effettive dal disco.
+
+### Controesempio 292144, 292176, 292144, 292192
+
+Il primo 292144 indica il marcatore atteso. Le tre visite successive hanno ampiezza osservata di 16 pagine. Se interpretate come domanda integrale lasciano scoperto [292160, 292176). Un fronte inizializzato a 292144 rimane a 292144, passa a 292160 e si ferma. Se si trattano invece tutte e quattro le posizioni come richieste sintetiche da 16 pagine, il duplicato a 292144 non aggiunge credito e la copertura contigua rimane di 16 pagine. Il replay verifica anche sovrapposizione parziale, ripetizioni e salto lontano. Non accreditare un vuoto fra visite come lettura compiuta.
+
+## Linux H3 6.12.119
+
+Confronto byte per byte favorevole sui cinque file indicati sotto, contro la revisione `e2e4b92c2b2a3ae78423cb343951cb5d2241b405`. Per readahead è stato confrontato l’originale H3 antecedente alla strumentazione.
+
+- [mm/fadvise.c](https://github.com/gregkh/linux/blob/e2e4b92c2b2a3ae78423cb343951cb5d2241b405/mm/fadvise.c#L78-L112) imposta FMODE_NOREUSE e lo rimuove con NORMAL. [include/linux/mm_inline.h](https://github.com/gregkh/linux/blob/e2e4b92c2b2a3ae78423cb343951cb5d2241b405/include/linux/mm_inline.h#L595-L605) tiene conto del flag per la recenza VMA. In mm/filemap.c sia [buffered](https://github.com/gregkh/linux/blob/e2e4b92c2b2a3ae78423cb343951cb5d2241b405/mm/filemap.c#L2682-L2728) sia [splice](https://github.com/gregkh/linux/blob/e2e4b92c2b2a3ae78423cb343951cb5d2241b405/mm/filemap.c#L2958-L2982) marcano folio acceduti senza questo veto. Il flag da solo non garantisce di evitare la promozione in cache. Escludere la crescita con NOREUSE è una scelta prudenziale di Revival. Il percorso buffered salva prev_pos a fine lettura, splice dopo ciascun folio.
+- [include/linux/fs.h](https://github.com/gregkh/linux/blob/e2e4b92c2b2a3ae78423cb343951cb5d2241b405/include/linux/fs.h#L1033-L1040) lascia su ARM EABI quattro byte fra mmap_miss e prev_pos. Il disassemblato H3 di file_ra_state_init colloca ra_pages a +12 e prev_pos a +24. Usare un campo esplicito a +20 con dimensione totale 32 verificata in compilazione. Lo stato è per descrizione di file aperta e può essere condiviso dai worker NFSD. Una nuova apertura ricomincia senza credito.
+- [mm/readahead.c](https://github.com/gregkh/linux/blob/e2e4b92c2b2a3ae78423cb343951cb5d2241b405/mm/readahead.c#L615-L674) può trattenere la vecchia dimensione sul marcatore atteso anche se il tetto diminuisce. Contrarre solo la finestra identificata come propria, preservando il vecchio limite di fine prima di ridurre il passo. Conservare ra_pages individuale, inclusa la [riduzione dopo EIO](https://github.com/gregkh/linux/blob/e2e4b92c2b2a3ae78423cb343951cb5d2241b405/mm/filemap.c#L2320-L2323). Le visite attese sono un indizio di consumo. L’assenza di un marcatore può dipendere anche da una pagina già residente.
+
+Il replay non misura durata, CPU, throughput, pressione reale o latenza sul Feroceon. La decisione fra trigger e geometrie richiede le prove indipendenti della composizione.
