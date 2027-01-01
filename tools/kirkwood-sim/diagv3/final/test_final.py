@@ -127,3 +127,86 @@ class Final(unittest.TestCase):
             d['doses'][1][key] = 'f'*64 if key=='boot' else d['doses'][0][key]
             with self.assertRaises(ValueError):
                 reduce_lot(d)
+
+
+def combined():
+    from .unified import PHASES
+    lot = example()
+    lot.update(firmware='rxra', p1='4'*64, notes='5'*64)
+    for i,dose in enumerate(lot['doses']):
+        del dose['tx']
+        dose['keeper_log'] = ''.join(
+            f"{phase} {100*i+j+1} {' '.join(map(str,words))}\n"
+            for j,(phase,words) in enumerate(zip(PHASES,dose.pop('ra'))))
+    lot['admission'] = dict(boot=lot['doses'][0]['boot'], receipt='6'*64)
+    lot['admission']['rx2r'] = dict(before=[0x52583252,0,0,0,0,0,0],
+                           after=[0x52583252,0,0,0,0,0,0],busy_errno=16,off_errno=16)
+    return lot
+
+
+class Unified(unittest.TestCase):
+    def test_pins(self):
+        from .unified import PINS
+        accepted = combined()
+        accepted['p1'], accepted['notes'] = PINS
+        self.assertTrue(reduce_lot(accepted)['exclusion_observed'])
+        for key in ('firmware','p1','notes'):
+            data = deepcopy(accepted)
+            if key=='firmware':
+                data.pop(key)
+            else:
+                data[key] = 'a'*64
+            with self.assertRaises(ValueError):
+                reduce_lot(data)
+        data = combined()
+        data.update(notes=NOTES,p1=P1)
+        with self.assertRaises(ValueError):
+            reduce_lot(data)
+
+    def test_overlap(self):
+        from unittest.mock import patch
+        with patch('diagv3.final.unified.PINS',('4'*64,'5'*64)):
+            data = combined()
+            r = reduce_lot(data)
+            self.assertTrue(r['exclusion_observed'])
+            self.assertFalse(r['physical_authorization'])
+            self.assertEqual(r['finding'],'no_repeated_throughput_signal')
+            self.assertEqual(r['rows'][3]['ra']['first_relative_page'],4128)
+            d = data['doses'][3]
+            data['admission']['rx2r'].pop('off_errno')
+            self.assertEqual(reduce_lot(data)['finding'],'missing_exclusion_evidence')
+            for key, value in (('off_errno',0),('busy_errno',-1),('before',[0]*7),
+                               ('after',[0x52583252,23,0,0,0,0,0])):
+                bad = deepcopy(data)
+                bad['admission']['rx2r'][key] = value
+                with self.assertRaises(ValueError):
+                    reduce_lot(bad)
+            d['tx'] = [[0,0,0],[0,0,1],[0,0,0]]
+            with self.assertRaises(ValueError):
+                reduce_lot(data)
+
+    def test_admission(self):
+        from unittest.mock import patch
+        with patch('diagv3.final.unified.PINS',('4'*64,'5'*64)):
+            for field,value in [('boot','f'*64),('receipt','absent')]:
+                bad = combined()
+                bad['admission'][field] = value
+                with self.assertRaises(ValueError):
+                    reduce_lot(bad)
+            data = combined()
+            del data['admission']
+            self.assertFalse(reduce_lot(data)['exclusion_observed'])
+            data['doses'][1]['keeper_log'] = data['doses'][0]['keeper_log']
+            with self.assertRaises(ValueError):
+                reduce_lot(data)
+
+    def test_keeper(self):
+        from .unified import keeper
+        d = combined()['doses'][3]
+        text = d['keeper_log']
+        self.assertEqual(keeper(text)['phases_ns']['active'],302)
+        for bad in (text[:-1], text.replace('off','prior'), text+'\n',
+                    text.replace('302','300'),text.replace('302','0302'),
+                    text.replace('302','18446744073709551616'),text.replace('131','4294967296')):
+            with self.assertRaises(ValueError):
+                keeper(bad)

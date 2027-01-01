@@ -142,3 +142,34 @@ inconcludenti con i verbali originali.
 Le regressioni riusano le righe storiche solo per verificare il formato.
 I controlli RA aggiunti dai test sono sintetici. Nessuna misura DIAG v3
 è incorporata nelle previsioni.
+
+## Caso separato GROW512 + RX2R
+
+Su questa immagine mancano i controlli TX e HR. Usare `firmware` uguale
+a `rxra` a livello lotto e la coppia esplicita di impronte p1 e notes
+in [unified.py](unified.py). In assenza della coppia revisionata il
+riduttore rifiuta il lotto. Conservarla distinta da TX-RA e dalle p1 H3.
+I cinque bordi arrivano dal campo `keeper_log` di ogni dose, testo ASCII
+integrale del verbale ra3 del custode B. Ogni riga termina con LF e ha
+fase, CLOCK_MONOTONIC in ns e otto parole decimali separate da uno spazio.
+Fasi before, active, end, off, reopen. Modi ammessi 0 e 3. Omettere
+`tx` e la lista `ra` ridondante. Se presente, quest'ultima deve coincidere
+con il verbale.
+
+Il lotto include una sola `admission` separata con lo stesso digest
+`boot`, un digest `receipt` proprio e l'oggetto `rx2r`. Quest'ultimo
+conserva le due letture di sette u32
+`before` e `after` a controllo libero e disarmato, prima di aprire RA e
+dopo averlo richiuso, rispettivamente. Il primo u32 è 0x52583252, i
+sei successivi devono valere zero alla nuova apertura. Conservare anche
+gli errno positivi `busy_errno` e `off_errno` per l'apertura concorrente
+O_RDWR del proc RX2R che deve fallire con EBUSY (16) durante la custodia RA
+e ancora in off, prima della chiusura. Anche per REF verificare l'esclusione
+da apertura a chiusura. Nessuna scrittura sul controllo RX durante questi
+riscontri. Le prove sono esterne alla finestra prestazionale.
+Nel caso di evidenza incompleta il replay conserva i dati e segnala
+`missing_exclusion_evidence` sul lotto. Una contraddizione respinge la dose.
+Il disarmo attende le richieste di anticipo in fase di invio. Il custode
+resta responsabile del drenaggio di I/O, lettori e filecache NFSD e del
+ripristino del BDI. Le concessioni storiche NFS non fissano una soglia di
+accettazione per il firmware combinato.

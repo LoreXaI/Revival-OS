@@ -9,6 +9,7 @@ import struct
 import tempfile
 
 from diagv3.timing import check
+from . import unified
 from txreclaim01.observed.reduce import git
 
 MIB = 1 << 20
@@ -133,13 +134,18 @@ def measure(profile, row, cap):
     return metrics, floors, facts
 
 
-def dose(profile, item):
+def dose(profile, item, combined=False):
     check(item['arm'] in CONTROL,'arm')
     grow = item['arm'].startswith('GROW')
     cap = 512 if item['arm'].startswith('MD') else 128
     check(item['md_after_kib']==128 and item['disarmed'] is True and item['drained'] is True
           and item['integrity'] is True and item['exclusive'] is True, 'custody')
-    check(all(type(x) is int for row in item['tx'] for x in row) and item['tx']==[[0,0,0],[0,0,1],[0,0,0]],'TX exclusion')
+    if combined:
+        log = unified.dose_log(item)
+        item = dict(item,ra=log['ra'])
+    else:
+        check('rx2r' not in item and 'keeper_log' not in item, 'mixed firmware')
+        check(all(type(x) is int for row in item['tx'] for x in row) and item['tx']==[[0,0,0],[0,0,1],[0,0,0]],'TX exclusion')
     check(pin(item['receipt']) and pin(item['boot']) and pin(item['inode']) and
           item['inode']==item['inode_after']==item['target'], 'identity')
     check(item['offset_B']==OFFSET and item['size_B']==5120*MIB,'file')
@@ -147,6 +153,10 @@ def dose(profile, item):
         check(pin(item['second_inode']) and item['second_inode']!=item['inode'],'second inode')
     ra = status(item,grow,useful=GEOMETRY[profile])
     values,floors,facts = measure(profile,item['row'],cap)
+    if combined:
+        facts['unified'] = log
+        if grow and (not ra['hits'] or (ra['grant'] and ra['first_relative_page']<4096)):
+            ra['state'] = 'attribution_uncertain'
     # DSACK and TLP are optional, never infer them from aggregate retrans.
     for side in ('client','nas'):
         if side in item.get('tcp',{}):
@@ -167,7 +177,13 @@ def contrast(aa, ref, trial):
 
 
 def reduce_lot(data):
-    check(data['p1']==P1 and data['notes']==NOTES, 'boot pins')
+    combined = data.get('firmware') == 'rxra'
+    if combined:
+        check(unified.PINS is not None and (data['p1'],data['notes'])==unified.PINS,
+              'unified pins')
+    else:
+        check('firmware' not in data and 'admission' not in data and data['p1']==P1 and
+              data['notes']==NOTES, 'boot pins')
     profile = data['profile']
     check(profile in GEOMETRY, 'profile')
     items = data['doses']
@@ -175,8 +191,19 @@ def reduce_lot(data):
     check(len({d['receipt'] for d in items})==len(items), 'duplicate receipt')
     for key in ['boot','inode']+(['second_inode'] if profile=='tandem' else []):
         check(len({d[key] for d in items})==1, 'mixed '+key)
-    rows = [dose(profile,d) for d in items]
+    rows = [dose(profile,d,combined) for d in items]
     result = dict(profile=profile, rows=rows, physical_authorization=False, fit_allowed=False)
+    if combined:
+        admission = data.get('admission')
+        if admission is not None:
+            check(admission['boot']==items[0]['boot'] and pin(admission['receipt']) and
+                  all(admission['receipt']!=d['receipt'] for d in items), 'admission')
+        logs = [row['facts']['unified'] for row in rows]
+        check(all(a['phases_ns']['reopen'] < b['phases_ns']['before']
+                  for a,b in zip(logs,logs[1:])), 'overlapping keepers')
+        result.update(firmware='rxra', p1=data['p1'], notes=data['notes'], admission=admission,
+                      exclusion_observed=admission is not None and
+                      unified.exclusion(admission.get('rx2r',{})))
     if len(rows)==1:
         return result
     groups = {r['arm']:r for r in rows}
@@ -184,7 +211,9 @@ def reduce_lot(data):
              for key in ('GROW','MD') if key+'1' in groups}
     states = [groups['GROW'+i]['ra']['state'] for i in ('1','2')]
     primary = 'extra_sectors' if profile.startswith('stop') else 'MiB_s'
-    if 'attribution_uncertain' in states:
+    if combined and not result['exclusion_observed']:
+        finding = 'missing_exclusion_evidence'
+    elif 'attribution_uncertain' in states:
         finding = 'attribution_uncertain'
     elif profile=='stop16x64':
         finding = 'unexpected_growth' if 'granted' in states else 'negative_control'
