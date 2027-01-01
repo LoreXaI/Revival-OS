@@ -437,17 +437,27 @@ thermal_baseline() {
 # Optional job observation, written under the RAID lock after acknowledgement.
 # 375 bounds job liveness only. Temperature freshness always uses the disk stamp.
 long_observation() {
-    local dir=$run/revival-storage-maintenance b j slot mdseq a c r epoch start gen mount id at code t extra key tail
+    local dir=$run/revival-storage-maintenance b j slot mdseq a c r epoch start gen mount id at code t origin captured extra key tail
     [ "$raid_state:$pm" = healthy:active ] && [ -n "$identity" ] &&
         storage_smart_private "$dir/smart-thermal" 512 || return 1
     {
-        read -r b j slot mdseq a c r epoch start gen mount id at code t extra &&
+        read -r b j slot mdseq a c r epoch start gen mount id at code t origin captured extra &&
         ! IFS= read -r tail && [ -z "$tail" ]
     } <"$dir/smart-thermal" || return 1
     [ "$j:$r:$id:$mount" = "smart-long:$role:$identity:$array_mount_id" ] && [ -z "$extra" ] || return 1
     case "$at" in ''|0*|*[!0-9]*) return 1 ;; esac
     [ "${#at}" -le 10 ] && [ "$at" -le "$uptime" ] && [ "$((uptime-at))" -le 375 ] || return 1
     case "$code:$t" in -:-|24[0-9]:-|24[0-9]:[1-9]|24[0-9]:[1-9][0-9]) ;; *) return 1 ;; esac
+    case "$origin" in
+        "") [ -z "$captured" ] || return 1 ;;
+        health)
+            # Never turn an interrupted full publication into an independent
+            # temperature. The existing diagnostic owns this measurement.
+            [ "$at" = "$stamp" ] && [ "$t" = "$temperature" ] &&
+                [ "$captured" = "$kernel_timeouts:$wakes" ] || return 1
+            t=- ;;
+        *) return 1 ;;
+    esac
     case "$gen" in *[!0-9a-f]*) return 1 ;; esac
     [ "${#b}" = 36 ] && [ "${#gen}" = 64 ] &&
         [ "$b" = "$(read_attribute "$proc/sys/kernel/random/boot_id")" ] &&
@@ -464,20 +474,31 @@ long_observation() {
     job_at=$at job_temp=$t
 }
 
-# Information only. Never complete, advance or stop a maintenance job here.
+# Only an actual, successful reading can renew the observation. This
+# evidence can establish "running" but never a terminal result.
 observe_progress() {
-    local code tmp
-    code=$(printf '%s\n' "$output" | awk '
+    local code tmp dir=$run/revival-storage-maintenance
+    [ "$result:$firmware:$health:$diagnostic_complete:$smart_failure" = healthy:passed:good:yes:no ] &&
+        [ "$temperature" != null ] && [ "$temperature" -gt 0 ] && [ "$temperature" -lt 35 ] &&
+        [ "$timeouts_increased" = no ] || return 1
+    code=$(printf '%s\n' "$output" | awk -v t="$temperature" '
+        /^SMART overall-health/ { health++; if ($0~/result: PASSED$/) ok++ }
+        $1==194 {
+            attr++
+            if ($2=="Temperature_Celsius" && $3~/^0x[0-9a-fA-F]+$/ && $9=="-" &&
+                $10~/^[1-9][0-9]?$/ && $10+0==t &&
+                (NF==10 || (NF==12 && $11=="(Min/Max" && $12~/^[0-9]+\/[0-9]+\)$/))) valid++
+        }
         /^Self-test execution status:/ {
             n++
-            if (/Self-test routine in progress/ && $0~/^Self-test execution status:[[:space:]]*\([[:space:]]*24[0-9]\)/) {
+            if ($0~/^Self-test execution status:[[:space:]]*\([[:space:]]*24[0-9]\)[[:space:]]+Self-test routine in progress/) {
                 sub(/^[^(]*\([[:space:]]*/, ""); sub(/\).*/, ""); code=$0
             }
         }
-        END {if(n==1 && code!="") print code; else exit 1}') || return 1
-    tmp=$(mktemp "$runtime/.progress.XXXXXX") || return 1
-    if printf '%s %s %s\n' "$job_key" "$uptime" "$code" >"$tmp" &&
-        mv -fT -- "$tmp" "$runtime/smart-progress"; then return 0; fi
+        END {if(n==1 && code!="" && health==1 && ok==1 && attr==1 && valid==1) print code; else exit 1}') || return 1
+    tmp=$(mktemp "$dir/.thermal.XXXXXX") || return 1
+    if printf '%s %s %s %s health %s\n' "$job_key" "$uptime" "$code" "$temperature" "$kernel_timeouts:$wakes" >"$tmp" &&
+        mv -fT -- "$tmp" "$dir/smart-thermal"; then return 0; fi
     rm -f -- "$tmp"
     return 1
 }
@@ -621,6 +642,14 @@ sample_disk() {
         if [ "$natural_io" = yes ]; then wake_cause=block-io; fi
     fi
     [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 0
+    if [ "$primary_maintenance" = yes ] && [ "$role" -lt 2 ] &&
+        [ "$power:$pm" != spinning:active ]; then
+        local hint=$run/revival-storage-maintenance/smart-thermal hint_role
+        if storage_smart_private "$hint" 512 &&
+            read -r _ _ _ _ _ _ hint_role _ <"$hint" && [ "$hint_role" = "$role" ]; then
+            rm -f -- "$hint" || :
+        fi
+    fi
     local timer_result timer_attempted=no timer_failures=0
     case "$role" in
         0|1) apply_timer "$role" "$disk" "$sequence" "$name" "$power" || return 0 ;;
@@ -759,7 +788,6 @@ sample_disk() {
             else
                 result=unavailable
                 if decode_disk "$status" "$output" "$disk" "$role" "$sequence" "$identity"; then
-                    if [ -n "$job_key" ] && [ "$status" = 0 ]; then observe_progress || :; fi
                     acquisitions=$((acquisitions + 1))
                     refresh=acquired
                     read -r _ firmware _ _ diagnostic_complete <"$runtime/diagnostic-$role"
@@ -775,6 +803,7 @@ sample_disk() {
                         printf '%s %s\n' "$sequence" "$uptime" >"$runtime/critical-smart-$role"
                     fi
                     [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 0
+                    if [ -n "$job_key" ] && [ "$status" = 0 ]; then observe_progress || :; fi
                     last=$result
                     sample_json=$uptime
                     printf '%s %s %s %s %s %s %s %s\n' "$sequence" "${stats:-unknown}" "$sample_json" "$last" \

@@ -563,6 +563,68 @@ thermal_offer() {
     return 1
 }
 
+# Called only after same_topology + raid_idle under the RAID lock.
+# No cached admission, start, anomaly, final 10%, deadline or log result.
+health_running() {
+    local disk=$1 f=$runtime/smart-thermal h=$run/revival-storage-health
+    local b j slot_id mdseq a c r epoch start gen mount id at code temp origin captured extra tail
+    local seq probe power key attempt fw health stamp complete tmo wakes attempts body data
+    [ "$role" = 0 ] && seq=$disk_id0 || seq=$disk_id1
+    [ "$started_uptime" != - ] && [ "$age" -lt "$limit" ] && storage_smart_private "$f" 512 || return 1
+    {
+        read -r b j slot_id mdseq a c r epoch start gen mount id at code temp origin captured extra &&
+        ! IFS= read -r tail && [ -z "$tail" ]
+    } <"$f" || return 1
+    [ "$origin:$extra" = health: ] &&
+        [ "$b $j $slot_id $mdseq $a $c $r $epoch $start" = "$(observation_key)" ] &&
+        [ "$gen:$mount" = "$expected:$array_mount_id" ] && [ "${#id}" = 64 ] || return 1
+    case "$id" in *[!0-9a-f]*) return 1 ;; esac
+    case "$code" in 24[2-9]) ;; *) return 1 ;; esac
+    case "$temp" in [1-9]|[12][0-9]|3[0-4]) ;; *) return 1 ;; esac
+    case "$at" in ''|0*|*[!0-9]*) return 1 ;; esac
+    [ "${#at}" -le 10 ] && [ "$at" -ge "$started_uptime" ] &&
+        [ "$at" -le "$uptime" ] && [ "$((uptime-at))" -le 120 ] || return 1
+    # Require the matching committed full sample and current, passive
+    # power observation. Do not mask a later failed attempt or PM change.
+    storage_smart_private "$h/drive-$role" 512 &&
+        read -r a _ stamp health data _ _ complete extra <"$h/drive-$role" &&
+        [ "$a:$stamp:$health:$data:$extra" = "$seq:$at:healthy:$temp:" ] && [ -n "$complete" ] &&
+        storage_smart_private "$h/diagnostic-$role" 32768 &&
+        { read -r a fw health stamp complete extra && IFS= read -r body; } <"$h/diagnostic-$role" &&
+        [ -n "$body" ] &&
+        [ "$a:$fw:$health:$stamp:$complete:$extra" = "$seq:passed:good:$at:yes:" ] &&
+        storage_smart_private "$h/power-$role" 1024 &&
+        read -r a _ power tmo key probe _ _ attempt _ _ wakes _ _ attempts extra <"$h/power-$role" &&
+        [ "$captured:$extra" = "$tmo:$wakes:" ] && [ -n "$attempts" ] &&
+        [ "$a:$power:$key:$attempt" = "$seq:spinning:w$id:$at" ] || return 1
+    local current_tmo checked
+    current_tmo=$(read_attribute "$disk/device/iotmo_cnt")
+    case "$current_tmo" in
+        0x?*) case "${current_tmo#0x}" in *[!0-9a-fA-F]*) return 1 ;; esac ;;
+        ''|*[!0-9]*) return 1 ;;
+    esac
+    [ "${#current_tmo}" -le 10 ] && [ "$(printf '%u' "$current_tmo")" = "$tmo" ] || return 1
+    case "$probe" in ''|0*|*[!0-9]*) return 1 ;; esac
+    [ "${#probe}" -le 10 ] && [ "$probe" -le "$uptime" ] && [ "$((uptime-probe))" -le 75 ] &&
+        [ ! -e "$h/failed-w$id" ] && [ ! -e "$h/stopping" ] &&
+        [ "$(read_attribute "$disk/diskseq")" = "$seq" ] &&
+        [ "$(read_attribute "$disk/device/power/runtime_status")" = active ] &&
+        read -r checked _ <"$proc/uptime" || return 1
+    checked=${checked%%.*}
+    case "$checked" in ''|*[!0-9]*) return 1 ;; esac
+    [ "$checked" -ge "$uptime" ] && [ "$((checked-at))" -le 120 ] &&
+        [ "$((checked-probe))" -le 75 ] && [ "$((checked-started_uptime))" -lt "$limit" ]
+}
+
+poll_running() {
+    if health_running "$1"; then
+        printf running
+    else
+        rm -f -- "$runtime/smart-thermal" || :
+        smart_status "$1" share
+    fi
+}
+
 smart_status() {
     local disk=$1 output rc=0 code
     case "$(read_attribute "$disk/device/power/runtime_status")" in
@@ -893,8 +955,7 @@ poll_smart() {
         if preflight && check_members smart_status; then start_smart; else publish deferred "$job" "$reason"; fi
     else
         if thermal_job; then
-            rm -f -- "$runtime/smart-thermal" || :
-            status=$(smart_status "$disk" share)
+            status=$(poll_running "$disk")
         else
             status=$(smart_status "$disk")
         fi

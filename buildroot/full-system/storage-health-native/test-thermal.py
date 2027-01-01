@@ -136,13 +136,19 @@ def sharing(work, busybox, marker, members, write, sample, command_log):
 umask 077
 . "$W/topology"
 . "$W/smart"
+proc=$W/proc run=$W/run age=100 limit=172800
 runtime=$W/run/revival-storage-maintenance sys=$W/sys dev=$W/dev
 read -r boot job slot array_id disk_id0 disk_id1 role started started_uptime <"$runtime/smart-before"
 expected=$(cat "$runtime/generation")
 uptime=$1 phase=$2 array_mount_id=44 volume=primary level=raid1 member_count=2
 ''' + source + '''
 thermal_job || exit 3
-if [ "$4" = start ]; then thermal_offer "$3" - -; else smart_status "$3" share; fi
+case "$4" in
+    start) thermal_offer "$3" - - ;;
+    scheduled) poll_running "$3" ;;
+    reuse) if health_running "$3"; then printf yes; else printf no; fi ;;
+    *) smart_status "$3" share ;;
+esac
 ''')
     temp = "194 Temperature_Celsius 0x0022 100 100 000 Old_age Always - 33 (Min/Max 5/48)\n"
     def poll(at, data=temp, phase="running", code=249, status=0):
@@ -159,6 +165,12 @@ if [ "$4" = start ]; then thermal_offer "$3" - -; else smart_status "$3" share; 
             assert result.returncode == 0, result
             if data is not None:
                 assert result.stdout == ("unsupported" if status else "running" if code >= 240 else "passed"), result
+
+    def consume(at, action="reuse", delay=0):
+        write(work / "proc/uptime", f"{at+delay}.00 0.00\n")
+        return subprocess.check_output([busybox, "sh", monitor, str(at), "running", disk, action],
+                                       env={"PATH": "/usr/bin:/bin", "W": str(work), "BUSYBOX": busybox},
+                                       timeout=4, text=True)
 
     def thermal():
         rows = (root / "thermal").read_text().splitlines()
@@ -227,7 +239,31 @@ if [ "$#" = 1 ]; then'''))
     assert observed == [6320, 6620, 6920], observed
     traffic = command_log()[first:]
     assert len(traffic) == 5 and all(c.endswith("/" + disk.name) for c in traffic), traffic
-    assert (root / "smart-progress").read_text().endswith(" 6920 248\n")
+    offer = hint.read_text()
+    assert " 6920 248 31 health " in offer, offer
+    assert consume(6920) == "yes"
+    assert consume(6919) == consume(6996) == "no"  # future / expired passive probe
+    for bad in (offer.replace(" 248 ", " 241 "), offer.replace(" 248 ", " 0 "),
+                offer.replace(" 31 health", " 32 health"), offer.replace("health ", "health 3"), offer.replace(" 44 ", " 45 "),
+                offer.replace(" 6920 ", " 6921 "), offer + "tail", offer.replace(boot, "0"*36)):
+        write(hint, bad)
+        assert consume(6921) == "no", bad
+    write(hint, offer)
+    power_file = root / f"power-{role}"
+    saved = power_file.read_text()
+    write(power_file, " ".join(saved.split()[:9])+"\n")
+    assert consume(6921) == "no"
+    write(power_file, saved)
+    write(disk / "device/iotmo_cnt", "0x2\n")
+    fields = saved.split()
+    fields[3] = "2"
+    write(power_file, " ".join(fields)+"\n")
+    assert consume(6921) == "no"  # newer passive probe already observed this timeout
+    write(power_file, saved)
+    assert consume(6921) == "no"
+    write(disk / "device/iotmo_cnt", f"0x{role}\n")
+    assert consume(6921, "scheduled") == "running" and hint.read_text() == offer
+    assert consume(6922) == "yes"  # same observation time, never extended
     # Require the production consumer to reject a stalled publisher and
     # a missing producer. No additional intervention after proof expires.
     fan = HERE.parents[1] / "thermal-autonomy/stable"
@@ -278,6 +314,33 @@ if [ "$#" = 1 ]; then'''))
     poll(7890)
     assert tick(7910)["energy"]["smart_refresh"] == "acquired"
     assert accepted(7910) and thermal() == ["31", "7910"]
+    # Health alone renews the proof over two lost maintenance ticks.
+    # No power response, PM transition or previous boot can certify running.
+    base = len(command_log())
+    seen = []
+    for at in range(7940, 8571, 30):
+        d = tick(at)
+        if d["energy"]["smart_refresh"] == "acquired":
+            seen.append(at)
+        assert accepted(at) and 0 <= at-int(thermal()[1]) <= 210
+        if at == 8030:
+            assert consume(at) == "yes" and consume(at, delay=1) == consume(at+1) == "no"
+    assert seen == [8120, 8330, 8540], seen
+    assert len(command_log()) == base+3 and consume(8570, "scheduled") == "running"
+    assert len(command_log()) == base+3
+    write(work / (disk.name + "-mode"), "standby\n")
+    assert tick(8600)["power_state"] == "standby"
+    assert consume(8601) == "no"
+    assert consume(8601, "scheduled") == "standby"
+    assert not hint.exists()
+    write(work / (disk.name + "-mode"), "healthy\n")
+    poll(8650)
+    assert tick(8660)["power_state"] == "spinning"
+    write(work / "reply", "SMART overall-health self-assessment test result: PASSED\n"
+          "Self-test execution status:      ( 0)  Completed\n")
+    assert consume(8900, "scheduled") == "passed" and not hint.exists()
+    assert all(c.endswith("/" + disk.name) for c in command_log()[base:])
+    print(f"PASS role {role}, 2 lost polls, 120s reuse, terminal/standby independent, timeout veto")
     print(f"PASS role {role}, incomplete diagnostic cannot postpone full renewal")
     print(f"PASS role {role}, runtime PM loss, acquisition error, no immediate retry")
     print(f"PASS role {role}, age bound, 3 guarded Health renewals + 2 polls, FIFO, hot, stale")
