@@ -1,5 +1,7 @@
 # Quale lavoro possiamo evitare sulla 1.91?
 
+**1 gennaio 2027 · [Decisioni RC2](laboratorio.md#rc2).** Priorità a RAID1-READ-03. DIAG-V3 è differita. SMART e OPT-04 Policy sono inclusi nella candidata. Le valutazioni seguenti restano il riferimento storico.
+
 **Candidata 1.91 · TS-419P+ · 30 dicembre 2026.** [LDMIA-U](laboratorio.md#raid1-191), [CTR e MC-14](laboratorio.md#opt-01) sono integrati. Il limite SMB READ resta **8 MiB** e il precaricamento rTorrent resta spento. Dopo [SCHED-00](laboratorio.md#sched-00) si conserva il regolatore attuale. La continuità dei servizi richiede ancora un confronto simultaneo valido. La [stabile 1.90](v1.90.md) è invariata.
 
 Il [censimento ARMv5](costi-armv5.md) collega le istruzioni della 96 alle modifiche integrate e alle prove che ne isolano il costo. Il [registro delle campagne](laboratorio.md) documenta i risultati. Qui si sceglie la prossima prova secondo il [Metodo 1.1](metodo-laboratorio.md#dallevidenza-allintervento-minimo). Le quattro viste distinguono [modifiche formulabili](#formulabili), [confronti differiti](#pronte), [misure mancanti](#misure) e [decisioni già prese](#decisioni). I codici riportano allo stesso intervento nella [mappa delle 66 verifiche PHY-01 e delle 23 ipotesi DEP e DOM](evidence/opportunita/v1/incrocio.tsv).

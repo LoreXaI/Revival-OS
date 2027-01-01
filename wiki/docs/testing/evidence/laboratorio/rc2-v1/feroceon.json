@@ -1,0 +1,73 @@
+{
+  "platform": "TS-419P+ H3, RAID1 MD128, HZ=100",
+  "order": [
+    "H3",
+    "trial",
+    "H3"
+  ],
+  "standby": {
+    "wakes": 0,
+    "smart_attempts": 0,
+    "block_io": 0,
+    "nfs_data": 0
+  },
+  "opt": {
+    "seconds": [
+      22.64,
+      12.77,
+      30.7
+    ],
+    "policy_ticks": [
+      33,
+      3,
+      32
+    ],
+    "power_ticks": [
+      35,
+      37,
+      35
+    ],
+    "probes_per_role": 1,
+    "trial_process": "OBS_MISSED"
+  },
+  "builtin": {
+    "probes_per_role": 2,
+    "power_ticks": [
+      70,
+      6,
+      70
+    ],
+    "policy_ticks": [
+      63,
+      66,
+      62
+    ],
+    "final_pic": "unknown"
+  },
+  "smart": {
+    "date": "2027-01-01",
+    "clock": "UTC NAS",
+    "due": "03:00:00",
+    "rd0": [
+      "03:11:02",
+      "09:31:04"
+    ],
+    "rd1": [
+      "14:11:02",
+      "20:21:02"
+    ],
+    "rd1_nominal_minutes": 361,
+    "remaining_percent_after_5h": 10,
+    "final": [
+      "passed",
+      "passed"
+    ],
+    "coverage_p2": 2,
+    "history": [],
+    "current_coverage": null,
+    "temperatures_cache_C": [
+      26,
+      30
+    ]
+  }
+}

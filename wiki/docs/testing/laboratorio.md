@@ -1,12 +1,33 @@
 # Laboratorio e ricerca
 
-**TS-419P+ · 30 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
+**TS-419P+ · 1 gennaio 2027.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
 
 **Quale intervento provare per primo?** Il [registro delle opportunità](opportunita.md) collega le due sessioni PHY-01, le simulazioni e le dipendenze fra servizi alle modifiche minime, ai criteri di esclusione e alle prove mancanti.
 
 Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno scopi diversi. Le righe collegano il dossier alla revisione esaminata. Le campagne in corso riportano solo risultati già documentati.
 
 **Sigle del registro.** RX e TX indicano ricezione e trasmissione. NAPI è il meccanismo Linux che elabora gli eventi di rete con un budget per ciclo. MD gestisce il RAID software di Linux. C2 è il profilo Ethernet con crediti separati per ricezione, recupero TX e rifornimento dei buffer RX. H3 aggiunge le guardie usate nella r5. S0 è il percorso Samba precedente. S1 usa il percorso incrementale di cifratura delle risposte idonee. QK-01 collega le catture del guest ARM926 al simulatore Kirkwood. K5 e K6 identificano le campagne e i relativi contratti di scambio dati.
+
+## 1.91 RC2 · Quali interventi entrano? {#rc2}
+
+Sul Feroceon la p1 `464d73db` ha completato il turno esteso **2/2** dopo migrazione a metà turno, con GPT e p2 conservate. Include SMART-CORE con DRIVEDB-ADAPTIVE, SMART-ADMIN con rinnovo e OPT-04 Policy termica. Il [tag RC2](https://github.com/LoreXaI/Revival-OS/tree/v1.91-rc2) identifica la candidata. La p1 privata `67d1d758` cambia solo l’etichetta RC1 della combinata e ha superato G13 su ARM926. Nessuna installazione di questa nuova etichetta. Ritorno previsto alla combinata RC1 con una coppia dedicata. Resta aperto lo storico vuoto nella pubblicazione finale, con copertura confermata su p2.
+
+[Misure fisiche](evidence/laboratorio/rc2-v1/feroceon.json) · [Metodo e limiti](https://github.com/LoreXaI/Revival-OS/blob/v1.91-rc2/wiki/docs/testing/smart-final-01.md) · [Archivio](evidence/laboratorio/rc2-v1/rami.json) · [Manifesto](evidence/laboratorio/rc2-v1/manifest.json) · [Impronte](evidence/laboratorio/rc2-v1/SHA256SUMS.txt). Usare `sha256sum -c SHA256SUMS.txt` nella cartella. I tick a 100 Hz misurano il lavoro locale di Health. Mancano l’attribuzione puntuale del processo OPT e la conferma PIC finale di BUILTIN.
+
+**Prossima campagna** · [RAID1-READ-03](https://github.com/LoreXaI/Revival-OS/blob/9ebaf4a66dc27cc995234d1dca9040ff2ba38622/wiki/docs/testing/raid1-read-03.md) sostituisce DIAG-V3. In guest ADAPTIVE riduce le richieste ma peggiora il p99 rispetto a GROW512. La doppia cache del loopback limita il trasferimento dei risultati al NAS. Misurare tutta la coda NFS su client esterno, mantenere MD128 fino alla decisione. TX guard resta differita in attesa di una prova dell’ordine MMIO. Restano aperte le due prese eSATA.
+
+**Rami attivi** · main, candidate/1.91, maintenance/1.90, experimental/kirkwood-sim e experimental/raid1-read-03. Le altre otto linee pubbliche sono conservate con tag `archive/191-rc2/experimental/<nome>`. Per riprendere una linea usare un nuovo ramo dal tag corrispondente. I riferimenti sotto questa tabella descrivono le campagne alle rispettive date.
+
+| Linea | Fonte Git | Decisione |
+| --- | --- | --- |
+| diag-v3-rx | [`7f7d030d`](https://github.com/LoreXaI/Revival-OS/tree/7f7d030df64d4496cf3346c54281fff864cafea5/wiki/docs/testing) | Rinviate ALIGN, PAGE e CB128. Prima di RX servono prova DMA e recupero coerente di p1 e RootFS1. |
+| phy01-diag | [`01728f3f`](https://github.com/LoreXaI/Revival-OS/tree/01728f3fee48c6d4e506a11a4c54e12a95b4410a/wiki/docs/testing) | Conservate le misure di contesa e le sonde S5/S7 fuori dal firmware ordinario. |
+| sched-01 | [`d3b533ef`](https://github.com/LoreXaI/Revival-OS/tree/d3b533ef502f64671da3cd5d55ccc6287745ec86/wiki/docs/testing) | SCHED-00 resta il riferimento. Riaprire il tetto dinamico solo con prova di continuità simultanea. |
+| raid1-bbl-01 | [`6c6458af`](https://github.com/LoreXaI/Revival-OS/tree/6c6458aff1f6f43839f5ce0285a31bc949374076/wiki/docs/testing) | Classificazione e protezioni incluse con le revisioni della candidata e gli allarmi LCD. |
+| raid1-bbl-02 | [`818fee73`](https://github.com/LoreXaI/Revival-OS/tree/818fee736b27b6f822be6cc7f5a94b4e970e3d58/wiki/docs/testing) | Inclusa la revisione fisica. Due riserve da 4 KiB, verifica indipendente anche se mdadm restituisce successo. |
+| opt-04 | [`57502cc2`](https://github.com/LoreXaI/Revival-OS/tree/57502cc2a34a9f1dad0ee3502554d20d5699aa83/wiki/docs/testing) | Integrata Policy termica. Il worker SAT16 separato resta da valutare. |
+| smart-01 | [`f49370ff`](https://github.com/LoreXaI/Revival-OS/tree/f49370ff1db56f94e2a255de70dd01f41d271619/wiki/docs/testing) | Conservati i confronti ATA e il caso del raffreddamento massimo con attributi scaduti. |
+| smart-final-01 | [`d2abdafc`](https://github.com/LoreXaI/Revival-OS/tree/d2abdafc9f0daf34566bde141fb039defd1ebacf/wiki/docs/testing) | Integrati CORE e ADMIN con rinnovo, recupero protetto e prove di migrazione. |
 
 ## Candidata 1.91 · H3 installata sul TS-419P+ {#h3-191}
 

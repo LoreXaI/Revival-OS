@@ -1,6 +1,6 @@
 # Revival OS
 
-**Firmware status.** 1.90 remains stable. The [1.91 development build](wiki/docs/testing/laboratorio.md#h3-191) installed on the test TS-419P+ includes RAID1-BBL-01 and LCD alerts. The r4 source preview predates this build.
+**Firmware status.** 1.90 remains stable. [1.91-rc2](wiki/docs/testing/laboratorio.md#rc2) includes SMART-CORE, SMART-ADMIN and OPT-04 thermal policy. RAID1-READ-03 is next.
 
 [Code signing policy](manager/docs/code-signing.md) · [Test results and limits](manager/docs/candidate-0.4.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
 
@@ -15,6 +15,7 @@ Revival OS brings a current Linux and Buildroot system to the QNAP TS-419P+. It 
 | **[Desktop Manager 0.4.1](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.4.1)** · preview | [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.1/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.1/revival-manager_0.4.1_amd64.deb) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.1/SHA256SUMS) |
 | **Manager sources and guides** | [Manager source · TAR.GZ](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.1/revival_manager-0.4.1.tar.gz) · [Python wheel](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.1/revival_manager-0.4.1-py3-none-any.whl) · [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.1/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.1/Revival-OS-Manager-EN.pdf) · [Wiki italiana 0.3.0 · archived ZIP](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-1.90-Manager-0.3.0-wiki-it.zip) |
 | **Firmware 1.90** · stable source | [Source archive](https://github.com/LoreXaI/Revival-OS/archive/refs/tags/v1.90.tar.gz) · [Release notes](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) |
+| **Firmware 1.91-rc2** · candidate | [Source tag](https://github.com/LoreXaI/Revival-OS/tree/v1.91-rc2) · [Qualification](https://github.com/LoreXaI/Revival-OS/blob/v1.91-rc2/wiki/docs/testing/smart-final-01.md) · No device image or TUF update |
 | **Firmware 1.91-rc1 r4** · latest source preview | [Source archive and checksums](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1-r4) · [Storage qualification](https://github.com/LoreXaI/Revival-OS/blob/v1.91-rc1-r4/docs/evidence/v1.91-rc1/storage-r4.md) |
 | **Firmware 1.91-rc1 r2** · earlier source preview | [Source archive and checksums](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1-r2) · [Test evidence](docs/evidence/v1.91-rc1/README.md) |
 | **Firmware 1.91-rc1** · first preview | [Source archive and checksums](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1) · [Scope and tests](docs/releases/v1.91-rc1.md) |
