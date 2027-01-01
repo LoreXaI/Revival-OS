@@ -1,0 +1,493 @@
+{
+  "arm": {
+    "arch/arm/lib/div64": {
+      "functions": {
+        "__do_div64": {
+          "divisions": [],
+          "insns": 58,
+          "related": []
+        }
+      },
+      "sha256": "35bd2b703c03ecb8687c65c759f257d8e7a6a4a5f218c922ab36eb3bbb4b0acd"
+    },
+    "net/core/sock": {
+      "functions": {
+        "sk_clone_lock": {
+          "divisions": [],
+          "insns": 117,
+          "related": []
+        },
+        "sk_setsockopt": {
+          "divisions": [],
+          "insns": 652,
+          "related": []
+        }
+      },
+      "sha256": "eaf641e8411035aae0527ecc1825fdd30b0437ecf88f886e95e1601441c94d20"
+    },
+    "net/ipv4/tcp_cubic": {
+      "functions": {
+        "cubictcp_acked": {
+          "divisions": [
+            "__aeabi_uidiv",
+            "__div64_32"
+          ],
+          "insns": 167,
+          "related": [
+            "__div64_32"
+          ]
+        }
+      },
+      "sha256": "105e0f26bb6f75c717d6d6c2eaa4f65ead816d2c686279d5ee914a48b3c6c7a1"
+    },
+    "net/ipv4/tcp_input": {
+      "functions": {
+        "__div64_32": {
+          "divisions": [
+            "__do_div64"
+          ],
+          "insns": 10,
+          "related": [
+            "__do_div64"
+          ]
+        },
+        "tcp_ack": {
+          "divisions": [
+            "__aeabi_uidiv",
+            "__div64_32",
+            "div_u64_rem"
+          ],
+          "insns": 998,
+          "related": [
+            "__div64_32",
+            "div_u64_rem",
+            "tcp_update_pacing_rate"
+          ]
+        },
+        "tcp_finish_connect": {
+          "divisions": [],
+          "insns": 50,
+          "related": [
+            "tcp_init_transfer"
+          ]
+        },
+        "tcp_init_transfer": {
+          "divisions": [],
+          "insns": 100,
+          "related": []
+        },
+        "tcp_rcv_state_process": {
+          "divisions": [],
+          "insns": 758,
+          "related": [
+            "tcp_ack",
+            "tcp_finish_connect",
+            "tcp_init_transfer",
+            "tcp_update_pacing_rate"
+          ]
+        },
+        "tcp_update_pacing_rate": {
+          "divisions": [
+            "__aeabi_uidiv",
+            "__div64_32"
+          ],
+          "insns": 57,
+          "related": [
+            "__div64_32"
+          ]
+        }
+      },
+      "sha256": "44d528bf05fc52bcc1e0ba867b2b2f8ad626c5c6f97a9c5694130194a9df0866"
+    },
+    "net/ipv4/tcp_output": {
+      "functions": {
+        "__tcp_transmit_skb": {
+          "divisions": [],
+          "insns": 604,
+          "related": [
+            "hrtimer_try_to_cancel",
+            "tcp_update_skb_after_send"
+          ]
+        },
+        "div_u64_rem": {
+          "divisions": [
+            "__aeabi_uidivmod",
+            "__do_div64"
+          ],
+          "insns": 18,
+          "related": [
+            "__do_div64"
+          ]
+        },
+        "tcp_pace_kick": {
+          "divisions": [],
+          "insns": 16,
+          "related": []
+        },
+        "tcp_pacing_check": {
+          "divisions": [],
+          "insns": 34,
+          "related": [
+            "hrtimer_start_range_ns"
+          ]
+        },
+        "tcp_send_loss_probe": {
+          "divisions": [],
+          "insns": 132,
+          "related": [
+            "tcp_write_xmit"
+          ]
+        },
+        "tcp_small_queue_check": {
+          "divisions": [],
+          "insns": 55,
+          "related": []
+        },
+        "tcp_tso_segs": {
+          "divisions": [
+            "__aeabi_uidiv"
+          ],
+          "insns": 34,
+          "related": []
+        },
+        "tcp_update_skb_after_send": {
+          "divisions": [
+            "div_u64_rem"
+          ],
+          "insns": 65,
+          "related": [
+            "div_u64_rem"
+          ]
+        },
+        "tcp_write_xmit": {
+          "divisions": [
+            "__aeabi_uidiv",
+            "__aeabi_uidivmod"
+          ],
+          "insns": 967,
+          "related": [
+            "tcp_pacing_check",
+            "tcp_small_queue_check",
+            "tcp_tso_segs"
+          ]
+        },
+        "tcp_xmit_retransmit_queue": {
+          "divisions": [],
+          "insns": 106,
+          "related": [
+            "tcp_pacing_check",
+            "tcp_small_queue_check",
+            "tcp_tso_segs"
+          ]
+        }
+      },
+      "sha256": "dac09b28027706436ed2cbf34d66d4ecdd3e8dcd686920e538da50c21b914153"
+    }
+  },
+  "configuration": {
+    "baseline": {
+      "HIGH_RES_TIMERS": "n",
+      "HZ": "100",
+      "HZ_PERIODIC": "y",
+      "NET_SCHED": "n",
+      "NO_HZ": "n",
+      "PREEMPT_NONE": "y",
+      "SCHED_HRTICK": "n",
+      "TCP_CONG_CUBIC": "y",
+      "TICK_ONESHOT": "n"
+    },
+    "delta": {
+      "HIGH_RES_TIMERS": "y",
+      "SCHED_HRTICK": "y",
+      "TICK_ONESHOT": "y"
+    },
+    "hr": "2f32de28b5421cc2eb07e089d3685ea8280eae01bf1ff550d608c43386c29c1b",
+    "original": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06"
+  },
+  "division": [
+    {
+      "B": 1448,
+      "dividend": 1448000000000,
+      "divisor": 67108864,
+      "kind": "payload_ns",
+      "pc_visits": 13,
+      "quotient": 21576,
+      "remainder": 59150336
+    },
+    {
+      "B": 1448,
+      "dividend": 1448000000000,
+      "divisor": 83886080,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 17261,
+      "remainder": 42373120
+    },
+    {
+      "B": 1448,
+      "dividend": 1448000000000,
+      "divisor": 100663296,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 14384,
+      "remainder": 59150336
+    },
+    {
+      "B": 1448,
+      "dividend": 1448000000000,
+      "divisor": 115343360,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 12553,
+      "remainder": 94801920
+    },
+    {
+      "B": 1448,
+      "dividend": 1448000000000,
+      "divisor": 117440512,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 12329,
+      "remainder": 75927552
+    },
+    {
+      "B": 1448,
+      "dividend": 1448000000000,
+      "divisor": 134217728,
+      "kind": "payload_ns",
+      "pc_visits": 13,
+      "quotient": 10788,
+      "remainder": 59150336
+    },
+    {
+      "B": 1448,
+      "dividend": 1448000000000,
+      "divisor": 100000000,
+      "kind": "payload_ns",
+      "pc_visits": 243,
+      "quotient": 14480,
+      "remainder": 0
+    },
+    {
+      "B": 1448,
+      "dividend": 1448000000000,
+      "divisor": 125000000,
+      "kind": "payload_ns",
+      "pc_visits": 227,
+      "quotient": 11584,
+      "remainder": 0
+    },
+    {
+      "B": 28960,
+      "dividend": 28960000000000,
+      "divisor": 67108864,
+      "kind": "payload_ns",
+      "pc_visits": 13,
+      "quotient": 431537,
+      "remainder": 42156032
+    },
+    {
+      "B": 28960,
+      "dividend": 28960000000000,
+      "divisor": 83886080,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 345230,
+      "remainder": 8601600
+    },
+    {
+      "B": 28960,
+      "dividend": 28960000000000,
+      "divisor": 100663296,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 287691,
+      "remainder": 75710464
+    },
+    {
+      "B": 28960,
+      "dividend": 28960000000000,
+      "divisor": 115343360,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 251076,
+      "remainder": 50544640
+    },
+    {
+      "B": 28960,
+      "dividend": 28960000000000,
+      "divisor": 117440512,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 246592,
+      "remainder": 109264896
+    },
+    {
+      "B": 28960,
+      "dividend": 28960000000000,
+      "divisor": 134217728,
+      "kind": "payload_ns",
+      "pc_visits": 13,
+      "quotient": 215768,
+      "remainder": 109264896
+    },
+    {
+      "B": 28960,
+      "dividend": 28960000000000,
+      "divisor": 100000000,
+      "kind": "payload_ns",
+      "pc_visits": 227,
+      "quotient": 289600,
+      "remainder": 0
+    },
+    {
+      "B": 28960,
+      "dividend": 28960000000000,
+      "divisor": 125000000,
+      "kind": "payload_ns",
+      "pc_visits": 211,
+      "quotient": 231680,
+      "remainder": 0
+    },
+    {
+      "B": 65160,
+      "dividend": 65160000000000,
+      "divisor": 67108864,
+      "kind": "payload_ns",
+      "pc_visits": 13,
+      "quotient": 970959,
+      "remainder": 44519424
+    },
+    {
+      "B": 65160,
+      "dividend": 65160000000000,
+      "divisor": 83886080,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 776767,
+      "remainder": 61296640
+    },
+    {
+      "B": 65160,
+      "dividend": 65160000000000,
+      "divisor": 100663296,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 647306,
+      "remainder": 44519424
+    },
+    {
+      "B": 65160,
+      "dividend": 65160000000000,
+      "divisor": 115343360,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 564921,
+      "remainder": 113725440
+    },
+    {
+      "B": 65160,
+      "dividend": 65160000000000,
+      "divisor": 117440512,
+      "kind": "payload_ns",
+      "pc_visits": 270,
+      "quotient": 554834,
+      "remainder": 10964992
+    },
+    {
+      "B": 65160,
+      "dividend": 65160000000000,
+      "divisor": 134217728,
+      "kind": "payload_ns",
+      "pc_visits": 13,
+      "quotient": 485479,
+      "remainder": 111628288
+    },
+    {
+      "B": 65160,
+      "dividend": 65160000000000,
+      "divisor": 100000000,
+      "kind": "payload_ns",
+      "pc_visits": 243,
+      "quotient": 651600,
+      "remainder": 0
+    },
+    {
+      "B": 65160,
+      "dividend": 65160000000000,
+      "divisor": 125000000,
+      "kind": "payload_ns",
+      "pc_visits": 227,
+      "quotient": 521280,
+      "remainder": 0
+    },
+    {
+      "cwnd": 10,
+      "dividend": 231680000000,
+      "divisor": 2000,
+      "kind": "cubic_rate_Bps",
+      "mss": 1448,
+      "pc_visits": 195,
+      "quotient": 115840000,
+      "ratio": 200,
+      "remainder": 0
+    },
+    {
+      "cwnd": 10,
+      "dividend": 231680000000,
+      "divisor": 2048,
+      "kind": "cubic_rate_Bps",
+      "mss": 1448,
+      "pc_visits": 13,
+      "quotient": 113125000,
+      "ratio": 200,
+      "remainder": 0
+    },
+    {
+      "cwnd": 10,
+      "dividend": 231680000000,
+      "divisor": 4000,
+      "kind": "cubic_rate_Bps",
+      "mss": 1448,
+      "pc_visits": 203,
+      "quotient": 57920000,
+      "ratio": 200,
+      "remainder": 0
+    },
+    {
+      "cwnd": 10,
+      "dividend": 231680000000,
+      "divisor": 8000,
+      "kind": "cubic_rate_Bps",
+      "mss": 1448,
+      "pc_visits": 211,
+      "quotient": 28960000,
+      "ratio": 200,
+      "remainder": 0
+    }
+  ],
+  "qemu": "qemu-arm version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.3)",
+  "sources": {
+    "arch/arm/include/asm/div64.h": "e513624aa7767f38b72355d8e2aeffbb29a1110237c160c88c3abc341d47e576",
+    "arch/arm/lib/div64.S": "e1b1ee28c013cb3f1876e441f70e975e95d9c8608c8b717c7fbff6987897b9ae",
+    "drivers/clocksource/timer-orion.c": "7f888676744067cd01c2d1bb2e45dad704ba526e2c5d1941913f527bf1a7fc73",
+    "include/net/inet_connection_sock.h": "9dcbf1f754f7493460e425ef19f71458c5494d7dae0984ad597e023aae0dc64a",
+    "include/net/sock.h": "0a56682cbacfefdb0250d8b676bc978051287ede26a4754bfa81332bbd4b8baf",
+    "include/net/tcp.h": "8354360d829cfc7fc876c5d49124735d5e2dc300eadea1fe0a272dec1b216fff",
+    "kernel/Kconfig.hz": "685e9a79f3dbf17e9bd5b402dfd25ad014886fbe1b6975a0913b3621519cd7fe",
+    "kernel/sched/features.h": "cdd23c612ee712c2613c3fe44f23d06ffc14d4d6f5ed93234bc728cea7b3e648",
+    "kernel/time/Kconfig": "803c5067b130d0d73db1e1692e6740d2b92e69047f8826e936a5363a260fb219",
+    "kernel/time/hrtimer.c": "19baf451d083be118943c25b207e02d4ec140fe31e9bd25751abaf21f6c692cd",
+    "kernel/time/tick-sched.c": "2ba45a6f8c656109954c3dd20959bcd818f8984d3f1099d7175c20874f6c09e9",
+    "net/core/sock.c": "60b4d3c365c4e9e10597061b2b66e5b14ec667bcd20f8069c1719caef7c24300",
+    "net/ipv4/inet_connection_sock.c": "69aafab5bbd5023e659e20065283d1c6d9d2ee7ad45aa606aaaa2e47e0478a31",
+    "net/ipv4/tcp.c": "c6b7a289575b036e85bee9649eace02f2018f155e543de15df89f88dac47e5dd",
+    "net/ipv4/tcp_cubic.c": "c9ffda22114017c0cb1d4f8aa1a454065983f9ddffd653bf5a71057b1e8c5dc5",
+    "net/ipv4/tcp_input.c": "e916c1fe7dd1f1938ba582b80edce434ff50e4c6f07c969a80738b810fa29e80",
+    "net/ipv4/tcp_ipv4.c": "47871aaddedb397d60b11e57a7664ea27585aeb378aee88e75b94620e3294a68",
+    "net/ipv4/tcp_minisocks.c": "2317fefaf7199c4a5724df653dace65f1f8f7174558b8a55bacc740aa9550eb7",
+    "net/ipv4/tcp_output.c": "56ad53cbb1b75e39cf6ea350a907277ccb66a12ac2a96a96753a61a403e69ed1",
+    "net/ipv4/tcp_timer.c": "dc2e29f033d650bd3adb7267b90b4be4e5a326966d58da9eb6a250889a5262bd"
+  },
+  "vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d"
+}

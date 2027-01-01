@@ -1,0 +1,2047 @@
+{
+  "NFS_READ_opposite_direction": {
+    "single/0": {
+      "NET_RX": 17499,
+      "READ_rpc": 2113,
+      "irq7042": 2116,
+      "main_mib": 264,
+      "md_kib": 128,
+      "nfs_server_bytes": 276955136,
+      "step_p99_ns": 30703074,
+      "throughput_Bps": 71471402
+    },
+    "single/1": {
+      "NET_RX": 17558,
+      "READ_rpc": 2113,
+      "irq7042": 2115,
+      "main_mib": 264,
+      "md_kib": 128,
+      "nfs_server_bytes": 276955136,
+      "step_p99_ns": 23746596,
+      "throughput_Bps": 80552081
+    },
+    "single/2": {
+      "NET_RX": 17905,
+      "READ_rpc": 2113,
+      "irq7042": 2116,
+      "main_mib": 264,
+      "md_kib": 128,
+      "nfs_server_bytes": 276955136,
+      "step_p99_ns": 31157629,
+      "throughput_Bps": 70698779
+    },
+    "single/3": {
+      "NET_RX": 19192,
+      "READ_rpc": 2113,
+      "irq7042": 534,
+      "main_mib": 264,
+      "md_kib": 512,
+      "nfs_server_bytes": 276955136,
+      "step_p99_ns": 232608999,
+      "throughput_Bps": 60541401
+    },
+    "single/4": {
+      "NET_RX": 19275,
+      "READ_rpc": 2113,
+      "irq7042": 532,
+      "main_mib": 264,
+      "md_kib": 512,
+      "nfs_server_bytes": 276955136,
+      "step_p99_ns": 43530492,
+      "throughput_Bps": 64163555
+    },
+    "single/5": {
+      "NET_RX": 17676,
+      "READ_rpc": 2113,
+      "irq7042": 2115,
+      "main_mib": 264,
+      "md_kib": 128,
+      "nfs_server_bytes": 276955136,
+      "step_p99_ns": 32658905,
+      "throughput_Bps": 70079760
+    }
+  },
+  "controls": {
+    "guest_ARM926": {
+      "A_held_ACK": [
+        {
+          "ack_in_ns": 56482041,
+          "ack_out_ns": 117094552,
+          "drops": 0,
+          "dsack": 1,
+          "first_copy_ns": 70555166,
+          "probes": 1,
+          "repeated_B": 376
+        },
+        {
+          "ack_in_ns": 56633212,
+          "ack_out_ns": 117240283,
+          "drops": 0,
+          "dsack": 1,
+          "first_copy_ns": 70736537,
+          "probes": 1,
+          "repeated_B": 376
+        }
+      ],
+      "B_G5_effective_rcvbuf_B": {
+        "24576": {
+          "at_credit": 7,
+          "at_write": 0,
+          "cases": 4,
+          "copies": 7,
+          "dsack_after": 7,
+          "lengths_B": [
+            1448
+          ],
+          "reopen_B": [
+            15928,
+            15928,
+            15928,
+            15928
+          ],
+          "zero_acks": 4
+        },
+        "32768": {
+          "at_credit": 4,
+          "at_write": 0,
+          "cases": 4,
+          "copies": 4,
+          "dsack_after": 4,
+          "lengths_B": [
+            1448
+          ],
+          "reopen_B": [
+            23168,
+            23168,
+            23168,
+            23168
+          ],
+          "zero_acks": 4
+        },
+        "49152": {
+          "at_credit": 4,
+          "at_write": 0,
+          "cases": 4,
+          "copies": 4,
+          "dsack_after": 4,
+          "lengths_B": [
+            1448
+          ],
+          "reopen_B": [
+            36200,
+            36200,
+            36200,
+            36200
+          ],
+          "zero_acks": 4
+        }
+      },
+      "D_HTTP": {
+        "drain": {
+          "retrans": 0,
+          "zero_payload": 0
+        },
+        "immediate": {
+          "retrans": 36,
+          "zero_payload": 36
+        },
+        "off": {
+          "retrans": 0,
+          "zero_payload": 0
+        },
+        "on": {
+          "retrans": 14,
+          "zero_payload": 14
+        }
+      },
+      "MEM04B_TX": [
+        {
+          "delta_pct": {
+            "MiB_s": 1.5911652304949286,
+            "attempts": -83.94075021312872,
+            "finish_ms": -0.9811830956787837
+          },
+          "pairs": 8,
+          "passed": false,
+          "profile": "paused"
+        },
+        {
+          "delta_pct": {
+            "MiB_s": 0.009611443256363206,
+            "attempts": -83.57843137254903,
+            "finish_ms": -1.0251917877914463
+          },
+          "pairs": 8,
+          "passed": false,
+          "profile": "ready"
+        }
+      ],
+      "MEM04_sndbuf_step": [
+        {
+          "begin_cwnd": 10,
+          "begin_snd": 48640,
+          "begin_window": 65160,
+          "firstbytes": 46336
+        },
+        {
+          "begin_cwnd": 10,
+          "begin_snd": 48642,
+          "begin_window": 65160,
+          "firstbytes": 65536
+        },
+        {
+          "begin_cwnd": 10,
+          "begin_snd": 48642,
+          "begin_window": 65160,
+          "firstbytes": 65536
+        },
+        {
+          "begin_cwnd": 10,
+          "begin_snd": 48640,
+          "begin_window": 65160,
+          "firstbytes": 46336
+        }
+      ],
+      "SIM07_ext4_scope": {
+        "1": {
+          "check_over_idle": 0.7010859055353491,
+          "error": 0.25765847431280375,
+          "forecast": 0.9587443798481529,
+          "idle_spread_MiB_s": null,
+          "slowdown": true,
+          "within_005": false
+        },
+        "8": {
+          "check_over_idle": 0.712304311822267,
+          "error": 0.24226260064863536,
+          "forecast": 0.9545669124709023,
+          "idle_spread_MiB_s": 0.3740235540059462,
+          "slowdown": true,
+          "within_005": false
+        }
+      }
+    },
+    "physical_NAS_TX": {
+      "B2": {
+        "bytes_retrans": 761648,
+        "data_seg_delta": 526,
+        "dsack_dups": 0,
+        "ooo_at_pc": 35,
+        "total_retrans": 526,
+        "total_rto": 1
+      },
+      "C_READ47": {
+        "first_right": 2649088,
+        "hole_sizes_B": [
+          13032,
+          13032,
+          17376
+        ],
+        "min_margin": 1600376,
+        "min_right": 2649088,
+        "min_right_pure": 2670808,
+        "min_window": 2475008,
+        "n": 50,
+        "pure_acks": 49,
+        "read": 47,
+        "sacks": 13
+      },
+      "MEM03_SMB": {
+        "doses": 12,
+        "max_sink_gap_ns_when_no_retrans": [
+          2184550405,
+          2036697691,
+          3206468656,
+          2790402229
+        ]
+      },
+      "Ryzen_receiver_only": {
+        "groups": 2358,
+        "near_192us_pm2": 2129
+      }
+    },
+    "synthetic": {
+      "MEM04C_nfsd_conditional": {
+        "H3_MemTotal_KiB": 514616,
+        "at_512_low_MiB_B": 131072,
+        "default_B": 65536
+      },
+      "MEM04_deficit": [
+        {
+          "dropped": 104,
+          "extra_periods": 3,
+          "peak": 128,
+          "residual": 88,
+          "ring": 128,
+          "rounds": 32,
+          "service": 40
+        },
+        {
+          "dropped": 1448,
+          "extra_periods": 3,
+          "peak": 128,
+          "residual": 88,
+          "ring": 128,
+          "rounds": 256,
+          "service": 40
+        },
+        {
+          "dropped": 0,
+          "extra_periods": 5,
+          "peak": 232,
+          "residual": 192,
+          "ring": 256,
+          "rounds": 32,
+          "service": 40
+        },
+        {
+          "dropped": 1320,
+          "extra_periods": 6,
+          "peak": 256,
+          "residual": 216,
+          "ring": 256,
+          "rounds": 256,
+          "service": 40
+        },
+        {
+          "dropped": 0,
+          "extra_periods": 5,
+          "peak": 232,
+          "residual": 192,
+          "ring": 512,
+          "rounds": 32,
+          "service": 40
+        },
+        {
+          "dropped": 1064,
+          "extra_periods": 12,
+          "peak": 512,
+          "residual": 472,
+          "ring": 512,
+          "rounds": 256,
+          "service": 40
+        }
+      ],
+      "SIM07B_gains": 0,
+      "SIM07B_trim_phases": 448,
+      "SIM07C_extreme": [
+        {
+          "after_drain_MiB_s": 7.968872,
+          "background_us": 3272476.059,
+          "damp": false,
+          "drain_steps": 1,
+          "events": 247
+        },
+        {
+          "after_drain_MiB_s": 7.699248,
+          "background_us": 3281965.368,
+          "damp": true,
+          "drain_steps": 10,
+          "events": 61
+        }
+      ]
+    }
+  },
+  "fit_allowed": false,
+  "pacing": {
+    "guest_ARM926_MEM04_TX_4MiB": {
+      "paused": {
+        "2048": {
+          "MiB_s": 7.319641477500123,
+          "attempts": 11.0,
+          "polls": 3.0,
+          "tail_ms": 191.14600000000002,
+          "tx_busy_ms": 170.0,
+          "tx_task_ms": 31.608331
+        },
+        "auto": {
+          "MiB_s": 6.87562402175363,
+          "attempts": 60.0,
+          "polls": 26.0,
+          "tail_ms": 50.782,
+          "tx_busy_ms": 145.0,
+          "tx_task_ms": 42.817145499999995
+        }
+      },
+      "ready": {
+        "2048": {
+          "MiB_s": 9.985302482143595,
+          "attempts": 11.0,
+          "polls": 3.0,
+          "tail_ms": 158.1135,
+          "tx_busy_ms": 140.0,
+          "tx_task_ms": 32.4816875
+        },
+        "auto": {
+          "MiB_s": 9.928551741609482,
+          "attempts": 59.0,
+          "polls": 25.5,
+          "tail_ms": 57.231,
+          "tx_busy_ms": 155.0,
+          "tx_task_ms": 49.5925225
+        }
+      }
+    },
+    "physical": {
+      "GE0_RX_COPY_off_256_MiB": [
+        {
+          "GE0_irq": 12906,
+          "NET_RX": 12572,
+          "delivered_MiB_s": 107.90727003081336,
+          "dsack_dups": 1,
+          "excess_ns": 72526145,
+          "frame_ms_MiB": 9.6875,
+          "over2ms": 23,
+          "p99_ns": 1261860,
+          "process_ms_MiB": 8.57364201171875,
+          "profile": "ref",
+          "softirq_ticks": 121,
+          "total_retrans": 1
+        },
+        {
+          "GE0_irq": 13521,
+          "NET_RX": 12962,
+          "delivered_MiB_s": 108.22405409471119,
+          "dsack_dups": 2,
+          "excess_ns": 97510580,
+          "frame_ms_MiB": 9.765625,
+          "over2ms": 21,
+          "p99_ns": 889275,
+          "process_ms_MiB": 8.46828037109375,
+          "profile": "hr",
+          "softirq_ticks": 101,
+          "total_retrans": 2
+        },
+        {
+          "GE0_irq": 13438,
+          "NET_RX": 12876,
+          "delivered_MiB_s": 111.46104485137803,
+          "dsack_dups": 0,
+          "excess_ns": 45673190,
+          "frame_ms_MiB": 9.453125,
+          "over2ms": 17,
+          "p99_ns": 786500,
+          "process_ms_MiB": 8.447128125,
+          "profile": "hr",
+          "softirq_ticks": 116,
+          "total_retrans": 0
+        },
+        {
+          "GE0_irq": 14046,
+          "NET_RX": 13327,
+          "delivered_MiB_s": 111.40955210833754,
+          "dsack_dups": 0,
+          "excess_ns": 39545925,
+          "frame_ms_MiB": 9.2578125,
+          "over2ms": 12,
+          "p99_ns": 785280,
+          "process_ms_MiB": 8.2930183203125,
+          "profile": "ref",
+          "softirq_ticks": 112,
+          "total_retrans": 0
+        }
+      ],
+      "GE0_RX_S1_S9_16_MiB": {
+        "causes": {
+          "irq": {
+            "E": 369,
+            "ET": 366,
+            "R_without_T": 602,
+            "T": 366,
+            "collections": 971,
+            "exclusive": [
+              0,
+              3,
+              0,
+              349,
+              602,
+              0,
+              0,
+              17
+            ]
+          },
+          "poll": {
+            "E": 39,
+            "ET": 39,
+            "R_without_T": 86,
+            "T": 42,
+            "collections": 128,
+            "exclusive": [
+              0,
+              0,
+              3,
+              37,
+              86,
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "duration_ns": 322080965,
+        "kick_ns_inclusive": 230925,
+        "kicks": {
+          "already_active": 0,
+          "calls": 408,
+          "enable_issued": 0,
+          "pointer_equal": 408,
+          "unknown": 0
+        },
+        "rx_only": {
+          "polls": 557,
+          "polls_finding_tx": 36,
+          "polls_with_reclaim": 36,
+          "polls_without_new_cause": 521,
+          "reclaimed_in_polls_finding_tx": 37,
+          "reclaimed_in_polls_with_rx_work": 37,
+          "reclaimed_without_new_cause": 0,
+          "rx": 10181,
+          "tx_forced": 0,
+          "tx_reclaimed": 37
+        },
+        "totals": {
+          "polls": 971,
+          "polls_finding_tx": 41,
+          "polls_with_reclaim": 407,
+          "polls_without_new_cause": 905,
+          "reclaimed_in_polls_finding_tx": 57,
+          "reclaimed_in_polls_with_rx_work": 89,
+          "reclaimed_without_new_cause": 400,
+          "rx": 11650,
+          "tx_forced": 0,
+          "tx_reclaimed": 482
+        }
+      },
+      "GE0_TX_FREE": {
+        "data_in": 185386,
+        "data_out": 185394,
+        "dsack": 0,
+        "ooo": 184,
+        "receiver": {
+          "body_mib_s": 112.1469,
+          "busy_ticks": 146,
+          "drain_ms": 0.0028,
+          "hz": 100,
+          "max_gap64k_ms": 2.8815,
+          "process_ms_mib": 0.5753,
+          "softirq_ticks": 7,
+          "span_ms": 2291.7969
+        },
+        "retrans": 8,
+        "retrans_bytes": 11584,
+        "return_no_payload": 14140,
+        "rto": 0,
+        "sender": {
+          "body_mib_s": 112.5555,
+          "busy_ticks": 125,
+          "drain_ms": 12.9951,
+          "hz": 100,
+          "max_gap64k_ms": 10.2101,
+          "process_ms_mib": 2.304,
+          "softirq_ticks": 97,
+          "span_ms": 2291.6166
+        }
+      },
+      "GE0_TX_T0_85": {
+        "bank": {
+          "ie_forced": 0,
+          "ie_missing_skb": 0,
+          "ie_normal": 1302,
+          "kicks": 991,
+          "polls": 3652,
+          "reclaim_empty": 37,
+          "reclaim_owned": 376,
+          "repoll": 77,
+          "rx_desc": 2240,
+          "stops": 0,
+          "tso": 1096,
+          "tx_desc": 48080,
+          "wakes": 0,
+          "xmit": 1302
+        },
+        "case": "tx-single",
+        "causes": {
+          "IRQ": {
+            "E": 804,
+            "ET": 279,
+            "R_without_T": 2087,
+            "T": 1014,
+            "collections": 3575,
+            "exclusive": [
+              0,
+              474,
+              721,
+              279,
+              2036,
+              51,
+              14,
+              0
+            ]
+          },
+          "NAPI": {
+            "E": 257,
+            "ET": 138,
+            "R_without_T": 24,
+            "T": 263,
+            "collections": 3981,
+            "exclusive": [
+              3575,
+              119,
+              123,
+              138,
+              24,
+              0,
+              2,
+              0
+            ]
+          }
+        },
+        "metrics": {
+          "busy_ms_mib": 233.75,
+          "bytes_retrans": 140136,
+          "dsack_dups": 0,
+          "duration_ns": 7988396175,
+          "irq_mib": 123.28125,
+          "overlap": 1.0,
+          "peer_ooo": 68,
+          "throughput_mib_s": 4.005810340271463,
+          "total_retrans": 99,
+          "total_rto": 0
+        },
+        "outer_irq": 3945,
+        "sampled": 38,
+        "source_sha256": "ac114fb478d96877004fe94736832c90db4c28b6a19ad01b3aba8b0fbfd0a991",
+        "stride": 97
+      },
+      "GE0_TX_paced_2_MiBs": {
+        "data_in": 11776,
+        "data_out": 11776,
+        "dsack": 0,
+        "ooo": 0,
+        "receiver": {
+          "body_mib_s": 1.9977,
+          "busy_ticks": 277,
+          "drain_ms": 0.0019,
+          "hz": 100,
+          "max_gap64k_ms": 41.0553,
+          "process_ms_mib": 0.9929,
+          "softirq_ticks": 1,
+          "span_ms": 7987.5015
+        },
+        "retrans": 0,
+        "retrans_bytes": 0,
+        "return_no_payload": 1075,
+        "rto": 0,
+        "sender": {
+          "body_mib_s": 1.9977,
+          "busy_ticks": 63,
+          "drain_ms": 9.7819,
+          "hz": 100,
+          "max_gap64k_ms": 40.8059,
+          "process_ms_mib": 3.2423,
+          "softirq_ticks": 1,
+          "span_ms": 7992.6624
+        }
+      }
+    },
+    "synthetic": {
+      "ASYM01_TX": {
+        "cases": {
+          "both": {
+            "delta": {},
+            "results": {
+              "NEAR": {
+                "MiB_s": 106.0637,
+                "ack_frames": 50,
+                "ack_turns": 39,
+                "largest_release": 32
+              },
+              "PACE": {
+                "MiB_s": 99.9407,
+                "ack_frames": 53,
+                "ack_turns": 41,
+                "largest_release": 29
+              },
+              "PORT16": {
+                "MiB_s": 101.8878,
+                "ack_frames": 52,
+                "ack_turns": 41,
+                "largest_release": 31
+              },
+              "REF": {
+                "MiB_s": 106.0637,
+                "ack_frames": 50,
+                "ack_turns": 39,
+                "largest_release": 32
+              }
+            }
+          },
+          "delayed": {
+            "delta": {
+              "delayed": true
+            },
+            "results": {
+              "NEAR": {
+                "MiB_s": 101.921,
+                "ack_frames": 52,
+                "ack_turns": 26,
+                "largest_release": 31
+              },
+              "PACE": {
+                "MiB_s": 98.0667,
+                "ack_frames": 54,
+                "ack_turns": 27,
+                "largest_release": 28
+              },
+              "PORT16": {
+                "MiB_s": 101.8795,
+                "ack_frames": 52,
+                "ack_turns": 26,
+                "largest_release": 31
+              },
+              "REF": {
+                "MiB_s": 101.921,
+                "ack_frames": 52,
+                "ack_turns": 26,
+                "largest_release": 31
+              }
+            }
+          },
+          "direct8": {
+            "delta": {
+              "coal": 0,
+              "count": 5800,
+              "period": 0
+            },
+            "results": {
+              "NEAR": {
+                "MiB_s": 111.5357,
+                "ack_frames": 5800,
+                "ack_turns": 5800,
+                "largest_release": 1
+              },
+              "PACE": {
+                "MiB_s": 101.003,
+                "ack_frames": 5800,
+                "ack_turns": 5800,
+                "largest_release": 1
+              },
+              "PORT16": {
+                "MiB_s": 101.178,
+                "ack_frames": 5800,
+                "ack_turns": 5800,
+                "largest_release": 1
+              },
+              "REF": {
+                "MiB_s": 112.2306,
+                "ack_frames": 5800,
+                "ack_turns": 5800,
+                "largest_release": 1
+              }
+            }
+          },
+          "narrow": {
+            "delta": {
+              "credit": 16
+            },
+            "results": {
+              "NEAR": {
+                "MiB_s": 70.277,
+                "ack_frames": 75,
+                "ack_turns": 58,
+                "largest_release": 16
+              },
+              "PACE": {
+                "MiB_s": 68.4452,
+                "ack_frames": 77,
+                "ack_turns": 60,
+                "largest_release": 16
+              },
+              "PORT16": {
+                "MiB_s": 70.277,
+                "ack_frames": 75,
+                "ack_turns": 58,
+                "largest_release": 16
+              },
+              "REF": {
+                "MiB_s": 70.277,
+                "ack_frames": 75,
+                "ack_turns": 58,
+                "largest_release": 16
+              }
+            }
+          },
+          "peer_only": {
+            "delta": {
+              "coal": 0
+            },
+            "results": {
+              "NEAR": {
+                "MiB_s": 110.5574,
+                "ack_frames": 48,
+                "ack_turns": 48,
+                "largest_release": 16
+              },
+              "PACE": {
+                "MiB_s": 99.9647,
+                "ack_frames": 53,
+                "ack_turns": 53,
+                "largest_release": 15
+              },
+              "PORT16": {
+                "MiB_s": 101.8878,
+                "ack_frames": 52,
+                "ack_turns": 52,
+                "largest_release": 16
+              },
+              "REF": {
+                "MiB_s": 110.5966,
+                "ack_frames": 48,
+                "ack_turns": 48,
+                "largest_release": 16
+              }
+            }
+          },
+          "slow": {
+            "delta": {
+              "credit": 96,
+              "service": 16000
+            },
+            "results": {
+              "NEAR": {
+                "MiB_s": 84.9763,
+                "ack_frames": 8,
+                "ack_turns": 8,
+                "largest_release": 96
+              },
+              "PACE": {
+                "MiB_s": 84.9763,
+                "ack_frames": 8,
+                "ack_turns": 8,
+                "largest_release": 96
+              },
+              "PORT16": {
+                "MiB_s": 84.9763,
+                "ack_frames": 8,
+                "ack_turns": 8,
+                "largest_release": 96
+              },
+              "REF": {
+                "MiB_s": 84.9763,
+                "ack_frames": 8,
+                "ack_turns": 8,
+                "largest_release": 96
+              }
+            }
+          }
+        },
+        "defaults": {
+          "coal": 249920,
+          "count": 724,
+          "credit": 32,
+          "delayed": false,
+          "group": 0,
+          "mib": 0,
+          "overhead": 90,
+          "pair": false,
+          "pause": 0,
+          "period": 191971,
+          "phase": 0,
+          "ring": 64,
+          "service": 800
+        }
+      },
+      "TSO_32_aligned": {
+        "lengths": [
+          75,
+          32
+        ],
+        "results": {
+          "64": {
+            "full_without_release": 22,
+            "passes": 214
+          },
+          "80": {
+            "full_without_release": 0,
+            "passes": 172
+          },
+          "finish": {
+            "full_without_release": 0,
+            "passes": 214
+          },
+          "futile": 0,
+          "no_release": 11,
+          "phases": 107,
+          "saved_first": 11
+        }
+      },
+      "TSO_first_pass": {
+        "0": {
+          "64": [
+            0,
+            0
+          ],
+          "80": [
+            0,
+            0
+          ],
+          "finish": [
+            0,
+            0
+          ]
+        },
+        "107": {
+          "64": [
+            64,
+            0
+          ],
+          "80": [
+            80,
+            1
+          ],
+          "finish": [
+            75,
+            1
+          ]
+        },
+        "63": {
+          "64": [
+            63,
+            0
+          ],
+          "80": [
+            63,
+            0
+          ],
+          "finish": [
+            63,
+            0
+          ]
+        },
+        "64": {
+          "64": [
+            64,
+            0
+          ],
+          "80": [
+            64,
+            0
+          ],
+          "finish": [
+            64,
+            0
+          ]
+        },
+        "65": {
+          "64": [
+            64,
+            0
+          ],
+          "80": [
+            65,
+            0
+          ],
+          "finish": [
+            65,
+            0
+          ]
+        },
+        "74": {
+          "64": [
+            64,
+            0
+          ],
+          "80": [
+            74,
+            0
+          ],
+          "finish": [
+            74,
+            0
+          ]
+        },
+        "75": {
+          "64": [
+            64,
+            0
+          ],
+          "80": [
+            75,
+            1
+          ],
+          "finish": [
+            75,
+            1
+          ]
+        },
+        "76": {
+          "64": [
+            64,
+            0
+          ],
+          "80": [
+            76,
+            1
+          ],
+          "finish": [
+            75,
+            1
+          ]
+        },
+        "80": {
+          "64": [
+            64,
+            0
+          ],
+          "80": [
+            80,
+            1
+          ],
+          "finish": [
+            75,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "physical": {
+    "ASYM_RX84_commit": "a6c926c692ec84652811d394b080033b810ccab5",
+    "ETH06_84a_by_port": {
+      "eth06-84a-rx-dual-ge0": {
+        "bytes_retrans": 252336,
+        "dsack_dups": 313,
+        "port": "ge0",
+        "receiver": "ge0",
+        "receiver_body_MiB_s": 34.88568934017181,
+        "receiver_ooo": 0,
+        "role": "rx",
+        "sender": "pc",
+        "sender_mss": [
+          1448,
+          1448
+        ],
+        "size_B": 268435456,
+        "total_retrans": 313,
+        "total_rto": 0
+      },
+      "eth06-84a-rx-dual-ge1": {
+        "bytes_retrans": 344232,
+        "dsack_dups": 303,
+        "port": "ge1",
+        "receiver": "ge1",
+        "receiver_body_MiB_s": 34.79129873869965,
+        "receiver_ooo": 0,
+        "role": "rx",
+        "sender": "i3",
+        "sender_mss": [
+          1448,
+          1448
+        ],
+        "size_B": 268435456,
+        "total_retrans": 303,
+        "total_rto": 0
+      },
+      "eth06-84a-rx-solo-ge0": {
+        "bytes_retrans": 20328,
+        "dsack_dups": 28,
+        "port": "ge0",
+        "receiver": "ge0",
+        "receiver_body_MiB_s": 71.60788346426936,
+        "receiver_ooo": 0,
+        "role": "rx",
+        "sender": "pc",
+        "sender_mss": [
+          1448,
+          1448
+        ],
+        "size_B": 268435456,
+        "total_retrans": 28,
+        "total_rto": 0
+      },
+      "eth06-84a-rx-solo-ge1": {
+        "bytes_retrans": 62808,
+        "dsack_dups": 53,
+        "port": "ge1",
+        "receiver": "ge1",
+        "receiver_body_MiB_s": 63.087480555791444,
+        "receiver_ooo": 0,
+        "role": "rx",
+        "sender": "i3",
+        "sender_mss": [
+          1448,
+          1448
+        ],
+        "size_B": 268435456,
+        "total_retrans": 53,
+        "total_rto": 0
+      },
+      "eth06-84a-tx-dual-ge0": {
+        "bytes_retrans": 0,
+        "dsack_dups": 0,
+        "port": "ge0",
+        "receiver": "pc",
+        "receiver_body_MiB_s": 96.22631611125162,
+        "receiver_ooo": 0,
+        "role": "tx",
+        "sender": "ge0",
+        "sender_mss": [
+          1448,
+          1448
+        ],
+        "size_B": 268435456,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "eth06-84a-tx-dual-ge1": {
+        "bytes_retrans": 0,
+        "dsack_dups": 0,
+        "port": "ge1",
+        "receiver": "i3",
+        "receiver_body_MiB_s": 76.13749577092373,
+        "receiver_ooo": 0,
+        "role": "tx",
+        "sender": "ge1",
+        "sender_mss": [
+          1448,
+          1448
+        ],
+        "size_B": 268435456,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "eth06-84a-tx-solo-ge0": {
+        "bytes_retrans": 0,
+        "dsack_dups": 0,
+        "port": "ge0",
+        "receiver": "pc",
+        "receiver_body_MiB_s": 111.54594848324652,
+        "receiver_ooo": 0,
+        "role": "tx",
+        "sender": "ge0",
+        "sender_mss": [
+          1448,
+          1448
+        ],
+        "size_B": 268435456,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      "eth06-84a-tx-solo-ge1": {
+        "bytes_retrans": 0,
+        "dsack_dups": 0,
+        "port": "ge1",
+        "receiver": "i3",
+        "receiver_body_MiB_s": 111.83920340057739,
+        "receiver_ooo": 0,
+        "role": "tx",
+        "sender": "ge1",
+        "sender_mss": [
+          1448,
+          1448
+        ],
+        "size_B": 268435456,
+        "total_retrans": 0,
+        "total_rto": 0
+      }
+    },
+    "GE0_ASYM_RX84_256_MiB": [
+      {
+        "busy_us": 3534000,
+        "delivered_MiB_s": 72.20323997006426,
+        "dsack": 6,
+        "full_match": true,
+        "gap_ms": {
+          "100": 11.201245,
+          "50": 0.71565,
+          "95": 1.412285,
+          "99": 1.664945
+        },
+        "mode": "full",
+        "nas_host_from_zero": 90,
+        "nas_host_to_zero": 90,
+        "process_ms_MiB": 13.20526455078125,
+        "repeated_B": 2800,
+        "retrans": 6,
+        "rto": 0,
+        "rwnd_us": 3449000,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          1603008
+        ],
+        "sndbuf_us": 0
+      },
+      {
+        "busy_us": 2466000,
+        "delivered_MiB_s": 103.6464641940951,
+        "dsack": 3,
+        "full_match": false,
+        "gap_ms": {
+          "100": 15.46781,
+          "50": 0.530635,
+          "95": 0.700535,
+          "99": 1.006515
+        },
+        "mode": "copy",
+        "nas_host_from_zero": 2,
+        "nas_host_to_zero": 2,
+        "process_ms_MiB": 8.7627618359375,
+        "repeated_B": 1896,
+        "retrans": 3,
+        "rto": 0,
+        "rwnd_us": 2201000,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          1041024
+        ],
+        "sndbuf_us": 0
+      },
+      {
+        "busy_us": 2315000,
+        "delivered_MiB_s": 110.54795349450556,
+        "dsack": 0,
+        "full_match": false,
+        "gap_ms": {
+          "100": 21.608035,
+          "50": 0.49292,
+          "95": 0.795225,
+          "99": 6.527255
+        },
+        "mode": "trunc",
+        "nas_host_from_zero": 0,
+        "nas_host_to_zero": 0,
+        "process_ms_MiB": 2.568512265625,
+        "repeated_B": 0,
+        "retrans": 0,
+        "rto": 0,
+        "rwnd_us": 0,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          3108224
+        ],
+        "sndbuf_us": 0
+      },
+      {
+        "busy_us": 2295000,
+        "delivered_MiB_s": 111.56338928495877,
+        "dsack": 0,
+        "full_match": false,
+        "gap_ms": {
+          "100": 10.41844,
+          "50": 0.511565,
+          "95": 0.779735,
+          "99": 0.821625
+        },
+        "mode": "splice",
+        "nas_host_from_zero": 0,
+        "nas_host_to_zero": 0,
+        "process_ms_MiB": 4.596788203125,
+        "repeated_B": 0,
+        "retrans": 0,
+        "rto": 0,
+        "rwnd_us": 2000,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          3108224
+        ],
+        "sndbuf_us": 0
+      },
+      {
+        "busy_us": 2293000,
+        "delivered_MiB_s": 111.632689902059,
+        "dsack": 0,
+        "full_match": false,
+        "gap_ms": {
+          "100": 8.54837,
+          "50": 0.51129,
+          "95": 0.78101,
+          "99": 0.841625
+        },
+        "mode": "splice",
+        "nas_host_from_zero": 0,
+        "nas_host_to_zero": 0,
+        "process_ms_MiB": 4.71311275390625,
+        "repeated_B": 0,
+        "retrans": 0,
+        "rto": 0,
+        "rwnd_us": 2000,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          3108224
+        ],
+        "sndbuf_us": 0
+      },
+      {
+        "busy_us": 2301000,
+        "delivered_MiB_s": 111.26245751083412,
+        "dsack": 0,
+        "full_match": false,
+        "gap_ms": {
+          "100": 10.48566,
+          "50": 0.501295,
+          "95": 0.790105,
+          "99": 3.94391
+        },
+        "mode": "trunc",
+        "nas_host_from_zero": 0,
+        "nas_host_to_zero": 0,
+        "process_ms_MiB": 2.79923865234375,
+        "repeated_B": 0,
+        "retrans": 0,
+        "rto": 0,
+        "rwnd_us": 1000,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          3108224
+        ],
+        "sndbuf_us": 0
+      },
+      {
+        "busy_us": 2843000,
+        "delivered_MiB_s": 90.02875847361621,
+        "dsack": 14,
+        "full_match": false,
+        "gap_ms": {
+          "100": 32.45785,
+          "50": 0.51862,
+          "95": 0.71415,
+          "99": 7.405295
+        },
+        "mode": "copy",
+        "nas_host_from_zero": 0,
+        "nas_host_to_zero": 0,
+        "process_ms_MiB": 8.38779099609375,
+        "repeated_B": 15792,
+        "retrans": 14,
+        "rto": 0,
+        "rwnd_us": 1308000,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          832512
+        ],
+        "sndbuf_us": 0
+      },
+      {
+        "busy_us": 3425000,
+        "delivered_MiB_s": 74.70376270319429,
+        "dsack": 15,
+        "full_match": true,
+        "gap_ms": {
+          "100": 10.854455,
+          "50": 0.76894,
+          "95": 1.15463,
+          "99": 1.625405
+        },
+        "mode": "full",
+        "nas_host_from_zero": 0,
+        "nas_host_to_zero": 0,
+        "process_ms_MiB": 12.52738958984375,
+        "repeated_B": 17408,
+        "retrans": 15,
+        "rto": 0,
+        "rwnd_us": 3204000,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          292736
+        ],
+        "sndbuf_us": 0
+      }
+    ],
+    "GE0_OPT03_RAM_overlays": {
+      "supervise-event/0": {
+        "GE0_irq": 13181,
+        "NET_RX": 12741,
+        "frame_ms_MiB": 9.4140625,
+        "mib": 256,
+        "mode": "copy",
+        "over2ms": 14,
+        "p99_ns": 805735,
+        "process_ms_MiB": 8.474942421875,
+        "softirq_ticks": 107,
+        "steady_MiB_s": 110.38723776154406,
+        "total_retrans": 0
+      },
+      "supervise-event/2": {
+        "GE0_irq": 15168,
+        "NET_RX": 15105,
+        "frame_ms_MiB": 13.6328125,
+        "mib": 256,
+        "mode": "full",
+        "over2ms": 20,
+        "p99_ns": 1302785,
+        "process_ms_MiB": 12.69447443359375,
+        "softirq_ticks": 138,
+        "steady_MiB_s": 75.08113856381325,
+        "total_retrans": 12
+      },
+      "supervise-native/0": {
+        "GE0_irq": 13327,
+        "NET_RX": 12827,
+        "frame_ms_MiB": 9.453125,
+        "mib": 256,
+        "mode": "copy",
+        "over2ms": 13,
+        "p99_ns": 793980,
+        "process_ms_MiB": 8.47659494140625,
+        "softirq_ticks": 116,
+        "steady_MiB_s": 111.42542325862645,
+        "total_retrans": 0
+      },
+      "supervise-native/2": {
+        "GE0_irq": 14799,
+        "NET_RX": 14726,
+        "frame_ms_MiB": 13.3203125,
+        "mib": 256,
+        "mode": "full",
+        "over2ms": 18,
+        "p99_ns": 1411790,
+        "process_ms_MiB": 12.64925046875,
+        "softirq_ticks": 130,
+        "steady_MiB_s": 77.10782469281365,
+        "total_retrans": 2
+      }
+    },
+    "GE0_duplex_free_256_MiB_each": {
+      "NAS_to_Ryzen": {
+        "busy_us": 2230000,
+        "dsack": 0,
+        "peer_host_probes": 2,
+        "receiver_MiB_s": 101.9281,
+        "repeated_B": 0,
+        "retrans": 0,
+        "rto": 0,
+        "rwnd_us": 0,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          1379328
+        ],
+        "sndbuf_us": 0
+      },
+      "Ryzen_to_NAS": {
+        "busy_us": 5443000,
+        "dsack": 40,
+        "peer_host_probes": 46,
+        "receiver_MiB_s": 46.948,
+        "repeated_B": 66344,
+        "retrans": 58,
+        "rto": 0,
+        "rwnd_us": 4849000,
+        "snd_mss_B": [
+          1448,
+          1448
+        ],
+        "snd_wnd_edges_B": [
+          65160,
+          588864
+        ],
+        "sndbuf_us": 0
+      },
+      "overlap_nas": {
+        "aggregate_mib_s": 93.8889,
+        "all_body_80pct": false,
+        "common_ns": 2497427975,
+        "complete_mib": {
+          "rx": 41,
+          "tx": 255
+        },
+        "lower_mib_s": 118.5219,
+        "min_overlap_pct": 45.8116,
+        "span_ns": 5453251870
+      }
+    },
+    "NFS_rewrite": {
+      "before_fsync_ns": 3831,
+      "fsync_ns": 958466839,
+      "wall_MiB_s": 66.392954,
+      "wall_ns": 963958248
+    },
+    "PHY01_TX_R8000_GE0_MTU1500_4MiBs": [
+      {
+        "data_segs_out": 23550,
+        "irq": 3340,
+        "order": "off01",
+        "peer": "ryzen",
+        "reverse": 1921,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      {
+        "data_segs_out": 23551,
+        "irq": 2150,
+        "order": "off01",
+        "peer": "i3",
+        "reverse": 725,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      {
+        "data_segs_out": 23552,
+        "irq": 2435,
+        "order": "off02",
+        "peer": "i3",
+        "reverse": 918,
+        "total_retrans": 0,
+        "total_rto": 0
+      },
+      {
+        "data_segs_out": 23551,
+        "irq": 3499,
+        "order": "off02",
+        "peer": "ryzen",
+        "reverse": 2013,
+        "total_retrans": 0,
+        "total_rto": 0
+      }
+    ],
+    "earlier_GE1_error_excluded": {
+      "busy_us": 3659000,
+      "cumulative_mac": {
+        "bad_crc_event": 26,
+        "mac_receive_error": 4,
+        "rx_overrun": 0
+      },
+      "dsack": 2,
+      "frame_rx_errors": 30,
+      "repeated_B": 46336,
+      "retrans": 32,
+      "rto": 0,
+      "rwnd_us": 1512000,
+      "snd_mss_B": [
+        1448,
+        1448
+      ],
+      "snd_wnd_edges_B": [
+        65160,
+        1241728
+      ],
+      "sndbuf_us": 0
+    },
+    "i3_direct_GE1_FULL_256_MiB": {
+      "by_mode": {
+        "burst": {
+          "busy_us": 20389000,
+          "dsack": 197,
+          "n": 6,
+          "peer_host_probes": 212,
+          "retrans": 197,
+          "rto": 0,
+          "rwnd_pct_busy": 26.450537,
+          "rwnd_us": 5393000,
+          "sndbuf_us": 0
+        },
+        "free": {
+          "busy_us": 21151000,
+          "dsack": 82,
+          "n": 6,
+          "peer_host_probes": 99,
+          "retrans": 82,
+          "rto": 0,
+          "rwnd_pct_busy": 86.066853,
+          "rwnd_us": 18204000,
+          "sndbuf_us": 0
+        }
+      },
+      "by_ring": {
+        "128": {
+          "busy_us": 13087000,
+          "dsack": 59,
+          "n": 4,
+          "peer_host_probes": 64,
+          "retrans": 59,
+          "rto": 0,
+          "rwnd_pct_busy": 53.350653,
+          "rwnd_us": 6982000,
+          "sndbuf_us": 0
+        },
+        "160": {
+          "busy_us": 13463000,
+          "dsack": 77,
+          "n": 4,
+          "peer_host_probes": 88,
+          "retrans": 77,
+          "rto": 0,
+          "rwnd_pct_busy": 54.074129,
+          "rwnd_us": 7280000,
+          "sndbuf_us": 0
+        },
+        "256": {
+          "busy_us": 14990000,
+          "dsack": 143,
+          "n": 4,
+          "peer_host_probes": 159,
+          "retrans": 143,
+          "rto": 0,
+          "rwnd_pct_busy": 62.27485,
+          "rwnd_us": 9335000,
+          "sndbuf_us": 0
+        }
+      },
+      "combined": {
+        "busy_us": 41540000,
+        "dsack": 279,
+        "n": 12,
+        "peer_host_probes": 311,
+        "retrans": 279,
+        "rto": 0,
+        "rwnd_pct_busy": 56.805489,
+        "rwnd_us": 23597000,
+        "sndbuf_us": 0
+      },
+      "rows": [
+        {
+          "busy_us": 3518000,
+          "delivered_MiB_s": 72.4356209885132,
+          "dsack": 9,
+          "id": "a/0",
+          "mode": "free",
+          "n": 4095,
+          "nas_host_from_zero": 19,
+          "nas_host_to_zero": 19,
+          "p99_ns": 1889820,
+          "peer_host_probes": 9,
+          "primary": "all",
+          "repeated_B": 11080,
+          "retrans": 9,
+          "ring": 128,
+          "rto": 0,
+          "rwnd_us": 3198000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            1970624
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 3387000,
+          "delivered_MiB_s": 47.35152151948206,
+          "dsack": 36,
+          "id": "a/1",
+          "mode": "burst",
+          "n": 3584,
+          "nas_host_from_zero": 4,
+          "nas_host_to_zero": 4,
+          "p99_ns": 9136900,
+          "peer_host_probes": 37,
+          "primary": "internal",
+          "repeated_B": 44544,
+          "retrans": 36,
+          "ring": 128,
+          "rto": 0,
+          "rwnd_us": 1018000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            1122624
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 3341000,
+          "delivered_MiB_s": 76.52158543225578,
+          "dsack": 1,
+          "id": "a/2",
+          "mode": "free",
+          "n": 4095,
+          "nas_host_from_zero": 0,
+          "nas_host_to_zero": 0,
+          "p99_ns": 1354125,
+          "peer_host_probes": 2,
+          "primary": "all",
+          "repeated_B": 1128,
+          "retrans": 1,
+          "ring": 160,
+          "rto": 0,
+          "rwnd_us": 2874000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            312448
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 2840000,
+          "delivered_MiB_s": 49.21636483119226,
+          "dsack": 0,
+          "id": "a/3",
+          "mode": "burst",
+          "n": 3584,
+          "nas_host_from_zero": 0,
+          "nas_host_to_zero": 0,
+          "p99_ns": 1851445,
+          "peer_host_probes": 0,
+          "primary": "internal",
+          "repeated_B": 0,
+          "retrans": 0,
+          "ring": 160,
+          "rto": 0,
+          "rwnd_us": 0,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            2737984
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 3413000,
+          "delivered_MiB_s": 74.93235580367597,
+          "dsack": 8,
+          "id": "a/4",
+          "mode": "free",
+          "n": 4095,
+          "nas_host_from_zero": 0,
+          "nas_host_to_zero": 0,
+          "p99_ns": 1510035,
+          "peer_host_probes": 9,
+          "primary": "all",
+          "repeated_B": 8472,
+          "retrans": 8,
+          "ring": 256,
+          "rto": 0,
+          "rwnd_us": 2919000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            275968
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 3792000,
+          "delivered_MiB_s": 46.36360728924215,
+          "dsack": 63,
+          "id": "a/5",
+          "mode": "burst",
+          "n": 3584,
+          "nas_host_from_zero": 15,
+          "nas_host_to_zero": 15,
+          "p99_ns": 10939715,
+          "peer_host_probes": 68,
+          "primary": "internal",
+          "repeated_B": 75672,
+          "retrans": 63,
+          "ring": 256,
+          "rto": 0,
+          "rwnd_us": 1512000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            3093952
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 3483000,
+          "delivered_MiB_s": 73.38033414440292,
+          "dsack": 9,
+          "id": "b/0",
+          "mode": "free",
+          "n": 4095,
+          "nas_host_from_zero": 0,
+          "nas_host_to_zero": 0,
+          "p99_ns": 1512150,
+          "peer_host_probes": 13,
+          "primary": "all",
+          "repeated_B": 9024,
+          "retrans": 9,
+          "ring": 256,
+          "rto": 0,
+          "rwnd_us": 2958000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            471296
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 4302000,
+          "delivered_MiB_s": 41.63641937342366,
+          "dsack": 63,
+          "id": "b/1",
+          "mode": "burst",
+          "n": 3584,
+          "nas_host_from_zero": 21,
+          "nas_host_to_zero": 21,
+          "p99_ns": 11119585,
+          "peer_host_probes": 69,
+          "primary": "internal",
+          "repeated_B": 65416,
+          "retrans": 63,
+          "ring": 256,
+          "rto": 0,
+          "rwnd_us": 1946000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            2235136
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 3954000,
+          "delivered_MiB_s": 64.53673109878187,
+          "dsack": 42,
+          "id": "b/2",
+          "mode": "free",
+          "n": 4095,
+          "nas_host_from_zero": 44,
+          "nas_host_to_zero": 44,
+          "p99_ns": 9766790,
+          "peer_host_probes": 49,
+          "primary": "all",
+          "repeated_B": 41928,
+          "retrans": 42,
+          "ring": 160,
+          "rto": 0,
+          "rwnd_us": 3489000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            1533632
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 3328000,
+          "delivered_MiB_s": 46.91021945635985,
+          "dsack": 34,
+          "id": "b/3",
+          "mode": "burst",
+          "n": 3584,
+          "nas_host_from_zero": 4,
+          "nas_host_to_zero": 4,
+          "p99_ns": 8173625,
+          "peer_host_probes": 37,
+          "primary": "internal",
+          "repeated_B": 36720,
+          "retrans": 34,
+          "ring": 160,
+          "rto": 0,
+          "rwnd_us": 917000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            1175104
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 3442000,
+          "delivered_MiB_s": 73.96980693197037,
+          "dsack": 13,
+          "id": "b/4",
+          "mode": "free",
+          "n": 4095,
+          "nas_host_from_zero": 50,
+          "nas_host_to_zero": 50,
+          "p99_ns": 1524105,
+          "peer_host_probes": 17,
+          "primary": "all",
+          "repeated_B": 14968,
+          "retrans": 13,
+          "ring": 128,
+          "rto": 0,
+          "rwnd_us": 2766000,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            2343488
+          ],
+          "sndbuf_us": 0
+        },
+        {
+          "busy_us": 2740000,
+          "delivered_MiB_s": 49.276039839281694,
+          "dsack": 1,
+          "id": "b/5",
+          "mode": "burst",
+          "n": 3584,
+          "nas_host_from_zero": 0,
+          "nas_host_to_zero": 0,
+          "p99_ns": 1310770,
+          "peer_host_probes": 1,
+          "primary": "internal",
+          "repeated_B": 112,
+          "retrans": 1,
+          "ring": 128,
+          "rto": 0,
+          "rwnd_us": 0,
+          "snd_mss_B": [
+            1448,
+            1448
+          ],
+          "snd_wnd_edges_B": [
+            65160,
+            1323648
+          ],
+          "sndbuf_us": 0
+        }
+      ]
+    }
+  },
+  "schema": "tcp-credit-history-v1",
+  "sources": {
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/asym01-crediti/v1/SHA256SUMS.txt": "98d912efd92804925ed300844479ac3b96223c141a4307b7db3a95fc0bd37129",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/asym01-crediti/v1/credits.json": "4443cbf7a39bac8ed9be49ade171663bf4ba15121e98537d150b34bc91abbaa9",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/asym01/v1/SHA256SUMS.txt": "f90b9eeed43837522780e55b8266ce1df73bf7510df0e0a3168fc27670caf3e5",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/asym01/v1/model.json": "103864597421285584e979636717b0a326e641d4ee83e5989680005e820feac7",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/eth06/turn84-v1/SHA256SUMS.txt": "64ecc9405947803b92d4c0b338adbdfec60d7f7f8f34c06f69a261d7d95919be",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/eth06/turn84-v1/plateau-84a.json": "8c4850469e741d21153e5bb8f485e41840cfc709a7f7664f181730ec1e6bf065",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/h3-timing/v1/SHA256SUMS.txt": "5096f5bb5bc4e2210078d46d0af254b8bb5dce79ab495ec8c5cf4aa695ff3b93",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/h3-timing/v1/profile.json": "3721d65c3d51862fb805f3144b8517917c97c6979f21c3139972185245e71dff",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/h3-timing/v1/receive.json": "53577c160510cc1a36147c42ef4a5ff350ff59066f08fee2ef535a720bf4a17a",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/h3-timing/v1/storage.json": "2b63a1d184cda963d0b2d6ffc8b1169880eb3cdd4f2cd1744917f21bb11b2503",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/mem03-close/v1/SHA256SUMS.txt": "8d17b9461ad48dcee0dfb4db00e32e421b8acb2d6c4e2fab63fafe953099a924",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/mem03-close/v1/aa.json": "169ad361a3b6ef87d7b3bf4cd0c277e89bc53684018ba4319c89894ba6fd1681",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/mem04/v1/SHA256SUMS.txt": "84ff7b7301a97951baa19870829ae445f4e114ac7ba245e3c8ce43d22dca911a",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/mem04/v1/budget.json": "c1af5479965c95842c749cf84a24ed5c02dc835e93ae401ce0fedcb4b05a78e4",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/mem04/v1/report.json": "2c65cee9644c2ca51c213e0bd032f6c0093db59934e54a64d050d15fae196415",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/mem04b/v1/SHA256SUMS.txt": "0511a021c752bf6c296c4632b8a16d966309cebbd30b99bf1ac8d7a71cd2b8c6",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/mem04b/v1/report.json": "62314bf72e8f397ad06dc97c7b78ec004197b496883fc022ba9b7ca01c439986",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/mem04c/v1/SHA256SUMS.txt": "97091179673251119da7c8286e1a0ae19d729101c80e55354126a3e0dfe8a45a",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/mem04c/v1/services.json": "488707eb4ef5d2ee2a0d5064f3de59f99dba71b279d608ea61c4ae5baf72af1d",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/opt-04/final-v1/SHA256SUMS.txt": "03ec99fbf06d7d2c6c53f59dc16f704fbff34cc1868336564a9dced55676e8e1",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/opt-04/final-v1/replay.json": "b764bdc6bc89a2ba4888638c0071101b78ecaa2e4806a2f918c473d00e97c793",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/phy01/v1/SHA256SUMS.txt": "d36b25b3106d6cec5808f8f8e5efd9016b4f797d4b6a2d33e7e6286d05e2c09f",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/phy01/v1/off01.json": "12db3c3924c79126b2cc4ffe0527337d4cacc8482a8c9d48b4a10aa920aff27e",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/phy01/v1/off02.json": "2d31354ec857299dbc8445502df5174af55dc17061c8aa37a087341446b53cbe",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/sim07/v1/SHA256SUMS.txt": "53796549332da0efc7bc20933a41e6e86766e0903e8667464fec996e7fbf7792",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/sim07/v1/score.json": "80ca7d7f6dc77675f3a3436b99d8611946317ad6dde8ca953e57b5aae7427e38",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/sim07/v2/SHA256SUMS.txt": "b7a80569bd0e304a7583099e9d4ed8e6bf9f0d625972888ae3f7c91f1b2e255f",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/sim07/v2/tcp.json": "fa51c990ea990f52c89dc8f6a4ae9b175762b3a14646188082d5c07c4ea64790",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/sim07c/v1/SHA256SUMS.txt": "a6501f3ab26cd36698e52317454e07d0ca3967b3e978ff560527d0a7770c75e9",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/sim07c/v1/report.json": "a0cd200d10f6ed097c172bb06797087cccf05b5762b66b57add65652ea3a4444",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/sim09/rc2-v1/SHA256SUMS.txt": "de37430dc7216f985951c4a46efbc30cdbcaa85869e423312b9f13ca3afb8bd3",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/sim09/rc2-v1/idle.json": "45cef1b5e7247c257ec022d589bb0202ce24172213d0d26b06089d1e7a03b281",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/tcp-replay/v1/SHA256SUMS.txt": "b01ce4bbc2fddac3481d7a9f673b5f2bb9d90f130b12c15e4b0a67175e664004",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/tcp-replay/v1/report.json": "5e6514df0f50b6ee1c3de735585f66de5ca0a968f528836007508be57c75c79e",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/tx-reclaim-01/v1/SHA256SUMS.txt": "78f67c6b6f1503c86b2e4ae620fc8fbd87b87b01e9f6c1514be0dadca1ca4070",
+    "90e2d4f45ff7965cbc0024511ab1960997f8c5f9:wiki/docs/testing/evidence/tx-reclaim-01/v1/observed.json": "d1e211c1d18d74bfab6bca1bffe2ae5e30e80b528f0c14e74ebc0a2e1c3ae6db",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/asym-01-phy/v2/SHA256SUMS.txt": "82f74db5b9be3118d7646ff8e06d724a3454b6b0aa87a16970556fb4d2e2d988",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/asym-01-phy/v2/manifest.json": "44e87919243783c108ce7538de8a025b2cdf1a66d38fb4e60620e63368acd91b",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/asym-01-phy/v2/samples.json": "0c1b94384d5911ac2378f57bf1fbf4cc3d3bda92e41a854bb994513b5dd69d22",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/asym-01-phy/v5/SHA256SUMS.txt": "fec02bdc467c5899c2e106caf7c03516e50656ac504ecbceb7534487200ada6b",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/asym-01-phy/v5/ethtool-S-eth1.txt": "5840c6d6267d73f917ba53fea3dd4cac22322e9a0eef168d301ded3dc579b7f3",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/asym-01-phy/v5/first.json": "5fef7ff29bdb4fe4a6bfeb86216916e6ab6881736f8266191662b44075eef2d7",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/hr-softirq-01/ge0-v1/SHA256SUMS.txt": "c92c6541bb119e8a3a700572f4a0cf08624546115131cf51654828b07acc5a74",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/hr-softirq-01/ge0-v1/samples.json": "26632c50b4e4cb0a242bbc6977926a33570417f79451ff56fde662dcf09dc1d7",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/hr-softirq-01/ge1-v2/SHA256SUMS.txt": "cd6b34c1754eef6c414684bcc766142df320b0801bb76873d724137fe2808332",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/hr-softirq-01/ge1-v2/samples.json": "bc49ed35fda08f8b2df1c393516e1236589824cd14e81f37ca1bebc80fd42519",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/smart-final-01/rc2-v1/SHA256SUMS.txt": "67e65a07f1d699b2541c07ef1d14db44c7b5ef2b43f553793783cae7220acfb1",
+    "9427f078342b52bb1b60de902ff06e583de2ed0a:wiki/docs/testing/evidence/smart-final-01/rc2-v1/p1.json": "f9694f157ba0a15164152d05964c102d47b6f013209d98db2b6b46bb6cd9197f"
+  },
+  "workload": {
+    "RC2_idle_pct": {
+      "closed": 5.11651,
+      "overview": 5.473091
+    },
+    "historical_SMART_active": {
+      "counts": {
+        "observed_wakes": 0,
+        "power_probes": 38,
+        "smart_acquisitions": 0,
+        "smart_attempts": 0
+      },
+      "elapsed_s": 614.13,
+      "power_cpu_ms_per_probe": 188.684
+    },
+    "kit": {
+      "diag2": {
+        "notes": "ad72b9b94583268cc0c166bde4c6cb81d798a5d4b645123269433a77741b3848",
+        "p1": "809b8018ee4db24978fd29785d406a3a7aa28e249a14ac40bc869cf8461d8e90"
+      },
+      "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+      "hz": 100,
+      "md_kib": 128,
+      "nfs_max_kib": 256,
+      "notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+      "rx": 128,
+      "rx_us": 250,
+      "tx": 512,
+      "tx_us": 0
+    },
+    "release": {
+      "delta": {
+        "/etc/revival/release": [
+          "db75e01cb9dc6bbd647df83fc09e67d45b2442075bf6d0ae5522fe5918e5b687",
+          "a9034b5602e852d6a5aa93c4266227960a8b60b36dfbe05f6be8faa0be89905f"
+        ]
+      },
+      "p1": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+      "source": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "version": "1.91-rc2"
+    }
+  }
+}

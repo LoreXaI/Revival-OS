@@ -1,0 +1,343 @@
+{
+  "gcc": "13.3.0",
+  "host_arm_vectors": {
+    "c1": 2400,
+    "c2": 2400,
+    "direct": 2400,
+    "dual": 2400
+  },
+  "hypothetical_cpu_pp": {
+    "4000": {
+      "100": 0.025,
+      "20": 0.005,
+      "50": 0.0125
+    },
+    "79657": {
+      "100": 0.497856,
+      "20": 0.099571,
+      "50": 0.248928
+    }
+  },
+  "iproute": {
+    "images": {
+      "combined-8": {
+        "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+        "options": "OPTIONS := [mtu [lock] NUM] [advmss [lock] NUM]",
+        "p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "version": "BusyBox v1.37.0 (2026-12-01 10:05:30 CET)"
+      },
+      "rc2": {
+        "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+        "options": "OPTIONS := [mtu [lock] NUM] [advmss [lock] NUM]",
+        "p1": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+        "version": "BusyBox v1.37.0 (2026-12-01 10:05:30 CET)"
+      }
+    },
+    "parser": "c195044be337fe89d12ae90d30d726d7f6786839151cf8301856c5d9c39a2eeb"
+  },
+  "layout": {
+    "L1_CACHE_BYTES": 32,
+    "__alignof__(struct tcp_sock)": 32,
+    "offsetof(struct sock, sk_daddr)": 0,
+    "offsetof(struct sock, sk_dport)": 12,
+    "offsetof(struct sock, sk_family)": 16,
+    "offsetof(struct sock, sk_num)": 14,
+    "offsetof(struct sock, sk_rcv_saddr)": 4,
+    "offsetof(struct tcp_sock, rcv_wnd)": 1232,
+    "offsetof(struct tcp_sock, rcvq_space)": 1344,
+    "offsetof(struct tcp_sock, window_clamp)": 1204,
+    "sizeof(struct tcp_sock)": 1728
+  },
+  "sources": {
+    "eth-06/a/napi96/a/notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+    "eth-06/a/napi96/a/obj/.config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "eth-06/a/napi96/a/obj/net/ipv4/.tcp_input.o.cmd": "3c2f5204b49a05ff0acea95043e7a7ee98e9a54061521b9120c731378ce1b324",
+    "eth-06/a/napi96/a/obj/net/ipv4/.tcp_output.o.cmd": "aa0f88711d7fb9aee2a7e3906988c40bbbad075a07d15e96aaa6e0d4823847b9",
+    "eth-06/a/napi96/a/obj/net/ipv4/tcp_input.o": "44d528bf05fc52bcc1e0ba867b2b2f8ad626c5c6f97a9c5694130194a9df0866",
+    "eth-06/a/napi96/a/obj/net/ipv4/tcp_output.o": "dac09b28027706436ed2cbf34d66d4ecdd3e8dcd686920e538da50c21b914153",
+    "raid1-read-03/c-b/micro/kernel/target/original.c": "415f9bad3f240660c62eb7add90a77862431bdda54dc3c4512a36c68f2bda147",
+    "raid1-read-03/c-b/micro/kernel/target/original.h": "67f98e7975d80b6eb526b40e71ea26962e7e05278d9f2637dfb641dea7d52db5",
+    "raid1-read-03/c-b/micro/source/include/linux/tcp.h": "8738baf0d2930b4ad358c53f4388740117b637233d943e2cc91e9ee1bdd6bc46",
+    "raid1-read-03/c-b/micro/source/include/net/tcp.h": "8354360d829cfc7fc876c5d49124735d5e2dc300eadea1fe0a272dec1b216fff",
+    "raid1-read-03/c-b/micro/source/net/ipv4/af_inet.c": "b6635573f909dd72b0cd90d5aabbe2ce42ecc2815500cd845debdcd50c14eb2d",
+    "raid1-read-03/c-b/micro/source/net/ipv4/tcp.c": "c6b7a289575b036e85bee9649eace02f2018f155e543de15df89f88dac47e5dd",
+    "raid1-read-03/c-b/micro/source/net/ipv4/tcp_input.c": "e916c1fe7dd1f1938ba582b80edce434ff50e4c6f07c969a80738b810fa29e80",
+    "raid1-read-03/c-b/micro/source/net/ipv4/tcp_ipv4.c": "47871aaddedb397d60b11e57a7664ea27585aeb378aee88e75b94620e3294a68",
+    "raid1-read-03/c-b/micro/source/net/ipv4/tcp_minisocks.c": "2317fefaf7199c4a5724df653dace65f1f8f7174558b8a55bacc740aa9550eb7",
+    "raid1-read-03/c-b/micro/source/net/ipv4/tcp_output.c": "56ad53cbb1b75e39cf6ea350a907277ccb66a12ac2a96a96753a61a403e69ed1",
+    "raid1-read-03/c-b/micro/source/net/socket.c": "c1270e09f83e85ea90ac7db9502e274776b727a7889b7cc33b66335fb9a7122c",
+    "raid1-read-03/c-b/micro/source/net/sunrpc/svcsock.c": "97c181ef52240729d308128f8b3255b919e2a7b4ef96cae6016b25b2f868550a"
+  },
+  "variants": {
+    "c1": {
+      "tcp_input": {
+        "bytes": {
+          "bss": 20,
+          "data": 156,
+          "text": 40437
+        },
+        "functions": {
+          "revival_tc_set": {
+            "frame": "push {fp, ip, lr, pc}",
+            "insns": 28,
+            "loads": 3,
+            "stores": 5
+          },
+          "tcp_rcv_space_adjust": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 139,
+            "loads": 35,
+            "stores": 15
+          }
+        },
+        "sha256": "1eac72f8ad2c70e48c89e748950825108515078a36826f03323ef370e9db9c34"
+      },
+      "tcp_output": {
+        "bytes": {
+          "bss": 0,
+          "data": 126,
+          "text": 24863
+        },
+        "functions": {
+          "__tcp_select_window": {
+            "frame": "push {r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 158,
+            "loads": 40,
+            "stores": 2
+          },
+          "__tcp_transmit_skb": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 604,
+            "loads": 160,
+            "stores": 82
+          }
+        },
+        "sha256": "8bae441faec2da24c5d8d502d9bbb14e397a9045dee840b82613872620f7f7e1"
+      }
+    },
+    "c2": {
+      "tcp_input": {
+        "bytes": {
+          "bss": 12,
+          "data": 156,
+          "text": 40201
+        },
+        "functions": {
+          "revival_tc_set": {
+            "frame": "push {fp, ip, lr, pc}",
+            "insns": 24,
+            "loads": 3,
+            "stores": 3
+          },
+          "tcp_rcv_space_adjust": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 110,
+            "loads": 26,
+            "stores": 14
+          }
+        },
+        "sha256": "b8c35622f7f049dd6ea5e8a47b20471f88c5c6cfc0171c6f8292b14cf16311b7"
+      },
+      "tcp_output": {
+        "bytes": {
+          "bss": 0,
+          "data": 126,
+          "text": 24799
+        },
+        "functions": {
+          "__tcp_select_window": {
+            "frame": "push {r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 143,
+            "loads": 35,
+            "stores": 2
+          },
+          "__tcp_transmit_skb": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 604,
+            "loads": 160,
+            "stores": 82
+          }
+        },
+        "sha256": "94a09fee3dc20c98ef29bb4e7d3424ad15069f2afedce05837246ac6868c348d"
+      }
+    },
+    "direct": {
+      "tcp_input": {
+        "bytes": {
+          "bss": 0,
+          "data": 160,
+          "text": 40165
+        },
+        "functions": {
+          "revival_tc_set": {
+            "frame": "push {fp, ip, lr, pc}",
+            "insns": 15,
+            "loads": 2,
+            "stores": 1
+          },
+          "tcp_rcv_space_adjust": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 110,
+            "loads": 26,
+            "stores": 14
+          }
+        },
+        "sha256": "7a99098bf019aa8b4d24b7bca1d0484da2700e3e4806d200c904a33b6573fdec"
+      },
+      "tcp_output": {
+        "bytes": {
+          "bss": 0,
+          "data": 126,
+          "text": 24767
+        },
+        "functions": {
+          "__tcp_select_window": {
+            "frame": "push {r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 136,
+            "loads": 34,
+            "stores": 2
+          },
+          "__tcp_transmit_skb": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 604,
+            "loads": 160,
+            "stores": 82
+          }
+        },
+        "sha256": "517756bafe0254784712ce835f9f947a75783eec6a061b0f3aac79bdfc0793d9"
+      }
+    },
+    "dual": {
+      "tcp_input": {
+        "bytes": {
+          "bss": 20,
+          "data": 156,
+          "text": 40453
+        },
+        "functions": {
+          "revival_tc_set": {
+            "frame": "push {fp, ip, lr, pc}",
+            "insns": 32,
+            "loads": 3,
+            "stores": 5
+          },
+          "tcp_rcv_space_adjust": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 139,
+            "loads": 35,
+            "stores": 15
+          }
+        },
+        "sha256": "1b3e154f5ab7c85d97d55cb89e71ec80ec91c96e3f4daec78783168e9590c9ee"
+      },
+      "tcp_output": {
+        "bytes": {
+          "bss": 0,
+          "data": 126,
+          "text": 24863
+        },
+        "functions": {
+          "__tcp_select_window": {
+            "frame": "push {r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 158,
+            "loads": 40,
+            "stores": 2
+          },
+          "__tcp_transmit_skb": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 604,
+            "loads": 160,
+            "stores": 82
+          }
+        },
+        "sha256": "8bae441faec2da24c5d8d502d9bbb14e397a9045dee840b82613872620f7f7e1"
+      }
+    },
+    "ref": {
+      "tcp_input": {
+        "bytes": {
+          "bss": 0,
+          "data": 156,
+          "text": 40105
+        },
+        "functions": {
+          "tcp_rcv_space_adjust": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 110,
+            "loads": 26,
+            "stores": 14
+          }
+        },
+        "sha256": "44d528bf05fc52bcc1e0ba867b2b2f8ad626c5c6f97a9c5694130194a9df0866"
+      },
+      "tcp_output": {
+        "bytes": {
+          "bss": 0,
+          "data": 126,
+          "text": 24659
+        },
+        "functions": {
+          "__tcp_select_window": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, fp, ip, lr, pc}",
+            "insns": 113,
+            "loads": 25,
+            "stores": 2
+          },
+          "__tcp_transmit_skb": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 604,
+            "loads": 160,
+            "stores": 82
+          }
+        },
+        "sha256": "dac09b28027706436ed2cbf34d66d4ecdd3e8dcd686920e538da50c21b914153"
+      }
+    },
+    "trace": {
+      "tcp_input": {
+        "bytes": {
+          "bss": 20,
+          "data": 156,
+          "text": 40793
+        },
+        "functions": {
+          "revival_tc_set": {
+            "frame": "push {fp, ip, lr, pc}",
+            "insns": 32,
+            "loads": 3,
+            "stores": 5
+          },
+          "tcp_rcv_space_adjust": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 223,
+            "loads": 70,
+            "stores": 21
+          }
+        },
+        "sha256": "8bd0e97368b1593e6d76a0c7c7902cceacc689f7ffbb3e533931165e934fad51"
+      },
+      "tcp_output": {
+        "bytes": {
+          "bss": 0,
+          "data": 126,
+          "text": 24951
+        },
+        "functions": {
+          "__tcp_select_window": {
+            "frame": "push {r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 179,
+            "loads": 50,
+            "stores": 4
+          },
+          "__tcp_transmit_skb": {
+            "frame": "push {r4, r5, r6, r7, r8, r9, sl, fp, ip, lr, pc}",
+            "insns": 604,
+            "loads": 160,
+            "stores": 82
+          }
+        },
+        "sha256": "ff10dbf8e967edcc02142a1dc5a538ae25018e4ddf299b9702e1f45b1c67e686"
+      }
+    }
+  }
+}

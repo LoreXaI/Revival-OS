@@ -8,6 +8,10 @@
 
 **[SIM-09 · Quali prove fare su DIAG v3?](sim09.md)** · [CPU H3 RC2](sim09.md#h3-rc2) e selezione delle prove TX, RA e RX.
 
+**[TCP-CREDIT-01 · Credito RX e pacing TX](tcp-credit-01.md)** · Verifica ARM, NFS persistente e selezione delle politiche.
+
+**[TCP-CREDIT-02 · Conviene anticipare la decisione?](tcp-credit-02.md)** · Timer, domanda applicativa e riuso della cache.
+
 **[Kirkwood 1.91 · Tempi H3](h3-timing.md)** · Ethernet, CPU a riposo e letture RAID1.
 
 **[DIAG v3 · Quale immagine sottoporre ad A e B?](diag-v3.md)** Guard, anticipo selettivo e recupero RAID1. [Parallelismo nativo e blocchi residui](diag-v3-storage.md).

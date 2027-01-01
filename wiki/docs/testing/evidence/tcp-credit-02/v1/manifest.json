@@ -1,0 +1,54 @@
+{
+  "attachments": {
+    "ablation.json": "915db9c7a40af63795ce203bbdb32a64aa327398f39766d20cfac6a54c3a8d10",
+    "timers.json": "ea452d490f65290c67b3f7a2dbca602ac5fca9960f8280e5e036c9646c68852a"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Serie REF ARM926 già acquisite, ablation modellistica e due file sintetici su host Linux, nessun accesso al banco",
+  "reproduce": "Da tools/kirkwood-sim usare tcpcredit/review02/timers.py e tcpcredit.review02.ablate sugli ingressi TCP-CREDIT-01, vedi testing/tcp-credit-02.md",
+  "sources": [
+    {
+      "commit": "3bc22eaa3ca2013e7d5b12c8d7ef2508174b264d",
+      "path": "tools/kirkwood-sim/tcpcredit/review02/ABLATION.md",
+      "sha256": "16f4cd1dc2e1978194eb0f1d60f6fe6856146f6d2ff65e5fe70c6663557f5663"
+    },
+    {
+      "commit": "3bc22eaa3ca2013e7d5b12c8d7ef2508174b264d",
+      "path": "tools/kirkwood-sim/tcpcredit/review02/ICTCP.md",
+      "sha256": "d9ca4734fde6c83ef28486bf4d5f7184895e3a67baaa0f38a6f696755acae138"
+    },
+    {
+      "commit": "3bc22eaa3ca2013e7d5b12c8d7ef2508174b264d",
+      "path": "tools/kirkwood-sim/tcpcredit/review02/TIMERS.md",
+      "sha256": "66f94f8ffd345a270563acbcba986f34f3d9d78de849ce2bab8cfc8d30560861"
+    },
+    {
+      "commit": "3bc22eaa3ca2013e7d5b12c8d7ef2508174b264d",
+      "path": "tools/kirkwood-sim/tcpcredit/review02/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "commit": "3bc22eaa3ca2013e7d5b12c8d7ef2508174b264d",
+      "path": "tools/kirkwood-sim/tcpcredit/review02/ablate.py",
+      "sha256": "8d893cb8e6b9882d21420c7b11b7174199544c49305da6ea034675f14ce1083e"
+    },
+    {
+      "commit": "3bc22eaa3ca2013e7d5b12c8d7ef2508174b264d",
+      "path": "tools/kirkwood-sim/tcpcredit/review02/test_ablate.py",
+      "sha256": "cb3ca2bca7dbf884a31ccfab5a5cc5ee3ef66f0582443cef4dacfec1c06ed6bb"
+    },
+    {
+      "commit": "3bc22eaa3ca2013e7d5b12c8d7ef2508174b264d",
+      "path": "tools/kirkwood-sim/tcpcredit/review02/timers.py",
+      "sha256": "23a266a9b276494b677f698a6a1886ac8da233a7e9c4aa3b8fc4326a2b91f066"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/learning.py",
+      "sha256": "673d7c30cb3b014cd86bd0169063c645eb8c6b0d5e1dedb860870ecffff0bf9c"
+    }
+  ],
+  "topic": "tcp-credit-02",
+  "units": "B, KiB, MiB, MiB per secondo, us (guest), ns (simulazione), tick HZ100, eventi, pagine, SHA256",
+  "version": "v1"
+}

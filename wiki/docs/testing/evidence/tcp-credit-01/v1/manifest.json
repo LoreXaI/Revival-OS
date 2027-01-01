@@ -1,0 +1,193 @@
+{
+  "attachments": {
+    "arm.json": "581ef5d8178d7aaa9397aeb9ef4988b01306d9d196554203ecbb3ade846541b1",
+    "guest.json": "486ae4a100022a563c1d3dff2aedc53fe131f6e3fd5387f3fa902426bbd9dad8",
+    "history.json": "ea4dcf062d5334982b6867a1504a5c6bddf7b0bf13e0de9f35ee7822beccf07e",
+    "learning.json": "c39adb09c744035b6bf54df97e9c7c5a766398ec1014cc39eb854b17e68e66cb",
+    "pacing.json": "d1e0c8bf039f6d4b14f7188e8881331b936ed06146f250c0e31384ee15304988",
+    "screen.json": "d8bdea33eb34099c2a588f49fb7df9c85ed85750265354118b61dbbb4c916503"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Clock ARM926 condiviso e NIC virtuali. Costi e azioni nel modello sono sensibilità. Per console e catture serve archivio privato.",
+  "reproduce": "Da tools/kirkwood-sim vedere tcpcredit/{history,arm,guest,model}/README.md e testing/tcp-credit-01.md. Codice fc654635.",
+  "sources": [
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/arm/README.md",
+      "sha256": "21174b21f86ac7f6e489863c59084db004c255d4cbf47f65876adf2cd6b3d23e"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/arm/build.py",
+      "sha256": "98bfcc3a6bd3f8a660cd30d6d80e347fbff994eb015ea509cfdbd5eefe05a52c"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/arm/credit.inc",
+      "sha256": "c28c17d5ae1ff3cf382956ac5c3541674440f86e0e4a06bc3829f0c892d56431"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/arm/direct.inc",
+      "sha256": "c680542176d4a6a6877df441752dc4ea94900ef1dd44a52744e74ac1f1121d40"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/arm/extras.py",
+      "sha256": "d40dfd1ee154ee45ec9e4c03f7c1dd1936ceff994eabd58efe0c5655f2b2b614"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/arm/fixture.c",
+      "sha256": "e1a6dcfb22db031d36fbcb6d8352bf269e40d841ad27902d7961cb439ad4923e"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/arm/pacing.py",
+      "sha256": "2f8bb22b5c80c3921af2b1475621fe08df2aae3203adbda9f77f31865c4e348d"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/arm/patch.py",
+      "sha256": "5bb39d00b086895c180fd3ff3df74961fafa7d80a1d15a68711fd05c4cc773c6"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/PLAN.md",
+      "sha256": "cde2a94f7d03d38bc09bf1b946d72c17d29553553eaf52aef7c1a37190e057e6"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/README.md",
+      "sha256": "1a23f113c1cb3c4c5061b6eea56b8fa28a4b91d960109a199ac4cc84dc0585c6"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/bench.c",
+      "sha256": "2d7275bbb9d7d7fb0c1dd95a3168aef7f5f661eecd597e1deb8841337d54e6b8"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/build.sh",
+      "sha256": "7332d1e933bd61ed9352cd4c38af208d1223a5d580f6f9d262487841a5bbdb38"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/control.inc",
+      "sha256": "98e049f075ae8d1b57d4a1c914b976ae61ea15947c955c35c05bf7c9effe13fc"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/instrument.py",
+      "sha256": "90ea686f9a3f2582a8ec196d224eaed7ea2a24b67d466a0934f94ab5514815d4"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/launch.py",
+      "sha256": "cacefa3a28d339df8e2e371766644fcc3d5c1bb5d8c2342cbbcb2cfe79ec8761"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/ns.c",
+      "sha256": "5b2b775f3a8935d4446c54192e359c69e234f451a76fdbf1c9b6bda13786414a"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/pacing.inc",
+      "sha256": "f445dcbfc297246cbfc0120e40941e50d548d8669eb572e1aaf4025675142a2a"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/pacing.py",
+      "sha256": "bcfdda1e5a21d7cc2a080204ca79c2a28af65e27536f7ffc6fd242e8f201602f"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/reduce.py",
+      "sha256": "02c1ff2b58c59adb785fdf93a7ae329f16defe56076a7f5465f1eff75ba08ebf"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/run.sh",
+      "sha256": "8da5e8c82c1f168589fbb152501125a45566a3944941dce6d50e14d3b864a1ed"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/test_replay.py",
+      "sha256": "cd53a31b7db0d2557cd137bc18469e791869406d8d75e1553dd45d1b6231eaf2"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/guest/wire.py",
+      "sha256": "e90767fbc2c209a17d939f311c2d57d85752e90403c242b9f18722b0c4d14413"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/history/README.md",
+      "sha256": "850c6b1d302cd4766fb4f9689374ab937c7ed84cd83621d8750d97478d046169"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/history/__init__.py",
+      "sha256": "e914bd99d0cdc2dade38c4f7ad1c5a4c0abc2ecbf3a6193d65ab61620c52e702"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/history/__main__.py",
+      "sha256": "e4bde14bc2a1ccab740d3d43cc503e9c5d95efac8fc500c9d80a627dc97e5538"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/history/test_history.py",
+      "sha256": "64153cd365fb2057788e2c3cc3dc8ae0b56255b82e1ccc369b9f10f910670a06"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/PLAN.md",
+      "sha256": "f2b21e28707852d80751d791125000240e787ee30633088eabff8ad96a9dd8b7"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/README.md",
+      "sha256": "c2a3df3a5be3bc9d4c1cfb747e453bb0e632cd5af7ae74b007c92f773bb50d0f"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/__init__.py",
+      "sha256": "9749c4ae0690e28fc9b0392101aa4b82ea84fe2c0825cb4e807d22dca8a486db"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/__main__.py",
+      "sha256": "be0e1efa538eabc5d1dfde23eadf0109afa1d2a880b2a5047356bf35b5659047"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/learning.py",
+      "sha256": "673d7c30cb3b014cd86bd0169063c645eb8c6b0d5e1dedb860870ecffff0bf9c"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/loop.py",
+      "sha256": "33796b2de6e4ff35786a926f8d59c2f5f143121436a13d09365270911850b4bd"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/test_loop.py",
+      "sha256": "84686e50b6c55b310770f0447fb50b1a327bcba5dac0ded26a62d52b41b7907f"
+    }
+  ],
+  "topic": "tcp-credit-01",
+  "units": "B, KiB, MiB, MiB per secondo, us (guest), ns (simulazione), tick HZ100, eventi, pagine, SHA256",
+  "version": "v1"
+}
