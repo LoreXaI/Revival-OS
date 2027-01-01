@@ -1,0 +1,103 @@
+{
+  "attachments": {
+    "decision.json": "8ebdca7476240e13575c18ebee97ff88c1bad887cc8446568f2546704447d14f",
+    "local.json": "9769817aff22b3e434d3463cda9f0f16122cc3394949737ef7292c33b26970cb",
+    "replay.py": "7f80d530508eb6e6166491b5bcf76460c5ee136b6442e0a9cf4bd15ac143e092",
+    "return.json": "7e41afc84c1018d76507a4ced6761e76ae827e12b01f278aac1d497d518bb0a8"
+  },
+  "conditions": "TS-419P+, 03B-C, p1 1.91-rc2, md0 RAID1 ext4, 264 MiB a offset 1 GiB, cache fredda, richieste da 128 KiB.",
+  "custody_ms": {
+    "read03-local-global512-02": {
+      "readback_to_drained_ms": [
+        5838,
+        5358,
+        5398
+      ],
+      "total_ms": 33440
+    },
+    "read03-local-global512-04": {
+      "readback_to_drained_ms": [
+        5809,
+        5419,
+        5368
+      ],
+      "total_ms": 31531
+    },
+    "read03-local-order-a-02": {
+      "readback_to_drained_ms": [
+        5798,
+        5348,
+        5428,
+        5440
+      ],
+      "total_ms": 39080
+    },
+    "read03-local-order-b-01": {
+      "readback_to_drained_ms": [
+        5758,
+        5388,
+        5468,
+        5468
+      ],
+      "total_ms": 39360
+    }
+  },
+  "limits": "Misure locali. Dati VM assenti. Niente tagli brevi, NFS esterno o concorrenza. I dati grezzi privati servono a rivalutare cache, integrità e singoli intervalli.",
+  "limits_s": {
+    "active": 90,
+    "hold": 120,
+    "minimum_before_arm": 30,
+    "recovery": 60
+  },
+  "method": "Differenze fra i contatori prima della lettura e a drenaggio completato. Tempi di consegna sul lettore. Azzera la contabilità delle varianti solo un nuovo armamento diverso da zero.",
+  "outcome": "MD128. Margine MD512 inferiore alla dispersione dei due REF in entrambi gli ordini.",
+  "private_provenance": {
+    "LIVE-PC-02.sha256": "15bd66c445c0f73bbe142f5efcd563201fd21566d1114ab0f0d91dc505e70174",
+    "LIVE-PC-03.sha256": "dd74e7b539d4b54d5482577ac15e234ba9119fe7b9509442f64bdb475b75bfd6",
+    "LIVE-PC.sha256": "b8c54be98990c79acaba29575527a874ec98034aab5869837a47ae44be713cb7",
+    "READY.sha256": "40e23967b33a6bce05448ac868f9437e23182be5b20bf82ef2838e68e812308f",
+    "nor/forward/installed-before-smart-publication.json": "8a2c6c77157366f9f4fc3220f0129df6969b0f15cd1dd7a39c128fb5375df2b0",
+    "nor/return/ref-release-evidence.json": "cd296242bc2865c2b662cc7e2ab66ec532f58c9f7c06a59ca36dc2ded8583e58",
+    "order-a-02-warm/warm.json": "7045f82f019064e8cbeb8882b6885c09ceefa380fd02862cd47d114304161b41"
+  },
+  "private_root": "raid1-read-03/b-phy",
+  "reducers": {
+    "local03.py": "4e771b4c613f98041764b99c83b47bf0470748735c74f91c620028392b8f2760",
+    "lot03.py": "f92b6c520101bb842c644c9ca1cc562d7cb02a6b1df8aa393a6ca2beb5113332",
+    "score.py": "f2869d117402e588de962c747641c7577a80c1fcbb1cd4f0abd7b29537bc9ae9"
+  },
+  "reproduce": "sha256sum -c SHA256SUMS.txt && python3 -B replay.py",
+  "sources": {
+    "03B-C": {
+      "commit": "6b7ffb755453a87fcba8f433d2cdf6e2d044fb03",
+      "path": "tools/raid1-read-03b/HANDOFF-B.md",
+      "sha256": "36d9645ce8e141d9bf04a995ba637304895cb815e5c87a27e58cba79c060d965"
+    },
+    "03C": {
+      "commit": "6b7ffb755453a87fcba8f433d2cdf6e2d044fb03",
+      "path": "wiki/docs/testing/raid1-read-03.md",
+      "sha256": "97cb73e1574ea53db4ced710754aa63d603d37e16354a502a9d76a08e8879b21"
+    },
+    "H3": {
+      "commit": "9427f078342b52bb1b60de902ff06e583de2ed0a",
+      "path": "wiki/docs/testing/h3-191.md",
+      "sha256": "5e28475dee01e7b30c3cc0fa1aa984e615abe35dd569ecedb917574019b7b569"
+    }
+  },
+  "topic": "raid1-read-03",
+  "units": {
+    "busy_ms_MiB": "CPU globale a 100 Hz fino al drenaggio, esclusi idle e iowait",
+    "first_B": "primo marcatore relativo",
+    "first_ms": "primo MiB",
+    "iowait_ticks": "tick da 10 ms",
+    "last_B": "ultimo marcatore relativo",
+    "maxgap_pages": "pagine da 4096 B",
+    "members": "rd0 e rd1 in ordine letture, fusioni, settori da 512 B letti, scritture, settori scritti",
+    "p50_ms": "mediana degli intervalli successivi",
+    "p95_ms": "rango superiore su 263 intervalli",
+    "p99_ms": "rango 261 su 263",
+    "softirq": "NET_RX e NET_TX",
+    "values": "MiB/s, REF iniziale, GROW512, COMPACT, REF finale, MD512"
+  },
+  "version": "physical-v1"
+}

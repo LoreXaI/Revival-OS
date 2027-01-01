@@ -5,11 +5,32 @@
     "usb.json": "1dd4538748d02fc93fbb96130e276aba0a434e87e83916bb62cde99bbf477669"
   },
   "candidate": "9427f078342b52bb1b60de902ff06e583de2ed0a",
+  "conditions": "TS-419P+, H3 RC2, MD128. Controllo passivo sullo stesso avvio della verifica di installazione.",
+  "limits": "Preparazione e prova passiva H3. Nessuna prestazione dedotta dal guest.",
   "method": "Estrazione dei campi pubblici della ricevuta passiva H3. Verifica del file p1 contro la rilettura di installazione sullo stesso avvio. Confronto di tutti i byte delle due immagini, dei moduli e del catalogo, controllo del layout con GCC ARM. Ricomposizione in ordine inverso da due alberi oggetto secondo HANDOFF-B.md. Richiede deposito privato.",
   "preflight_sha256": "3046869bdff9eab96de9e19e8a390f2d7c80500bf7a6c8611775bd2d18c7feb9",
   "protocol_sha256": "b79796c234120d5056f577936b59e6841dc54b08776c04bfc8a779e55c77fdc5",
   "raw_sha256": "1eb790713373fd10dc66f577ee287607dc296201ba18ab3c674da9279e744228",
+  "reproduce": "Estrazione dei campi pubblici della ricevuta passiva H3. Verifica del file p1 contro la rilettura di installazione sullo stesso avvio. Confronto di tutti i byte delle due immagini, dei moduli e del catalogo, controllo del layout con GCC ARM. Ricomposizione in ordine inverso da due alberi oggetto secondo HANDOFF-B.md. Richiede deposito privato.",
   "source": "6b7ffb755453a87fcba8f433d2cdf6e2d044fb03",
+  "sources": {
+    "03B-C": {
+      "commit": "6b7ffb755453a87fcba8f433d2cdf6e2d044fb03",
+      "path": "tools/raid1-read-03b/HANDOFF-B.md",
+      "sha256": "36d9645ce8e141d9bf04a995ba637304895cb815e5c87a27e58cba79c060d965"
+    },
+    "03C": {
+      "commit": "6b7ffb755453a87fcba8f433d2cdf6e2d044fb03",
+      "path": "wiki/docs/testing/raid1-read-03.md",
+      "sha256": "97cb73e1574ea53db4ced710754aa63d603d37e16354a502a9d76a08e8879b21"
+    },
+    "H3": {
+      "commit": "9427f078342b52bb1b60de902ff06e583de2ed0a",
+      "path": "wiki/docs/testing/h3-191.md",
+      "sha256": "5e28475dee01e7b30c3cc0fa1aa984e615abe35dd569ecedb917574019b7b569"
+    }
+  },
   "topic": "RAID1-READ-03",
+  "units": "Byte, KiB, secondi e SHA-256",
   "version": "entry-v1"
 }
