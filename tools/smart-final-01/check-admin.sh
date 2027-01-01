@@ -17,6 +17,18 @@ cp /mnt/update "$state/$hash.h"
 cp /mnt/update.asc "$state/$hash.asc"
 echo "1 $hash 6398 1798640805 builtin 5528 0 6398" > "$state/state"
 chmod 600 "$state/"*
+if [ -x /usr/libexec/revival/verify-renewal ]; then
+    cd /run/revival-drivedb
+    cp /mnt/old.asc candidate.asc
+    if /usr/libexec/revival/verify-renewal; then exit 93; fi
+    test ! -e verified.gpg
+    sed -n '/^-----BEGIN PGP PUBLIC KEY BLOCK-----$/,/^-----END PGP PUBLIC KEY BLOCK-----$/p' /mnt/official.in >candidate.asc
+    test "$(/usr/libexec/revival/verify-renewal)" = 1924991999
+    cmp verified.gpg /usr/share/revival/smartmontools.gpg
+    cp candidate.asc "$state/certificate.asc"
+    chmod 600 "$state/certificate.asc"
+    echo 'PASS 2025 refused, 2030 verified on ARM'
+fi
 /etc/init.d/S42revival-smart-db start
 "$admin" smart-db > /tmp/db
 cat /tmp/db

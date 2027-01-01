@@ -1,0 +1,57 @@
+#!/bin/sh
+# Invoked only by smart-admin under its directory lock. No network or agent.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+cd /run/revival-drivedb
+[ "$#" = 0 ]
+root=DEC7AE47968B7C875947F2A9EA74AB25721042C5
+now=$(date +%s)
+[ "$now" -ge 1546028693 ]
+rm -f verified.gpg .records
+trap 'rm -f .records verified.gpg' EXIT
+pgp() {
+    /usr/bin/gpg --no-options --batch --homedir "$PWD" --no-tty --no-autostart \
+        --disable-dirmngr --no-auto-key-retrieve --no-auto-key-import \
+        --no-auto-check-trustdb --trust-model always --no-default-keyring "$@"
+}
+# Preserve revocations. Do not repair, merge or strip certifications.
+pgp --keyring /dev/null --output verified.gpg --dearmor candidate.asc
+pgp --keyring "$PWD/verified.gpg" --no-sig-cache --with-colons \
+    --list-options show-sig-expire,show-unusable-uids,show-unusable-subkeys \
+    --check-sigs >.records
+awk -F: -v now="$now" -v pin="$root" '
+    $1=="tru" { next }
+    $1=="pub" {
+        if (++pub!=1 || $2~/[ierd]/ || $12!~/S/ || $12~/D/ ||
+            $6!="1546028693" || $7!~/^[0-9]+$/ || $7+0<=now+0) bad=1
+        expires=$7
+        next
+    }
+    $1=="fpr" {
+        if (++fpr!=1 || pub!=1 || $10!=pin) bad=1
+        next
+    }
+    $1=="uid" {
+        if (fpr!=1 || $2~/[ierd]/ || (uid && !certified)) bad=1
+        uid++; certified=0
+        next
+    }
+    $1=="sig" {
+        if (!uid) bad=1
+        if ($5==substr(pin,25) || $13==pin) {
+            if ($2!="!" || $13!=pin || $11!~/^1[0-3]x$/ || $16!~/^(8|9|10)$/ ||
+                $6!~/^[0-9]+$/ || $6+0>now+0 || ($7!="" && $7+0<=now+0)) bad=1
+            else certified=1
+        }
+        next
+    }
+    # Includes rev, rvk, sec, ssb, sub and any unknown record.
+    { bad=1 }
+    END {
+        if (bad || pub!=1 || fpr!=1 || !uid || !certified) exit 1
+        print expires
+    }' .records
+
+rm -f .records
+trap - EXIT

@@ -29,6 +29,30 @@ for f in "$cache"/profile-*; do test ! -e "$f"; done
 set -- -i -H -A -c -b exit -l error -l selftest
 compare cold "$@"
 compare hit "$@"
+meter() {
+    while read -r field n rest; do [ "$field" != processes ] || { forks=$n; break; }; done </proc/stat
+    read -r line </proc/$$/stat
+    set -- ${line##*) }
+    ticks=$(( ${12} + ${13} + ${14} + ${15} ))
+    read -r wall _ </proc/uptime
+}
+if cmp -s /usr/sbin/smartctl /mnt/trial; then
+    for order in 'builtin installed' 'installed builtin'; do
+        for variant in $order; do
+            bin=/mnt/builtin
+            if [ "$variant" = installed ]; then bin=/usr/sbin/smartctl; fi
+            meter
+            t=$ticks basefork=$forks w=$wall
+            i=0
+            while [ "$i" -lt 8 ]; do
+                LD_PRELOAD=/mnt/reply.so "$bin" -d sat,16 -n standby,90,91 "$@" "$PWD/disk" >/dev/null 2>/dev/null
+                i=$((i+1))
+            done
+            meter
+            echo "CPU $variant 8 $((ticks-t)) $((forks-basefork)) $w $wall"
+        done
+    done
+fi
 for f in "$cache"/profile-*; do cp "$f" wd; echo broken >>"$f"; done
 compare corrupt "$@"
 cmp "$f" wd

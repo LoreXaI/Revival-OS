@@ -146,6 +146,16 @@ static bool fetch(const char *url, char *data, size_t limit)
 
 /* The official Git branch already supplies signed raw bytes. Do not
  * rewrite, expand identifiers or parse untrusted contents before gpgv. */
+static const char root_key[]=KEY;
+static const char *keyring=root_key;
+#ifdef SMART_RENEWAL
+#include "renewal.h"
+static bool can_verify(void)
+{
+    return !access(VERIFY,X_OK) && !access(RENEW,X_OK) && !access("/usr/bin/gpg",X_OK)
+           && !access(KEY,R_OK) && !access(KEY ".expires",R_OK);
+}
+#else
 static bool can_verify(void)
 {
     char exp[32], *end;
@@ -154,13 +164,16 @@ static bool can_verify(void)
     return end != exp && !strcmp(end, "\n") && time(NULL) < t;
 }
 
+static bool persist_certificate(void) { return true; }
+#endif
+
 static bool signature(void)
 {
     const char *status = RAM "/.status";
     int fd = open(status, O_RDWR|O_CREAT|O_TRUNC|O_NOFOLLOW|O_CLOEXEC, 0600);
     if (fd < 0) return false;
     unlink(status);
-    char *const args[] = {VERIFY, "--homedir", RAM, "--keyring", KEY, "--status-fd", "1",
+    char *const args[] = {VERIFY, "--homedir", RAM, "--keyring", (char *)keyring, "--status-fd", "1",
                           RAM "/.signature", RAM "/.raw", NULL};
     char buf[8192];
     bool good = !command(args, fd);
@@ -274,6 +287,9 @@ static const char *prepare(struct generation *g, bool download)
     char path[160], asc[160];
     if (!download && g->rev == BASE) return NULL;
     if (!can_verify()) return "verification_unavailable";
+#ifdef SMART_RENEWAL
+    if (!choose_key(download)) return "certificate_unavailable";
+#endif
     if (download) {
         if (!fetch(URL,table,MAX_DB) || !fetch(URL ".raw.asc",sig,MAX_SIG)) return "download_failed";
     } else {
@@ -336,11 +352,13 @@ static int transaction(bool restore, bool update)
     }
     if (restore) return select_ram(&old) ? 0 : fail(4,"restore_failed");
     if (update) {
-        if (!strcmp(live.current.id,next.current.id)) return report(&live);
+        if (!strcmp(live.current.id,next.current.id))
+            return persist_certificate() ? report(&live) : fail(4,"certificate_persistence_failed");
         if (next.current.rev < old.high || next.current.rev <= live.current.rev)
             return fail(3,"older_database");
         next.high = next.current.rev;
         next.previous = live.current;
+        if (!persist_certificate()) return fail(4,"certificate_persistence_failed");
         char path[160], asc[160];
         paths(next.current.id,path,asc);
         if (!publish(STORE,path,table,strlen(table)) || !publish(STORE,asc,sig,strlen(sig)))
@@ -371,6 +389,8 @@ int main(int argc, char **argv)
         return read_state(RAM "/state",&s) ? report(&s) : fail(3,"invalid_state");
     }
     int rc = transaction(restore,update);
+    unlink(RAM "/candidate.asc");
+    unlink(RAM "/verified.gpg");
     unlink(RAM "/.raw");
     unlink(RAM "/.signature");
     return rc;

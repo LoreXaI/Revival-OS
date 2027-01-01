@@ -40,6 +40,15 @@ if admin:
     if sha(signature)!="f01804a72de798de3203d75487ef471a95cdf78dbf4e79c0fa373a2c0e38c96e":
         raise ValueError('signature')
     shutil.copyfile(signature,kit/'update.asc')
+    if 'OLD_ASC' in os.environ:
+        old=Path(os.environ['OLD_ASC'])
+        if sha(old)!='8485ced6f9c8ab624f05a4ef9e757613f4365de4c946cdd612c8c13e0487fbdb':
+            raise ValueError('old')
+        shutil.copyfile(old,kit/'old.asc')
+        official=f.with_name("official.in")
+        if sha(official)!='57ab903fbe7bf3ac2df7b2a1438c71db19d45daeef2042e777ccdfc2fb5f7fd9':
+            raise ValueError('source')
+        shutil.copyfile(official,kit/'official.in')
     import re
     uuid=sp.check_output(['debugfs','-R','cat /etc/revival/state-uuid',img],stderr=sp.DEVNULL).decode().strip()
     if not re.fullmatch('[a-f0-9-]{36}',uuid): raise ValueError("state")

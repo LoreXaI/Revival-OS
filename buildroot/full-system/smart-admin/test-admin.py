@@ -12,6 +12,13 @@ import tempfile
 
 assets = Path(sys.argv[1]).resolve()
 source = Path(__file__).with_name('smart-admin.c').read_text()
+renew=len(sys.argv) in (3,4)
+assert renew or len(sys.argv)==2
+historic=Path(sys.argv[3]).resolve() if len(sys.argv)==4 else None
+if renew:
+    assert sys.argv[2]=="--renew"
+    source="#define SMART_RENEWAL\n"+source.replace('#include "renewal.h"', Path(__file__).with_name("renewal.h").read_text())
+    verifier=Path(__file__).with_name('verify-renewal').read_text()
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
     os.chdir(work)
@@ -46,12 +53,21 @@ esac
                            ('/usr/sbin/revival-storage-maintenance',work/'maintenance'),
                            ('/usr/sbin/smartctl',work/'smartctl'),('/usr/sbin/revival-state','/bin/true')]:
         replace('"'+original+'"','"'+str(path)+'"')
+    if renew:
+        replace('"/usr/libexec/revival/verify-renewal"','"'+str(work/'check')+'"')
+        Path('check').write_text(verifier.replace('/run/revival-drivedb',str(ram)))
+        Path('check').chmod(0o700)
+        if historic:
+            assert hashlib.sha256(historic.read_bytes()).hexdigest()=="8485ced6f9c8ab624f05a4ef9e757613f4365de4c946cdd612c8c13e0487fbdb"
+            Path('smartmontools.gpg').write_bytes(sp.check_output(['gpg','--batch','--no-options','--dearmor'],input=historic.read_bytes()))
+        Path('smartmontools.gpg.expires').write_text('1767186736\n')
+        Path('official.in').write_bytes((assets/'official.in').read_bytes())
     replace('geteuid() || argc', 'argc')
     replace('s.st_uid == 0', 's.st_uid == getuid()')
     replace('!s.st_uid', 's.st_uid == getuid()')
     # No live URL is used in this fixture.
     replace('struct payload p = {data, 0, limit};', '''
-    if (strstr(url,"https:")) return load(strstr(url,".asc") ? "drivedb.h.raw.asc" : "drivedb.h",data,limit)>0;
+    if (strstr(url,"update-smart-drivedb")) return load("official.in",data,limit)>0;\n    if (strstr(url,"https:")) return load(strstr(url,".asc") ? "drivedb.h.raw.asc" : "drivedb.h",data,limit)>0;
     return false;
     struct payload p = {data, 0, limit};''')
     Path('sandbox.c').write_text(source)
@@ -91,6 +107,19 @@ esac
     assert r['sha256']==digest and r['rollback']
     assert (ram/'active').read_text()==digest+'\n'
     assert (ram/(digest+'.h')).read_bytes()==table
+    if renew:
+        cert=(store/'certificate.asc').read_bytes()
+        assert cert.startswith(b'-----BEGIN PGP PUBLIC KEY BLOCK-----')
+        if historic:
+            Path('official.in').write_bytes(historic.read_bytes())
+            run('smart-update',4,'certificate_unavailable')
+            assert (store/'certificate.asc').read_bytes()==cert and run('smart-db')==r
+        for bad in [b"invalid",cert+cert,cert[:len(cert)//2]]:
+            Path('official.in').write_bytes(bad)
+            run('smart-update',4,'certificate_unavailable')
+            assert (store/'certificate.asc').read_bytes()==cert
+            assert run('smart-db')==r
+        Path('official.in').write_bytes((assets/'official.in').read_bytes())
     committed = (store/'state').read_bytes()
     assert run('smart-update')==r and (store/'state').read_bytes()==committed
     shutil.rmtree(ram)
@@ -113,7 +142,10 @@ esac
     run('restore')
     assert run('smart-db')['source']=='builtin'
     Path('smartmontools.gpg.expires').write_text('1\n')
-    assert not run('smart-db')['available']
-    run('smart-update',4,'verification_unavailable')
+    if renew:
+        run('smart-update',4,'certificate_unavailable')
+    else:
+        assert not run('smart-db')['available']
+        run('smart-update',4,'verification_unavailable')
     assert not (ram/'active').exists()
     print('PASS signed DB, syntax, checks, lock, bad signature, corrupt recovery, idempotency, rollback, schedule')
