@@ -93,3 +93,21 @@ Il controllo negativo `rollback-test.py` esegue il ramo decisionale finale di ma
 4. La p1 precedente non è un'inversa operativa a 1/2. Serve la procedura di soccorso di B isolata dai dischi, senza passaggio automatico alla root dopo errore. Verificare prima di qualsiasi avvio il contenuto effettivo della p1, lo stato della transazione e la conservazione di GPT e p2. L'alternativa protetta include il solo scheduler corretto e mantiene la pausa con il vecchio spazio utente. Richiede verifica indipendente di compatibilità e firma. In dubbio restare in soccorso.
 5. Il nuovo boot rispetta la pausa prima di accodare lavori. Riprendere esplicitamente solo dopo nuova verifica. Un riavvio fra ripresa e ammissione lascia il turno senza legame volatile. Con identità, orologio e prove ancora validi servono nuova pausa e nuova ripresa. Non rimuovere i file a mano. Per il turno previsto del 1 gennaio alle 03 UTC la riassociazione scade l'8 gennaio alle 03 UTC escluse. Una prova scaduta o incoerente richiede riconciliazione separata. Il termine non è la soglia di sorveglianza del test lungo.
 6. Inversa ordinaria solo dopo 2/2 confermato da log e copertura, senza job, pause o intenti irrisolti. Conservare il giornale avanzato, mai ricopiarvi quello di partenza. Attestare servizi, supervisione, standby, temperature, BBL e notifiche. Le coppie firmate e la procedura fisica rimangono a cura di A e B.
+
+### Come controllare il recupero del turno su p2?
+
+A copertura 1/2 bloccare il percorso ordinario di aggiornamento. Il gestore può restituire zero dopo il ripristino automatico della sorgente, anche se la p1 prevista non è installata. La p1 originale non interpreta la pausa persistente. Per la revisione di A e B tenere separati recupero protetto, rilettura di p1 e verifica dello stato del turno. Il ritorno operativo ordinario qui verificato presuppone 2/2 e assenza di pausa.
+
+Replay esclusivamente offline, un guest alla volta. Servono i tre file p1 di laboratorio, la RootFS1 H3, la fixture GPT di RAID1-OPT, le immagini di stato e il rapporto dei sei avvii di migration.py. OUT indica la directory out della radice principale. NEW deve essere una directory inesistente. Per la sola verifica delle ricevute già archiviate utilizzare NEW uguale a "$F/c/receipts/final8/recovery-3" e saltare rescue-turn.py.
+
+```sh
+F="$OUT/lab-results/smart-final-01"
+MIG="$F/c/receipts/final8/migration"
+d=tools/smart-final-01
+nice -n 19 python3 -B "$d/rescue-turn.py" "$OUT" "$MIG" "$NEW"
+nice -n 19 python3 -B "$d/verify-rescue.py" "$MIG" "$NEW" "$F/b/gpt-8"
+```
+
+La prova conserva la geometria GPT sintetica del writer e colloca il filesystem ext4 da 24 MiB nella partizione p2 da 256 MiB con coda azzerata. PID 1 è di laboratorio, il kernel VersatilePB ha i driver USB integrati. Il ciclo iniziale della RootFS1 termina dopo il primo rifiuto senza supporti e omette l'attesa di enumerazione di dieci secondi. Il passaggio alla root è sostituito da un errore esplicito. Solo dopo il consumo della richiesta QMP collega il file USB. Senza rete né supporti dati, il guest verifica UUID, provenienza USB, modalità di mount, integrità e registri dopo smontaggio. I due primi avvii condividono il medesimo disco. I tre successivi usano copie pulite delle istantanee SMART.
+
+Il vero strumento di H3 respinge il pacchetto assente in entrambi i versi. Per esercitare il ramo di ripristino riuscito si simulano solo gli esiti delle chiamate a tool nel secondo avvio. Il coordinatore scrive realmente i record su p2. Nessuna firma o scrittura di p1 in questa prova. Il verificatore incrocia anche le tre ricevute del writer di B e le console, compreso l'ordine della corruzione fra le due riletture. Quelle prove hanno una propria p2 sintetica. Perdita di alimentazione, supporto USB reale e sequenza completa con firma di dispositivo restano fuori copertura.
