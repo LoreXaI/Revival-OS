@@ -43,6 +43,53 @@ I test di amministrazione verificano il ripristino su p2 sintetica. Il download 
 
 ## Riesame A e B
 
-A verifica base, oggetti, ABI, modalità dei file, identità del journal e copertura parziale. Escludere attività concorrenti di aggiornamento, BBL, gestione layout, nuove partenze, arresti e lettori della dashboard durante le transizioni. Conservare una via di recupero esterna al processo sostituito. Il kit CORE copre otto file esistenti, con controllo dei byte originari. Le sovrapposizioni sono sequenziali. Il test di laboratorio in check-ram.sh crea risorse sintetiche e non è un lanciatore fisico.
+A verifica base, oggetti, ABI, modalità dei file, identità del journal e copertura parziale. Escludere attività concorrenti di aggiornamento, BBL, gestione layout, nuove partenze, arresti e lettori della dashboard durante le transizioni. Conservare una via di recupero esterna al processo sostituito. Il kit CORE di prima generazione copriva otto file esistenti, con controllo dei byte originari. Le sovrapposizioni sono sequenziali. Il test di laboratorio in check-ram.sh crea risorse sintetiche e non è un lanciatore fisico.
 
 B può valutare una finestra breve dopo revisione indipendente, con un riferimento prima e dopo. Osservare potenza, temperatura per membro, tempi originali, comandi effettivi, continuità del test, ventola, CPU e mancati risvegli. Nessun avvio artificiale o nuova lettura per osservazione. Conservare il secondo disco in standby quando previsto. Il controllo ha durata massima 300 s e ritiro distinto. Mantenere la pipe fino a RESTORED dopo Q, controllare uscita, assenza di processi e mount residui, digest, journal e servizi. Un timeout, un veto o una rimozione incompleta richiedono recupero. Nessuna estensione del TTL per coprire un intero autotest. Il ritorno alla versione precedente richiede la riconciliazione di qualsiasi sospensione amministrativa, sconosciuta alla versione iniziale.
+
+## Revisione del 1 gennaio 2027 · transizione 1/2
+
+Le immagini precedenti alla correzione `f3fafc8d` hanno un veto sulla ripresa. La p1 originale ignora la pausa. Il kit breve CORE attuale comprende **nove** file, con la vista Manutenzione. Il kit di sigillo ha **un solo** file e un custode diverso. Non usare il custode lungo. Non toccare la NOR o il NAS con questi strumenti.
+
+### Riproduzione
+
+Usare la directory `autonomous` della ricetta precedente. Il percorso `renew` è la combinata, `admin` è l'alternativa senza OPT. La directory `pause` è una modifica della sola manutenzione. Tutti i percorsi di uscita devono essere nuovi. Per replicare i kit confrontare con `diff -qr` due staging indipendenti, comprese le immagini derivate e i rispettivi manifesti.
+
+```sh
+python3 -B "$d/layer.py" "$LAB" "$T/autonomous/pause" "$T/safe"
+for variant in builtin opt pause; do
+    python3 -B "$d/ram.py" "$base" "$T/autonomous/$variant" "$T/ram-$variant"
+done
+for variant in builtin opt; do
+    KEEPER="$T/ram-$variant" run_guest "$T/guest-$variant"
+done
+CHECK_ATA=1 CHECK_ADMIN=1 OLD_ASC="$OLD_ASC" UPDATE="$DB" run_guest "$T/check-all" "$T/renew/candidate.ext4" "$RENEW_SHA"
+CHECK_ATA=1 CHECK_ADMIN=1 OLD_ASC="$OLD_ASC" UPDATE="$DB" run_guest "$T/check-admin" "$T/admin/candidate.ext4" "$ADMIN_SHA"
+python3 -B "$d/migration.py" "$OUT" "$T/migration" "$T/renew/candidate.ext4" "$T/safe/candidate.ext4" "$T/ram-pause"
+python3 -B "$d/verify-turn.py" "$T/migration/report.json"
+python3 -B "$d/rollback-test.py" "$base" "$T/renew/candidate.ext4" "$T/safe/candidate.ext4"
+s=buildroot/full-system/storage-maintenance/test-scheduler.py
+python3 -B "$s" --park-veto
+python3 -B "$s" --park-regression
+python3 -B "$s" --ram-rollback
+python3 -B "$s"
+python3 -B "$d/ata_test.py"
+python3 -B "$d/ata.py"
+```
+
+Per l'ultima prova servono i riferimenti Git di [contabilità ATA](ata.md). Le console private originali sono necessarie solo per ricostruire gli estratti dai tracciati. Per le prove di Health e amministrazione usare `storage-health-native/test-thermal.py`, `storage-health-native/test-bbl.py`, `storage-maintenance/test-observation.py` e la [ricetta di rinnovo](../../buildroot/full-system/smart-admin/README.md). La dashboard è verificabile con `ui/phase4/test-smart-final.py --public DIRECTORY --screenshots NUOVA_DIRECTORY` sui file di p1 estratti.
+
+### Cosa dimostra la prova
+
+La fixture riusa i servizi e il kernel funzionale ARM926. Ricrea sul PC un disco MBR sintetico con p1 da 128 MiB e riporta per intero la p2 ext4 da 24 MiB da un avvio al successivo. Verifica p1 e mappa delle partizioni, boot ID distinti, montaggio protetto, giornale, syncfs, lettura dopo smontaggio ed e2fsck. Controlla in Python scadenza, generazione volatile, identità ordinate e le due impronte del sigillo intermedio. I tempi, la topologia MD, le risposte ATA e i fattori di ammissione sono sintetici. S46 viene invocato dalla fixture con il percorso dello scheduler reindirizzato. I tick sono espliciti. Il taglio interrompe il processo dopo syncfs. Non si simula un guasto elettrico, una GPT reale, il writer del soccorso o il boot completo dei servizi Kirkwood.
+
+Il controllo negativo `rollback-test.py` esegue il ramo decisionale finale di maintenance-worker su file regolari. Simula installazione interrotta dopo 8 MiB e recupero della sorgente con uscita zero. A 1/2 sono entrambe inammissibili sia una scrittura incompleta sia la sorgente originale ripristinata. Non basta il risultato del programma di aggiornamento.
+
+### Vincoli di consegna ad A e B
+
+1. Confermare ora UTC attendibile, stessa p1, boot, p2, generazioni, identità ordinate, piano, scadenza e risultato del solo primo ruolo. Escludere attività o intenti su tutti i volumi, BBL, operazioni di layout, manutenzione concorrente, aggiornamenti, riavvii dello scheduler e shutdown imminente. Se il secondo test è già partito, preservarne l'esecutore. Le vecchie osservazioni non attestano il presente.
+2. Finestre RAM singole con confronto prima e dopo, mai sovrapposte. CORE non installa il broker ADMIN, smartd, la rimozione della tabella o gli strumenti di rinnovo. Verificare che non partano autotest durante le transizioni. Il custode prende in ordine scheduler, campione e RAID, li libera subito dopo la transizione. L'operatore deve garantire l'esclusione anche fra queste sezioni. TTL massimo 300 s, ritiro fino a 35 s per tentativo, supervisore con scadenza aggiuntiva di 40 s e proprio tentativo di ritiro. Non è un limite rigido per I/O bloccante. Dopo Q tenere aperta la pipe fino a RESTORED. Ogni ritorno anomalo richiede controllo indipendente di processi, mount, file e consumatori.
+3. Per la sola migrazione fermare S46 nativo prima di armare il kit pause. Ricontrollare tutti i volumi. La CLI dedicata `certify-long` richiede il marcatore stopping. Un nuovo start lo cancella ed è vietato. Rileggere indipendentemente piano, members, generazione RAM, park e pause dopo il sigillo e dopo il ritiro. Non riavviare né proseguire se la prova non è completa. Conservare il blocco durante tutto il vecchio boot, anche se il custode termina.
+4. La p1 precedente non è un'inversa operativa a 1/2. Serve la procedura di soccorso di B isolata dai dischi, senza passaggio automatico alla root dopo errore. Verificare prima di qualsiasi avvio il contenuto effettivo della p1, lo stato della transazione e la conservazione di GPT e p2. L'alternativa protetta include il solo scheduler corretto e mantiene la pausa con il vecchio spazio utente. Richiede verifica indipendente di compatibilità e firma. In dubbio restare in soccorso.
+5. Il nuovo boot rispetta la pausa prima di accodare lavori. Riprendere esplicitamente solo dopo nuova verifica. Un riavvio fra ripresa e ammissione lascia il turno senza legame volatile. Con identità, orologio e prove ancora validi servono nuova pausa e nuova ripresa. Non rimuovere i file a mano. Per il turno previsto del 1 gennaio alle 03 UTC la riassociazione scade l'8 gennaio alle 03 UTC escluse. Una prova scaduta o incoerente richiede riconciliazione separata. Il termine non è la soglia di sorveglianza del test lungo.
+6. Inversa ordinaria solo dopo 2/2 confermato da log e copertura, senza job, pause o intenti irrisolti. Conservare il giornale avanzato, mai ricopiarvi quello di partenza. Attestare servizi, supervisione, standby, temperature, BBL e notifiche. Le coppie firmate e la procedura fisica rimangono a cura di A e B.
