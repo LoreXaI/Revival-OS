@@ -1,17 +1,13 @@
 /* Run only with the synthetic regular file in parity.py's isolated root.
  * Return a minimal SMART-capable disk with one temperature attribute. */
-static int data_reply(sg_io_hdr_t *io)
+static enum reply_kind data_reply(sg_io_hdr_t *io)
 {
     const unsigned char *c=io->cmdp;
     if (io->cmd_len!=16 || c[0]!=0x85 || io->mx_sb_len<22) _exit(121);
     for (unsigned i=0;i<16;i++) fprintf(stderr,"%02x",c[i]);
     fprintf(stderr," %u %u\n", io->dxfer_len,io->timeout);
-    if (c[14]==0xe5) return 0;
-    if (c[14]==0xb0 && c[4]==0xda && !io->dxfer_len) {
-        unsigned char *b=taskfile(io);
-        b[17]=0x4f; b[19]=0xc2;
-        return 1;
-    }
+    if (c[14]==0xe5) return POWER;
+    if (c[14]==0xb0 && c[4]==0xda && !io->dxfer_len) return STATUS;
     if (!io->dxferp || io->dxfer_direction!=SG_DXFER_FROM_DEV || io->dxfer_len!=512) _exit(122);
     unsigned char *p=io->dxferp;
     memset(p,0,512);
@@ -25,5 +21,5 @@ static int data_reply(sg_io_hdr_t *io)
         p[0]=1; p[2]=194;
     } else _exit(123);
     for (unsigned i=0;i<511;i++) p[511]-=p[i];
-    return 1;
+    return DATA;
 }
