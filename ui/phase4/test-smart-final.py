@@ -21,7 +21,7 @@ original_post = Fixture.do_POST
 def get(self):
     if self.path == base + 'smart-db':
         requests.append('db')
-        return self.write(200 if database else 404, database)
+        return self.write(200 if database else 400, database)
     original_get(self)
 
 
@@ -55,7 +55,7 @@ def sample():
                  members=['in_progress',None], due=now-6800, telemetry=t),
             dict(job='smart-short', enabled=True, state='scheduled', paused=False, telemetry=dict(history=[]))]
     data.update(mounts=[dict(name='/srv/revival/data', readonly=False)],
-                storage_maintenance=dict(schema=1, job='smart-long', status='running', volume='primary',
+                storage_maintenance=dict(schema=1, job='smart-long', status='running', volume='primary', level='raid1',
                                         member_count=2, jobs=jobs),
                 sensors=[dict(fan_rpm=1140)], uptime_seconds=415038)
     return data
@@ -105,6 +105,19 @@ def exercise(command, out):
     click(row+' summary')
     click(row+' button')
     assert 'continua nel disco' in text('#smart-admin-confirm')
+    # The scheduler will not admit a pause or resume for another level,
+    # an incomplete geometry or an array with more than two members.
+    for level, members in (('raid5', 3), ('raid10', 2), ('raid1', 3), (None, 2), ('raid1', None)):
+        data['storage_maintenance'].update(level=level, member_count=members)
+        render()
+        assert not js("return document.querySelector('#smart-admin-confirm').open")
+        assert js("return [...document.querySelectorAll('#smart-tests button')].every(b=>b.disabled && b.hidden)")
+        click(row+' button')
+        click(submit)
+        assert requests == ['db'], requests
+    data['storage_maintenance'].update(level='raid1', member_count=2)
+    render()
+    click(row+' button')
     click(submit)
     wait("document.querySelector('#smart-test-message').textContent.includes('registrata')")
     assert requests == ['db','smart-long-pause']
@@ -182,7 +195,7 @@ def exercise(command, out):
     assert not js("return document.querySelector('#smart-admin-confirm').open")
     assert requests[count:] == ['db'], requests
     screenshot('core')
-    print('PASS SMART running, history, stale, pause/resume, partial, database, error, legacy, mobile')
+    print('PASS SMART running, history, stale, pause/resume, RAID1:2 guard, partial, database, error, legacy, mobile')
 
 
 if __name__ == '__main__':

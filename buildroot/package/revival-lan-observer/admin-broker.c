@@ -570,6 +570,7 @@ static void handle_management(int client, unsigned char *request, size_t length,
                            operation == MANAGEMENT_TORRENT_REMOVE) ? "60" :
                           (operation == MANAGEMENT_TORRENT_ADD || operation == MANAGEMENT_TORRENT_PREPARE_MAGNET) ? "16" :
                           operation == MANAGEMENT_STORAGE_IDENTIFY ? "30" :
+                          (operation == MANAGEMENT_SMART_UPDATE || operation == MANAGEMENT_SMART_ROLLBACK) ? "25" :
                           torrent ? "12" : catalog ? "5" : "120", (char *)path,
                           (char *)operations[operation], argument, native_network ? port_text : *offset ? offset : NULL, NULL};
     run_json_tool(client, "/bin/busybox", args, body, body_length,

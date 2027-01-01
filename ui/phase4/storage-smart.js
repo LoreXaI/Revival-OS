@@ -1049,7 +1049,7 @@ const renderSmartTests = (() => {
 
   function controls() {
     for (const [button,action] of actions) {
-      button.disabled = pending || !supported || !allowed();
+      button.disabled = !action || pending || !supported || !allowed();
       button.hidden = !action || !administrator || !supported;
     }
   }
@@ -1191,7 +1191,10 @@ const renderSmartTests = (() => {
       const button = row.querySelector("button");
       const history = job.telemetry.history;
       detail(row,sample,job,data,Array.isArray(history) ? history.filter(item => roleLabel(item?.role)) : []);
-      actions.set(button, typeof job.paused === "boolean" && (job.enabled || job.paused)
+      // Mirror smart_admin's smart_primary guard. A published report
+      // alone does not make another RAID level eligible for these actions.
+      actions.set(button, sample.level === "raid1" && sample.member_count === 2 &&
+        typeof job.paused === "boolean" && (job.enabled === true || job.paused)
         ? key + (job.paused ? "-resume" : "-pause") : null);
       button.textContent = job.paused ? "Riprendi avvii" : "Pausa avvii";
       button.setAttribute("aria-label",button.textContent + " · " + label);

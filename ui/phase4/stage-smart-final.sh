@@ -16,5 +16,6 @@ for file in index.html view-storage-recovery.js storage.css; do
     install -m 0644 "$tmp/$file" "$dest/$assets/$file"
 done
 "$CC" -O2 -std=c11 -Wall -Wextra -Werror telemetry.c -o "$dest/usr/libexec/revival-telemetry"
+chmod 0755 "$dest/usr/libexec/revival-telemetry"
 cd "$dest"
 sha256sum usr/libexec/revival-telemetry "$assets"/*

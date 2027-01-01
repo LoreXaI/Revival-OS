@@ -12,6 +12,17 @@ static const char identify_reply[] = "{\"error\":\"wake_confirmation_required\"}
 int fixture_execve(const char *path, char *const argv[], char *const envp[])
 {
     (void)envp;
+    if (argv[5] && !strcmp(argv[5], "/usr/libexec/revival/smart-admin")) {
+        assert(!strcmp(path,"/bin/busybox") && argv[6] && !argv[7]);
+        if (!strcmp(argv[6],"smart-update") || !strcmp(argv[6],"smart-rollback"))
+            assert(!strcmp(argv[4],"25"));
+        char input[3];
+        ssize_t size = read(STDIN_FILENO,input,sizeof input);
+        if (!strcmp(argv[6],"smart-db")) assert(!size);
+        else assert(size==2 && !memcmp(input,"{}",2));
+        dprintf(STDOUT_FILENO,"{\"operation\":\"%s\"}\n",argv[6]);
+        _exit(0);
+    }
     const char *args[] = {"busybox", "timeout", "-k", "3", "30",
                           "/usr/libexec/revival/storage-layout", "identify"};
     assert(!strcmp(path, "/bin/busybox"));
@@ -54,6 +65,29 @@ static unsigned char exchange(const unsigned char *request, size_t size, uid_t u
     close(sockets[0]);
     close(sockets[1]);
     return result;
+}
+
+static void smart_contract(void)
+{
+    static const char *names[] = {"smart-db", "smart-update", "smart-rollback",
+        "smart-short-pause", "smart-long-pause", "smart-short-resume", "smart-long-resume"};
+    int sockets[2];
+    assert(socketpair(AF_UNIX,SOCK_SEQPACKET,0,sockets)==0);
+    for (unsigned i=0; i<sizeof names/sizeof names[0]; i++) {
+        unsigned char r[MANAGEMENT_HEADER_SIZE+2]={MANAGEMENT_VERSION, MANAGEMENT_SMART_DB+i};
+        unsigned char reply[256];
+        char expected[128];
+        memcpy(r+MANAGEMENT_HEADER_SIZE,"[]",2);
+        handle_management(sockets[1],r,sizeof r,-1);
+        assert(recv(sockets[0],reply,sizeof reply,0)>1 && reply[0]==CONFIG_INVALID);
+        memcpy(r+MANAGEMENT_HEADER_SIZE,"{}",2);
+        handle_management(sockets[1],r,MANAGEMENT_HEADER_SIZE+(i ? 2 : 0),-1);
+        int n=snprintf(expected,sizeof expected,"{\"operation\":\"%s\"}",names[i]);
+        assert(recv(sockets[0],reply,sizeof reply,0)==n+1 && reply[0]==CONFIG_OK);
+        assert(!memcmp(expected,reply+1,n));
+    }
+    close(sockets[0]);
+    close(sockets[1]);
 }
 
 static void upload_contract(void)
@@ -109,6 +143,7 @@ int main(void)
         assert(exchange(r, MANAGEMENT_HEADER_SIZE + (management_read(op) ? 0 : 2), uid, gid) == ADMIN_DENIED);
     }
     identify_contract();
+    smart_contract();
     upload_contract();
     const unsigned char native_network[MANAGEMENT_HEADER_SIZE] = {
         MANAGEMENT_VERSION, MANAGEMENT_NATIVE_NETWORK_STATUS, 192, 168, 1, 40, 0x24, 0xe3,

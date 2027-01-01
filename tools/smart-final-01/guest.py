@@ -31,5 +31,41 @@ if os.environ.get("UPDATE"):
 import subprocess as sp
 (kit/'table').write_bytes(sp.check_output(['debugfs','-R','cat /usr/share/smartmontools/drivedb.h',base],stderr=sp.DEVNULL))
 env=dict(__file__=str(fixture),__name__='fixture')
-exec(compile(fixture.read_text().replace('2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40',sha(img)),str(fixture),'exec'),env)
-env['boot'](lab, lab/'worktrees/raid1-opt-02',img,dest/'run',here/'guest.sh',extra=kit)
+code=fixture.read_text().replace('2dbe2c52c5c21eb3ade86d76ad8b437a37fbd554ca72ee1824c2f8e4efd19a40',sha(img))
+script=here/'guest.sh'
+admin=bool(os.environ.get("CHECK_ADMIN"))
+if admin:
+    if img==base: raise ValueError('admin requires an experimental root')
+    signature=Path(os.environ["UPDATE"]+".raw.asc")
+    if sha(signature)!="f01804a72de798de3203d75487ef471a95cdf78dbf4e79c0fa373a2c0e38c96e":
+        raise ValueError('signature')
+    shutil.copyfile(signature,kit/'update.asc')
+    import re
+    uuid=sp.check_output(['debugfs','-R','cat /etc/revival/state-uuid',img],stderr=sp.DEVNULL).decode().strip()
+    if not re.fullmatch('[a-f0-9-]{36}',uuid): raise ValueError("state")
+    p2=dest/'blank.ext4'
+    sp.run(['mkfs.ext4','-qF','-U',uuid,p2,'24M'],check=True)
+    sp.run(['debugfs','-w','-R','sif / mode 040700',p2],check=True)
+    code=code.replace("size+(2<<20),[(0x83,2048,size//512)]",
+            "size+(26<<20),[(0x83,2048,size//512),(0x83,2048+size//512,49152)]")
+    code=code.replace("shutil.copyfileobj(src,out)", """shutil.copyfileobj(src,out)
+                out.write(p2.read_bytes())""").replace("file={disk},if=scsi,format=raw,readonly=on","file={disk},if=scsi,format=raw")
+    env['p2']=p2
+    script=dest/'joint.sh'
+    script.write_text((here/'check-admin.sh').read_text()+(here/'guest.sh').read_text())
+exec(compile(code,str(fixture),'exec'),env)
+if os.environ.get('KEEPER'):
+    import json
+    ram=Path(os.environ['KEEPER'])
+    pins=json.loads((ram/'pins.json').read_text())
+    if img!=base or sha(ram/'keeper')!=pins['keeper']: raise ValueError('keeper')
+    shutil.copyfile(ram/'keeper',kit/'keeper')
+    with (kit/'slots').open('w') as f:
+        for name,(path,mode,ref,new) in pins['items'].items():
+            if sha(ram/name)!=new: raise ValueError(name)
+            shutil.copyfile(ram/name,kit/name)
+            print(name,mode,path,ref,file=f)
+    shutil.copyfile(here/'check-ram.sh',kit/'check-ram.sh')
+    script=dest/'ram.sh'
+    script.write_text('sh -eu /mnt/check-ram.sh\n')
+env['boot'](lab, lab/'worktrees/raid1-opt-02',img,dest/'run',script,extra=kit,partitioned=admin)

@@ -449,6 +449,9 @@ if [[ $stable == 1 ]]; then
     audit_options+=(--require-overlay storage)
     sh "$here/install-storage-health.sh" "$scratch/root" "$observer_cc"
     sh "$here/install-storage-automation.sh" "$scratch/root" "$observer_cc"
+    if [[ -n ${REVIVAL_SMART_VERIFIER:-} ]]; then
+        sh "$here/smart-admin/install.sh" "$scratch/root" "$observer_cc" "$REVIVAL_SMART_VERIFIER"
+    fi
     sh "$here/workload/install-work-exec.sh" "$scratch/root" "$observer_cc"
     if [[ ${REVIVAL_MEDIA_RUNTIME:-0} == 1 ]]; then
         audit_options+=(--require-overlay media)

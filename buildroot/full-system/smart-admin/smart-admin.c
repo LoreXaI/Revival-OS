@@ -18,6 +18,7 @@
 #define P2 "/var/lib/revival-state"
 #define STORE P2 "/smart-drivedb"
 #define KEY "/usr/share/revival/smartmontools.gpg"
+#define CA "/etc/ssl/certs/ca-certificates.crt"
 #define VERIFY "/usr/bin/gpgv"
 #define SMART "/usr/sbin/smartctl"
 #define MAINT "/usr/sbin/revival-storage-maintenance"
@@ -134,8 +135,8 @@ static bool fetch(const char *url, char *data, size_t limit)
 #define SET(k,v) (curl_easy_setopt(c, CURLOPT_##k, v) == CURLE_OK)
     bool ok = SET(URL, url) && SET(PROXY, "") && SET(FOLLOWLOCATION, 0L) &&
         SET(SSL_VERIFYHOST, 2L) && SET(SSL_VERIFYPEER, 1L) &&
-        SET(CAINFO, "/etc/ssl/certs/ca-certificates.crt") &&
-        SET(CONNECTTIMEOUT, 8L) && SET(TIMEOUT, 25L) && SET(WRITEFUNCTION, receive) &&
+        SET(CAINFO, CA) &&
+        SET(CONNECTTIMEOUT, 3L) && SET(TIMEOUT, 7L) && SET(WRITEFUNCTION, receive) &&
         SET(WRITEDATA, &p) && curl_easy_perform(c) == CURLE_OK &&
         curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &status) == CURLE_OK && status == 200 && p.length;
 #undef SET
@@ -148,7 +149,7 @@ static bool fetch(const char *url, char *data, size_t limit)
 static bool can_verify(void)
 {
     char exp[32], *end;
-    if (access(VERIFY, X_OK) || access(KEY, R_OK) || load(KEY ".expires", exp, 24) <= 0) return false;
+    if (access(CA, R_OK) || access(VERIFY, X_OK) || access(KEY, R_OK) || load(KEY ".expires", exp, 24) <= 0) return false;
     long long t = strtoll(exp, &end, 10);
     return end != exp && !strcmp(end, "\n") && time(NULL) < t;
 }
