@@ -1,5 +1,7 @@
 # Ventola e protezione termica
 
+**1.91 RC2 · [OPT-04 Policy e SMART-CORE](../testing/smart-final-01.md).** Durante il test esteso Health può usare la temperatura del membro attivo senza rinnovare gli altri attributi. Il rinnovo ordinario a 210 s lascia margine al limite di 300 s. Con dati scaduti e disco in rotazione resta il raffreddamento prudenziale al massimo. Un comando inviato alla ventola non misura i giri effettivi.
+
 Sul TS-419P+ il profilo adattivo combina il sensore SoC del kernel, le temperature SMART dei membri del RAID1 gestito e gli eventi del PIC. Qcontrol trasmette le richieste alla ventola. I livelli sono `low`, `medium`, `high` e `full`. La curva configurabile alza il regime immediatamente quando serve e scende di un livello per volta, dopo 60 secondi di condizioni favorevoli. [Configurazione Ventola e chassis](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/config/domains/thermal.json) · [Curva e isteresi](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/thermal-autonomy/stable/fan-policy.sh) · [Controllore termico](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/thermal-autonomy/stable/thermal-checkpoint.sh)
 
 ## Dischi in rotazione e in standby

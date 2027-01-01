@@ -1,14 +1,14 @@
 # Revival OS
 
-[SMART-FINAL-01 · Composizioni sperimentali e limiti della qualifica](testing/smart-final-01.md)
+[SMART-FINAL-01 · RC2, termica e turno SMART completato](testing/smart-final-01.md)
 
-**Ramo experimental/smart-final-01** · [Inventario SMART-CORE, SMART-ADMIN e OPT-04](testing/smart-01.md) · [Wiki consolidata su main](https://github.com/LoreXaI/Revival-OS/tree/main/wiki/docs)
+**candidate/1.91 · RC2** · [Inventario SMART-CORE, SMART-ADMIN e OPT-04](testing/smart-01.md) · [Wiki consolidata su main](https://github.com/LoreXaI/Revival-OS/tree/main/wiki/docs)
 
 [1.91 · Composizione H3 e ripresa delle prove](testing/h3-191.md)
 
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
 
-**1.91 sul TS-419P+ · H3 e p1 `bfbc1f3f`.** [Registro dei blocchi difettosi](testing/raid1-bbl-02.md) · [Changelog](changelog.md) · [Integrità RAID1 e LCD](testing/raid1-bbl-01.md) · [Porte eSATA da qualificare](testing/sata-01-r.md#scheda) · [Base LDMIA-U](testing/raid1-191.md) · [CTR e MC-14](testing/opt-01.md) · [Storico P4](testing/p4.md)
+**1.91 sul TS-419P+ · H3 e p1 `464d73db`.** [Registro dei blocchi difettosi](testing/raid1-bbl-02.md) · [Changelog](changelog.md) · [Integrità RAID1 e LCD](testing/raid1-bbl-01.md) · [Porte eSATA da qualificare](testing/sata-01-r.md#scheda) · [Base LDMIA-U](testing/raid1-191.md) · [CTR e MC-14](testing/opt-01.md) · [Storico P4](testing/p4.md)
 
 **Candidata 1.91 · Download Station.** [Aggiungere un magnet](flows/torrent-update.md) · [Avvio automatico e prove sul NAS](testing/rtorrent.md) · [Dischi e volumi nella dashboard](domains/dashboard.md#dischi-e-volumi)
 

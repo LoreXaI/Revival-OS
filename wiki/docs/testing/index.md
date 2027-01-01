@@ -1,8 +1,8 @@
 # Collaudi
 
-[SMART-FINAL-01 · Composizioni sperimentali e limiti della qualifica](smart-final-01.md)
+[SMART-FINAL-01 · RC2, termica e turno SMART completato](smart-final-01.md)
 
-[SMART-01 · Inventario SMART-CORE, SMART-ADMIN e OPT-04](smart-01.md) · Ramo sperimentale per la 1.91
+[SMART-01 · Inventario SMART-CORE, SMART-ADMIN e OPT-04](smart-01.md) · Analisi precedente alla RC2
 
 [1.91 · H3 installata e ripresa delle prove](h3-191.md) · [LCD-EVENT sul Feroceon](h3-191.md#lcd-event) · [Qualifica eSATA](sata-01-r.md#scheda)
 

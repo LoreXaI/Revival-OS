@@ -1,5 +1,19 @@
 # SMART-FINAL-01 su p1 sperimentale
 
+## 1.91-rc2
+
+Usare la combinata con rinnovo `464d73db` descritta sotto. Servono il verificatore, REVIVAL_SMART_GPG e il profilo adattivo. Il worker energetico nativo resta escluso. Nel percorso generico impostare anche REVIVAL_SMART_VERIFIER. Una composizione senza questi ingressi non equivale alla candidata.
+
+Per isolare il cambio di versione partire dal file privato della combinata verificata. G13 usa il laboratorio ARM926 e la sua immagine precedente. Il comando finale ricontrolla le console conservate.
+
+```sh
+python3 -B tools/smart-final-01/rc2.py "$COMBINED_8" "$T/rc2"
+python3 -B tools/raid1-bbl-01/g13.py "$LAB" "$PREVIOUS" "$T/rc2/candidate.ext4" "$T/g13" > "$T/g13.json"
+python3 -B tools/raid1-bbl-01/g13.py "$T/g13" | cmp - "$T/g13.json"
+```
+
+[Esiti e impronte](../../wiki/docs/testing/smart-final-01.md). Ritorno RC2 → RC1 combinata, con manifesti dedicati da firmare prima dell’uso. Le prove seguenti descrivono la preparazione precedente al banco.
+
 Base H3 candidata `0e5b5064`, USB `bfbc1f3f`. Tutti i comandi operano su normali file del laboratorio. I percorsi di uscita devono essere nuovi. Le immagini sono prive di firma di installazione. Il banco fisico è riservato a B.
 
 ## Comporre e riprodurre

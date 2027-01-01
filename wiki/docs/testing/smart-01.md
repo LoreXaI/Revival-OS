@@ -1,6 +1,6 @@
 # SMART-01 · Perché la ventola resta al massimo durante un autotest?
 
-[SMART-FINAL-01 · Composizioni sperimentali e limiti della qualifica](smart-final-01.md)
+[SMART-FINAL-01 · RC2, termica e turno SMART completato](smart-final-01.md)
 
 **1.91 H3, p1 `bfbc1f3f`.** Un disco può essere impegnato nel test SMART esteso
 con i contatori di I/O host fermi. La pubblicazione recente di Health può

@@ -1,6 +1,8 @@
 # Diagnostica preventiva ed energia
 
-**Proposta per la 1.91** · [Come riconoscere una copia RAID1 incompleta dopo il recupero](../testing/raid1-bbl-01.md).
+**1.91 RC2** · [Protezione RAID1](../testing/raid1-bbl-01.md) · [SMART, termica e rinnovo del database](../testing/smart-final-01.md).
+
+La pausa impedisce nuove ammissioni. Un test interno già iniziato continua. Alla ripresa verifica identità dei dischi, appuntamento ed esiti per membro. Lo storico vuoto da solo non prova che il turno sia da ripetere. Il rinnovo del certificato avviene su richiesta amministrativa e richiede data attendibile. Il cambio di chiave primaria richiede una decisione distinta.
 
 Revival combina i campioni SMART di ogni disco con i segnali del kernel, lo stato degli array MD, la disponibilità dei volumi e la policy dei servizi. Il risultato è un avviso motivato e, quando previsto, una protezione proporzionata alla disponibilità delle copie.
 

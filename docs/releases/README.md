@@ -28,7 +28,8 @@ La 0.4.1 permette di inviare un bundle di sistema a Revival per la verifica e di
 | Canale | Contenuto | Riferimenti |
 | --- | --- | --- |
 | Stabile | [1.90](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) · Sorgenti e strumenti | [Note](v1.90.md) · [Prova su hardware](../evidence/v1.90/README.md) · [Build](../releasing.md) |
-| Ultima anteprima sorgente | [1.91-rc1 r4](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1-r4) · Sorgenti e SHA-256 | [Qualifica storage](https://github.com/LoreXaI/Revival-OS/blob/v1.91-rc1-r4/docs/evidence/v1.91-rc1/storage-r4.md) |
+| Candidata 1.91-rc2 | [Tag sorgente](https://github.com/LoreXaI/Revival-OS/tree/v1.91-rc2) · Nessuna immagine pubblica o modifica TUF | [SMART e OPT-04](https://github.com/LoreXaI/Revival-OS/blob/v1.91-rc2/wiki/docs/testing/smart-final-01.md) |
+| Anteprima precedente | [1.91-rc1 r4](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1-r4) · Sorgenti e SHA-256 | [Qualifica storage](https://github.com/LoreXaI/Revival-OS/blob/v1.91-rc1-r4/docs/evidence/v1.91-rc1/storage-r4.md) |
 | Anteprima precedente | [1.91-rc1 r2](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1-r2) · Stessa etichetta firmware, nuova revisione | [Note](v1.91-rc1.md#revisione-tecnica-r2) · [Verifiche](../evidence/v1.91-rc1/README.md) |
 | Prima anteprima | [1.91-rc1](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1) · Nessuna immagine pronta da installare | [Note](v1.91-rc1.md) · [Prove](../evidence/v1.91-rc1/README.md) |
 | Kit sperimentale | [RC25 Preview 2](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.0-rc25-preview.2) · Kit generico per la preparazione guidata | [Procedura e verifiche](v1.0-rc25-preview.2.md) · [Input di build](preview-build-inputs.md) |

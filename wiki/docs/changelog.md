@@ -1,13 +1,19 @@
 # Changelog 1.91 rispetto alla stabile 1.90
 
-**Candidata installata il 30 dicembre 2026 sul TS-419P+.** La [stabile 1.90](testing/v1.90.md) resta il riferimento. La versione visualizzata `1.91-rc1` è comune a più revisioni. L’[avvio verificato](testing/h3-191.md) documenta H3 con p1 `2dbe2c52`, seguita dalla p1 di qualifica [`bfbc1f3f`](testing/raid1-bbl-02.md#installazione-sul-ts-419p). L’anteprima sorgente pubblicata r4 è precedente.
+**1.91-rc2 · 1 gennaio 2027** · [Tag sorgente](https://github.com/LoreXaI/Revival-OS/tree/v1.91-rc2) · [Composizione H3](testing/h3-191.md) · [Risultati e limiti](testing/smart-final-01.md). La [1.90](testing/v1.90.md) rimane stabile.
+
+- **SMART-CORE** riconosce i dischi con DRIVEDB-ADAPTIVE, condivide i campioni termici e conserva la copertura dei singoli membri al riavvio certificato.
+- **SMART-ADMIN** aggiunge pausa e ripresa controllate, stato in dashboard e rinnovo verificato del certificato su richiesta. Il turno esteso fisico è passato da 1/2 a 2/2.
+- **OPT-04 Policy** riduce il lavoro di Health e dei controlli termici. Resta esclusa la variante energetica SAT16. La RC2 privata `67d1d758` differisce dalla p1 installata `464d73db` soltanto per la versione. G13 superata in ARM926.
+
+## Funzioni conservate dalle revisioni precedenti
 
 - **Storage e servizi.** [RAID1 LDMIA-U](testing/raid1-191.md), [CTR/CESA per Samba e MC-14 per rTorrent](testing/opt-01.md), [NFS con blocchi massimi di 256 KiB](testing/opt-02-phy.md). L’anticipo di lettura MD resta a 128 KiB.
 - **eSATA.** La patch [SATA-01B](testing/sata-01-r.md) abilita entrambe le porte Kirkwood con MPP15 e MPP16. DTB `5864b79f` verificato nella NOR. Resta la [prova di ciascuna presa con disco dedicato](testing/sata-01-r.md#scheda).
 - **Monitoraggio.** [OPT-03](testing/opt-03.md) porta il supervisore in C e il monitor LCD a eventi. La candidata mantiene RX128, TX512 e le temporizzazioni H3. Le varianti DIAG-V3 restano sperimentali.
 - **Registro dei blocchi difettosi.** [RAID1-BBL-02](testing/raid1-bbl-02.md) aggiunge in SMART la verifica di compatibilità e una procedura amministrativa distinta per predisporre il registro. Sul TS-419P+ sono state verificate due riserve da 4 KiB, predisposte dalla dashboard senza riavvio. La sola ispezione lascia invariati i metadati. L’attivazione sospende i servizi del volume e richiede un backup verificato.
 
-- **Verifica della p1 prima dell’ispezione BBL.** Un percorso duplicato poteva far restituire a `debugfs` un risultato vuoto con codice di uscita zero. Lo [strumento di verifica sul PC](testing/raid1-bbl-02.md#ispezione-del-raid-qnap-legacy) usa ora il percorso assoluto dell’immagine e controlla i messaggi di errore, il contenuto e l’impronta SHA-256 di `storage-protection.sh`. Sei test di regressione superati. La p1 ricomposta è identica a quella installata (`bfbc1f3f`).
+- **Verifica della p1 prima dell’ispezione BBL.** Un percorso duplicato poteva far restituire a `debugfs` un risultato vuoto con codice di uscita zero. Lo [strumento di verifica sul PC](testing/raid1-bbl-02.md#ispezione-del-raid-qnap-legacy) usa ora il percorso assoluto dell’immagine e controlla i messaggi di errore, il contenuto e l’impronta SHA-256 di `storage-protection.sh`. Sei test di regressione superati. La p1 ricomposta è identica a quella allora installata (`bfbc1f3f`).
 - **Servizi dopo l’attivazione BBL.** Le [prove separate SMB3 cifrato e NFSv3](testing/raid1-bbl-02.md#come-hanno-risposto-i-servizi-dopo-il-rimontaggio) hanno confermato lettura e scrittura sul RAID rimontato. L’account temporaneo non poteva accedere alla condivisione principale ed è stato rimosso. Resta da confermare la persistenza delle BBL al prossimo riavvio programmato.
 - **[CPU a riposo](testing/opt-03.md#quanto-assorbe-la-macchina-a-riposo).** Con dashboard chiusa il TS-419P+ ha registrato il 5,75% di CPU globale occupata in 120,45 s. Entrambi i dischi erano in standby ai cinque campioni, con contatori di I/O invariati.
 

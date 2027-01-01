@@ -1,6 +1,34 @@
 # SMART-FINAL-01 · Che cosa si può qualificare separatamente?
 
-**Revival 1.91 H3, solo laboratorio.** SMART-CORE funziona senza rete e senza il gestore degli aggiornamenti. Il primo confronto proposto è BUILTIN contro CORE. La p1 attuale di riferimento resta `bfbc1f3f`. Conservare il turno 1/2 e le protezioni della candidata. Il [primo inventario](smart-01.md) documenta la situazione precedente alla convergenza.
+**1.91 RC2 · 1 gennaio 2027.** Sul Feroceon la p1 combinata `464d73db` ha completato il turno SMART **2/2** attraverso l’aggiornamento. Mantiene l’etichetta RC1. La [p1 RC2](evidence/smart-final-01/rc2-v1/p1.json) cambia soltanto la versione. Due copie identiche e [G13](evidence/smart-final-01/rc2-v1/g13.json) superata su ARM926, tre avvii e nove osservazioni. La nuova immagine resta privata, senza firma per dispositivo e senza installazione.
+
+## Quali componenti sono entrati nella RC2?
+
+- **SMART-CORE** con DRIVEDB-ADAPTIVE, riuso della temperatura, stato e avanzamento dell’autotest. Il profilo accelerato in RAM si rigenera dalla selezione canonica dopo riavvio o invalidazione. Il confronto 502 → 7 compilazioni di espressioni regolari riguarda il guest.
+- **SMART-ADMIN** con dashboard, pausa, ripresa e rinnovo del certificato della stessa chiave su richiesta amministrativa. Il database verificato e il materiale di recupero persistono su p2. Nessun aggiornamento periodico implicito.
+- **OPT-04 Policy** include Health C e lettura e conservazione dei dati termici. Il worker energetico SAT16 alternativo resta sperimentale.
+
+## Quanto costa il monitoraggio?
+
+[Misure e stato finale](evidence/smart-final-01/rc2-v1/feroceon.json) · [Manifesto](evidence/smart-final-01/rc2-v1/manifest.json) · [Impronte](evidence/smart-final-01/rc2-v1/SHA256SUMS.txt). Verificare con `sha256sum -c SHA256SUMS.txt` nella directory degli allegati. Le ricevute integrali restano private.
+
+| CPU Health a 100 Hz, dischi in standby | H3 prima | Variante RAM | H3 dopo |
+| --- | ---: | ---: | ---: |
+| OPT-04, cache e policy, tick | 33 | 3 | 32 |
+| OPT-04, energia, tick | 35 | 37 | 35 |
+| BUILTIN, energia, ms CPU per sonda | 175 | 15 | 175 |
+
+Ogni tratto OPT comprende una sonda per disco. Il residuo aggregato scende da 325 ms medi a 30 ms per coppia. L’overlay è attestato, ma manca il PID centrale per separare con certezza C e ripiego shell. BUILTIN isolato ha quattro sonde per tratto, con PIC finale indeterminato e ripristino verificato. Nessun risveglio, tentativo SMART o traffico dati NFS e disco. I valori misurano il costo locale, senza stimare la CPU globale o il guadagno del profilo adattivo.
+
+## Come si è chiuso il turno fisico?
+
+Orari UTC del NAS. Il primo disco sulla base `bfbc1f3f` è passato fra 6 h 15 min 02 s e 6 h 20 min 02 s dall’avvio. Dopo la certificazione 1/2, in soccorso RAM senza dischi, la sola USB è stata inserita a selezione terminata e /dev in sola lettura. Il pacchetto firmato ha aggiornato p1. La prima analisi attendeva una riga assente nel writer. Esito nativo e rilettura indipendente hanno confermato p1, p2 e GPT senza una seconda scrittura. Al nuovo avvio la pausa era integra. La ripresa esplicita ha mantenuto il primo esito.
+
+Solo il secondo membro è partito alle 14:11:02. Durata nominale 361 minuti, residuo 10% dopo cinque ore con il primo disco in standby. Completamento osservato fra 6 h 04 min 53 s e 6 h 10 min 05 s. Alle 20:21:02 entrambi superati, copertura e identità confermate su p2, RAID sano e cache a 26/30 °C. La pubblicazione finale riportava `history=[]` e `current_coverage=null`. Resta da verificare la presentazione dello storico. I campioni disponibili non attestano ogni istante termico né la durata interna esatta. Nessun ritorno fisico alla p1 precedente.
+
+## Prove precedenti e alternative
+
+Il [primo inventario](smart-01.md) e le varianti seguenti spiegano la scelta. Le indicazioni di laboratorio si riferiscono alle rispettive revisioni.
 
 ## Come conservare il turno già a metà?
 
