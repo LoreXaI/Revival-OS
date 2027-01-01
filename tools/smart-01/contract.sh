@@ -34,6 +34,7 @@ for disk in "$member0" "$member1"; do
 done
 # Same ATA options as the deployed helper. Restrict mock to the two empty files.
 storage_smart() {
+    local f
     for f do :; done
     case "$f" in "$dev/sdb"|"$dev/sdc") ;; *) exit 99 ;; esac
     test -f "$f" && ! test -L "$f" || exit 99
@@ -52,11 +53,25 @@ for role in 0 1; do
     raid_state=healthy pm=active
     long_observation
     test "$job_temp:$job_at" = 33:2300
-    output=$(storage_smart -H -A -c -l error -l selftest "$dev/${disk##*/}")
+    output=$(storage_smart -H -A -c -b exit -l error -l selftest "$dev/${disk##*/}")
     test "$(grep -c '^85' calls)" = 7
+    result=healthy firmware=passed health=good diagnostic_complete=yes smart_failure=no
+    temperature=33 timeouts_increased=no kernel_timeouts=0 wakes=0
     observe_progress
-    grep -q ' 2320 247$' "$runtime/smart-progress"
-    uptime=2676
+    grep -q ' 2320 247 33 health 0:0$' "$maint/smart-thermal"
+    stamp=2320 seq=1$role age=320 limit=172800
+    echo 0x0 >"$disk/device/iotmo_cnt"
+    echo '2320.00 0.00' >"$proc/uptime"
+    echo "$seq stats 2320 healthy 33 0 0 0" >"$sampler/drive-$role"
+    printf "%s passed good 2320 yes\n{}\n" "$seq" >"$sampler/diagnostic-$role"
+    echo "$seq stats spinning 0 w$identity 2320 0 0 2320 1 0 0 none 1 1" >"$sampler/power-$role"
+    runtime=$maint
+    health_running "$disk"
+    test "$(poll_running "$disk")" = running
+    test "$(grep -c '^85' calls)" = 7
+    runtime=$sampler
+    long_observation
+    uptime=2696
     if long_observation; then exit 90; fi
     uptime=2320
     array_mount_id=45
@@ -64,4 +79,6 @@ for role in 0 1; do
     array_mount_id=44
     echo "SMART01 role=$role A=33C CDB=5+7 running=247 stale=reject remount=reject"
 done
+runtime=$maint
+. /mnt/measure.sh
 echo SMART01-PASS

@@ -18,7 +18,7 @@ def digest(blob):
 
 
 def stage(guest, out):
-    ref = here.parents[1]/'wiki/docs/testing/evidence/smart-01/v1/pins.json'
+    ref = here.parents[1]/'wiki/docs/testing/evidence/smart-01/unified-v1/pins.json'
     pins = json.loads(ref.read_bytes())
     require(json.loads((guest/'pins.json').read_bytes()) == pins, 'wrong guest')
     paths = {'/usr/libexec/revival/health-compat.sh': 0o644,
