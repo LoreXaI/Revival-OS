@@ -1,0 +1,612 @@
+{
+  "BOUNDED": {
+    "cuts_kib": {
+      "16384": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 127,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16576": {
+        "contraction": null,
+        "extra_kib": 192,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 129,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16768": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 130,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16832": {
+        "contraction": null,
+        "extra_kib": 320,
+        "first_page": 4192,
+        "issued512_used_pages": 0,
+        "markers": 131,
+        "resumed_page": null,
+        "step64_count": 1
+      },
+      "16960": {
+        "contraction": null,
+        "extra_kib": 192,
+        "first_page": 4192,
+        "issued512_used_pages": 0,
+        "markers": 131,
+        "resumed_page": null,
+        "step64_count": 1
+      },
+      "17408": {
+        "contraction": null,
+        "extra_kib": 256,
+        "first_page": 4192,
+        "issued512_used_pages": 64,
+        "markers": 132,
+        "resumed_page": null,
+        "step64_count": 1
+      },
+      "270336": {
+        "contraction": null,
+        "extra_kib": 256,
+        "first_page": 4192,
+        "issued512_used_pages": 63296,
+        "markers": 626,
+        "resumed_page": null,
+        "step64_count": 1
+      },
+      "524288": {
+        "contraction": null,
+        "extra_kib": 256,
+        "first_page": 4192,
+        "issued512_used_pages": 126784,
+        "markers": 1122,
+        "resumed_page": null,
+        "step64_count": 1
+      }
+    },
+    "displaced_grid": {
+      "contraction": null,
+      "extra_kib": 320,
+      "first_page": 4208,
+      "issued512_used_pages": 63280,
+      "markers": 626,
+      "resumed_page": null,
+      "step64_count": 1
+    },
+    "lead_us_by_mib_s": {
+      "100": 1250,
+      "120": 1042,
+      "80": 1562
+    },
+    "phase_sensitivity": [
+      {
+        "extra_kib": {
+          "16576": 192,
+          "16960": 576,
+          "17408": 128
+        },
+        "marker": 32,
+        "renewals": 129
+      },
+      {
+        "extra_kib": {
+          "16576": 192,
+          "16960": 192,
+          "17408": 256
+        },
+        "marker": 32,
+        "renewals": 130
+      },
+      {
+        "extra_kib": {
+          "16576": 128,
+          "16960": 128,
+          "17408": 192
+        },
+        "marker": 48,
+        "renewals": 129
+      },
+      {
+        "extra_kib": {
+          "16576": 128,
+          "16960": 256,
+          "17408": 320
+        },
+        "marker": 48,
+        "renewals": 130
+      }
+    ],
+    "pressure_48_64": {
+      "contraction": {
+        "at_page": 12320,
+        "retained_pages": 32
+      },
+      "extra_kib": 128,
+      "first_page": 4192,
+      "issued512_used_pages": 55008,
+      "markers": 819,
+      "resumed_page": 20544,
+      "step64_count": 2
+    },
+    "sweep": {
+      "steady": {
+        "count": 16,
+        "max_kib": 576,
+        "mean_kib": 352.0,
+        "min_kib": 128
+      },
+      "transition": {
+        "count": 64,
+        "max_kib": 576,
+        "mean_kib": 330.0,
+        "min_kib": 128
+      }
+    }
+  },
+  "GROW512": {
+    "cuts_kib": {
+      "16384": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 127,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16576": {
+        "contraction": null,
+        "extra_kib": 576,
+        "first_page": 4128,
+        "issued512_used_pages": 0,
+        "markers": 129,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16768": {
+        "contraction": null,
+        "extra_kib": 384,
+        "first_page": 4128,
+        "issued512_used_pages": 32,
+        "markers": 129,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16832": {
+        "contraction": null,
+        "extra_kib": 320,
+        "first_page": 4128,
+        "issued512_used_pages": 48,
+        "markers": 129,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16960": {
+        "contraction": null,
+        "extra_kib": 192,
+        "first_page": 4128,
+        "issued512_used_pages": 80,
+        "markers": 129,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "17408": {
+        "contraction": null,
+        "extra_kib": 256,
+        "first_page": 4128,
+        "issued512_used_pages": 192,
+        "markers": 130,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "270336": {
+        "contraction": null,
+        "extra_kib": 256,
+        "first_page": 4128,
+        "issued512_used_pages": 63424,
+        "markers": 624,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "524288": {
+        "contraction": null,
+        "extra_kib": 256,
+        "first_page": 4128,
+        "issued512_used_pages": 126912,
+        "markers": 1120,
+        "resumed_page": null,
+        "step64_count": 0
+      }
+    },
+    "displaced_grid": {
+      "contraction": null,
+      "extra_kib": 320,
+      "first_page": 4144,
+      "issued512_used_pages": 63408,
+      "markers": 624,
+      "resumed_page": null,
+      "step64_count": 0
+    },
+    "lead_us_by_mib_s": {
+      "100": 1250,
+      "120": 1042,
+      "80": 1562
+    },
+    "phase_sensitivity": [
+      {
+        "extra_kib": {
+          "16576": 576,
+          "16960": 192,
+          "17408": 256
+        },
+        "marker": 32,
+        "renewals": 129
+      },
+      {
+        "extra_kib": {
+          "16576": 576,
+          "16960": 192,
+          "17408": 256
+        },
+        "marker": 32,
+        "renewals": 130
+      },
+      {
+        "extra_kib": {
+          "16576": 128,
+          "16960": 256,
+          "17408": 320
+        },
+        "marker": 48,
+        "renewals": 129
+      },
+      {
+        "extra_kib": {
+          "16576": 128,
+          "16960": 256,
+          "17408": 320
+        },
+        "marker": 48,
+        "renewals": 130
+      }
+    ],
+    "pressure_48_64": {
+      "contraction": null,
+      "extra_kib": 256,
+      "first_page": 4128,
+      "issued512_used_pages": 63424,
+      "markers": 624,
+      "resumed_page": null,
+      "step64_count": 0
+    },
+    "sweep": {
+      "steady": {
+        "count": 16,
+        "max_kib": 576,
+        "mean_kib": 352.0,
+        "min_kib": 128
+      },
+      "transition": {
+        "count": 64,
+        "max_kib": 576,
+        "mean_kib": 350.0,
+        "min_kib": 128
+      }
+    }
+  },
+  "NATIVE512": {
+    "cuts_kib": {
+      "16384": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 127,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16576": {
+        "contraction": null,
+        "extra_kib": 192,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 129,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16768": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 130,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16832": {
+        "contraction": null,
+        "extra_kib": 320,
+        "first_page": 4192,
+        "issued512_used_pages": 0,
+        "markers": 131,
+        "resumed_page": null,
+        "step64_count": 1
+      },
+      "16960": {
+        "contraction": null,
+        "extra_kib": 704,
+        "first_page": 4192,
+        "issued512_used_pages": 0,
+        "markers": 132,
+        "resumed_page": null,
+        "step64_count": 1
+      },
+      "17408": {
+        "contraction": null,
+        "extra_kib": 768,
+        "first_page": 4192,
+        "issued512_used_pages": 64,
+        "markers": 133,
+        "resumed_page": null,
+        "step64_count": 1
+      },
+      "270336": {
+        "contraction": null,
+        "extra_kib": 768,
+        "first_page": 4192,
+        "issued512_used_pages": 63296,
+        "markers": 627,
+        "resumed_page": null,
+        "step64_count": 1
+      },
+      "524288": {
+        "contraction": null,
+        "extra_kib": 768,
+        "first_page": 4192,
+        "issued512_used_pages": 126784,
+        "markers": 1123,
+        "resumed_page": null,
+        "step64_count": 1
+      }
+    },
+    "displaced_grid": {
+      "contraction": null,
+      "extra_kib": 832,
+      "first_page": 4208,
+      "issued512_used_pages": 63280,
+      "markers": 627,
+      "resumed_page": null,
+      "step64_count": 1
+    },
+    "lead_us_by_mib_s": {
+      "100": 5000,
+      "120": 4167,
+      "80": 6250
+    },
+    "phase_sensitivity": [
+      {
+        "extra_kib": {
+          "16576": 192,
+          "16960": 576,
+          "17408": 640
+        },
+        "marker": 32,
+        "renewals": 129
+      },
+      {
+        "extra_kib": {
+          "16576": 192,
+          "16960": 704,
+          "17408": 768
+        },
+        "marker": 32,
+        "renewals": 130
+      },
+      {
+        "extra_kib": {
+          "16576": 128,
+          "16960": 640,
+          "17408": 704
+        },
+        "marker": 48,
+        "renewals": 129
+      },
+      {
+        "extra_kib": {
+          "16576": 128,
+          "16960": 256,
+          "17408": 832
+        },
+        "marker": 48,
+        "renewals": 130
+      }
+    ],
+    "pressure_48_64": {
+      "contraction": {
+        "at_page": 12352,
+        "retained_pages": 128
+      },
+      "extra_kib": 640,
+      "first_page": 4192,
+      "issued512_used_pages": 55136,
+      "markers": 817,
+      "resumed_page": 20544,
+      "step64_count": 2
+    },
+    "sweep": {
+      "steady": {
+        "count": 16,
+        "max_kib": 960,
+        "mean_kib": 736.0,
+        "min_kib": 512
+      },
+      "transition": {
+        "count": 64,
+        "max_kib": 960,
+        "mean_kib": 658.0,
+        "min_kib": 128
+      }
+    }
+  },
+  "REF": {
+    "cuts_kib": {
+      "16384": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 127,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16576": {
+        "contraction": null,
+        "extra_kib": 192,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 129,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16768": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 130,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16832": {
+        "contraction": null,
+        "extra_kib": 192,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 131,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "16960": {
+        "contraction": null,
+        "extra_kib": 192,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 132,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "17408": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 135,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "270336": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 2111,
+        "resumed_page": null,
+        "step64_count": 0
+      },
+      "524288": {
+        "contraction": null,
+        "extra_kib": 128,
+        "first_page": null,
+        "issued512_used_pages": 0,
+        "markers": 4095,
+        "resumed_page": null,
+        "step64_count": 0
+      }
+    },
+    "displaced_grid": {
+      "contraction": null,
+      "extra_kib": 192,
+      "first_page": null,
+      "issued512_used_pages": 0,
+      "markers": 2111,
+      "resumed_page": null,
+      "step64_count": 0
+    },
+    "lead_us_by_mib_s": {
+      "100": 1250,
+      "120": 1042,
+      "80": 1562
+    },
+    "phase_sensitivity": [
+      {
+        "extra_kib": {
+          "16576": 192,
+          "16960": 192,
+          "17408": 128
+        },
+        "marker": 32,
+        "renewals": 129
+      },
+      {
+        "extra_kib": {
+          "16576": 192,
+          "16960": 192,
+          "17408": 128
+        },
+        "marker": 32,
+        "renewals": 130
+      },
+      {
+        "extra_kib": {
+          "16576": 128,
+          "16960": 128,
+          "17408": 192
+        },
+        "marker": 48,
+        "renewals": 129
+      },
+      {
+        "extra_kib": {
+          "16576": 128,
+          "16960": 128,
+          "17408": 192
+        },
+        "marker": 48,
+        "renewals": 130
+      }
+    ],
+    "pressure_48_64": {
+      "contraction": null,
+      "extra_kib": 128,
+      "first_page": null,
+      "issued512_used_pages": 0,
+      "markers": 2111,
+      "resumed_page": null,
+      "step64_count": 0
+    },
+    "sweep": {
+      "steady": {
+        "count": 16,
+        "max_kib": 192,
+        "mean_kib": 160.0,
+        "min_kib": 128
+      },
+      "transition": {
+        "count": 64,
+        "max_kib": 192,
+        "mean_kib": 160.0,
+        "min_kib": 128
+      }
+    }
+  }
+}

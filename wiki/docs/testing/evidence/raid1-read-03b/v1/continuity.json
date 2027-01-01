@@ -1,0 +1,278 @@
+{
+  "cache_source": "46fafdf2e7a6b6fa3e57e0589e4a84bc9541327419e2a6381a44d92c67d8526b",
+  "causal": false,
+  "folds": [
+    {
+      "improves_both": false,
+      "rule_c": "(free < 4096 ? 1 : 0)",
+      "splits": 1,
+      "test": [
+        "cache1-keep",
+        "cache1-release8"
+      ],
+      "test_scores": {
+        "constant": {
+          "deficits": 11,
+          "error_at_mib": [
+            [
+              "cache1-keep",
+              32
+            ],
+            [
+              "cache1-keep",
+              48
+            ],
+            [
+              "cache1-keep",
+              64
+            ],
+            [
+              "cache1-keep",
+              80
+            ],
+            [
+              "cache1-keep",
+              96
+            ],
+            [
+              "cache1-release8",
+              32
+            ],
+            [
+              "cache1-release8",
+              48
+            ],
+            [
+              "cache1-release8",
+              64
+            ],
+            [
+              "cache1-release8",
+              80
+            ],
+            [
+              "cache1-release8",
+              96
+            ],
+            [
+              "cache1-release8",
+              112
+            ],
+            [
+              "cache1-release8",
+              128
+            ],
+            [
+              "cache1-release8",
+              144
+            ],
+            [
+              "cache1-release8",
+              160
+            ],
+            [
+              "cache1-release8",
+              176
+            ],
+            [
+              "cache1-release8",
+              192
+            ],
+            [
+              "cache1-release8",
+              208
+            ]
+          ],
+          "errors": 17,
+          "false_alarm": 17,
+          "missed": 0,
+          "rows": 28
+        },
+        "cushion": {
+          "deficits": 11,
+          "error_at_mib": [],
+          "errors": 0,
+          "false_alarm": 0,
+          "missed": 0,
+          "rows": 28
+        },
+        "persistence": {
+          "deficits": 11,
+          "error_at_mib": [
+            [
+              "cache1-keep",
+              112
+            ],
+            [
+              "cache1-release8",
+              224
+            ]
+          ],
+          "errors": 2,
+          "false_alarm": 0,
+          "missed": 2,
+          "rows": 28
+        },
+        "tree": {
+          "deficits": 11,
+          "error_at_mib": [],
+          "errors": 0,
+          "false_alarm": 0,
+          "missed": 0,
+          "rows": 28
+        }
+      },
+      "train": [
+        "less1-keep",
+        "less1-release8"
+      ],
+      "train_errors": 1
+    },
+    {
+      "improves_both": false,
+      "rule_c": "(free < 4096 ? 1 : 0)",
+      "splits": 1,
+      "test": [
+        "less1-keep",
+        "less1-release8"
+      ],
+      "test_scores": {
+        "constant": {
+          "deficits": 19,
+          "error_at_mib": [
+            [
+              "less1-keep",
+              64
+            ],
+            [
+              "less1-keep",
+              80
+            ],
+            [
+              "less1-keep",
+              96
+            ],
+            [
+              "less1-keep",
+              112
+            ],
+            [
+              "less1-keep",
+              128
+            ],
+            [
+              "less1-keep",
+              144
+            ],
+            [
+              "less1-keep",
+              160
+            ],
+            [
+              "less1-keep",
+              176
+            ],
+            [
+              "less1-keep",
+              192
+            ],
+            [
+              "less1-keep",
+              208
+            ],
+            [
+              "less1-keep",
+              224
+            ],
+            [
+              "less1-keep",
+              240
+            ],
+            [
+              "less1-release8",
+              144
+            ],
+            [
+              "less1-release8",
+              160
+            ],
+            [
+              "less1-release8",
+              176
+            ],
+            [
+              "less1-release8",
+              192
+            ],
+            [
+              "less1-release8",
+              208
+            ],
+            [
+              "less1-release8",
+              224
+            ],
+            [
+              "less1-release8",
+              240
+            ]
+          ],
+          "errors": 19,
+          "false_alarm": 0,
+          "missed": 19,
+          "rows": 28
+        },
+        "cushion": {
+          "deficits": 19,
+          "error_at_mib": [
+            [
+              "less1-release8",
+              128
+            ]
+          ],
+          "errors": 1,
+          "false_alarm": 1,
+          "missed": 0,
+          "rows": 28
+        },
+        "persistence": {
+          "deficits": 19,
+          "error_at_mib": [
+            [
+              "less1-keep",
+              64
+            ],
+            [
+              "less1-release8",
+              144
+            ]
+          ],
+          "errors": 2,
+          "false_alarm": 0,
+          "missed": 2,
+          "rows": 28
+        },
+        "tree": {
+          "deficits": 19,
+          "error_at_mib": [
+            [
+              "less1-release8",
+              128
+            ]
+          ],
+          "errors": 1,
+          "false_alarm": 1,
+          "missed": 0,
+          "rows": 28
+        }
+      },
+      "train": [
+        "cache1-keep",
+        "cache1-release8"
+      ],
+      "train_errors": 0
+    }
+  ],
+  "keep_hypothesis": false,
+  "prospective": false
+}
