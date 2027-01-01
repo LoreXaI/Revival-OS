@@ -61,6 +61,149 @@ fi
                     "-fno-sanitize-recover=all", "-I", HERE, "-o", work / "native", fixture], check=True)
 
 
+def mixed(work, busybox, marker, members, write, sample, command_log):
+    """No disk activity from the host, internal test on a single member."""
+    role = int(work.name[-1])
+    peer = 1 - role
+    write(marker, "smart-long\n")
+    write(work / (members[peer].name + "-mode"), "standby\n")
+    baseline = command_log()
+    probes = len(command_log(power=True))
+    stats = [(m / "stat").read_bytes() for m in members]
+    fan = HERE.parents[1] / "thermal-autonomy/stable"
+
+    def target(at):
+        script = """
+        set -eu
+        . "$1/fan-sensors.sh"
+        . "$1/fan-policy.sh"
+        production=0 run=$2/run sys=$2/sys md=$2/sys/class/block/md7/md
+        if ! fan_cached_pair "$3"; then hdd0= hdd1=; fi
+        fan_target medium 36000 "$hdd0" "$hdd1" normal
+        """
+        return subprocess.check_output([busybox, "sh", "-c", script, "fan", fan, work, str(at)],
+                                       text=True).strip()
+
+    for n, at in enumerate(range(6050, 6351, 30), 1):
+        d = sample(at, "thermal")["disks"]
+        active, resting = d[role], d[peer]
+        assert active["power_state"] == "spinning" and resting["power_state"] == "standby"
+        assert active["energy"]["smart_refresh"] == "maintenance"
+        assert resting["energy"]["smart_refresh"] == "standby"
+        assert active["sampled_uptime_seconds"] == 6020
+        assert command_log() == baseline
+        assert len(command_log(power=True)) == probes + 2 * n
+        assert target(at) == ("medium" if at <= 6320 else "full"), at
+        if at == 6320:
+            assert target(6321) == "full"
+    assert stats == [(m / "stat").read_bytes() for m in members]
+    marker.unlink()
+    d = sample(6380, "thermal")["disks"]
+    assert d[role]["sampled_uptime_seconds"] == 6380
+    assert d[peer]["power_state"] == "standby" and d[peer]["sampled_uptime_seconds"] == 6020
+    assert len(command_log()) == len(baseline) + 1 and command_log()[-1].endswith("/" + members[role].name)
+    assert target(6380) == "medium"
+    print(f"PASS smart-long role {role}, peer standby, 11 cycles x 2 passive, stale 301 s full, active refresh")
+
+
+def sharing(work, busybox, marker, members, write, sample, command_log):
+    """Run the actual maintenance parser and both Health producers under mock ATA."""
+    role = int(work.name[-1])
+    peer = 1 - role
+    disk = members[role]
+    boot = "01234567-89ab-cdef-0123-456789abcdef"
+    source = (HERE.parent / "storage-maintenance/revival-storage-maintenance").read_text()
+    source = source[source.index("thermal_job()"):source.index("smart_log_result()")]
+    job = marker.parent
+    root = work / "run/revival-storage-health"
+    key = f"{boot} smart-long 2027-01 20 10 11 {role} 1700000000 6021"
+    write(marker, "smart-long\n")
+    write(work / (members[peer].name + "-mode"), "standby\n")
+    write(work / "proc/sys/kernel/random/boot_id", boot + "\n")
+    write(job / "smart-before", key + "\nlog\n")
+    write(job / "resources", " 10 11\n")
+    write(job / "generation", "a" * 64 + "\n")
+    for i, member in enumerate(members):
+        write(member / "device/wwid", f"naa.50014ee20123000{i}\n")
+    monitor = work / "observer"
+    write(monitor, r'''set -eu
+umask 077
+. "$W/topology"
+. "$W/smart"
+runtime=$W/run/revival-storage-maintenance sys=$W/sys dev=$W/dev
+read -r boot job slot array_id disk_id0 disk_id1 role started started_uptime <"$runtime/smart-before"
+expected=$(cat "$runtime/generation")
+uptime=$1 phase=$2 array_mount_id=44 volume=primary level=raid1 member_count=2
+''' + source + '''
+thermal_job || exit 3
+if [ "$4" = start ]; then thermal_offer "$3" - -; else smart_status "$3" share; fi
+''')
+    temp = "194 Temperature_Celsius 0x0022 100 100 000 Old_age Always - 33 (Min/Max 5/48)\n"
+    def poll(at, data=temp, phase="running", code=249, status=0):
+        write(work / "reply", f"SMART overall-health self-assessment test result: PASSED\n"
+              f"Self-test execution status:      ( {code})  Self-test routine in progress...\n" + (data or ""))
+        write(work / "status", f"{status}\n")
+        result = subprocess.run([busybox, "sh", monitor, str(at), phase, disk, "start" if data is None else "poll"],
+                                env={"PATH": "/usr/bin:/bin", "W": str(work), "BUSYBOX": busybox},
+                                capture_output=True, text=True, timeout=5)
+        assert not result.stderr, result
+        if phase != "running":
+            assert result.returncode == 3 and not hint.exists()
+        else:
+            assert result.returncode == 0, result
+            if data is not None:
+                assert result.stdout == ("unsupported" if status else "running" if code >= 240 else "passed"), result
+
+    def thermal():
+        rows = (root / "thermal").read_text().splitlines()
+        assert rows[peer+1].split()[3] == "standby"
+        assert rows[role+1].split()[-1] == "-"
+        return rows[role+1].split()[4:6]
+
+    def tick(at, action="thermal"):
+        return sample(at, action)["disks"][role]
+
+    timeout = work / "bin/timeout"
+    timeout.write_text(timeout.read_text().replace('if [ "$#" = 1 ]; then', r'''if [ "$1:$2:$3" = "-H:-c:-A" ]; then
+    cat "$W/reply"
+    exit "$(cat "$W/status")"
+fi
+if [ "$3" = -c ]; then
+    printf 'Self-test execution status:      ( 248)  Self-test routine in progress...\n'
+    set -- "$1" "$2" "$4" "$5" "$6" "$7" "$8"
+fi
+if [ "$#" = 1 ]; then'''))
+    hint = job / "smart-thermal"
+    initial = len(command_log())
+    poll(6021, phase="intent")
+    poll(6022, None)
+    assert hint.read_text().endswith(" 6022 - -\n")
+    poll(6040)
+    good = hint.read_text()
+    assert good.startswith(key + " ") and good.endswith(" 6040 249 33\n"), good
+    assert tick(6050)["sampled_uptime_seconds"] == 6020
+    assert thermal() == ["33", "6040"], (thermal(), good)
+    protection = (work / "submitted").read_text().splitlines()[role+1].split()
+    assert protection[3:5] == ["6020", "31"], protection
+    assert tick(6080, "sample")["sampled_uptime_seconds"] == 6020
+    assert thermal() == ["33", "6040"]
+    for i, bad in enumerate((good.replace(boot, "0"*36), good.replace(" 6040 ", " 9000 "),
+                             good.replace(" 10 11 ", " 19 11 "), good.replace("a"*64, "b"*64),
+                             good + "trailing", good.replace(" 44 ", " 45 "), good.replace(" 6040 ", " 5500 "))):
+        write(hint, bad)
+        tick(6110 + 30*i)
+        assert thermal() == ["31", "6020"], (bad, thermal())
+    for bad in (temp * 2, temp.replace("33 ", "33x "), temp.replace("194 ", "190 ")):
+        poll(6291, bad)
+        assert hint.read_text().endswith(" 249 -\n")
+    hint.unlink()
+    poll(6292, code=0)
+    poll(6293, status=2)
+    assert not hint.exists()
+    assert len(command_log()) == initial + 6
+    print(f"PASS role {role}, acknowledged, progress, temperature, cron, rejects, exit, standby peer")
+
+
 def main():
     busybox = shutil.which("busybox")
     assert busybox and __debug__
@@ -76,6 +219,34 @@ def main():
         ('    def sample(uptime,', '    prepare(work, replacements, busybox)\n\n    def sample(uptime,'),
         ('[busybox, "sh", script, action],',
          '([work / "native", action] if action == "thermal" else [busybox, "sh", script, action]),'),
+        ('    before_idle = command_log()', '''    if work.name.startswith("share"):
+        return sharing(work, busybox, marker, members, write, sample, command_log)
+    if work.name in ("mixed0", "mixed1"):
+        return mixed(work, busybox, marker, members, write, sample, command_log)
+    if work.name == "extended":
+        # A long test reserves the volume. The full compatibility path
+        # keeps passive checks but defers ordinary SMART during quiet.
+        write(marker, "smart-long\\n")
+        before = command_log()
+        probes = len(command_log(power=True))
+        for at in (6050, 6051, 6230, 6350):
+            disks = sample(at, "thermal")["disks"]
+            assert all(d["power_state"] == "spinning" for d in disks)
+            assert all(d["energy"]["smart_refresh"] == "maintenance" for d in disks), disks
+            assert command_log() == before
+        assert len(command_log(power=True)) == probes + 6
+        # Timeout increases must still force a guarded temperature refresh.
+        write(members[0] / "device/iotmo_cnt", "0x1\\n")
+        disks = sample(6380, "thermal")["disks"]
+        assert [d["sampled_uptime_seconds"] for d in disks] == [6380, 6020], disks
+        assert len(command_log()) == len(before) + 1
+        marker.unlink()
+        disks = sample(6410, "thermal")["disks"]
+        assert [d["sampled_uptime_seconds"] for d in disks] == [6380, 6410], disks
+        assert len(command_log()) == len(before) + 2
+        print("PASS smart-long, passive reuse, guarded refresh on timeout, release")
+        return
+    before_idle = command_log()'''),
         ('    observed_wake = sample(8600)["disks"][0]',
          '    (work / "race").touch()\n    observed_wake = sample(8600, "thermal")["disks"][0]\n'
          '    assert not (work / "race").exists()'),
@@ -84,9 +255,12 @@ def main():
     ):
         assert old in source
         source = source.replace(old, new, 1)
-    namespace = {"__file__": str(fixture), "__name__": "fixture", "prepare": prepare}
+    namespace = {"__file__": str(fixture), "__name__": "fixture", "prepare": prepare, "mixed": mixed, "sharing": sharing}
     exec(compile(source, str(fixture), "exec"), namespace)
     with tempfile.TemporaryDirectory() as directory:
+        for name in ("share0", "share1", "mixed0", "mixed1"):
+            namespace["exercise"](Path(directory) / name, busybox)
+        namespace["exercise"](Path(directory) / "extended", busybox)
         namespace["exercise"](Path(directory), busybox)
         namespace["exercise"](Path(directory) / "wakes", busybox, wakes=True)
         namespace["exercise"](Path(directory) / "residual", busybox, bbl=True)

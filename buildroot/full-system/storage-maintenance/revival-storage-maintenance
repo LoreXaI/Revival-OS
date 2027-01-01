@@ -543,12 +543,36 @@ disk_power() {
     output=$(storage_smart "$dev/${disk##*/}" 2>&1) || rc=$?
     storage_smart_power "$rc" "$output" || printf unsupported
 }
+# Volatile hint for the thermal sampler, never proof of a job outcome.
+# Both producers hold the RAID lock. Intent alone cannot create a hint.
+thermal_job() {
+    [ "${volume:-}:${level:-}:${member_count:-}:$job:${phase:-}" = primary:raid1:2:smart-long:running ]
+}
+thermal_offer() {
+    local disk=$1 code=$2 degrees=$3 id candidate seq
+    local disk_identifiers identity_separator
+    case "$role" in 0) seq=$disk_id0 ;; 1) seq=$disk_id1 ;; *) return 1 ;; esac
+    [ "$uptime" -gt 0 ] && [ "$(read_attribute "$disk/diskseq")" = "$seq" ] || return 1
+    disk_identifiers=$(disk_identities "$sys"/block/sd*) || return 1
+    identity_separator=$(printf '\t')
+    id=$(disk_identity "$sys/block/${disk##*/}") || return 1
+    candidate=$(mktemp "$runtime/.thermal.XXXXXX") || return 1
+    if printf '%s %s %s %s %s %s %s\n' "$(observation_key)" "$expected" "$array_mount_id" "$id" "$uptime" "$code" "$degrees" >"$candidate" &&
+        mv -fT -- "$candidate" "$runtime/smart-thermal"; then return 0; fi
+    rm -f -- "$candidate"
+    return 1
+}
+
 smart_status() {
     local disk=$1 output rc=0 code
     case "$(read_attribute "$disk/device/power/runtime_status")" in
         suspended|suspending|resuming) printf standby; return 0 ;;
     esac
-    output=$(storage_smart -H -c "$dev/${disk##*/}" 2>&1) || rc=$?
+    if [ "${2:-}" = share ]; then
+        output=$(storage_smart -H -c -A "$dev/${disk##*/}" 2>&1) || rc=$?
+    else
+        output=$(storage_smart -H -c "$dev/${disk##*/}" 2>&1) || rc=$?
+    fi
     if [ "$(storage_smart_power "$rc" "$output")" = standby ]; then printf standby; return 0; fi
     if [ "$rc" -ge 90 ] || [ "$((rc & 7))" -ne 0 ]; then printf unsupported; return 0; fi
     if [ "$((rc & 8))" -ne 0 ] && printf '%s\n' "$output" |
@@ -569,6 +593,20 @@ smart_status() {
         END {exit !(found==1)}
     ') || { printf unsupported; return 0; }
     if [ "$code" -ge 240 ]; then
+        if [ "${2:-}" = share ] && [ "$rc" = 0 ] && [ "$code" -le 249 ]; then
+            local degrees
+            degrees=$(printf '%s\n' "$output" | awk '
+                /^SMART overall-health/ { health++ }
+                /^Self-test execution status:/ { status++; if (/Self-test routine in progress/) running++ }
+                $1==194 {
+                    count++
+                    if ($2=="Temperature_Celsius" && $3~/^0x[0-9a-fA-F]+$/ &&
+                        $9=="-" && $10~/^[1-9][0-9]?$/ && (NF==10 ||
+                        (NF==12 && $11=="(Min/Max" && $12~/^[0-9]+\/[0-9]+\)$/))) t=$10
+                }
+                END {if (health==1 && status==1 && running==1 && count==1 && t!="") print t; else if (health==1 && status==1 && running==1) print "-"}') || degrees=
+            if [ -n "$degrees" ]; then thermal_offer "$disk" "$code" "$degrees" || :; fi
+        fi
         printf running
     elif [ "$code" -lt 16 ]; then
         printf passed
@@ -799,6 +837,7 @@ start_smart() {
     local output baseline temporary disk
     disk=$(role_disk) || return 1
     phase=intent evidence=no
+    if [ -f "$runtime/smart-thermal" ]; then rm -f -- "$runtime/smart-thermal" || :; fi
     save_active || return 1
     if ! same_topology || ! raid_idle; then
         finish interrupted
@@ -836,7 +875,9 @@ start_smart() {
         return
     fi
     phase=running
-    save_active && publish running "$job"
+    save_active || return 1
+    if thermal_job; then thermal_offer "$disk" - - || :; fi
+    publish running "$job"
 }
 poll_smart() {
     local disk limit=2700 age result status log_status
@@ -851,7 +892,12 @@ poll_smart() {
     elif [ "$phase" = between ]; then
         if preflight && check_members smart_status; then start_smart; else publish deferred "$job" "$reason"; fi
     else
-        status=$(smart_status "$disk")
+        if thermal_job; then
+            rm -f -- "$runtime/smart-thermal" || :
+            status=$(smart_status "$disk" share)
+        else
+            status=$(smart_status "$disk")
+        fi
         case "$status" in
             standby) rm -f -- "$runtime/active" || return 1 ;;
             running) mark_active || return 1 ;;

@@ -271,6 +271,11 @@ case "$mode" in
     *) exit 2 ;;
 esac
 printf '%s\n' 'SMART overall-health self-assessment test result: PASSED'
+if [ "$code" = 249 ] && [ "${{3:-}}" = -A ]; then
+    printf '%s\n' '194 Temperature_Celsius 0x0022 105 105 000 Old_age Always - 33'
+    printf 'Self-test execution status:      ( 249) Self-test routine in progress...\n'
+    exit 0
+fi
 printf 'Self-test execution status:     ( %s) fixture\n' "$code"
 """)
 
@@ -814,6 +819,10 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     write(work / "network-plan", "eth0 rx 18000400\neth1 tx 18000400\n")
     continuing = tick()
     assert continuing["job"] == "smart-long" and continuing["status"] == "running", continuing
+    assert (runtime / "resources").read_text() == " 10 11\n"
+    offer = (runtime / "smart-thermal").read_text()
+    assert offer.startswith((runtime / "smart-before").read_text().splitlines()[0] + " ")
+    assert offer.endswith(" 249 33\n"), offer
     assert job(continuing, "raid-check")["due"] == monthly_due, continuing
     assert (work / "busy-cpu").exists() and (work / "network-plan").exists()
     (work / "busy-cpu").unlink()

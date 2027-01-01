@@ -415,6 +415,64 @@ raid_activity() {
     printf '%s %s %s %s %s\n' "$array" "$sequence" "$reads" "$writes" "$raid_io_at" >"$runtime/raid-io"
 }
 
+# Other reservation files live in the private maintenance directory.
+# Never block the thermal sampler on a substituted FIFO.
+job_record() {
+    local line tail
+    [ -f "$1" ] && [ ! -L "$1" ] && {
+        IFS= read -r line && [ "$line" = "$2" ] &&
+        ! IFS= read -r tail && [ -z "$tail" ]
+    } <"$1"
+}
+
+# Optional job observation, written under the RAID lock after acknowledgement.
+# 375 bounds job liveness only. Temperature freshness always uses the disk stamp.
+long_observation() {
+    local dir=$run/revival-storage-maintenance b j slot mdseq a c r epoch start gen mount id at code t extra key tail
+    [ "$raid_state:$pm" = healthy:active ] && [ -n "$identity" ] &&
+        storage_smart_private "$dir/smart-thermal" 512 || return 1
+    {
+        read -r b j slot mdseq a c r epoch start gen mount id at code t extra &&
+        ! IFS= read -r tail && [ -z "$tail" ]
+    } <"$dir/smart-thermal" || return 1
+    [ "$j:$r:$id:$mount" = "smart-long:$role:$identity:$array_mount_id" ] && [ -z "$extra" ] || return 1
+    case "$at" in ''|0*|*[!0-9]*) return 1 ;; esac
+    [ "${#at}" -le 10 ] && [ "$at" -le "$uptime" ] && [ "$((uptime-at))" -le 375 ] || return 1
+    case "$code:$t" in -:-|24[0-9]:-|24[0-9]:[1-9]|24[0-9]:[1-9][0-9]) ;; *) return 1 ;; esac
+    case "$gen" in *[!0-9a-f]*) return 1 ;; esac
+    [ "${#b}" = 36 ] && [ "${#gen}" = 64 ] &&
+        [ "$b" = "$(read_attribute "$proc/sys/kernel/random/boot_id")" ] &&
+        job_record "$dir/active" "$j" &&
+        job_record "$dir/generation" "$gen" &&
+        job_record "$dir/resources" " $a $c" &&
+        [ "$mdseq" = "$(read_attribute "$array/diskseq")" ] &&
+        [ "$a" = "$(read_attribute "$member0/diskseq")" ] &&
+        [ "$c" = "$(read_attribute "$member1/diskseq")" ] &&
+        storage_smart_private "$dir/smart-before" 4096 &&
+        IFS= read -r key <"$dir/smart-before" &&
+        [ "$key" = "$b $j $slot $mdseq $a $c $r $epoch $start" ] || return 1
+    job_key="$key $gen $mount $id"
+    job_at=$at job_temp=$t
+}
+
+# Information only. Never complete, advance or stop a maintenance job here.
+observe_progress() {
+    local code tmp
+    code=$(printf '%s\n' "$output" | awk '
+        /^Self-test execution status:/ {
+            n++
+            if (/Self-test routine in progress/ && $0~/^Self-test execution status:[[:space:]]*\([[:space:]]*24[0-9]\)/) {
+                sub(/^[^(]*\([[:space:]]*/, ""); sub(/\).*/, ""); code=$0
+            }
+        }
+        END {if(n==1 && code!="") print code; else exit 1}') || return 1
+    tmp=$(mktemp "$runtime/.progress.XXXXXX") || return 1
+    if printf '%s %s %s\n' "$job_key" "$uptime" "$code" >"$tmp" &&
+        mv -fT -- "$tmp" "$runtime/smart-progress"; then return 0; fi
+    rm -f -- "$tmp"
+    return 1
+}
+
 # Only an inconclusive ATA observation needs a second record. Bind it to
 # the exact power cache that published unknown. A stale, torn or mismatched
 # record cannot turn a subsequent probe into a wake. Both are under fd 8.
@@ -453,7 +511,7 @@ sample_disk() {
     local quiet_from=$uptime idle_seconds last_activity=null last_attempt=- window_from
     local acquisitions=0 deferred=0 wakes=0 wake_cause=null power_probes=0 attempts=0
     local energy_mode=unknown refresh=not-due
-    local quiet_until=-
+    local quiet_until=- job_key= job_at=0 job_temp=- fan_at thermal_temp
     local kernel_timeouts timeouts_increased=no
     local cache=$runtime/drive-$role identity health firmware diagnostics sample_age model capacity port membership
     local attr attributes self_test cached_sequence diagnostic_stamp diagnostic_complete=no
@@ -585,6 +643,9 @@ sample_disk() {
                 member_wake=$resumed
                 ;;
         esac
+        if [ "$primary_maintenance" = yes ] && [ "$role" -lt 2 ]; then
+            long_observation || :
+        fi
         # Cooling may be requested ten degrees below an administrator's
         # critical threshold, whose lowest supported value is 45 °C.
         if [ "$temperature" != null ] && [ "$temperature" -ge 35 ]; then hot=yes; fi
@@ -652,7 +713,11 @@ sample_disk() {
             attempts=$((attempts + 1))
             if [ "$cpu_started" = yes ] && storage_cpu_ticks; then phase_cpu=$cpu_ticks; fi
             status=0
-            output=$(storage_smart -H -A -l error -l selftest "$dev/$name" 2>&1) || status=$?
+            if [ -n "$job_key" ]; then
+                output=$(storage_smart -H -A -c -l error -l selftest "$dev/$name" 2>&1) || status=$?
+            else
+                output=$(storage_smart -H -A -l error -l selftest "$dev/$name" 2>&1) || status=$?
+            fi
             if [ "$(storage_smart_power "$status" "$output")" = standby ]; then
                 power=standby
                 result=standby
@@ -664,6 +729,7 @@ sample_disk() {
             else
                 result=unavailable
                 if decode_disk "$status" "$output" "$disk" "$role" "$sequence" "$identity"; then
+                    if [ -n "$job_key" ] && [ "$status" = 0 ]; then observe_progress || :; fi
                     acquisitions=$((acquisitions + 1))
                     refresh=acquired
                     read -r _ firmware _ _ diagnostic_complete <"$runtime/diagnostic-$role"
@@ -742,11 +808,20 @@ sample_disk() {
         fi
     fi
     if [ "$diagnostic_complete" != yes ]; then fan_temp=null; fi
+    # Keep the original timestamps on every other SMART metric. Never
+    # overwrite an error or use a colder offer to dismiss a hot reading.
+    fan_at=$sample_json thermal_temp=$fan_temp
+    if [ "$power" = spinning ] && [ "$job_at" -gt 0 ] && [ "$fan_temp" != null ] && [ "$sample_json" != null ] &&
+        [ "$job_at" -gt "$sample_json" ] && [ "$((uptime-job_at))" -le 300 ] &&
+        [ "$job_temp" != - ] && [ "$smart_failure" = no ] &&
+        { [ "$fan_temp" -lt 35 ] || [ "$job_temp" -ge "$fan_temp" ]; }; then
+        thermal_temp=$job_temp fan_at=$job_at
+    fi
     if [ "$last:$firmware:$health" != healthy:passed:good ] || [ "$fan_temp" = null ]; then
         quiet_until=-
     fi
     case "$role" in
-        0|1) printf '%s %s %s %s %s %s %s\n' "$role" "$name" "$sequence" "$power" "$fan_temp" "$sample_json" \
+        0|1) printf '%s %s %s %s %s %s %s\n' "$role" "$name" "$sequence" "$power" "$thermal_temp" "$fan_at" \
             "$quiet_until" >>"$thermal_staging" ;;
     esac
     # The protection policy must consume a current successful measurement.
