@@ -1,0 +1,99 @@
+{
+  "attachments": {
+    "qualification.json": "4194f49840682177f3c09efef527a5c74b3bc32e44e7fddf877b4956aff088a8",
+    "renewal.json": "eb86f2106b2a01b70567b346de7132bbbbe1e5088d94f3a3d99248f3d2a7cfe0"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "ARM926 e verificatore su host, nessuna misura fisica. Ingressi p1 e console originali privati.",
+  "reproduce": "Vedere tools/smart-final-01/README.md e buildroot/full-system/smart-admin/README.md",
+  "sources": [
+    {
+      "commit": "5b2545327d53da61c9445361599b2938d2ada800",
+      "path": "tools/smart-final-01/build.sh",
+      "sha256": "3108aae2155f0538fa3c129e9a88afd335f00cedd331c59f7f1bd5a4bfe76bda"
+    },
+    {
+      "commit": "d8d5092a9d0fffde51a6ea779a816d2821747c11",
+      "path": "tools/smart-final-01/stage.sh",
+      "sha256": "c5724c62464dd43d72e34352799edfa21ed240c823ce5d9b8a1774ffbfa0c61f"
+    },
+    {
+      "commit": "d8d5092a9d0fffde51a6ea779a816d2821747c11",
+      "path": "tools/smart-final-01/layer.py",
+      "sha256": "24793849adf26c2878b91fbc5fde60cbe7b232b3694a5ee926ba711bb1310fbe"
+    },
+    {
+      "commit": "16e57a2fc01263a41e4ce131c1e3ff720254db3d",
+      "path": "tools/smart-final-01/guest.py",
+      "sha256": "a312b7272ced67f0b6a0668a5b747ebc44e41e7496595c0877b743cf014b64a6"
+    },
+    {
+      "commit": "16e57a2fc01263a41e4ce131c1e3ff720254db3d",
+      "path": "tools/smart-final-01/guest.sh",
+      "sha256": "3ef4a13b2152992c38d236f036925199b5348f31a4e44538eb2a9a32db2191c4"
+    },
+    {
+      "commit": "16e57a2fc01263a41e4ce131c1e3ff720254db3d",
+      "path": "tools/smart-final-01/check-admin.sh",
+      "sha256": "803f4450580bcdc1276ff89be46bada8d983ef4327bcd9b71444c0da34803629"
+    },
+    {
+      "commit": "d8d5092a9d0fffde51a6ea779a816d2821747c11",
+      "path": "tools/smart-final-01/check-ram.sh",
+      "sha256": "078e9ece6c89adaafbfdbf2bc76c9123b9fac256c6ea12796c9926b4a22ebe4a"
+    },
+    {
+      "commit": "d8d5092a9d0fffde51a6ea779a816d2821747c11",
+      "path": "tools/smart-final-01/ram.py",
+      "sha256": "1bf15a8d5e3931594c16d4a6fa58f8ed73dd6aa176a05fed4e7bd887a6cf8a39"
+    },
+    {
+      "commit": "d8d5092a9d0fffde51a6ea779a816d2821747c11",
+      "path": "tools/smart-final-01/keeper.c",
+      "sha256": "1d8fb7cd1d189735720441e58f93b4a12a6104029b97db227cf3a528402e77cb"
+    },
+    {
+      "commit": "16e57a2fc01263a41e4ce131c1e3ff720254db3d",
+      "path": "buildroot/full-system/smart-admin/smart-admin.c",
+      "sha256": "1e21d0012bd9c73b25b613549592673a75be2bd77e575e95319f7a9ff80aae46"
+    },
+    {
+      "commit": "16e57a2fc01263a41e4ce131c1e3ff720254db3d",
+      "path": "buildroot/full-system/smart-admin/renewal.h",
+      "sha256": "98c5daf87161d1a8db6581359bfbb5409de5667cfbf91483f62cb58c463413de"
+    },
+    {
+      "commit": "16e57a2fc01263a41e4ce131c1e3ff720254db3d",
+      "path": "buildroot/full-system/smart-admin/verify-renewal",
+      "sha256": "287b00ea5d77759e3c6c609f90050487e192f07c0e61b6cc62cc0085f931ce36"
+    },
+    {
+      "commit": "16e57a2fc01263a41e4ce131c1e3ff720254db3d",
+      "path": "buildroot/full-system/smart-admin/test-admin.py",
+      "sha256": "7cbf7a39789b7c7bc963732b5f13612ddc603b89e9644fb8b0f105ece8314fb5"
+    },
+    {
+      "commit": "16e57a2fc01263a41e4ce131c1e3ff720254db3d",
+      "path": "buildroot/full-system/smart-admin/test-renewal.py",
+      "sha256": "24d0bd7b37bd6cc72f50bf6e7f5e23ba31ce14bf05180490f24f6feaeba7e94c"
+    },
+    {
+      "commit": "16e57a2fc01263a41e4ce131c1e3ff720254db3d",
+      "path": "buildroot/full-system/smart-admin/test-revocation.py",
+      "sha256": "4ea9df559f39d7afefaaf0b2fbac29e9c703af129955056221211ac8bdd9f31d"
+    },
+    {
+      "commit": "5b2545327d53da61c9445361599b2938d2ada800",
+      "path": "buildroot/smart-profiles/profiles.inc",
+      "sha256": "8beb870c20ea146a2ec3ba71552db040d0fca745101966c966fce6a37c7f8dd2"
+    },
+    {
+      "commit": "d8d5092a9d0fffde51a6ea779a816d2821747c11",
+      "path": "ui/phase4/storage-smart.js",
+      "sha256": "3764e0244f5428504e0c32268a8d21506b35f883be9f030c2487f7bd75fd975d"
+    }
+  ],
+  "topic": "smart-final-01",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "v1"
+}
