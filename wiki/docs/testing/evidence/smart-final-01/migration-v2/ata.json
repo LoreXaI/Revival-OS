@@ -1,0 +1,6326 @@
+{
+  "boundary_basis": "guest-synthetic",
+  "fixed": {
+    "admission": {
+      "cdb": 12,
+      "d0": 2
+    },
+    "settling": {
+      "cdb": 12,
+      "d0": 2
+    },
+    "start": {
+      "cdb": 13,
+      "d0": 3
+    },
+    "terminal": {
+      "cdb": 9,
+      "d0": 2
+    }
+  },
+  "guest": {
+    "assets": {
+      "ata-guest.sh": "5b1a06f2585fe397f04d664af81550e99f5435af685f9741d3770d95ba06ad75",
+      "ata-reply.so": "13772ac41db7e949a6d473ed3c8658cbad856632ebfe02886d8e52c02541336d",
+      "builtin": "6609ffb4771cd889980979397c28eb992680d311c32928e9cb8e183002c49d78",
+      "trial": "210ae8c845d480cfe7e28960d90fc515970e9b5d5d52668fd32dd60a52027dd8"
+    },
+    "console_sha256": "3dc57421249b029bf1cb13cdd51272e3af24c09b96a9f6dc94c596f0b1d2c519",
+    "rows": [
+      "ATA power builtin 0 85062c0000000000000000000000e500",
+      "ATA power trial 0 85062c0000000000000000000000e500",
+      "ATA admit builtin 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d100010001004f00c200b000 85062c00da00000000004f00c200b000",
+      "ATA admit trial 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d100010001004f00c200b000 85062c00da00000000004f00c200b000",
+      "ATA before builtin 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d500010006004f00c200b000",
+      "ATA before trial 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d500010006004f00c200b000",
+      "ATA start builtin 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85060c00d400000002004f00c200b000",
+      "ATA start trial 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85060c00d400000002004f00c200b000",
+      "ATA running builtin 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d100010001004f00c200b000 85062c00da00000000004f00c200b000",
+      "ATA running trial 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d100010001004f00c200b000 85062c00da00000000004f00c200b000",
+      "ATA full builtin 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d100010001004f00c200b000 85062c00da00000000004f00c200b000 85080e00d500010001004f00c200b000 85080e00d500010006004f00c200b000",
+      "ATA full trial 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d100010001004f00c200b000 85062c00da00000000004f00c200b000 85080e00d500010001004f00c200b000 85080e00d500010006004f00c200b000",
+      "ATA terminal builtin 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d100010001004f00c200b000 85062c00da00000000004f00c200b000",
+      "ATA terminal trial 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d100010001004f00c200b000 85062c00da00000000004f00c200b000",
+      "ATA after builtin 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d500010006004f00c200b000",
+      "ATA after trial 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d500010006004f00c200b000",
+      "ATA standard builtin 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d500010006004f00c200b000",
+      "ATA standard trial 0 85062c0000000000000000000000e500 85080e0000000100000000000000ec00 85080e00d000010000004f00c200b000 85080e00d500010006004f00c200b000",
+      "ATA standby builtin 90 85062c0000000000000000000000e500",
+      "ATA standby trial 90 85062c0000000000000000000000e500"
+    ],
+    "start_sha256": "8ecbc26cc0bbed6a0938adc854760f8904531aa7382d444afde40ef380201dcf"
+  },
+  "limits": [
+    "SAT16 modeled from successful fixture without General Purpose Logging, no real ATA trace",
+    "per admitted role, two clean admissions, [1,1800) running, poll first",
+    "full sample at zero already valid, no additional cron, no wake or host I/O",
+    "terminal at 1800 assumes non-reusable final sample and conclusive log",
+    "edge_defer_phases instead assume a recent eligible running sample",
+    "Health counts only during running, not in preceding quiet qualification",
+    "75s expiration in a synthetic publisher model, not the measured fan",
+    "no bound on unobserved wake, GP log, retry, timeout or lost receipt"
+  ],
+  "migration": {
+    "cut": {
+      "calls": 0,
+      "console_sha256": "79c88b391e5a930ce5116a4b412ee3f12b935da07cb65c5c27a83b33b2778b6d",
+      "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+      "p1_sha256": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "probes": [],
+      "role": null,
+      "start_sha256": "4735d5ff249259b0a225e7c663e55b67881a023624fd358d54e6be32e88a3cde",
+      "synthetic_weight": {
+        "cdb": 0,
+        "d0": 0
+      }
+    },
+    "lost": {
+      "calls": 14,
+      "console_sha256": "680f8364852b16af76e3ac198fa2268ffb8b60823c21ee7b12ab417c292583a8",
+      "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+      "p1_sha256": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "probes": [
+        "/run/smart-final-turn/dev/sdb",
+        "/run/smart-final-turn/dev/sdc",
+        "-H -c /run/smart-final-turn/dev/sdb",
+        "-H -c /run/smart-final-turn/dev/sdc",
+        "/run/smart-final-turn/dev/sdb",
+        "/run/smart-final-turn/dev/sdc",
+        "-H -c /run/smart-final-turn/dev/sdb",
+        "-H -c /run/smart-final-turn/dev/sdc",
+        "-b exit -l xselftest,selftest /run/smart-final-turn/dev/sdc",
+        "-H -c /run/smart-final-turn/dev/sdc",
+        "-t long /run/smart-final-turn/dev/sdc",
+        "-H -c -A -b exit /run/smart-final-turn/dev/sdc",
+        "-H -c -A -b exit /run/smart-final-turn/dev/sdc",
+        "-b exit -l xselftest,selftest /run/smart-final-turn/dev/sdc"
+      ],
+      "role": "rd1",
+      "start_sha256": "f6575cc2bda9b634a712226d2de46e3fa7c16f9d19cfa128ecc862ccc1f35a02",
+      "synthetic_weight": {
+        "cdb": 51,
+        "d0": 10
+      }
+    },
+    "protect": {
+      "calls": 0,
+      "console_sha256": "511a5225ac3f61f25d317e31f6b06c74b75feb7a1b560447bee7bbca2b0c469b",
+      "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+      "p1_sha256": "14b5581bea0d399d727119bcaa5658b8a63861f5108f1716288cfec29cef37da",
+      "probes": [],
+      "role": null,
+      "start_sha256": "2676b97a413ba9d1bd0248fdda3a427b254b0a88db12753dd8a630ac3b73fe1d",
+      "synthetic_weight": {
+        "cdb": 0,
+        "d0": 0
+      }
+    },
+    "resume": {
+      "calls": 0,
+      "console_sha256": "4efbac4d6441433895e3a8db33635d712b31398933d679c833dca4f08017d277",
+      "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+      "p1_sha256": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "probes": [],
+      "role": null,
+      "start_sha256": "09e80930e3b83b9957ef4f7bfae6ec20e39b68dd5fe9d322e6173c47bdc08b22",
+      "synthetic_weight": {
+        "cdb": 0,
+        "d0": 0
+      }
+    },
+    "return": {
+      "calls": 0,
+      "console_sha256": "955294b3d425b2b02a2ea46291d28ecc33b5c0eefe2744f649df65f20c6d1693",
+      "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+      "p1_sha256": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "probes": [],
+      "role": null,
+      "start_sha256": "1b884d98135412977f517ce1981f1abc256757ddb941ee4b3b915873b2823c1e",
+      "synthetic_weight": {
+        "cdb": 0,
+        "d0": 0
+      }
+    },
+    "start": {
+      "calls": 13,
+      "console_sha256": "0a56b1eac766a3a6e9358766f310200d913b66f61d84a99bb8414c19657088be",
+      "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+      "p1_sha256": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "probes": [
+        "/run/smart-final-turn/dev/sdb",
+        "/run/smart-final-turn/dev/sdc",
+        "-H -c /run/smart-final-turn/dev/sdb",
+        "-H -c /run/smart-final-turn/dev/sdc",
+        "/run/smart-final-turn/dev/sdb",
+        "/run/smart-final-turn/dev/sdc",
+        "-H -c /run/smart-final-turn/dev/sdb",
+        "-H -c /run/smart-final-turn/dev/sdc",
+        "-b exit -l xselftest,selftest /run/smart-final-turn/dev/sdb",
+        "-H -c /run/smart-final-turn/dev/sdb",
+        "-t long /run/smart-final-turn/dev/sdb",
+        "-H -c /run/smart-final-turn/dev/sdb",
+        "-b exit -l xselftest,selftest /run/smart-final-turn/dev/sdb"
+      ],
+      "role": "rd0",
+      "start_sha256": "4dc31d534fb4d9e24cccca542eeebb0e71997f172877d0b1aaa90a45c0abdcf1",
+      "synthetic_weight": {
+        "cdb": 46,
+        "d0": 9
+      }
+    }
+  },
+  "one_role": {
+    "30-both14-AB": {
+      "active_cdb": [
+        110,
+        111
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        167,
+        169
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        167,
+        169
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        989,
+        989
+      ],
+      "passive_each": [
+        45,
+        46
+      ],
+      "peer_cdb": [
+        57,
+        58
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        374,
+        374
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        689,
+        689
+      ]
+    },
+    "30-both14-C120": {
+      "active_cdb": [
+        105,
+        106
+      ],
+      "active_d0": [
+        11,
+        11
+      ],
+      "cdb": [
+        162,
+        164
+      ],
+      "d0": [
+        13,
+        13
+      ],
+      "edge_defer_phases": 30,
+      "eligible_edge_cdb": [
+        189,
+        191
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        1079,
+        1079
+      ],
+      "passive_each": [
+        45,
+        46
+      ],
+      "peer_cdb": [
+        57,
+        58
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        374,
+        374
+      ],
+      "reuses": [
+        1,
+        1
+      ],
+      "running_polls": [
+        1,
+        1
+      ],
+      "thermal_expired_s": [
+        779,
+        779
+      ]
+    },
+    "30-both14-REF": {
+      "active_cdb": [
+        89,
+        90
+      ],
+      "active_d0": [
+        9,
+        9
+      ],
+      "cdb": [
+        146,
+        148
+      ],
+      "d0": [
+        11,
+        11
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        146,
+        148
+      ],
+      "eligible_edge_d0": [
+        11,
+        11
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        45,
+        46
+      ],
+      "peer_cdb": [
+        57,
+        58
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        374,
+        374
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "30-both3-AB": {
+      "active_cdb": [
+        121,
+        122
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        189,
+        191
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        189,
+        191
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        989,
+        989
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        44,
+        44
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        689,
+        689
+      ]
+    },
+    "30-both3-C120": {
+      "active_cdb": [
+        144,
+        145
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        212,
+        214
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 30,
+      "eligible_edge_cdb": [
+        239,
+        241
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        7,
+        7
+      ],
+      "max_age_s": [
+        269,
+        269
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        44,
+        44
+      ],
+      "reuses": [
+        1,
+        1
+      ],
+      "running_polls": [
+        1,
+        1
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-both3-REF": {
+      "active_cdb": [
+        100,
+        101
+      ],
+      "active_d0": [
+        9,
+        9
+      ],
+      "cdb": [
+        168,
+        170
+      ],
+      "d0": [
+        11,
+        11
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        168,
+        170
+      ],
+      "eligible_edge_d0": [
+        11,
+        11
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        44,
+        44
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "30-skip1-AB": {
+      "active_cdb": [
+        148,
+        149
+      ],
+      "active_d0": [
+        16,
+        16
+      ],
+      "cdb": [
+        219,
+        221
+      ],
+      "d0": [
+        18,
+        18
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        219,
+        221
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        5,
+        5
+      ],
+      "max_age_s": [
+        389,
+        389
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        4,
+        4
+      ],
+      "thermal_expired_s": [
+        89,
+        89
+      ]
+    },
+    "30-skip1-C120": {
+      "active_cdb": [
+        147,
+        148
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        218,
+        220
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        218,
+        220
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        7,
+        7
+      ],
+      "max_age_s": [
+        209,
+        238
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        1,
+        1
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-skip1-REF": {
+      "active_cdb": [
+        113,
+        114
+      ],
+      "active_d0": [
+        11,
+        11
+      ],
+      "cdb": [
+        184,
+        186
+      ],
+      "d0": [
+        13,
+        13
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        184,
+        186
+      ],
+      "eligible_edge_d0": [
+        13,
+        13
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        4,
+        4
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "30-skip2-AB": {
+      "active_cdb": [
+        136,
+        137
+      ],
+      "active_d0": [
+        14,
+        14
+      ],
+      "cdb": [
+        207,
+        209
+      ],
+      "d0": [
+        16,
+        16
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        207,
+        209
+      ],
+      "eligible_edge_d0": [
+        16,
+        16
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        4,
+        4
+      ],
+      "max_age_s": [
+        689,
+        689
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        3,
+        3
+      ],
+      "thermal_expired_s": [
+        389,
+        389
+      ]
+    },
+    "30-skip2-C120": {
+      "active_cdb": [
+        147,
+        148
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        218,
+        220
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        218,
+        220
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        7,
+        7
+      ],
+      "max_age_s": [
+        209,
+        238
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        2,
+        2
+      ],
+      "running_polls": [
+        1,
+        1
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-skip2-REF": {
+      "active_cdb": [
+        108,
+        109
+      ],
+      "active_d0": [
+        10,
+        10
+      ],
+      "cdb": [
+        179,
+        181
+      ],
+      "d0": [
+        12,
+        12
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        179,
+        181
+      ],
+      "eligible_edge_d0": [
+        12,
+        12
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        3,
+        3
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "30-skip3-AB": {
+      "active_cdb": [
+        124,
+        125
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        195,
+        197
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        195,
+        197
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        989,
+        989
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        689,
+        689
+      ]
+    },
+    "30-skip3-C120": {
+      "active_cdb": [
+        149,
+        150
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        220,
+        222
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 30,
+      "eligible_edge_cdb": [
+        247,
+        249
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        8,
+        8
+      ],
+      "max_age_s": [
+        209,
+        238
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        2,
+        2
+      ],
+      "running_polls": [
+        0,
+        0
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-skip3-REF": {
+      "active_cdb": [
+        103,
+        104
+      ],
+      "active_d0": [
+        9,
+        9
+      ],
+      "cdb": [
+        174,
+        176
+      ],
+      "d0": [
+        11,
+        11
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        174,
+        176
+      ],
+      "eligible_edge_d0": [
+        11,
+        11
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "30-steady-AB": {
+      "active_cdb": [
+        160,
+        161
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        231,
+        233
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        231,
+        233
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        209,
+        238
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-steady-C120": {
+      "active_cdb": [
+        145,
+        146
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        216,
+        218
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        216,
+        218
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        209,
+        238
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-steady-REF": {
+      "active_cdb": [
+        118,
+        119
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        189,
+        191
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        189,
+        191
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        59,
+        60
+      ],
+      "peer_cdb": [
+        71,
+        72
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "30-stop1-AB": {
+      "active_cdb": [
+        159,
+        160
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        229,
+        231
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        229,
+        231
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        209,
+        238
+      ],
+      "passive_each": [
+        58,
+        59
+      ],
+      "peer_cdb": [
+        70,
+        71
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-stop1-C120": {
+      "active_cdb": [
+        144,
+        145
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        214,
+        216
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        214,
+        216
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        209,
+        238
+      ],
+      "passive_each": [
+        58,
+        59
+      ],
+      "peer_cdb": [
+        70,
+        71
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-stop1-REF": {
+      "active_cdb": [
+        117,
+        118
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        187,
+        189
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        187,
+        189
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        58,
+        59
+      ],
+      "peer_cdb": [
+        70,
+        71
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "30-stop14-AB": {
+      "active_cdb": [
+        139,
+        140
+      ],
+      "active_d0": [
+        17,
+        17
+      ],
+      "cdb": [
+        196,
+        198
+      ],
+      "d0": [
+        19,
+        19
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        196,
+        198
+      ],
+      "eligible_edge_d0": [
+        19,
+        19
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        5,
+        5
+      ],
+      "max_age_s": [
+        509,
+        509
+      ],
+      "passive_each": [
+        45,
+        46
+      ],
+      "peer_cdb": [
+        57,
+        58
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        374,
+        374
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        209,
+        209
+      ]
+    },
+    "30-stop14-C120": {
+      "active_cdb": [
+        129,
+        130
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        186,
+        188
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 30,
+      "eligible_edge_cdb": [
+        213,
+        215
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        5,
+        5
+      ],
+      "max_age_s": [
+        599,
+        599
+      ],
+      "passive_each": [
+        45,
+        46
+      ],
+      "peer_cdb": [
+        57,
+        58
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        374,
+        374
+      ],
+      "reuses": [
+        2,
+        2
+      ],
+      "running_polls": [
+        3,
+        3
+      ],
+      "thermal_expired_s": [
+        299,
+        299
+      ]
+    },
+    "30-stop14-REF": {
+      "active_cdb": [
+        104,
+        105
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        161,
+        163
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        161,
+        163
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        45,
+        46
+      ],
+      "peer_cdb": [
+        57,
+        58
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        374,
+        374
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "30-stop2-AB": {
+      "active_cdb": [
+        158,
+        159
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        227,
+        229
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        227,
+        229
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        209,
+        238
+      ],
+      "passive_each": [
+        57,
+        58
+      ],
+      "peer_cdb": [
+        69,
+        70
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        14,
+        14
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-stop2-C120": {
+      "active_cdb": [
+        143,
+        144
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        212,
+        214
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        212,
+        214
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        239,
+        239
+      ],
+      "passive_each": [
+        57,
+        58
+      ],
+      "peer_cdb": [
+        69,
+        70
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        14,
+        14
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-stop2-REF": {
+      "active_cdb": [
+        116,
+        117
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        185,
+        187
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        185,
+        187
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        57,
+        58
+      ],
+      "peer_cdb": [
+        69,
+        70
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        14,
+        14
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "30-stop3-AB": {
+      "active_cdb": [
+        157,
+        158
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        225,
+        227
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        225,
+        227
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        209,
+        238
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        44,
+        44
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-stop3-C120": {
+      "active_cdb": [
+        142,
+        143
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        210,
+        212
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        210,
+        212
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        269,
+        269
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        44,
+        44
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "30-stop3-REF": {
+      "active_cdb": [
+        115,
+        116
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        183,
+        185
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        183,
+        185
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        44,
+        44
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-both14-AB": {
+      "active_cdb": [
+        107,
+        108
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        161,
+        163
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        161,
+        163
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        959,
+        991
+      ],
+      "passive_each": [
+        42,
+        43
+      ],
+      "peer_cdb": [
+        54,
+        55
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        404,
+        404
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        659,
+        691
+      ]
+    },
+    "32-both14-C120": {
+      "active_cdb": [
+        102,
+        103
+      ],
+      "active_d0": [
+        11,
+        11
+      ],
+      "cdb": [
+        156,
+        158
+      ],
+      "d0": [
+        13,
+        13
+      ],
+      "edge_defer_phases": 32,
+      "eligible_edge_cdb": [
+        181,
+        183
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        1055,
+        1087
+      ],
+      "passive_each": [
+        42,
+        43
+      ],
+      "peer_cdb": [
+        54,
+        55
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        404,
+        404
+      ],
+      "reuses": [
+        1,
+        1
+      ],
+      "running_polls": [
+        1,
+        1
+      ],
+      "thermal_expired_s": [
+        755,
+        787
+      ]
+    },
+    "32-both14-REF": {
+      "active_cdb": [
+        86,
+        87
+      ],
+      "active_d0": [
+        9,
+        9
+      ],
+      "cdb": [
+        140,
+        142
+      ],
+      "d0": [
+        11,
+        11
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        140,
+        142
+      ],
+      "eligible_edge_d0": [
+        11,
+        11
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        42,
+        43
+      ],
+      "peer_cdb": [
+        54,
+        55
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        404,
+        404
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-both3-AB": {
+      "active_cdb": [
+        118,
+        119
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        183,
+        185
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        183,
+        185
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        959,
+        991
+      ],
+      "passive_each": [
+        53,
+        54
+      ],
+      "peer_cdb": [
+        65,
+        66
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        52,
+        52
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        659,
+        691
+      ]
+    },
+    "32-both3-C120": {
+      "active_cdb": [
+        136,
+        142
+      ],
+      "active_d0": [
+        14,
+        15
+      ],
+      "cdb": [
+        201,
+        208
+      ],
+      "d0": [
+        16,
+        17
+      ],
+      "edge_defer_phases": 12,
+      "eligible_edge_cdb": [
+        201,
+        233
+      ],
+      "eligible_edge_d0": [
+        16,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        2100
+      ],
+      "full": [
+        7,
+        7
+      ],
+      "max_age_s": [
+        255,
+        287
+      ],
+      "passive_each": [
+        53,
+        54
+      ],
+      "peer_cdb": [
+        65,
+        66
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        52,
+        52
+      ],
+      "reuses": [
+        1,
+        2
+      ],
+      "running_polls": [
+        0,
+        1
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-both3-REF": {
+      "active_cdb": [
+        97,
+        98
+      ],
+      "active_d0": [
+        9,
+        9
+      ],
+      "cdb": [
+        162,
+        164
+      ],
+      "d0": [
+        11,
+        11
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        162,
+        164
+      ],
+      "eligible_edge_d0": [
+        11,
+        11
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        53,
+        54
+      ],
+      "peer_cdb": [
+        65,
+        66
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        52,
+        52
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-skip1-AB": {
+      "active_cdb": [
+        145,
+        146
+      ],
+      "active_d0": [
+        16,
+        16
+      ],
+      "cdb": [
+        213,
+        215
+      ],
+      "d0": [
+        18,
+        18
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        213,
+        215
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        5,
+        5
+      ],
+      "max_age_s": [
+        383,
+        415
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        4,
+        4
+      ],
+      "thermal_expired_s": [
+        83,
+        115
+      ]
+    },
+    "32-skip1-C120": {
+      "active_cdb": [
+        142,
+        145
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        210,
+        214
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 32,
+      "eligible_edge_cdb": [
+        237,
+        239
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        6,
+        7
+      ],
+      "max_age_s": [
+        223,
+        240
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        2,
+        3
+      ],
+      "running_polls": [
+        1,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-skip1-REF": {
+      "active_cdb": [
+        110,
+        111
+      ],
+      "active_d0": [
+        11,
+        11
+      ],
+      "cdb": [
+        178,
+        180
+      ],
+      "d0": [
+        13,
+        13
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        178,
+        180
+      ],
+      "eligible_edge_d0": [
+        13,
+        13
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        4,
+        4
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-skip2-AB": {
+      "active_cdb": [
+        133,
+        134
+      ],
+      "active_d0": [
+        14,
+        14
+      ],
+      "cdb": [
+        201,
+        203
+      ],
+      "d0": [
+        16,
+        16
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        201,
+        203
+      ],
+      "eligible_edge_d0": [
+        16,
+        16
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        4,
+        4
+      ],
+      "max_age_s": [
+        671,
+        703
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        3,
+        3
+      ],
+      "thermal_expired_s": [
+        371,
+        403
+      ]
+    },
+    "32-skip2-C120": {
+      "active_cdb": [
+        144,
+        145
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        212,
+        214
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 32,
+      "eligible_edge_cdb": [
+        237,
+        239
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        7,
+        7
+      ],
+      "max_age_s": [
+        223,
+        240
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        2,
+        2
+      ],
+      "running_polls": [
+        1,
+        1
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-skip2-REF": {
+      "active_cdb": [
+        105,
+        106
+      ],
+      "active_d0": [
+        10,
+        10
+      ],
+      "cdb": [
+        173,
+        175
+      ],
+      "d0": [
+        12,
+        12
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        173,
+        175
+      ],
+      "eligible_edge_d0": [
+        12,
+        12
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        3,
+        3
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-skip3-AB": {
+      "active_cdb": [
+        121,
+        122
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        189,
+        191
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        189,
+        191
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        959,
+        991
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        659,
+        691
+      ]
+    },
+    "32-skip3-C120": {
+      "active_cdb": [
+        144,
+        145
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        212,
+        214
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 32,
+      "eligible_edge_cdb": [
+        237,
+        239
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        7,
+        7
+      ],
+      "max_age_s": [
+        223,
+        240
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        1,
+        1
+      ],
+      "running_polls": [
+        1,
+        1
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-skip3-REF": {
+      "active_cdb": [
+        100,
+        101
+      ],
+      "active_d0": [
+        9,
+        9
+      ],
+      "cdb": [
+        168,
+        170
+      ],
+      "d0": [
+        11,
+        11
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        168,
+        170
+      ],
+      "eligible_edge_d0": [
+        11,
+        11
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-steady-AB": {
+      "active_cdb": [
+        157,
+        158
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        225,
+        227
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        225,
+        227
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        233,
+        240
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-steady-C120": {
+      "active_cdb": [
+        142,
+        143
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        210,
+        212
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        210,
+        212
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        225,
+        240
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-steady-REF": {
+      "active_cdb": [
+        115,
+        116
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        183,
+        185
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        183,
+        185
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        56,
+        57
+      ],
+      "peer_cdb": [
+        68,
+        69
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-stop1-AB": {
+      "active_cdb": [
+        156,
+        157
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        223,
+        225
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        223,
+        225
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        233,
+        240
+      ],
+      "passive_each": [
+        55,
+        56
+      ],
+      "peer_cdb": [
+        67,
+        68
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-stop1-C120": {
+      "active_cdb": [
+        141,
+        142
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        208,
+        210
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        208,
+        210
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        225,
+        240
+      ],
+      "passive_each": [
+        55,
+        56
+      ],
+      "peer_cdb": [
+        67,
+        68
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-stop1-REF": {
+      "active_cdb": [
+        114,
+        115
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        181,
+        183
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        181,
+        183
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        55,
+        56
+      ],
+      "peer_cdb": [
+        67,
+        68
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-stop14-AB": {
+      "active_cdb": [
+        136,
+        137
+      ],
+      "active_d0": [
+        17,
+        17
+      ],
+      "cdb": [
+        190,
+        192
+      ],
+      "d0": [
+        19,
+        19
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        190,
+        192
+      ],
+      "eligible_edge_d0": [
+        19,
+        19
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        5,
+        5
+      ],
+      "max_age_s": [
+        511,
+        543
+      ],
+      "passive_each": [
+        42,
+        43
+      ],
+      "peer_cdb": [
+        54,
+        55
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        404,
+        404
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        211,
+        243
+      ]
+    },
+    "32-stop14-C120": {
+      "active_cdb": [
+        126,
+        127
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        180,
+        182
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 32,
+      "eligible_edge_cdb": [
+        205,
+        207
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        5,
+        5
+      ],
+      "max_age_s": [
+        607,
+        639
+      ],
+      "passive_each": [
+        42,
+        43
+      ],
+      "peer_cdb": [
+        54,
+        55
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        404,
+        404
+      ],
+      "reuses": [
+        2,
+        2
+      ],
+      "running_polls": [
+        3,
+        3
+      ],
+      "thermal_expired_s": [
+        307,
+        339
+      ]
+    },
+    "32-stop14-REF": {
+      "active_cdb": [
+        101,
+        102
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        155,
+        157
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        155,
+        157
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        42,
+        43
+      ],
+      "peer_cdb": [
+        54,
+        55
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        404,
+        404
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-stop2-AB": {
+      "active_cdb": [
+        155,
+        156
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        221,
+        223
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        221,
+        223
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        233,
+        240
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        20,
+        20
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-stop2-C120": {
+      "active_cdb": [
+        140,
+        141
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        206,
+        208
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        206,
+        208
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        231,
+        255
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        20,
+        20
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-stop2-REF": {
+      "active_cdb": [
+        113,
+        114
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        179,
+        181
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        179,
+        181
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        20,
+        20
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "32-stop3-AB": {
+      "active_cdb": [
+        154,
+        155
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        219,
+        221
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        219,
+        221
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        233,
+        240
+      ],
+      "passive_each": [
+        53,
+        54
+      ],
+      "peer_cdb": [
+        65,
+        66
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        52,
+        52
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-stop3-C120": {
+      "active_cdb": [
+        139,
+        140
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        204,
+        206
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        204,
+        206
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        255,
+        287
+      ],
+      "passive_each": [
+        53,
+        54
+      ],
+      "peer_cdb": [
+        65,
+        66
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        52,
+        52
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "32-stop3-REF": {
+      "active_cdb": [
+        112,
+        113
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        177,
+        179
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        177,
+        179
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        53,
+        54
+      ],
+      "peer_cdb": [
+        65,
+        66
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        52,
+        52
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-both14-AB": {
+      "active_cdb": [
+        105,
+        106
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        157,
+        159
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        157,
+        159
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        989,
+        989
+      ],
+      "passive_each": [
+        40,
+        41
+      ],
+      "peer_cdb": [
+        52,
+        53
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        419,
+        419
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        689,
+        689
+      ]
+    },
+    "33-both14-C120": {
+      "active_cdb": [
+        100,
+        101
+      ],
+      "active_d0": [
+        11,
+        11
+      ],
+      "cdb": [
+        152,
+        154
+      ],
+      "d0": [
+        13,
+        13
+      ],
+      "edge_defer_phases": 33,
+      "eligible_edge_cdb": [
+        177,
+        179
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        1055,
+        1088
+      ],
+      "passive_each": [
+        40,
+        41
+      ],
+      "peer_cdb": [
+        52,
+        53
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        419,
+        419
+      ],
+      "reuses": [
+        1,
+        1
+      ],
+      "running_polls": [
+        1,
+        1
+      ],
+      "thermal_expired_s": [
+        755,
+        788
+      ]
+    },
+    "33-both14-REF": {
+      "active_cdb": [
+        84,
+        85
+      ],
+      "active_d0": [
+        9,
+        9
+      ],
+      "cdb": [
+        136,
+        138
+      ],
+      "d0": [
+        11,
+        11
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        136,
+        138
+      ],
+      "eligible_edge_d0": [
+        11,
+        11
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        40,
+        41
+      ],
+      "peer_cdb": [
+        52,
+        53
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        419,
+        419
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-both3-AB": {
+      "active_cdb": [
+        116,
+        117
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        179,
+        181
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        179,
+        181
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        989,
+        989
+      ],
+      "passive_each": [
+        51,
+        52
+      ],
+      "peer_cdb": [
+        63,
+        64
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        56,
+        56
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        689,
+        689
+      ]
+    },
+    "33-both3-C120": {
+      "active_cdb": [
+        134,
+        135
+      ],
+      "active_d0": [
+        14,
+        14
+      ],
+      "cdb": [
+        197,
+        199
+      ],
+      "d0": [
+        16,
+        16
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        197,
+        199
+      ],
+      "eligible_edge_d0": [
+        16,
+        16
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        7,
+        7
+      ],
+      "max_age_s": [
+        236,
+        263
+      ],
+      "passive_each": [
+        51,
+        52
+      ],
+      "peer_cdb": [
+        63,
+        64
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        56,
+        56
+      ],
+      "reuses": [
+        2,
+        2
+      ],
+      "running_polls": [
+        0,
+        0
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-both3-REF": {
+      "active_cdb": [
+        95,
+        96
+      ],
+      "active_d0": [
+        9,
+        9
+      ],
+      "cdb": [
+        158,
+        160
+      ],
+      "d0": [
+        11,
+        11
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        158,
+        160
+      ],
+      "eligible_edge_d0": [
+        11,
+        11
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        51,
+        52
+      ],
+      "peer_cdb": [
+        63,
+        64
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        56,
+        56
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-skip1-AB": {
+      "active_cdb": [
+        143,
+        144
+      ],
+      "active_d0": [
+        16,
+        16
+      ],
+      "cdb": [
+        209,
+        211
+      ],
+      "d0": [
+        18,
+        18
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        209,
+        211
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        5,
+        5
+      ],
+      "max_age_s": [
+        362,
+        395
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        4,
+        4
+      ],
+      "thermal_expired_s": [
+        62,
+        95
+      ]
+    },
+    "33-skip1-C120": {
+      "active_cdb": [
+        140,
+        141
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        206,
+        208
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 33,
+      "eligible_edge_cdb": [
+        231,
+        233
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        230,
+        241
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        2,
+        2
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-skip1-REF": {
+      "active_cdb": [
+        108,
+        109
+      ],
+      "active_d0": [
+        11,
+        11
+      ],
+      "cdb": [
+        174,
+        176
+      ],
+      "d0": [
+        13,
+        13
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        174,
+        176
+      ],
+      "eligible_edge_d0": [
+        13,
+        13
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        4,
+        4
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-skip2-AB": {
+      "active_cdb": [
+        131,
+        132
+      ],
+      "active_d0": [
+        14,
+        14
+      ],
+      "cdb": [
+        197,
+        199
+      ],
+      "d0": [
+        16,
+        16
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        197,
+        199
+      ],
+      "eligible_edge_d0": [
+        16,
+        16
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        4,
+        4
+      ],
+      "max_age_s": [
+        659,
+        692
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        3,
+        3
+      ],
+      "thermal_expired_s": [
+        359,
+        392
+      ]
+    },
+    "33-skip2-C120": {
+      "active_cdb": [
+        137,
+        143
+      ],
+      "active_d0": [
+        14,
+        15
+      ],
+      "cdb": [
+        203,
+        210
+      ],
+      "d0": [
+        16,
+        17
+      ],
+      "edge_defer_phases": 15,
+      "eligible_edge_cdb": [
+        203,
+        235
+      ],
+      "eligible_edge_d0": [
+        16,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        2100
+      ],
+      "full": [
+        7,
+        7
+      ],
+      "max_age_s": [
+        230,
+        241
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        2,
+        3
+      ],
+      "running_polls": [
+        0,
+        1
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-skip2-REF": {
+      "active_cdb": [
+        103,
+        104
+      ],
+      "active_d0": [
+        10,
+        10
+      ],
+      "cdb": [
+        169,
+        171
+      ],
+      "d0": [
+        12,
+        12
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        169,
+        171
+      ],
+      "eligible_edge_d0": [
+        12,
+        12
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        3,
+        3
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-skip3-AB": {
+      "active_cdb": [
+        119,
+        120
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        185,
+        187
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        185,
+        187
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        3,
+        3
+      ],
+      "max_age_s": [
+        989,
+        989
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        689,
+        689
+      ]
+    },
+    "33-skip3-C120": {
+      "active_cdb": [
+        137,
+        143
+      ],
+      "active_d0": [
+        14,
+        15
+      ],
+      "cdb": [
+        203,
+        210
+      ],
+      "d0": [
+        16,
+        17
+      ],
+      "edge_defer_phases": 15,
+      "eligible_edge_cdb": [
+        203,
+        235
+      ],
+      "eligible_edge_d0": [
+        16,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        2100
+      ],
+      "full": [
+        7,
+        7
+      ],
+      "max_age_s": [
+        230,
+        241
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        1,
+        2
+      ],
+      "running_polls": [
+        0,
+        1
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-skip3-REF": {
+      "active_cdb": [
+        98,
+        99
+      ],
+      "active_d0": [
+        9,
+        9
+      ],
+      "cdb": [
+        164,
+        166
+      ],
+      "d0": [
+        11,
+        11
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        164,
+        166
+      ],
+      "eligible_edge_d0": [
+        11,
+        11
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-steady-AB": {
+      "active_cdb": [
+        155,
+        156
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        221,
+        223
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        221,
+        223
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        224,
+        241
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-steady-C120": {
+      "active_cdb": [
+        140,
+        141
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        206,
+        208
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        206,
+        208
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        230,
+        241
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-steady-REF": {
+      "active_cdb": [
+        113,
+        114
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        179,
+        181
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        179,
+        181
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        54,
+        55
+      ],
+      "peer_cdb": [
+        66,
+        67
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-stop1-AB": {
+      "active_cdb": [
+        154,
+        155
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        219,
+        221
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        219,
+        221
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        224,
+        241
+      ],
+      "passive_each": [
+        53,
+        54
+      ],
+      "peer_cdb": [
+        65,
+        66
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-stop1-C120": {
+      "active_cdb": [
+        139,
+        140
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        204,
+        206
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        204,
+        206
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        230,
+        241
+      ],
+      "passive_each": [
+        53,
+        54
+      ],
+      "peer_cdb": [
+        65,
+        66
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-stop1-REF": {
+      "active_cdb": [
+        112,
+        113
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        177,
+        179
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        177,
+        179
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        53,
+        54
+      ],
+      "peer_cdb": [
+        65,
+        66
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        0,
+        0
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-stop14-AB": {
+      "active_cdb": [
+        134,
+        135
+      ],
+      "active_d0": [
+        17,
+        17
+      ],
+      "cdb": [
+        186,
+        188
+      ],
+      "d0": [
+        19,
+        19
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        186,
+        188
+      ],
+      "eligible_edge_d0": [
+        19,
+        19
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        5,
+        5
+      ],
+      "max_age_s": [
+        527,
+        560
+      ],
+      "passive_each": [
+        40,
+        41
+      ],
+      "peer_cdb": [
+        52,
+        53
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        419,
+        419
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        227,
+        260
+      ]
+    },
+    "33-stop14-C120": {
+      "active_cdb": [
+        124,
+        125
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        176,
+        178
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 33,
+      "eligible_edge_cdb": [
+        201,
+        203
+      ],
+      "eligible_edge_d0": [
+        18,
+        18
+      ],
+      "eligible_edge_finish_s": [
+        2100,
+        2100
+      ],
+      "full": [
+        5,
+        5
+      ],
+      "max_age_s": [
+        593,
+        626
+      ],
+      "passive_each": [
+        40,
+        41
+      ],
+      "peer_cdb": [
+        52,
+        53
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        419,
+        419
+      ],
+      "reuses": [
+        2,
+        2
+      ],
+      "running_polls": [
+        3,
+        3
+      ],
+      "thermal_expired_s": [
+        293,
+        326
+      ]
+    },
+    "33-stop14-REF": {
+      "active_cdb": [
+        99,
+        100
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        151,
+        153
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        151,
+        153
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        40,
+        41
+      ],
+      "peer_cdb": [
+        52,
+        53
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        419,
+        419
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-stop2-AB": {
+      "active_cdb": [
+        153,
+        154
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        217,
+        219
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        217,
+        219
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        224,
+        241
+      ],
+      "passive_each": [
+        52,
+        53
+      ],
+      "peer_cdb": [
+        64,
+        65
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        23,
+        23
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-stop2-C120": {
+      "active_cdb": [
+        138,
+        139
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        202,
+        204
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        202,
+        204
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        230,
+        241
+      ],
+      "passive_each": [
+        52,
+        53
+      ],
+      "peer_cdb": [
+        64,
+        65
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        23,
+        23
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-stop2-REF": {
+      "active_cdb": [
+        111,
+        112
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        175,
+        177
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        175,
+        177
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        52,
+        53
+      ],
+      "peer_cdb": [
+        64,
+        65
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        23,
+        23
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    },
+    "33-stop3-AB": {
+      "active_cdb": [
+        152,
+        153
+      ],
+      "active_d0": [
+        18,
+        18
+      ],
+      "cdb": [
+        215,
+        217
+      ],
+      "d0": [
+        20,
+        20
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        215,
+        217
+      ],
+      "eligible_edge_d0": [
+        20,
+        20
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        224,
+        241
+      ],
+      "passive_each": [
+        51,
+        52
+      ],
+      "peer_cdb": [
+        63,
+        64
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        56,
+        56
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-stop3-C120": {
+      "active_cdb": [
+        137,
+        138
+      ],
+      "active_d0": [
+        15,
+        15
+      ],
+      "cdb": [
+        200,
+        202
+      ],
+      "d0": [
+        17,
+        17
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        200,
+        202
+      ],
+      "eligible_edge_d0": [
+        17,
+        17
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        6,
+        6
+      ],
+      "max_age_s": [
+        236,
+        263
+      ],
+      "passive_each": [
+        51,
+        52
+      ],
+      "peer_cdb": [
+        63,
+        64
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        56,
+        56
+      ],
+      "reuses": [
+        3,
+        3
+      ],
+      "running_polls": [
+        2,
+        2
+      ],
+      "thermal_expired_s": [
+        0,
+        0
+      ]
+    },
+    "33-stop3-REF": {
+      "active_cdb": [
+        110,
+        111
+      ],
+      "active_d0": [
+        12,
+        12
+      ],
+      "cdb": [
+        173,
+        175
+      ],
+      "d0": [
+        14,
+        14
+      ],
+      "edge_defer_phases": 0,
+      "eligible_edge_cdb": [
+        173,
+        175
+      ],
+      "eligible_edge_d0": [
+        14,
+        14
+      ],
+      "eligible_edge_finish_s": [
+        1800,
+        1800
+      ],
+      "full": [
+        0,
+        0
+      ],
+      "max_age_s": [
+        1799,
+        1799
+      ],
+      "passive_each": [
+        51,
+        52
+      ],
+      "peer_cdb": [
+        63,
+        64
+      ],
+      "peer_d0": [
+        2,
+        2
+      ],
+      "publication_expired_s": [
+        56,
+        56
+      ],
+      "reuses": [
+        0,
+        0
+      ],
+      "running_polls": [
+        5,
+        5
+      ],
+      "thermal_expired_s": [
+        1499,
+        1499
+      ]
+    }
+  },
+  "paths": {
+    "admit": [
+      "E5",
+      "EC",
+      "D0",
+      "D1",
+      "DA"
+    ],
+    "after": [
+      "E5",
+      "EC",
+      "D0",
+      "D5:06"
+    ],
+    "before": [
+      "E5",
+      "EC",
+      "D0",
+      "D5:06"
+    ],
+    "full": [
+      "E5",
+      "EC",
+      "D0",
+      "D1",
+      "DA",
+      "D5:01",
+      "D5:06"
+    ],
+    "power": [
+      "E5"
+    ],
+    "running": [
+      "E5",
+      "EC",
+      "D0",
+      "D1",
+      "DA"
+    ],
+    "standard": [
+      "E5",
+      "EC",
+      "D0",
+      "D5:06"
+    ],
+    "standby": [
+      "E5"
+    ],
+    "start": [
+      "E5",
+      "EC",
+      "D0",
+      "D4:02"
+    ],
+    "terminal": [
+      "E5",
+      "EC",
+      "D0",
+      "D1",
+      "DA"
+    ]
+  },
+  "physical_h3": {
+    "cdb": null,
+    "d0": null,
+    "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+    "running": {
+      "counters": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 95,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 95,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "ticks": {
+        "cache_and_policy_ticks": 7126,
+        "power_probe_ticks": 3602,
+        "smart_acquisition_ticks": 0
+      },
+      "windows": 10
+    },
+    "tick_hz": 100,
+    "transition": {
+      "counters": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 1,
+          "smart_attempts": 1
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "ticks": {
+        "cache_and_policy_ticks": 431,
+        "power_probe_ticks": 349,
+        "smart_acquisition_ticks": 55
+      }
+    }
+  },
+  "pins": {
+    "ata-sat16.json": "75b39616ff2773e9c08e06755cf056b73bf2334fd9377d9f2e62bea967090f3b",
+    "ata-turn.json": "5805633b8e825706666c45e0998138b5f40f6a74e8a4c08403cff47ec9978f20",
+    "opt": "db3c984683fdbb2362e620b4213094274b12fc4b21421cb96b2eb555eac51965",
+    "qualification": "4194f49840682177f3c09efef527a5c74b3bc32e44e7fddf877b4956aff088a8",
+    "report": "f8c30a57fe2166bd70deb3beba084da7f4ea1a0002a230ee5d9f9f2fbc512266",
+    "settling": "64a324fa880d67278a00d07afeb044b8f9ea7a1ff8b24068ccf8155ae4ade728",
+    "unified.py": "cd13bf7ffc94b45f49f68024f774d8246785d03326d197e9708a7b2e3c74a6dc",
+    "windows": "dd6fd6d0258f4b15553aabd4402e1e5490a23c6898c902c953dae18f08833c71"
+  },
+  "schema": "smart-final-ata-1"
+}

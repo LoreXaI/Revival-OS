@@ -1,0 +1,202 @@
+{
+  "combined-8": {
+    "lines": [
+      "PASS 2025 refused, 2030 verified on ARM",
+      "PASS signed 6398 on p2",
+      "PASS corruption, fallback, rollback, p2 loss",
+      "PROFILE hit builtin 0 7 1 REGEX 502 502 1",
+      "PROFILE hit trial 0 7 1 REGEX 7 3 1",
+      "PASS ATA SAT16 guard, start, poll, terminal and logs",
+      "CPU builtin 8 104 8 16.22 17.26",
+      "CPU installed 8 26 8 17.28 17.53",
+      "CPU installed 8 24 8 17.55 17.79",
+      "CPU builtin 8 104 8 17.82 18.86",
+      "PASS generation 6398 + DEFAULT",
+      "PASS SMART-FINAL-01 ARM926 profiles and substitutions"
+    ],
+    "pins": {
+      "console": "a64b502055f96377c3e8299ea2df0f74156d675e093c30ef46c2020b9eaaa786",
+      "start.json": "a9952b1f0ac896a602f9013cb1159be9646157d73e7c0eaa23820daaf70aedab"
+    }
+  },
+  "core-8": {
+    "lines": [
+      "PROFILE hit builtin 0 7 1 REGEX 502 502 1",
+      "PROFILE hit trial 0 7 1 REGEX 7 3 1",
+      "PASS ATA SAT16 guard, start, poll, terminal and logs",
+      "CPU builtin 8 95 8 11.34 12.29",
+      "CPU installed 8 25 8 12.31 12.56",
+      "CPU installed 8 23 8 12.58 12.81",
+      "CPU builtin 8 97 8 12.83 13.81",
+      "PASS generation 6398 + DEFAULT",
+      "PASS SMART-FINAL-01 ARM926 profiles and substitutions"
+    ],
+    "pins": {
+      "console": "b48b22a5dd505410d39ef8ce4f6fd0082b81327fa5a6abe5d3f64bb584db0b21",
+      "start.json": "9e179b35985c2600375c5513f0ce629e35b1799be47561fc2b502ac3d4b17e68"
+    }
+  },
+  "no-opt-8": {
+    "lines": [
+      "PASS 2025 refused, 2030 verified on ARM",
+      "PASS signed 6398 on p2",
+      "PASS corruption, fallback, rollback, p2 loss",
+      "PROFILE hit builtin 0 7 1 REGEX 502 502 1",
+      "PROFILE hit trial 0 7 1 REGEX 7 3 1",
+      "PASS ATA SAT16 guard, start, poll, terminal and logs",
+      "CPU builtin 8 99 8 16.13 17.12",
+      "CPU installed 8 23 8 17.15 17.39",
+      "CPU installed 8 25 8 17.41 17.65",
+      "CPU builtin 8 98 8 17.67 18.65",
+      "PASS generation 6398 + DEFAULT",
+      "PASS SMART-FINAL-01 ARM926 profiles and substitutions"
+    ],
+    "pins": {
+      "console": "63fcc2354190101c0ef7b14030f650d981420891a6048fc09398dd41809e3f8b",
+      "start.json": "e7c1855dd09419929bc184f1f96755d96a994e678b2ce96cd5e04b9803b37286"
+    }
+  },
+  "park-regression.log": {
+    "lines": [
+      "PASS refused incomplete legacy handoff",
+      "PASS refused invalid resume and retained pause",
+      "PASS 2/2 exactly once certify-long H3 stop / CORE / H3 stop / new boot",
+      "PASS 2/2 exactly once nominal",
+      "PASS 2/2 exactly once active",
+      "PASS 2/2 exactly once lost bind",
+      "PASS 2/2 exactly once corrupt bind",
+      "PASS 2/2 exactly once truncated bind",
+      "PASS 2/2 exactly once reboot",
+      "PASS 2/2 exactly once cut=1 reboot=False",
+      "PASS 2/2 exactly once cut=1 reboot=True",
+      "PASS 2/2 exactly once cut=2 reboot=False",
+      "PASS 2/2 exactly once cut=2 reboot=True",
+      "PASS 2/2 exactly once cut=3 reboot=False",
+      "PASS 2/2 exactly once cut=3 reboot=True"
+    ],
+    "pin": "8ef5c290b22883d21a522750b974cd13f3b8013061a9230e496c0d86eedd5d2c"
+  },
+  "park-veto.log": {
+    "lines": [
+      "2c8d2e9d good ['-t long sdb', '-t long sdc']",
+      "2c8d2e9d missing ['-t long sdb', '-t long sdb']",
+      "2c8d2e9d split ['-t long sdb', '-t long sdb']",
+      "2c8d2e9d inverse ['-t long sdb', '-t long sdb']",
+      "REPRODUCED veto and unsafe H3 rollback"
+    ],
+    "pin": "03a005d4a4181aa9817be859030ea36a22ddaea968a6d34eda2a0882866861b4"
+  },
+  "qualification.log": {
+    "lines": [
+      "PASS bfbc1f3f + staged UI byte-identical to rendered public",
+      "PASS known request, different UID/GID, oversized packet, unknown operation and version",
+      "PASS management action isolation and connection address independent of Host",
+      "PASS SMART progress, unknown duration, 48 h/45 min, history, stale, pause/resume, veto, RAID1:2, partial, database, CORE, read-only, maintenance, mobile"
+    ],
+    "pin": "30ef218f89d684b5d94e84ed97602b9ede86f15711fcc9e621e723677be6c24e"
+  },
+  "ram-builtin-8a": {
+    "lines": [
+      "keeper veto /run/revival-storage-health/sample.lock PASS",
+      "keeper veto /run/revival-raid-startup.lock PASS",
+      "keeper veto /run/revival-storage-maintenance/lock PASS",
+      "keeper veto /run/revival-storage-health/stopping PASS",
+      "PASS consumers restored-owner",
+      "PASS consumers mounted",
+      "PASS consumers restored-quit",
+      "PASS consumers restored-eof",
+      "PASS consumers restored-expire",
+      "PASS consumers restored-crash",
+      "SMART-FINAL-01 RAM PASS"
+    ],
+    "pins": {
+      "console": "24b2e07f59cf7f28f025c247616dc6596ebd464cfa090dc7c914c5e9c05d6f52",
+      "start.json": "ea083fcede064e7a184f16e4120f34bb31b5f1f810bf0b72fa0809e30f7f54b8"
+    }
+  },
+  "ram-core-8a": {
+    "lines": [
+      "keeper veto /run/revival-storage-health/sample.lock PASS",
+      "keeper veto /run/revival-raid-startup.lock PASS",
+      "keeper veto /run/revival-storage-maintenance/lock PASS",
+      "keeper veto /run/revival-storage-health/stopping PASS",
+      "PASS consumers restored-owner",
+      "PASS consumers mounted",
+      "PASS consumers restored-quit",
+      "PASS consumers restored-eof",
+      "PASS consumers restored-expire",
+      "PASS consumers restored-crash",
+      "SMART-FINAL-01 RAM PASS"
+    ],
+    "pins": {
+      "console": "5b1d8766e92aedae09f0d19a78f42aecc2f187f441c78410f7fdb1c1ac449e8c",
+      "start.json": "1d2e066a5dea0b5e04fecc153c4f51d68042369c4b63c5b758c3543bcb81fbff"
+    }
+  },
+  "ram-opt-8a": {
+    "lines": [
+      "keeper veto /run/revival-storage-health/sample.lock PASS",
+      "keeper veto /run/revival-raid-startup.lock PASS",
+      "keeper veto /run/revival-storage-maintenance/lock PASS",
+      "keeper veto /run/revival-storage-health/stopping PASS",
+      "PASS consumers restored-owner",
+      "PASS consumers mounted",
+      "PASS consumers restored-quit",
+      "PASS consumers restored-eof",
+      "PASS consumers restored-expire",
+      "PASS consumers restored-crash",
+      "SMART-FINAL-01 RAM PASS"
+    ],
+    "pins": {
+      "console": "490b24655e0985973f172e2ef63c522288c0e328baf395718cc4a3d47dce5c24",
+      "start.json": "efbf116febd5a68c2a1b4297e22d83a24d9b3346fae46edec6f912a9e1be00c2"
+    }
+  },
+  "renewal.log": {
+    "lines": [
+      "PASS transport unavailable, detached state, signed downgrade refused and restored",
+      "PASS signed DB, syntax, checks, lock, bad signature, corrupt recovery, idempotency, rollback, schedule"
+    ],
+    "pin": "ec25d90660f585c35649b22a2c80ac5243cb77374709aedcf99c4492bdf1e449"
+  },
+  "test-bbl.py.log": {
+    "lines": [
+      "PASS MD BBL CLI, ranges, pending subset, logical offsets, role and list changes"
+    ],
+    "pin": "ae17d0f6ef6d7df030eb19b70224b9f364daabad6c8ff243043d268e943227ac"
+  },
+  "test-observation.py.log": {
+    "lines": [
+      "PASS load admission, quick and ambiguous ATA results, scoped RAID completion and mismatch evidence"
+    ],
+    "pin": "af4c4615357ea34b7f2b782db5733e1d60cb73873196ed0e958565e43eb0b1dc"
+  },
+  "test-thermal.py.log": {
+    "lines": [
+      "PASS role 0, 2 lost polls, 120s reuse, terminal/standby independent, timeout veto",
+      "PASS role 0, incomplete diagnostic cannot postpone full renewal",
+      "PASS role 0, runtime PM loss, acquisition error, no immediate retry",
+      "PASS role 0, age bound, 3 guarded Health renewals + 2 polls, FIFO, hot, stale",
+      "PASS role 0, acknowledged, progress, temperature, cron, rejects, exit, standby peer",
+      "PASS role 1, 2 lost polls, 120s reuse, terminal/standby independent, timeout veto",
+      "PASS role 1, incomplete diagnostic cannot postpone full renewal",
+      "PASS role 1, runtime PM loss, acquisition error, no immediate retry",
+      "PASS role 1, age bound, 3 guarded Health renewals + 2 polls, FIFO, hot, stale",
+      "PASS role 1, acknowledged, progress, temperature, cron, rejects, exit, standby peer",
+      "PASS smart-long role 0, peer standby, 11 cycles x 2 passive, stale 301 s full, active refresh",
+      "PASS smart-long role 1, peer standby, 11 cycles x 2 passive, stale 301 s full, active refresh",
+      "PASS smart-long, passive reuse, guarded refresh on timeout, release",
+      "PASS native thermal, shell lifecycle, guarded SMART, cache, storage events and trends"
+    ],
+    "pin": "96a59abeb15dab8c6569ca64fc98a92a219b1a1294a5e15b81a10f24495dc6a0"
+  },
+  "writer_mock": {
+    "admitted_at_half": false,
+    "partial": "0b9bf27c1842ed07dce507f8eec26e4a6a38e60cb82ebe116a15899ea55793ea",
+    "rc": 0,
+    "restored": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+    "scope": "mock, host regular file",
+    "state": "651d0e5d6fed22374be2dec33cadf5359d76a5ae6b6b01c8aeb06f560d982c9f",
+    "worker": "59c0f7b707ebec2d36490afff9ecabbf76f79711eacb6d62ceffe41069163622"
+  }
+}

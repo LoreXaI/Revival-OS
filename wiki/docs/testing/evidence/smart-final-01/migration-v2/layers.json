@@ -1,0 +1,672 @@
+{
+  "core-8": {
+    "manifest": "181d3c461ccf3f758200b62642676b6705172c93eb4088f8dccded76a14eaeff",
+    "details": {
+      "changed_blocks": 458,
+      "delta": {
+        "/usr/libexec/revival-telemetry": [
+          "b254a62e7ca71d3a0f27cc5e56faef65f1730566d677317d059e443ad09dccf0",
+          "4b9d6f632c2610fc506c3a4c8e8460d6b86ce43723d4eb705411f2750a562e7b"
+        ],
+        "/usr/libexec/revival/health-compat.sh": [
+          "e6f8fa5780a828ab80384e9442d050a5c8a52bc02a819eb9f338263cfad2b3de",
+          "c88549dd93e2978d4da1df9f1fe2f785a0f0adfd7c10c74bae1c5f52d03e5c8f"
+        ],
+        "/usr/sbin/revival-storage-health": [
+          "eea7465b20bddb81175a7bde45bd66fabab32021c75bd665d8e1161013e60aad",
+          "213a3f28d402ab5e4dd46263d6bc9ed8028f78e5acc44072a7fb74b4eed30e7e"
+        ],
+        "/usr/sbin/revival-storage-maintenance": [
+          "aa5804586e93d8dbebbea894f48c201006300eb7f68b3a1966896bb417e491d6",
+          "2aee12d1ede9b09ef6146599ce94e2d9a0fea66b582769614fdc4e1ae397c461"
+        ],
+        "/usr/sbin/smartctl": [
+          "891514aea4bbe8fc1a9dfdd3db46a4860349e6163c0e491c86d6d8c4c1bd2de6",
+          "210ae8c845d480cfe7e28960d90fc515970e9b5d5d52668fd32dd60a52027dd8"
+        ],
+        "/usr/sbin/smartd": [
+          "9230073eb59ba87c7bdc77da54435750e4a91e39d9038aacc3247f1e8cb3b339",
+          "2dbc28189fde5cfe7eca708ae8aa7ac499c842483a7f6bcd090e522b5e36b29e"
+        ],
+        "/usr/sbin/update-smart-drivedb": [
+          "e05f0df84858e7c9623eff10b9c4557b7a84d6a0c0d3cfb5ed18a95be5ae0731",
+          null
+        ],
+        "/usr/share/revival-observer/public/index.html": [
+          "60ad9e230daf4f48f6e3fab335afcb9472c3e9db85ad3d7f3668dbe3180b7da6",
+          "2b059448d15024406958ebce1863b651a1764d916a0a45260dce3e6cd2dee184"
+        ],
+        "/usr/share/revival-observer/public/storage.css": [
+          "e6076214cc3d36e41d4cf24bcf6712365fa4889800580f17d1d1a549aba76ea9",
+          "bec85f9d3108bd0d733688998f85cd46c35a1c4edc4b8e68fe8abc2eb4dd6288"
+        ],
+        "/usr/share/revival-observer/public/view-storage-maintenance.js": [
+          "00134acb9b9cb1875613bff00d5e214fcdf7e679775c3b3c3a49f0d988ad44b0",
+          "91f90a362ebe26caead8b00fcd89014a2e4b19a10a7632098c42cca8f1345628"
+        ],
+        "/usr/share/revival-observer/public/view-storage-recovery.js": [
+          "dd3c52ae5ee7eee13b19fa957dcf125996412e0ae5ba31121d5dee857367837c",
+          "3ee42c358bff51d94c2c46fd48ea93886152609bcea1ad75e43c104376d82714"
+        ],
+        "/usr/share/smartmontools/drivedb.h": [
+          "c0afeb70783dec94d7c0bb130fe79bdca1316cf871366d7a2463a65bfdc758a8",
+          null
+        ]
+      },
+      "free_bytes": 12431360,
+      "h3": {
+        "a/obj/vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+        "dtb-a/H3-01B.dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+        "kit/pair-forward/RootFS1-stock.bin": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+        "kit/pair-forward/revival-direct.uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+      },
+      "p1": "66f030d9571072f09773b5a40147746a52aced5d9c09da2a1c83f6268f3c1c9f",
+      "rollback": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "signed_for_device": false,
+      "source": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "variant": "core",
+      "rollback_scope": "binary identity only, forbidden for partial turn"
+    },
+    "replicated": true
+  },
+  "combined-8": {
+    "manifest": "57705fb9cb666ac8685d0c02a26f2ca5d3d94c742a1c18d054b8edac48005414",
+    "details": {
+      "changed_blocks": 1372,
+      "delta": {
+        "/etc/init.d/S42revival-smart-db": [
+          null,
+          "e7f1383f0b12930ce256b119f0449170285e63087d0fa8e000c288cc1b3b9b6b"
+        ],
+        "/usr/bin/gpg": [
+          null,
+          "eb8e92d0dbe68f268a719297c3a1da92fe6507e0c2736845791445ab1a47adcf"
+        ],
+        "/usr/bin/gpgv": [
+          null,
+          "ddaa4a9de5c2fd7323a6ba6ffbfd27e41f7cd69c51479d965bc8b1eda817537f"
+        ],
+        "/usr/lib/libassuan.so.9": [
+          null,
+          "3a8fa0d176832da03f94c884c28d707737d00c02b09abd58e2b5376649c2dc96"
+        ],
+        "/usr/lib/libbz2.so.1.0": [
+          null,
+          "40f8fb1ea5c842526aafaf61fa66b5fccb7e448f8a6b8b55e47a4f424120021b"
+        ],
+        "/usr/lib/libgcrypt.so.20": [
+          null,
+          "710f16cff92f6a3f8f8c4a7afcb43af4036bac98944a1c2029ed95496acfb0d2"
+        ],
+        "/usr/lib/libgpg-error.so.0": [
+          null,
+          "02690b8bd6f341b083b1860bc5a41b56d748b3b2d88d7fa2b2c183b3e3408d69"
+        ],
+        "/usr/lib/libnpth.so.0": [
+          null,
+          "ef9176987e14fb9fc1b7b7f1db575fd95e9fe8ec1c5b5437f0b7c618e02feb7c"
+        ],
+        "/usr/lib/libreadline.so.8": [
+          null,
+          "746cc293f9be83c4d1f48558b6e87f4710804790bb0400be7f21ffd1d3ba7e33"
+        ],
+        "/usr/lib/libtinfo.so.6": [
+          null,
+          "bce0ae264f19c8c881537a205cabb461fc042bc93071e6dd97c44ca77e11ce32"
+        ],
+        "/usr/lib/revival/storage-smart.sh": [
+          "ee251e3382e44386acc26b2757afba1db06acdc44a2119024721f43e7e70ca2e",
+          "ae5f852cfe183f155ea0d3e3cff01a1c49c33e482158e3e4fcde10bf327e9a22"
+        ],
+        "/usr/libexec/revival-observer/admin-broker": [
+          "5b7fa2ac90fb4e0e2078be1dc1d4751cb7936d9d5fdc347b2315a9faef17ee3d",
+          "a8f69a5e4a6c322b71a6b0519223bb3c72a802d38399fb1db2dfc6e7c78c1a7a"
+        ],
+        "/usr/libexec/revival-observer/management.cgi": [
+          "c98db36913ddba1fb98443a99e9e120c07370b9be451194cae27e2703825a661",
+          "35e15006fa1dc08d4e2c0bccba9e383e3b34bed8e64043859eed387b2c5e74b8"
+        ],
+        "/usr/libexec/revival-telemetry": [
+          "b254a62e7ca71d3a0f27cc5e56faef65f1730566d677317d059e443ad09dccf0",
+          "4b9d6f632c2610fc506c3a4c8e8460d6b86ce43723d4eb705411f2750a562e7b"
+        ],
+        "/usr/libexec/revival/health-compat.sh": [
+          "e6f8fa5780a828ab80384e9442d050a5c8a52bc02a819eb9f338263cfad2b3de",
+          "c88549dd93e2978d4da1df9f1fe2f785a0f0adfd7c10c74bae1c5f52d03e5c8f"
+        ],
+        "/usr/libexec/revival/smart-admin": [
+          null,
+          "d586f5ad45a382ed75a08be5ceb1558c9ee5b0730e4556022af78f73322fbca7"
+        ],
+        "/usr/libexec/revival/thermal/fan-sensors.sh": [
+          "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc",
+          "3c33fa5fd153ab8079207d6cf242116757ef9b1dc5458686dfba19ff0d028a67"
+        ],
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": [
+          "7ca4d7ccfa417e5e47ddcc97ba4b842d3b15bb67b076480aa786d54cb2777d9c",
+          "dd88ca98912d26a01fc56f6ddf2b445ef46243c464956798b16eeb3e367828e2"
+        ],
+        "/usr/libexec/revival/verify-renewal": [
+          null,
+          "287b00ea5d77759e3c6c609f90050487e192f07c0e61b6cc62cc0085f931ce36"
+        ],
+        "/usr/sbin/revival-storage-health": [
+          "eea7465b20bddb81175a7bde45bd66fabab32021c75bd665d8e1161013e60aad",
+          "213a3f28d402ab5e4dd46263d6bc9ed8028f78e5acc44072a7fb74b4eed30e7e"
+        ],
+        "/usr/sbin/revival-storage-health-c": [
+          "bf751109fa786de2a3cd0d9a63ae887ef85ac87bc130437e458d03cdc8fc7a2e",
+          "ac7760bba50b55c562015b34e6aa74466b38b9f02f9a5e5517f544be452b67e5"
+        ],
+        "/usr/sbin/revival-storage-maintenance": [
+          "aa5804586e93d8dbebbea894f48c201006300eb7f68b3a1966896bb417e491d6",
+          "2aee12d1ede9b09ef6146599ce94e2d9a0fea66b582769614fdc4e1ae397c461"
+        ],
+        "/usr/sbin/smartctl": [
+          "891514aea4bbe8fc1a9dfdd3db46a4860349e6163c0e491c86d6d8c4c1bd2de6",
+          "210ae8c845d480cfe7e28960d90fc515970e9b5d5d52668fd32dd60a52027dd8"
+        ],
+        "/usr/sbin/smartd": [
+          "9230073eb59ba87c7bdc77da54435750e4a91e39d9038aacc3247f1e8cb3b339",
+          "2dbc28189fde5cfe7eca708ae8aa7ac499c842483a7f6bcd090e522b5e36b29e"
+        ],
+        "/usr/sbin/update-smart-drivedb": [
+          "e05f0df84858e7c9623eff10b9c4557b7a84d6a0c0d3cfb5ed18a95be5ae0731",
+          null
+        ],
+        "/usr/share/doc": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/gpg": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/gpg/copyright": [
+          null,
+          "c19276de1952e4d3926c293ac598065e2abcb5b9543600cf941d53fb3c6e41a8"
+        ],
+        "/usr/share/doc/gpgv": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/gpgv/copyright": [
+          null,
+          "c19276de1952e4d3926c293ac598065e2abcb5b9543600cf941d53fb3c6e41a8"
+        ],
+        "/usr/share/doc/libassuan9": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libassuan9/copyright": [
+          null,
+          "77098ae4bd20a17039c27a742aaec873c0317793a2867332b3083509c16cfb9a"
+        ],
+        "/usr/share/doc/libbz2-1.0": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libbz2-1.0/copyright": [
+          null,
+          "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+        ],
+        "/usr/share/doc/libgcrypt20": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libgcrypt20/copyright": [
+          null,
+          "4feae258cab1ad4743fb569a77e0b2a5b7a0199520bdbc0a613916291b9aa8a8"
+        ],
+        "/usr/share/doc/libgpg-error0": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libgpg-error0/copyright": [
+          null,
+          "1edb3be55cf9371e8e7a71e53fadc2a3d33b44d7d7f15c78a7669c92ce0fade2"
+        ],
+        "/usr/share/doc/libnpth0t64": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libnpth0t64/copyright": [
+          null,
+          "df6909abb38f4e84d237d8617e948bdbb391b2004ecf573863011d54a88ccf22"
+        ],
+        "/usr/share/doc/libreadline8t64": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libreadline8t64/copyright": [
+          null,
+          "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866"
+        ],
+        "/usr/share/doc/libtinfo6": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libtinfo6/copyright": [
+          null,
+          "f838d6048fbc59356b7e56c207a7cb32dc6bf4adea95514a002596bde8f6e1e7"
+        ],
+        "/usr/share/revival-observer/public/index.html": [
+          "60ad9e230daf4f48f6e3fab335afcb9472c3e9db85ad3d7f3668dbe3180b7da6",
+          "2b059448d15024406958ebce1863b651a1764d916a0a45260dce3e6cd2dee184"
+        ],
+        "/usr/share/revival-observer/public/storage.css": [
+          "e6076214cc3d36e41d4cf24bcf6712365fa4889800580f17d1d1a549aba76ea9",
+          "bec85f9d3108bd0d733688998f85cd46c35a1c4edc4b8e68fe8abc2eb4dd6288"
+        ],
+        "/usr/share/revival-observer/public/view-storage-maintenance.js": [
+          "00134acb9b9cb1875613bff00d5e214fcdf7e679775c3b3c3a49f0d988ad44b0",
+          "91f90a362ebe26caead8b00fcd89014a2e4b19a10a7632098c42cca8f1345628"
+        ],
+        "/usr/share/revival-observer/public/view-storage-recovery.js": [
+          "dd3c52ae5ee7eee13b19fa957dcf125996412e0ae5ba31121d5dee857367837c",
+          "3ee42c358bff51d94c2c46fd48ea93886152609bcea1ad75e43c104376d82714"
+        ],
+        "/usr/share/revival/smartmontools.gpg": [
+          null,
+          "1fe5f33a2b3a0808bfb7d78ad8f71c6b7fe8fe59d20bee5164077384efc407e0"
+        ],
+        "/usr/share/revival/smartmontools.gpg.expires": [
+          null,
+          "8055e14cafdab31a6c4e9ccf1b6da97e0973e268d0aa76424f396b553d5255f0"
+        ],
+        "/usr/share/smartmontools/drivedb.h": [
+          "c0afeb70783dec94d7c0bb130fe79bdca1316cf871366d7a2463a65bfdc758a8",
+          null
+        ]
+      },
+      "free_bytes": 8781824,
+      "h3": {
+        "a/obj/vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+        "dtb-a/H3-01B.dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+        "kit/pair-forward/RootFS1-stock.bin": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+        "kit/pair-forward/revival-direct.uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+      },
+      "p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+      "rollback": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "signed_for_device": false,
+      "source": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "variant": "combined",
+      "rollback_scope": "binary identity only, forbidden for partial turn"
+    },
+    "replicated": true
+  },
+  "pause-8": {
+    "manifest": "9d65053d53077524f909dfb985ca3ec2a9e092ee385d78c2d4b1f95121e51fb6",
+    "details": {
+      "changed_blocks": 31,
+      "delta": {
+        "/usr/sbin/revival-storage-maintenance": [
+          "aa5804586e93d8dbebbea894f48c201006300eb7f68b3a1966896bb417e491d6",
+          "2aee12d1ede9b09ef6146599ce94e2d9a0fea66b582769614fdc4e1ae397c461"
+        ]
+      },
+      "free_bytes": 12038144,
+      "h3": {
+        "a/obj/vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+        "dtb-a/H3-01B.dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+        "kit/pair-forward/RootFS1-stock.bin": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+        "kit/pair-forward/revival-direct.uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+      },
+      "p1": "14b5581bea0d399d727119bcaa5658b8a63861f5108f1716288cfec29cef37da",
+      "rollback": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "signed_for_device": false,
+      "source": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "variant": "pause",
+      "rollback_scope": "binary identity only, forbidden for partial turn"
+    },
+    "replicated": true
+  },
+  "no-opt-8": {
+    "manifest": "ccfa0db91ceefbebbe5f1f4457ee0a377cea0f9e8e2dc450f81f9142e4d08bb8",
+    "details": {
+      "changed_blocks": 1349,
+      "delta": {
+        "/etc/init.d/S42revival-smart-db": [
+          null,
+          "e7f1383f0b12930ce256b119f0449170285e63087d0fa8e000c288cc1b3b9b6b"
+        ],
+        "/usr/bin/gpg": [
+          null,
+          "eb8e92d0dbe68f268a719297c3a1da92fe6507e0c2736845791445ab1a47adcf"
+        ],
+        "/usr/bin/gpgv": [
+          null,
+          "ddaa4a9de5c2fd7323a6ba6ffbfd27e41f7cd69c51479d965bc8b1eda817537f"
+        ],
+        "/usr/lib/libassuan.so.9": [
+          null,
+          "3a8fa0d176832da03f94c884c28d707737d00c02b09abd58e2b5376649c2dc96"
+        ],
+        "/usr/lib/libbz2.so.1.0": [
+          null,
+          "40f8fb1ea5c842526aafaf61fa66b5fccb7e448f8a6b8b55e47a4f424120021b"
+        ],
+        "/usr/lib/libgcrypt.so.20": [
+          null,
+          "710f16cff92f6a3f8f8c4a7afcb43af4036bac98944a1c2029ed95496acfb0d2"
+        ],
+        "/usr/lib/libgpg-error.so.0": [
+          null,
+          "02690b8bd6f341b083b1860bc5a41b56d748b3b2d88d7fa2b2c183b3e3408d69"
+        ],
+        "/usr/lib/libnpth.so.0": [
+          null,
+          "ef9176987e14fb9fc1b7b7f1db575fd95e9fe8ec1c5b5437f0b7c618e02feb7c"
+        ],
+        "/usr/lib/libreadline.so.8": [
+          null,
+          "746cc293f9be83c4d1f48558b6e87f4710804790bb0400be7f21ffd1d3ba7e33"
+        ],
+        "/usr/lib/libtinfo.so.6": [
+          null,
+          "bce0ae264f19c8c881537a205cabb461fc042bc93071e6dd97c44ca77e11ce32"
+        ],
+        "/usr/libexec/revival-observer/admin-broker": [
+          "5b7fa2ac90fb4e0e2078be1dc1d4751cb7936d9d5fdc347b2315a9faef17ee3d",
+          "a8f69a5e4a6c322b71a6b0519223bb3c72a802d38399fb1db2dfc6e7c78c1a7a"
+        ],
+        "/usr/libexec/revival-observer/management.cgi": [
+          "c98db36913ddba1fb98443a99e9e120c07370b9be451194cae27e2703825a661",
+          "35e15006fa1dc08d4e2c0bccba9e383e3b34bed8e64043859eed387b2c5e74b8"
+        ],
+        "/usr/libexec/revival-telemetry": [
+          "b254a62e7ca71d3a0f27cc5e56faef65f1730566d677317d059e443ad09dccf0",
+          "4b9d6f632c2610fc506c3a4c8e8460d6b86ce43723d4eb705411f2750a562e7b"
+        ],
+        "/usr/libexec/revival/health-compat.sh": [
+          "e6f8fa5780a828ab80384e9442d050a5c8a52bc02a819eb9f338263cfad2b3de",
+          "c88549dd93e2978d4da1df9f1fe2f785a0f0adfd7c10c74bae1c5f52d03e5c8f"
+        ],
+        "/usr/libexec/revival/smart-admin": [
+          null,
+          "d586f5ad45a382ed75a08be5ceb1558c9ee5b0730e4556022af78f73322fbca7"
+        ],
+        "/usr/libexec/revival/verify-renewal": [
+          null,
+          "287b00ea5d77759e3c6c609f90050487e192f07c0e61b6cc62cc0085f931ce36"
+        ],
+        "/usr/sbin/revival-storage-health": [
+          "eea7465b20bddb81175a7bde45bd66fabab32021c75bd665d8e1161013e60aad",
+          "213a3f28d402ab5e4dd46263d6bc9ed8028f78e5acc44072a7fb74b4eed30e7e"
+        ],
+        "/usr/sbin/revival-storage-maintenance": [
+          "aa5804586e93d8dbebbea894f48c201006300eb7f68b3a1966896bb417e491d6",
+          "2aee12d1ede9b09ef6146599ce94e2d9a0fea66b582769614fdc4e1ae397c461"
+        ],
+        "/usr/sbin/smartctl": [
+          "891514aea4bbe8fc1a9dfdd3db46a4860349e6163c0e491c86d6d8c4c1bd2de6",
+          "210ae8c845d480cfe7e28960d90fc515970e9b5d5d52668fd32dd60a52027dd8"
+        ],
+        "/usr/sbin/smartd": [
+          "9230073eb59ba87c7bdc77da54435750e4a91e39d9038aacc3247f1e8cb3b339",
+          "2dbc28189fde5cfe7eca708ae8aa7ac499c842483a7f6bcd090e522b5e36b29e"
+        ],
+        "/usr/sbin/update-smart-drivedb": [
+          "e05f0df84858e7c9623eff10b9c4557b7a84d6a0c0d3cfb5ed18a95be5ae0731",
+          null
+        ],
+        "/usr/share/doc": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/gpg": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/gpg/copyright": [
+          null,
+          "c19276de1952e4d3926c293ac598065e2abcb5b9543600cf941d53fb3c6e41a8"
+        ],
+        "/usr/share/doc/gpgv": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/gpgv/copyright": [
+          null,
+          "c19276de1952e4d3926c293ac598065e2abcb5b9543600cf941d53fb3c6e41a8"
+        ],
+        "/usr/share/doc/libassuan9": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libassuan9/copyright": [
+          null,
+          "77098ae4bd20a17039c27a742aaec873c0317793a2867332b3083509c16cfb9a"
+        ],
+        "/usr/share/doc/libbz2-1.0": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libbz2-1.0/copyright": [
+          null,
+          "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+        ],
+        "/usr/share/doc/libgcrypt20": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libgcrypt20/copyright": [
+          null,
+          "4feae258cab1ad4743fb569a77e0b2a5b7a0199520bdbc0a613916291b9aa8a8"
+        ],
+        "/usr/share/doc/libgpg-error0": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libgpg-error0/copyright": [
+          null,
+          "1edb3be55cf9371e8e7a71e53fadc2a3d33b44d7d7f15c78a7669c92ce0fade2"
+        ],
+        "/usr/share/doc/libnpth0t64": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libnpth0t64/copyright": [
+          null,
+          "df6909abb38f4e84d237d8617e948bdbb391b2004ecf573863011d54a88ccf22"
+        ],
+        "/usr/share/doc/libreadline8t64": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libreadline8t64/copyright": [
+          null,
+          "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866"
+        ],
+        "/usr/share/doc/libtinfo6": [
+          null,
+          "dir"
+        ],
+        "/usr/share/doc/libtinfo6/copyright": [
+          null,
+          "f838d6048fbc59356b7e56c207a7cb32dc6bf4adea95514a002596bde8f6e1e7"
+        ],
+        "/usr/share/revival-observer/public/index.html": [
+          "60ad9e230daf4f48f6e3fab335afcb9472c3e9db85ad3d7f3668dbe3180b7da6",
+          "2b059448d15024406958ebce1863b651a1764d916a0a45260dce3e6cd2dee184"
+        ],
+        "/usr/share/revival-observer/public/storage.css": [
+          "e6076214cc3d36e41d4cf24bcf6712365fa4889800580f17d1d1a549aba76ea9",
+          "bec85f9d3108bd0d733688998f85cd46c35a1c4edc4b8e68fe8abc2eb4dd6288"
+        ],
+        "/usr/share/revival-observer/public/view-storage-maintenance.js": [
+          "00134acb9b9cb1875613bff00d5e214fcdf7e679775c3b3c3a49f0d988ad44b0",
+          "91f90a362ebe26caead8b00fcd89014a2e4b19a10a7632098c42cca8f1345628"
+        ],
+        "/usr/share/revival-observer/public/view-storage-recovery.js": [
+          "dd3c52ae5ee7eee13b19fa957dcf125996412e0ae5ba31121d5dee857367837c",
+          "3ee42c358bff51d94c2c46fd48ea93886152609bcea1ad75e43c104376d82714"
+        ],
+        "/usr/share/revival/smartmontools.gpg": [
+          null,
+          "1fe5f33a2b3a0808bfb7d78ad8f71c6b7fe8fe59d20bee5164077384efc407e0"
+        ],
+        "/usr/share/revival/smartmontools.gpg.expires": [
+          null,
+          "8055e14cafdab31a6c4e9ccf1b6da97e0973e268d0aa76424f396b553d5255f0"
+        ],
+        "/usr/share/smartmontools/drivedb.h": [
+          "c0afeb70783dec94d7c0bb130fe79bdca1316cf871366d7a2463a65bfdc758a8",
+          null
+        ]
+      },
+      "free_bytes": 8785920,
+      "h3": {
+        "a/obj/vmlinux": "e6413c73265e1d2c8719741c57081f0b6b369c203876f77c73c8f7d80db7286d",
+        "dtb-a/H3-01B.dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+        "kit/pair-forward/RootFS1-stock.bin": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+        "kit/pair-forward/revival-direct.uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+      },
+      "p1": "f4705151c36306bda424b3fb890b7e0546925c160fe7b299fc02293b2331f031",
+      "rollback": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "signed_for_device": false,
+      "source": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "variant": "over-core",
+      "rollback_scope": "binary identity only, forbidden for partial turn"
+    },
+    "replicated": false
+  },
+  "ram-core-8": {
+    "manifest": "647d4c380acc8c9e43c0c43c2bbf5ed8e0d1998987da0deefa28da6a6a69b4e2",
+    "details": {
+      "items": {
+        "item0": [
+          "/usr/sbin/smartctl",
+          "0755",
+          "891514aea4bbe8fc1a9dfdd3db46a4860349e6163c0e491c86d6d8c4c1bd2de6",
+          "210ae8c845d480cfe7e28960d90fc515970e9b5d5d52668fd32dd60a52027dd8"
+        ],
+        "item1": [
+          "/usr/libexec/revival/health-compat.sh",
+          "0644",
+          "e6f8fa5780a828ab80384e9442d050a5c8a52bc02a819eb9f338263cfad2b3de",
+          "c88549dd93e2978d4da1df9f1fe2f785a0f0adfd7c10c74bae1c5f52d03e5c8f"
+        ],
+        "item2": [
+          "/usr/sbin/revival-storage-health",
+          "0755",
+          "eea7465b20bddb81175a7bde45bd66fabab32021c75bd665d8e1161013e60aad",
+          "213a3f28d402ab5e4dd46263d6bc9ed8028f78e5acc44072a7fb74b4eed30e7e"
+        ],
+        "item3": [
+          "/usr/sbin/revival-storage-maintenance",
+          "0755",
+          "aa5804586e93d8dbebbea894f48c201006300eb7f68b3a1966896bb417e491d6",
+          "2aee12d1ede9b09ef6146599ce94e2d9a0fea66b582769614fdc4e1ae397c461"
+        ],
+        "item4": [
+          "/usr/libexec/revival-telemetry",
+          "0755",
+          "b254a62e7ca71d3a0f27cc5e56faef65f1730566d677317d059e443ad09dccf0",
+          "4b9d6f632c2610fc506c3a4c8e8460d6b86ce43723d4eb705411f2750a562e7b"
+        ],
+        "item5": [
+          "/usr/share/revival-observer/public/storage.css",
+          "0644",
+          "e6076214cc3d36e41d4cf24bcf6712365fa4889800580f17d1d1a549aba76ea9",
+          "bec85f9d3108bd0d733688998f85cd46c35a1c4edc4b8e68fe8abc2eb4dd6288"
+        ],
+        "item6": [
+          "/usr/share/revival-observer/public/view-storage-recovery.js",
+          "0644",
+          "dd3c52ae5ee7eee13b19fa957dcf125996412e0ae5ba31121d5dee857367837c",
+          "3ee42c358bff51d94c2c46fd48ea93886152609bcea1ad75e43c104376d82714"
+        ],
+        "item7": [
+          "/usr/share/revival-observer/public/view-storage-maintenance.js",
+          "0644",
+          "00134acb9b9cb1875613bff00d5e214fcdf7e679775c3b3c3a49f0d988ad44b0",
+          "91f90a362ebe26caead8b00fcd89014a2e4b19a10a7632098c42cca8f1345628"
+        ],
+        "item8": [
+          "/usr/share/revival-observer/public/index.html",
+          "0644",
+          "60ad9e230daf4f48f6e3fab335afcb9472c3e9db85ad3d7f3668dbe3180b7da6",
+          "2b059448d15024406958ebce1863b651a1764d916a0a45260dce3e6cd2dee184"
+        ]
+      },
+      "keeper": "d5895d3ad72838d094c545509599cfba7d41abef29d22e6871b7d7409198e1b5",
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "profile": "core",
+      "source": "423118c89c79c6a0fe301d9b943e0e3bfd3eca92c88f3fb2c3813e73b4c89b4c"
+    },
+    "replicated": true
+  },
+  "ram-opt-8": {
+    "manifest": "c072b14a2764acb41f45a1fbed2b2ccc22a003e2e99495ba55054a43863fadbd",
+    "details": {
+      "items": {
+        "item0": [
+          "/usr/sbin/revival-storage-health-c",
+          "0755",
+          "bf751109fa786de2a3cd0d9a63ae887ef85ac87bc130437e458d03cdc8fc7a2e",
+          "ac7760bba50b55c562015b34e6aa74466b38b9f02f9a5e5517f544be452b67e5"
+        ],
+        "item1": [
+          "/usr/lib/revival/storage-smart.sh",
+          "0644",
+          "ee251e3382e44386acc26b2757afba1db06acdc44a2119024721f43e7e70ca2e",
+          "ae5f852cfe183f155ea0d3e3cff01a1c49c33e482158e3e4fcde10bf327e9a22"
+        ],
+        "item2": [
+          "/usr/libexec/revival/thermal/fan-sensors.sh",
+          "0644",
+          "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc",
+          "3c33fa5fd153ab8079207d6cf242116757ef9b1dc5458686dfba19ff0d028a67"
+        ],
+        "item3": [
+          "/usr/libexec/revival/thermal/thermal-checkpoint.sh",
+          "0755",
+          "7ca4d7ccfa417e5e47ddcc97ba4b842d3b15bb67b076480aa786d54cb2777d9c",
+          "dd88ca98912d26a01fc56f6ddf2b445ef46243c464956798b16eeb3e367828e2"
+        ]
+      },
+      "keeper": "87d3150cbe93354b4ff966a9308b094959260a9ef2c8c227eeca25430f3a3afe",
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "profile": "opt",
+      "source": "423118c89c79c6a0fe301d9b943e0e3bfd3eca92c88f3fb2c3813e73b4c89b4c"
+    },
+    "replicated": true
+  },
+  "ram-builtin-8": {
+    "manifest": "3fc41f28a2140db2854622a4fa520e5ff9eef18eb5ac63872c56d06bf69c4512",
+    "details": {
+      "items": {
+        "item0": [
+          "/usr/sbin/smartctl",
+          "0755",
+          "891514aea4bbe8fc1a9dfdd3db46a4860349e6163c0e491c86d6d8c4c1bd2de6",
+          "6609ffb4771cd889980979397c28eb992680d311c32928e9cb8e183002c49d78"
+        ]
+      },
+      "keeper": "c1ac5f1dbc323bc088e4e4ae75cfd247c7217bbb248e6be8fe4c0620d01ffca6",
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "profile": "builtin",
+      "source": "423118c89c79c6a0fe301d9b943e0e3bfd3eca92c88f3fb2c3813e73b4c89b4c"
+    },
+    "replicated": true
+  },
+  "ram-pause-8": {
+    "manifest": "d74de93f7417684644a1e0e0fdf996070817f972dac1662c74ae9efea486ea8c",
+    "details": {
+      "items": {
+        "item0": [
+          "/usr/sbin/revival-storage-maintenance",
+          "0755",
+          "aa5804586e93d8dbebbea894f48c201006300eb7f68b3a1966896bb417e491d6",
+          "2aee12d1ede9b09ef6146599ce94e2d9a0fea66b582769614fdc4e1ae397c461"
+        ]
+      },
+      "keeper": "9c6f07b0a676ea8f2a0b4f0fba6ce652cfba8b0064934ad198eaaaf6c2f25dda",
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "profile": "pause",
+      "source": "423118c89c79c6a0fe301d9b943e0e3bfd3eca92c88f3fb2c3813e73b4c89b4c"
+    },
+    "replicated": true
+  }
+}

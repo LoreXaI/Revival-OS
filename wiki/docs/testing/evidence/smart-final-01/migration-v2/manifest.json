@@ -1,0 +1,136 @@
+{
+  "attachments": {
+    "ata.json": "cdf79485b8da4f0023f0341cff0cffca6770794e2936096f91c231d9ff05f608",
+    "layers.json": "e73f903dea407a840d499ea98de93318fac3593bd51aa3e0a8350cee49f9d7aa",
+    "trials.json": "b87fd9f8ca6e072e443be5e8070bd3070a2aee33851b857b3f4bad45d8ad3265",
+    "turn.json": "d24466d67d684752e0841115bec9f7f4906d7f41c3b15141a8cdf2f2c51edcb6"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "ARM926 senza rete e con trasporto sintetico. MBR, p2 ext4, tick espliciti, scrittura sul PC. Nessun writer fisico né consenso al banco.",
+  "reproduce": "Dalla radice eseguire python3 -B tools/smart-final-01/verify-turn.py wiki/docs/testing/evidence/smart-final-01/migration-v2/turn.json e ata_test.py, ata.py dalla stessa directory degli strumenti. Replica delle immagini secondo tools/smart-final-01/README.md. Archivio privato smart-final-01/c/receipts/final8.",
+  "sources": [
+    {
+      "commit": "7248ef2f020cd1d155a673f19aa5748535dcebd0",
+      "path": "tools/smart-final-01/README.md",
+      "sha256": "35e039415e3a5df5910615e3339dda63bdca6b8920c4c7c3d9a45f342d5f1ab7"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/keeper.c",
+      "sha256": "423118c89c79c6a0fe301d9b943e0e3bfd3eca92c88f3fb2c3813e73b4c89b4c"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/ram.py",
+      "sha256": "625338e14fd59433134bd2f307633ce068625e5d821cbb8baa42384be97ad284"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/guest.py",
+      "sha256": "69ca218d680c50b826747a37c81f529be3a86d43ccfe0f37f2429324dfdcb294"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/migration.py",
+      "sha256": "0c31dea1d6a3472bfa00d5e6eab577c60b27ccbccb7c4241bc5b7cbede0fd256"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/turn.sh",
+      "sha256": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/verify-turn.py",
+      "sha256": "a8ffb2c3f913e19bdaa69eede4e7f1cab36a35eff004419f3d762a0e021af6e9"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/rollback-test.py",
+      "sha256": "64cd50e4a5675ab9f2809d036d716383f4eaaf7f5f56734e78947bc9e0983fb8"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/stage.sh",
+      "sha256": "c851e5bf8a3dc79a9570808b05dcf63d4a4297c584bcd8e45b804ed31ecc600a"
+    },
+    {
+      "commit": "d8d5092a9d0fffde51a6ea779a816d2821747c11",
+      "path": "tools/smart-final-01/layer.py",
+      "sha256": "24793849adf26c2878b91fbc5fde60cbe7b232b3694a5ee926ba711bb1310fbe"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/check-ram.sh",
+      "sha256": "e9d109fd001c8c0ec23780f3208d2c6d78bb4c6d99bc672ef2bd4a411f239dd3"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/ata.py",
+      "sha256": "6a05a1710b64ddc54a237f46167743429b2da0ed4a37df664ff8870db781c656"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/ata_test.py",
+      "sha256": "f591c06eb47115df7d4dae06ef97eb38d46102badb069cdaa3c705fbf22a461c"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/ata-turn.json",
+      "sha256": "5805633b8e825706666c45e0998138b5f40f6a74e8a4c08403cff47ec9978f20"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/ata-sat16.json",
+      "sha256": "75b39616ff2773e9c08e06755cf056b73bf2334fd9377d9f2e62bea967090f3b"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/ata-fixture.py",
+      "sha256": "d52c6383cec30501e5107f653ef09d66b8bdf7057c3b938c2f7f7ce18e37728b"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "tools/smart-final-01/ata-guest.sh",
+      "sha256": "5b1a06f2585fe397f04d664af81550e99f5435af685f9741d3770d95ba06ad75"
+    },
+    {
+      "commit": "f3fafc8db8d03a549a5f6cede3dbad6dd691d06c",
+      "path": "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+      "sha256": "2aee12d1ede9b09ef6146599ce94e2d9a0fea66b582769614fdc4e1ae397c461"
+    },
+    {
+      "commit": "f3fafc8db8d03a549a5f6cede3dbad6dd691d06c",
+      "path": "buildroot/full-system/storage-maintenance/test-scheduler.py",
+      "sha256": "b7f9cedaee16f19333f8fcc24e247941447f130af3f5bad1771ae1d35cc38802"
+    },
+    {
+      "commit": "1476a04c554ab7dfc22f943975b771c2449819d8",
+      "path": "buildroot/full-system/smart-admin/test-admin.py",
+      "sha256": "2d67f888c6e493bb228d2069d3e1c88705a496dcc2da01b64e149a133a1341a6"
+    },
+    {
+      "commit": "15850a19714bd41dd13674e608ebdb58d1ec97c7",
+      "path": "buildroot/full-system/direct-rootfs1/maintenance-worker",
+      "sha256": "59c0f7b707ebec2d36490afff9ecabbf76f79711eacb6d62ceffe41069163622"
+    },
+    {
+      "commit": "a5aabf4becd836f1b33fac107ff1b3f73e8d2238",
+      "path": "ui/phase4/storage-smart.js",
+      "sha256": "eb5baf1c37b6210a65b5d5e35ce5bcbbacf0dc80a94e484cf5c26a68d240f737"
+    },
+    {
+      "commit": "a5aabf4becd836f1b33fac107ff1b3f73e8d2238",
+      "path": "ui/phase4/view-storage-maintenance.js",
+      "sha256": "91f90a362ebe26caead8b00fcd89014a2e4b19a10a7632098c42cca8f1345628"
+    },
+    {
+      "commit": "a5aabf4becd836f1b33fac107ff1b3f73e8d2238",
+      "path": "ui/phase4/test-smart-final.py",
+      "sha256": "3e4165980221d3c94d5574afce81ba7e425e7291578821b8cdde63c0320c1018"
+    }
+  ],
+  "topic": "smart-final-01",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "migration-v2"
+}

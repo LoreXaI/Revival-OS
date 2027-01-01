@@ -2,6 +2,36 @@
 
 **Revival 1.91 H3, solo laboratorio.** SMART-CORE funziona senza rete e senza il gestore degli aggiornamenti. Il primo confronto proposto è BUILTIN contro CORE. La p1 attuale di riferimento resta `bfbc1f3f`. Conservare il turno 1/2 e le protezioni della candidata. Il [primo inventario](smart-01.md) documenta la situazione precedente alla convergenza.
 
+## Come conservare il turno già a metà?
+
+**Il 1 gennaio 2027 il laboratorio ha ritirato la proposta `2c8d2e9d` per la ripresa del turno.** Una prova assente o interrotta poteva produrre un esito di successo perché il ramo di errore riportava l'esito di una rimozione. Il primo disco ripartiva anche con 1/2 visualizzato. La p1 originale ignora la pausa persistente. **È vietato il ritorno operativo alla p1 originale a metà turno.**
+
+La revisione sperimentale [7248ef2f](https://github.com/LoreXaI/Revival-OS/blob/7248ef2f/tools/smart-final-01/README.md) propone un solo aggiornamento di p1 dopo confronti RAM brevi e separati. La nuova ripresa associa il risultato all'appuntamento, all'avvio, all'identità MD e ai membri ordinati. Fra due scritture sincronizzate il sigillo ammette solo la vecchia e la nuova attestazione. Un dato incoerente lascia la pausa. Se si perde la generazione volatile dopo la ripresa, il gestore rinvia l'avvio e richiede una nuova associazione esplicita. Per il caso del 1 gennaio alle 03 UTC la finestra di riassociazione termina **prima delle 03 UTC dell'8 gennaio**. Il limite richiede un orologio attendibile. Non autorizza a riusare una rilevazione storica del NAS.
+
+| Impiego | SHA-256 abbreviato | Prova offline |
+| --- | --- | --- |
+| p1 CORE + ADMIN con rinnovo + OPT | `464d73db` | 51 differenze nell'albero, 8.781.824 byte liberi, replica identica |
+| Recupero protetto 1/2 | `14b5581b` | Cambia solo lo scheduler, replica identica e avvio in pausa |
+| CORE senza ADMIN né OPT | `66f030d9` | Replica identica, test SMART e dashboard |
+| Alternativa con ADMIN e senza OPT | `f4705151` | Avvio e ripristino database. Migrazione e seconda replica da rifare se selezionata |
+| RAM BUILTIN, CORE, OPT, sigillo | `3fc41f28`, `647d4c38`, `c072b14a`, `d74de93f` | Manifesti distinti, rispettivamente 1, 9, 4 e 1 file. Repliche identiche |
+
+I sei avvii ARM926 distinti sono partiti dalla p1 reale `bfbc1f3f`. Nel primo avvio, stop nativo S46 senza lavori attivi prima del sigillo, perdita forzata del custode e due tick vecchi senza ripartenza. **Start sul vecchio sistema rimuoverebbe la barriera.** Nel secondo avvio la combinata ha subito un'interruzione dopo la scrittura dei membri. Nel terzo il recupero protetto ha rispettato la pausa. Il quarto ha rifiutato l'inversione dei ruoli e accettato la ripresa corretta. Nel quinto, dopo la perdita della generazione, sono occorse nuova pausa e ripresa. È partito solo rd1, con certificazione finale da log. Il sesto ha ritrovato 2/2 sulla p1 originale. In 13 percorsi sul PC ogni ruolo è partito una volta. Rifiutati 9 ingressi legacy, 30 riprese incoerenti e 4 casi con marcatori attivi.
+
+La fixture usa una p2 ext4 sintetica persistente e una mappa MBR ricreata dal PC. Verifica p1, mappa, sincronizzazione, smontaggio e controllo filesystem. Dischi, SMART, orologi, ammissione e fattori di carico sono simulati. I tick vengono invocati esplicitamente. Il taglio avviene dopo sincronizzazione, senza perdita di alimentazione. **Il writer richiede una prova indipendente.** Con installazione interrotta e recupero simulato, il ramo finale di `maintenance-worker` restituisce zero pur avendo ripristinato `bfbc1f3f`. Servono soccorso senza accesso ai dischi dati, rimozione del passaggio automatico alla root e attestazione della p1 prima del boot. A e B restano responsabili di revisione, firme, verifica GPT e USB, soccorso e autorizzazione fisica.
+
+### Che costo rimane?
+
+Nei sei avvii il gestore ha prodotto 13 chiamate per rd0 e 14 per rd1. La [pesatura SAT16](https://github.com/LoreXaI/Revival-OS/blob/7248ef2f/tools/smart-final-01/ata.md) di un guest distinto senza log GP stima 97 comandi, inclusi 19 READ DATA. Sono esclusi i campioni Health. La prova separata su 1.800 secondi, due dischi e pubblicazioni ogni 30 secondi porta a 216–218 comandi e 17 READ DATA per CORE contro 231–233 e 20 per A+B, 189–191 e 14 per il vecchio percorso. CORE tutela la continuità con tre letture aggiuntive rispetto al vecchio percorso. Due pubblicazioni consecutive perse possono già lasciare scadere la pubblicazione, anche quando il dato termico ha meno di 300 secondi. Rinnovo a 210 secondi, limite 300 e raffreddamento cautelativo invariati.
+
+Nella combinata, su 16 acquisizioni per variante in due ordini, il tempo CPU guest medio è 130 ms per BUILTIN e 31,25 ms con profilo caldo. Restano sette comandi e un D0, con 502 e 7 compilazioni regex. La ripetizione su CORE dà 120 e 30 ms. Il test copre risposte sintetiche identiche. Il guadagno sul Feroceon resta da misurare.
+
+La dashboard separa la soglia di sorveglianza del test lungo (48 ore) dalla raccomandazione del disco. Firefox desktop e mobile con API simulate ha verificato la visibilità dell'errore accanto al comando, i casi scaduti e l'attesa parziale. Broker e CGI sono stati verificati separatamente. La verifica del rinnovo copre la vecchia scadenza, firma e certificato, revoca sintetica, indisponibilità del trasporto, blocco delle regressioni e recupero dopo perdita di p2. Non misura la connettività del NAS.
+
+[Avvii e giornale sintetico](evidence/smart-final-01/migration-v2/turn.json) · [Strati e impronte](evidence/smart-final-01/migration-v2/layers.json) · [Riscontri e veto del writer](evidence/smart-final-01/migration-v2/trials.json) · [Contabilità e fasi](evidence/smart-final-01/migration-v2/ata.json) · [Manifesto](evidence/smart-final-01/migration-v2/manifest.json) · [Impronte degli allegati](evidence/smart-final-01/migration-v2/SHA256SUMS.txt)
+
+## Prime immagini archiviate, superate per la migrazione
+
 | Immagine | SHA-256 abbreviato | Verifica disponibile |
 | --- | --- | --- |
 | BUILTIN | 2915b321 | Database incorporato, eliminazione della tabella automatica e dell'aggiornatore standard |
