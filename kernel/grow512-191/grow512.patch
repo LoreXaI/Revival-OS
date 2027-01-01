@@ -1,0 +1,183 @@
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 67b57ce..37ee9ed 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1020,11 +1020,10 @@ struct fown_struct {
+  * struct file_ra_state - Track a file's readahead state.
+  * @start: Where the most recent readahead started.
+  * @size: Number of pages read in the most recent readahead.
+- * @async_size: Numer of pages that were/are not needed immediately
+- *      and so were/are genuinely "ahead".  Start next readahead when
+- *      the first of these pages is accessed.
++ * @async_size: Pages ahead. The first carries the next readahead marker.
+  * @ra_pages: Maximum size of a readahead request, copied from the bdi.
+  * @mmap_miss: How many mmap accesses missed in the page cache.
++ * @grow_pages: Sequential marker credit for Revival MD128.
+  * @prev_pos: The last byte in the most recent read request.
+  *
+  * When this structure is passed to ->readahead(), the "most recent"
+@@ -1036,6 +1035,7 @@ struct file_ra_state {
+ 	unsigned int async_size;
+ 	unsigned int ra_pages;
+ 	unsigned int mmap_miss;
++	unsigned int grow_pages;
+ 	loff_t prev_pos;
+ };
+ 
+diff --git a/mm/fadvise.c b/mm/fadvise.c
+index 588fe76..ebc2af3 100644
+--- a/mm/fadvise.c
++++ b/mm/fadvise.c
+@@ -75,6 +75,8 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+ 	else
+ 		endbyte--;		/* inclusive */
+ 
++	/* Rebuild marker credit after an explicit application hint. */
++	WRITE_ONCE(file->f_ra.grow_pages, 0);
+ 	switch (advice) {
+ 	case POSIX_FADV_NORMAL:
+ 		file->f_ra.ra_pages = bdi->ra_pages;
+diff --git a/mm/readahead.c b/mm/readahead.c
+index 32f57d0..0e77d09 100644
+--- a/mm/readahead.c
++++ b/mm/readahead.c
+@@ -129,6 +129,11 @@
+ #include <linux/fadvise.h>
+ #include <linux/sched/mm.h>
+ 
++#include <linux/major.h>
++#include <linux/magic.h>
++#include <linux/swap.h>
++#include "../drivers/md/md.h"
++
+ #include "internal.h"
+ 
+ /*
+@@ -139,6 +144,7 @@ void
+ file_ra_state_init(struct file_ra_state *ra, struct address_space *mapping)
+ {
+ 	ra->ra_pages = inode_to_bdi(mapping->host)->ra_pages;
++	ra->grow_pages = 0;
+ 	ra->prev_pos = -1;
+ }
+ EXPORT_SYMBOL_GPL(file_ra_state_init);
+@@ -543,6 +549,8 @@ void page_cache_sync_ra(struct readahead_control *ractl,
+ 	unsigned long max_pages, contig_count;
+ 	pgoff_t prev_index, miss;
+ 
++	WRITE_ONCE(ra->grow_pages, 0);
++
+ 	/*
+ 	 * Even if readahead is disabled, issue this request as readahead
+ 	 * as we'll need it to satisfy the requested range. The forced
+@@ -608,6 +616,62 @@ readit:
+ }
+ EXPORT_SYMBOL_GPL(page_cache_sync_ra);
+ 
++/*
++ * Revival H3, ARM EABI. Keep only the next 128 KiB marker window in
++ * f_ra. Its start is the expected next index, including after growth.
++ * Like the native predictor, this is a hint shared by dup and NFSD.
++ */
++static_assert(PAGE_SIZE == 4096 && offsetof(struct file_ra_state, grow_pages) == 20 &&
++	      offsetof(struct file_ra_state, prev_pos) == 24 && sizeof(struct file_ra_state) == 32);
++
++static noinline bool grow512(struct readahead_control *rac, unsigned long req)
++{
++	struct file_ra_state *ra = rac->ra;
++	struct inode *inode = rac->mapping->host;
++	struct super_block *sb = inode->i_sb;
++	struct gendisk *disk;
++	struct mddev *md;
++	pgoff_t index = readahead_index(rac);
++	unsigned int credit = READ_ONCE(ra->grow_pages);
++
++	if (sb->s_dev != MKDEV(MD_MAJOR, 0) || sb->s_magic != EXT4_SUPER_MAGIC ||
++	    !S_ISREG(inode->i_mode) || !rac->file || ra != &rac->file->f_ra ||
++	    file_inode(rac->file) != inode || mapping_min_folio_order(rac->mapping) ||
++	    req > 32 || !req || ra->ra_pages != 32 || ra->size != 32 ||
++	    ra->async_size != 32 || index != ra->start ||
++	    index - ((u64)ra->prev_pos >> PAGE_SHIFT) > 32 ||
++	    (READ_ONCE(rac->file->f_mode) & (FMODE_RANDOM | FMODE_NOREUSE | FMODE_WRITE)) ||
++	    i_size_read(inode) < SZ_32M || READ_ONCE(inode_to_bdi(inode)->ra_pages) != 32)
++		goto reset;
++
++	/* The first hit earns the next 32 pages. Require 128 full gaps. */
++	if (credit < 4096) {
++		WRITE_ONCE(ra->grow_pages, credit + 32);
++		return false;
++	}
++
++	/* Mounted whole md0 pins its disk. Never follow member pointers. */
++	if (!sb->s_bdev || sb->s_bdev->bd_dev != sb->s_dev ||
++	    strcmp(sb->s_type->name, "ext4"))
++		goto reset;
++	disk = sb->s_bdev->bd_disk;
++	md = disk->private_data;
++	if (!md || READ_ONCE(md->gendisk) != disk || READ_ONCE(md->level) != 1 ||
++	    READ_ONCE(md->raid_disks) != 2 || READ_ONCE(md->degraded) ||
++	    test_bit(MD_RECOVERY_RUNNING, &md->recovery) ||
++	    inode_is_open_for_write(inode) || mapping_writably_mapped(rac->mapping) ||
++	    i_size_read(inode) < ((loff_t)index + 160) << PAGE_SHIFT ||
++	    (nr_free_pages() < READ_ONCE(totalreserve_pages) + 256 &&
++	     global_node_page_state(NR_INACTIVE_FILE) < totalram_pages() / 32 +
++	     global_node_page_state(NR_FILE_DIRTY) + global_node_page_state(NR_WRITEBACK)))
++		goto reset;
++	return true;
++
++reset:
++	WRITE_ONCE(ra->grow_pages, 0);
++	return false;
++}
++
+ void page_cache_async_ra(struct readahead_control *ractl,
+ 		struct folio *folio, unsigned long req_count)
+ {
+@@ -619,18 +683,18 @@ void page_cache_async_ra(struct readahead_control *ractl,
+ 
+ 	/* no readahead */
+ 	if (!ra->ra_pages)
+-		return;
++		goto reset;
+ 
+ 	/*
+ 	 * Same bit is used for PG_readahead and PG_reclaim.
+ 	 */
+ 	if (folio_test_writeback(folio))
+-		return;
++		goto reset;
+ 
+ 	folio_clear_readahead(folio);
+ 
+ 	if (blk_cgroup_congested())
+-		return;
++		goto reset;
+ 
+ 	max_pages = ractl_max_pages(ractl, req_count);
+ 	/*
+@@ -639,6 +703,14 @@ void page_cache_async_ra(struct readahead_control *ractl,
+ 	 */
+ 	expected = round_down(ra->start + ra->size - ra->async_size,
+ 			1UL << order);
++	if (order || index != expected) {
++		WRITE_ONCE(ra->grow_pages, 0);
++	} else if (grow512(ractl, req_count)) {
++		ractl->_index = index + 32;
++		ra->start = index + 128;
++		do_page_cache_ra(ractl, 128, 32);
++		return;
++	}
+ 	if (index == expected) {
+ 		ra->start += ra->size;
+ 		/*
+@@ -671,6 +743,10 @@ void page_cache_async_ra(struct readahead_control *ractl,
+ readit:
+ 	ractl->_index = ra->start;
+ 	page_cache_ra_order(ractl, ra, order);
++	return;
++
++reset:
++	WRITE_ONCE(ra->grow_pages, 0);
+ }
+ EXPORT_SYMBOL_GPL(page_cache_async_ra);
+ 
