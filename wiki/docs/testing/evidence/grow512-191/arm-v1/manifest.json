@@ -1,0 +1,36 @@
+{
+  "topic": "grow512-191",
+  "version": "arm-v1",
+  "sources": [
+    {
+      "commit": "0d1bdeae5d0ec3ba467c89d91b4ad387bb3b67e9",
+      "path": "kernel/grow512-191/grow512.patch",
+      "sha256": "08ccdc9a5d92f95678966b2bb2cf433a0e9936edf4267929c474e54f24cb6616"
+    },
+    {
+      "commit": "7e4fbaf5eac2b61fcf4fa4c08a26d2e5a01d9c7c",
+      "path": "tools/grow512-191/build/package.py",
+      "sha256": "14f0acd4102ec487569733f8f0d4bd277e466d3993be9084de3c7953e91e3f50"
+    },
+    {
+      "commit": "d2d5e10d6945fcc6435637fa88d1c204461079d1",
+      "path": "tools/grow512-191/guest/reduce.py",
+      "sha256": "941d266ddf9c53dee785f4c47378b73197263299bf58cfb75945f69f440a01fd"
+    },
+    {
+      "commit": "9427f078342b52bb1b60de902ff06e583de2ed0a",
+      "path": "wiki/docs/testing/evidence/smart-final-01/rc2-v1/g13.json",
+      "sha256": "972ae766ce4377cc3660f8ee8a32d54a5a48f70bcf8e9950b1a5ee63c2b71176"
+    }
+  ],
+  "attachments": {
+    "replay.py": "799dd32451c86cc3cf72018bc68ad05d5317e65e4e557101794105b6f234304d",
+    "kit.json": "53ed06b8b247f3efa6d2560e7b8ead2c6affec423b49f94a957e7d386d8dc6ed",
+    "guest.json": "12dcbc658ffa3e01ab2478e575ba95103022c48c4c356932ab7211f354293774"
+  },
+  "conditions": "Kirkwood 6.12.119 double build. Independent ARM926 guest, 256 MiB, MD RAID1 1.0, LDMIA-U, ext4, synthetic data, NFSv3 N256 loopback.",
+  "units": "bytes, pages of 4096 B, sectors of 512 B, physical reads on virtual members, vmstat deltas",
+  "result": "4 boots, 18 functional cases. H3 RC2 p1 unchanged.",
+  "limits": "No physical timings. Guest used an earlier comment layout in fs.h. mm/readahead.o and mm/fadvise.o were compared byte for byte. G13 replay applies to unchanged USB payload.",
+  "reproduce": "python3 -B replay.py from this directory. Private raw consoles and recipes in tools/grow512-191/{guest,build} required for full reproduction."
+}

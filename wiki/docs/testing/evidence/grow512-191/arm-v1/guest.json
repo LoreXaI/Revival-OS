@@ -1,0 +1,352 @@
+{
+  "ref": {
+    "boot": {
+      "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+      "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+      "kernel": "ee48980ec5e826bda78dbb2564698fc8477cd75cfa6b24858f4371a4b3955c24",
+      "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+      "root_md": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+      "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+    },
+    "console_sha256": "540374ece5dc2cae2b58dbabbe112156979240d495353132ffb24a080ed936bd",
+    "doses": [
+      {
+        "case": "local 0 128 270336 128",
+        "reads": [
+          2113,
+          0
+        ],
+        "resident_pages": [
+          "TAIL 270336 32"
+        ],
+        "sectors512": [
+          540928,
+          0
+        ]
+      },
+      {
+        "case": "local 0 128 16384 64",
+        "reads": [
+          130,
+          0
+        ],
+        "resident_pages": [
+          "TAIL 16384 48"
+        ],
+        "sectors512": [
+          33152,
+          0
+        ]
+      },
+      {
+        "case": "local 0 128 16576 64",
+        "reads": [
+          131,
+          0
+        ],
+        "resident_pages": [
+          "TAIL 16576 32"
+        ],
+        "sectors512": [
+          33408,
+          0
+        ]
+      },
+      {
+        "case": "local 0 128 16704 64",
+        "reads": [
+          132,
+          0
+        ],
+        "resident_pages": [
+          "TAIL 16704 32"
+        ],
+        "sectors512": [
+          33664,
+          0
+        ]
+      },
+      {
+        "case": "local 0 128 4 128",
+        "reads": [
+          1066,
+          0
+        ],
+        "resident_pages": [
+          "PEAK long 20 32",
+          "PEAK jump 44 32",
+          "PEAK writer 68 32",
+          "PEAK advice 96 0",
+          "PEAK advice 122 96",
+          "PEAK advice 148 32",
+          "PEAK normal 178 32",
+          "PEAK reopen 180 32",
+          "PEAK lost-marker 188 32"
+        ],
+        "sectors512": [
+          298496,
+          0
+        ]
+      },
+      {
+        "case": "nfs 0 128 270336 128",
+        "reads": [
+          1884,
+          284
+        ],
+        "resident_pages": [],
+        "sectors512": [
+          469800,
+          71536
+        ]
+      }
+    ],
+    "pressure": [],
+    "probe_c_sha256": "43a35b052c1381d9b33fe8737720756b6f3855b4aae82ec00489ba55836e835c",
+    "start_sha256": "04cfcddf1620f76e2f91d9e463febbedcf0130ee0e57c5dd5738cfc005e4b42b"
+  },
+  "severe": {
+    "boot": {
+      "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+      "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+      "kernel": "0d64f053b60d4ec41c6fe751160059cdb4d45d4c94583e50d93570242f4dd5c8",
+      "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+      "root_md": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+      "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+    },
+    "console_sha256": "c636ffaec8a92225bec05ec4b979384e8613cac93c99e5814dd0599c387fcc30",
+    "doses": [
+      {
+        "case": "local 0 128 2 128",
+        "reads": [
+          729,
+          0
+        ],
+        "resident_pages": [
+          "PEAK pressure 72 32",
+          "PEAK released 100 128"
+        ],
+        "sectors512": [
+          199680,
+          0
+        ]
+      }
+    ],
+    "pressure": [
+      "pgscan_kswapd 24218",
+      "pgscan_direct 2198",
+      "oom_kill 0",
+      "pgscan_kswapd 42765",
+      "pgscan_direct 3171",
+      "oom_kill 0"
+    ],
+    "probe_c_sha256": "73abf2067a3b0e24d6e45678477052bafb2b15cc7614654594aca35e2625626a",
+    "start_sha256": "9ee7e1b6bf348edd3792aae1548631a0f5da010493c646dd022f40a666ca478b"
+  },
+  "stress": {
+    "boot": {
+      "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+      "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+      "kernel": "0d64f053b60d4ec41c6fe751160059cdb4d45d4c94583e50d93570242f4dd5c8",
+      "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+      "root_md": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+      "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+    },
+    "console_sha256": "2123e7b2742ea56cb46d72ce0d22c352880dda493772243dd76e58c9408e7d3a",
+    "doses": [
+      {
+        "case": "local 0 128 1 128",
+        "reads": [
+          197,
+          0
+        ],
+        "resident_pages": [
+          "PEAK md-check 24 32"
+        ],
+        "sectors512": [
+          50432,
+          0
+        ]
+      },
+      {
+        "case": "local 0 128 2 128",
+        "reads": [
+          394,
+          0
+        ],
+        "resident_pages": [
+          "PEAK pressure 72 128",
+          "PEAK released 100 128"
+        ],
+        "sectors512": [
+          200192,
+          0
+        ]
+      },
+      {
+        "case": "local 0 128 3 128",
+        "reads": [
+          347,
+          1
+        ],
+        "resident_pages": [
+          "PEAK eio 36 32",
+          "PEAK after-eio 72 128"
+        ],
+        "sectors512": [
+          101392,
+          8
+        ]
+      }
+    ],
+    "pressure": [
+      "pgscan_kswapd 28621",
+      "pgscan_direct 1709",
+      "oom_kill 0",
+      "pgscan_kswapd 44841",
+      "pgscan_direct 2999",
+      "oom_kill 0"
+    ],
+    "probe_c_sha256": "356f4e492a62ee6ed0bd2cac054e9ffa4c2f35b87917b9ebb1084e71003cd0c8",
+    "start_sha256": "c815740c4c096d13056deadd67237b8514076f4e910a47b38bc6dbe9b28dc8c9"
+  },
+  "trial": {
+    "boot": {
+      "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+      "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+      "kernel": "0d64f053b60d4ec41c6fe751160059cdb4d45d4c94583e50d93570242f4dd5c8",
+      "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+      "root_md": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+      "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+    },
+    "console_sha256": "6a389831d189ce0a810b5d56ba7fda6afd9de2a3f72b3066ad05377712162713",
+    "doses": [
+      {
+        "case": "local 0 128 270336 128",
+        "reads": [
+          389,
+          241
+        ],
+        "resident_pages": [
+          "TAIL 270336 96"
+        ],
+        "sectors512": [
+          295680,
+          245760
+        ]
+      },
+      {
+        "case": "local 0 128 16384 64",
+        "reads": [
+          132,
+          1
+        ],
+        "resident_pages": [
+          "TAIL 16384 48"
+        ],
+        "sectors512": [
+          33168,
+          8
+        ]
+      },
+      {
+        "case": "local 0 128 16576 64",
+        "reads": [
+          131,
+          0
+        ],
+        "resident_pages": [
+          "TAIL 16576 32"
+        ],
+        "sectors512": [
+          33408,
+          0
+        ]
+      },
+      {
+        "case": "local 0 128 16704 64",
+        "reads": [
+          132,
+          0
+        ],
+        "resident_pages": [
+          "TAIL 16704 128"
+        ],
+        "sectors512": [
+          34432,
+          0
+        ]
+      },
+      {
+        "case": "local 0 128 4 128",
+        "reads": [
+          1004,
+          0
+        ],
+        "resident_pages": [
+          "PEAK long 20 128",
+          "PEAK jump 44 32",
+          "PEAK writer 68 32",
+          "PEAK advice 96 0",
+          "PEAK advice 122 96",
+          "PEAK advice 148 32",
+          "PEAK normal 178 128",
+          "PEAK reopen 180 32",
+          "PEAK lost-marker 188 32"
+        ],
+        "sectors512": [
+          299520,
+          0
+        ]
+      },
+      {
+        "case": "local 0 128 5 128",
+        "reads": [
+          425,
+          42
+        ],
+        "resident_pages": [
+          "PEAK reader-a 22 128",
+          "PEAK reader-b 22 128"
+        ],
+        "sectors512": [
+          118536,
+          20736
+        ]
+      },
+      {
+        "case": "local 0 64 6 128",
+        "reads": [
+          197,
+          0
+        ],
+        "resident_pages": [
+          "PEAK md64 24 32"
+        ],
+        "sectors512": [
+          50432,
+          0
+        ]
+      },
+      {
+        "case": "nfs 0 128 270336 128",
+        "reads": [
+          1512,
+          120
+        ],
+        "resident_pages": [],
+        "sectors512": [
+          469072,
+          72280
+        ]
+      }
+    ],
+    "pressure": [],
+    "probe_c_sha256": "c02f889f573d676086b7006ab7382b4d477264654abdc7e290c04703abf04254",
+    "start_sha256": "0c87542842f56c73f9e741e48b2c8f54fb11d7ef962ffcaa150c2cba94a382c4"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "artifacts": {
+    "notes": "39159db86542cdb0f9f3ec6d9d7c7e9945bc2efc80619943ee9e1891a181007b",
+    "obj/System.map": "da2a699fea7da62895b520fd421d870167799a1af7c9abe89323d29e704916d0",
+    "obj/arch/arm/boot/compressed/vmlinux": "00c6e04a476555cfa86379234abdf03e52bd305587e4956b99c3cbc006a63967",
+    "obj/arch/arm/boot/zImage": "2443398e4777ade68a2bd71d7bf64be46dfa9f13def1a6c18acbca77e4bde4c2",
+    "obj/drivers/md/raid1.o": "80bcf0622ca5aaed6ef6c07d79e04da8c43244ccc71f80335c53a179d0b62232",
+    "obj/drivers/net/ethernet/marvell/mv643xx_eth.o": "79f6b2c8f1a6ebfa4f5f5271e4883ca299e98e55cad23974e5f7a053e36fb292",
+    "obj/fs/ext4/inode.o": "623e7bcac212d74715f1558b6dff291964143b3a3f8ff874d9cc059571323ad1",
+    "obj/fs/nfsd/vfs.o": "29f30b59126456221027bccd241552c4c4d6f4fcd40b08fd9c74b1fb7c9075f3",
+    "obj/mm/fadvise.o": "436cad57b1eff676c6d780ccbe74d43a56c17678654ea55808e1fd600136e9e1",
+    "obj/mm/filemap.o": "e3f025c7eb69e20dcfafdc95ff53852f340ec89cb460c313666d2ba843c64d27",
+    "obj/mm/readahead.o": "f8d26b7a96200bfd774688a3f30af72c526e1af844b857e4eb8c0c7c1432bb04",
+    "obj/mm/shmem.o": "d89bc77cc44c7a7b62b99ae872409c704e6a0882648e2cace8f2d784b1918e36",
+    "obj/net/sunrpc/svcsock.o": "4f3b8731fe136553353d78ef02ece8af9817ccc258d8927d4cf9613fafb58bb2",
+    "obj/vmlinux": "a7deec29454fe36445028885a350f87c06bf014949d779c8664b92b8ac44059a",
+    "src/include/linux/fs.h": "961818f1216936343ee675d9c4d6514828357bc71218dc832d805eaa5f0ebe40",
+    "src/mm/fadvise.c": "c7faa9480f0beb53566a127362ba4900e7bf77d40fd09da08eee0717ea027f01",
+    "src/mm/readahead.c": "24098c65c64b1806d030283ae55d01679f986da3b61c9c47dff6a5fc217e9def"
+  },
+  "baseline": {
+    "before_rootfs_free_B": 5094800,
+    "image_B": 1665204,
+    "prefix_free_B": 169804,
+    "resident_B": 5358192,
+    "uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+  },
+  "before_rootfs_free_B": 5094800,
+  "changed_objects": [
+    "mm/fadvise.o",
+    "mm/readahead.o"
+  ],
+  "compared_modules": 50,
+  "compared_objects": 1256,
+  "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "cpio": {
+    "catalogued": 25,
+    "rescue_only_deltas": {
+      "drivers/crypto/marvell/cesa/marvell-cesa.ko": "01da445cada7adc181c48cdfb3e3b4083affcbe9f05d0de64abeaace95c3346c",
+      "drivers/md/md-mod.ko": "212c0b97a5dd1718cb6ec135deccc915ffec3f81f4b0984e01f4b6c5f502131c",
+      "drivers/md/raid1.ko": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073"
+    },
+    "usb_root": [
+      "drivers/scsi/scsi_common.ko",
+      "block/bsg.ko",
+      "drivers/scsi/scsi_mod.ko",
+      "drivers/scsi/sd_mod.ko",
+      "fs/jbd2/jbd2.ko",
+      "fs/mbcache.ko",
+      "fs/ext4/ext4.ko",
+      "drivers/usb/common/usb-common.ko",
+      "drivers/usb/core/usbcore.ko",
+      "drivers/usb/host/ehci-hcd.ko",
+      "drivers/usb/host/ehci-orion.ko",
+      "drivers/usb/storage/usb-storage.ko"
+    ]
+  },
+  "device_authorized": false,
+  "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "forward": "7d0798961ef60eef2809c83e2f5da3de33c33df3ba0daf69d0bdebbe886a92e6",
+  "forward_prefix": "d8622bbab202eecac4fb14f4be8e7ca61d3cc2af07f546c36089b183ee8257db",
+  "image_B": 1665476,
+  "installed": false,
+  "label": "Revival 1.91 H3 GROW512",
+  "module_notes": {
+    "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+    "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566"
+  },
+  "modules_digest": "feb25f6a9d438df54959ee269281cd6dfedeb10ecaa60f70a02724cc4bbd0d5c",
+  "p1": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+  "p1_details": {
+    "catalogued": 49,
+    "files": {
+      "/usr/lib/libtorrent.so.21.0.0": "c7fb0ded80869adacf1cc2e5beb2d555aad811102635afaacec092d23258f8ec",
+      "/usr/lib/revival/samba-s1/tx.so": "03995260fc0fbe1f1ffc8035fd8397b122076142ef8dae6e198d2db9e44f4ec6",
+      "/usr/sbin/revival-nfs-read-only": "96c5cb00e2101dfe59ec28fc6982a9369f974ef4ce395a28fd0fc73f65bc3526",
+      "/usr/sbin/revival-raid-read-write": "da85af53c96999d5530f1d5dd98c4429c9177a5a80fc4fda3a900c4eed61944a",
+      "/usr/sbin/revival-raid-startup": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3",
+      "/usr/sbin/revival-storage-maintenance": "2aee12d1ede9b09ef6146599ce94e2d9a0fea66b582769614fdc4e1ae397c461",
+      "/usr/share/revival/samba-s1/SHA256SUMS": "c858616f6a6cf3022f40604c5be1729b82484768b159eae1b0f380e4da363c67"
+    },
+    "modules_digest": "460ca6e335b6368b3f8ab219679c6ab6f97fd8578d4c0184136766661d2ca99e"
+  },
+  "p1_manifest": "f9694f157ba0a15164152d05964c102d47b6f013209d98db2b6b46bb6cd9197f",
+  "p1_modules_dep": "c7fbee1d60ef5740d316d4f10321fc4ef15a6dd1acfd7594d864799b74ff53b1",
+  "patch_sha256": "08ccdc9a5d92f95678966b2bb2cf433a0e9936edf4267929c474e54f24cb6616",
+  "prefix_00": {
+    "forward": "924dc0f7c1d624280365731e77715af9539480af0c24f60263e31d848d10a3a9",
+    "return": "7ee29a0565ea357a1e8728f8b760aed03fc0b0c3400a7c91920b1a646b4ac13a"
+  },
+  "prefix_fill": "ff",
+  "prefix_free_B": 169532,
+  "profile": "grow512-191",
+  "resident_B": 5358192,
+  "return_notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+  "return_p1": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+  "return_prefix": "14ecc302d29d981ea879c03fb5c6a5e3fdcb8db4d3e8495861af7a7b0fe6d539",
+  "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "rootfs_free_B": 3486965,
+  "rootfs_identical": true,
+  "schema": 2,
+  "signed_for_device": false,
+  "symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+  "uImage": "fdf9ba78f81355bd3515489ffe34066b47cd3d8f82f25528b3b7adfb40b86560",
+  "usb_write": false
+}
