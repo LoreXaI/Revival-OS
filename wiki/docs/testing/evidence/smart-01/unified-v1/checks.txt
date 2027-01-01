@@ -1,0 +1,53 @@
+PASS role 0, 2 lost polls, 120s reuse, terminal/standby independent, timeout veto
+PASS role 0, incomplete diagnostic cannot postpone full renewal
+PASS role 0, runtime PM loss, acquisition error, no immediate retry
+PASS role 0, age bound, 3 guarded Health renewals + 2 polls, FIFO, hot, stale
+PASS role 0, acknowledged, progress, temperature, cron, rejects, exit, standby peer
+PASS role 1, 2 lost polls, 120s reuse, terminal/standby independent, timeout veto
+PASS role 1, incomplete diagnostic cannot postpone full renewal
+PASS role 1, runtime PM loss, acquisition error, no immediate retry
+PASS role 1, age bound, 3 guarded Health renewals + 2 polls, FIFO, hot, stale
+PASS role 1, acknowledged, progress, temperature, cron, rejects, exit, standby peer
+PASS smart-long role 0, peer standby, 11 cycles x 2 passive, stale 301 s full, active refresh
+PASS smart-long role 1, peer standby, 11 cycles x 2 passive, stale 301 s full, active refresh
+PASS smart-long, passive reuse, guarded refresh on timeout, release
+PASS native thermal, shell lifecycle, guarded SMART, cache, storage events and trends
+PASS load admission, quick and ambiguous ATA results, scoped RAID completion and mismatch evidence
+PASS durable recovery, clock steps, coalescing, load admission, guards, order, member progress and journal migration
+PASS per-volume clocks, SMART, all redundant layouts, recovery isolation, owner loss and reboot
+PASS managed MD identity, four HDDs, guarded SMART and trends, cache, alerts, bounded standby, packaging
+PASS 12 attributes, full on faults, recovery and cache cadence, strict=yes
+PASS 57 standby lookups, stale data, recovery, PIC/SoC/RAID/cooling
+PASS exact temperature boundaries, immediate upshifts, delayed downshifts and missing inputs
+PASS the guardian requests full after SIGKILL of its child
+PASS thermal cache, standby, bounded quiet fallback, expired samples, member identity and full on faults
+PASS guardian waits for an orphaned actuator transaction before requesting full
+PASS no data mount keeps the adaptive worker at full and its readiness remains usable
+PASS power 528 pairwise parser cases
+PASS pic 162 pairwise parser cases
+PASS 3 pairs, 24 synthetic cuts, no live authorization
+    require(json.loads((guest/'pins.json').read_bytes()) == pins, 'wrong guest')
+ValueError: wrong guest
+Buildroot 2025.02.20 ts419
+BR2_PACKAGE_REVIVAL_TELEMETRY=y
+SMARTMONTOOLS_CONF_OPTS=--without-libcap-ng --without-selinux --without-libsystemd --without-drivedbdir
+SMARTMONTOOLS_VERSION=7.4
+Buildroot 2025.02.20 qemu
+SMARTMONTOOLS_CONF_OPTS=--without-libcap-ng --without-selinux --without-libsystemd
+SMARTMONTOOLS_VERSION=7.4
+7.4 builtin then twin
+smartmontools-7.4/drivedb.h: OK
+764148 install/usr/sbin/smartctl
+509892 install/usr/sbin/smartd
+6609ffb4771cd889980979397c28eb992680d311c32928e9cb8e183002c49d78  smartctl
+764148 install/usr/sbin/smartctl
+509892 install/usr/sbin/smartd
+29609 install/usr/sbin/update-smart-drivedb
+fb9898ced9cc7cc59f77e03dfe54afefe352ffb96a8ee17657ce98a4065007d3  smartctl
+c0afeb70783dec94d7c0bb130fe79bdca1316cf871366d7a2463a65bfdc758a8  db
+891514aea4bbe8fc1a9dfdd3db46a4860349e6163c0e491c86d6d8c4c1bd2de6  ref
+242321 db
+870548 ref
+242321 twin/install/usr/share/smartmontools/drivedb.h
+c0afeb70783dec94d7c0bb130fe79bdca1316cf871366d7a2463a65bfdc758a8  twin/install/usr/share/smartmontools/drivedb.h
+7b64cc13ce54f9f09b2b3f4a372796047d98c68c2ad6926847955b33469240f8  ref.norm

@@ -1,6 +1,6 @@
 # Collaudi
 
-[SMART-01 · Temperatura durante gli autotest](smart-01.md) · Ramo sperimentale per la 1.91
+[SMART-01 · Autotest, continuità termica e costo del database](smart-01.md) · Ramo sperimentale per la 1.91
 
 [1.91 · H3 installata e ripresa delle prove](h3-191.md) · [LCD-EVENT sul Feroceon](h3-191.md#lcd-event) · [Qualifica eSATA](sata-01-r.md#scheda)
 

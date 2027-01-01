@@ -1,0 +1,584 @@
+{
+  "boundary": [
+    {
+      "members": [
+        "in_progress",
+        null
+      ],
+      "reason": null,
+      "receipt": "131c00959698f5ff88d867342b804f1a2b190cf07f06473471a3a9be89d80004",
+      "thermal": {
+        "chassis_mode": "adaptive",
+        "storage-cooling": "absent",
+        "thermal-chassis": {
+          "fan": "normal",
+          "fan_last": "normal",
+          "uptime_s": "131402"
+        },
+        "thermal-disk": {
+          "roles": {
+            "0": {
+              "quiet_until_s": "-",
+              "sampled_uptime_s": "123764",
+              "state": "spinning",
+              "temperature_c": "33"
+            },
+            "1": {
+              "quiet_until_s": "-",
+              "sampled_uptime_s": "123764",
+              "state": "standby",
+              "temperature_c": "27"
+            }
+          },
+          "uptime_s": 131374
+        },
+        "thermal-state": {
+          "fan-write": "submitted",
+          "level": "full",
+          "mC": "33761",
+          "sensor": "ok",
+          "uptime_s": "131402"
+        }
+      },
+      "uptime_s": 131402.39
+    },
+    {
+      "members": [
+        "passed",
+        null
+      ],
+      "reason": "settling",
+      "receipt": "8361c8299f7c48014699125941275e080bcd1863c04667bb3cfdefdcf8cb6f63",
+      "thermal": {
+        "chassis_mode": "adaptive",
+        "storage-cooling": "absent",
+        "thermal-chassis": {
+          "fan": "normal",
+          "fan_last": "normal",
+          "uptime_s": "131708"
+        },
+        "thermal-disk": {
+          "roles": {
+            "0": {
+              "quiet_until_s": "133299",
+              "sampled_uptime_s": "131439",
+              "state": "spinning",
+              "temperature_c": "30"
+            },
+            "1": {
+              "quiet_until_s": "-",
+              "sampled_uptime_s": "123764",
+              "state": "standby",
+              "temperature_c": "27"
+            }
+          },
+          "uptime_s": 131699
+        },
+        "thermal-state": {
+          "fan-write": "submitted",
+          "level": "medium",
+          "mC": "34495",
+          "sensor": "ok",
+          "uptime_s": "131708"
+        }
+      },
+      "uptime_s": 131711.51
+    }
+  ],
+  "boundary_counts": [
+    {
+      "observed_wakes": 0,
+      "power_probes": 10,
+      "smart_acquisitions": 1,
+      "smart_attempts": 1
+    },
+    {
+      "observed_wakes": 0,
+      "power_probes": 10,
+      "smart_acquisitions": 0,
+      "smart_attempts": 0
+    }
+  ],
+  "boundary_ticks": {
+    "cache_and_policy_ticks": 431,
+    "power_probe_ticks": 349,
+    "smart_acquisition_ticks": 55
+  },
+  "limits": "H3 stock, tick 10 ms. Same block counters at last two edges. No RPM or ATA trace. No exact test duration.",
+  "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+  "receipts": [
+    "2b12705910e17ea39adf0feadbe82db20fc3db76e8cb0436678dfdbf9d8d63bd",
+    "050b0390e9ea145ff73c3e9927f276ccbffd814ede0900bfd2ece0f8ae444ce1",
+    "8aa78d9702045586fb524ac6ba2482f68e197889df38c8214da4bec660feddbf",
+    "e6e09022786f5c17bb8a54729ea6c1b5903b29c3e1afecb500761f386e35f631",
+    "6d0ad74cfa1f28df45a7591dbcc64903e95f1bd668975d71cb819471ae184728",
+    "8194bcc77636b028061825d7889cee82b32750aa332d17802959282f47505f25",
+    "fb76fde4eb8f8b02ae372d9e5bb315d93b3630d9cd4065e158e6986328f49c77",
+    "a4eec3e06e3d660f9319bdca186d25b17ab45d81b01850c425a5d2441825514d",
+    "5470414cbb67f86c7c84fe29f9dc0c5d9fcf19157fb7cb126c22060a9ce58172",
+    "b1f2ceb3d29f24b180860a65ad36b78be3f15ae791af897486697246cae83bef",
+    "131c00959698f5ff88d867342b804f1a2b190cf07f06473471a3a9be89d80004"
+  ],
+  "running": [
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 307.4,
+      "health_span_s": 323,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 189.0,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 3997,
+      "ticks": {
+        "cache_and_policy_ticks": 752,
+        "power_probe_ticks": 378,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 306.73,
+      "health_span_s": 292,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 188.333,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 3959,
+      "ticks": {
+        "cache_and_policy_ticks": 683,
+        "power_probe_ticks": 339,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 307.57,
+      "health_span_s": 324,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 189.444,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 3977,
+      "ticks": {
+        "cache_and_policy_ticks": 687,
+        "power_probe_ticks": 341,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 308.64,
+      "health_span_s": 311,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 186.0,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 4342,
+      "ticks": {
+        "cache_and_policy_ticks": 760,
+        "power_probe_ticks": 372,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 307.25,
+      "health_span_s": 304,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 192.778,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 4485,
+      "ticks": {
+        "cache_and_policy_ticks": 748,
+        "power_probe_ticks": 347,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 309.11,
+      "health_span_s": 296,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 192.778,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 4130,
+      "ticks": {
+        "cache_and_policy_ticks": 682,
+        "power_probe_ticks": 347,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 11,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 11,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 304.47,
+      "health_span_s": 319,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 190.0,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 4153,
+      "ticks": {
+        "cache_and_policy_ticks": 754,
+        "power_probe_ticks": 418,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 308.72,
+      "health_span_s": 292,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 190.0,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 4010,
+      "ticks": {
+        "cache_and_policy_ticks": 686,
+        "power_probe_ticks": 342,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 309.23,
+      "health_span_s": 324,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 189.0,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 3996,
+      "ticks": {
+        "cache_and_policy_ticks": 688,
+        "power_probe_ticks": 378,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 308.52,
+      "health_span_s": 291,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 188.889,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 4015,
+      "ticks": {
+        "cache_and_policy_ticks": 686,
+        "power_probe_ticks": 340,
+        "smart_acquisition_ticks": 0
+      }
+    }
+  ]
+}

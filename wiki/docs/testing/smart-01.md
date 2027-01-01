@@ -11,6 +11,245 @@ Le modifiche sono offline, separate da [OPT-03](opt-03.md), dalla
 sonda energetica OPT-04 e dalla [candidata](h3-191.md). Il riferimento
 del metodo è [main](https://github.com/LoreXaI/Revival-OS/blob/cde24dfb2c6046bbd2210ba141eaf0aff283e4ce/wiki/docs/testing/metodo-laboratorio.md).
 
+## Dove conviene intervenire per prima cosa?
+
+**Proporre ad A la sola opzione Buildroot** `60b0e6ac`. La tabella incorporata
+elimina il parsing ripetuto nella sonda energetica di Health, anche quando il
+campionatore C passa alla compatibilità shell durante la manutenzione.
+La modifica è autonoma. Lascia aperto il problema della scadenza termica.
+Le altre varianti restano offline, compresa la cache adattiva.
+
+Il riferimento fisico H3 conserva la p1 `bfbc1f3f`. Nei primi undici
+campioni di B, dieci intervalli coprono 3.076 s fra pubblicazioni Health.
+Si contano 190 sonde, 3.602 tick a 100 Hz, 189,58 ms CPU per sonda
+(1,17% del core), zero acquisizioni Health e zero risvegli contabilizzati.
+Il manutentore ha contabilità separata. Il successivo intervallo di 309,12 s
+è una transizione, esclusa dalla media. Il ruolo 0 passa a superato,
+1/2, in attesa di stabilizzazione. I contatori a blocchi restano uguali.
+Una lettura Health costa 55 tick aggregati. Il dato passa da 33 °C vecchio
+di 7.610 s a 30 °C vecchio di 260 s alla pubblicazione, con quiete concessa
+fino a 133299 s di uptime. Il secondo disco resta in standby ai bordi.
+Il comando passa da massimo a medio con PIC normale. Mancano RPM e una
+traccia continua per attribuire la transizione a una causa esclusiva.
+Vedi [confine fra test e rientro](evidence/smart-01/unified-v1/settling.json).
+
+### Database e percorsi condivisi
+
+La p1 ha `/usr/share/smartmontools/drivedb.h` identico all'ingresso di
+smartmontools 7.4, 242.321 byte. Nessuna aggiunta locale osservata.
+Le build gemelle ARM con e senza `--without-drivedbdir` conservano
+smartctl di 764.148 byte e smartd di 509.892. La seconda elimina la tabella
+esterna e l'aggiornatore, 271.930 byte nei file considerati. La p1 attuale
+ha invece smartctl di 870.548 byte con flag diversi. Nessuna stima della
+compressione o del margine finale da questa differenza. L'opzione entra nel
+profilo servizi TS419 con telemetria, assente nella configurazione QEMU
+esaminata. Occorre ricomporre da zero per escludere residui di installazioni
+precedenti. Verificare anche smartd, i chiamanti a freddo di `-i` e la
+politica di aggiornamento. Restano le aggiunte locali in
+`/etc/smart_drivedb.h` e le opzioni esplicite `-B`.
+
+Misure su ARM926 emulato, tick di 10 ms inclusi i figli attesi, ordini opposti.
+Le risposte SAT sono sintetiche su file regolari. I costi comprendono la
+fixture, escludono l'attesa fisica. Il conteggio delle regex avviene a parte.
+Una creazione include il lancio del programma. Dettagli nei
+[tempi e comandi](evidence/smart-01/unified-v1/report.json).
+
+| Caso | CPU media ms | Tempo ms | Creazioni | CDB / D0 |
+|---|---:|---:|---:|---:|
+| REF energia | 173,75 | 170 | 1 | 1 / 0 |
+| Gemella esterna energia | 183,75 | 185 | 1 | 1 / 0 |
+| Incorporata energia | 26,25 | 25 | 1 | 1 / 0 |
+| REF shell, attivo / standby | 198,75 / 201,25 | 205 / 202,5 | 6 | 1 / 0 |
+| Incorporata shell, attivo / standby | 52,5 / 56,25 | 56,25 / 56,25 | 6 | 1 / 0 |
+| REF completa | 268,75 | 270 | 1 | 7 / 1 |
+| Gemella esterna completa | 282,5 | 281,25 | 1 | 7 / 1 |
+| Incorporata completa | 123,75 | 125 | 1 | 7 / 1 |
+| Incorporata con preset ignorati | 27,5 | 30 | 1 | 7 / 1 |
+| POWER-NATIVE con worker simulato | 15 | 15 | 2 | 1 / 0 |
+| D0 ridotta, solo decodifica e guardia E5 | 14,17 | 12,5 | 1 | 2 / 1 |
+
+Il controllo separato `--version` costa 19,17 ms, il solo DEFAULT con E5
+23,33 ms. Sono controlli di percorso, senza attribuzione alle singole librerie.
+Su 21 casi, REF e le due gemelle concordano su uscita, comandi e testo
+tolta l'ora locale. La lista dei preset coincide tolto il conteggio dei file.
+Le 804 compilazioni del parser esterno spariscono. Per il WD sintetico
+restano 501 per la ricerca e una per la versione. Escludere `-P ignore` per
+differenze su identificazione, Maxtor e Samsung. Con 0x40 smartctl può
+proseguire sul comando completo mentre il controllo nativo restituisce
+ignoto. Conservare il veto a monte. Lo stato SCSI isolato senza gli altri
+segnali di errore nella fixture non garantisce un errore in smartctl.
+Il checksum D0 alterato è accettato con avviso e rc 0 di default.
+`2a27c5e3` impone `-b exit` alle acquisizioni condivise, rc 4 senza 194
+anche nella controprova EIO. Nessun rinnovo da questi errori.
+
+Ulteriori risparmi rilevati nella revisione dei consumatori, tutti isolati.
+
+- `5fda5716` evita riletture di avvisi e parsing standby con esiti incompatibili.
+  La verifica congiunta di quattro file privati sotto lock riduce il riuso
+  da 13 a 4 creazioni, 125,83 → 60,83 ms nel guest.
+- `fast.py` produce due delta separati. Sulle sole righe canoniche il parser
+  energetico passa da 3 a 1 creazioni e da 18,33 a 7,08 ms. Per il PIC da
+  3 a 0 e da 21,67 a 2,50 ms. Sono passati 528 e 162 confronti. Conservare
+  il ripiego su output diversi. Nessuna installazione di questi delta.
+- L'identità p2 richiede ancora rivalidazione a fronte di cambi di generazione.
+  Evitare cache globali per eliminare i `require` residui. Separare le sonde
+  di sola energia dall'identificazione fisica e dai comandi sui timer.
+
+### Vale la pena conservare il profilo?
+
+[Due prove ARM926](evidence/smart-01/unified-v1/profiles.json), otto esecuzioni
+per valore in ciascuna, sintetiche. CPU media in ms per chiamata, una creazione.
+La prima versione del banco misura i profili, la seconda aggiunge il caso
+di aggiornamento separato. Entrambe apprendono alla prima ricerca canonica.
+
+| Percorso | Energia, due prove | Completa, due prove | Regex completa WD |
+|---|---:|---:|---:|
+| REF | 183,75 / 171,25 | 290 / 263,75 | 1.306 |
+| Incorporata | 28,75 / 22,50 | 133,75 / 122,50 | 502 |
+| Apprendimento | — | 132,50 / 125 | 502 |
+| Profilo RAM con `-B +FILE` | 25 / 27,50 | 31,25 / 31,25 | 7 |
+| Indice diretto | 26,25 / 25 | 31,25 / 30 | 1 |
+
+Entrambi i riusi risparmiano circa 91–103 ms per lettura completa nel guest.
+La sola E5 non cerca il modello e il prefisso introduce quattro compilazioni.
+L'apprendimento incrementale può ripagarsi già al primo riuso sulle risposte
+provate, senza includere la custodia del record. La selezione diretta non
+giustifica una seconda implementazione per 0–1,25 ms di differenza.
+Con un rinnovo ogni 210 s e un solo disco, 100 ms equivarrebbero a circa
+0,048 punti CPU a costo invariato. Questa sensibilità non predice la CPU H3.
+In dieci intervalli fisici il potenziale specifico delle acquisizioni complete
+di Health è nullo perché non ce ne sono state. Mantenere il profilo in riserva
+per acquisizioni frequenti con costo residuo verificato sul silicio.
+
+Il prototipo modifica solo un binario di laboratorio. Produce su FD privato
+la prima corrispondenza canonica, con famiglia, avvertenze, preset e versione.
+Limita la regola al modello e firmware esatti, rifiuta stringhe non rappresentate
+e non memorizza assenze. Il record di prova WD occupa 260 byte. Nessuna marca
+nel selettore. L'indice viene confrontato con la rappresentazione ricostruita
+dalla tabella incorporata. Un record troncato, un'impronta diversa, una
+sostituzione o un'aggiunta esterna ripristinano la ricerca completa.
+Due controesempi impediscono una promozione indiscriminata.
+
+1. Un profilo Samsung generico anticipato nasconde la regola specifica del
+   firmware VF100-37 e il suo `-F samsung3`. La regola esatta preserva l'ordine.
+2. Una nuova regola locale viene oscurata da un vecchio `-B +FILE` anche
+   se il modello coincide. smartctl non controlla il commento con l'impronta.
+
+La seconda prova cambia l'ordine inserendo una regola, a versione testuale
+invariata. La rigenerazione per una sola identità mediante l'estensione
+di laboratorio di `-P showall` richiede 20 tick, una creazione, zero CDB.
+Confronto con la nuova tabella intera riuscito, 807 → 7 compilazioni,
+profilo da 275 byte. Un DEFAULT diverso blocca la proiezione. In scala WD
+il costo di rigenerazione equivale a circa tre riusi. Il costo della nuova
+regola in testa non è quello della vecchia ricerca. Non usare questa scala
+come soglia universale.
+
+Per un futuro aggiornamento esterno servono origine verificata, invalidazione
+atomica su versione, digest e ordine di **tutte** le sorgenti, profilo in RAM
+privato e legato all'identità, e ricerca nella tabella aggiornata su ogni
+assenza o cambio. Il banco passa il digest su input controllato. Non offre
+un gestore di aggiornamento sul NAS. Con file mancante o illeggibile occorre
+decidere prima del comando, senza ripetere una richiesta ATA già emessa.
+
+### Continuità termica SMART-01C
+
+`339b775c` permette a Health di rinnovare il dato e provare il solo stato
+in corso. Il manutentore mantiene il proprio tick. Sono riusabili solo
+campioni coerenti, diagnostica completa senza guasti, temperatura da 1 a
+34 °C, progresso 242–249, corrispondenza di boot, lavoro, volume, generazione,
+ruolo e membro, nessun cambio dei contatori di risveglio e timeout.
+Il controllo finale impone età massima di 120 s e potenza entro 75 s, con PM
+attivo. Restano indipendenti ammissione, avvio, anomalie, parte terminale,
+conferma e riconciliazione dei log. La dashboard può leggere le pubblicazioni
+già disponibili. Non introduce richieste né certifica l'esito.
+
+[Simulazione delle scadenze](evidence/smart-01/unified-v1/windows.json),
+1.800 s, passo 30 s, 30 fasi, test freddo, secondo membro in standby.
+Lettura iniziale già valida. Inclusi 120 controlli passivi, esclusi avvio,
+conferma e log. I costi CPU del singolo comando sono separati dal modello.
+
+| Politica | CDB totali | D0 | Massima età in s |
+|---|---:|---:|---:|
+| Originale | 150 | 6 | 1.800 |
+| A+B | 192 | 12 | 238 |
+| C con riuso 120 s | 177 | 9 | 238 |
+| C con riuso 60 s | 192 | 12 | 238 |
+| C con riuso 210 s | 176 | 8 | 238 |
+
+C evita tre poll fisici rispetto ad A+B, ma aumenta D0 rispetto all'originale.
+A 30, 32 e 33 s un poll amministrativo perso porta A+B fino a 389, 415 e
+395 s. C resta entro le scadenze nel modello anche perdendone tre. Tre
+pubblicazioni Health mancate fanno intervenire la soglia dei 75 s, quattordici
+superano anche i 300 s termici. Il controllo conserva il massimo per dati
+insufficienti. La validità non viene estesa. I risultati simulano il caso
+favorevole di acquisizioni valide e immediate. La fixture verifica separatamente
+scadenze, timeout, PM e recupero dei produttori.
+
+La decodifica nativa D0 è una prova separata su file sintetici.
+La risposta di 512 byte ha attributo 194, 33 °C, stato 247, residuo di
+sette decimi, byte 367 pari a 16 e durata nominale estesa di 361 minuti.
+Nessuno di questi campi certifica le capacità dei dischi del banco.
+Verificati checksum, troncamento, residuo, stato, formato e unicità.
+Conservare smartctl per diagnosi, fallback prima dell'invio, log ed esito
+terminale. Non replicare automaticamente un comando a esito incerto.
+Il confronto tra HDIO e SG_IO in libata favorisce SG_IO per la visibilità
+del residuo. Un timeout del produttore non annulla un comando già accettato.
+Il decoder D0 non ha ancora l'isolamento e il controllo di identità del worker
+energetico. Una lettura ridotta non rinnova lo stato SMART completo.
+
+[ACS-3, bozza rev. 5, §7.48.6.11](https://people.freebsd.org/~imp/asiabsdcon2015/works/d2161r5-ATAATAPI_Command_Set_-_3.pdf#page=288)
+raccomanda di attendere il tempo nominale prima di verificare il completamento.
+Un'interrogazione anticipata può allungare o interrompere il lavoro secondo
+modalità e capacità. Non assimilare le diverse operazioni offline.
+Mancano la risposta di capacità per esemplare e la verifica dell'interferenza.
+Nessun via per aumentare D0 sul secondo membro.
+
+### Replica e condizioni di rientro
+
+Oltre ai prerequisiti del guest BBL-02 usare compilatori C e C++ ARM
+abbinati, `CC` col percorso del gcc e il tarball 7.4 verificato.
+Nella radice del worktree, `LAB` è la radice privata out e `D` una directory
+privata nuova. `BASE` è il guest di controllo del riuso a `339b775c`.
+Per rigenerarlo in una copia privata esportare da quel commit solo
+`buildroot/full-system`, conservare gli strumenti attuali, rimuovere
+` -b exit` dalle due fixture `contract.sh` e `measure.sh` e invocare
+`arm.py "$LAB" "$BASE"` senza altri argomenti. L'acquisizione storica
+precede il parametro di checksum e l'iniezione EIO. La seconda versione
+della prova adattiva è quella riproducibile con i sorgenti correnti.
+I risultati grezzi delle due versioni sono conservati separatamente.
+
+```sh
+T=tools/smart-01
+sh "$T/builtin.sh" "$TARBALL" "$D/build"
+sh "$T/adaptive.sh" "$D/build" "$D/adapt"
+python3 -B "$T/fast.py" "$D/parsers"
+python3 -B "$T/arm.py" "$LAB" "$D/guest" "$D/build"
+python3 -B "$T/arm.py" "$LAB" "$D/cache" "$D/build" "$D/adapt/adaptive"
+python3 -B "$T/profiles.py" "$D/cache"
+python3 -B "$T/unified.py" "$BASE" "$D/guest"
+python3 -B "$T/unified.py"
+python3 -B "$T/settling.py" "$LAB/lab-results/diag-v3-final/b/smart-monitor"
+python3 -B "$T/stage.py" "$D/guest" "$D/review"
+```
+
+[Esiti delle regressioni e build](evidence/smart-01/unified-v1/checks.txt) ·
+[Impronte del custode ELF](evidence/smart-01/unified-v1/ram.json) ·
+[Script per la revisione](evidence/smart-01/unified-v1/pins.json) ·
+[Manifesto](evidence/smart-01/unified-v1/manifest.json) ·
+[Impronte degli allegati](evidence/smart-01/unified-v1/SHA256SUMS.txt)
+
+Per B, solo dopo revisione indipendente e finestra presidiata senza test
+attivi, confrontare originale, solo smartctl incorporato, ritorno. Nessuna
+variazione di policy o frequenza. Usare campioni naturali, distinguere
+attivo e standby, verificare CPU per sonda, tempi, processi, risvegli,
+temperature, comandi ventola e continuità. Arrestare su qualunque divergenza
+di protezioni, identità, timeout o risveglio. Il custode in RAM copre solo
+l'ELF, con lock SAMPLE e RAID alle transizioni. Escludere altri consumatori
+prima dei passaggi, compresi layout e BBL. Il guest esercita byte errati,
+lock, arresto, ritiro, scadenza e perdita del proprietario. Verificare sempre
+ripristino e assenza di processi residui. La p1 resta intatta. I tre script
+di C hanno una verifica di identità distinta, senza autorizzazione al montaggio.
+
 ## Cosa spiega il comportamento sul primo disco?
 
 Nelle sei ricevute di B il ruolo 0 è in rotazione durante il test, con
@@ -89,7 +328,9 @@ controllo a 600 s si arriva a 389 s e si perde la continuità. Il controllo
 deve mantenere il ripiego. Il modello non stima tempi CPU, RPM o probabilità
 delle fasi. Le 540 combinazioni includono i controlli negativi.
 
-## Come riprodurre le prove?
+## Come riprodurre le prove A+B?
+
+Per questo blocco storico usare il commit `c9145000`. La replica C è descritta sopra.
 
 Dalla radice del worktree, con BusyBox e toolchain del laboratorio,
 a priorità 19 e senza accesso al NAS.

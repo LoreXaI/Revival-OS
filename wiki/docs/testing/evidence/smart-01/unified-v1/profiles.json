@@ -1,0 +1,547 @@
+[
+  {
+    "build": "d55c2aba5720548b105c49186e543c199432bd1e544a846c95c917a1f7727994",
+    "costs": {
+      "builtin-full": {
+        "cpu_ms": 133.75,
+        "elapsed_ms": 133.75,
+        "raw": [
+          [
+            4,
+            53,
+            4,
+            530
+          ],
+          [
+            4,
+            54,
+            4,
+            540
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "builtin-power": {
+        "cpu_ms": 28.75,
+        "elapsed_ms": 27.5,
+        "raw": [
+          [
+            4,
+            11,
+            4,
+            110
+          ],
+          [
+            4,
+            12,
+            4,
+            110
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "direct-full": {
+        "cpu_ms": 31.25,
+        "elapsed_ms": 31.25,
+        "raw": [
+          [
+            4,
+            12,
+            4,
+            120
+          ],
+          [
+            4,
+            13,
+            4,
+            130
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "direct-power": {
+        "cpu_ms": 26.25,
+        "elapsed_ms": 26.25,
+        "raw": [
+          [
+            4,
+            11,
+            4,
+            100
+          ],
+          [
+            4,
+            10,
+            4,
+            110
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "learn-full": {
+        "cpu_ms": 132.5,
+        "elapsed_ms": 133.75,
+        "raw": [
+          [
+            4,
+            54,
+            4,
+            540
+          ],
+          [
+            4,
+            52,
+            4,
+            530
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "prefix-full": {
+        "cpu_ms": 31.25,
+        "elapsed_ms": 31.25,
+        "raw": [
+          [
+            4,
+            12,
+            4,
+            130
+          ],
+          [
+            4,
+            13,
+            4,
+            120
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "prefix-power": {
+        "cpu_ms": 25.0,
+        "elapsed_ms": 26.25,
+        "raw": [
+          [
+            4,
+            10,
+            4,
+            110
+          ],
+          [
+            4,
+            10,
+            4,
+            100
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "ref-full": {
+        "cpu_ms": 290.0,
+        "elapsed_ms": 288.75,
+        "raw": [
+          [
+            4,
+            115,
+            4,
+            1150
+          ],
+          [
+            4,
+            117,
+            4,
+            1160
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "ref-power": {
+        "cpu_ms": 183.75,
+        "elapsed_ms": 185.0,
+        "raw": [
+          [
+            4,
+            74,
+            4,
+            740
+          ],
+          [
+            4,
+            73,
+            4,
+            740
+          ]
+        ],
+        "tasks": 1.0
+      }
+    },
+    "layout": "PROFILE case mode rc CDB D0 REGEX compiled executed version cache_bytes. Raw timing N ticks tasks elapsed_ms.",
+    "limits": "Guest ticks 10 ms including reaped children. Simulated responses. Cache publication and real device timing excluded.",
+    "observations": [
+      "SMART01 role=0 A=33C CDB=5+7 running=247 stale=reject remount=reject",
+      "SMART01 role=1 A=33C CDB=5+7 running=247 stale=reject remount=reject",
+      "PASS D0 checksum, duration, status, flags, ambiguous or missing temperature",
+      "PASS 256 power values, 256 ATA status bytes, truncations and malformed replies",
+      "PASS process, custody, cancellation, identity, PM, SG_IO and mock timeout",
+      "TRACE version 0 0",
+      "TRACE original 5 1",
+      "TRACE share 5 1",
+      "TRACE light 5 1",
+      "TRACE full 7 1",
+      "TRACE protected 1 0",
+      "TRACE shell 1 0",
+      "TRACE native 1 0",
+      "DATA 33 247 361 2 0 16 0",
+      "TRACE d0 2 1",
+      "PASS D0 veto standby/NV_DOWN, checksum, residual, ATA error and truncation",
+      "PROFILE initial builtin 0 7 1 REGEX 502 502 1 0",
+      "PROFILE initial ref 0 7 1 REGEX 1306 502 1 0",
+      "PROFILE initial learn 0 7 1 REGEX 502 502 1 260",
+      "PROFILE initial prefix 0 7 1 REGEX 7 3 1 260",
+      "PROFILE initial direct 0 7 1 REGEX 1 1 1 260",
+      "PROFILE stop-0 builtin 90 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-0 prefix 90 1 0 REGEX 4 0 0 260",
+      "PROFILE stop-0 direct 90 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-1 builtin 90 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-1 prefix 90 1 0 REGEX 4 0 0 260",
+      "PROFILE stop-1 direct 90 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-2 builtin 91 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-2 prefix 91 1 0 REGEX 4 0 0 260",
+      "PROFILE stop-2 direct 91 1 0 REGEX 0 0 0 260",
+      "PROFILE checksum builtin 4 3 1 REGEX 502 502 1 260",
+      "PROFILE checksum prefix 4 3 1 REGEX 7 3 1 260",
+      "PROFILE checksum direct 4 3 1 REGEX 1 1 1 260",
+      "PROFILE io builtin 4 6 1 REGEX 502 502 1 260",
+      "PROFILE io prefix 4 6 1 REGEX 7 3 1 260",
+      "PROFILE io direct 4 6 1 REGEX 1 1 1 260",
+      "PROFILE stale-db builtin 0 7 1 REGEX 502 502 1 260",
+      "PROFILE stale-db direct 0 7 1 REGEX 502 502 1 260",
+      "PROFILE torn builtin 0 7 1 REGEX 502 502 1 50",
+      "PROFILE torn direct 0 7 1 REGEX 502 502 1 50",
+      "PROFILE replace builtin 0 7 1 REGEX 170 170 1 260",
+      "PROFILE replace prefix 0 7 1 REGEX 175 172 1 260",
+      "PROFILE replace direct 0 7 1 REGEX 170 170 1 260",
+      "PROFILE replace learn 0 7 1 REGEX 170 170 1 281",
+      "PROFILE maxtor builtin 0 7 1 REGEX 170 170 1 281",
+      "PROFILE maxtor prefix 0 7 1 REGEX 7 3 1 281",
+      "PROFILE maxtor direct 0 7 1 REGEX 1 1 1 281",
+      "PROFILE generic builtin 0 7 1 REGEX 139 139 1 281",
+      "PROFILE generic learn 0 7 1 REGEX 139 139 1 307",
+      "PROFILE generic prefix 0 7 1 REGEX 7 3 1 307",
+      "PROFILE generic direct 0 7 1 REGEX 1 1 1 307",
+      "PROFILE firmware builtin 0 7 1 REGEX 138 138 1 307",
+      "PROFILE firmware prefix 0 7 1 REGEX 144 141 1 307",
+      "PROFILE firmware direct 0 7 1 REGEX 138 138 1 307",
+      "PROFILE firmware learn 0 7 1 REGEX 138 138 1 265",
+      "PROFILE samsung builtin 0 7 1 REGEX 138 138 1 265",
+      "PROFILE samsung prefix 0 7 1 REGEX 7 3 1 265",
+      "PROFILE samsung direct 0 7 1 REGEX 1 1 1 265",
+      "PASS broad firmware would mask earlier rule",
+      "PROFILE unknown builtin 0 7 1 REGEX 544 544 1 265",
+      "PROFILE unknown prefix 0 7 1 REGEX 549 546 1 265",
+      "PROFILE unknown direct 0 7 1 REGEX 544 544 1 265",
+      "PROFILE unknown learn 0 7 1 REGEX 544 544 1 0",
+      "PROFILE miss builtin 0 7 1 REGEX 544 544 1 0",
+      "PROFILE miss prefix 0 7 1 REGEX 544 544 1 0",
+      "PROFILE miss direct 0 7 1 REGEX 544 544 1 0",
+      "PROFILE override builtin 0 7 1 REGEX 2 1 0 260",
+      "PROFILE override direct 0 7 1 REGEX 2 1 0 260",
+      "PASS stale prefix would mask new local rule",
+      "PROFILE energy builtin 0 1 0 REGEX 0 0 0 260",
+      "PROFILE energy prefix 0 1 0 REGEX 4 0 0 260",
+      "PROFILE energy direct 0 1 0 REGEX 0 0 0 260",
+      "PROFILE short builtin 0 5 1 REGEX 502 502 1 260",
+      "PROFILE short prefix 0 5 1 REGEX 7 3 1 260",
+      "PROFILE short direct 0 5 1 REGEX 1 1 1 260",
+      "PROFILES-PASS",
+      "SMART01-PASS",
+      "VERIFIED LDMIA-U bbl raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "receipt": {
+      "console": "97825e7cf3ee5677a4f6223b2e09f1102c97abb36a3aa71a1e1c2ce38cd93604",
+      "start.json": "82d52ce36dc0c70058d26fb53d98e717bff50b6b1ad2f2199a79089fcad88098"
+    },
+    "saved_cpu_ms_per_full": {
+      "direct": 102.5,
+      "prefix": 102.5
+    }
+  },
+  {
+    "build": "3e6042eae1eb6003c803b3502f0c2c02c20b52e548c829dd8026d8fd260b060f",
+    "costs": {
+      "builtin-full": {
+        "cpu_ms": 122.5,
+        "elapsed_ms": 126.25,
+        "raw": [
+          [
+            4,
+            49,
+            4,
+            510
+          ],
+          [
+            4,
+            49,
+            4,
+            500
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "builtin-power": {
+        "cpu_ms": 22.5,
+        "elapsed_ms": 25.0,
+        "raw": [
+          [
+            4,
+            9,
+            4,
+            100
+          ],
+          [
+            4,
+            9,
+            4,
+            100
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "direct-full": {
+        "cpu_ms": 30.0,
+        "elapsed_ms": 30.0,
+        "raw": [
+          [
+            4,
+            12,
+            4,
+            120
+          ],
+          [
+            4,
+            12,
+            4,
+            120
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "direct-power": {
+        "cpu_ms": 25.0,
+        "elapsed_ms": 25.0,
+        "raw": [
+          [
+            4,
+            10,
+            4,
+            100
+          ],
+          [
+            4,
+            10,
+            4,
+            100
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "learn-full": {
+        "cpu_ms": 125.0,
+        "elapsed_ms": 125.0,
+        "raw": [
+          [
+            4,
+            50,
+            4,
+            500
+          ],
+          [
+            4,
+            50,
+            4,
+            500
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "prefix-full": {
+        "cpu_ms": 31.25,
+        "elapsed_ms": 32.5,
+        "raw": [
+          [
+            4,
+            11,
+            4,
+            130
+          ],
+          [
+            4,
+            14,
+            4,
+            130
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "prefix-power": {
+        "cpu_ms": 27.5,
+        "elapsed_ms": 26.25,
+        "raw": [
+          [
+            4,
+            11,
+            4,
+            100
+          ],
+          [
+            4,
+            11,
+            4,
+            110
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "ref-full": {
+        "cpu_ms": 263.75,
+        "elapsed_ms": 266.25,
+        "raw": [
+          [
+            4,
+            104,
+            4,
+            1060
+          ],
+          [
+            4,
+            107,
+            4,
+            1070
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "ref-power": {
+        "cpu_ms": 171.25,
+        "elapsed_ms": 171.25,
+        "raw": [
+          [
+            4,
+            69,
+            4,
+            690
+          ],
+          [
+            4,
+            68,
+            4,
+            680
+          ]
+        ],
+        "tasks": 1.0
+      }
+    },
+    "layout": "PROFILE case mode rc CDB D0 REGEX compiled executed version cache_bytes. Raw timing N ticks tasks elapsed_ms.",
+    "limits": "Guest ticks 10 ms including reaped children. Simulated responses. Cache publication and real device timing excluded.",
+    "observations": [
+      "SMART01 role=0 A=33C CDB=5+7 running=247 stale=reject remount=reject",
+      "SMART01 role=1 A=33C CDB=5+7 running=247 stale=reject remount=reject",
+      "PASS D0 checksum, duration, status, flags, ambiguous or missing temperature",
+      "PASS 256 power values, 256 ATA status bytes, truncations and malformed replies",
+      "PASS process, custody, cancellation, identity, PM, SG_IO and mock timeout",
+      "TRACE version 0 0",
+      "TRACE original 5 1",
+      "TRACE share 5 1",
+      "TRACE light 5 1",
+      "TRACE full 7 1",
+      "TRACE protected 1 0",
+      "TRACE shell 1 0",
+      "TRACE native 1 0",
+      "DATA 33 247 361 2 0 16 0",
+      "TRACE d0 2 1",
+      "PASS D0 veto standby/NV_DOWN, checksum, residual, ATA error and truncation",
+      "PROFILE initial builtin 0 7 1 REGEX 502 502 1 0",
+      "PROFILE initial ref 0 7 1 REGEX 1306 502 1 0",
+      "PROFILE initial learn 0 7 1 REGEX 502 502 1 260",
+      "PROFILE initial prefix 0 7 1 REGEX 7 3 1 260",
+      "PROFILE initial direct 0 7 1 REGEX 1 1 1 260",
+      "PROFILE stop-0 builtin 90 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-0 prefix 90 1 0 REGEX 4 0 0 260",
+      "PROFILE stop-0 direct 90 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-1 builtin 90 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-1 prefix 90 1 0 REGEX 4 0 0 260",
+      "PROFILE stop-1 direct 90 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-2 builtin 91 1 0 REGEX 0 0 0 260",
+      "PROFILE stop-2 prefix 91 1 0 REGEX 4 0 0 260",
+      "PROFILE stop-2 direct 91 1 0 REGEX 0 0 0 260",
+      "PROFILE checksum builtin 4 3 1 REGEX 502 502 1 260",
+      "PROFILE checksum prefix 4 3 1 REGEX 7 3 1 260",
+      "PROFILE checksum direct 4 3 1 REGEX 1 1 1 260",
+      "PROFILE io builtin 4 6 1 REGEX 502 502 1 260",
+      "PROFILE io prefix 4 6 1 REGEX 7 3 1 260",
+      "PROFILE io direct 4 6 1 REGEX 1 1 1 260",
+      "PROFILE stale-db builtin 0 7 1 REGEX 502 502 1 260",
+      "PROFILE stale-db direct 0 7 1 REGEX 502 502 1 260",
+      "PROFILE torn builtin 0 7 1 REGEX 502 502 1 50",
+      "PROFILE torn direct 0 7 1 REGEX 502 502 1 50",
+      "PROFILE replace builtin 0 7 1 REGEX 170 170 1 260",
+      "PROFILE replace prefix 0 7 1 REGEX 175 172 1 260",
+      "PROFILE replace direct 0 7 1 REGEX 170 170 1 260",
+      "PROFILE replace learn 0 7 1 REGEX 170 170 1 281",
+      "PROFILE maxtor builtin 0 7 1 REGEX 170 170 1 281",
+      "PROFILE maxtor prefix 0 7 1 REGEX 7 3 1 281",
+      "PROFILE maxtor direct 0 7 1 REGEX 1 1 1 281",
+      "PROFILE generic builtin 0 7 1 REGEX 139 139 1 281",
+      "PROFILE generic learn 0 7 1 REGEX 139 139 1 307",
+      "PROFILE generic prefix 0 7 1 REGEX 7 3 1 307",
+      "PROFILE generic direct 0 7 1 REGEX 1 1 1 307",
+      "PROFILE firmware builtin 0 7 1 REGEX 138 138 1 307",
+      "PROFILE firmware prefix 0 7 1 REGEX 144 141 1 307",
+      "PROFILE firmware direct 0 7 1 REGEX 138 138 1 307",
+      "PROFILE firmware learn 0 7 1 REGEX 138 138 1 265",
+      "PROFILE samsung builtin 0 7 1 REGEX 138 138 1 265",
+      "PROFILE samsung prefix 0 7 1 REGEX 7 3 1 265",
+      "PROFILE samsung direct 0 7 1 REGEX 1 1 1 265",
+      "PASS broad firmware would mask earlier rule",
+      "PROFILE unknown builtin 0 7 1 REGEX 544 544 1 265",
+      "PROFILE unknown prefix 0 7 1 REGEX 549 546 1 265",
+      "PROFILE unknown direct 0 7 1 REGEX 544 544 1 265",
+      "PROFILE unknown learn 0 7 1 REGEX 544 544 1 0",
+      "PROFILE miss builtin 0 7 1 REGEX 544 544 1 0",
+      "PROFILE miss prefix 0 7 1 REGEX 544 544 1 0",
+      "PROFILE miss direct 0 7 1 REGEX 544 544 1 0",
+      "PROFILE override builtin 0 7 1 REGEX 2 1 0 260",
+      "PROFILE override direct 0 7 1 REGEX 2 1 0 260",
+      "PASS stale prefix would mask new local rule",
+      "PROFILE energy builtin 0 1 0 REGEX 0 0 0 260",
+      "PROFILE energy prefix 0 1 0 REGEX 4 0 0 260",
+      "PROFILE energy direct 0 1 0 REGEX 0 0 0 260",
+      "PROFILE short builtin 0 5 1 REGEX 502 502 1 260",
+      "PROFILE short prefix 0 5 1 REGEX 7 3 1 260",
+      "PROFILE short direct 0 5 1 REGEX 1 1 1 260",
+      "REBUILD 20 1 28.34 28.54 275 REGEX 806 1 0 6dc15a036963525c895d301ef35838d5a3b351171d234a85fdcd24d3c2ac339e",
+      "UPDATED REGEX 807 2 1 REGEX 7 3 1",
+      "PASS updated table, identical version, zero CDB rebuild, DEFAULT veto",
+      "PROFILES-PASS",
+      "SMART01-PASS",
+      "VERIFIED LDMIA-U bbl raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "offline_regeneration": {
+      "caveat": "Scale only. Updated rule has different position and unmeasured cost.",
+      "cpu_ms": 200,
+      "elapsed_ms": 200,
+      "equivalent_hits_if_same_lookup_cost": 3,
+      "size": 275,
+      "tasks": 1
+    },
+    "receipt": {
+      "console": "0d32bfe0bbf78fb7de4934adca8cc66a26230f111d26553a10168fa70a5d2d2c",
+      "start.json": "5f810f0b0bf8479d2175b4899b46f738bb30ae264d1953a2eaeda29f9d6f8d05"
+    },
+    "saved_cpu_ms_per_full": {
+      "direct": 92.5,
+      "prefix": 91.25
+    }
+  }
+]

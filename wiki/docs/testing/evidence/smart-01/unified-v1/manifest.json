@@ -1,0 +1,159 @@
+{
+  "attachments": {
+    "checks.txt": "8d852a8f76527552ebf80deaa08a11750a80a82a36f767a4f210128b051dd813",
+    "pins.json": "470caf8e7e9bee1f37e44efefe24562b6c9372daf3b19e4124ace313a98092d2",
+    "profiles.json": "5dad43f15f3a31d4b296d5c8ecbf4510b4cc20b196f41e0416252a18c3fa9b9c",
+    "ram.json": "ff59c6998728e088edb3e0b4967fa72e0f9a32d75dc55e2639c38328252afe7e",
+    "report.json": "f8c30a57fe2166bd70deb3beba084da7f4ea1a0002a230ee5d9f9f2fbc512266",
+    "settling.json": "64a324fa880d67278a00d07afeb044b8f9ea7a1ff8b24068ccf8155ae4ade728",
+    "windows.json": "dd6fd6d0258f4b15553aabd4402e1e5490a23c6898c902c953dae18f08833c71"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Physical H3 observation only. QEMU SAT synthetic. Cache and fallback excluded from deployment.",
+  "reproduce": "tools/smart-01 at bc8b4590, see testing/smart-01.md. Original stock H3 0e5b5064 and OPT-04 57502cc2",
+  "sources": [
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/arm.py",
+      "sha256": "39c55fec4feb670bafc35b70b94a68a2b6f1444c584356f3af9411ad96954794"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/db.py",
+      "sha256": "e5bce5c07fc441e42f3752c3054cfc8774072dc1740cef1c57139352ba821873"
+    },
+    {
+      "commit": "04d26e916c7685789dee45be2b7115f6c905e4db",
+      "path": "tools/smart-01/deadlines.py",
+      "sha256": "0b8dad9905a13ccababd1cceabbe231316a54644be2d579a017ae5f6cae5de93"
+    },
+    {
+      "commit": "04d26e916c7685789dee45be2b7115f6c905e4db",
+      "path": "tools/smart-01/evidence.py",
+      "sha256": "882b29d580968f3ebc71eaa8c0425906ec4c4c7e60e5ef1b657d4ced4d177b00"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/fast.py",
+      "sha256": "a976ae49bb7c987ec6d593a709e98888f0dc34800c249e4cddaddb7fe867c3ce"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/power.py",
+      "sha256": "ab09f222fde82795b6289dbf4364ef5df5b8aa34aa4bac6288e1f3623b62c374"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/profiles.py",
+      "sha256": "d0ba5776e2e7a2a967622b6ab4981fa5adb5993e7b8f625551b06fbf9a8c8449"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/settling.py",
+      "sha256": "46366ded9f57cffa258d17e6a0a36347a8f0de17a06f76690917f55259d83be2"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/stage.py",
+      "sha256": "4c86abfb737ef4b7bfe9cdbe09a5a816bc8603b17e72fb13559148d527a25cc2"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/unified.py",
+      "sha256": "cd13bf7ffc94b45f49f68024f774d8246785d03326d197e9708a7b2e3c74a6dc"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/adaptive.sh",
+      "sha256": "427b924e38bfa4baa19952ecd73fc0b01bbd51ee9ee7e1f88b2582af49dec334"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/builtin.sh",
+      "sha256": "54681dea2ea9c0fd30c248a16a2e495bbaaac839c85baaf076684a777ea4b950"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/contract.sh",
+      "sha256": "60242643bf5396e4c4da47b4b1b94d92b7dda7b7d0b9a0d6b6f1d398bd35c728"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/db.sh",
+      "sha256": "eff2904e5ae7d009c729f4b9bfc32bb6e2e1f1c407cf77f3dd2bafcde4f97d2d"
+    },
+    {
+      "commit": "04d26e916c7685789dee45be2b7115f6c905e4db",
+      "path": "tools/smart-01/guest.sh",
+      "sha256": "287f88b52d69d73910bf9c0d34e0d05eb6f975a7910a0b02a2085de9011a2018"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/measure.sh",
+      "sha256": "94476bafca949e24e46ec1a539c3edb989ee3d882c2c8a62ab668fa9012bd214"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/profiles.sh",
+      "sha256": "66e224ea7297c0c0be27e1f3d238259433bd205108a3a08c945531bfb882f719"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/bench.c",
+      "sha256": "2abb6bcae07858d8f7a2ddf5b32a3fd901dfba552bb5b6225b8b8008f6561c07"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/count.c",
+      "sha256": "7644f24fc0d8a190bc150779c1a0bce6a9ebdc2c5e0323c633ad702a0ecfcefc"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/d0.c",
+      "sha256": "cdc7f47a10725c61465eca78f40939b2102944e2bcf2bff2215367a27dc9be01"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/power.c",
+      "sha256": "cb1ff88c151279075ee8d3a296124afe77a876e2fe9f8c1b7ecc4b1be225d05c"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/data.h",
+      "sha256": "ba1d2e767799dcb524cbbf7c09006a6a951327d53acb0ae55a28bc51490bfc4c"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/adaptive.inc",
+      "sha256": "921b15e26d5d94d8afb432d1b16e4af322ee65efe1ac3c7f6283643334fb1c81"
+    },
+    {
+      "commit": "60b0e6ac2111dfac1c3a54f4f5802aebee7199e2",
+      "path": "buildroot/external.mk",
+      "sha256": "0e9597f481de5e7b1fbbd79bc1c077268ae408dc3bddc3d4e2563af073e944c5"
+    },
+    {
+      "commit": "2a27c5e352ce8e16d203f7afea4156384c260d1d",
+      "path": "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+      "sha256": "57aa7da59f450755ad8d27bb67afc2d1006dead4fb3282002c7d3b846572793d"
+    },
+    {
+      "commit": "2a27c5e352ce8e16d203f7afea4156384c260d1d",
+      "path": "buildroot/full-system/revival-storage-health",
+      "sha256": "6c8394f99a32db1fc73de22b12eb38855e2fa1e0829f46251481903d8750b36b"
+    },
+    {
+      "commit": "2a27c5e352ce8e16d203f7afea4156384c260d1d",
+      "path": "buildroot/full-system/storage-health-native/generate.py",
+      "sha256": "47a0a63b9c7b2a91cec6498678ff99f7aa0b256da386a27d8ea9b6778e0e2e27"
+    },
+    {
+      "commit": "2a27c5e352ce8e16d203f7afea4156384c260d1d",
+      "path": "buildroot/full-system/storage-health-native/test-thermal.py",
+      "sha256": "6224b922c0d08200e463b1d9ec34bcb47d167f118b381589adc677f6822f02b3"
+    }
+  ],
+  "topic": "smart-01",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "unified-v1"
+}

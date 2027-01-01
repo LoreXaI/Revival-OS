@@ -1,0 +1,817 @@
+{
+  "baseline": {
+    "costs": {
+      "d0": {
+        "cpu_ms": 13.333,
+        "elapsed_ms": 13.333,
+        "raw": [
+          [
+            6,
+            9,
+            6,
+            80
+          ],
+          [
+            6,
+            7,
+            6,
+            80
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "db": {
+        "cpu_ms": 168.333,
+        "elapsed_ms": 169.167,
+        "raw": [
+          [
+            6,
+            102,
+            6,
+            1020
+          ],
+          [
+            6,
+            100,
+            6,
+            1010
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "default": {
+        "cpu_ms": 23.333,
+        "elapsed_ms": 23.333,
+        "raw": [
+          [
+            6,
+            13,
+            6,
+            140
+          ],
+          [
+            6,
+            15,
+            6,
+            140
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "full": {
+        "cpu_ms": 267.5,
+        "elapsed_ms": 267.5,
+        "raw": [
+          [
+            6,
+            160,
+            6,
+            1610
+          ],
+          [
+            6,
+            161,
+            6,
+            1600
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "light": {
+        "cpu_ms": 265.0,
+        "elapsed_ms": 265.0,
+        "raw": [
+          [
+            6,
+            159,
+            6,
+            1600
+          ],
+          [
+            6,
+            159,
+            6,
+            1580
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "native": {
+        "cpu_ms": 14.167,
+        "elapsed_ms": 15.0,
+        "raw": [
+          [
+            6,
+            8,
+            12,
+            90
+          ],
+          [
+            6,
+            9,
+            12,
+            90
+          ]
+        ],
+        "tasks": 2.0
+      },
+      "original": {
+        "cpu_ms": 269.167,
+        "elapsed_ms": 267.5,
+        "raw": [
+          [
+            6,
+            160,
+            6,
+            1580
+          ],
+          [
+            6,
+            163,
+            6,
+            1630
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "passive": {
+        "cpu_ms": 11.667,
+        "elapsed_ms": 14.167,
+        "raw": [
+          [
+            6,
+            7,
+            12,
+            80
+          ],
+          [
+            6,
+            7,
+            12,
+            90
+          ]
+        ],
+        "tasks": 2.0
+      },
+      "protected": {
+        "cpu_ms": 175.0,
+        "elapsed_ms": 175.833,
+        "raw": [
+          [
+            6,
+            105,
+            18,
+            1050
+          ],
+          [
+            6,
+            105,
+            18,
+            1060
+          ]
+        ],
+        "tasks": 3.0
+      },
+      "reuse": {
+        "cpu_ms": 125.833,
+        "elapsed_ms": 126.667,
+        "raw": [
+          [
+            6,
+            75,
+            78,
+            760
+          ],
+          [
+            6,
+            76,
+            78,
+            760
+          ]
+        ],
+        "tasks": 13.0
+      },
+      "share": {
+        "cpu_ms": 265.833,
+        "elapsed_ms": 266.667,
+        "raw": [
+          [
+            6,
+            160,
+            6,
+            1600
+          ],
+          [
+            6,
+            159,
+            6,
+            1600
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "shell": {
+        "cpu_ms": 194.167,
+        "elapsed_ms": 198.333,
+        "raw": [
+          [
+            6,
+            116,
+            36,
+            1190
+          ],
+          [
+            6,
+            117,
+            36,
+            1190
+          ]
+        ],
+        "tasks": 6.0
+      },
+      "sleep": {
+        "cpu_ms": 195.0,
+        "elapsed_ms": 197.5,
+        "raw": [
+          [
+            6,
+            116,
+            36,
+            1180
+          ],
+          [
+            6,
+            118,
+            36,
+            1190
+          ]
+        ],
+        "tasks": 6.0
+      },
+      "version": {
+        "cpu_ms": 19.167,
+        "elapsed_ms": 20.0,
+        "raw": [
+          [
+            6,
+            12,
+            6,
+            120
+          ],
+          [
+            6,
+            11,
+            6,
+            120
+          ]
+        ],
+        "tasks": 1.0
+      }
+    },
+    "observations": [
+      "SMART01 role=0 A=33C CDB=5+7 running=247 stale=reject remount=reject",
+      "SMART01 role=1 A=33C CDB=5+7 running=247 stale=reject remount=reject",
+      "PASS D0 checksum, duration, status, flags, ambiguous or missing temperature",
+      "PASS 256 power values, 256 ATA status bytes, truncations and malformed replies",
+      "PASS process, custody, cancellation, identity, PM, SG_IO and mock timeout",
+      "TRACE version 0 0",
+      "TRACE original 5 1",
+      "TRACE share 5 1",
+      "TRACE light 5 1",
+      "TRACE full 7 1",
+      "TRACE protected 1 0",
+      "TRACE shell 1 0",
+      "TRACE native 1 0",
+      "DATA 33 247 361 2 0 16 0",
+      "TRACE d0 2 1",
+      "PASS D0 veto standby/NV_DOWN, checksum, residual, ATA error and truncation",
+      "SMART01-PASS",
+      "VERIFIED LDMIA-U bbl raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "receipt": {
+      "console": "ac4252c220c3133f20964c1a4fbe69c4f011dd7b8ec7584436e1a9a6af0295e0",
+      "start.json": "10c625557e7be481d212feab4333d9aa5aeef435048ffce951859493ed8818a0"
+    }
+  },
+  "final": {
+    "costs": {
+      "builtin-full": {
+        "cpu_ms": 123.75,
+        "elapsed_ms": 125.0,
+        "raw": [
+          [
+            4,
+            50,
+            4,
+            500
+          ],
+          [
+            4,
+            49,
+            4,
+            500
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "builtin-power": {
+        "cpu_ms": 26.25,
+        "elapsed_ms": 25.0,
+        "raw": [
+          [
+            4,
+            11,
+            4,
+            100
+          ],
+          [
+            4,
+            10,
+            4,
+            100
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "builtin-shell-0": {
+        "cpu_ms": 56.25,
+        "elapsed_ms": 56.25,
+        "raw": [
+          [
+            4,
+            22,
+            24,
+            220
+          ],
+          [
+            4,
+            23,
+            24,
+            230
+          ]
+        ],
+        "tasks": 6.0
+      },
+      "builtin-shell-255": {
+        "cpu_ms": 52.5,
+        "elapsed_ms": 56.25,
+        "raw": [
+          [
+            4,
+            20,
+            24,
+            220
+          ],
+          [
+            4,
+            22,
+            24,
+            230
+          ]
+        ],
+        "tasks": 6.0
+      },
+      "d0": {
+        "cpu_ms": 14.167,
+        "elapsed_ms": 12.5,
+        "raw": [
+          [
+            6,
+            9,
+            6,
+            70
+          ],
+          [
+            6,
+            8,
+            6,
+            80
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "ignore-full": {
+        "cpu_ms": 27.5,
+        "elapsed_ms": 30.0,
+        "raw": [
+          [
+            4,
+            11,
+            4,
+            120
+          ],
+          [
+            4,
+            11,
+            4,
+            120
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "ignore-power": {
+        "cpu_ms": 23.75,
+        "elapsed_ms": 25.0,
+        "raw": [
+          [
+            4,
+            9,
+            4,
+            100
+          ],
+          [
+            4,
+            10,
+            4,
+            100
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "native": {
+        "cpu_ms": 15.0,
+        "elapsed_ms": 15.0,
+        "raw": [
+          [
+            6,
+            9,
+            12,
+            90
+          ],
+          [
+            6,
+            9,
+            12,
+            90
+          ]
+        ],
+        "tasks": 2.0
+      },
+      "parse-pic-fast": {
+        "cpu_ms": 2.5,
+        "elapsed_ms": 2.5,
+        "raw": [
+          [
+            12,
+            3,
+            0,
+            30
+          ],
+          [
+            12,
+            3,
+            0,
+            30
+          ]
+        ],
+        "tasks": 0.0
+      },
+      "parse-pic-ref": {
+        "cpu_ms": 21.667,
+        "elapsed_ms": 20.833,
+        "raw": [
+          [
+            12,
+            26,
+            36,
+            250
+          ],
+          [
+            12,
+            26,
+            36,
+            250
+          ]
+        ],
+        "tasks": 3.0
+      },
+      "parse-power-fast": {
+        "cpu_ms": 7.083,
+        "elapsed_ms": 6.25,
+        "raw": [
+          [
+            12,
+            9,
+            12,
+            70
+          ],
+          [
+            12,
+            8,
+            12,
+            80
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "parse-power-ref": {
+        "cpu_ms": 18.333,
+        "elapsed_ms": 19.167,
+        "raw": [
+          [
+            12,
+            22,
+            36,
+            230
+          ],
+          [
+            12,
+            22,
+            36,
+            230
+          ]
+        ],
+        "tasks": 3.0
+      },
+      "passive": {
+        "cpu_ms": 15.0,
+        "elapsed_ms": 15.0,
+        "raw": [
+          [
+            6,
+            9,
+            12,
+            90
+          ],
+          [
+            6,
+            9,
+            12,
+            90
+          ]
+        ],
+        "tasks": 2.0
+      },
+      "ref-full": {
+        "cpu_ms": 268.75,
+        "elapsed_ms": 270.0,
+        "raw": [
+          [
+            4,
+            106,
+            4,
+            1070
+          ],
+          [
+            4,
+            109,
+            4,
+            1090
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "ref-power": {
+        "cpu_ms": 173.75,
+        "elapsed_ms": 170.0,
+        "raw": [
+          [
+            4,
+            69,
+            4,
+            670
+          ],
+          [
+            4,
+            70,
+            4,
+            690
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "ref-shell-0": {
+        "cpu_ms": 201.25,
+        "elapsed_ms": 202.5,
+        "raw": [
+          [
+            4,
+            82,
+            24,
+            810
+          ],
+          [
+            4,
+            79,
+            24,
+            810
+          ]
+        ],
+        "tasks": 6.0
+      },
+      "ref-shell-255": {
+        "cpu_ms": 198.75,
+        "elapsed_ms": 205.0,
+        "raw": [
+          [
+            4,
+            79,
+            24,
+            810
+          ],
+          [
+            4,
+            80,
+            24,
+            830
+          ]
+        ],
+        "tasks": 6.0
+      },
+      "reuse": {
+        "cpu_ms": 60.833,
+        "elapsed_ms": 61.667,
+        "raw": [
+          [
+            6,
+            36,
+            24,
+            370
+          ],
+          [
+            6,
+            37,
+            24,
+            370
+          ]
+        ],
+        "tasks": 4.0
+      },
+      "twin-full": {
+        "cpu_ms": 282.5,
+        "elapsed_ms": 281.25,
+        "raw": [
+          [
+            4,
+            111,
+            4,
+            1120
+          ],
+          [
+            4,
+            115,
+            4,
+            1130
+          ]
+        ],
+        "tasks": 1.0
+      },
+      "twin-power": {
+        "cpu_ms": 183.75,
+        "elapsed_ms": 185.0,
+        "raw": [
+          [
+            4,
+            74,
+            4,
+            740
+          ],
+          [
+            4,
+            73,
+            4,
+            740
+          ]
+        ],
+        "tasks": 1.0
+      }
+    },
+    "observations": [
+      "SMART01 role=0 A=33C CDB=5+7 running=247 stale=reject remount=reject",
+      "SMART01 role=1 A=33C CDB=5+7 running=247 stale=reject remount=reject",
+      "PASS D0 checksum, duration, status, flags, ambiguous or missing temperature",
+      "PASS 256 power values, 256 ATA status bytes, truncations and malformed replies",
+      "PASS process, custody, cancellation, identity, PM, SG_IO and mock timeout",
+      "TRACE version 0 0",
+      "TRACE original 5 1",
+      "TRACE share 5 1",
+      "TRACE light 5 1",
+      "TRACE full 7 1",
+      "TRACE protected 1 0",
+      "TRACE shell 1 0",
+      "TRACE native 1 0",
+      "DATA 33 247 361 2 0 16 0",
+      "TRACE d0 2 1",
+      "PASS D0 veto standby/NV_DOWN, checksum, residual, ATA error and truncation",
+      "DB power ref 0 1 0 REGEX 804 0 0",
+      "DB power twin 0 1 0 REGEX 804 0 0",
+      "DB power builtin 0 1 0 REGEX 0 0 0",
+      "DB power ignore 0 1 0 REGEX 0 0 0",
+      "DB scheduler ref 0 5 1 REGEX 1306 502 1",
+      "DB scheduler twin 0 5 1 REGEX 1306 502 1",
+      "DB scheduler builtin 0 5 1 REGEX 502 502 1",
+      "DB scheduler ignore 0 5 1 REGEX 0 0 0",
+      "DB full ref 0 7 1 REGEX 1306 502 1",
+      "DB full twin 0 7 1 REGEX 1306 502 1",
+      "DB full builtin 0 7 1 REGEX 502 502 1",
+      "DB full ignore 0 7 1 REGEX 0 0 0",
+      "DB identify ref 0 2 0 REGEX 1306 502 1",
+      "DB identify twin 0 2 0 REGEX 1306 502 1",
+      "DB identify builtin 0 2 0 REGEX 502 502 1",
+      "DB identify ignore 0 2 0 REGEX 0 0 0",
+      "DIFF ignore identify",
+      "DB guard0 ref 90 1 0 REGEX 804 0 0",
+      "DB guard0 twin 90 1 0 REGEX 804 0 0",
+      "DB guard0 builtin 90 1 0 REGEX 0 0 0",
+      "DB guard0 ignore 90 1 0 REGEX 0 0 0",
+      "DB guard1 ref 90 1 0 REGEX 804 0 0",
+      "DB guard1 twin 90 1 0 REGEX 804 0 0",
+      "DB guard1 builtin 90 1 0 REGEX 0 0 0",
+      "DB guard1 ignore 90 1 0 REGEX 0 0 0",
+      "DB guard64 ref 0 5 1 REGEX 1306 502 1",
+      "DB guard64 twin 0 5 1 REGEX 1306 502 1",
+      "DB guard64 builtin 0 5 1 REGEX 502 502 1",
+      "DB guard64 ignore 0 5 1 REGEX 0 0 0",
+      "DB guard65 ref 0 5 1 REGEX 1306 502 1",
+      "DB guard65 twin 0 5 1 REGEX 1306 502 1",
+      "DB guard65 builtin 0 5 1 REGEX 502 502 1",
+      "DB guard65 ignore 0 5 1 REGEX 0 0 0",
+      "DB guard128 ref 0 5 1 REGEX 1306 502 1",
+      "DB guard128 twin 0 5 1 REGEX 1306 502 1",
+      "DB guard128 builtin 0 5 1 REGEX 502 502 1",
+      "DB guard128 ignore 0 5 1 REGEX 0 0 0",
+      "DB guard129 ref 0 5 1 REGEX 1306 502 1",
+      "DB guard129 twin 0 5 1 REGEX 1306 502 1",
+      "DB guard129 builtin 0 5 1 REGEX 502 502 1",
+      "DB guard129 ignore 0 5 1 REGEX 0 0 0",
+      "DB guard130 ref 0 5 1 REGEX 1306 502 1",
+      "DB guard130 twin 0 5 1 REGEX 1306 502 1",
+      "DB guard130 builtin 0 5 1 REGEX 502 502 1",
+      "DB guard130 ignore 0 5 1 REGEX 0 0 0",
+      "DB guard131 ref 0 5 1 REGEX 1306 502 1",
+      "DB guard131 twin 0 5 1 REGEX 1306 502 1",
+      "DB guard131 builtin 0 5 1 REGEX 502 502 1",
+      "DB guard131 ignore 0 5 1 REGEX 0 0 0",
+      "DB guard2 ref 91 1 0 REGEX 804 0 0",
+      "DB guard2 twin 91 1 0 REGEX 804 0 0",
+      "DB guard2 builtin 91 1 0 REGEX 0 0 0",
+      "DB guard2 ignore 91 1 0 REGEX 0 0 0",
+      "DB checksum ref 0 5 1 REGEX 1306 502 1",
+      "DB checksum twin 0 5 1 REGEX 1306 502 1",
+      "DB checksum builtin 0 5 1 REGEX 502 502 1",
+      "DB checksum ignore 0 5 1 REGEX 0 0 0",
+      "DB status ref 0 5 1 REGEX 1306 502 1",
+      "DB status twin 0 5 1 REGEX 1306 502 1",
+      "DB status builtin 0 5 1 REGEX 502 502 1",
+      "DB status ignore 0 5 1 REGEX 0 0 0",
+      "DB strict-checksum ref 4 3 1 REGEX 1306 502 1",
+      "DB strict-checksum twin 4 3 1 REGEX 1306 502 1",
+      "DB strict-checksum builtin 4 3 1 REGEX 502 502 1",
+      "DB strict-checksum ignore 4 3 1 REGEX 0 0 0",
+      "DB strict-io ref 4 6 1 REGEX 1306 502 1",
+      "DB strict-io twin 4 6 1 REGEX 1306 502 1",
+      "DB strict-io builtin 4 6 1 REGEX 502 502 1",
+      "DB strict-io ignore 4 6 1 REGEX 0 0 0",
+      "DB maxtor ref 0 5 1 REGEX 974 170 1",
+      "DB maxtor twin 0 5 1 REGEX 974 170 1",
+      "DB maxtor builtin 0 5 1 REGEX 170 170 1",
+      "DB maxtor ignore 0 5 1 REGEX 0 0 0",
+      "DIFF ignore maxtor",
+      "DB samsung ref 0 5 1 REGEX 942 138 1",
+      "DB samsung twin 0 5 1 REGEX 942 138 1",
+      "DB samsung builtin 0 5 1 REGEX 138 138 1",
+      "DB samsung ignore 0 5 1 REGEX 0 0 0",
+      "DIFF ignore samsung",
+      "DB other_fw ref 0 5 1 REGEX 943 139 1",
+      "DB other_fw twin 0 5 1 REGEX 943 139 1",
+      "DB other_fw builtin 0 5 1 REGEX 139 139 1",
+      "DB other_fw ignore 0 5 1 REGEX 0 0 0",
+      "DB unknown ref 0 5 1 REGEX 1348 544 1",
+      "DB unknown twin 0 5 1 REGEX 1348 544 1",
+      "DB unknown builtin 0 5 1 REGEX 544 544 1",
+      "DB unknown ignore 0 5 1 REGEX 0 0 0",
+      "PASS presets + outputs + CDB",
+      "keeper wrong bytes PASS",
+      "keeper veto /run/revival-storage-health/sample.lock PASS",
+      "keeper veto /run/revival-raid-startup.lock PASS",
+      "keeper veto /run/revival-storage-health/stopping PASS",
+      "keeper owner start",
+      "keeper owner PASS",
+      "keeper quit start",
+      "keeper quit PASS",
+      "keeper eof start",
+      "keeper eof PASS",
+      "keeper expire start",
+      "keeper expire PASS",
+      "keeper crash start",
+      "keeper crash PASS",
+      "OPT04 RAM keeper PASS",
+      "SMARTDB-PASS",
+      "SMART01-PASS",
+      "VERIFIED LDMIA-U bbl raid1 2 1.0",
+      "FINISH rc=0"
+    ],
+    "receipt": {
+      "console": "225ab9945b728c4d33e759f7b579eeb472e2b3ab37c418e6d0826a2f2c220926",
+      "start.json": "0d420f2205128cae9b22b78240b227f3a4f7052b7d955b217a843bc751e43035"
+    }
+  },
+  "limits": "ARM926, synthetic responses, counter quantization. No Feroceon timings or hardware ATA latency.",
+  "raw_order": [
+    "N",
+    "CPU ticks incl reaped children (10ms)",
+    "guest task creations",
+    "elapsed ms"
+  ]
+}
