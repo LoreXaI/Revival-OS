@@ -1,0 +1,18 @@
+PASS smart-long role 0, peer standby, 11 cycles x 2 passive, stale 301 s full, active refresh
+PASS smart-long role 1, peer standby, 11 cycles x 2 passive, stale 301 s full, active refresh
+PASS smart-long, passive reuse, guarded refresh on timeout, release
+PASS native thermal, shell lifecycle, guarded SMART, cache, storage events and trends
+PASS G13, SMART passed, mismatch 0, overlap, missing list, return
+PASS MD redundancy, simultaneous SMART failures, capacity, readonly, fan fault, stale readings, replacement and confirmed shutdown gate
+PASS independent capacity episodes, hysteresis, stale samples, mount and device generations, and thermal priority
+PASS 59 in-memory checks, no block I/O
+PASS smartctl 7.4 p1, both DB profiles, 256 codes, 9 recognized, 247 unsupported
+PASS MD BBL CLI, ranges, pending subset, logical offsets, role and list changes
+PASS 12 attributes, full on faults, recovery and cache cadence, strict=yes
+PASS 57 standby lookups, stale data, recovery, PIC/SoC/RAID/cooling
+PASS managed MD identity, four HDDs, guarded SMART and trends, cache, alerts, bounded standby, packaging
+PASS exact temperature boundaries, immediate upshifts, delayed downshifts and missing inputs
+PASS the guardian requests full after SIGKILL of its child
+PASS thermal cache, standby, bounded quiet fallback, expired samples, member identity and full on faults
+PASS guardian waits for an orphaned actuator transaction before requesting full
+PASS no data mount keeps the adaptive worker at full and its readiness remains usable

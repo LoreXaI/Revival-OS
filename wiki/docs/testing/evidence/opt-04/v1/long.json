@@ -1,0 +1,186 @@
+{
+  "edges": [
+    {
+      "cooling": null,
+      "cpu_pct": 8,
+      "disks": [
+        {
+          "attribute_age_at_health_s": 4534,
+          "cached_c": 33,
+          "counts": {
+            "observed_wakes": 1,
+            "power_probes": 4110,
+            "smart_acquisitions": 388,
+            "smart_attempts": 388
+          },
+          "power": "spinning",
+          "power_age_at_edge_s": 26.75,
+          "refresh": "maintenance"
+        },
+        {
+          "attribute_age_at_health_s": 4534,
+          "cached_c": 27,
+          "counts": {
+            "observed_wakes": 1,
+            "power_probes": 3975,
+            "smart_acquisitions": 388,
+            "smart_attempts": 388
+          },
+          "power": "standby",
+          "power_age_at_edge_s": 26.75,
+          "refresh": "standby"
+        }
+      ],
+      "health_s": 128298,
+      "host_signal": "quiet",
+      "members": [
+        {
+          "busy_pct": 0,
+          "in_flight": 0,
+          "queue_milli": 0
+        },
+        {
+          "busy_pct": 0,
+          "in_flight": 0,
+          "queue_milli": 0
+        }
+      ],
+      "publication_utc_s": 1798792564,
+      "receipt": "2b12705910e17ea39adf0feadbe82db20fc3db76e8cb0436678dfdbf9d8d63bd",
+      "scheduled_role": 0,
+      "system_processes": 1968018,
+      "ticks": {
+        "cache_and_policy_ticks": 184614,
+        "power_probe_ticks": 145512,
+        "smart_acquisition_ticks": 43713
+      },
+      "uptime_s": 128324.75,
+      "workload_age_s": 211.75,
+      "workload_window_s": 301
+    },
+    {
+      "cooling": {
+        "thermal-chassis": {
+          "age_s": 2.15,
+          "fan": "normal",
+          "fan_last": "normal",
+          "uptime_s": "128630"
+        },
+        "thermal-state": {
+          "age_s": 2.15,
+          "fan-write": "submitted",
+          "level": "full",
+          "mC": "34495",
+          "sensor": "ok",
+          "uptime_s": "128630"
+        }
+      },
+      "cpu_pct": 8,
+      "disks": [
+        {
+          "attribute_age_at_health_s": 4857,
+          "cached_c": 33,
+          "counts": {
+            "observed_wakes": 1,
+            "power_probes": 4120,
+            "smart_acquisitions": 388,
+            "smart_attempts": 388
+          },
+          "power": "spinning",
+          "power_age_at_edge_s": 11.15,
+          "refresh": "maintenance"
+        },
+        {
+          "attribute_age_at_health_s": 4857,
+          "cached_c": 27,
+          "counts": {
+            "observed_wakes": 1,
+            "power_probes": 3985,
+            "smart_acquisitions": 388,
+            "smart_attempts": 388
+          },
+          "power": "standby",
+          "power_age_at_edge_s": 11.15,
+          "refresh": "standby"
+        }
+      ],
+      "health_s": 128621,
+      "host_signal": "quiet",
+      "members": [
+        {
+          "busy_pct": 0,
+          "in_flight": 0,
+          "queue_milli": 0
+        },
+        {
+          "busy_pct": 0,
+          "in_flight": 0,
+          "queue_milli": 0
+        }
+      ],
+      "publication_utc_s": 1798792864,
+      "receipt": "050b0390e9ea145ff73c3e9927f276ccbffd814ede0900bfd2ece0f8ae444ce1",
+      "scheduled_role": 0,
+      "system_processes": 1972015,
+      "ticks": {
+        "cache_and_policy_ticks": 185366,
+        "power_probe_ticks": 145890,
+        "smart_acquisition_ticks": 43713
+      },
+      "uptime_s": 128632.15,
+      "workload_age_s": 219.15,
+      "workload_window_s": 300
+    }
+  ],
+  "limits": "HZ100 Health only. Separate uptime and Health edges. No scheduler cost, PID tree or continuous power trace.",
+  "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+  "source": "B smart-monitor",
+  "windows": [
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 10,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 307.4,
+      "health_span_s": 323,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 189.0,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 3997,
+      "ticks": {
+        "cache_and_policy_ticks": 752,
+        "power_probe_ticks": 378,
+        "smart_acquisition_ticks": 0
+      }
+    }
+  ]
+}

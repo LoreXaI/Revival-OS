@@ -1,0 +1,250 @@
+{
+  "attachments": {
+    "arm926.json": "0b7fb01c64bdc832ff6920b58c6140c30d60294f377cf18cbf09970a452684c9",
+    "generation.json": "1f358d613249dfd0c29d820b620713bc105f6970efe2d142d8f01a5ac4a7e694",
+    "hash.json": "0f5f726f9bfa1067561172c67442920e72590388294dcc000aece3a6253a5215",
+    "long.json": "c7e30b374a2454cab387ccca4b28b8d2788f7dd4b1aec93d0165b9163037f76a",
+    "sensors2.json": "80f70dbc2d7844d7607a7642840dd43e4702fd8885a7e69adeb0292613b56dcc",
+    "smart.json": "b69ec715db1ae0081597bc39aa73869dbe0092b7b9400832cdb1616ddff5535f",
+    "startup.json": "1a2c018b3cf073db5dc82f0401dd8a829d70e819ef96c5e6e73ed20fba5e0186",
+    "tests.txt": "e63be8256ceb8d22ee66c0bee9f30d1bb3491c1f9dd0e8071ce48b29279f419a"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Guest synthetic, separate passive H3 data in long.json only, no RPM or scheduler cost",
+  "reproduce": "tools/opt-04/README.md, replay with B 01 and 02, guest g3, kit r3",
+  "sources": [
+    {
+      "commit": "c57ca277ef6c7e3086d1b7b58fa5806d03c79f98",
+      "path": "buildroot/full-system/revival-storage-health",
+      "sha256": "eea7465b20bddb81175a7bde45bd66fabab32021c75bd665d8e1161013e60aad"
+    },
+    {
+      "commit": "deb1a931698caa1f3c199a2ce07632cbd70b2f65",
+      "path": "buildroot/full-system/storage-health-native/generate.py",
+      "sha256": "8802bcb9a5fc46bb72d94c088d8c8ad0c52b4d7ede1793bc49314c82237069ce"
+    },
+    {
+      "commit": "b831d4908e77fbcc496722cc0d79d861fba66a50",
+      "path": "buildroot/full-system/storage-health-native/health.c",
+      "sha256": "2b9075356d36f570e71402b3baa26bedb02144e09931479ec050c4b9c0d1db88"
+    },
+    {
+      "commit": "b831d4908e77fbcc496722cc0d79d861fba66a50",
+      "path": "buildroot/full-system/storage-health-native/identity.h",
+      "sha256": "17aec8991b8322bcda4152f6848afab30c74a8a837bbb582bec27e9b3c843407"
+    },
+    {
+      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "path": "buildroot/full-system/storage-health-native/passive.h",
+      "sha256": "79f9b5308ca371b655f0af40764af571a20915db2537b7e6f5aa04069cd7d052"
+    },
+    {
+      "commit": "deb1a931698caa1f3c199a2ce07632cbd70b2f65",
+      "path": "buildroot/full-system/storage-health-native/policy.h",
+      "sha256": "7118630368b7c6d75f898af7689699a4a0bc87aeec49b0abb5369ff3f464ecb9"
+    },
+    {
+      "commit": "c57ca277ef6c7e3086d1b7b58fa5806d03c79f98",
+      "path": "buildroot/full-system/storage-health-native/test-bbl.py",
+      "sha256": "33cb3585cf96f729cfb407339ea6845db1af32bac3b554e97816c626f4e867f1"
+    },
+    {
+      "commit": "efcd881d52cd107a20fc24de9eefd8e443564655",
+      "path": "buildroot/full-system/storage-health-native/test-thermal.py",
+      "sha256": "214b479b9e1ed99f7972424fb1f68e124b94aada7d844f6471d6b8f4472f3046"
+    },
+    {
+      "commit": "6f4cb3b802bc4a8a5f15545996886f5e6d62a180",
+      "path": "buildroot/full-system/storage-layout/storage-identify.h",
+      "sha256": "831a41049826d9873318d6a43729ca479fcce04d25dec3f7bc3426328672f1b3"
+    },
+    {
+      "commit": "c57ca277ef6c7e3086d1b7b58fa5806d03c79f98",
+      "path": "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+      "sha256": "aa5804586e93d8dbebbea894f48c201006300eb7f68b3a1966896bb417e491d6"
+    },
+    {
+      "commit": "6f4cb3b802bc4a8a5f15545996886f5e6d62a180",
+      "path": "buildroot/full-system/storage-power.h",
+      "sha256": "918ef8da045e7a0adac20bde98aa455a13e190f8d2f00e43255eda0c52db5d8c"
+    },
+    {
+      "commit": "9679191972e3b6a6bc9a1525c666c05b72f5219b",
+      "path": "buildroot/thermal-autonomy/stable/fan-policy.sh",
+      "sha256": "3e75acc6b58724b29834ce15bb401e667b0dd5b1670aea484c53c48852304098"
+    },
+    {
+      "commit": "efcd881d52cd107a20fc24de9eefd8e443564655",
+      "path": "buildroot/thermal-autonomy/stable/fan-sensors.sh",
+      "sha256": "3c33fa5fd153ab8079207d6cf242116757ef9b1dc5458686dfba19ff0d028a67"
+    },
+    {
+      "commit": "857cd0a4bfd96457a832a6a5ec7992f06a2c9d73",
+      "path": "buildroot/thermal-autonomy/stable/thermal-checkpoint.sh",
+      "sha256": "7ca4d7ccfa417e5e47ddcc97ba4b842d3b15bb67b076480aa786d54cb2777d9c"
+    },
+    {
+      "commit": "3483411475b6295259cfc488a419125261573a8a",
+      "path": "tools/opt-04/HANDOFF.md",
+      "sha256": "5c44508cb6ecbe54d86a0e96ef4fcc6271d6ff7b40d4063a61370cfea708e8dc"
+    },
+    {
+      "commit": "deb1a931698caa1f3c199a2ce07632cbd70b2f65",
+      "path": "tools/opt-04/PLAN.md",
+      "sha256": "b1a5cd4ca0befc7e9b7723d3ce0cbbf595dc4a31199edf1e73656fc526ff8243"
+    },
+    {
+      "commit": "4dcec9730f5a276439d14a08f27c8c5cfbc37825",
+      "path": "tools/opt-04/README.md",
+      "sha256": "b3d6ee3d06eff28f7e911b9ab0e20da33f54481c2cc9e726d549f806343023f3"
+    },
+    {
+      "commit": "3483411475b6295259cfc488a419125261573a8a",
+      "path": "tools/opt-04/build.sh",
+      "sha256": "32a9564635d1ab90d90ced54818b8b4f062913a67a427d57f3f6dfbf1fd20315"
+    },
+    {
+      "commit": "3483411475b6295259cfc488a419125261573a8a",
+      "path": "tools/opt-04/check.c",
+      "sha256": "389ccc933be9ae5274b90ab3ee89fbc54c1aa9151930794c2774fa22acd480e5"
+    },
+    {
+      "commit": "3483411475b6295259cfc488a419125261573a8a",
+      "path": "tools/opt-04/guest.py",
+      "sha256": "7349054f33d6d8d6dd871d263ed1ff762dbfcb05131ecd6f3a3b04cb9abcf492"
+    },
+    {
+      "commit": "3483411475b6295259cfc488a419125261573a8a",
+      "path": "tools/opt-04/guest.sh",
+      "sha256": "7e73b757fcbaf89545df8abb4556fc62242e71cbef78fc95c421542c6c73cb2d"
+    },
+    {
+      "commit": "b831d4908e77fbcc496722cc0d79d861fba66a50",
+      "path": "tools/opt-04/identity/README.md",
+      "sha256": "e2905fb708e3a8d27e1bf0202d942cef8b61c0cfc4c04c4349036a01f3732679"
+    },
+    {
+      "commit": "b831d4908e77fbcc496722cc0d79d861fba66a50",
+      "path": "tools/opt-04/identity/compare.py",
+      "sha256": "18078d5d078e0365f801965aea0858955e8653a0023b0a8085045b9a80f3e171"
+    },
+    {
+      "commit": "b831d4908e77fbcc496722cc0d79d861fba66a50",
+      "path": "tools/opt-04/identity/probe.c",
+      "sha256": "f564bfb376a1675785b148683110cab96680b1bb5d1eb5e2270016abe5b54519"
+    },
+    {
+      "commit": "4dcec9730f5a276439d14a08f27c8c5cfbc37825",
+      "path": "tools/opt-04/long_test.py",
+      "sha256": "cbb76c5698aa0929f20c39d76c7fc7cb13539f04efb0cfe06fed2bbe0f09453c"
+    },
+    {
+      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "path": "tools/opt-04/passive/README.md",
+      "sha256": "4165b3eb1dba906282f73f410e9702c6b82f3cdd2805eff5ad42510d67b3013b"
+    },
+    {
+      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "path": "tools/opt-04/passive/bench.c",
+      "sha256": "14f71b71219e194d4ce1807946e1b0655b6a880f8dec23fac10ae4dd4230204c"
+    },
+    {
+      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "path": "tools/opt-04/passive/mock.c",
+      "sha256": "d491c2515062f44375819bb37c0b3943f3eae0a4288191ac5ef8351885cd558b"
+    },
+    {
+      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "path": "tools/opt-04/passive/test.sh",
+      "sha256": "76fa84b3852556eae1af6023a70ef03cad6f80bfa56665e5c8f60e042b078b38"
+    },
+    {
+      "commit": "3483411475b6295259cfc488a419125261573a8a",
+      "path": "tools/opt-04/ram/build.py",
+      "sha256": "0000d4f00166db4f4ed0c8731749e6bba146cf573d2c06f05180feef895c5d71"
+    },
+    {
+      "commit": "3483411475b6295259cfc488a419125261573a8a",
+      "path": "tools/opt-04/ram/keeper-check.sh",
+      "sha256": "d3ec6bedfed6c02155cc13b036a67aa796d5e25565ea072c651ecac6b60dc5c3"
+    },
+    {
+      "commit": "3483411475b6295259cfc488a419125261573a8a",
+      "path": "tools/opt-04/ram/keeper.c",
+      "sha256": "2a1567ec792669069a4d7f6f57df7d0b507ce46932d2c35838adde16235f73a7"
+    },
+    {
+      "commit": "3483411475b6295259cfc488a419125261573a8a",
+      "path": "tools/opt-04/reduce.py",
+      "sha256": "ca85feabcbfab30a16ba15381aa953a75bc3d107f968ddf9ea79c6eb64365f4c"
+    },
+    {
+      "commit": "5900b4afed1e58964226ec4b5a1354666fee5499",
+      "path": "tools/opt-04/refine/README.md",
+      "sha256": "1c0081bf7b47302897b1c81dd8132312f3093fde785342db24eed19db032753a"
+    },
+    {
+      "commit": "5900b4afed1e58964226ec4b5a1354666fee5499",
+      "path": "tools/opt-04/refine/observations.patch",
+      "sha256": "908875a588bc69cd069ec97f65b292901b8fe3c98ce316e97497903ad7a3cb62"
+    },
+    {
+      "commit": "53dce27db4cadca1fac871296efc812c1536cf9d",
+      "path": "tools/opt-04/sensors/README.md",
+      "sha256": "91aad9e62837bac3a65c9a24027915a91859194b49e7fd866cc644f317c936ef"
+    },
+    {
+      "commit": "efcd881d52cd107a20fc24de9eefd8e443564655",
+      "path": "tools/opt-04/sensors/check.py",
+      "sha256": "890e9f9729d7582ced1c327263fb74fce9d43a07f609ff9081cb25cb309d92c5"
+    },
+    {
+      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "path": "tools/opt-04/startup/README.md",
+      "sha256": "ff176fa8dfc7cf77cac2407acb9e82dd9f66769d4bdc83f5fc4488ffa784e239"
+    },
+    {
+      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "path": "tools/opt-04/startup/check.py",
+      "sha256": "cd6e14c6fc8cc55c58b8132fb4888580b016c8d9e02e4c80d0828dd2909536fc"
+    },
+    {
+      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "path": "tools/opt-04/startup/observed.json",
+      "sha256": "1a2c018b3cf073db5dc82f0401dd8a829d70e819ef96c5e6e73ed20fba5e0186"
+    },
+    {
+      "commit": "4dcec9730f5a276439d14a08f27c8c5cfbc37825",
+      "path": "tools/opt-04/startup/parity.py",
+      "sha256": "3c45c38d2a2ff24466c649ec995f6d4e88eda280388367d0f385ef8eaba9252f"
+    },
+    {
+      "commit": "c1f854a5ff214a9f98ca3ff2fec2883e61473f99",
+      "path": "tools/opt-04/startup/reply.c",
+      "sha256": "752690d3e76f0c26496e1094efa519f42354286283b1a55ff30ec8fa969cd928"
+    },
+    {
+      "commit": "c1f854a5ff214a9f98ca3ff2fec2883e61473f99",
+      "path": "tools/opt-04/startup/smart-data.h",
+      "sha256": "c7eb397d1100571480f9434d0e3566fb40cf17b29d119da2de6019d7a4d3a714"
+    },
+    {
+      "commit": "4dcec9730f5a276439d14a08f27c8c5cfbc37825",
+      "path": "tools/opt-04/startup/smart.py",
+      "sha256": "95f208476ecb8f4f8eff4f9cc451f8455a2495068c20c907a7fe77ec6da1754d"
+    },
+    {
+      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "path": "tools/opt-04/startup/test_check.py",
+      "sha256": "6dcbdb4c9b15341c358b4d169fa14d6e0b4acd539fbcc8b46cbe5d2666149fc9"
+    },
+    {
+      "commit": "4dcec9730f5a276439d14a08f27c8c5cfbc37825",
+      "path": "tools/opt-04/test_long.py",
+      "sha256": "d4d0ac914a475cb97ed635c8562e2b1a78d2d5875ce067c582743b481193812b"
+    }
+  ],
+  "topic": "opt-04",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "v1"
+}
