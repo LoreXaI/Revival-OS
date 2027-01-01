@@ -10,6 +10,8 @@
 
 **[TCP-CREDIT-01 · Credito RX e pacing TX](tcp-credit-01.md)** · Verifica ARM, NFS persistente e selezione delle politiche.
 
+**[TCP-CREDIT-02B · Quando il credito protegge dal sovraccarico?](tcp-credit-02b.md)** · Scarti, recupero e tempi del mittente.
+
 **[TCP-CREDIT-02 · Conviene anticipare la decisione?](tcp-credit-02.md)** · Timer, domanda applicativa e riuso della cache.
 
 **[Kirkwood 1.91 · Tempi H3](h3-timing.md)** · Ethernet, CPU a riposo e letture RAID1.

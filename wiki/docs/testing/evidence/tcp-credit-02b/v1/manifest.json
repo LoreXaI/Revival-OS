@@ -1,0 +1,98 @@
+{
+  "attachments": {
+    "ack.json": "e01c20fd37ba2f15e278f04794d37bc7b35b4821bf2e289766653aa63e98df65",
+    "checks.json": "91cede140fa65f91e13f9d44e9afb2be1909cfb7d0bdbd9d3a95cf4844cb9bae",
+    "dev.json": "18450a1b3638efefc424caecc1b6dc6075d583fd703a91021f88eb7939076b29",
+    "phases.csv": "9169c09d283e7dd2c37928d3f7aec419cca355356d1b83baabf91046c79e5f4d",
+    "replica.txt": "7dbdc790ee717414704381cd3c2e392d0b5567f517d3b2329021733c4cf8cf75",
+    "reserve.json": "b444ca4933e8fb416a5841c1bf4907c226cc2b1e1592f42b74fe03900091e2aa"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Sensibilità sintetica RX, nessun accesso al banco. Costi di politica nulli, ACK e recupero semplificati. Le fasi sono correlate.",
+  "reproduce": "Da tools/kirkwood-sim, python3 -B -m tcpcredit.model.learning \"$d/learning\", poi python3 -B -m tcpcredit.overload \"$k\" \"$d/$k\" --learning \"$d/learning\" per k in dev checks reserve ack, infine python3 -B -m tcpcredit.overload.extract \"$d\". Vedere testing/tcp-credit-02b per il confronto.",
+  "sources": [
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/PLAN.md",
+      "sha256": "f2b21e28707852d80751d791125000240e787ee30633088eabff8ad96a9dd8b7"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/README.md",
+      "sha256": "c2a3df3a5be3bc9d4c1cfb747e453bb0e632cd5af7ae74b007c92f773bb50d0f"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/__init__.py",
+      "sha256": "9749c4ae0690e28fc9b0392101aa4b82ea84fe2c0825cb4e807d22dca8a486db"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/__main__.py",
+      "sha256": "be0e1efa538eabc5d1dfde23eadf0109afa1d2a880b2a5047356bf35b5659047"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/learning.py",
+      "sha256": "673d7c30cb3b014cd86bd0169063c645eb8c6b0d5e1dedb860870ecffff0bf9c"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/loop.py",
+      "sha256": "33796b2de6e4ff35786a926f8d59c2f5f143121436a13d09365270911850b4bd"
+    },
+    {
+      "commit": "fc654635a26c185e8367f3255f203ff9f25d2200",
+      "path": "tools/kirkwood-sim/tcpcredit/model/test_loop.py",
+      "sha256": "84686e50b6c55b310770f0447fb50b1a327bcba5dac0ded26a62d52b41b7907f"
+    },
+    {
+      "commit": "060d9feecc39dd07afb66669d2c0542ae0fb59f1",
+      "path": "tools/kirkwood-sim/tcpcredit/overload/CHECKS.md",
+      "sha256": "522affd4efca1305def20674409633c929e28e4127cef63bf32a371ef6cf782c"
+    },
+    {
+      "commit": "3d749b6f374dfa4f2fb9ba57d9e846b8d1592770",
+      "path": "tools/kirkwood-sim/tcpcredit/overload/PLAN.md",
+      "sha256": "40e2828600bc41f3bd264d515033f8d0ba4aab2f1e463f6f310b36f003422aeb"
+    },
+    {
+      "commit": "88c3016492a1a91248f967a80bb88afaad41c5e5",
+      "path": "tools/kirkwood-sim/tcpcredit/overload/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "commit": "901c9f937f86309479622d88bc4b693da7fddc23",
+      "path": "tools/kirkwood-sim/tcpcredit/overload/__main__.py",
+      "sha256": "5fc56b153e40c0974c6d9870bd7c8dea31e764cf7de73912ce90ec613653e004"
+    },
+    {
+      "commit": "901c9f937f86309479622d88bc4b693da7fddc23",
+      "path": "tools/kirkwood-sim/tcpcredit/overload/driver.py",
+      "sha256": "385a3cc7a8bc524cb0f853d2ba2ab7a42d40de5d42913cb26fe2e9620860f5a6"
+    },
+    {
+      "commit": "901c9f937f86309479622d88bc4b693da7fddc23",
+      "path": "tools/kirkwood-sim/tcpcredit/overload/extract.py",
+      "sha256": "9c379dc26cd6c6011f382392a8589915ae755a7bf259cb8634531e5195c3cdf3"
+    },
+    {
+      "commit": "901c9f937f86309479622d88bc4b693da7fddc23",
+      "path": "tools/kirkwood-sim/tcpcredit/overload/recovery.py",
+      "sha256": "50508ddbdb6f8c70f724158e8b2723bd008ae6693703daffbf9fed766437bbe0"
+    },
+    {
+      "commit": "901c9f937f86309479622d88bc4b693da7fddc23",
+      "path": "tools/kirkwood-sim/tcpcredit/overload/series.py",
+      "sha256": "74189e70fcfaf49b8d780ee99ce0238b20a440d9b71a8ca831a2ff11cbc19469"
+    },
+    {
+      "commit": "901c9f937f86309479622d88bc4b693da7fddc23",
+      "path": "tools/kirkwood-sim/tcpcredit/overload/test_overload.py",
+      "sha256": "2ff3b0e91b5ff334b2ceb1b4671706664a14b9517eeb4bb2293e44357333aacd"
+    }
+  ],
+  "topic": "tcp-credit-02b",
+  "units": "B, KiB, MiB, ns, us, ms, eventi, percentuali, SHA256",
+  "version": "v1"
+}
