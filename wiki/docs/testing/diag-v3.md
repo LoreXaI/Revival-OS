@@ -1,5 +1,61 @@
 # DIAG v3 · Quale immagine sottoporre ad A e B?
 
+## Un'unica immagine per la qualifica ridotta
+
+**Scelta offline del 1 gennaio 2027 per la 1.91 H3 BBL-02.** Proposto ad
+A e B il kit RXRA512 `a838e544` con GROW512 e RX2R mutuamente esclusivi.
+RAID1 originale H3 LDMIA-U, MD128. Rivalutazione HDD e RR-LBA congelate
+per un eventuale studio indipendente. [Confronto e motivi](diag-v3-storage.md).
+Le prove precedenti restano riferimenti storici.
+
+| Profilo | Manifesto | Coppia NOR | p1 |
+|---|---|---|---|
+| H3 ordinaria | riferimento | ec53dde3 | bfbc1f3f |
+| TX-RA-512 riallineata | 8252a9b2 | 7ff535a6 | bfbc1f3f |
+| RX2R | 0b33a75c | 2f45427c | ffc2a5b8 |
+| RXRA512 | a838e544 | a57a0ecf | ffc2a5b8 |
+
+La variante TX riallinea l'identità di p1 nei due versi senza ricompilare
+il kernel di bc4eb77a. DTB SATA-01B e immagine RootFS1 217a0435 comuni.
+Con 622 opportunità su 255 × 64 KiB e 500 ns ipotetici per controllo
+guard risparmierebbe meno di due tick anche su 1 GiB. La lettura MMIO
+può inoltre garantire l'ordine con una scrittura precedente. Fuori dal
+lotto guard, TX64, GROW1024, tetto dinamico e sospensione.
+Il kit unico evita una transizione rispetto a due diagnostici consecutivi
+e due rispetto al rientro intermedio. Conservare il rientro H3 autonomo.
+
+Il percorso vendor sostituisce anche RootFS1 durante il TFTP. Ripristinare
+e controllare entrambe le regioni. Il confronto delle immagini finali non
+autorizza un writer limitato a mtd1. Verificare anche la p1 corrispondente
+prima dell'avvio operativo. Il replay su copie tratta 14056 punti
+di interruzione, incluse ripetizioni, e 152 casi negativi. Non simula il
+bootloader o una perdita di alimentazione. Restano a B writer, custodia,
+identità, letture di ritorno e soccorso. Nessuna autorizzazione fisica.
+
+GROW512 richiede il file giusto e la conservazione della sequenza.
+Registrare prima posizione relativa e numero di concessioni rispetto
+alla dose. Il primo grant non dimostra crescita sostenuta. A 16 MiB
+si attende zero. Per RX misurare separatamente 0, 20, 23 e il costo
+CPU delle prime scritture e riscritture. CB128 FULL precede PREFIX.
+Confrontare con A/A sullo stesso avvio. Non sottrarre la CPU a riposo.
+Ogni variante rimane soggetta a integrità, servizio e rientro.
+
+[Previsioni congelate](evidence/diag-v3/final-v1/forecast.json) ·
+[Transizioni simulate](evidence/diag-v3/final-v1/combined.json) ·
+[Manifesto](evidence/diag-v3/final-v1/manifest.json) ·
+[Impronte](evidence/diag-v3/final-v1/SHA256SUMS.txt) ·
+[Protocollo](https://github.com/LoreXaI/Revival-OS/tree/950a3d81502392597a98722e1935b4ba594525bc/tools/kirkwood-sim/diagv3/final) ·
+[Riproduzione kit](https://github.com/LoreXaI/Revival-OS/tree/4aca7fb1548f019a783bf138128936eb5928cdda/tools/diag-v3-rx/unified)
+
+Riproduzione da tools/kirkwood-sim con il deposito privato locale L
+
+```bash
+python3 -B -m diagv3.final verify
+python3 -B -m diagv3.rebase.transitions "$L" --combined "$L/diag-v3-final/c/one/pack/kit" --manifest a838e544c99b512405d3da7784ea419f3adf7aa6570f0768641f9f51f1367f0d
+```
+
+## Immagini precedenti
+
 Per la selezione delle prove dei due kit vedere [SIM-09](sim09.md).
 Per la p1 aggiornata e le misure NFS sul ferro vedere [Tempi H3](h3-timing.md).
 Le coppie di ritorno qui descritte appartengono alla configurazione storica.

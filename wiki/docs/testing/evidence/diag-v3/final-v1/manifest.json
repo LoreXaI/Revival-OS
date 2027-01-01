@@ -1,0 +1,94 @@
+{
+  "attachments": {
+    "combined.json": "950a9ab45d36ae4b46ef33f42e0bf4f453f58f463d11aca0952e26949b05b37d",
+    "forecast.json": "5ef5b7f7e0b7f07d43e4a6764926cffeee7091b2d103ae3e9d45e63cab8a3477"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Rientro su immagini, nessun accesso al banco. Dati di sviluppo congelati e misure successive separate.",
+  "reproduce": "tools/kirkwood-sim, python3 -B -m diagv3.final verify e diagv3.rebase.transitions con --combined e --manifest come nel dossier",
+  "sources": [
+    {
+      "commit": "b38420d505bd6bd6a48097fc8c8742b54470d61f",
+      "path": "tools/kirkwood-sim/diagv3/final/README.md",
+      "sha256": "b5cb8e6d995abe4de6a6dfe0b8417dd3c589d69f6113248681254a104de6f5ac"
+    },
+    {
+      "commit": "fef37b5a333975244a33265df78416a7d344ef4d",
+      "path": "tools/kirkwood-sim/diagv3/final/__init__.py",
+      "sha256": "d6027526cf4e54d0ea661150716eb2d9f14f0bd168e016f819cf3bd3842fea27"
+    },
+    {
+      "commit": "6eb611c9be2f79befd4768d74636ad8c8dccf968",
+      "path": "tools/kirkwood-sim/diagv3/final/__main__.py",
+      "sha256": "9ba44307e23fcdf42c3eeed21c8ef3d464dd038d1b83707d855e9ae7c60561c4"
+    },
+    {
+      "commit": "fef37b5a333975244a33265df78416a7d344ef4d",
+      "path": "tools/kirkwood-sim/diagv3/final/forecast.json",
+      "sha256": "5ef5b7f7e0b7f07d43e4a6764926cffeee7091b2d103ae3e9d45e63cab8a3477"
+    },
+    {
+      "commit": "39d42d4949c2f849187ba50f86f6e7ff7ce328d3",
+      "path": "tools/kirkwood-sim/diagv3/final/g13/README.md",
+      "sha256": "15c6087a37f71d607fed01077338b3ed5dcf4b74aa96c243e460a394b4d98b41"
+    },
+    {
+      "commit": "39d42d4949c2f849187ba50f86f6e7ff7ce328d3",
+      "path": "tools/kirkwood-sim/diagv3/final/g13/source.sh",
+      "sha256": "af2ba286213974e757e12326655030fcde93fb0247fd2fce445a94bb25f00f49"
+    },
+    {
+      "commit": "39d42d4949c2f849187ba50f86f6e7ff7ce328d3",
+      "path": "tools/kirkwood-sim/diagv3/final/g13/stage.sh",
+      "sha256": "ffe2cfae18bde41bddc7887b1370abd9f0dc3e9a1c02f15b870ac46abf0e6576"
+    },
+    {
+      "commit": "b38420d505bd6bd6a48097fc8c8742b54470d61f",
+      "path": "tools/kirkwood-sim/diagv3/final/reducer.py",
+      "sha256": "e36881875aa4b19b0e3218de7ea44b4d7c057d30fd7f933f1346725b164bdd7a"
+    },
+    {
+      "commit": "fef37b5a333975244a33265df78416a7d344ef4d",
+      "path": "tools/kirkwood-sim/diagv3/final/sizing.py",
+      "sha256": "6e114162659cec439f2fe0b524923d40082cc38a3b405cc0fbcd3182b73dad5b"
+    },
+    {
+      "commit": "b38420d505bd6bd6a48097fc8c8742b54470d61f",
+      "path": "tools/kirkwood-sim/diagv3/final/test_final.py",
+      "sha256": "4cd8529fe21f9c720b553c998d88d38cc54ef55846480fe1fb81bc4afa6a34a0"
+    },
+    {
+      "commit": "b38420d505bd6bd6a48097fc8c8742b54470d61f",
+      "path": "tools/kirkwood-sim/diagv3/final/unified.py",
+      "sha256": "84e745a17cb997b7e823ed7244cdcd9c2ae6356dc75b0d8f9b5e7c2a7b018ded"
+    },
+    {
+      "commit": "0e4cdbea6242d6f0d4a2a61e277d98343db05b40",
+      "path": "tools/kirkwood-sim/diagv3/rebase/TRANSITIONS.md",
+      "sha256": "7583db94a8efcd643ca6db3dad3fb22b37143b6d08df8949eed325c0cd09f4ab"
+    },
+    {
+      "commit": "0e4cdbea6242d6f0d4a2a61e277d98343db05b40",
+      "path": "tools/kirkwood-sim/diagv3/rebase/__init__.py",
+      "sha256": "6590c562a7f8417e2c61fd19716f5b8ddc3de49047a1d60d8c653dad543349ec"
+    },
+    {
+      "commit": "0e4cdbea6242d6f0d4a2a61e277d98343db05b40",
+      "path": "tools/kirkwood-sim/diagv3/rebase/align.py",
+      "sha256": "2928cf7e8405e16d31ac2912dc0ef78c29c55ae5759b8dbc307ded4227b89695"
+    },
+    {
+      "commit": "0e4cdbea6242d6f0d4a2a61e277d98343db05b40",
+      "path": "tools/kirkwood-sim/diagv3/rebase/test_transitions.py",
+      "sha256": "d81c6af367e0f28d11f174a518261c3b61dc6d34da60cb4337503ff8930686f8"
+    },
+    {
+      "commit": "0e4cdbea6242d6f0d4a2a61e277d98343db05b40",
+      "path": "tools/kirkwood-sim/diagv3/rebase/transitions.py",
+      "sha256": "c3ade1a09bf4d7a1b2cf98d91062a92d18df8f7415a3208f376f0f7e6837caaa"
+    }
+  ],
+  "topic": "diag-v3",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "final-v1"
+}

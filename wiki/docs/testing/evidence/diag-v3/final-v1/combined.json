@@ -1,0 +1,867 @@
+{
+  "interrupted_recovery_cases": 14056,
+  "negative_cases": 152,
+  "physical_authorization": false,
+  "profiles": {
+    "H3": {
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "pair": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+      "prefix_00": "7ee29a0565ea357a1e8728f8b760aed03fc0b0c3400a7c91920b1a646b4ac13a",
+      "prefix_ff": "14ecc302d29d981ea879c03fb5c6a5e3fdcb8db4d3e8495861af7a7b0fe6d539",
+      "uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+    },
+    "ONE": {
+      "manifest": "a838e544c99b512405d3da7784ea419f3adf7aa6570f0768641f9f51f1367f0d",
+      "p1": "ffc2a5b8af106fba87c2a8c783717bf0d2b7201e8de6ec0b500f6b6fbfc92744",
+      "pair": "a57a0ecf5cc2fc459be031bdad1da85683bb30ad12a16f98bf39a4b490d020df",
+      "prefix_00": "e57619a80bf3f56685e2690293fbb65d005fef5dd3e17be00158ef9d569b550b",
+      "prefix_ff": "d527ff84a2615bd241231d379ba0d8cc4972bf11c1bf090971d8a87498039c94",
+      "uImage": "54b9f61be9f47f0ade2056f646545186d711e08fb7be0a42aa757c64c776f851"
+    },
+    "RX": {
+      "manifest": "0b33a75c963e9f0d0a5f426ee0b5aa8a09bfcf69bc55ac720d7ae2a55d13dbb4",
+      "p1": "ffc2a5b8af106fba87c2a8c783717bf0d2b7201e8de6ec0b500f6b6fbfc92744",
+      "pair": "2f45427c715b53544a657cfcb807973103d0021385a28df3930d58b5128dbbf5",
+      "prefix_00": "8d918cbc2633c80a156b1de197e94d14cd7ea9455872b2e628646ca9d9b2b5e1",
+      "prefix_ff": "9168f52b450857f8a563e5f57ad472bc4740c12ae176d3b4326a627a16ec8cdc",
+      "uImage": "4db5d850fc3229fed5bdd4e977fb07cc62e9e75915b82f5d9a009336519c9f09"
+    },
+    "TX": {
+      "manifest": "8252a9b26e36c5a67d547f8bbbf2d1e4576d928d899084137ae20232556b6431",
+      "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+      "pair": "7ff535a6a444bda8228ba0d491e0a6d46f3079ef03e83a2611ef62be124dfecf",
+      "prefix_00": "a917a9394afd091a24d3d7de8a6c01a62dbac461a34ee8a8a205487f2527bff4",
+      "prefix_ff": "8c374c2553d185ddc1091da43477283d2a96d6d5d7a7440b35a670975bb9ebef",
+      "uImage": "dd03d0d8851bee86676dd4c90a16735273dc87a153b0c1f302cb1eb6e4fa571c"
+    }
+  },
+  "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "runs": [
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7
+      },
+      "destination": "TX",
+      "exact_before_commit": 2,
+      "interrupted_recovery_cases": 21,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "TX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 258,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7
+      },
+      "destination": "TX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 21,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "TX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 258,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7
+      },
+      "destination": "H3",
+      "exact_before_commit": 2,
+      "interrupted_recovery_cases": 21,
+      "pad": "ff",
+      "source": "TX",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 258,
+      "pad": "ff",
+      "source": "TX",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 21,
+      "pad": "00",
+      "source": "TX",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 258,
+      "pad": "00",
+      "source": "TX",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "TX",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "RX",
+      "exact_before_commit": 2,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "TX",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "TX",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "TX",
+      "usb_first": true,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "TX",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "TX",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "TX",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "TX",
+      "usb_first": true,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "RX",
+      "exact_before_commit": 2,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": true,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "RX",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": true,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "RX",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "H3",
+      "exact_before_commit": 2,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "RX",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "RX",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "RX",
+      "usb_first": true,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "RX",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "RX",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "RX",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "RX",
+      "usb_first": true,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "ONE",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "ONE",
+      "exact_before_commit": 2,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "ONE",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "ONE",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "H3",
+      "usb_first": true,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "ONE",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "ONE",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "ONE",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "ONE",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "H3",
+      "usb_first": true,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "ONE",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "H3",
+      "exact_before_commit": 2,
+      "interrupted_recovery_cases": 205,
+      "pad": "ff",
+      "source": "ONE",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "ONE",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "ff",
+      "source": "ONE",
+      "usb_first": true,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "ONE",
+      "usb_first": false,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 7,
+        "kernel_erased": 7,
+        "kernel_partial": 7,
+        "p1_block": 92,
+        "p1_partial": 92
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 205,
+      "pad": "00",
+      "source": "ONE",
+      "usb_first": true,
+      "vendor_placeholder": false
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "ONE",
+      "usb_first": false,
+      "vendor_placeholder": true
+    },
+    {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "p1_block": 92,
+        "p1_partial": 92,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "destination": "H3",
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 442,
+      "pad": "00",
+      "source": "ONE",
+      "usb_first": true,
+      "vendor_placeholder": true
+    }
+  ],
+  "unchanged_through_vendor": false,
+  "writer_tested": false
+}

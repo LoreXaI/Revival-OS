@@ -1,0 +1,92 @@
+{
+  "attachments": {
+    "arm.txt": "9ee2c810799e64f30cc6b7ee07d54113799e0422ab8cc8db9b55ba2caf161d83",
+    "bounded.json": "f81b59e89f004c25e1bf919f56d2a1889ac9b9e15464cb0d406c469301a245a9",
+    "layouts.json": "0b758dff4a680228b943f68bca8ef16802e2cb6c1850092682afc0ee5f63ec9c",
+    "markers.json": "556168d82ee0a8c6cd69db55ce44a6935f3abe2d40efbfb49489138c7d06e2d6",
+    "next.json": "23040e7362db969b975bd8dad0ff95de715dcefd0d6143bc0dfc42b2bb2dacd9"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Modello host, controllo di scelta e prove ARM926 su supporti sintetici. Nessun tempo HDD misurato.",
+  "reproduce": "tools/kirkwood-sim/diagv3/hdd/{next,layouts}/README.md. Guest tools/diag-v3-rx/unified 4aca7fb1548f019a783bf138128936eb5928cdda, console guest sotto diag-v3-final/c/one.",
+  "sources": [
+    {
+      "commit": "7f2037a3cbd8ba70682b41e28a44754f651edac1",
+      "path": "tools/kirkwood-sim/diagv3/hdd/layouts/README.md",
+      "sha256": "7d98e462897e12f46b9a1dbbcd33fac7f3bfde18908eccdb593baa3742c1883d"
+    },
+    {
+      "commit": "7f2037a3cbd8ba70682b41e28a44754f651edac1",
+      "path": "tools/kirkwood-sim/diagv3/hdd/layouts/__init__.py",
+      "sha256": "397e08ff231bd50127af0e505a4ab93601dd0b6d5d00f629d9a1fe3e79ed34d8"
+    },
+    {
+      "commit": "7f2037a3cbd8ba70682b41e28a44754f651edac1",
+      "path": "tools/kirkwood-sim/diagv3/hdd/layouts/extract.json",
+      "sha256": "0b758dff4a680228b943f68bca8ef16802e2cb6c1850092682afc0ee5f63ec9c"
+    },
+    {
+      "commit": "7f2037a3cbd8ba70682b41e28a44754f651edac1",
+      "path": "tools/kirkwood-sim/diagv3/hdd/layouts/issue.inc",
+      "sha256": "6e58ebbabc14d1e3155dc54c260b0b8e1a56e5a50df8736729b5676a6f8da631"
+    },
+    {
+      "commit": "7f2037a3cbd8ba70682b41e28a44754f651edac1",
+      "path": "tools/kirkwood-sim/diagv3/hdd/layouts/n2.inc",
+      "sha256": "8134b8841d8efadb2dc6107f2c8a7ca18538a0bd955630491a194e403d6b5103"
+    },
+    {
+      "commit": "7f2037a3cbd8ba70682b41e28a44754f651edac1",
+      "path": "tools/kirkwood-sim/diagv3/hdd/layouts/replay.py",
+      "sha256": "a929e3a575f33b5b70b8c6346ca19df2999ad9fed1e9a4d18f00813e7a9d447e"
+    },
+    {
+      "commit": "7f2037a3cbd8ba70682b41e28a44754f651edac1",
+      "path": "tools/kirkwood-sim/diagv3/hdd/layouts/test_layouts.py",
+      "sha256": "6d8421f011ccb05396d9c869ff6b39959e984654b7aa9a5e50bb70b4cd7e6933"
+    },
+    {
+      "commit": "950a3d81502392597a98722e1935b4ba594525bc",
+      "path": "tools/kirkwood-sim/diagv3/hdd/next/README.md",
+      "sha256": "86c68ec3a523b6ff5075348b1c8b7ee32600c59a991d62af89629702bf6e6605"
+    },
+    {
+      "commit": "950a3d81502392597a98722e1935b4ba594525bc",
+      "path": "tools/kirkwood-sim/diagv3/hdd/next/bounded.py",
+      "sha256": "7eae6957d03c9b756d80c2887177df840b9f6c5959306f9a3239725854ce57f5"
+    },
+    {
+      "commit": "1ddb6004b37dfdc35d816e016cf5732d61f30a70",
+      "path": "tools/kirkwood-sim/diagv3/hdd/next/hdd-next.patch",
+      "sha256": "0aa7e9178e0530a98bb4ca96c63d1d5399cdaaeb26083e6cb3c2792da0929764"
+    },
+    {
+      "commit": "1ddb6004b37dfdc35d816e016cf5732d61f30a70",
+      "path": "tools/kirkwood-sim/diagv3/hdd/next/module.sh",
+      "sha256": "b556173055c7420ef228d5916a8875915c55616f8e011f1cdee55f076e1ceef0"
+    },
+    {
+      "commit": "950a3d81502392597a98722e1935b4ba594525bc",
+      "path": "tools/kirkwood-sim/diagv3/hdd/next/replay.py",
+      "sha256": "91bd8c319c4bc936c328c1b66eb186aec5392ac4f9013d24e5ac71d434a66600"
+    },
+    {
+      "commit": "1ddb6004b37dfdc35d816e016cf5732d61f30a70",
+      "path": "tools/kirkwood-sim/diagv3/hdd/next/stub.h",
+      "sha256": "de51742bad97575313934a7e892361390a27de8ea6733fa9c226d8573b4ae20e"
+    },
+    {
+      "commit": "1ddb6004b37dfdc35d816e016cf5732d61f30a70",
+      "path": "tools/kirkwood-sim/diagv3/hdd/next/wrapper.c",
+      "sha256": "12077664c68f87a31da90152d05f50afa6186a37127018b2232b8631af9d48e9"
+    },
+    {
+      "commit": "258e5d8422b94901dc077da18a8e95a4d0bef497",
+      "path": "wiki/docs/testing/evidence/diag-v3/v2/events.json",
+      "sha256": "f188d100b868dc79ba6aa2d977ea89f7d72bc8758a247f509b4223df4a823b7c"
+    }
+  ],
+  "topic": "diag-v3-storage",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "next-v1"
+}

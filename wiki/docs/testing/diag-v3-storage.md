@@ -1,5 +1,7 @@
 # DIAG v3 · Quando due membri RAID1 lavorano insieme?
 
+**Decisione finale del lotto.** RAID1 H3 invariato. Rivalutazione HDD e RR-LBA congelate fuori dal kit. Vedere [discriminante](#si-puo-riusare-should_choose_next-sugli-hdd).
+
 **Il selettore nativo può alimentare due fronti su un unico lettore.**
 Nel guest servono sia l'ordine interlacciato sia un raggruppamento comune
 degli invii. A 1 MiB la latenza p99 peggiora in entrambi gli ordini. La prima
@@ -219,3 +221,186 @@ tolleranza per quelle regioni. Un errore di lettura degli attributi lascia
 lo stato indeterminato. Condividere l'esito con shell, dashboard, manutenzione,
 protezione e accettazione del ricambio, preservando tutti gli altri veti e il
 recupero esplicito. Nessuna modifica automatica di mount o metadati.
+
+## Si può riusare should_choose_next sugli HDD?
+
+**Sì per l'esperimento. La scelta per GROW512 resta il RAID1 nativo.**
+Sul sorgente H3 con LDMIA-U, Linux 6.12.119 limita questa rivalutazione
+a Nonrot con io_opt positivo. La variante usa una soglia configurabile
+in KiB per i due HDD di md0, disarmata a zero. Mantiene il ramo SSD e
+i percorsi di ammissibilità. Quando la sequenza supera la soglia, il
+kernel aggiunge uno al conteggio pendente locale per cercare un altro
+membro libero. Può cambiare anche se entrambi sono già inattivi.
+
+Nei due ordini delle [tracce del guest](evidence/diag-v3/v2/events.json)
+su MD512, la soglia di 256 KiB sposterebbe la terza decisione a settore
+21250 con pendenti 0/0. A 512 KiB, la quarta a 22018 con 1/0. A 4096 KiB,
+la diciottesima a 29186 con 1/0. Con MD128 e 4096 KiB entrambi inattivi
+alla prima divergenza. I dati successivi a una scelta diversa perdono
+validità per il nuovo percorso. Nessuna deduzione di sovrapposizione
+fisica dal conteggio dei pendenti.
+
+### Controprova a domanda identica
+
+Il modello riusa la barriera tra concessioni del confronto a fronti.
+264 MiB utili, BIO da 128 KiB, finestra iniziale di 128 KiB e crescita
+a 512 KiB dopo 4160 pagine, due supporti da 80 MiB/s. La tabella mostra
+il tempo di servizio in ms, variando il costo di ogni salto. L'ultima
+colonna conta solo il trasferimento utile simultaneo al costo di 10 ms.
+
+| Scelta | Salto 2 ms | Salto 10 ms | Insieme, ms |
+|---|---:|---:|---:|
+| Nativa | 3405,6 | 3405,6 | 0 |
+| Rivalutazione a 256 KiB | 2927,2 | 7399,2 | 1546,9 |
+| Rivalutazione a 4 MiB | 3336,9 | 3848,9 | 0 |
+| RR-LBA a 4 MiB | 3336,9 | 3848,9 | 0 |
+| Interlacciato 0,2,1,3 | 2797,2 | 6749,2 | 3,1 |
+
+Nel caso a 256 KiB i 1054 riposizionamenti annullano il guadagno
+a 10 ms. Con un unico BIO per concessione, il cambio di membro a coda
+vuota non crea lavoro concorrente. A 8 MiB e regioni da 4 MiB, la
+rivalutazione e RR-LBA portano il tempo da 3405,6 a 2022,8 ms. Con il
+secondo disco a 40 MiB/s sale a 3672,8 ms. Riaprire soltanto se la domanda
+reale alimenta due code insieme e i salti restano abbastanza economici.
+Sono ipotesi di servizio, senza taratura o misura della velocità del NAS.
+
+Le due compilazioni ARM esterne riproducono il modulo con incremento
+di 258 byte nella colonna text di size e 4 di BSS, contro 664 e 4 per
+RR-LBA. H3 esporta param_ops_uint. Con CONFIG_MD_RAID1=m e
+CONFIG_MODULE_UNLOAD disabilitato il cambio va preparato prima del
+caricamento. Rientro con modulo originale e riavvio controllato.
+Restano da verificare cataloghi, avvio, flag FailFast, guasti e ritorno
+prima di considerare un turno fisico. Nessuna variante inclusa in DIAG.
+
+[Confronto completo](evidence/diag-v3-storage/next-v1/next.json) ·
+[Modulo ARM](evidence/diag-v3-storage/next-v1/arm.txt) ·
+[Manifesto](evidence/diag-v3-storage/next-v1/manifest.json) ·
+[Impronte](evidence/diag-v3-storage/next-v1/SHA256SUMS.txt)
+
+### Quanto pesa la posizione della prima concessione?
+
+Su una lettura che continuasse a crescere fino alla fine, una soglia di
+4 MiB e RR-LBA a 4 MiB coincidono nei tre esempi seguenti. In ognuno il
+modello conta 65 cambi di membro e 64 salti. A 10 ms i salti sommano
+640 ms e **i dati dei due dischi non viaggiano mai contemporaneamente**.
+Una parte del posizionamento avviene mentre l'altro membro trasferisce.
+Il riferimento nativo vale 3405,6 ms. Basta spostare la prima finestra per
+invertire il giudizio con il salto da 2 ms.
+
+| Primo marcatore, pagine relative | Primo invio esteso, KiB | Fine a 2 ms | Fine a 10 ms | Seek coperto a 10 ms |
+|---:|---:|---:|---:|---:|
+| 4128 | 16640 | 3336,875 ms | 3848,875 ms | 190,625 ms |
+| 4192 | 16896 | 3533,600 ms | 4045,600 ms | 0 ms |
+| 6528 | 26240 | 3320,463 ms | 3760,188 ms | 276,562 ms |
+
+### Le 2113 READ fisiche implicano crescita sostenuta?
+
+**No.** Il [lotto fisico NFS](https://github.com/LoreXaI/Revival-OS/blob/f1eec6b758b80f5f6c73a7e7eefeb4f3cbb611a4/wiki/docs/testing/evidence/raid1-read-phy/nfs-v1/METHOD.txt)
+usa un lettore da 128 KiB per chiamata, due worker, mount N256 e cache
+fredda. I 276.955.136 B serviti in 2113 READ danno 128 KiB in media.
+Una allocazione e 2112 hit NFSD non mostrano né l'ordine dei marcatori
+né l'istogramma delle READ. Nessuna crescita sperimentale era attiva.
+
+Nel guest breve su ext4 RAID1 1.0, due worker, client Linux su loopback,
+N256, MD128, file da 40 MiB e pread da 64 KiB, il confronto a 36 MiB
+dà i risultati seguenti. La dose prosegue per 4 MiB disarmata.
+Nessun conflitto o apertura estranea. Il primo guest ha 128 MiB di RAM
+e md0 da 128896 settori, l'unificato 256 MiB e 130944 settori.
+Entrambi mostrano 320 READ, 1 allocazione e 319 hit. Il payload medio è
+compatibile con 128 KiB, i byte di richiesta RPC differiscono. I dati
+storici non identificano l'ordine di servizio dei worker.
+
+| Guest e lettura | Concessioni | Prima pagina | Visite | Break |
+|---|---:|---:|---:|---:|
+| Storico e unificato locale | 40 | 4128 | 170 | 2 |
+| Storico NFS | 22 | 6528 | 228 | 5 |
+| Unificato NFS | 40 | 4192 | 173 | 5 |
+| Sonda 128 MiB, due worker NFS | 28 | 5664 | 208 | 8 |
+| Sonda 256 MiB, due worker NFS | 40 | 4224 | 174 | 5 |
+| Sonda 256 MiB, un worker NFS | 40 | 4128 | 170 | 2 |
+
+I 2400 indici di ritardo nella coppia storica equivalgono a 18,75 passi.
+Sono compatibili con le 18 concessioni mancanti. Anche i due casi NFS
+con cinque break hanno periodi di continuità diversi. A parità di worker
+non si isola un effetto causale della RAM. Nei tre guest con sonda, 320
+READ da 128 KiB in ordine hanno dato rispettivamente 2, 1 e 0 inversioni
+tra visite consecutive al selettore. Il ramo di ammissione C estratto
+riparte da 96 quando manca la visita 64 dopo 32. Prima concessione a 4192
+anziché 4128, senza break. Nessun reset di questo tipo osservato nelle
+quattro tracce. Le console storiche non lo misuravano.
+
+**La controprova più vicina al carico fisico** usa 256 MiB, due worker,
+membri sintetici da 6 GiB, ext4, file sparso da 5 GiB popolato per 266 MiB
+a partire da 1 GiB e pread da 128 KiB su 264 MiB freddi. La verifica
+del contenuto avviene durante la lettura, quella fisica dopo. Ingressi
+ordinati e contigui, 2113 READ da 128 KiB e 4 da 4 KiB, 144 KiB extra
+a livello RPC. Una allocazione e 2116 hit. Due READ contemporanee al
+massimo, 28 inversioni all'uscita di nfsd_read e 17 fra le visite.
+Il selettore vede richieste da 1 a 16 pagine. Non confondere tale
+dimensione con il massimo RPC. 1586 visite, 133 break e 202 concessioni
+consecutive dalla pagina assoluta 266288, relativa 4144. A 202 concessioni
+il worker 0 incontra 292176 mentre è attesa 292144. Il worker 1 incontra
+poi 292144 a stato azzerato. Entrambe le visite falliscono il controllo
+del marcatore previsto. La crescita non riparte entro la fine della dose.
+
+Sono 101 MiB nominali su 264, circa il 38,3%. Il contatore precede
+allocazione e fusione. Controllare insieme prima posizione relativa,
+concessioni totali, break, altre aperture, conflitti, settori e servizio.
+La sonda privata modifica i tempi. Nessuna deduzione sull'ordine nel NAS.
+
+Nel [modello limitato](evidence/diag-v3-storage/next-v1/bounded.json)
+la finestra vale 512 KiB solo tra 16704 e 120128 KiB relativi. I BIO
+hanno un limite di 128 KiB e un tratto di 64 KiB al bordo. Sui dischi
+simmetrici la rivalutazione e RR-LBA a 4 MiB impiegano 3453,025 ms
+con salti da 2 ms e 3965,025 ms a 10 ms contro 3405,650 ms nativi.
+A 2 ms l'interlacciato scende a 3156,2 ms, ma a 10 ms sale a 4764,2 ms.
+Con BIO da 512 KiB l'interlacciato coincide con il nativo. A 10 ms e
+secondo disco da 40 MiB/s le due politiche a 4 MiB salgono a 5576,744 ms.
+Questa sensibilità impone per tutti gli stessi confini e drenaggi.
+Non riproduce i BIO emessi dal guest né predice la banda applicativa.
+
+[Tracce ridotte](evidence/diag-v3-storage/next-v1/markers.json) ·
+[Generatore e riproduzione ARM926](https://github.com/LoreXaI/Revival-OS/tree/4aca7fb1548f019a783bf138128936eb5928cdda/tools/diag-v3-rx/unified) ·
+[Modello HDD](https://github.com/LoreXaI/Revival-OS/tree/950a3d81502392597a98722e1935b4ba594525bc/tools/kirkwood-sim/diagv3/hdd/next)
+
+### Cambia qualcosa con più membri?
+
+Le [prove di selezione e mappatura](evidence/diag-v3-storage/next-v1/layouts.json)
+eseguono su host funzioni C estratte da Linux 6.12.119. RAID1 con due,
+tre e quattro HDD resta sul disco 0 per dodici BIO sequenziali da 128 KiB.
+La patch ARM resta limitata a due. Una simulazione separata in memoria
+ammette ogni numero di copie provato, con soglia 128 KiB.
+
+| Copie | Drenaggio dopo ogni BIO | Ogni quattro | Solo alla fine |
+|---|---|---|---|
+| 2 | 010101010101 | 011101110111 | 011111111111 |
+| 3 | 010101010101 | 012201220122 | 012222222222 |
+| 4 | 010101010101 | 012301230123 | 012333333333 |
+
+Le cifre indicano i membri. Con drenaggio immediato le parità restituiscono
+sempre le prime alternative. Senza drenaggio si esauriscono le alternative
+inattive. Verificate 1008 combinazioni di esclusioni del selettore
+primario, inclusi intervalli BBL sintetici. Visitare due copie leggibili
+può impostare R1BIO_FailFast anche se il disco finale resta lo stesso.
+Per applicare MD_FAILFAST serve anche FailFast sul membro. Il solo replay
+non qualifica il retry sotto guasto.
+
+Su RAID10 n2 a quattro dischi il mapping C restituisce 0/1 e 2/3 sui
+chunk alterni. In read_balance una copia near idonea senza pendenti
+ottiene distanza zero. Il confronto stretto lascia la prima a parità,
+anche se una copia occupata è già a distanza zero. Nessuna modifica.
+Su RAID0 valutare l'allineamento al chunk nella zona corrente. Su RAID5/6
+la stripe dati vale rispettivamente (N−1) o (N−2) chunk. A chunk di
+128 KiB e quattro membri, 512 KiB coprono una stripe RAID0, una più
+un chunk RAID5 o due RAID6 se la partenza è allineata. La parità non
+costituisce una copia equivalente. Valutazione solo geometrica.
+
+**Contratto futuro per volume.** Il chiamante può proporre abilitazione,
+tetto e budget in pagine, permesso di cooperazione e soglia in settori
+su un'identità di volume con generazione verificata. Applicare una sola
+istantanea coerente per decisione. Scadenza, ricambio, manutenzione o
+disarmo riportano al nativo senza annullare I/O in corso. L'apertura
+conserva limiti individuali ed EIO. MD decide quali copie siano valide
+per l'intervallo. Dashboard e SCHED-01 potranno scegliere i valori e
+leggere contatori separati di domanda, concessioni, rifiuti e servizio.
+Nessuna ABI introdotta. Il diagnostico odierno è vincolato a md0 e inode.
