@@ -1,0 +1,109 @@
+{
+  "cut": {
+    "calls": 0,
+    "console_sha256": "79c88b391e5a930ce5116a4b412ee3f12b935da07cb65c5c27a83b33b2778b6d",
+    "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+    "p1_sha256": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+    "probes": [],
+    "role": null,
+    "start_sha256": "4735d5ff249259b0a225e7c663e55b67881a023624fd358d54e6be32e88a3cde",
+    "synthetic_weight": {
+      "cdb": 0,
+      "d0": 0
+    }
+  },
+  "lost": {
+    "calls": 14,
+    "console_sha256": "680f8364852b16af76e3ac198fa2268ffb8b60823c21ee7b12ab417c292583a8",
+    "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+    "p1_sha256": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+    "probes": [
+      "/run/smart-final-turn/dev/sdb",
+      "/run/smart-final-turn/dev/sdc",
+      "-H -c /run/smart-final-turn/dev/sdb",
+      "-H -c /run/smart-final-turn/dev/sdc",
+      "/run/smart-final-turn/dev/sdb",
+      "/run/smart-final-turn/dev/sdc",
+      "-H -c /run/smart-final-turn/dev/sdb",
+      "-H -c /run/smart-final-turn/dev/sdc",
+      "-b exit -l xselftest,selftest /run/smart-final-turn/dev/sdc",
+      "-H -c /run/smart-final-turn/dev/sdc",
+      "-t long /run/smart-final-turn/dev/sdc",
+      "-H -c -A -b exit /run/smart-final-turn/dev/sdc",
+      "-H -c -A -b exit /run/smart-final-turn/dev/sdc",
+      "-b exit -l xselftest,selftest /run/smart-final-turn/dev/sdc"
+    ],
+    "role": "rd1",
+    "start_sha256": "f6575cc2bda9b634a712226d2de46e3fa7c16f9d19cfa128ecc862ccc1f35a02",
+    "synthetic_weight": {
+      "cdb": 51,
+      "d0": 10
+    }
+  },
+  "protect": {
+    "calls": 0,
+    "console_sha256": "511a5225ac3f61f25d317e31f6b06c74b75feb7a1b560447bee7bbca2b0c469b",
+    "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+    "p1_sha256": "14b5581bea0d399d727119bcaa5658b8a63861f5108f1716288cfec29cef37da",
+    "probes": [],
+    "role": null,
+    "start_sha256": "2676b97a413ba9d1bd0248fdda3a427b254b0a88db12753dd8a630ac3b73fe1d",
+    "synthetic_weight": {
+      "cdb": 0,
+      "d0": 0
+    }
+  },
+  "resume": {
+    "calls": 0,
+    "console_sha256": "4efbac4d6441433895e3a8db33635d712b31398933d679c833dca4f08017d277",
+    "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+    "p1_sha256": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+    "probes": [],
+    "role": null,
+    "start_sha256": "09e80930e3b83b9957ef4f7bfae6ec20e39b68dd5fe9d322e6173c47bdc08b22",
+    "synthetic_weight": {
+      "cdb": 0,
+      "d0": 0
+    }
+  },
+  "return": {
+    "calls": 0,
+    "console_sha256": "955294b3d425b2b02a2ea46291d28ecc33b5c0eefe2744f649df65f20c6d1693",
+    "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+    "p1_sha256": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+    "probes": [],
+    "role": null,
+    "start_sha256": "1b884d98135412977f517ce1981f1abc256757ddb941ee4b3b915873b2823c1e",
+    "synthetic_weight": {
+      "cdb": 0,
+      "d0": 0
+    }
+  },
+  "start": {
+    "calls": 13,
+    "console_sha256": "0a56b1eac766a3a6e9358766f310200d913b66f61d84a99bb8414c19657088be",
+    "fixture": "86aa9eeea4d4cf29838418dc228a634bb1c6c2163018e15f9e98fb8673f4433d",
+    "p1_sha256": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+    "probes": [
+      "/run/smart-final-turn/dev/sdb",
+      "/run/smart-final-turn/dev/sdc",
+      "-H -c /run/smart-final-turn/dev/sdb",
+      "-H -c /run/smart-final-turn/dev/sdc",
+      "/run/smart-final-turn/dev/sdb",
+      "/run/smart-final-turn/dev/sdc",
+      "-H -c /run/smart-final-turn/dev/sdb",
+      "-H -c /run/smart-final-turn/dev/sdc",
+      "-b exit -l xselftest,selftest /run/smart-final-turn/dev/sdb",
+      "-H -c /run/smart-final-turn/dev/sdb",
+      "-t long /run/smart-final-turn/dev/sdb",
+      "-H -c /run/smart-final-turn/dev/sdb",
+      "-b exit -l xselftest,selftest /run/smart-final-turn/dev/sdb"
+    ],
+    "role": "rd0",
+    "start_sha256": "4dc31d534fb4d9e24cccca542eeebb0e71997f172877d0b1aaa90a45c0abdcf1",
+    "synthetic_weight": {
+      "cdb": 46,
+      "d0": 9
+    }
+  }
+}

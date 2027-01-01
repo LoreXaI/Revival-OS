@@ -239,7 +239,13 @@ static int worker(struct slot *s,int owner,int monitor,int64_t end)
     struct stat st;
     struct pollfd p[]={{owner,POLLIN,0},{monitor,POLLIN,0},{0,POLLIN,0}};
     bool ok=reserve(s,&l) && lstat(STOPPING,&st)<0 && errno==ENOENT &&
-        lstat("/run/revival-storage-maintenance/stopping",&st)<0 && errno==ENOENT && restored(s);
+#ifdef CERTIFY_ONLY
+        !lstat("/run/revival-storage-maintenance/stopping",&st) &&
+        S_ISREG(st.st_mode) && !st.st_uid && !st.st_size && st.st_nlink==1 &&
+#else
+        lstat("/run/revival-storage-maintenance/stopping",&st)<0 && errno==ENOENT &&
+#endif
+        restored(s);
     for (unsigned i=0;i<COUNT;i++) {
         struct slot *q=s+i;
         ok=ok && binary(q->src,q->pin->trial,q->pin->b,q->pin->mode) &&

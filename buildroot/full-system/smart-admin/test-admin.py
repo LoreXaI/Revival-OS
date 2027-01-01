@@ -122,6 +122,30 @@ esac
         Path('official.in').write_bytes((assets/'official.in').read_bytes())
     committed = (store/'state').read_bytes()
     assert run('smart-update')==r and (store/'state').read_bytes()==committed
+    # Transport, p2 loss and a signed database below the remembered high-water
+    # mark must not replace the live RAM generation.
+    for missing in ['drivedb.h','drivedb.h.raw.asc'] + (['official.in'] if renew else []):
+        f=Path(missing)
+        f.rename('unreachable')
+        run('smart-update',4,'certificate_unavailable' if missing=='official.in' else 'download_failed')
+        assert run('smart-db')==r and (store/'state').read_bytes()==committed
+        Path('unreachable').rename(f)
+    p2.rename('detached')
+    run('smart-update',4,'persistent_state_unavailable')
+    assert run('smart-db')==r
+    Path('detached').rename(p2)
+    assert (store/'state').read_bytes()==committed
+    assert run('smart-rollback')['source']=='builtin'
+    rolled=(store/'state').read_text().split()
+    rolled[-1]=str(int(rolled[-1])+1)
+    (store/'state').write_text(' '.join(rolled)+'\n')
+    run('smart-update',3,'older_database')
+    assert run('smart-db')['source']=='builtin'
+    (store/'state').write_bytes(committed)
+    run('restore')
+    assert run('smart-db')==r
+    print('PASS transport unavailable, detached state, signed downgrade refused and restored')
+
     shutil.rmtree(ram)
     run('restore')
     assert run('smart-db')==r

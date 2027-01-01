@@ -6,9 +6,11 @@ from layer import BASE, sha, require, attributes, debug
 here=Path(__file__).resolve().parent
 os.umask(0o077)
 base, stage, out = [Path(p).resolve() for p in sys.argv[1:]]
-require(sha(base)==BASE and stage.name in ('core','builtin','opt'),'profile')
+require(sha(base)==BASE and stage.name in ('core','builtin','opt','pause'),'profile')
 out.mkdir(mode=0o700)
 paths=['/usr/sbin/smartctl']
+if stage.name=='pause':
+    paths=['/usr/sbin/revival-storage-maintenance']
 if stage.name=='core':
     paths+=[
         '/usr/libexec/revival/health-compat.sh',
@@ -17,6 +19,7 @@ if stage.name=='core':
         '/usr/libexec/revival-telemetry',
         '/usr/share/revival-observer/public/storage.css',
         '/usr/share/revival-observer/public/view-storage-recovery.js',
+        '/usr/share/revival-observer/public/view-storage-maintenance.js',
         '/usr/share/revival-observer/public/index.html']
 if stage.name=='opt':
     paths=['/usr/sbin/revival-storage-health-c','/usr/lib/revival/storage-smart.sh',
@@ -43,7 +46,7 @@ with tempfile.TemporaryDirectory() as work:
         f.write('static const struct item {const char *path,*name; mode_t mode; const unsigned char *ref,*trial; size_t a,b;} items[]={\n')
         f.write('\n'.join(rows)+'\n};\n')
     sp.run([os.environ['CC'],'-static','-std=c11','-O2','-Wall','-Wextra','-Werror','-s',
-            '-fstack-protector-strong','-I',work,here/'keeper.c','-o',out/'keeper'],check=True)
+            '-fstack-protector-strong',*(['-DCERTIFY_ONLY'] if stage.name=='pause' else []),'-I',work,here/'keeper.c','-o',out/'keeper'],check=True)
 (out/'keeper').chmod(0o700)
 obj=dict(p1=BASE,profile=stage.name,items=pins,keeper=sha(out/'keeper'),source=sha(here/'keeper.c'))
 (out/'pins.json').write_text(json.dumps(obj,sort_keys=True,indent=2)+'\n')

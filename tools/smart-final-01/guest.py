@@ -6,10 +6,11 @@ lab, dest, binary, fixtures, builtin = map(lambda x:Path(x).resolve(),sys.argv[1
 os.umask(0o077)
 kit=dest/'extra'
 kit.mkdir(parents=True, exist_ok=False)
-for f in ('count.so','reply.so'):
-    shutil.copyfile(fixtures/f,kit/f)
-shutil.copyfile(binary,kit/'trial')
-shutil.copyfile(builtin,kit/'builtin')
+shutil.copyfile(fixtures/'reply.so',kit/'reply.so')
+if not os.environ.get('KEEPER'):
+    shutil.copyfile(fixtures/'count.so',kit/'count.so')
+    shutil.copyfile(binary,kit/'trial')
+    shutil.copyfile(builtin,kit/'builtin')
 fixture=here.parent/'raid1-bbl-02/md/guest.py'
 sys.path.insert(0,str(fixture.parent))
 base=lab/'lab-results/raid1-bbl-02/a/v2/candidate.ext4'
@@ -77,4 +78,10 @@ if os.environ.get('KEEPER'):
     shutil.copyfile(here/'check-ram.sh',kit/'check-ram.sh')
     script=dest/'ram.sh'
     script.write_text('sh -eu /mnt/check-ram.sh\n')
+if os.environ.get("CHECK_ATA"):
+    sp.run([sys.executable,here/"ata-fixture.py",kit],check=True)
+    src=script.read_text()
+    assert src.count('compare hit "$@"')==1
+    script=dest/"ata.sh"
+    script.write_text(src.replace('compare hit "$@"','compare hit "$@"\nsh -eu /mnt/ata-guest.sh'))
 env['boot'](lab, lab/'worktrees/raid1-opt-02',img,dest/'run',script,extra=kit,partitioned=admin)

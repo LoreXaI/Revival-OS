@@ -31,6 +31,24 @@ await_line() {
         sleep 0.1
     done
 }
+consumers() (
+    cd /tmp
+    : >disk-fixture
+    export MODEL='WDC WD20EARX-00PASB0' FW=51.0AB51 REPLY=0 TEMP=33 BAD=
+    rc=0
+    LD_PRELOAD=/mnt/reply.so /usr/sbin/smartctl -d sat,16 -n standby,90,91 -H -c "$PWD/disk-fixture" >txt 2>trace || rc=$?
+    test "$rc" = 90
+    test "$(grep -c ^85 trace)" = 1
+    REPLY=255 LD_PRELOAD=/mnt/reply.so /usr/sbin/smartctl -d sat,16 -n standby,90,91 -H -c -A -b exit "$PWD/disk-fixture" >txt 2>trace
+    grep -q Temperature_Celsius txt
+    rc=0
+    /usr/sbin/revival-storage-health-c bbl /run/absent-md >bbl || rc=$?
+    test "$rc" = 4
+    printf '%s\n' '{"job":null}' >/run/revival-storage-maintenance/status.json
+    test "$(/usr/sbin/revival-storage-maintenance status)" = '{"job":null}'
+    rm /run/revival-storage-maintenance/status.json
+    echo "PASS consumers $1"
+)
 mkfifo input
 original
 printf x >>item0
@@ -86,7 +104,7 @@ for op in owner quit eof expire crash; do
             printf A | ./keeper 5 || rc=$?
             test "$rc" = 2
             printf Q >&7 ;;
-        quit) printf Q >&7 ;;
+        quit) consumers mounted; printf Q >&7 ;;
         eof) exec 7>&- ;;
         expire) : ;;
         crash) kill -KILL "$owner" ;;
@@ -100,6 +118,7 @@ for op in owner quit eof expire crash; do
         *) test "$rc" = 0; await_line RESTORED ;;
     esac
     original
+    consumers "restored-$op"
     echo "keeper $op PASS"
 done
 echo 'SMART-FINAL-01 RAM PASS'

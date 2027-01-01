@@ -53,3 +53,5 @@ cp -a "$dest/combined" "$dest/native"
 for f in usr/libexec/revival/storage-power usr/sbin/revival-storage-health-c; do
     (cd "$dest/passive" && cp --parents -p "$f" "$dest/native")
 done
+# Minimal, bootable recovery layer. Also the only file in the sealing overlay.
+install -Dm755 "$dest/normal/usr/sbin/revival-storage-maintenance" "$dest/pause/usr/sbin/revival-storage-maintenance"
