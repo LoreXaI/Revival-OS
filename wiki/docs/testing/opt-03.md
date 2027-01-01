@@ -196,7 +196,7 @@ python3 -B tools/opt-03/native/bench.py "$d/fork.txt"
 
 ## Quanto assorbe la macchina a riposo?
 
-Le tre finestre misurano il tempo CPU globale
+Le finestre misurano il tempo CPU globale
 sul TS-419P+. Si sommano i primi otto campi della riga aggregata di
 `/proc/stat` e si sottraggono idle e iowait per calcolare i tick occupati.
 
@@ -205,11 +205,35 @@ sul TS-419P+. Si sommano i primi otto campi della riga aggregata di
 | [P4 derivata](p4.md) | Chiusa | circa 300 s | 2.727 / 30.000 | 9,09% | 4.444 |
 | Composizione 96 | Una scheda Panoramica visibile | 150,95 s | 1.533 / 15.093 | 10,16% | 2.376 |
 | H3 con BBL-02 `bfbc1f3f` | Chiusa | 120,45 s | 692 / 12.045 | 5,75% | 1.099 |
+| H3 1.91-rc2 con nuova gestione termica `67d1d758` | Chiusa | 120,60 s | 617 / 12.059 | 5,12% | 1.102 |
+| H3 1.91-rc2 con nuova gestione termica `67d1d758` | Una scheda Panoramica visibile | 120,60 s | 660 / 12.059 | 5,47% | 1.097 |
 
-Cambiano immagine, durata e modalità di acquisizione. La differenza fra
-le percentuali non stima il costo della dashboard. Le finestre S7 da
+Fra i riferimenti storici cambiano immagine, durata e modalità di acquisizione.
+Le finestre S7 da
 20 secondi isolano le famiglie dei processi e hanno un altro denominatore.
-Il [campione SIM09](evidence/raid1-bbl-02/phy-v1/services.json) è in `final.closed`. Le [impronte](evidence/raid1-bbl-02/phy-v1/SHA256SUMS.txt) coprono l’estratto. Sottrarre il primo campione dall’ultimo per ciascun campo CPU e per `processes`. I cinque campioni distano circa 30 secondi. Il tempo di attività è espresso in centesimi di secondo. Entrambi i membri risultano in standby, senza incremento dei contatori di I/O o di iowait. La differenza di −3,345 punti percentuali rispetto alla P4 con dashboard chiusa riguarda l’intera composizione. Non permette di isolare il contributo del supervisore C. La misura con Panoramica aperta sulla stessa p1 rimane assente.
+Il [campione SIM09](evidence/raid1-bbl-02/phy-v1/services.json) è in `final.closed`. Le [impronte](evidence/raid1-bbl-02/phy-v1/SHA256SUMS.txt) coprono l’estratto. Sottrarre il primo campione dall’ultimo per ciascun campo CPU e per `processes`. I cinque campioni distano circa 30 secondi. Il tempo di attività è espresso in centesimi di secondo. Entrambi i membri risultano in standby, senza incremento dei contatori di I/O o di iowait. La differenza di −3,345 punti percentuali rispetto alla P4 con dashboard chiusa riguarda l’intera composizione.
+
+Su RC2, a dashboard chiusa, la CPU occupata è inferiore di 0,63 punti
+percentuali rispetto a SIM09. Il confronto riguarda due composizioni
+complete. Nella stessa sessione RC2 Panoramica aperta è a +0,36 punti
+percentuali. La visibilità della scheda è attestata dall’operatore.
+I cinque bordi di ciascuna finestra non hanno intercettato connessioni
+web aperte e non misurano il numero di richieste della pagina.
+
+Lo standby dei due dischi, i contatori a blocchi del RAID e dei membri,
+le acquisizioni SMART e i risvegli sono rimasti invariati, anche durante
+il passaggio fra le due finestre. Ciascun disco ha registrato quattro
+sonde di alimentazione per finestra e una fra le due. Sia il campione
+SMART sia l’ultimo I/O osservato erano ancora all’uptime di 1.552 secondi.
+La differenza CPU riguarda questa coppia a riposo e comprende la
+variabilità dei servizi periodici.
+
+[Metodo RC2](evidence/opt-03/cpu-rc2-v1/METHOD.txt),
+[campioni per il simulatore](evidence/opt-03/cpu-rc2-v1/samples.json),
+[risultati per finestra](evidence/opt-03/cpu-rc2-v1/report.json),
+[riscontri dischi](evidence/opt-03/cpu-rc2-v1/disks.json),
+[fonti](evidence/opt-03/cpu-rc2-v1/sources.json) e
+[impronte](evidence/opt-03/cpu-rc2-v1/SHA256SUMS.txt).
 
 Il [metodo](evidence/opt-03/cpu-v1/METHOD.txt) collega i
 [campioni storici](evidence/opt-03/cpu-v1/samples.json) ai

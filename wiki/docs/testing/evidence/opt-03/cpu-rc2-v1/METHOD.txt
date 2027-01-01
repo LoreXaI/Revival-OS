@@ -1,0 +1,36 @@
+OPT-03 · CPU globale a riposo su H3 1.91-rc2
+
+TS-419P+, un core, kernel H3 e p1 ordinaria 67d1d758. La p1 include
+la nuova politica termica OPT-04 e l'intero profilo SMART-FINAL
+selezionato per RC2. Una sola finestra fisica per stato, sullo stesso avvio.
+Prima dashboard chiusa, poi una sola scheda Panoramica in primo piano sul PC
+di misura, confermata dall'operatore. Mount e automount NFS del PC sospesi
+durante la prova. Entrambi i membri RAID1 erano in standby naturale.
+
+Cinque letture di /proc/stat e uptime per finestra, quattro attese da 30 s.
+Il replay usa i primi otto campi della riga CPU aggregata e sottrae idle
+e iowait dal totale. I risultati contengono i tick per campo, la percentuale
+occupata e il delta di processes. I bordi leggono inoltre i contatori a
+blocchi di md e dei membri, le richieste NFS e i contatori Health in RAM.
+Le sonde di stato di alimentazione pubblicate dal monitor nativo sono
+distinte dai tentativi di acquisizione SMART. Il collettore legge le
+pubblicazioni già esistenti senza inviare comandi ai dischi.
+
+disks.json conserva gli indicatori essenziali di ogni finestra e del
+passaggio fra le due. Le età si ricavano dai timestamp uptime del
+campione SMART e dell'ultima attività dati. Il timestamp della
+pubblicazione Health può avanzare mentre entrambi rimangono invariati.
+I contatori a blocchi coprono i delta fra i bordi. La temperatura in
+standby rimane quella dell'ultimo campione SMART disponibile.
+
+Il confronto chiusa/aperta descrive questa coppia a riposo, comprensiva
+dei servizi periodici e della raccolta. I riferimenti P4, 96 e SIM09
+sono storici, acquisiti su composizioni diverse. Conservare il profilo
+H3 RC2 distinto nel simulatore. I dati non isolano la quota della sola
+gestione termica.
+
+Replay dalla radice, senza banco
+
+    d=wiki/docs/testing/evidence/opt-03/cpu-rc2-v1
+    (cd "$d" && sha256sum -c SHA256SUMS.txt)
+    python3 -B tools/hr-softirq-01/idle_cpu.py "$d/samples.json" | cmp - "$d/report.json"
