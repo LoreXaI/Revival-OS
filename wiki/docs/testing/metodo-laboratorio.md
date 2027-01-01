@@ -99,6 +99,20 @@ Prima di modificare il modello, confrontare atteso e osservato con unità e segn
 
 Nel resoconto esistente indicare **decisione, prova, limite e condizione di riapertura**. Per una regressione conservare il caso che falliva. Per un miglioramento indicare anche chi ne paga il costo. Se una scoperta non cambia la decisione corrente, collegarla al lavoro pertinente senza estendere automaticamente la campagna.
 
+### Come decidere se adottare una modifica?
+
+Scegliere prima delle misure integrate una via di accettazione e dichiarare cosa produrrebbe un esito negativo o incerto. Basta una via motivata se restano garantite integrità, correttezza, disponibilità, protezioni e recupero.
+
+| Via | Beneficio da misurare | Cosa proteggere |
+|---|---|---|
+| Prestazioni | Più lavoro utile per unità di tempo | CPU, reattività, integrità |
+| Efficienza | Meno lavoro CPU o I/O per lo stesso servizio | Banda, avvio, latenze di coda, memoria |
+| Qualità del servizio | Maggiore continuità o reattività | Costo complessivo proporzionato e progresso di ogni servizio |
+
+Fissare unità, riferimento, ordini e tolleranze in base alla ripetibilità di **ciascuna metrica** e alle conseguenze per l’utente. L’escursione della banda non misura quella degli interrupt. Due contatori dello stesso fenomeno valgono come riscontro incrociato. L’assenza di una differenza evidente lascia aperta l’equivalenza finché manca una verifica entro la tolleranza. Verificare anche dove si trasferisce il costo. Una regressione operativa grave e ripetibile richiede una decisione esplicita prima della promozione.
+
+Distinguere i rischi per dati e recupero dai limiti di confrontabilità e dalla diagnostica accessoria. Includere nei tempi preparazione, dose utile, drenaggio e ripristino. Se le protezioni sono garantite, completare le attività indipendenti e classificare a posteriori i campioni tardivi. Conservare il verdetto originale quando cambia l’obiettivo e datare la nuova decisione con perimetro e motivazione.
+
 ### Prima di dichiarare concluso il lavoro
 
 Rileggere la richiesta originale e le variazioni concordate. Verificare nei due sensi quali prove coprono ciascun requisito e a quale requisito o vincolo risponde ciascuna modifica. Se manca un controllo pertinente ed è eseguibile nel mandato, completarlo. Per esempio, aver qualificato la CGI copre il relativo obiettivo. Per chiudere la campagna Ethernet verificare anche gli altri obiettivi concordati.
