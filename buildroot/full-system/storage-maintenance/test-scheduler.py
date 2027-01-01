@@ -28,7 +28,7 @@ def executable(path, body):
     write(path, "#!/bin/sh\nset -eu\n" + body, 0o700)
 
 
-def exercise(work, busybox, volume_tests=False, rollback=False):
+def exercise(work, busybox, volume_tests=False, rollback=False, park=None):
     run = work / "run"
     state = work / "state"
     array = work / "sys/class/block/md_prova"
@@ -291,8 +291,11 @@ fi
 printf 'Self-test execution status:     ( %s) fixture\n' "$code"
 """)
 
-    def admin(op, result, rc=0):
-        proc = subprocess.run([busybox, "sh", script, op, "smart-short"], capture_output=True, text=True,
+    def admin(op, result, rc=0, kind="smart-short"):
+        args = [busybox, "sh", script, op]
+        if kind is not None:
+            args.append(kind)
+        proc = subprocess.run(args, capture_output=True, text=True,
                               timeout=10, env=os.environ | {"data_mountpoint": "/srv/fixture/secondary"})
         assert (proc.returncode, proc.stdout.strip()) == (rc, result), proc
 
@@ -428,6 +431,296 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     uuid = "00000001:00000002:00000003:00000004"
     write(owner, f"21 9:7 {uuid} mock-fs 44\n")
     write(md / "uuid", uuid + "\n")
+    if park:
+        # A long test started by the installed H3. Freeze both the original
+        # producer and the rejected CORE, so reproducing the veto never
+        # involves checking out historical versions over the worktree.
+        def pinned(name, revision, digest):
+            path = "buildroot/full-system/storage-maintenance/revival-storage-maintenance"
+            data = subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=HERE)
+            assert hashlib.sha256(data).hexdigest() == digest
+            source = work / (name + "-source")
+            source.write_bytes(data)
+            return fixture_source(name, source, substitutions)
+
+        core = script
+        old = script = pinned("h3", "0e5b5064e5a1bcd48c7fad2f4c060167e79d7d52",
+                             "aa5804586e93d8dbebbea894f48c201006300eb7f68b3a1966896bb417e491d6")
+        if park == "--park-veto":
+            core = pinned("veto", "2c8d2e9dec0007c3d70df448e4d023299fcb7f7e",
+                          "8ad1f38f9e7d6b4c86b0b8c9c5d3a496adc72703094e70ac8e77f93e42d7bae7")
+        kind = "smart-long"
+        enabled = dict(smart_long_enabled="true", smart_long_day="5", smart_long_hour="5")
+        due = epoch("2026-12-05T05:00:00")
+        plan = journal / "plan-smart-long"
+        proof = journal / "park-smart-long"
+        pause = journal / "pause-smart-long"
+        members = journal / "members-smart-long"
+        bind = runtime / "members-smart-long"
+        started = ["-t long sdb"]
+        both = started + ["-t long sdc"]
+        partial = ["passed", None]
+
+        def step():
+            return job(tick(), kind)
+
+        def command(op, rc=0):
+            before = smart_calls()
+            admin(op, op + "d" if rc == 0 else "", rc, kind)
+            assert smart_calls() == before
+
+        def restart(id="e1b2c3d4-0102-4344-8192-010203040506"):
+            reboot(id)
+            bind.unlink(missing_ok=True)
+            assert tick()["reason"] == "clock"
+            return step()
+
+        def save(name):
+            dest = work.parent / name
+            shutil.copytree(work, dest, symlinks=True)
+            return dest, uptime, wall, forced_time
+
+        def restore(saved):
+            nonlocal uptime, wall, forced_time
+            source, uptime, wall, forced_time = saved
+            shutil.rmtree(work)
+            shutil.copytree(source, work, symlinks=True)
+
+        def split():
+            fields = members.read_text().split()
+            fields[1] = boot.read_text().strip()
+            write(members, " ".join(fields) + "\n")
+
+        settings_for(**enabled)
+        assert step()["next_appointment"] == due
+        initial = tick(seconds=due + 600 - wall)
+        assert initial["reason"] == "settling", initial
+        assert tick()["job"] == kind and calls() == started
+        write(work / "sdc-mode", "standby\n")
+        write(work / "sdb-mode", "passed\n")
+        first_done = step()
+        assert first_done["members"] == partial and calls() == started, first_done
+        script = core
+        unsealed = save("legacy")
+        command("pause")
+        assert proof.is_file() and pause.is_file()
+        write(work / "sdc-mode", "passed\n")
+        ready = restart()
+        assert ready["members"] == partial and ready["paused"], ready
+        saved = save("suspended")
+
+        if park == "--park-veto":
+            for case in ("good", "missing", "split", "inverse"):
+                restore(saved)
+                if case == "missing":
+                    proof.unlink()
+                if case == "split":
+                    split()
+                if case == "inverse":
+                    script = old
+                else:
+                    command("resume")
+                waiting = step()
+                if case == "split":
+                    assert waiting["members"] == partial, waiting
+                step()
+                assert pause.exists() == (case == "inverse")
+                assert calls() == (both if case == "good" else started * 2), (case, calls())
+                print("2c8d2e9d", case, calls(), flush=True)
+            print("REPRODUCED veto and unsafe H3 rollback")
+            return
+
+        def change(path, index, value):
+            fields = path.read_text().split()
+            fields[index] = value
+            write(path, " ".join(fields) + "\n")
+
+        def change_uuid():
+            other = "00000009:00000002:00000003:00000004"
+            write(md / "uuid", other + "\n")
+            write(owner, f"21 9:7 {other} mock-fs 44\n")
+
+        def set_epoch(seconds):
+            write(work / "clock-value", f"2026 {seconds}\n")
+
+        # A legacy handoff needs the original volatile witness before the
+        # first seal is written. Losing that witness is not a successful pause.
+        for case, mutate in (
+            ("bind missing", bind.unlink),
+            ("bind changed", lambda: write(bind, "other\n")),
+            ("bind trailing", lambda: write(bind, bind.read_text() + "other\n")),
+            ("bind truncated", lambda: write(bind, bind.read_text()[:-1])),
+            ("members missing", members.unlink),
+            ("ambiguous", lambda: change(members, -2, "interrupted")),
+            ("old boot", lambda: reboot()),
+            ("changed schedule", lambda: settings_for(**(enabled | {"smart_long_hour": "6"}))),
+            ("expired", lambda: set_epoch(due + 604800)),
+        ):
+            restore(unsealed)
+            mutate()
+            try:
+                command("pause", 1)
+            except AssertionError as error:
+                raise AssertionError(case) from error
+            assert not proof.exists() and calls() == started, case
+        print("PASS refused incomplete legacy handoff", flush=True)
+
+        # A partial write, an unproven pair of boot identifiers, a stale
+        # schedule or a different array cannot release the durable pause.
+        for case, mutate in (
+            ("seal missing", proof.unlink),
+            ("seal truncated", lambda: write(proof, proof.read_text()[:-3])),
+            ("seal trailing data", lambda: write(proof, proof.read_text() + "other\n")),
+            ("seal mismatch", lambda: change(proof, 3, "1234")),
+            ("seal embedded NUL", lambda: write(proof, proof.read_text().replace("passed", "pass\0ed"))),
+            ("v2 invalid", lambda: write(proof, "2 invalid invalid\n")),
+            ("v2 unrelated", lambda: write(proof, "2 " + "0" * 64 + " " + "1" * 64 + "\n")),
+            ("unproven split", split),
+            ("members missing", members.unlink),
+            ("members truncated", lambda: write(members, members.read_text()[:-3])),
+            ("members trailing data", lambda: write(members, members.read_text() + "other\n")),
+            ("ambiguous first", lambda: change(members, -2, "unverified")),
+            ("ambiguous second", lambda: change(members, -1, "interrupted")),
+            ("plan missing", plan.unlink),
+            ("plan trailing data", lambda: write(plan, plan.read_text() + "other\n")),
+            ("plan changed due", lambda: change(plan, 4, str(due + 10))),
+            ("pause trailing data", lambda: write(pause, pause.read_text() + "other\n")),
+            ("plan truncated", lambda: write(plan, plan.read_text()[:-3])),
+            ("active truncated", lambda: write(journal / "active", "smart-long\n")),
+            ("pause truncated", lambda: write(pause, "1 corrupt\n")),
+            ("pause wrong attempt", lambda: change(pause, -1, "1234")),
+            ("disabled", lambda: settings_for(smart_long_enabled="false")),
+            ("rescheduled", lambda: settings_for(**(enabled | {"smart_long_hour": "6"}))),
+            ("member changed", lambda: identify(original_ids[0], "naa.50014ee201230003")),
+            ("roles swapped", lambda: identify(*reversed(original_ids))),
+            ("uuid changed", change_uuid),
+            ("before due", lambda: set_epoch(due - 1)),
+            ("expired", lambda: set_epoch(due + 604800)),
+            ("clock rollback", lambda: set_epoch(due + 1)),
+            ("invalid boot", lambda: write(boot, "invalid\n")),
+        ):
+            restore(saved)
+            mutate()
+            flag = pause.read_bytes()
+            try:
+                command("resume", 1)
+            except AssertionError as error:
+                raise AssertionError(case) from error
+            assert pause.read_bytes() == flag and calls() == started, case
+            if case == "invalid boot":
+                admin("paused", "", 1, kind)
+            else:
+                admin("paused", "true", kind=kind)
+        print("PASS refused invalid resume and retained pause", flush=True)
+
+        def finish(case):
+            assert calls() == started and not pause.exists() and bind.is_file(), case
+            assert step()["members"] == partial, case
+            running = step()
+            assert running["members"] == ["passed", "in_progress"] and calls() == both, (case, running)
+            if case == "active":
+                active = journal / "active"
+                record = active.read_bytes()
+                command("pause")
+                assert active.read_bytes() == record and pause.is_file()
+                assert step()["members"] == ["passed", "in_progress"]
+            write(work / "sdc-mode", "passed\n")
+            done = step()
+            assert done["current_coverage"] == [True, True] and done["members"] == ["passed"] * 2, done
+            if case == "active":
+                assert done["paused"]
+                command("resume")
+            assert calls() == both and not pause.exists(), case
+            print("PASS 2/2 exactly once", case, flush=True)
+
+        # Short RAM custody. H3 must stop before certifying, and stay
+        # stopped after the replacement script is withdrawn. No automatic
+        # start through the original script until the turn is closed.
+        restore(unsealed)
+        before = smart_calls()
+        admin("certify-long", "", 75, None)
+        script = old
+        assert tick("stop")["status"] == "disabled"
+        script = core
+        command("pause", 75)
+        stopped = save("stopped")
+        for marker in (journal / "active", runtime / "active", journal / "other/active",
+                       runtime / "other/active"):
+            restore(stopped)
+            write(marker, "busy\n")
+            admin("certify-long", "", 1, None)
+            assert not proof.exists() and not pause.exists(), marker
+        restore(stopped)
+        admin("certify-long", "paused", kind=None)
+        flag = pause.read_text()
+        version, digest, schedule, stamp, appointment, *proof_members = proof.read_text().split()
+        assert version == "1" and schedule == "5:5" and int(appointment) == due
+        assert [appointment, *proof_members] == members.read_text().split()
+        assert flag == f"2 {digest} {schedule} {appointment} {stamp}\n"
+        assert plan.read_text().split()[10:13] == ["in_progress", stamp, appointment]
+        admin("certify-long", "paused", kind=None)
+        script = old
+        write(work / "sdc-mode", "passed\n")
+        for _ in range(3):
+            tick()
+        assert smart_calls() == before and pause.read_text() == flag
+        script = core
+        bind.unlink()
+        admin("certify-long", "", 1, None)
+        assert pause.read_text() == flag
+        reboot("e1b2c3d4-0102-4344-8192-010203040506")
+        assert tick("start")["reason"] == "clock"
+        pending = step()
+        assert pending["paused"] and pending["members"] == partial and calls() == started
+        command("resume")
+        finish("certify-long H3 stop / CORE / H3 stop / new boot")
+
+        for case in ("nominal", "active", "lost bind", "corrupt bind", "truncated bind", "reboot"):
+            restore(saved)
+            command("resume")
+            if case in ("reboot", "lost bind", "corrupt bind", "truncated bind"):
+                if case == "reboot":
+                    restart("f1b2c3d4-0102-4344-8192-010203040506")
+                elif case == "corrupt bind":
+                    write(bind, bind.read_text() + "other\n")
+                elif case == "truncated bind":
+                    write(bind, bind.read_text()[:-1])
+                else:
+                    bind.unlink()
+                for _ in range(3):
+                    step()
+                assert calls() == started and not pause.exists(), case
+                command("pause")
+                command("resume")
+            finish(case)
+
+        # Exit after each durable journal checkpoint in resume. Retrying
+        # must work both immediately and under a different boot identity.
+        for cut in (1, 2, 3):
+            for boot_again in (False, True):
+                restore(saved)
+                source = proof.read_text()
+                final = source.replace(BOOT, boot.read_text().strip())
+                assert final != source
+                hashes = [hashlib.sha256(row.encode()).hexdigest() for row in (source, final)]
+                baseline = script.read_text()
+                sync = next(line for line in baseline.splitlines() if str(work / "sync") in line)
+                assert baseline.count(sync) == 1
+                inject = sync + f"""
+    sync_index=$((${{sync_index:-0}} + 1))
+    if [ "$sync_index" -eq {cut} ]; then exit 88; fi"""
+                write(script, baseline.replace(sync, inject))
+                command("resume", 88)
+                write(script, baseline)
+                assert pause.is_file() and calls() == started
+                assert proof.read_text() == (f"2 {hashes[0]} {hashes[1]}\n" if cut < 3 else final)
+                row = source if cut == 1 else final
+                assert members.read_text().split() == row.split()[4:]
+                if boot_again:
+                    restart("f1b2c3d4-0102-4344-8192-010203040506")
+                command("resume")
+                finish(f"cut={cut} reboot={boot_again}")
+        return
     if volume_tests:
         # Provision a secondary array on ordinary partitions. The real registry
         # and maintenance proof run against a synthetic SATA controller.
@@ -1312,6 +1605,12 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
 if __name__ == "__main__":
     busybox = shutil.which("busybox")
     assert busybox, "BusyBox is required"
+    if sys.argv[1:] in (["--park-veto"], ["--park-regression"]):
+        with tempfile.TemporaryDirectory(prefix="revival-smart-park-") as fixture:
+            work = Path(fixture) / "work"
+            work.mkdir()
+            exercise(work, busybox, park=sys.argv[1])
+        sys.exit(0)
     if sys.argv[1:] == ["--ram-rollback"]:
         with tempfile.TemporaryDirectory(prefix="revival-smart-rollback-") as fixture:
             exercise(Path(fixture), busybox, rollback=True)

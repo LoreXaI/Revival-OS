@@ -21,6 +21,7 @@ observer=/usr/libexec/revival/workload-observe
 primary_only=no
 case "$#:${1:-}" in
     2:pause|2:resume|2:paused) action=$1; case "$2" in smart-short|smart-long) selected=$2 ;; *) exit 2 ;; esac ;;
+    1:certify-long) action=certify-long selected=smart-long ;;
     1:stop-primary) action=stop primary_only=yes ;;
     1:status) exec cat "$runtime/status.json" ;;
     1:start|1:stop|1:tick) action=$1 ;;
@@ -71,7 +72,11 @@ if [ "$action" = stop ]; then
 else
     flock -n 8 || { [ -z "${selected:-}" ] || exit 75; exit 0; }
     if [ "$action" = start ]; then rm -f -- "$runtime/stopping"; fi
-    [ ! -e "$runtime/stopping" ] || { [ -z "${selected:-}" ] || exit 75; exit 0; }
+    if [ "$action" = certify-long ]; then
+        [ -f "$runtime/stopping" ] && [ ! -L "$runtime/stopping" ] || exit 75
+    else
+        [ ! -e "$runtime/stopping" ] || { [ -z "${selected:-}" ] || exit 75; exit 0; }
+    fi
 fi
 
 coverage_needed=no coverage_ready=no storage_locked=no
@@ -155,6 +160,13 @@ publish() {
 notice() {
     if [ -x "$events" ]; then "$events" "$1" "$2" "$3" 4>&- 7>&- 8>&- 9>&- || :; fi
 }
+# Only one complete, unambiguous ASCII record. read alone ignores a
+# second line and some shells silently discard embedded NULs.
+journal_row() {
+    local value
+    private_file "$1" && IFS= read -r value < "$1" &&
+        [ "$(wc -c < "$1")" -eq "$((${#value}+1))" ]
+}
 save_line() {
     # The scheduler lock serializes journal writes. Reuse the same staging
     # path so an interrupted rename cannot accumulate temporary records.
@@ -208,7 +220,7 @@ save_active() {
 load_active() {
     local extra
     expected=$(read_attribute "$runtime/generation")
-    private_file "$journal/active" &&
+    journal_row "$journal/active" &&
         read -r job slot old_boot array_id disk_id0 disk_id1 role phase started evidence started_uptime due extra < "$journal/active" &&
         [ -z "$extra" ] && job_name "$job" && slot_name "$slot" && current_boot "$old_boot" &&
         number "$array_id" && number "$disk_id0" && number "$disk_id1" && number "$started" || return 1
@@ -1287,7 +1299,7 @@ load_plan() {
     p_retries=0 p_retry_boot=- p_retry_at=0 p_attempt=- p_attempt_time=0 p_attempt_due=0 p_attempt_sectors=-
     p_finished=- p_verified=- p_verified_time=0 p_verified_due=0 p_verified_sectors=- p_success=0
     [ -e "$file" ] || [ -L "$file" ] || return 0
-    private_file "$file" && read -r version p_schedule p_cursor p_origin p_due p_source p_alert \
+    journal_row "$file" && read -r version p_schedule p_cursor p_origin p_due p_source p_alert \
         p_retries p_retry_boot p_retry_at p_attempt p_attempt_time p_attempt_due p_attempt_sectors \
         p_finished p_verified p_verified_time p_verified_due p_verified_sectors p_success extra < "$file" &&
         [ "$version" = 1 ] && [ -z "$extra" ] || return 1
@@ -1393,6 +1405,13 @@ plan_job() {
     load_plan "$name" || return 1
     if [ "$p_verified" = passed ] && [ -f "$journal/coverage-$name" ]; then coverage_needed=yes; fi
     previous=$(plan_line)
+    # Preserve the original calendar and evidence while an explicit partial
+    # pause is unresolved. A changed policy cannot silently retire its debt.
+    if job_paused "$name" && [ "$p_attempt" = in_progress ] &&
+        [ "$active_job" != "$name" ] && [ "$schedule" != "$p_schedule" ]; then
+        eval "appointment_$index=null"
+        return 0
+    fi
     if [ "$p_schedule" = unknown ]; then migrate_plan "$name" || return 1; fi
     if [ "$clock_ready" = yes ]; then
         if [ "$p_schedule" != "$schedule" ]; then
@@ -1762,7 +1781,7 @@ render_jobs() {
 
 load_members() {
     local file=$journal/members-$1 result
-    private_file "$file" && read -r member_due member_boot member_array member_id0 member_id1 \
+    journal_row "$file" && read -r member_due member_boot member_array member_id0 member_id1 \
         member_results < "$file" && current_boot "$member_boot" || return 1
     number "$member_due" && number "$member_array" && number "$member_id0" && number "$member_id1" || return 1
     case "$member_results" in *[!a-z\ -]*) return 1 ;; esac
@@ -1776,6 +1795,7 @@ matching_members() {
     local result
     completed_members=0
     load_members "$job" &&
+        journal_row "$runtime/members-$job" &&
         [ "$member_due:$member_boot:$member_array:$member_id0:$member_id1" = "$due:$boot:$array_id:$disk_id0:$disk_id1" ] &&
         [ "$(read_attribute "$runtime/members-$job")" = "$expected" ] || return 1
     set -- $member_results
@@ -2040,6 +2060,16 @@ admission_reason() {
     reason=identity
     topology || return 1
     array_id=$current_array disk_id0=$id0 disk_id1=$id1 expected=$generation
+    # A second reboot after resume must never silently select disk zero.
+    if [ "$volume" = primary ] && [ "$job" != raid-check ]; then
+        load_plan "$job" || return 1
+        if [ "$p_attempt" = in_progress ]; then
+            [ "$p_attempt_due:$p_due" = "$due:$due" ] &&
+                matching_members && [ "$completed_members" -gt 0 ] &&
+                [ "$completed_members" -lt "$member_count" ] || return 1
+            if smart_primary "$job"; then [ "$member_results" = "passed -" ] || return 1; fi
+        fi
+    fi
     preflight || return 1
     if [ "$job" = raid-check ]; then
         check_volume || return 1
@@ -2085,44 +2115,60 @@ if [ "$job" = smart-short ]; then
 else
     slot=$(date -u -d "@$due" +%Y-%m)
 fi
-if [ "$job" != raid-check ] && matching_members && [ "$completed_members" -lt "$member_count" ]; then
-    role=$completed_members
+if [ "$job" != raid-check ]; then
+    if matching_members && [ "$completed_members" -lt "$member_count" ]; then role=$completed_members; fi
+    if [ "$volume" = primary ] && [ "$p_attempt" = in_progress ] && [ "$role" = 0 ]; then
+        publish deferred "$job" identity
+        exit 0
+    fi
 fi
 if [ "$job" = raid-check ]; then start_check; else start_smart; fi
 )
 
-parked_proof() {
-    local seal=$journal/park-$1
+partial_turn() {
+    [ "$enabled" = true ] && current_boot "$boot" && number "$stamp" &&
+    [ "$p_attempt_time" -ge "$p_due" ] && [ "$stamp" -ge "$p_attempt_time" ] &&
     [ "$coverage_ready" = yes ] && [ "$p_attempt" = in_progress ] &&
         [ "$p_due" != 0 ] && [ "$p_due" = "$p_attempt_due" ] && [ "$p_schedule" = "$schedule" ] &&
         [ "$stamp" -ge "$p_due" ] && [ "$((stamp-p_due))" -lt "$soft_limit" ] &&
         [ "$member_due:$member_results" = "$p_due:passed -" ] &&
-        private_file "$seal" &&
-        [ "$(read_attribute "$seal")" = "1 $coverage_md $schedule $p_attempt_time $member_due $member_boot $member_array $member_id0 $member_id1 passed -" ]
+        [ "$member_id0" != "$member_id1" ] &&
+        { [ "$member_boot" != "$boot" ] || [ "$member_array:$member_id0:$member_id1" = "$current_array:$id0:$id1" ]; }
+}
+parked_proof() {
+    local seal=$journal/park-$1 row expected_hash
+    partial_turn && journal_row "$seal" && IFS= read -r row < "$seal" || return 1
+    proof_line="1 $coverage_md $schedule $p_attempt_time $member_due $member_boot $member_array $member_id0 $member_id1 passed -"
+    [ "$row" = "$proof_line" ] && return 0
+    # Across a torn rebind only the two exact witnessed tuples are valid.
+    job_paused "$1" || return 1
+    expected_hash=$(printf '%s\n' "$proof_line" | sha256sum) || return 1
+    expected_hash=${expected_hash%% *}
+    case "$row" in *[!0-9a-f\ ]*) return 1 ;; esac
+    set -- $row
+    [ "$#" = 3 ] && [ "$1" = 2 ] && [ "${#2}:${#3}" = 64:64 ] &&
+        [ "$row" = "2 $2 $3" ] &&
+        { [ "$2" = "$expected_hash" ] || [ "$3" = "$expected_hash" ]; }
 }
 # Re-bind a parked pass only on explicit resume and with its exact original
 # turn, ordered disk identities and MD UUID. Ordinary boot checks stay intact.
 rebind_park() {
-    local seal=$journal/park-$selected after
-    [ "$p_attempt" = in_progress ] || return 0
-    # The current disk still owns an active attempt (possibly on role 1).
-    if [ -e "$journal/active" ] || [ -L "$journal/active" ]; then
-        local active
-        private_file "$journal/active" && read -r active _ < "$journal/active" || return 1
-        [ "$active" != "$selected" ] || return 0
-    fi
-    if ! load_members "$selected" || ! parked_proof "$selected"; then
-        # The old turn is no longer reusable, even on the same boot.
-        rm -f -- "$runtime/members-$selected"
-        return
-    fi
+    local seal=$journal/park-$selected after proof_line oldhash newhash final
+    load_members "$selected" && parked_proof "$selected" || return 1
     after="$p_due $boot $current_array $id0 $id1 passed -"
-    save_line "$journal/members-$selected" "$after" &&
-        save_line "$seal" "1 $coverage_md $schedule $p_attempt_time $after" &&
-        printf '%s\n' "$generation" > "$runtime/members-$selected" && sync_journal
+    final="1 $coverage_md $schedule $p_attempt_time $after"
+    oldhash=$(printf '%s\n' "$proof_line" | sha256sum) || return 1
+    newhash=$(printf '%s\n' "$final" | sha256sum) || return 1
+    save_line "$seal" "2 ${oldhash%% *} ${newhash%% *}" && sync_journal &&
+        save_line "$journal/members-$selected" "$after" && sync_journal &&
+        save_line "$seal" "$final" && sync_journal &&
+        load_members "$selected" && parked_proof "$selected" &&
+        printf '%s\n' "$generation" > "$runtime/members-$selected" &&
+        journal_row "$runtime/members-$selected" && [ "$(read_attribute "$runtime/members-$selected")" = "$generation" ]
 }
 smart_admin() {
-    local f=$journal/pause-$selected reply flag temp
+    local f=$journal/pause-$selected seal=$journal/park-$selected reply flag temp
+    local record existing= partial=no pending= proof_line item
     /usr/sbin/revival-state require >/dev/null && private_dir "$journal" || return 1
     if [ "$action" = paused ]; then
         if job_paused "$selected"; then printf 'true\n'; else printf 'false\n'; fi
@@ -2136,31 +2182,57 @@ smart_admin() {
         coverage_snapshot && smart_primary "$selected" || return 1
     coverage_ready=yes
     job_policy "$selected"
-    rm -f -- "$runtime/quiet-$selected" || return 1
-    if [ "$action" = pause ]; then
-        [ "$enabled" = true ] || return 1
-        if job_paused "$selected"; then
-            private_file "$f" && [ "$(read_attribute "$f")" = "1 $coverage_md" ] || return 1
+    record="1 $coverage_md"
+    if job_paused "$selected"; then
+        journal_row "$f" && IFS= read -r existing < "$f" || return 1
+        [ -n "$existing" ] || return 1
+    fi
+    if [ -e "$journal/active" ] || [ -L "$journal/active" ]; then
+        pending=$(load_active && printf '%s' "$job") || return 1
+    fi
+    if [ "$action" = certify-long ]; then
+        # The old image ignores pause. Keep its stop barrier across retirement.
+        for item in "$journal/active" "$journal"/*/active "$runtime/active" "$runtime"/*/active; do
+            [ ! -e "$item" ] && [ ! -L "$item" ] || return 1
+        done
+        [ "$p_attempt" = in_progress ] || return 1
+    fi
+    if [ "$pending" != "$selected" ] && [ "$p_attempt" = in_progress ]; then
+        partial=yes
+        load_members "$selected" && partial_turn || return 1
+        record="2 $coverage_md $schedule $p_due $p_attempt_time"
+        if [ -e "$seal" ] || [ -L "$seal" ]; then
+            parked_proof "$selected" || return 1
         else
-            # A parked v1 turn can be attested before a reboot only while
-            # its original boot and volatile generation are both available.
-            if [ "$p_attempt" = in_progress ] && [ "$p_attempt_due" = "$p_due" ] &&
-                [ "$p_due" != 0 ] && [ "$p_schedule" = "$schedule" ] &&
-                [ ! -e "$journal/active" ] && [ ! -L "$journal/active" ] &&
-                [ ! -e "$journal/park-$selected" ] && [ ! -L "$journal/park-$selected" ] &&
-                load_members "$selected" && [ "$member_results" = "passed -" ] &&
-                [ "$member_due:$member_boot:$member_array:$member_id0:$member_id1" = "$p_due:$boot:$current_array:$id0:$id1" ] &&
-                [ "$(read_attribute "$runtime/members-$selected")" = "$generation" ]; then
-                save_line "$journal/park-$selected" "1 $coverage_md $schedule $p_attempt_time $p_due $boot $current_array $id0 $id1 passed -" || return 1
-            fi
-            save_line "$f" "1 $coverage_md" && sync_journal || return 1
+            # One-time import from unmodified H3. A missing seal while
+            # paused is a fault, never an invitation to manufacture one.
+            [ -z "$existing" ] && [ "$action" != resume ] &&
+                [ "$member_boot:$member_array:$member_id0:$member_id1" = "$boot:$current_array:$id0:$id1" ] &&
+                journal_row "$runtime/members-$selected" && [ "$(read_attribute "$runtime/members-$selected")" = "$generation" ] &&
+                save_line "$seal" "1 $coverage_md $schedule $p_attempt_time $p_due $boot $current_array $id0 $id1 passed -" &&
+                sync_journal && parked_proof "$selected" || return 1
         fi
+        if [ "$action" = certify-long ]; then
+            [ "$member_boot:$member_array:$member_id0:$member_id1" = "$boot:$current_array:$id0:$id1" ] &&
+                journal_row "$runtime/members-$selected" && [ "$(read_attribute "$runtime/members-$selected")" = "$generation" ] || return 1
+        fi
+    fi
+    # A pause requested during an autonomous test may become partial when
+    # the member finishes. A partial pause can never become a plain one.
+    if [ -n "$existing" ]; then
+        [ "$existing" = "$record" ] || [ "$existing" = "1 $coverage_md" ] || return 1
+    fi
+    rm -f -- "$runtime/quiet-$selected" || return 1
+    if [ "$action" != resume ]; then
+        [ "$enabled" = true ] || return 1
+        if [ "$existing" != "$record" ]; then save_line "$f" "$record" || return 1; fi
+        sync_journal && journal_row "$f" && [ "$(read_attribute "$f")" = "$record" ] || return 1
         flag=true reply=paused
     else
-        private_file "$f" && [ "$(read_attribute "$f")" = "1 $coverage_md" ] || return 1
-        rebind_park || return 1
+        [ -n "$existing" ] || return 1
+        if [ "$partial" = yes ]; then rebind_park || return 1; fi
         rm -f -- "$f" || return 1
-        if ! sync_journal; then save_line "$f" "1 $coverage_md" || :; return 1; fi
+        if ! sync_journal; then save_line "$f" "$existing" || :; return 1; fi
         flag=false reply=resumed
     fi
     # Refresh the pause bit only. A CLI command never advances a tick.
@@ -2171,7 +2243,7 @@ smart_admin() {
     fi
     printf '%s\n' "$reply"
 }
-case "$action" in pause|resume|paused) smart_admin; exit ;; esac
+case "$action" in pause|resume|paused|certify-long) smart_admin; exit ;; esac
 
 # Obtain the mounted set without touching ATA. Include interrupted work on a
 # volume that has vanished so it cannot be confused with a future mount.
