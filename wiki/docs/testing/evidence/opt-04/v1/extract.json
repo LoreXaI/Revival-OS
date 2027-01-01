@@ -1,0 +1,848 @@
+{
+  "evidence_commit": "0e5b5064e5a1bcd48c7fad2f4c060167e79d7d52",
+  "exclusions": [
+    "unknown_exec_argv_result",
+    "no_power_state_from_s7",
+    "untraced_irq_and_capture_cost",
+    "no_subtraction_from_h3",
+    "masks64_704_separate",
+    "no_addition_of_nested_groups"
+  ],
+  "independent_fork_elapsed_medians_ns": {
+    "fork": 476310.0,
+    "fork_exec": 1307450.0,
+    "spawn": 1064605.0,
+    "vfork": 103197.5,
+    "vfork_exec": 945235.0
+  },
+  "pins": {
+    "hr-softirq-01/v2/ge0.json": "ece8c64f2c0ff3cda5cebbf42f52ce28c7c17684c2a57b9f856d57ad441bb415",
+    "opt-03/idle-v1/fork.json": "b8c47703e2658a162c15ba69ebf835e3a2ac8c40121af45f00a5f11a25e128f6",
+    "opt-03/idle-v1/idle.json": "6d76bc1cae44c88cb3350be4a74991a4fde1b0b76f7f92c1c9a09530203903cf",
+    "opt-03/idle-v1/thermal.json": "516cd3308fddf53410aa28980cf6a7bf801e11cad37a66958c319fc340cdaa3a",
+    "opt-03/lcd-v1/runs.json": "85e81ef29f1d1bb62fef32838b7ed8408a8ba15c692f60f83fd987da793cd964",
+    "raid1-bbl-02/phy-v1/services.json": "c7ccc8b1ba839f126418791f665f7e648a161288102f9d09fc8697f5d7ccb589"
+  },
+  "reference_h3": {
+    "closed": {
+      "births": 1099,
+      "busy": 692,
+      "busy_pct": 5.745122,
+      "elapsed_cs": 12045,
+      "ticks": 12045
+    },
+    "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+    "slices": [
+      {
+        "births": 344,
+        "busy": 223,
+        "busy_pct": 7.403718,
+        "elapsed_cs": 3012,
+        "ticks": 3012
+      },
+      {
+        "births": 159,
+        "busy": 75,
+        "busy_pct": 2.490867,
+        "elapsed_cs": 3011,
+        "ticks": 3011
+      },
+      {
+        "births": 391,
+        "busy": 247,
+        "busy_pct": 8.203255,
+        "elapsed_cs": 3011,
+        "ticks": 3011
+      },
+      {
+        "births": 205,
+        "busy": 147,
+        "busy_pct": 4.882099,
+        "elapsed_cs": 3011,
+        "ticks": 3011
+      }
+    ],
+    "source": "SIM09"
+  },
+  "schema": "opt04-s7-v1",
+  "sensitivity": {
+    "cache_removed_10s": {
+      "events": 5,
+      "mean_ns": 31941815,
+      "period_ns": 10000000000,
+      "pp_at_net_pct": {
+        "0": 0.0,
+        "100": 0.319418,
+        "25": 0.079855,
+        "50": 0.159709,
+        "75": 0.239564
+      }
+    },
+    "cache_removed_5s": {
+      "events": 5,
+      "mean_ns": 31941815,
+      "period_ns": 5000000000,
+      "pp_at_net_pct": {
+        "0": 0.0,
+        "100": 0.638836,
+        "25": 0.159709,
+        "50": 0.319418,
+        "75": 0.479127
+      }
+    },
+    "policy": {
+      "events": 2,
+      "mean_ns": 293737310,
+      "period_ns": 32639275955,
+      "pp_at_net_pct": {
+        "0": 0.0,
+        "100": 0.89995,
+        "25": 0.224988,
+        "50": 0.449975,
+        "75": 0.674963
+      }
+    },
+    "probe_mains_pair": {
+      "events": 2,
+      "mean_ns": 344503528,
+      "period_ns": 32639275955,
+      "pp_at_net_pct": {
+        "0": 0.0,
+        "100": 1.055488,
+        "25": 0.263872,
+        "50": 0.527744,
+        "75": 0.791616
+      }
+    },
+    "sha256": {
+      "events": 2,
+      "mean_ns": 11179130,
+      "period_ns": 32639275955,
+      "pp_at_net_pct": {
+        "0": 0.0,
+        "100": 0.034251,
+        "25": 0.008563,
+        "50": 0.017125,
+        "75": 0.025688
+      }
+    },
+    "state_subtrees_only": {
+      "events": 2,
+      "mean_ns": 199779865,
+      "period_ns": 32639275955,
+      "pp_at_net_pct": {
+        "0": 0.0,
+        "100": 0.612084,
+        "25": 0.153021,
+        "50": 0.306042,
+        "75": 0.459063
+      }
+    }
+  },
+  "source_check": {
+    "from_revision": "dc4bdf7b458dc0057e8beb51333e22f0b50993fa",
+    "policy_expected_sha256": "78b5040a3b10ca9ae5bc125bedbfac4151693a5b0a807d11db35e36edf1860b3",
+    "unchanged": [
+      "full-system/revival-state",
+      "full-system/storage-policy/storage-settings.sh",
+      "health-policy.sh",
+      "health.c/account",
+      "health.c/fingerprint",
+      "health.c/load_policy",
+      "health.c/observe",
+      "health.c/probe",
+      "health.c/run",
+      "health.c/sample",
+      "thermal-autonomy/stable/fan-sensors.sh",
+      "thermal-autonomy/stable/thermal-checkpoint.sh"
+    ]
+  },
+  "unmapped": [
+    "cadence01"
+  ],
+  "windows": {
+    "cadence04": {
+      "cached_pairs": [
+        {
+          "current_ns": 58869040,
+          "extra_tick_ns": 76130,
+          "open_tasks": 0,
+          "parts": {
+            "keep_cat_readlink": {
+              "residual_ns": 24819310,
+              "tasks": 4
+            },
+            "last_readlink": {
+              "residual_ns": 12799615,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 19700370,
+              "tasks": 4
+            }
+          },
+          "residual_ns": 57319295,
+          "tasks": 10,
+          "vector_ns": 1473615
+        }
+      ],
+      "mask": 704,
+      "samplers": []
+    },
+    "event01": {
+      "cached_pairs": [
+        {
+          "current_ns": 59688465,
+          "extra_tick_ns": 90375,
+          "open_tasks": 0,
+          "parts": {
+            "keep_cat_readlink": {
+              "residual_ns": 24803530,
+              "tasks": 4
+            },
+            "last_readlink": {
+              "residual_ns": 13240775,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 19671380,
+              "tasks": 4
+            }
+          },
+          "residual_ns": 57715685,
+          "tasks": 10,
+          "vector_ns": 1882405
+        }
+      ],
+      "mask": 704,
+      "samplers": [
+        {
+          "birth_ns": 3394190601000,
+          "groups": {
+            "other": {
+              "residual_ns": 20456360,
+              "tasks": 3
+            },
+            "policy": {
+              "residual_ns": 303479840,
+              "tasks": 46
+            },
+            "probe_0": {
+              "residual_ns": 119795460,
+              "tasks": 3
+            },
+            "sha256": {
+              "residual_ns": 11705420,
+              "tasks": 2
+            }
+          },
+          "policy_main": {
+            "before_first_run_ns": 99195,
+            "current_ns": 19882880,
+            "extra_tick_ns": 57535,
+            "observed_ns": 690725590,
+            "open_tasks": 0,
+            "ordinal": 18,
+            "residual_ns": 19002460,
+            "runnable_ns": 44750005,
+            "switched_out_ns": {
+              "1": 382943915,
+              "8193": 243049595
+            },
+            "tasks": 1,
+            "vector_ns": 822885
+          },
+          "policy_parts": {
+            "other_commands": {
+              "residual_ns": 63901685,
+              "tasks": 11
+            },
+            "policy_shell": {
+              "residual_ns": 19002460,
+              "tasks": 1
+            },
+            "state_children": {
+              "residual_ns": 175812005,
+              "tasks": 28
+            },
+            "state_scripts": {
+              "residual_ns": 32204070,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 12559620,
+              "tasks": 4
+            }
+          },
+          "probes": [
+            {
+              "branch": {
+                "current_ns": 121881435,
+                "extra_tick_ns": 381060,
+                "open_tasks": 2,
+                "residual_ns": 119795460,
+                "tasks": 3,
+                "vector_ns": 1704915
+              },
+              "helper": {
+                "before_first_run_ns": 7370,
+                "current_ns": 660695,
+                "extra_tick_ns": 0,
+                "observed_ns": 716815,
+                "open_tasks": 0,
+                "ordinal": 75,
+                "residual_ns": 408680,
+                "runnable_ns": 48750,
+                "switched_out_ns": {},
+                "tasks": 1,
+                "vector_ns": 252015
+              },
+              "main": {
+                "before_first_run_ns": 41255,
+                "current_ns": 120623215,
+                "extra_tick_ns": 381060,
+                "observed_ns": 224668875,
+                "open_tasks": 1,
+                "ordinal": 74,
+                "residual_ns": 118789255,
+                "runnable_ns": 103355605,
+                "switched_out_ns": {
+                  "8193": 19075,
+                  "8450": 629725
+                },
+                "tasks": 1,
+                "vector_ns": 1452900
+              },
+              "watchdog": {
+                "before_first_run_ns": 6310745,
+                "current_ns": 597525,
+                "extra_tick_ns": 0,
+                "observed_ns": 6908270,
+                "open_tasks": 1,
+                "ordinal": 76,
+                "residual_ns": 597525,
+                "runnable_ns": 0,
+                "switched_out_ns": {},
+                "tasks": 1,
+                "vector_ns": 0
+              }
+            }
+          ],
+          "rx_ready_residual_ns": {
+            "other": 20456360,
+            "policy": 303479840,
+            "probe_0": 21642970,
+            "sha256": 11705420
+          }
+        }
+      ]
+    },
+    "idle0": {
+      "cached_pairs": [
+        {
+          "current_ns": 56058285,
+          "extra_tick_ns": null,
+          "open_tasks": 0,
+          "parts": {
+            "keep_cat_readlink": {
+              "residual_ns": 24082470,
+              "tasks": 4
+            },
+            "last_readlink": {
+              "residual_ns": 12845130,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 19092110,
+              "tasks": 4
+            }
+          },
+          "residual_ns": 56019710,
+          "tasks": 10,
+          "vector_ns": 38575
+        },
+        {
+          "current_ns": 55426025,
+          "extra_tick_ns": null,
+          "open_tasks": 0,
+          "parts": {
+            "keep_cat_readlink": {
+              "residual_ns": 23678915,
+              "tasks": 4
+            },
+            "last_readlink": {
+              "residual_ns": 12668275,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 18987720,
+              "tasks": 4
+            }
+          },
+          "residual_ns": 55334910,
+          "tasks": 10,
+          "vector_ns": 91115
+        }
+      ],
+      "mask": 64,
+      "samplers": [
+        {
+          "birth_ns": 4174240123070,
+          "groups": {
+            "other": {
+              "residual_ns": 42339865,
+              "tasks": 3
+            },
+            "policy": {
+              "residual_ns": 293792760,
+              "tasks": 46
+            },
+            "probe_0": {
+              "residual_ns": 173865305,
+              "tasks": 3
+            },
+            "probe_1": {
+              "residual_ns": 173443990,
+              "tasks": 3
+            },
+            "sha256": {
+              "residual_ns": 11334805,
+              "tasks": 2
+            }
+          },
+          "policy_main": {
+            "before_first_run_ns": 57170,
+            "current_ns": 18648885,
+            "extra_tick_ns": null,
+            "observed_ns": 357742905,
+            "open_tasks": 0,
+            "ordinal": 31,
+            "residual_ns": 18636145,
+            "runnable_ns": 38211255,
+            "switched_out_ns": {
+              "1": 195288790,
+              "8193": 105536805
+            },
+            "tasks": 1,
+            "vector_ns": 12740
+          },
+          "policy_parts": {
+            "other_commands": {
+              "residual_ns": 63520910,
+              "tasks": 11
+            },
+            "policy_shell": {
+              "residual_ns": 18636145,
+              "tasks": 1
+            },
+            "state_children": {
+              "residual_ns": 169270095,
+              "tasks": 28
+            },
+            "state_scripts": {
+              "residual_ns": 30248385,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 12117225,
+              "tasks": 4
+            }
+          },
+          "probes": [
+            {
+              "branch": {
+                "current_ns": 173910850,
+                "extra_tick_ns": null,
+                "open_tasks": 0,
+                "residual_ns": 173865305,
+                "tasks": 3,
+                "vector_ns": 45545
+              },
+              "helper": {
+                "before_first_run_ns": 53175,
+                "current_ns": 402325,
+                "extra_tick_ns": null,
+                "observed_ns": 476875,
+                "open_tasks": 0,
+                "ordinal": 87,
+                "residual_ns": 402325,
+                "runnable_ns": 21375,
+                "switched_out_ns": {},
+                "tasks": 1,
+                "vector_ns": 0
+              },
+              "main": {
+                "after_switch_state2_residual_ns": 2483735,
+                "before_first_run_ns": 51615,
+                "current_ns": 172067695,
+                "extra_tick_ns": null,
+                "observed_ns": 176267135,
+                "open_tasks": 0,
+                "ordinal": 86,
+                "residual_ns": 172022150,
+                "runnable_ns": 3668730,
+                "switched_out_ns": {
+                  "2": 60750,
+                  "8450": 418345
+                },
+                "tasks": 1,
+                "through_switch_state2_residual_ns": 169538415,
+                "vector_ns": 45545
+              },
+              "watchdog": {
+                "before_first_run_ns": 81820,
+                "current_ns": 1440830,
+                "extra_tick_ns": null,
+                "observed_ns": 1004490610,
+                "open_tasks": 0,
+                "ordinal": 88,
+                "residual_ns": 1440830,
+                "runnable_ns": 3695,
+                "switched_out_ns": {
+                  "8193": 1002964265
+                },
+                "tasks": 1,
+                "vector_ns": 0
+              }
+            },
+            {
+              "branch": {
+                "current_ns": 173493415,
+                "extra_tick_ns": null,
+                "open_tasks": 0,
+                "residual_ns": 173443990,
+                "tasks": 3,
+                "vector_ns": 49425
+              },
+              "helper": {
+                "before_first_run_ns": 73305,
+                "current_ns": 301060,
+                "extra_tick_ns": null,
+                "observed_ns": 374365,
+                "open_tasks": 0,
+                "ordinal": 90,
+                "residual_ns": 301060,
+                "runnable_ns": 0,
+                "switched_out_ns": {},
+                "tasks": 1,
+                "vector_ns": 0
+              },
+              "main": {
+                "after_switch_state2_residual_ns": 2488215,
+                "before_first_run_ns": 71590,
+                "current_ns": 171601650,
+                "extra_tick_ns": null,
+                "observed_ns": 173178200,
+                "open_tasks": 0,
+                "ordinal": 89,
+                "residual_ns": 171552225,
+                "runnable_ns": 1105905,
+                "switched_out_ns": {
+                  "2": 59850,
+                  "8450": 339205
+                },
+                "tasks": 1,
+                "through_switch_state2_residual_ns": 169064010,
+                "vector_ns": 49425
+              },
+              "watchdog": {
+                "before_first_run_ns": 59450,
+                "current_ns": 1590705,
+                "extra_tick_ns": null,
+                "observed_ns": 1005920785,
+                "open_tasks": 0,
+                "ordinal": 91,
+                "residual_ns": 1590705,
+                "runnable_ns": 4875,
+                "switched_out_ns": {
+                  "8193": 1004265755
+                },
+                "tasks": 1,
+                "vector_ns": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "idle1": {
+      "cached_pairs": [
+        {
+          "current_ns": 55446400,
+          "extra_tick_ns": null,
+          "open_tasks": 0,
+          "parts": {
+            "keep_cat_readlink": {
+              "residual_ns": 23773290,
+              "tasks": 4
+            },
+            "last_readlink": {
+              "residual_ns": 12834850,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 18753290,
+              "tasks": 4
+            }
+          },
+          "residual_ns": 55361430,
+          "tasks": 10,
+          "vector_ns": 84970
+        },
+        {
+          "current_ns": 58754585,
+          "extra_tick_ns": null,
+          "open_tasks": 0,
+          "parts": {
+            "keep_cat_readlink": {
+              "residual_ns": 25373575,
+              "tasks": 4
+            },
+            "last_readlink": {
+              "residual_ns": 13108090,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 20071085,
+              "tasks": 4
+            }
+          },
+          "residual_ns": 58552750,
+          "tasks": 10,
+          "vector_ns": 201835
+        },
+        {
+          "current_ns": 55165165,
+          "extra_tick_ns": null,
+          "open_tasks": 0,
+          "parts": {
+            "keep_cat_readlink": {
+              "residual_ns": 23750875,
+              "tasks": 4
+            },
+            "last_readlink": {
+              "residual_ns": 12590085,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 18758440,
+              "tasks": 4
+            }
+          },
+          "residual_ns": 55099400,
+          "tasks": 10,
+          "vector_ns": 65765
+        }
+      ],
+      "mask": 64,
+      "samplers": [
+        {
+          "birth_ns": 4206879399025,
+          "groups": {
+            "other": {
+              "residual_ns": 42135405,
+              "tasks": 3
+            },
+            "policy": {
+              "residual_ns": 293681860,
+              "tasks": 46
+            },
+            "probe_0": {
+              "residual_ns": 173808755,
+              "tasks": 3
+            },
+            "probe_1": {
+              "residual_ns": 173638080,
+              "tasks": 3
+            },
+            "sha256": {
+              "residual_ns": 11023455,
+              "tasks": 2
+            }
+          },
+          "policy_main": {
+            "before_first_run_ns": 57635,
+            "current_ns": 18193455,
+            "extra_tick_ns": null,
+            "observed_ns": 299175395,
+            "open_tasks": 0,
+            "ordinal": 96,
+            "residual_ns": 18155765,
+            "runnable_ns": 23659095,
+            "switched_out_ns": {
+              "1": 150338020,
+              "8193": 106927190
+            },
+            "tasks": 1,
+            "vector_ns": 37690
+          },
+          "policy_parts": {
+            "other_commands": {
+              "residual_ns": 63139620,
+              "tasks": 11
+            },
+            "policy_shell": {
+              "residual_ns": 18155765,
+              "tasks": 1
+            },
+            "state_children": {
+              "residual_ns": 169455420,
+              "tasks": 28
+            },
+            "state_scripts": {
+              "residual_ns": 30585830,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 12345225,
+              "tasks": 4
+            }
+          },
+          "probes": [
+            {
+              "branch": {
+                "current_ns": 173820050,
+                "extra_tick_ns": null,
+                "open_tasks": 1,
+                "residual_ns": 173808755,
+                "tasks": 3,
+                "vector_ns": 11295
+              },
+              "helper": {
+                "before_first_run_ns": 36240,
+                "current_ns": 393355,
+                "extra_tick_ns": null,
+                "observed_ns": 429595,
+                "open_tasks": 0,
+                "ordinal": 143,
+                "residual_ns": 393355,
+                "runnable_ns": 0,
+                "switched_out_ns": {},
+                "tasks": 1,
+                "vector_ns": 0
+              },
+              "main": {
+                "after_switch_state2_residual_ns": 2554890,
+                "before_first_run_ns": 55895,
+                "current_ns": 172723290,
+                "extra_tick_ns": null,
+                "observed_ns": 176871520,
+                "open_tasks": 0,
+                "ordinal": 142,
+                "residual_ns": 172711995,
+                "runnable_ns": 3641275,
+                "switched_out_ns": {
+                  "2": 59135,
+                  "8450": 391925
+                },
+                "tasks": 1,
+                "through_switch_state2_residual_ns": 170157105,
+                "vector_ns": 11295
+              },
+              "watchdog": {
+                "before_first_run_ns": 60705,
+                "current_ns": 703405,
+                "extra_tick_ns": null,
+                "observed_ns": 764110,
+                "open_tasks": 1,
+                "ordinal": 144,
+                "residual_ns": 703405,
+                "runnable_ns": 0,
+                "switched_out_ns": {},
+                "tasks": 1,
+                "vector_ns": 0
+              }
+            },
+            {
+              "branch": {
+                "current_ns": 173810480,
+                "extra_tick_ns": null,
+                "open_tasks": 1,
+                "residual_ns": 173638080,
+                "tasks": 3,
+                "vector_ns": 172400
+              },
+              "helper": {
+                "before_first_run_ns": 73815,
+                "current_ns": 287725,
+                "extra_tick_ns": null,
+                "observed_ns": 361540,
+                "open_tasks": 0,
+                "ordinal": 146,
+                "residual_ns": 287725,
+                "runnable_ns": 0,
+                "switched_out_ns": {},
+                "tasks": 1,
+                "vector_ns": 0
+              },
+              "main": {
+                "after_switch_state2_residual_ns": 2488085,
+                "before_first_run_ns": 69460,
+                "current_ns": 172893085,
+                "extra_tick_ns": null,
+                "observed_ns": 175333355,
+                "open_tasks": 0,
+                "ordinal": 145,
+                "residual_ns": 172720685,
+                "runnable_ns": 1985240,
+                "switched_out_ns": {
+                  "2": 59625,
+                  "8450": 325945
+                },
+                "tasks": 1,
+                "through_switch_state2_residual_ns": 170232600,
+                "vector_ns": 172400
+              },
+              "watchdog": {
+                "before_first_run_ns": 58015,
+                "current_ns": 629670,
+                "extra_tick_ns": null,
+                "observed_ns": 687685,
+                "open_tasks": 1,
+                "ordinal": 147,
+                "residual_ns": 629670,
+                "runnable_ns": 0,
+                "switched_out_ns": {},
+                "tasks": 1,
+                "vector_ns": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pulse50001": {
+      "cached_pairs": [
+        {
+          "current_ns": 61460770,
+          "extra_tick_ns": 81755,
+          "open_tasks": 0,
+          "parts": {
+            "keep_cat_readlink": {
+              "residual_ns": 24853725,
+              "tasks": 4
+            },
+            "last_readlink": {
+              "residual_ns": 13050470,
+              "tasks": 2
+            },
+            "substitutions": {
+              "residual_ns": 19321680,
+              "tasks": 4
+            }
+          },
+          "residual_ns": 57225875,
+          "tasks": 10,
+          "vector_ns": 4153140
+        }
+      ],
+      "mask": 704,
+      "samplers": []
+    },
+    "reopen30001": {
+      "cached_pairs": [],
+      "mask": 704,
+      "samplers": []
+    }
+  }
+}

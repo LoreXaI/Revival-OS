@@ -1,0 +1,28 @@
+{
+  "attachments": {
+    "extract.json": "1b8876fef7c629e6c3013aacf0c6ea5e840302522870eb21fa378ce492606359"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Contatori S7 storici. Assenti argv, exec e comando ATA. Nessuna previsione H3.",
+  "reproduce": "cd tools/kirkwood-sim && python3 -IB opt04/replay.py --verify",
+  "sources": [
+    {
+      "commit": "a227419e54bb097f00d5cdaa82b0e84b1ad12e10",
+      "path": "tools/kirkwood-sim/opt04/replay.py",
+      "sha256": "25fee7a92299b78d3188b494ea8a95ae3bb79466c3be5d5e441a7e05cfdb6bfe"
+    },
+    {
+      "commit": "a227419e54bb097f00d5cdaa82b0e84b1ad12e10",
+      "path": "tools/kirkwood-sim/opt04/test_replay.py",
+      "sha256": "a623d935a0753161c8583acffd3dfdca8330ff9401ede9d5b5badf7a4472630d"
+    },
+    {
+      "commit": "a227419e54bb097f00d5cdaa82b0e84b1ad12e10",
+      "path": "tools/kirkwood-sim/opt04/extract.json",
+      "sha256": "1b8876fef7c629e6c3013aacf0c6ea5e840302522870eb21fa378ce492606359"
+    }
+  ],
+  "topic": "opt-04",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "v1"
+}

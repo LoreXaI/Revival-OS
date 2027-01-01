@@ -1,5 +1,7 @@
 # Collaudi
 
+**[OPT-04 · Quanto costa Health?](opt-04.md)** · Lettura degli intervalli S7.
+
 **[SIM-09 · Quali prove fare su DIAG v3?](sim09.md)** · Fondo H3 e selezione delle prove TX, RA e RX.
 
 **[Kirkwood 1.91 · Tempi H3](h3-timing.md)** · Ethernet, CPU a riposo e letture RAID1.
