@@ -74,7 +74,7 @@ cd tools/opt-04
 python3 -B startup/smart.py "$CC" "$img" "$QEMU"
 python3 -B -m unittest test_long
 m="$R/out/lab-results/diag-v3-final/b/smart-monitor"
-python3 -B long_test.py "$m/sample-01" "$m/sample-02"
+python3 -B long_test.py "$m/sample-01" "$m/sample-02" "$m/sample-03"
 ```
 
 smart.py confronta il binario smartctl della p1, in isolamento come
