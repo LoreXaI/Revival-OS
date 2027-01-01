@@ -1,0 +1,33 @@
+{
+  "attachments": {
+    "idle.json": "45cef1b5e7247c257ec022d589bb0202ce24172213d0d26b06089d1e7a03b281"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Coppia osservativa sullo stesso avvio. Ordine fisso. Senza fit, inferenza causale o sottrazione sotto carico.",
+  "reproduce": "Da tools/kirkwood-sim eseguire python3 -B h3rc2.py --verify e python3 -B -m unittest test_h3rc2. Servono gli oggetti Git 000730d7 e 9631e2c2.",
+  "sources": [
+    {
+      "commit": "e6beff1bed46fb259d9bb5ed4541c27cda149a67",
+      "path": "tools/kirkwood-sim/h3rc2.py",
+      "sha256": "0b1ea6f6b905812bf659adb9fe8e9fd9cc8341d714cc8cb0fb36687f0247d801"
+    },
+    {
+      "commit": "e6beff1bed46fb259d9bb5ed4541c27cda149a67",
+      "path": "tools/kirkwood-sim/test_h3rc2.py",
+      "sha256": "55cd5fc44b3a1f3fd3b0f2f4e5649391424466c56791635ad6e8cd126913636b"
+    },
+    {
+      "commit": "c577b30a70321862de0cf342e6c4944e9763dba5",
+      "path": "tools/kirkwood-sim/diagv3/observations.py",
+      "sha256": "85423191eadf94865f718d872dc860c4f1042ec08552132b05eb0e932ace8045"
+    },
+    {
+      "commit": "fc45c257f8a77b933b8438d9c68445c7d41b357d",
+      "path": "tools/kirkwood-sim/dataset/__init__.py",
+      "sha256": "f07b37aad4a1c9bf868bdb2b0a53a2a924d28daa15eff592faa853b92bb9b802"
+    }
+  ],
+  "topic": "sim09",
+  "units": "tick HZ100, centesimi di secondo, percentuali, punti percentuali, conteggi, SHA256",
+  "version": "rc2-v1"
+}

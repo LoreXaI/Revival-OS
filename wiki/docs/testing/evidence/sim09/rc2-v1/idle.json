@@ -1,0 +1,244 @@
+{
+  "block_io": 0,
+  "causal": false,
+  "closed_minus_sim09_pp": -0.628612,
+  "cpu_cycles": null,
+  "dataset_id": "47622eecd829e032928a8c0ec1b6be604bcd2f9ae6a836331a82752d25477538",
+  "fit_allowed": false,
+  "historical_sim09_closed": {
+    "busy_pct": 5.745122,
+    "busy_ticks": 692,
+    "total_ticks": 12045
+  },
+  "nfs_reads_writes": 0,
+  "overview_minus_closed_pp": 0.35658,
+  "p1": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+  "power_probes_by_role": {
+    "between_windows": [
+      1,
+      1
+    ],
+    "closed": [
+      4,
+      4
+    ],
+    "open": [
+      4,
+      4
+    ]
+  },
+  "release": "1.91-rc2",
+  "smart_acquisitions": 0,
+  "smart_attempts": 0,
+  "sources": {
+    "000730d7a9350ee7f023176b7795a3905afd71fd:tools/hr-softirq-01/idle_cpu.py": "808969c41f07c5c342e333bcf28b429e9d819a48f54757f86d30a293a15c8912",
+    "000730d7a9350ee7f023176b7795a3905afd71fd:wiki/docs/testing/evidence/opt-03/cpu-rc2-v1/disks.json": "41d1736346197239723b2c000c53e416cc307c7f755eeed67979c801084726b0",
+    "000730d7a9350ee7f023176b7795a3905afd71fd:wiki/docs/testing/evidence/opt-03/cpu-rc2-v1/report.json": "2b264372b9fbe76c8180b57fc24fe1a9d2861f576af56a9974fd8039fb637603",
+    "000730d7a9350ee7f023176b7795a3905afd71fd:wiki/docs/testing/evidence/opt-03/cpu-rc2-v1/samples.json": "a27a54c90f80bc3716517e978860ffc124bb472092cadfe65e8e9832f446a1ce",
+    "000730d7a9350ee7f023176b7795a3905afd71fd:wiki/docs/testing/evidence/opt-03/cpu-rc2-v1/sources.json": "74f68f14491cb37878c2531ee712e441d5b65e23346e617c378c2002c06ddf7c",
+    "9631e2c27a49d1c1ab11ed4c15f1ef25c1a11441:wiki/docs/testing/evidence/sim09/v1/idle.json": "7b42e173a563c6d71fb110890bb6db7ba7c34831eecd4853912eaebe7f632305"
+  },
+  "views": {
+    "closed": {
+      "busy_pct": 5.11651,
+      "busy_ticks": 617,
+      "dashboard_connections_at_edges": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "elapsed_cs": 12060,
+      "intervals": [
+        {
+          "busy_pct": 9.748011,
+          "busy_ticks": 294,
+          "elapsed_cs": 3017,
+          "iowait_pct": 0.0,
+          "tasks": 516,
+          "ticks": {
+            "idle": 2722,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 3,
+            "steal": 0,
+            "system": 215,
+            "user": 76
+          },
+          "total_ticks": 3016
+        },
+        {
+          "busy_pct": 2.455209,
+          "busy_ticks": 74,
+          "elapsed_cs": 3014,
+          "iowait_pct": 0.0,
+          "tasks": 143,
+          "ticks": {
+            "idle": 2940,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 2,
+            "steal": 0,
+            "system": 52,
+            "user": 20
+          },
+          "total_ticks": 3014
+        },
+        {
+          "busy_pct": 5.339967,
+          "busy_ticks": 161,
+          "elapsed_cs": 3015,
+          "iowait_pct": 0.0,
+          "tasks": 294,
+          "ticks": {
+            "idle": 2854,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 1,
+            "steal": 0,
+            "system": 120,
+            "user": 40
+          },
+          "total_ticks": 3015
+        },
+        {
+          "busy_pct": 2.919708,
+          "busy_ticks": 88,
+          "elapsed_cs": 3014,
+          "iowait_pct": 0.0,
+          "tasks": 149,
+          "ticks": {
+            "idle": 2926,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 1,
+            "steal": 0,
+            "system": 62,
+            "user": 25
+          },
+          "total_ticks": 3014
+        }
+      ],
+      "iowait_pct": 0.0,
+      "tasks": 1102,
+      "tasks_per_s": 9.1376,
+      "ticks": {
+        "idle": 11442,
+        "iowait": 0,
+        "irq": 0,
+        "nice": 0,
+        "softirq": 7,
+        "steal": 0,
+        "system": 449,
+        "user": 161
+      },
+      "total_ticks": 12059
+    },
+    "overview": {
+      "busy_pct": 5.473091,
+      "busy_ticks": 660,
+      "dashboard_connections_at_edges": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "elapsed_cs": 12060,
+      "intervals": [
+        {
+          "busy_pct": 3.713528,
+          "busy_ticks": 112,
+          "elapsed_cs": 3017,
+          "iowait_pct": 0.0,
+          "tasks": 189,
+          "ticks": {
+            "idle": 2904,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 2,
+            "steal": 0,
+            "system": 79,
+            "user": 31
+          },
+          "total_ticks": 3016
+        },
+        {
+          "busy_pct": 6.666667,
+          "busy_ticks": 201,
+          "elapsed_cs": 3015,
+          "iowait_pct": 0.033167,
+          "tasks": 335,
+          "ticks": {
+            "idle": 2813,
+            "iowait": 1,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 4,
+            "steal": 0,
+            "system": 154,
+            "user": 43
+          },
+          "total_ticks": 3015
+        },
+        {
+          "busy_pct": 3.251493,
+          "busy_ticks": 98,
+          "elapsed_cs": 3014,
+          "iowait_pct": 0.066357,
+          "tasks": 169,
+          "ticks": {
+            "idle": 2914,
+            "iowait": 2,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 3,
+            "steal": 0,
+            "system": 73,
+            "user": 22
+          },
+          "total_ticks": 3014
+        },
+        {
+          "busy_pct": 8.261447,
+          "busy_ticks": 249,
+          "elapsed_cs": 3014,
+          "iowait_pct": 0.0,
+          "tasks": 404,
+          "ticks": {
+            "idle": 2765,
+            "iowait": 0,
+            "irq": 0,
+            "nice": 0,
+            "softirq": 1,
+            "steal": 0,
+            "system": 179,
+            "user": 69
+          },
+          "total_ticks": 3014
+        }
+      ],
+      "iowait_pct": 0.024878,
+      "tasks": 1097,
+      "tasks_per_s": 9.0962,
+      "ticks": {
+        "idle": 11396,
+        "iowait": 3,
+        "irq": 0,
+        "nice": 0,
+        "softirq": 10,
+        "steal": 0,
+        "system": 485,
+        "user": 165
+      },
+      "total_ticks": 12059
+    }
+  },
+  "wakes": 0
+}

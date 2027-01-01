@@ -1,14 +1,52 @@
 # SIM-09 · Quali prove fare su DIAG v3?
 
 **Prima guard e GROW512 separati. Per RX2 cominciare con NFS su RAM e
-misurare CB128 anche durante TX.** La nuova H3 ordinaria usa il 5,75% del
-core nella finestra a riposo. Non sottrarre questa percentuale dalle prove
+misurare CB128 anche durante TX.** La [H3 RC2](#h3-rc2) occupa il 5,12% del core a dashboard chiusa. Non sottrarre questa percentuale dalle prove
 di carico. Ciascun diagnostico richiede il proprio riferimento disarmato.
 
 Revival OS 1.91 sperimentale, Kirkwood 88F6282, Linux 6.12.119 H3.
 [Tempi H3](h3-timing.md) · [DIAG v3](diag-v3.md) ·
 [Metodo su main](https://github.com/LoreXaI/Revival-OS/blob/cde24dfb2c6046bbd2210ba141eaf0aff283e4ce/wiki/docs/testing/metodo-laboratorio.md)
 · [Criteri congelati](https://github.com/LoreXaI/Revival-OS/blob/d5c89317d9f48aa839932e8a2636073f66f389dc/tools/kirkwood-sim/sim09/PLAN.md).
+
+## H3 RC2
+
+**Sulla 1.91-rc2 la CPU occupata a riposo è al 5,12% con dashboard chiusa e al 5,47% con Panoramica.**
+B ha osservato un'unica coppia sullo stesso avvio, nell'ordine indicato, con entrambi i dischi in standby naturale.
+La p1 `67d1d758` include la politica termica OPT-04 e SMART-FINAL. Il simulatore conserva la RC2 come
+serie fisica distinta da SIM-09 v1. Non cambia la selezione storica dei diagnostici.
+
+| Vista | Durata | Tick occupati / totali | CPU | Tick iowait | Creazioni task | Min–max CPU su 4 intervalli |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chiusa | 120,60 s | 617 / 12.059 | 5,116510% | 0 | 1.102 | 2,46–9,75% |
+| Panoramica | 120,60 s | 660 / 12.059 | 5,473091% | 3 | 1.097 | 3,25–8,26% |
+
+Si sommano gli otto campi di CPU e si escludono idle e iowait dal numeratore.
+La differenza di 43 tick equivale a +0,356580 punti percentuali. La RC2 chiusa si trova
+0,628612 punti sotto il riferimento storico chiuso. I due confronti descrivono queste
+finestre. La variabilità fra intervalli supera la distanza fra le medie. Mancano
+repliche e ordine inverso per attribuire il delta alla vista. Il confronto storico
+non isola il costo termico. Raccolta inclusa, cicli hardware ignoti.
+
+L'operatore ha confermato Panoramica in primo piano. Zero connessioni web ai cinque bordi
+per vista non escludono richieste brevi fra i campioni. Per disco si contano quattro
+sonde energetiche nella prima finestra, una nel passaggio e quattro nella seconda.
+Nessun risveglio osservato, tentativo SMART, acquisizione SMART o incremento dei contatori
+di blocco e delle READ/WRITE NFS, passaggio compreso. La pubblicazione Health avanza,
+il timestamp SMART resta invariato. Usare questi intervalli per descrivere la quiete
+a dischi fermi. Non sottrarli da misure sotto carico.
+
+[Profilo RC2 e sorgenti](evidence/sim09/rc2-v1/idle.json) ·
+[Manifesto](evidence/sim09/rc2-v1/manifest.json) ·
+[Impronte](evidence/sim09/rc2-v1/SHA256SUMS.txt) ·
+[Acquisizione OPT-03](https://github.com/LoreXaI/Revival-OS/tree/000730d7a9350ee7f023176b7795a3905afd71fd/wiki/docs/testing/evidence/opt-03/cpu-rc2-v1).
+
+Da `tools/kirkwood-sim`, con gli oggetti Git di candidata `000730d7` e simulatore
+`9631e2c2`, eseguire `python3 -B h3rc2.py --verify`. Con `--out` e una cartella
+nuova esterna si ottengono il profilo e il dataset Kirkwood `47622eec`, due viste
+nella stessa sessione e otto intervalli contigui per gruppi di quattro. Il passaggio
+fra le viste resta fuori dai tempi CPU. Regressione con `python3 -B -m unittest test_h3rc2`.
+Il replay `python3 -B -m sim09 --verify` riproduce ancora la sola serie storica.
 
 ## Quanto lavoro di fondo rimane sulla 1.91?
 
@@ -36,7 +74,7 @@ nel totale. Non coprono il costo indiretto di tutti i servizi. I 15.137
 interrupt sono eventi. Mancano contatori hardware dei cicli CPU.
 La P4 derivata chiusa era al 9,09% su 300 s, scarto descrittivo di
 −3,345 punti. La 96 con Panoramica aperta era al 10,16%. Cambiano
-versioni, vista e durate. Resta senza misura la nuova H3 a vista aperta.
+versioni, vista e durate. La p1 bfbc1f3f resta senza misura a vista aperta.
 
 Trasferire i quattro tassi costanti su 2,3191 s darebbe da 57,8 a 190,2 ms
 occupati. È un confronto di scale ipotetico. A dischi attivi cambiano le
