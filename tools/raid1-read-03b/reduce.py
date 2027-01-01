@@ -14,10 +14,13 @@ need=ref['need']
 K1='ee797346b094dcea7b430d83e831f6f4032c52b6d352f9f48c2d38901157458a'
 K2='27dcaf4a6a6aa304f57874aa7a66bd39343c51808dc476ca3e9b8c05037ee86d'
 
+K3='4a3c5be50fd475ff400369a784c4144b2ecdd722cbbb327362133a8c9912fddb'
+AUTO='39ab99944a891b5e0f7c2b7be9804cbc2885531ddaec4c38bc56f67779743771'
+
 def reduce(folder):
     run=folder/'run'
     kernel=json.loads((run/'start.json').read_text())['boot']['kernel']
-    need(kernel in (K1,K2))
+    need(kernel in (K1,K2,K3,AUTO))
     def extended(label,text):
         # The pilot counted only sync and unexpected inside breaks.
         # Keep raw counters; reconcile only in the legacy assertion below.
@@ -30,6 +33,10 @@ def reduce(folder):
                 w[7]=str(int(w[7])+int(w[20]))
                 line=' '.join(w)
             clean.append(line)
+        if kernel==AUTO:
+            auto=ref['rows'](text,'AUTOMATIC ')
+            need(auto==[[0,128],[1,128]] and 'PASS-AUTO two files reopen no controller' in text)
+            return dict(service='local',observed_pages=auto)
         o=ref['dose'](label,clean)
         if 'final' in o and saved:
             o['final']['breaks']=saved[-1]
@@ -50,7 +57,12 @@ def reduce(folder):
             o['hot_kib_resident_pages']=ref['rows'](text,'HOT ')
         return o
     fn=ref['reduce']
-    return types.FunctionType(fn.__code__,dict(fn.__globals__,KERNEL=kernel,dose=extended))(folder)
+    o=types.FunctionType(fn.__code__,dict(fn.__globals__,KERNEL=kernel,dose=extended))(folder)
+    if folder.name=='confirm':
+        need('PASS-KEEPER' in (run/'console').read_text())
+        o['keeper']=hashlib.sha256((folder/'hold').read_bytes()).hexdigest()
+    o.pop('vmstat')
+    return o
 
 if __name__=='__main__':
     data={Path(f).name:reduce(Path(f)) for f in sys.argv[1:]}

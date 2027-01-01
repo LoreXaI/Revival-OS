@@ -50,21 +50,29 @@ def render(text, diagnostic=True, bounded=True, tolerant=True):
             call = sub(call,'@RECOVER@','true')
         else:
             call = call.split('credit + 32 :')[0]+'credit + 32 : 0);\n\t\t}\n'
+    call = sub(call,'credit + 32','(credit & ~RR_OWN) + 32')
     key = 'ra->start += ra->size;'
     text = sub(text,key,key+'\n'+sub(call,'@DECIDE@',decide).rstrip())
     key = 'ra->async_size = ra->size;\n\t\tgoto readit;'
     if diagnostic or bounded:
         flag = 'rr_trial >= 6' if diagnostic else 'max_pages == 128 && (READ_ONCE(ra->seq_pages) & RR_OWN)'
         text = sub(text,key,f'ra->async_size = {flag} ? 32 : ra->size;\n\t\tgoto readit;')
-    # A new native window supersedes ownership. Near misses may retain credit
-    # but never expand this submission. Standalone random reads stay native.
+    # Account for the native standalone exits and the replacement windows
+    # separately. The expected async path jumps over the second reset.
+    text = sub(text, '@TOLERANT@', 'READ_ONCE(v3_mode) == 7' if diagnostic else str(tolerant).lower())
+    for key in ('if (do_forced_ra) {', 'if (contig_count <= req_count) {'):
+        text = sub(text, key,key+'\n\t\tif (READ_ONCE(ra->seq_pages))\n\t\t\trr_miss(ractl, true);')
+    text = sub(text, 'if (!start || start - index > max_pages)\n\t\treturn;',
+               """if (!start || start - index > max_pages) {
+		if (READ_ONCE(ra->seq_pages))
+			rr_miss(ractl, true);
+		return;
+	}""")
+    reset = """	if (READ_ONCE(ra->seq_pages))
+		rr_miss(ractl, false);
+"""
     for order in ['0','order']:
         key = 'readit:\n\tractl->_index = ra->start;\n\tpage_cache_ra_order(ractl, ra, '+order+');'
-        reset = '''	if (ractl->file && ra == &ractl->file->f_ra)
-		WRITE_ONCE(ra->seq_pages,
-			   rr_left(ra, index, @TOLERANT@));
-'''
-        reset = sub(reset,'@TOLERANT@', 'READ_ONCE(v3_mode) == 7' if diagnostic else str(tolerant).lower())
         text = sub(text,key,('readit:\n'+reset+key[8:] if order=='0' else reset+key))
     return text
 

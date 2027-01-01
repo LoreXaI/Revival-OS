@@ -51,7 +51,7 @@ def verify(a):
     d = json.loads(data)
     check(d["profile"] == pkg.PROFILE and d["label"] == pkg.LABEL.decode()
           and d["native512_mode"] == 5 and d["bounded_mode"] == 6
-          and d["artifacts"]["notes"] != pkg.NOTES03
+          and d["artifacts"]["notes"] == "07eb67fc67e0ccbaeec20543944c01c308aeecea7ab50d2977447b7ed209bd00"
           and d["endpoint"] == "/proc/revival_ra" and d["p1"] == d["return_p1"] == pkg.P1
           and d["p1_manifest"] == pkg.META and d["rollback"] == tr.H3 and d["rootfs"] == tr.RAM
           and d["dtb"] == hr["DTB"] and d["symvers"] == hr["SYMVERS"]

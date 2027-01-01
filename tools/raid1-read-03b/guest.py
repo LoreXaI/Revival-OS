@@ -3,7 +3,6 @@ import sys
 import os
 from pathlib import Path
 import tempfile
-import shutil
 
 HERE = Path(__file__).resolve().parent
 OLD = HERE.parent/'raid1-read-03'
@@ -35,6 +34,13 @@ def run(kernel, dest, case):
         plan='less' if case=='less' else 'cache'
         script=once(script,'nfs=[dose(3),dose(3)]','nfs=[dose(5),dose(6)]')
         script=once(script,"if i and plan in ('cache','less'):","if "+str(case=='release')+":")
+    elif case in ('confirm','opposite'):
+        pairs=[(0,128),(6,128),(7,128),(0,128)]
+        nfs=doses(pairs if case=='confirm' else pairs[::-1])
+        if case=='confirm':
+            local=doses([(0,128),(0,512),(3,128),(4,128),(5,128),(6,128),(7,128)])
+            for k in (16384,16576,17408):
+                local+=doses([(0,128),(5,128),(6,128),(7,128)],k,64)
     elif case in ('near','far'):
         pairs=[(0,128),(6,128),(7,128)]
         nfs=doses(pairs if case=='near' else pairs[::-1])
@@ -71,6 +77,12 @@ def run(kernel, dest, case):
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         tmp=Path(tmp)
         mode=7 if case in ('edges','dual','stress7') else 6
+        if case=='confirm':
+            controller=once((OLD/'hold.c').read_text(),'"0134"','"0134567"')
+            (tmp/'hold.c').write_text(controller)
+            steps=once((OLD/'keeper.sh').read_text(),'0 1 3 4','0 1 3 4 5 6 7')
+            (tmp/'keeper.sh').write_text(steps.replace('/mnt/hold 3','/mnt/hold 7'))
+            script=script.replace("if plan=='keeper':","if plan in ('keeper','long'):").replace("elif plan in ('keeper','long'):","elif plan=='keeper':")
         if plan=='dual':
             dual=(OLD/'dual.inc').read_text().replace('cmd(4,fd)','cmd(7,fd)').replace('state(4,','state(7,')
             dual=once(dual,'OK(status[13]>b && status[3]<=g+2);','if(writing) OK(status[13]>b && status[3]<=g+2);')

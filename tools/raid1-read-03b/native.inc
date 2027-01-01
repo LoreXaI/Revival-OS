@@ -62,3 +62,19 @@ static inline unsigned int rr_left(struct file_ra_state *ra, pgoff_t index,
 		return earned - 32;
 	return 0;
 }
+
+/* A standalone read may return without replacing the old window. */
+static noinline void rr_miss(struct readahead_control *rac, bool standalone)
+{
+	struct file_ra_state *ra = rac->ra;
+	unsigned int before, after;
+
+	if (!rac->file || ra != &rac->file->f_ra)
+		return;
+	before = READ_ONCE(ra->seq_pages);
+	after = rr_left(ra, readahead_index(rac), @TOLERANT@);
+	if (standalone)
+		after |= before & RR_OWN;
+	if (before != after)
+		WRITE_ONCE(ra->seq_pages, after);
+}
