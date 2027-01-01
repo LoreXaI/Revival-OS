@@ -173,3 +173,37 @@ Il disarmo attende le richieste di anticipo in fase di invio. Il custode
 resta responsabile del drenaggio di I/O, lettori e filecache NFSD e del
 ripristino del BDI. Le concessioni storiche NFS non fissano una soglia di
 accettazione per il firmware combinato.
+
+## Come distinguere l'innesco dalla prosecuzione?
+
+[duration.py](duration.py) è una controverifica offline del guest e di
+istantanee normalizzate. Il protocollo e il riduttore fisici restano di
+A e B. Separare ogni diagnosi dalle misure primarie. Nessuna nuova open,
+nessun cambiamento alle cinque righe canoniche del custode e nessun
+orologio del client da confrontare con il NAS.
+
+```bash
+python3 -B -m diagv3.final.duration guest "$L/diag-v3-final/c/one/bridge3/run/console"
+python3 -B -m unittest diagv3.final.test_duration
+python3 -B -m diagv3.final.duration sidecar "$ARCHIVE/normalized.json"
+```
+
+Per il guest, dopo il controllo della digest della console si cumulano
+i byte dei ritorni di nfsd_read, evento 2, prendendo il primo bordo
+che raggiunge ogni soglia. Nessun timestamp. Per la sola diagnosi
+NFS singola, dopo validazione indipendente del lotto e del profilo
+da parte di A e B, un eventuale derivato JSON contiene keeper_log
+originale, profile single, isolated true, nfsd_delta_B finale e
+edges in ordine. Ogni riga è [ns monotoni NAS, delta byte letti da NFSD
+dal riferimento iniziale, otto interi del controllo]. Non usare sul
+tandem, con altri client o con identità incerta. Registrare anche i
+tempi di inizio e fine delle letture nel grezzo originale. Le due letture
+sono separate, quindi il progresso associato al campione ha incertezza.
+
+L'ultimo incremento è compreso fra due campioni. trailing_without_grants_ns
+misura solo il tratto senza incrementi dopo il bordo destro, inclusa
+eventuale attesa prima di end. Per interpretarlo richiedere avanzamento
+dei byte e delimitare il termine della lettura. Non attribuire l'attesa
+finale alla lettura. Zero significa che manca una coda risolta. Un
+incremento non garantisce continuità entro l'intervallo. Con soli bordi
+iniziale e finale, nessun dato sulla durata.
