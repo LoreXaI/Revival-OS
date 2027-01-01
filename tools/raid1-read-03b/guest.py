@@ -24,7 +24,18 @@ def run(kernel, dest, case):
     local,nfs=[],[]
     def doses(items,k=270336,bs=128):
         return [f'{m} {ra} {k} {bs}' for m,ra in items]
-    if case=='local':
+    if case=='qualify':
+        local=doses([(0,128),(0,512),(3,128),(8,128),(0,128)])
+        local+=doses([(8,128)],16384,64)
+        nfs=doses([(0,128),(3,128),(8,128),(0,128),(8,128),(3,128),(0,128)])
+    elif case in ('mini','flip'):
+        pairs=[(0,128),(3,128),(8,128),(0,128)]
+        nfs=doses(pairs if case=='mini' else pairs[::-1])
+        if case=='mini':
+            local=doses([(0,128),(0,512),(3,128),(8,128)],544*1024)
+            local+=doses([(8,128)],16576,64)+doses([(8,128)],17408,64)
+            probe=probe.replace('264*M','544*M').replace('266*M','546*M')
+    elif case=='local':
         local=doses(modes)
         for k in (16384,16576,16960,17408):
             local+=doses([modes[i] for i in [0,4,5]],k,64)
@@ -61,13 +72,15 @@ def run(kernel, dest, case):
         probe=once(probe,'        return 0;\n    }\n    OK(argc==6);','        }\n        return 0;\n    }\n    OK(argc==6);')
         # Sample just after a multiple of the native asynchronous threshold.
         local=doses([(0,128)],1)
-    elif case=='edges':
+    elif case in ('edges','cuts'):
         probe=probe[:probe.index('static void edges(')]+(HERE/'edges.inc').read_text()+probe[probe.index('int main('):]
-        local=doses([(7,128)],0)
-    elif case=='dual':
+        if case=='cuts':
+            probe=probe.replace('cmd(7,fd)','cmd(8,fd)').replace('state(7,','state(8,').replace(' && status[13]','')
+        local=doses([(8 if case=='cuts' else 7,128)],0)
+    elif case in ('dual','dual8'):
         plan='dual'
         script=once(script,'local=[dose(4,128,1)]','local=[dose(7,128,1)]')
-    elif case in ('stress','stress7'):
+    elif case in ('stress','stress7','stress8'):
         plan='severe'
     else:
         raise ValueError(case)
@@ -77,11 +90,19 @@ def run(kernel, dest, case):
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         tmp=Path(tmp)
         mode=7 if case in ('edges','dual','stress7') else 6
-        if case=='confirm':
+        if case in ('cuts','stress8','dual8'):
+            mode=8
+        if case=='dual8':
+            script=once(script,'local=[dose(7,128,1)]','local=[dose(8,128,1)]')
+        if case in ('confirm','qualify'):
             controller=once((OLD/'hold.c').read_text(),'"0134"','"0134567"')
+            if case=='qualify':
+                controller=once(controller,'0134567','01348')
             (tmp/'hold.c').write_text(controller)
             steps=once((OLD/'keeper.sh').read_text(),'0 1 3 4','0 1 3 4 5 6 7')
-            (tmp/'keeper.sh').write_text(steps.replace('/mnt/hold 3','/mnt/hold 7'))
+            if case=='qualify':
+                steps=once(steps,'0 1 3 4 5 6 7','0 1 3 4 8')
+            (tmp/'keeper.sh').write_text(steps.replace('/mnt/hold 3','/mnt/hold '+('8' if case=='qualify' else '7')))
             script=script.replace("if plan=='keeper':","if plan in ('keeper','long'):").replace("elif plan in ('keeper','long'):","elif plan=='keeper':")
         if plan=='dual':
             dual=(OLD/'dual.inc').read_text().replace('cmd(4,fd)','cmd(7,fd)').replace('state(4,','state(7,')
@@ -89,9 +110,15 @@ def run(kernel, dest, case):
             dual=once(dual,'if(!writing) OK(status[7]);','if(!writing) OK(status[3]>g+40 && !status[7]);')
             dual=dual.replace('OK(status[6] && status[3]==g);','OK(!status[6] && status[3]==g);',1)
             dual=dual.replace('OK(status[6] && status[3]==g);','OK(!status[6] && status[3]>g);')
+            if mode==8:
+                dual=dual.replace('cmd(7,fd)','cmd(8,fd)').replace('state(7,','state(8,')
+                dual=dual.replace('unsigned g=status[3], b=status[13];','unsigned g=status[3];').replace('status[13]>b && ','')
             (tmp/'dual.inc').write_text(dual)
         for name in ('stress.inc','stress.sh','cache.inc'):
-            (tmp/name).write_text((OLD/name).read_text().replace('cmd(4,fd)',f'cmd({mode},fd)').replace('local 4 ',f'local {mode} '))
+            part=(OLD/name).read_text().replace('cmd(4,fd)',f'cmd({mode},fd)').replace('local 4 ',f'local {mode} ')
+            if mode==8:
+                part=part.replace('status[14] && !status[3]','!status[3]').replace('veto=%u','grants=%u').replace(',status[12]',',g')
+            (tmp/name).write_text(part)
         (tmp/'probe.c').write_text(probe.replace('state(4,end*1024)',f'state({mode},end*1024)'))
         (tmp/'run.sh').write_text(runner)
         ns={'__file__':str(tmp/'guest.py'),'__name__':'fixture'}

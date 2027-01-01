@@ -49,9 +49,16 @@ def verify(a):
     check(kit["KERNEL_PREFIX"] == tr.PREFIX and kit["ERASEBLOCK"] == tr.ERASE, "layout")
     data = read(a.first / "diag.json")
     d = json.loads(data)
-    check(d["profile"] == pkg.PROFILE and d["label"] == pkg.LABEL.decode()
-          and d["native512_mode"] == 5 and d["bounded_mode"] == 6
-          and d["artifacts"]["notes"] == "07eb67fc67e0ccbaeec20543944c01c308aeecea7ab50d2977447b7ed209bd00"
+    label = pkg.SMALL_LABEL if a.compact else pkg.LABEL
+    if a.compact:
+        check(d["profile"] == pkg.SMALL_PROFILE and d["compact_mode"] == 8
+              and d["modes"] == [0,1,3,4,8] and d["artifacts"][pkg.READ] == pkg.SMALL_OBJECT,
+              "COMPACT")
+    else:
+        check(d["profile"] == pkg.PROFILE and d["native512_mode"] == 5 and d["bounded_mode"] == 6
+              and d["artifacts"]["notes"] == "07eb67fc67e0ccbaeec20543944c01c308aeecea7ab50d2977447b7ed209bd00",
+              "03B")
+    check(d["label"] == label.decode()
           and d["endpoint"] == "/proc/revival_ra" and d["p1"] == d["return_p1"] == pkg.P1
           and d["p1_manifest"] == pkg.META and d["rollback"] == tr.H3 and d["rootfs"] == tr.RAM
           and d["dtb"] == hr["DTB"] and d["symvers"] == hr["SYMVERS"]
@@ -80,7 +87,7 @@ def verify(a):
         u = read(path / pair["KERNEL"], (d if diag else d["baseline"])["uImage"])
         check(len(u) == (d if diag else d["baseline"])["image_B"] and
               len(u) == tr.PREFIX - (d if diag else d["baseline"])["prefix_free_B"], "margin")
-        label = pkg.LABEL if diag else b"Revival 1.91 H3 NAPI 01B"
+        label = (pkg.SMALL_LABEL if a.compact else pkg.LABEL) if diag else b"Revival 1.91 H3 NAPI 01B"
         expected = (d["artifacts"] if diag else hr["BASE"])["obj/arch/arm/boot/zImage"]
         image(u, dtb, label, expected, tr.PREFIX)
         for offset in (4, 32, 75, -1):
@@ -123,6 +130,7 @@ def verify(a):
 
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
+    cli.add_argument("--compact", action="store_true")
     for key in ("repo", "lab", "sim", "first", "replica"):
         cli.add_argument(key, type=Path)
     print(json.dumps(verify(cli.parse_args()), indent=2, sort_keys=True))

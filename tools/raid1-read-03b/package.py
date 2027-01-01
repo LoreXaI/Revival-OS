@@ -18,6 +18,9 @@ META = "57705fb9cb666ac8685d0c02a26f2ca5d3d94c742a1c18d054b8edac48005414"
 DEP = "c7fbee1d60ef5740d316d4f10321fc4ef15a6dd1acfd7594d864799b74ff53b1"
 LABEL = b"Revival 1.91 DIAG READ-03B"
 PROFILE = "raid1-read-03b"
+SMALL_LABEL = b"Revival 1.91 DIAG READ-03B-C"
+SMALL_PROFILE = "raid1-read-03b-compact"
+SMALL_OBJECT = "0e58a504979fa65c9c278d0253798e407d2af118b50158e4c6cdb75fd55d53f2"
 NOTES03 = "745c83f61f0d7b9ed44e0d8d29f532850ae49fd51bc216502218357e4c1424b1"
 MAC = "obj/drivers/net/ethernet/marvell/mv643xx_eth.o"
 READ = "obj/mm/readahead.o"
@@ -55,6 +58,7 @@ def specialize(fn, **changes):
 
 
 def package(a):
+    label = SMALL_LABEL if a.compact else LABEL
     hr = tools(a.repo)
     read, sha, need = (hr[key] for key in ("read", "digest", "require"))
     nor, kit = hr["NOR"], hr["KIT"]
@@ -75,6 +79,9 @@ def package(a):
     # Only the diagnostic discriminator, image label and current p1 are different.
     generator = runpy.run_path(str(a.repo / "tools/raid1-read-03b/apply.py"))
     render, header = generator["render"], generator["header"]
+
+    if a.compact:
+        from compact import render
 
     def check_build(build, diag):
         if not diag:
@@ -97,10 +104,12 @@ def package(a):
             need(artifacts[path] == ref, path)
         need(artifacts[READ] != sha(read(a.base / READ)), "unchanged RA object")
         need(artifacts["notes"] != NOTES03, "unmodified 03")
+        if a.compact:
+            need(artifacts[READ] == SMALL_OBJECT, "COMPACT object")
         need(hr["elf_note"](build / "obj/vmlinux", ".notes") == read(build / "notes"), "ELF notes")
         image_map = read(build / "obj/System.map").decode("ascii")
         names = {line.split()[-1].split(".")[0] for line in image_map.splitlines() if line}
-        need({"v3_ra_open", "v3_ra_write", "v3_ra_read", "v3_ra_close", "v3_select", "rr_decide"} <= names, "RA control")
+        need({"v3_ra_open", "v3_ra_write", "v3_ra_read", "v3_ra_close", "v3_select", ("rr_step" if a.compact else "rr_decide")} <= names, "RA control")
         need(re.search(r"^[0-9a-f]+ [bB] v3_mode$", image_map, re.M), "RA starts disarmed")
         need(b"revival_ra\0" in read(build / READ), "RA endpoint")
         need(not ({"hr_diag_control", "v3_claim", "v3_release", "read_region_kb"} & names),
@@ -114,8 +123,8 @@ def package(a):
         if not diag:
             return original, info
         body, load, entry = nor["payload"](original, 2, 0)
-        named = nor["legacy"](body, 2, 0, load, LABEL)
-        need(named[32:64].rstrip(b"\0") == LABEL and nor["payload"](named, 2, 0) == (body, load, entry),
+        named = nor["legacy"](body, 2, 0, load, label)
+        need(named[32:64].rstrip(b"\0") == label and nor["payload"](named, 2, 0) == (body, load, entry),
              "label, CRC, payload")
         return named, dict(info, uImage=sha(named))
 
@@ -132,10 +141,14 @@ def package(a):
     for direction in ("forward", "return"):
         data = read(a.output / direction / hr["PAIR"]["KERNEL"])
         zero[direction] = sha(data.ljust(kit["KERNEL_PREFIX"], b"\0"))
-    result.update(profile=PROFILE, label=LABEL.decode(), p1_manifest=META,
+    result.update(profile=SMALL_PROFILE if a.compact else PROFILE, label=label.decode(), p1_manifest=META,
                   p1_modules_dep=DEP, usb_write=False, rootfs_identical=True,
                   prefix_fill="ff", prefix_00=zero, device_authorized=False,
-                  endpoint="/proc/revival_ra", disarmed=True, native512_mode=5, bounded_mode=6)
+                  endpoint="/proc/revival_ra", disarmed=True)
+    if a.compact:
+        result.update(compact_mode=8, modes=[0,1,3,4,8])
+    else:
+        result.update(native512_mode=5, bounded_mode=6)
     encoded = (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
     (a.output / "diag.json").write_bytes(encoded)
     return sha(encoded)
@@ -145,6 +158,7 @@ if __name__ == "__main__":
     os.umask(0o077)
     os.environ.update(LC_ALL="C", TZ="UTC")
     cli = ArgumentParser(description=__doc__)
+    cli.add_argument("--compact", action="store_true")
     for key in ("repo", "lab", "first", "second", "output"):
         cli.add_argument(key, type=Path)
     with redirect_stdout(sys.stderr):

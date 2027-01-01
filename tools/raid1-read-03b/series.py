@@ -2,6 +2,7 @@
 import difflib, hashlib, json, shlex, subprocess, sys
 from pathlib import Path
 from apply import render,header
+import compact
 
 def main(build,out):
     obj=build/'obj'
@@ -18,11 +19,13 @@ def main(build,out):
     fs='include/linux/fs.h'
     first={ra:raw,fs:h}
     stats={}
-    for name in ('original','native','bounded','near','diag'):
+    for name in ('original','native','bounded','near','compact','trial','diag'):
         root=out/name
         root.mkdir()
         (root/'drivers').symlink_to((build/'src/drivers').resolve())
         code=first if name=='original' else {ra:render(raw,name=='diag',name!='native',name=='near'),fs:header(h)}
+        if name in ('compact','trial'):
+            code[ra]=compact.render(raw,name=='trial')
         patch=''
         for path in first:
             f=root/path
