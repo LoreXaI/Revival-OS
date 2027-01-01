@@ -1,5 +1,7 @@
 # Revival OS
 
+[RAID1-READ-03 · Confronto di GROW512 e ADAPTIVE](testing/raid1-read-03.md) · Sviluppo separato su p1 `464d73db`. Le schede della candidata descrivono la base storica.
+
 [1.91 · Composizione H3 e ripresa delle prove](testing/h3-191.md)
 
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96

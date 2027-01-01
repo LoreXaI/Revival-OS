@@ -1,0 +1,6941 @@
+{
+  "runs": {
+    "long2": {
+      "seal": {
+        "console": "02c49b57825cc43550158aab207d5d48ab4006c1e81b6f4da5c8902113a14b70",
+        "start.json": "9a994ae5536497d16c7adeb44fd5e2d46523c4ac9010a968e33b6e88ac502f12"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "f48441d405b0cb43ca4810591969ddb4d5d5a50d24ac3bf402e1d8e3b9cff4c6",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "50164f2f328584248dbb23dd395de9bccb1f768add760bfc77f182a578523fcc",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "339abd20affc46e7ad1cb214fead56925c6664f6f896bba2bb25592b961f7491",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "b7b64302656beb2c44b4a660bb429a86fbebd2a0ce04eb08829fcd51c2cbe9a5",
+        "services.sh": "339abd20affc46e7ad1cb214fead56925c6664f6f896bba2bb25592b961f7491"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              492,
+              2,
+              295256
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            60,
+            0,
+            137,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1898334,
+            "first_MiB": 11137,
+            "median": 646,
+            "p95": 1498,
+            "p99": 1643,
+            "max": 7679
+          },
+          "guest_MiB_s": 139.069,
+          "busy_ticks_MiB": 0.7462,
+          "excess_kib": 172.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 733,
+            "grants": 463,
+            "first": 266304,
+            "breaks": 9,
+            "conflicts": 0,
+            "other": 0,
+            "last": 325440,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 6,
+            "unexpected": 0,
+            "rejected": 3,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              32
+            ],
+            [
+              49152,
+              64
+            ],
+            [
+              65536,
+              96
+            ],
+            [
+              81920,
+              128
+            ],
+            [
+              98304,
+              160
+            ],
+            [
+              114688,
+              192
+            ],
+            [
+              118784,
+              200
+            ],
+            [
+              119808,
+              202
+            ],
+            [
+              120832,
+              204
+            ],
+            [
+              131072,
+              224
+            ],
+            [
+              147456,
+              256
+            ],
+            [
+              163840,
+              288
+            ],
+            [
+              180224,
+              320
+            ],
+            [
+              196608,
+              352
+            ],
+            [
+              212992,
+              384
+            ],
+            [
+              229376,
+              416
+            ],
+            [
+              245760,
+              448
+            ],
+            [
+              262144,
+              463
+            ],
+            [
+              270336,
+              463
+            ]
+          ],
+          "nominal_kib": 237056
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              588,
+              1,
+              295168
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            65,
+            0,
+            137,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1951755,
+            "first_MiB": 11399,
+            "median": 650,
+            "p95": 1503,
+            "p99": 1688,
+            "max": 11093
+          },
+          "guest_MiB_s": 135.263,
+          "busy_ticks_MiB": 0.7652,
+          "excess_kib": 128.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 827,
+            "grants": 434,
+            "first": 266368,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 321280,
+            "small": 8,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 60,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              35
+            ],
+            [
+              49152,
+              67
+            ],
+            [
+              65536,
+              99
+            ],
+            [
+              81920,
+              131
+            ],
+            [
+              98304,
+              163
+            ],
+            [
+              114688,
+              195
+            ],
+            [
+              118784,
+              203
+            ],
+            [
+              119808,
+              205
+            ],
+            [
+              120832,
+              207
+            ],
+            [
+              131072,
+              227
+            ],
+            [
+              147456,
+              259
+            ],
+            [
+              163840,
+              291
+            ],
+            [
+              180224,
+              323
+            ],
+            [
+              196608,
+              355
+            ],
+            [
+              212992,
+              387
+            ],
+            [
+              229376,
+              419
+            ],
+            [
+              245760,
+              434
+            ],
+            [
+              262144,
+              434
+            ],
+            [
+              270336,
+              434
+            ]
+          ],
+          "nominal_kib": 220160
+        },
+        {
+          "service": "nfs",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1533,
+              3,
+              483344
+            ],
+            [
+              65,
+              0,
+              58200
+            ]
+          ],
+          "ticks": [
+            74,
+            0,
+            451,
+            11,
+            0,
+            0,
+            36,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5536471,
+            "first_MiB": 39833,
+            "median": 2493,
+            "p95": 4001,
+            "p99": 5912,
+            "max": 14142
+          },
+          "guest_MiB_s": 47.684,
+          "busy_ticks_MiB": 2.125,
+          "excess_kib": 436.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 1637,
+            "grants": 202,
+            "first": 266448,
+            "breaks": 210,
+            "conflicts": 0,
+            "other": 0,
+            "last": 291664,
+            "small": 8,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 38,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 93,
+            "unexpected": 49,
+            "rejected": 68,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              35
+            ],
+            [
+              49152,
+              67
+            ],
+            [
+              65536,
+              99
+            ],
+            [
+              81920,
+              131
+            ],
+            [
+              98304,
+              163
+            ],
+            [
+              114688,
+              195
+            ],
+            [
+              118784,
+              202
+            ],
+            [
+              119808,
+              202
+            ],
+            [
+              120832,
+              202
+            ],
+            [
+              131072,
+              202
+            ],
+            [
+              147456,
+              202
+            ],
+            [
+              163840,
+              202
+            ],
+            [
+              180224,
+              202
+            ],
+            [
+              196608,
+              202
+            ],
+            [
+              212992,
+              202
+            ],
+            [
+              229376,
+              202
+            ],
+            [
+              245760,
+              202
+            ],
+            [
+              262144,
+              202
+            ],
+            [
+              270336,
+              202
+            ]
+          ],
+          "nominal_kib": 101376
+        },
+        {
+          "service": "nfs",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1401,
+              3,
+              466240
+            ],
+            [
+              79,
+              0,
+              75168
+            ]
+          ],
+          "ticks": [
+            71,
+            0,
+            443,
+            11,
+            0,
+            0,
+            39,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5456673,
+            "first_MiB": 27329,
+            "median": 2485,
+            "p95": 3740,
+            "p99": 5611,
+            "max": 8574
+          },
+          "guest_MiB_s": 48.381,
+          "busy_ticks_MiB": 2.0947,
+          "excess_kib": 368.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 1491,
+            "grants": 225,
+            "first": 266288,
+            "breaks": 94,
+            "conflicts": 0,
+            "other": 0,
+            "last": 304682,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 40,
+            "unexpected": 27,
+            "rejected": 27,
+            "maxgap": 9850
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              32
+            ],
+            [
+              49152,
+              64
+            ],
+            [
+              65536,
+              96
+            ],
+            [
+              81920,
+              128
+            ],
+            [
+              98304,
+              160
+            ],
+            [
+              114688,
+              192
+            ],
+            [
+              118784,
+              200
+            ],
+            [
+              119808,
+              202
+            ],
+            [
+              120832,
+              204
+            ],
+            [
+              131072,
+              217
+            ],
+            [
+              147456,
+              217
+            ],
+            [
+              163840,
+              217
+            ],
+            [
+              180224,
+              225
+            ],
+            [
+              196608,
+              225
+            ],
+            [
+              212992,
+              225
+            ],
+            [
+              229376,
+              225
+            ],
+            [
+              245760,
+              225
+            ],
+            [
+              262144,
+              225
+            ],
+            [
+              270336,
+              225
+            ]
+          ],
+          "nominal_kib": 115200
+        }
+      ]
+    },
+    "long4": {
+      "seal": {
+        "console": "44a87cc97246bc109f0716d664d00c2a43efd1a781d84f8abe97d6de925077c5",
+        "start.json": "bb9238f28b81b6fd0d68ec50b834befbdca22b1f25cbe47b805b2efc79df951d"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "50164f2f328584248dbb23dd395de9bccb1f768add760bfc77f182a578523fcc",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "d0360b5bfdf444b85e295b57bd2f8340781513bc282024b11abe234c5bf5226d",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "b7b64302656beb2c44b4a660bb429a86fbebd2a0ce04eb08829fcd51c2cbe9a5",
+        "services.sh": "d0360b5bfdf444b85e295b57bd2f8340781513bc282024b11abe234c5bf5226d"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              388,
+              2,
+              295680
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            64,
+            0,
+            129,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1851954,
+            "first_MiB": 10985,
+            "median": 644,
+            "p95": 1473,
+            "p99": 1623,
+            "max": 7350
+          },
+          "guest_MiB_s": 142.552,
+          "busy_ticks_MiB": 0.7311,
+          "excess_kib": 384.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 627,
+            "grants": 496,
+            "first": 266304,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 329664,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              32
+            ],
+            [
+              49152,
+              64
+            ],
+            [
+              65536,
+              96
+            ],
+            [
+              81920,
+              128
+            ],
+            [
+              98304,
+              160
+            ],
+            [
+              114688,
+              192
+            ],
+            [
+              118784,
+              200
+            ],
+            [
+              119808,
+              202
+            ],
+            [
+              120832,
+              204
+            ],
+            [
+              131072,
+              224
+            ],
+            [
+              147456,
+              256
+            ],
+            [
+              163840,
+              288
+            ],
+            [
+              180224,
+              320
+            ],
+            [
+              196608,
+              352
+            ],
+            [
+              212992,
+              384
+            ],
+            [
+              229376,
+              416
+            ],
+            [
+              245760,
+              448
+            ],
+            [
+              262144,
+              480
+            ],
+            [
+              270336,
+              496
+            ]
+          ],
+          "nominal_kib": 253952
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              393,
+              2,
+              295168
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            68,
+            0,
+            127,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1867382,
+            "first_MiB": 11320,
+            "median": 642,
+            "p95": 1503,
+            "p99": 2369,
+            "max": 6458
+          },
+          "guest_MiB_s": 141.374,
+          "busy_ticks_MiB": 0.7386,
+          "excess_kib": 128.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 632,
+            "grants": 499,
+            "first": 266368,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 329600,
+            "small": 8,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              35
+            ],
+            [
+              49152,
+              67
+            ],
+            [
+              65536,
+              99
+            ],
+            [
+              81920,
+              131
+            ],
+            [
+              98304,
+              163
+            ],
+            [
+              114688,
+              195
+            ],
+            [
+              118784,
+              203
+            ],
+            [
+              119808,
+              205
+            ],
+            [
+              120832,
+              207
+            ],
+            [
+              131072,
+              227
+            ],
+            [
+              147456,
+              259
+            ],
+            [
+              163840,
+              291
+            ],
+            [
+              180224,
+              323
+            ],
+            [
+              196608,
+              355
+            ],
+            [
+              212992,
+              387
+            ],
+            [
+              229376,
+              419
+            ],
+            [
+              245760,
+              451
+            ],
+            [
+              262144,
+              483
+            ],
+            [
+              270336,
+              499
+            ]
+          ],
+          "nominal_kib": 253440
+        },
+        {
+          "service": "nfs",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              456,
+              2,
+              295448
+            ],
+            [
+              412,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            86,
+            0,
+            411,
+            11,
+            1,
+            0,
+            40,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5306010,
+            "first_MiB": 41235,
+            "median": 2292,
+            "p95": 3789,
+            "p99": 6430,
+            "max": 16216
+          },
+          "guest_MiB_s": 49.755,
+          "busy_ticks_MiB": 2.0341,
+          "excess_kib": 268.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 867,
+            "grants": 497,
+            "first": 266448,
+            "breaks": 31,
+            "conflicts": 0,
+            "other": 0,
+            "last": 329633,
+            "small": 108,
+            "resumes": 13,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 14,
+            "unexpected": 1,
+            "rejected": 16,
+            "maxgap": 672
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              35
+            ],
+            [
+              49152,
+              67
+            ],
+            [
+              65536,
+              99
+            ],
+            [
+              81920,
+              131
+            ],
+            [
+              98304,
+              163
+            ],
+            [
+              114688,
+              195
+            ],
+            [
+              118784,
+              200
+            ],
+            [
+              119808,
+              202
+            ],
+            [
+              120832,
+              207
+            ],
+            [
+              131072,
+              227
+            ],
+            [
+              147456,
+              258
+            ],
+            [
+              163840,
+              292
+            ],
+            [
+              180224,
+              320
+            ],
+            [
+              196608,
+              355
+            ],
+            [
+              212992,
+              381
+            ],
+            [
+              229376,
+              417
+            ],
+            [
+              245760,
+              449
+            ],
+            [
+              262144,
+              481
+            ],
+            [
+              270336,
+              497
+            ]
+          ],
+          "nominal_kib": 226816,
+          "client_reads": 2113
+        },
+        {
+          "service": "nfs",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              925,
+              2,
+              371128
+            ],
+            [
+              341,
+              1,
+              170592
+            ]
+          ],
+          "ticks": [
+            76,
+            0,
+            433,
+            11,
+            0,
+            0,
+            44,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5450428,
+            "first_MiB": 28547,
+            "median": 2483,
+            "p95": 3694,
+            "p99": 5157,
+            "max": 11228
+          },
+          "guest_MiB_s": 48.437,
+          "busy_ticks_MiB": 2.0947,
+          "excess_kib": 524.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 1264,
+            "grants": 292,
+            "first": 266288,
+            "breaks": 29,
+            "conflicts": 0,
+            "other": 0,
+            "last": 329697,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 14,
+            "unexpected": 2,
+            "rejected": 13,
+            "maxgap": 5157
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              32
+            ],
+            [
+              49152,
+              64
+            ],
+            [
+              65536,
+              96
+            ],
+            [
+              81920,
+              128
+            ],
+            [
+              98304,
+              160
+            ],
+            [
+              114688,
+              192
+            ],
+            [
+              118784,
+              196
+            ],
+            [
+              119808,
+              196
+            ],
+            [
+              120832,
+              196
+            ],
+            [
+              131072,
+              196
+            ],
+            [
+              147456,
+              224
+            ],
+            [
+              163840,
+              250
+            ],
+            [
+              180224,
+              250
+            ],
+            [
+              196608,
+              253
+            ],
+            [
+              212992,
+              266
+            ],
+            [
+              229376,
+              272
+            ],
+            [
+              245760,
+              274
+            ],
+            [
+              262144,
+              276
+            ],
+            [
+              270336,
+              292
+            ]
+          ],
+          "nominal_kib": 149504,
+          "client_reads": 2114
+        }
+      ]
+    },
+    "reverse1": {
+      "seal": {
+        "console": "f3ef77bf88db27276ccd3db39fcfed3b8a6eff16afc042ea3c2ee374f2916d86",
+        "start.json": "6f7373718b4bbc0da657c59395f206227ccf167af295bc451f82b7eb332b237c"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "7bcdfea663764abdf996e5cbd9415d31d62bbbd3f524de985488fad0fdd4959a",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "d538697cd639ef7eba2f542b02b159e58206ec70b651ebe84021842e202ebcfe",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "11d0d422e095ab82fcce686985fee69aa980753dc22f7f707f95ebefd12e52a3",
+        "services.sh": "d538697cd639ef7eba2f542b02b159e58206ec70b651ebe84021842e202ebcfe"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              444,
+              2,
+              295192
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            74,
+            0,
+            121,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1877407,
+            "first_MiB": 11505,
+            "median": 647,
+            "p95": 1484,
+            "p99": 1632,
+            "max": 5366
+          },
+          "guest_MiB_s": 140.619,
+          "busy_ticks_MiB": 0.7386,
+          "excess_kib": 140.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 683,
+            "grants": 484,
+            "first": 266368,
+            "breaks": 6,
+            "conflicts": 0,
+            "other": 0,
+            "last": 327680,
+            "small": 8,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 4,
+            "unexpected": 0,
+            "rejected": 2,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              35
+            ],
+            [
+              49152,
+              67
+            ],
+            [
+              65536,
+              99
+            ],
+            [
+              81920,
+              131
+            ],
+            [
+              98304,
+              163
+            ],
+            [
+              114688,
+              195
+            ],
+            [
+              118784,
+              203
+            ],
+            [
+              119808,
+              205
+            ],
+            [
+              120832,
+              207
+            ],
+            [
+              131072,
+              227
+            ],
+            [
+              147456,
+              259
+            ],
+            [
+              163840,
+              291
+            ],
+            [
+              180224,
+              323
+            ],
+            [
+              196608,
+              355
+            ],
+            [
+              212992,
+              387
+            ],
+            [
+              229376,
+              419
+            ],
+            [
+              245760,
+              451
+            ],
+            [
+              262144,
+              483
+            ],
+            [
+              270336,
+              484
+            ]
+          ],
+          "nominal_kib": 245760
+        },
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              389,
+              2,
+              295680
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            75,
+            0,
+            118,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1873677,
+            "first_MiB": 11738,
+            "median": 648,
+            "p95": 1489,
+            "p99": 1742,
+            "max": 7428
+          },
+          "guest_MiB_s": 140.899,
+          "busy_ticks_MiB": 0.7311,
+          "excess_kib": 384.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 627,
+            "grants": 496,
+            "first": 266304,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 329664,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              32
+            ],
+            [
+              49152,
+              64
+            ],
+            [
+              65536,
+              96
+            ],
+            [
+              81920,
+              128
+            ],
+            [
+              98304,
+              160
+            ],
+            [
+              114688,
+              192
+            ],
+            [
+              118784,
+              200
+            ],
+            [
+              119808,
+              202
+            ],
+            [
+              120832,
+              204
+            ],
+            [
+              131072,
+              224
+            ],
+            [
+              147456,
+              256
+            ],
+            [
+              163840,
+              288
+            ],
+            [
+              180224,
+              320
+            ],
+            [
+              196608,
+              352
+            ],
+            [
+              212992,
+              384
+            ],
+            [
+              229376,
+              416
+            ],
+            [
+              245760,
+              448
+            ],
+            [
+              262144,
+              480
+            ],
+            [
+              270336,
+              496
+            ]
+          ],
+          "nominal_kib": 253952
+        },
+        {
+          "service": "nfs",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1516,
+              3,
+              476504
+            ],
+            [
+              80,
+              0,
+              64744
+            ]
+          ],
+          "ticks": [
+            65,
+            0,
+            448,
+            11,
+            0,
+            0,
+            47,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5525238,
+            "first_MiB": 35869,
+            "median": 2503,
+            "p95": 3800,
+            "p99": 5257,
+            "max": 12525
+          },
+          "guest_MiB_s": 47.781,
+          "busy_ticks_MiB": 2.1212,
+          "excess_kib": 288.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 1621,
+            "grants": 194,
+            "first": 267536,
+            "breaks": 156,
+            "conflicts": 0,
+            "other": 0,
+            "last": 292240,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 61,
+            "unexpected": 39,
+            "rejected": 56,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              22
+            ],
+            [
+              49152,
+              55
+            ],
+            [
+              65536,
+              87
+            ],
+            [
+              81920,
+              119
+            ],
+            [
+              98304,
+              151
+            ],
+            [
+              114688,
+              183
+            ],
+            [
+              118784,
+              191
+            ],
+            [
+              119808,
+              193
+            ],
+            [
+              120832,
+              194
+            ],
+            [
+              131072,
+              194
+            ],
+            [
+              147456,
+              194
+            ],
+            [
+              163840,
+              194
+            ],
+            [
+              180224,
+              194
+            ],
+            [
+              196608,
+              194
+            ],
+            [
+              212992,
+              194
+            ],
+            [
+              229376,
+              194
+            ],
+            [
+              245760,
+              194
+            ],
+            [
+              262144,
+              194
+            ],
+            [
+              270336,
+              194
+            ]
+          ],
+          "nominal_kib": 99328,
+          "client_reads": 2115
+        },
+        {
+          "service": "nfs",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1450,
+              3,
+              461544
+            ],
+            [
+              112,
+              0,
+              79760
+            ]
+          ],
+          "ticks": [
+            70,
+            0,
+            451,
+            11,
+            0,
+            0,
+            32,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5466597,
+            "first_MiB": 28999,
+            "median": 2500,
+            "p95": 3717,
+            "p99": 5525,
+            "max": 8182
+          },
+          "guest_MiB_s": 48.293,
+          "busy_ticks_MiB": 2.0947,
+          "excess_kib": 316.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 1585,
+            "grants": 232,
+            "first": 269648,
+            "breaks": 143,
+            "conflicts": 0,
+            "other": 0,
+            "last": 317926,
+            "small": 40,
+            "resumes": 3,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 56,
+            "unexpected": 28,
+            "rejected": 59,
+            "maxgap": 18679
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              10
+            ],
+            [
+              49152,
+              42
+            ],
+            [
+              65536,
+              74
+            ],
+            [
+              81920,
+              106
+            ],
+            [
+              98304,
+              138
+            ],
+            [
+              114688,
+              170
+            ],
+            [
+              118784,
+              177
+            ],
+            [
+              119808,
+              177
+            ],
+            [
+              120832,
+              177
+            ],
+            [
+              131072,
+              187
+            ],
+            [
+              147456,
+              187
+            ],
+            [
+              163840,
+              187
+            ],
+            [
+              180224,
+              187
+            ],
+            [
+              196608,
+              187
+            ],
+            [
+              212992,
+              208
+            ],
+            [
+              229376,
+              232
+            ],
+            [
+              245760,
+              232
+            ],
+            [
+              262144,
+              232
+            ],
+            [
+              270336,
+              232
+            ]
+          ],
+          "nominal_kib": 108544,
+          "client_reads": 2115
+        }
+      ]
+    },
+    "short1": {
+      "seal": {
+        "console": "d84a85b3a976789f8c575142d66faee7ae3e9d40faca2488eba1735a0cfdc294",
+        "start.json": "97320a071d61e3b081393dd2992bf9b86684e415b8042b5c99ef4b07dd033b45"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "7bcdfea663764abdf996e5cbd9415d31d62bbbd3f524de985488fad0fdd4959a",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "c5b602801464ebc29d21e5dda225c150e991283c963a9e5c2b8b2fbe0eea3dd2",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "11d0d422e095ab82fcce686985fee69aa980753dc22f7f707f95ebefd12e52a3",
+        "services.sh": "c5b602801464ebc29d21e5dda225c150e991283c963a9e5c2b8b2fbe0eea3dd2"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              131,
+              0,
+              33160
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            8,
+            0,
+            13,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16384,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 256,
+            "total": 148541,
+            "first_MiB": 11840,
+            "median": 680,
+            "p95": 776,
+            "p99": 896,
+            "max": 2242
+          },
+          "guest_MiB_s": 107.714,
+          "busy_ticks_MiB": 1.3125,
+          "excess_kib": 196.0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 256,
+          "read_merge_sector": [
+            [
+              67,
+              0,
+              33664
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            7,
+            0,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16384,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 256,
+            "total": 135827,
+            "first_MiB": 11225,
+            "median": 380,
+            "p95": 879,
+            "p99": 936,
+            "max": 2247
+          },
+          "guest_MiB_s": 117.797,
+          "busy_ticks_MiB": 1.1875,
+          "excess_kib": 448.0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 512,
+          "read_merge_sector": [
+            [
+              37,
+              0,
+              34688
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            6,
+            0,
+            13,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16384,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 256,
+            "total": 128395,
+            "first_MiB": 11714,
+            "median": 376,
+            "p95": 1086,
+            "p99": 1272,
+            "max": 2251
+          },
+          "guest_MiB_s": 124.615,
+          "busy_ticks_MiB": 1.1875,
+          "excess_kib": 960.0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 1024,
+          "read_merge_sector": [
+            [
+              52,
+              0,
+              36736
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            5,
+            0,
+            15,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16384,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 256,
+            "total": 134679,
+            "first_MiB": 13906,
+            "median": 378,
+            "p95": 1943,
+            "p99": 2341,
+            "max": 2703
+          },
+          "guest_MiB_s": 118.801,
+          "busy_ticks_MiB": 1.25,
+          "excess_kib": 1984.0
+        },
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              130,
+              0,
+              33152
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            5,
+            0,
+            16,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16384,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 256,
+            "total": 145708,
+            "first_MiB": 11963,
+            "median": 672,
+            "p95": 745,
+            "p99": 827,
+            "max": 2413
+          },
+          "guest_MiB_s": 109.809,
+          "busy_ticks_MiB": 1.3125,
+          "excess_kib": 192.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 130,
+            "grants": 0,
+            "first": 0,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        },
+        {
+          "service": "local",
+          "mode": 1,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              130,
+              0,
+              33152
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            8,
+            0,
+            12,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16384,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 256,
+            "total": 150724,
+            "first_MiB": 11570,
+            "median": 687,
+            "p95": 815,
+            "p99": 1016,
+            "max": 2277
+          },
+          "guest_MiB_s": 106.154,
+          "busy_ticks_MiB": 1.25,
+          "excess_kib": 192.0,
+          "final": {
+            "version": 3,
+            "mode": 1,
+            "hits": 130,
+            "grants": 0,
+            "first": 0,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              130,
+              0,
+              33152
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            5,
+            0,
+            16,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16384,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 256,
+            "total": 148623,
+            "first_MiB": 11943,
+            "median": 674,
+            "p95": 769,
+            "p99": 1055,
+            "max": 2457
+          },
+          "guest_MiB_s": 107.655,
+          "busy_ticks_MiB": 1.3125,
+          "excess_kib": 192.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 130,
+            "grants": 0,
+            "first": 0,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              131,
+              0,
+              33408
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            6,
+            0,
+            15,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16576,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 259,
+            "total": 151183,
+            "first_MiB": 11568,
+            "median": 700,
+            "p95": 760,
+            "p99": 999,
+            "max": 2343
+          },
+          "guest_MiB_s": 107.072,
+          "busy_ticks_MiB": 1.2973,
+          "excess_kib": 128.0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 256,
+          "read_merge_sector": [
+            [
+              67,
+              0,
+              33664
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            4,
+            0,
+            15,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16576,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 259,
+            "total": 137657,
+            "first_MiB": 11390,
+            "median": 381,
+            "p95": 869,
+            "p99": 1211,
+            "max": 2446
+          },
+          "guest_MiB_s": 117.593,
+          "busy_ticks_MiB": 1.1737,
+          "excess_kib": 256.0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 512,
+          "read_merge_sector": [
+            [
+              63,
+              0,
+              34688
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            8,
+            0,
+            12,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16576,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 259,
+            "total": 134106,
+            "first_MiB": 11847,
+            "median": 377,
+            "p95": 1226,
+            "p99": 1277,
+            "max": 2241
+          },
+          "guest_MiB_s": 120.707,
+          "busy_ticks_MiB": 1.2355,
+          "excess_kib": 768.0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 1024,
+          "read_merge_sector": [
+            [
+              28,
+              0,
+              36736
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            5,
+            0,
+            14,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16576,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 259,
+            "total": 130224,
+            "first_MiB": 13340,
+            "median": 377,
+            "p95": 1562,
+            "p99": 1888,
+            "max": 2344
+          },
+          "guest_MiB_s": 124.305,
+          "busy_ticks_MiB": 1.1737,
+          "excess_kib": 1792.0
+        },
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              131,
+              0,
+              33408
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            5,
+            0,
+            16,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16576,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 259,
+            "total": 150308,
+            "first_MiB": 11776,
+            "median": 699,
+            "p95": 747,
+            "p99": 798,
+            "max": 2312
+          },
+          "guest_MiB_s": 107.696,
+          "busy_ticks_MiB": 1.2973,
+          "excess_kib": 128.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 131,
+            "grants": 0,
+            "first": 0,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              16576,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        },
+        {
+          "service": "local",
+          "mode": 1,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              131,
+              0,
+              33408
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            7,
+            0,
+            13,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16576,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 259,
+            "total": 149044,
+            "first_MiB": 11713,
+            "median": 689,
+            "p95": 740,
+            "p99": 1034,
+            "max": 2320
+          },
+          "guest_MiB_s": 108.609,
+          "busy_ticks_MiB": 1.2355,
+          "excess_kib": 128.0,
+          "final": {
+            "version": 3,
+            "mode": 1,
+            "hits": 131,
+            "grants": 0,
+            "first": 0,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              16576,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              131,
+              0,
+              33408
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            7,
+            0,
+            13,
+            11,
+            1,
+            0,
+            0,
+            0
+          ],
+          "kib": 16576,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 259,
+            "total": 151142,
+            "first_MiB": 11608,
+            "median": 704,
+            "p95": 758,
+            "p99": 1027,
+            "max": 2272
+          },
+          "guest_MiB_s": 107.101,
+          "busy_ticks_MiB": 1.2355,
+          "excess_kib": 128.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 131,
+            "grants": 0,
+            "first": 0,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              16576,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        }
+      ]
+    },
+    "cut1": {
+      "seal": {
+        "console": "a21fc9ac95bae3f85ace71a334d2092904434c13128c028aab1870f6038a4d36",
+        "start.json": "db33ccf16dba0f371a726ca2c5fcd6a1206767943d9f06aeefc0a0c498e619b4"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "7bcdfea663764abdf996e5cbd9415d31d62bbbd3f524de985488fad0fdd4959a",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "15cc5fdefae6120ed768cf6d2a65609481792a51c19c22450a95ff582042a568",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "11d0d422e095ab82fcce686985fee69aa980753dc22f7f707f95ebefd12e52a3",
+        "services.sh": "15cc5fdefae6120ed768cf6d2a65609481792a51c19c22450a95ff582042a568"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              133,
+              0,
+              33672
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            11,
+            0,
+            11,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16704,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 261,
+            "total": 159184,
+            "first_MiB": 11849,
+            "median": 672,
+            "p95": 801,
+            "p99": 943,
+            "max": 8216
+          },
+          "guest_MiB_s": 102.476,
+          "busy_ticks_MiB": 1.3487,
+          "excess_kib": 132.0
+        },
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              132,
+              0,
+              34432
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            8,
+            0,
+            14,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16704,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 261,
+            "total": 152913,
+            "first_MiB": 12275,
+            "median": 690,
+            "p95": 767,
+            "p99": 1113,
+            "max": 2585
+          },
+          "guest_MiB_s": 106.678,
+          "busy_ticks_MiB": 1.3487,
+          "excess_kib": 512.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 132,
+            "grants": 1,
+            "first": 266288,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 266288,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              16704,
+              1
+            ]
+          ],
+          "nominal_kib": 512
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              132,
+              0,
+              33664
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            3,
+            0,
+            18,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16704,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 261,
+            "total": 149588,
+            "first_MiB": 11778,
+            "median": 672,
+            "p95": 748,
+            "p99": 820,
+            "max": 2338
+          },
+          "guest_MiB_s": 109.05,
+          "busy_ticks_MiB": 1.2874,
+          "excess_kib": 128.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 132,
+            "grants": 0,
+            "first": 0,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              16704,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              133,
+              0,
+              33920
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            10,
+            0,
+            11,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16832,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 263,
+            "total": 153509,
+            "first_MiB": 11539,
+            "median": 698,
+            "p95": 787,
+            "p99": 1093,
+            "max": 2216
+          },
+          "guest_MiB_s": 107.078,
+          "busy_ticks_MiB": 1.2776,
+          "excess_kib": 128.0
+        },
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              132,
+              0,
+              34432
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            8,
+            0,
+            13,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16832,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 263,
+            "total": 152303,
+            "first_MiB": 11609,
+            "median": 686,
+            "p95": 782,
+            "p99": 1084,
+            "max": 2241
+          },
+          "guest_MiB_s": 107.926,
+          "busy_ticks_MiB": 1.2776,
+          "excess_kib": 384.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 132,
+            "grants": 1,
+            "first": 266288,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 266288,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              16832,
+              1
+            ]
+          ],
+          "nominal_kib": 512
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              133,
+              0,
+              33920
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            6,
+            0,
+            15,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 16832,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 263,
+            "total": 151874,
+            "first_MiB": 11478,
+            "median": 699,
+            "p95": 746,
+            "p99": 1058,
+            "max": 2241
+          },
+          "guest_MiB_s": 108.231,
+          "busy_ticks_MiB": 1.2776,
+          "excess_kib": 128.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 133,
+            "grants": 0,
+            "first": 0,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              16832,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              135,
+              0,
+              34432
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            7,
+            0,
+            14,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 17024,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 266,
+            "total": 152030,
+            "first_MiB": 11764,
+            "median": 667,
+            "p95": 739,
+            "p99": 1140,
+            "max": 2232
+          },
+          "guest_MiB_s": 109.353,
+          "busy_ticks_MiB": 1.2632,
+          "excess_kib": 192.0
+        },
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              133,
+              0,
+              34432
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            7,
+            0,
+            15,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 17024,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 266,
+            "total": 154699,
+            "first_MiB": 11627,
+            "median": 476,
+            "p95": 755,
+            "p99": 846,
+            "max": 2270
+          },
+          "guest_MiB_s": 107.467,
+          "busy_ticks_MiB": 1.3233,
+          "excess_kib": 192.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 132,
+            "grants": 1,
+            "first": 266288,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 266288,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              17024,
+              1
+            ]
+          ],
+          "nominal_kib": 512
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              134,
+              0,
+              34432
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            8,
+            0,
+            14,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 17024,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 266,
+            "total": 153215,
+            "first_MiB": 11483,
+            "median": 681,
+            "p95": 758,
+            "p99": 1097,
+            "max": 2244
+          },
+          "guest_MiB_s": 108.508,
+          "busy_ticks_MiB": 1.3233,
+          "excess_kib": 192.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 134,
+            "grants": 1,
+            "first": 266352,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 266352,
+            "small": 1,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              17024,
+              1
+            ]
+          ],
+          "nominal_kib": 256
+        }
+      ]
+    },
+    "refs1": {
+      "seal": {
+        "console": "e6801932783f52324421f7994605a259c03e058515fa3d5eb01655b243116b14",
+        "start.json": "f64f432edefecb7b620954e559416efa3d4e6c2fd610909eded45a39607313dc"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "7bcdfea663764abdf996e5cbd9415d31d62bbbd3f524de985488fad0fdd4959a",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "2672cf322a5469f895d6196d8f9801cc063a38527f31829a2d4fb549f917fba4",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "11d0d422e095ab82fcce686985fee69aa980753dc22f7f707f95ebefd12e52a3",
+        "services.sh": "2672cf322a5469f895d6196d8f9801cc063a38527f31829a2d4fb549f917fba4"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              2114,
+              1,
+              540936
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            92,
+            0,
+            134,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 2185091,
+            "first_MiB": 11664,
+            "median": 963,
+            "p95": 1155,
+            "p99": 1560,
+            "max": 9219
+          },
+          "guest_MiB_s": 120.819,
+          "busy_ticks_MiB": 0.8561,
+          "excess_kib": 132.0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 256,
+          "read_merge_sector": [
+            [
+              581,
+              2,
+              295704
+            ],
+            [
+              481,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            75,
+            0,
+            129,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1970934,
+            "first_MiB": 11442,
+            "median": 1051,
+            "p95": 1247,
+            "p99": 2036,
+            "max": 11419
+          },
+          "guest_MiB_s": 133.947,
+          "busy_ticks_MiB": 0.7727,
+          "excess_kib": 396.0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 512,
+          "read_merge_sector": [
+            [
+              297,
+              2,
+              296520
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            73,
+            0,
+            117,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1835145,
+            "first_MiB": 10969,
+            "median": 644,
+            "p95": 1478,
+            "p99": 1705,
+            "max": 5429
+          },
+          "guest_MiB_s": 143.858,
+          "busy_ticks_MiB": 0.7197,
+          "excess_kib": 804.0
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 1024,
+          "read_merge_sector": [
+            [
+              155,
+              2,
+              298768
+            ],
+            [
+              121,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            85,
+            0,
+            100,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1781628,
+            "first_MiB": 11891,
+            "median": 645,
+            "p95": 1957,
+            "p99": 2066,
+            "max": 8089
+          },
+          "guest_MiB_s": 148.179,
+          "busy_ticks_MiB": 0.7008,
+          "excess_kib": 1928.0
+        },
+        {
+          "service": "local",
+          "mode": 1,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              337,
+              2,
+              295184
+            ],
+            [
+              121,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            76,
+            0,
+            113,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 1819973,
+            "first_MiB": 11121,
+            "median": 645,
+            "p95": 1961,
+            "p99": 2133,
+            "max": 8095
+          },
+          "guest_MiB_s": 145.057,
+          "busy_ticks_MiB": 0.7159,
+          "excess_kib": 136.0,
+          "final": {
+            "version": 3,
+            "mode": 1,
+            "hits": 455,
+            "grants": 238,
+            "first": 266304,
+            "breaks": 6,
+            "conflicts": 0,
+            "other": 0,
+            "last": 326976,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 4,
+            "unexpected": 0,
+            "rejected": 2,
+            "maxgap": 256
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              16
+            ],
+            [
+              49152,
+              32
+            ],
+            [
+              65536,
+              48
+            ],
+            [
+              81920,
+              64
+            ],
+            [
+              98304,
+              80
+            ],
+            [
+              114688,
+              96
+            ],
+            [
+              118784,
+              100
+            ],
+            [
+              119808,
+              101
+            ],
+            [
+              120832,
+              102
+            ],
+            [
+              131072,
+              112
+            ],
+            [
+              147456,
+              128
+            ],
+            [
+              163840,
+              144
+            ],
+            [
+              180224,
+              160
+            ],
+            [
+              196608,
+              176
+            ],
+            [
+              212992,
+              192
+            ],
+            [
+              229376,
+              208
+            ],
+            [
+              245760,
+              224
+            ],
+            [
+              262144,
+              238
+            ],
+            [
+              270336,
+              238
+            ]
+          ],
+          "nominal_kib": 243712
+        },
+        {
+          "service": "nfs",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1158,
+              2,
+              295568
+            ],
+            [
+              961,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            62,
+            0,
+            463,
+            11,
+            0,
+            0,
+            55,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5725347,
+            "first_MiB": 35855,
+            "median": 2546,
+            "p95": 3558,
+            "p99": 4334,
+            "max": 12023
+          },
+          "guest_MiB_s": 46.111,
+          "busy_ticks_MiB": 2.197,
+          "excess_kib": 328.0,
+          "client_reads": 2115
+        },
+        {
+          "service": "nfs",
+          "mode": 0,
+          "md_kib": 512,
+          "read_merge_sector": [
+            [
+              592,
+              3,
+              470656
+            ],
+            [
+              77,
+              0,
+              71832
+            ]
+          ],
+          "ticks": [
+            80,
+            0,
+            420,
+            11,
+            0,
+            0,
+            30,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5238533,
+            "first_MiB": 27381,
+            "median": 2189,
+            "p95": 3803,
+            "p99": 6479,
+            "max": 9680
+          },
+          "guest_MiB_s": 50.396,
+          "busy_ticks_MiB": 2.0076,
+          "excess_kib": 908.0,
+          "client_reads": 2125
+        }
+      ]
+    },
+    "one1": {
+      "seal": {
+        "console": "1ae7810fe33c4ae2eecbd04381cd584d18abac1cb866d4ecf65bf09c5fc16759",
+        "start.json": "181cf8697acd0c2ee28b3e7dd8c14bfa584119444bf85467a3070c34ef77bbba"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "7bcdfea663764abdf996e5cbd9415d31d62bbbd3f524de985488fad0fdd4959a",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "fd4a622c99beb830483d3b4c210e41e0972b4c27e61b76b6c5ea9411788dad34",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "11d0d422e095ab82fcce686985fee69aa980753dc22f7f707f95ebefd12e52a3",
+        "services.sh": "fd4a622c99beb830483d3b4c210e41e0972b4c27e61b76b6c5ea9411788dad34"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "nfs",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1457,
+              3,
+              460272
+            ],
+            [
+              89,
+              0,
+              81032
+            ]
+          ],
+          "ticks": [
+            83,
+            0,
+            428,
+            11,
+            0,
+            0,
+            46,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5486234,
+            "first_MiB": 34584,
+            "median": 2456,
+            "p95": 3855,
+            "p99": 5746,
+            "max": 12617
+          },
+          "guest_MiB_s": 48.12,
+          "busy_ticks_MiB": 2.1098,
+          "excess_kib": 316.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 1577,
+            "grants": 222,
+            "first": 266288,
+            "breaks": 201,
+            "conflicts": 0,
+            "other": 0,
+            "last": 294576,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 75,
+            "unexpected": 27,
+            "rejected": 99,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              32
+            ],
+            [
+              49152,
+              64
+            ],
+            [
+              65536,
+              96
+            ],
+            [
+              81920,
+              128
+            ],
+            [
+              98304,
+              160
+            ],
+            [
+              114688,
+              192
+            ],
+            [
+              118784,
+              200
+            ],
+            [
+              119808,
+              202
+            ],
+            [
+              120832,
+              204
+            ],
+            [
+              131072,
+              222
+            ],
+            [
+              147456,
+              222
+            ],
+            [
+              163840,
+              222
+            ],
+            [
+              180224,
+              222
+            ],
+            [
+              196608,
+              222
+            ],
+            [
+              212992,
+              222
+            ],
+            [
+              229376,
+              222
+            ],
+            [
+              245760,
+              222
+            ],
+            [
+              262144,
+              222
+            ],
+            [
+              270336,
+              222
+            ]
+          ],
+          "nominal_kib": 113664,
+          "client_reads": 2117
+        },
+        {
+          "service": "nfs",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1237,
+              3,
+              447192
+            ],
+            [
+              162,
+              0,
+              94112
+            ]
+          ],
+          "ticks": [
+            59,
+            0,
+            426,
+            11,
+            1,
+            0,
+            47,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 5262622,
+            "first_MiB": 27235,
+            "median": 2402,
+            "p95": 3551,
+            "p99": 5431,
+            "max": 8783
+          },
+          "guest_MiB_s": 50.165,
+          "busy_ticks_MiB": 2.0152,
+          "excess_kib": 316.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 1414,
+            "grants": 319,
+            "first": 266352,
+            "breaks": 129,
+            "conflicts": 0,
+            "other": 0,
+            "last": 325849,
+            "small": 83,
+            "resumes": 9,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 52,
+            "unexpected": 21,
+            "rejected": 56,
+            "maxgap": 16912
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              36
+            ],
+            [
+              49152,
+              68
+            ],
+            [
+              65536,
+              100
+            ],
+            [
+              81920,
+              132
+            ],
+            [
+              98304,
+              164
+            ],
+            [
+              114688,
+              196
+            ],
+            [
+              118784,
+              201
+            ],
+            [
+              119808,
+              201
+            ],
+            [
+              120832,
+              201
+            ],
+            [
+              131072,
+              212
+            ],
+            [
+              147456,
+              212
+            ],
+            [
+              163840,
+              212
+            ],
+            [
+              180224,
+              212
+            ],
+            [
+              196608,
+              216
+            ],
+            [
+              212992,
+              243
+            ],
+            [
+              229376,
+              280
+            ],
+            [
+              245760,
+              297
+            ],
+            [
+              262144,
+              319
+            ],
+            [
+              270336,
+              319
+            ]
+          ],
+          "nominal_kib": 142080,
+          "client_reads": 2116
+        }
+      ]
+    },
+    "edge1": {
+      "seal": {
+        "console": "19fce2ee701212fc9781fc7b76e2fe54d43cfbf5e882e9bbab6b26c8d9a267a9",
+        "start.json": "6d2da1c1ba71bc8749646f3612541388734449ff4ef96ecc907d8f4329a2c6e7"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "7bcdfea663764abdf996e5cbd9415d31d62bbbd3f524de985488fad0fdd4959a",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "200e4ec9ee52f467129f2839a69e83bd1315b8cd92bd93a3e913df9263e1ab51",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "11d0d422e095ab82fcce686985fee69aa980753dc22f7f707f95ebefd12e52a3",
+        "services.sh": "200e4ec9ee52f467129f2839a69e83bd1315b8cd92bd93a3e913df9263e1ab51"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1094,
+              1,
+              353552
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            48,
+            0,
+            89,
+            212,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-EDGE caps reader writer jump advice truncate EOF kill"
+          ],
+          "states": [
+            [
+              24576,
+              3,
+              4,
+              152,
+              19,
+              266368,
+              3,
+              0,
+              0,
+              268160,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              2,
+              0,
+              1,
+              128
+            ],
+            [
+              30720,
+              3,
+              4,
+              176,
+              43,
+              266368,
+              3,
+              0,
+              0,
+              269760,
+              32,
+              0,
+              0,
+              0,
+              0,
+              0,
+              256,
+              2,
+              0,
+              1,
+              128
+            ],
+            [
+              34816,
+              3,
+              4,
+              208,
+              43,
+              266368,
+              3,
+              0,
+              0,
+              269760,
+              32,
+              0,
+              0,
+              0,
+              0,
+              0,
+              128,
+              2,
+              0,
+              1,
+              128
+            ],
+            [
+              55296,
+              3,
+              4,
+              350,
+              55,
+              266368,
+              3,
+              0,
+              0,
+              275904,
+              40,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              2,
+              0,
+              1,
+              5248
+            ],
+            [
+              57344,
+              3,
+              4,
+              365,
+              55,
+              266368,
+              3,
+              0,
+              1,
+              275904,
+              40,
+              0,
+              0,
+              0,
+              14,
+              0,
+              512,
+              2,
+              0,
+              1,
+              5248
+            ],
+            [
+              77824,
+              3,
+              4,
+              507,
+              67,
+              266368,
+              3,
+              0,
+              1,
+              281536,
+              48,
+              0,
+              0,
+              0,
+              14,
+              0,
+              512,
+              2,
+              0,
+              1,
+              5248
+            ],
+            [
+              81920,
+              3,
+              4,
+              537,
+              67,
+              266368,
+              3,
+              0,
+              1,
+              281536,
+              48,
+              0,
+              0,
+              0,
+              44,
+              0,
+              512,
+              2,
+              0,
+              1,
+              5248
+            ],
+            [
+              126976,
+              3,
+              4,
+              602,
+              67,
+              266368,
+              6,
+              0,
+              1,
+              281536,
+              48,
+              0,
+              0,
+              0,
+              44,
+              0,
+              512,
+              4,
+              0,
+              2,
+              5248
+            ],
+            [
+              141312,
+              3,
+              4,
+              685,
+              82,
+              266368,
+              6,
+              0,
+              1,
+              297344,
+              56,
+              0,
+              0,
+              0,
+              44,
+              0,
+              512,
+              4,
+              0,
+              2,
+              14528
+            ],
+            [
+              161792,
+              3,
+              4,
+              845,
+              82,
+              266368,
+              166,
+              0,
+              1,
+              297344,
+              56,
+              0,
+              0,
+              0,
+              44,
+              0,
+              512,
+              4,
+              0,
+              162,
+              14528
+            ],
+            [
+              182272,
+              3,
+              4,
+              926,
+              82,
+              266368,
+              247,
+              0,
+              1,
+              297344,
+              56,
+              0,
+              0,
+              0,
+              44,
+              0,
+              512,
+              4,
+              0,
+              243,
+              14528
+            ],
+            [
+              262144,
+              3,
+              4,
+              1093,
+              112,
+              266368,
+              250,
+              0,
+              1,
+              327424,
+              64,
+              0,
+              0,
+              0,
+              44,
+              0,
+              512,
+              6,
+              0,
+              244,
+              26880
+            ]
+          ]
+        }
+      ]
+    },
+    "stress1": {
+      "seal": {
+        "console": "22f7fd2f6ddfd10bb6ebd298d77acadb52daba53ab621b49242a48a36b3f5b10",
+        "start.json": "b27403501fbe7b1753c9987c0cfef6dddfd6b5b13b599b8cd10c282230983371"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "6054160671efd2d4d5d541fa969f42ce6133aced5c9152eef68cfe0a648aaf55",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "8b10579461fc2ec92274d49f89e1c8e28d5026d71964b729dd2b36f607f851c6",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "e68f6ca7aa4ffc6fdb20802c1e98a0a887918aae5663b1c71f624a6d2f3c3a39",
+        "services.sh": "8b10579461fc2ec92274d49f89e1c8e28d5026d71964b729dd2b36f607f851c6"
+      },
+      "vmstat": [
+        "pgscan_kswapd 15396",
+        "pgscan_direct 2481",
+        "oom_kill 0",
+        "pgscan_kswapd 23559",
+        "pgscan_direct 2700",
+        "oom_kill 0",
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              177,
+              0,
+              45312
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            8,
+            0,
+            16,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-MD"
+          ],
+          "states": [
+            [
+              22528,
+              3,
+              4,
+              177,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              177,
+              512,
+              2,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              283,
+              1,
+              180224
+            ],
+            [
+              17,
+              0,
+              16640
+            ]
+          ],
+          "ticks": [
+            39,
+            0,
+            177,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-PRESSURE anon_mib=190 veto=0"
+          ],
+          "states": [
+            [
+              73728,
+              3,
+              4,
+              248,
+              115,
+              266368,
+              3,
+              0,
+              0,
+              280448,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              2,
+              0,
+              1,
+              128
+            ],
+            [
+              98304,
+              3,
+              4,
+              296,
+              163,
+              266368,
+              3,
+              0,
+              0,
+              286592,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              2,
+              0,
+              1,
+              128
+            ]
+          ]
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              347,
+              1,
+              98832
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            14,
+            0,
+            28,
+            11,
+            1,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-EIO"
+          ],
+          "states": [
+            [
+              36864,
+              3,
+              4,
+              194,
+              0,
+              0,
+              194,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              3,
+              0,
+              191,
+              0
+            ],
+            [
+              73728,
+              3,
+              4,
+              346,
+              19,
+              278656,
+              197,
+              0,
+              0,
+              280448,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              5,
+              0,
+              192,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    "tight1": {
+      "seal": {
+        "console": "8e57a9306931b5f9aa4ab24f56bba9c19d49899516ea19c58dece7253d027e04",
+        "start.json": "09331e527885860cc1bb29dad66d275efbb5c91759aef9b9668ee25134c7c086"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "fa3701096fd5854680726ecd2fb3bdad7b48b66a919ae59218686b45ac796608",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "8b10579461fc2ec92274d49f89e1c8e28d5026d71964b729dd2b36f607f851c6",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "4c2846ae7897f604158d42aac2587d3c725ac5ea81b082a46be16a042caea9e6",
+        "services.sh": "8b10579461fc2ec92274d49f89e1c8e28d5026d71964b729dd2b36f607f851c6"
+      },
+      "vmstat": [
+        "pgscan_kswapd 14823",
+        "pgscan_direct 2760",
+        "oom_kill 0",
+        "pgscan_kswapd 30156",
+        "pgscan_direct 3775",
+        "oom_kill 0",
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              177,
+              0,
+              45312
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            8,
+            0,
+            15,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-MD"
+          ],
+          "states": [
+            [
+              22528,
+              3,
+              4,
+              177,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              177,
+              512,
+              2,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              285,
+              1,
+              180224
+            ],
+            [
+              17,
+              0,
+              16640
+            ]
+          ],
+          "ticks": [
+            62,
+            0,
+            178,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-PRESSURE anon_mib=220 veto=0"
+          ],
+          "states": [
+            [
+              73728,
+              3,
+              4,
+              248,
+              115,
+              266368,
+              3,
+              0,
+              0,
+              280448,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              2,
+              0,
+              1,
+              128
+            ],
+            [
+              98304,
+              3,
+              4,
+              296,
+              163,
+              266368,
+              3,
+              0,
+              0,
+              286592,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              2,
+              0,
+              1,
+              128
+            ]
+          ]
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              347,
+              1,
+              98832
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            14,
+            0,
+            29,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-EIO"
+          ],
+          "states": [
+            [
+              36864,
+              3,
+              4,
+              194,
+              0,
+              0,
+              194,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              3,
+              0,
+              191,
+              0
+            ],
+            [
+              73728,
+              3,
+              4,
+              346,
+              19,
+              278656,
+              197,
+              0,
+              0,
+              280448,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              5,
+              0,
+              192,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    "severe1": {
+      "seal": {
+        "console": "4636dc803b9935851a396574134337dc9900cf5f72d2dd92da36cc175d04d5e4",
+        "start.json": "cd8ab074880ed8998df0cbc667177ac4ea6ad439cbbb54e7bf5184474d55b702"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "fdf80206c6470bd5d5379d793f2829839c3666276dda15cde680dfcf1ee479f3",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "8b10579461fc2ec92274d49f89e1c8e28d5026d71964b729dd2b36f607f851c6",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "e05f2ba18681771165031db50afb0b270bc3281b283f5740029d130b15dfb15a",
+        "services.sh": "8b10579461fc2ec92274d49f89e1c8e28d5026d71964b729dd2b36f607f851c6"
+      },
+      "vmstat": [
+        "pgscan_kswapd 14815",
+        "pgscan_direct 2518",
+        "oom_kill 0",
+        "pgscan_kswapd 33342",
+        "pgscan_direct 3833",
+        "oom_kill 0",
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              177,
+              0,
+              45312
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            9,
+            0,
+            15,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-MD"
+          ],
+          "states": [
+            [
+              22528,
+              3,
+              4,
+              177,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              177,
+              512,
+              2,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              706,
+              1,
+              180224
+            ],
+            [
+              24,
+              0,
+              17384
+            ]
+          ],
+          "ticks": [
+            71,
+            0,
+            185,
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-PRESSURE anon_mib=228 veto=388"
+          ],
+          "states": [
+            [
+              73728,
+              3,
+              4,
+              580,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              388,
+              0,
+              0,
+              512,
+              4,
+              0,
+              2,
+              0
+            ],
+            [
+              98304,
+              3,
+              4,
+              730,
+              20,
+              284765,
+              6,
+              0,
+              0,
+              286685,
+              8,
+              0,
+              0,
+              388,
+              0,
+              0,
+              512,
+              4,
+              0,
+              2,
+              128
+            ]
+          ]
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              347,
+              1,
+              98832
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            15,
+            0,
+            30,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-EIO"
+          ],
+          "states": [
+            [
+              36864,
+              3,
+              4,
+              194,
+              0,
+              0,
+              194,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              3,
+              0,
+              191,
+              0
+            ],
+            [
+              73728,
+              3,
+              4,
+              346,
+              19,
+              278656,
+              197,
+              0,
+              0,
+              280448,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              5,
+              0,
+              192,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    "dual1": {
+      "seal": {
+        "console": "bef18e6b7bb7814cf7584442ca3349f4e4be6254b774ab800ed46e34275352e4",
+        "start.json": "7aeb5a77a79431ee54cf87bdd54dc29558d4c5d11f7e66063aae1777e31ba1f6"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "001b5367990e09b12ad400a34a302ec3d7b12ce5fd9650d3eb2ce9a2dbc284ff",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "7845a1f1f10f5e54ff21e469a411f1f020960ab2185952ba08e62dffd8ca50e1",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "e894ebc11de0ac3d6af7f5180b1c43d043a32b236152673e278c6d8d77c2688d",
+        "services.sh": "7845a1f1f10f5e54ff21e469a411f1f020960ab2185952ba08e62dffd8ca50e1"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1151,
+              1,
+              352776
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            33,
+            0,
+            128,
+            416,
+            3,
+            0,
+            0,
+            0
+          ],
+          "checks": [
+            "PASS-DUAL readers writer BDI"
+          ],
+          "states": [
+            [
+              22528,
+              3,
+              4,
+              148,
+              15,
+              266368,
+              3,
+              0,
+              0,
+              267648,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              2,
+              0,
+              1,
+              128
+            ],
+            [
+              43008,
+              3,
+              4,
+              466,
+              16,
+              266368,
+              3,
+              0,
+              161,
+              267776,
+              8,
+              0,
+              0,
+              0,
+              156,
+              0,
+              512,
+              2,
+              0,
+              1,
+              128
+            ],
+            [
+              65536,
+              3,
+              4,
+              612,
+              32,
+              266368,
+              3,
+              0,
+              161,
+              278464,
+              16,
+              0,
+              0,
+              0,
+              156,
+              0,
+              512,
+              2,
+              0,
+              1,
+              9280
+            ],
+            [
+              88064,
+              3,
+              4,
+              656,
+              76,
+              266368,
+              3,
+              0,
+              161,
+              284096,
+              16,
+              0,
+              0,
+              0,
+              156,
+              0,
+              512,
+              2,
+              0,
+              1,
+              9280
+            ],
+            [
+              108544,
+              3,
+              4,
+              814,
+              76,
+              266368,
+              3,
+              0,
+              161,
+              284096,
+              16,
+              0,
+              0,
+              0,
+              314,
+              0,
+              512,
+              2,
+              0,
+              1,
+              9280
+            ],
+            [
+              131072,
+              3,
+              4,
+              960,
+              92,
+              266368,
+              3,
+              0,
+              161,
+              294848,
+              24,
+              0,
+              0,
+              0,
+              314,
+              0,
+              512,
+              2,
+              0,
+              1,
+              9344
+            ],
+            [
+              135168,
+              3,
+              4,
+              990,
+              92,
+              266368,
+              3,
+              1,
+              161,
+              294848,
+              24,
+              0,
+              0,
+              0,
+              314,
+              0,
+              512,
+              2,
+              0,
+              1,
+              9344
+            ],
+            [
+              155648,
+              3,
+              4,
+              1150,
+              92,
+              266368,
+              3,
+              1,
+              161,
+              294848,
+              24,
+              0,
+              0,
+              0,
+              314,
+              0,
+              512,
+              2,
+              0,
+              1,
+              9344
+            ]
+          ]
+        }
+      ]
+    },
+    "keeper1": {
+      "seal": {
+        "console": "d4620adab4343808e4536d68ccd947f44b655ffcf51618bee557996443ea186b",
+        "start.json": "6ac584c4e5a8f94da0aad6dd4c43ca810fc46a80b05ce7c0cec865fbda4eae7a"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "hold": "d702c28799cdeb04e64d6c0f4fed74ea19698d76f84825f38eae770b38285cb3",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "7bcdfea663764abdf996e5cbd9415d31d62bbbd3f524de985488fad0fdd4959a",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "6f5dd3385bb5b16bdce47dee7847476f9d890dc8527aff6e4e54badb8da728ae",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "9aa59770c95589fcbd6b67be4f80b6317986f807f13cf32519fc7fe0bb57739a",
+        "probe.c": "11d0d422e095ab82fcce686985fee69aa980753dc22f7f707f95ebefd12e52a3",
+        "services.sh": "6f5dd3385bb5b16bdce47dee7847476f9d890dc8527aff6e4e54badb8da728ae"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              153,
+              0,
+              49416
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            9,
+            0,
+            17,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 24576,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 192,
+            "total": 196108,
+            "first_MiB": 11483,
+            "median": 970,
+            "p95": 1346,
+            "p99": 3379,
+            "max": 7102
+          },
+          "guest_MiB_s": 122.382,
+          "busy_ticks_MiB": 1.0833,
+          "excess_kib": 132.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 152,
+            "grants": 19,
+            "first": 266368,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 268160,
+            "small": 8,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              24576,
+              19
+            ]
+          ],
+          "nominal_kib": 7680
+        }
+      ]
+    },
+    "http1": {
+      "seal": {
+        "console": "b986bbbf6a200493c7f433427408753b2f5fa8f0189995a6aafc4a63516cf1b1",
+        "start.json": "2f6c3eefd90ecf8cb8f6e059542fbf4930fc7f38482fbf03c6a8032fda0774e5"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "6c91ce49840604f3ecc594a19e4cda725c9c1881b0aa1a656b5ae8809d547c49",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "e570d234829cd16028ed4c3eb30e064c283be4f73dd5385383cd839a847177b2",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "63efc732aaf9999ff47780f267f29cdec292f28e3a0fac4df42eca2ca716908c",
+        "services.sh": "e570d234829cd16028ed4c3eb30e064c283be4f73dd5385383cd839a847177b2"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "http",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1159,
+              2,
+              295184
+            ],
+            [
+              961,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            82,
+            0,
+            209,
+            11,
+            0,
+            0,
+            14,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 2950747,
+            "first_MiB": 46016,
+            "median": 809,
+            "p95": 2180,
+            "p99": 7055,
+            "max": 30393
+          },
+          "guest_MiB_s": 89.469,
+          "busy_ticks_MiB": 1.1553,
+          "excess_kib": 136.0
+        },
+        {
+          "service": "http",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              463,
+              2,
+              295320
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            71,
+            0,
+            177,
+            11,
+            0,
+            0,
+            24,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 2654219,
+            "first_MiB": 32527,
+            "median": 850,
+            "p95": 2106,
+            "p99": 4822,
+            "max": 23269
+          },
+          "guest_MiB_s": 99.464,
+          "busy_ticks_MiB": 1.0303,
+          "excess_kib": 204.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 701,
+            "grants": 473,
+            "first": 266288,
+            "breaks": 9,
+            "conflicts": 0,
+            "other": 0,
+            "last": 326704,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 5,
+            "unexpected": 0,
+            "rejected": 4,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              5
+            ],
+            [
+              32768,
+              37
+            ],
+            [
+              49152,
+              69
+            ],
+            [
+              65536,
+              101
+            ],
+            [
+              81920,
+              133
+            ],
+            [
+              98304,
+              165
+            ],
+            [
+              114688,
+              197
+            ],
+            [
+              119808,
+              207
+            ],
+            [
+              131072,
+              229
+            ],
+            [
+              147456,
+              261
+            ],
+            [
+              163840,
+              292
+            ],
+            [
+              180224,
+              325
+            ],
+            [
+              196608,
+              357
+            ],
+            [
+              212992,
+              389
+            ],
+            [
+              229376,
+              421
+            ],
+            [
+              245760,
+              453
+            ],
+            [
+              262144,
+              473
+            ],
+            [
+              270336,
+              473
+            ]
+          ],
+          "nominal_kib": 242176
+        },
+        {
+          "service": "http",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              416,
+              2,
+              296016
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            87,
+            0,
+            169,
+            11,
+            0,
+            0,
+            11,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 2597066,
+            "first_MiB": 37152,
+            "median": 824,
+            "p95": 2093,
+            "p99": 4862,
+            "max": 25659
+          },
+          "guest_MiB_s": 101.653,
+          "busy_ticks_MiB": 1.0114,
+          "excess_kib": 552.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 653,
+            "grants": 500,
+            "first": 266352,
+            "breaks": 7,
+            "conflicts": 0,
+            "other": 0,
+            "last": 329706,
+            "small": 16,
+            "resumes": 1,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 3,
+            "unexpected": 0,
+            "rejected": 4,
+            "maxgap": 634
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              10
+            ],
+            [
+              32768,
+              42
+            ],
+            [
+              49152,
+              74
+            ],
+            [
+              65536,
+              106
+            ],
+            [
+              81920,
+              138
+            ],
+            [
+              98304,
+              170
+            ],
+            [
+              114688,
+              202
+            ],
+            [
+              119808,
+              211
+            ],
+            [
+              131072,
+              234
+            ],
+            [
+              147456,
+              266
+            ],
+            [
+              163840,
+              298
+            ],
+            [
+              180224,
+              330
+            ],
+            [
+              196608,
+              362
+            ],
+            [
+              212992,
+              394
+            ],
+            [
+              229376,
+              426
+            ],
+            [
+              245760,
+              458
+            ],
+            [
+              262144,
+              490
+            ],
+            [
+              270336,
+              500
+            ]
+          ],
+          "nominal_kib": 251904
+        }
+      ]
+    },
+    "webback1": {
+      "seal": {
+        "console": "d7f87a0f409adc17d7e51aae15d7b9adff814caf55a44711aa5d735bf0161835",
+        "start.json": "c338a80f1d6ab23833dc5d503875f914613cdb53f215326abf4eba4771f7ed77"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "6c91ce49840604f3ecc594a19e4cda725c9c1881b0aa1a656b5ae8809d547c49",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "ba3ce682d6020b1718b3909a6f46ad3c8e2ff24cef525053f848245076503c36",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "63efc732aaf9999ff47780f267f29cdec292f28e3a0fac4df42eca2ca716908c",
+        "services.sh": "ba3ce682d6020b1718b3909a6f46ad3c8e2ff24cef525053f848245076503c36"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "http",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              416,
+              2,
+              295632
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            88,
+            0,
+            163,
+            11,
+            0,
+            0,
+            24,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 2658530,
+            "first_MiB": 48257,
+            "median": 875,
+            "p95": 2117,
+            "p99": 4008,
+            "max": 31393
+          },
+          "guest_MiB_s": 99.303,
+          "busy_ticks_MiB": 1.0417,
+          "excess_kib": 360.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 654,
+            "grants": 500,
+            "first": 266352,
+            "breaks": 8,
+            "conflicts": 0,
+            "other": 0,
+            "last": 329658,
+            "small": 16,
+            "resumes": 1,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 4,
+            "unexpected": 0,
+            "rejected": 4,
+            "maxgap": 586
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              10
+            ],
+            [
+              32768,
+              42
+            ],
+            [
+              49152,
+              74
+            ],
+            [
+              65536,
+              106
+            ],
+            [
+              81920,
+              138
+            ],
+            [
+              98304,
+              170
+            ],
+            [
+              114688,
+              202
+            ],
+            [
+              119808,
+              212
+            ],
+            [
+              131072,
+              234
+            ],
+            [
+              147456,
+              266
+            ],
+            [
+              163840,
+              298
+            ],
+            [
+              180224,
+              330
+            ],
+            [
+              196608,
+              362
+            ],
+            [
+              212992,
+              394
+            ],
+            [
+              229376,
+              424
+            ],
+            [
+              245760,
+              458
+            ],
+            [
+              262144,
+              487
+            ],
+            [
+              270336,
+              500
+            ]
+          ],
+          "nominal_kib": 251904
+        },
+        {
+          "service": "http",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              493,
+              2,
+              295432
+            ],
+            [
+              241,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            79,
+            0,
+            177,
+            11,
+            0,
+            0,
+            16,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 2641254,
+            "first_MiB": 37407,
+            "median": 849,
+            "p95": 2144,
+            "p99": 5162,
+            "max": 21503
+          },
+          "guest_MiB_s": 99.953,
+          "busy_ticks_MiB": 1.0303,
+          "excess_kib": 260.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 731,
+            "grants": 462,
+            "first": 266288,
+            "breaks": 7,
+            "conflicts": 0,
+            "other": 0,
+            "last": 329633,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 4,
+            "unexpected": 1,
+            "rejected": 2,
+            "maxgap": 4465
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              5
+            ],
+            [
+              32768,
+              38
+            ],
+            [
+              49152,
+              70
+            ],
+            [
+              65536,
+              102
+            ],
+            [
+              81920,
+              134
+            ],
+            [
+              98304,
+              166
+            ],
+            [
+              114688,
+              198
+            ],
+            [
+              119808,
+              208
+            ],
+            [
+              131072,
+              230
+            ],
+            [
+              147456,
+              262
+            ],
+            [
+              163840,
+              294
+            ],
+            [
+              180224,
+              326
+            ],
+            [
+              196608,
+              358
+            ],
+            [
+              212992,
+              390
+            ],
+            [
+              229376,
+              421
+            ],
+            [
+              245760,
+              431
+            ],
+            [
+              262144,
+              452
+            ],
+            [
+              270336,
+              462
+            ]
+          ],
+          "nominal_kib": 236544
+        },
+        {
+          "service": "http",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              1157,
+              2,
+              295312
+            ],
+            [
+              961,
+              1,
+              245760
+            ]
+          ],
+          "ticks": [
+            88,
+            0,
+            203,
+            9,
+            0,
+            0,
+            16,
+            0
+          ],
+          "kib": 270336,
+          "step_kib": 128,
+          "time_us": {
+            "calls": 2112,
+            "total": 2947998,
+            "first_MiB": 30673,
+            "median": 820,
+            "p95": 2098,
+            "p99": 7057,
+            "max": 21671
+          },
+          "guest_MiB_s": 89.552,
+          "busy_ticks_MiB": 1.1629,
+          "excess_kib": 200.0
+        }
+      ]
+    },
+    "blocks1": {
+      "seal": {
+        "console": "e91262aa6a26267661b16625cd423b953643ee95da1a2aaa6258d5fc6ed80d34",
+        "start.json": "88b0c29c0b772f64c0edaa26629b4297450e62bbbba5985aab73f943e680960d"
+      },
+      "boot": {
+        "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+        "kernel": "6d10339affc4895cf23f7eed057e24882b4a8b44b508fd099f2ae6be8dbc3f4d",
+        "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "root_md": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+        "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+      },
+      "runner": "6a76c359d0218293a89ac3c816d4a86f23781278d0f2f0c479bc3323f025280f",
+      "kit": {
+        "bad.ko": "696dbddd48d5647d1f7868cbbff6114908d642e9f7b14c8813e41d752a454f93",
+        "diag.sh": "dab811b8629111258ab95c6e4d7e40d4a34235676fb044e9ebdaf70e50d6cf73",
+        "expected": "c5f575d79171e1135f430ab7b1c7748de0f0d8ba2095589b61a372f15af4ef5a",
+        "fault.sh": "a5347f357cef6c006e40b7e48d8a1fb94fa02b2cf8c67a1171ba1309b3cdc361",
+        "functional.sh": "6e94b32b4821b524d4e1c59b12aad6a359799474800ba00026b8a0c5986cb137",
+        "grace.ko": "b554d028927aecb34b12d42619e0f4dd586c174aa3375a7b05cbb547a7b05f59",
+        "guest.sh": "833c1cdfae234ef138f44d4f07a473b2a7ca6243324fad14710bd265bc0b5691",
+        "lockd.ko": "61798c335f5b6f1c449d85febad3f7e6e6b1570be8a9dc7833f93e92ef9bc990",
+        "measure": "335a4622c505444fa2db3450c6096606bab208fd6f47d8981c4000dd35e47ec8",
+        "modprobe.sh": "741dc66df46bf9b8d4af523d72dab1d6e24f7798e2a3f32ce7924b2fa0ca169e",
+        "nfs.ko": "7fa15b5f76374b3ace8f747e032c6990d84101bc0c36c88760ae066900ffb4aa",
+        "nfsd.ko": "0c1aba3459b216bc929c3ef2d8c9ab02840da7bd5edbe22dbaf6d3f5bc25dd92",
+        "nfsv3.ko": "9a19648e92950931a341620e73de87fb2a9d41135570f43305ea9db1ddcee9ae",
+        "note": "e9907236f295206af9e4eac06341ab0a5e8df9b46bbe687d9f16125d51877953",
+        "payload": "13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38",
+        "payload.sha": "2404a19fc5ea8e496101fb5452d6a70cca27f0f4ff5e3cf54b6575c6335120c2",
+        "probe": "38000c02562df04aa9e9a94d5adcada3506643959a118aeff975aab9c9684151",
+        "raid1.ko": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+        "recover.sh": "00fb1d06ff153fdb6c728bde1c83e9f6bc08c16a11cdb939d6ce5c6ed0fbce22",
+        "services.sh": "7048e2d9e5e7df80a76685c92950765b79402392edd20a8a24fa3a117d9b4ce0",
+        "sunrpc.ko": "9a6c6520d08913b25ab416753bf5299c0b44fd08378d75caf8e31e59b8294db3",
+        "writer.sh": "4ea8f4bcc4373b2308898820f287f74920a5a415a48f768f9e09a5c3e14bd250",
+        "wrong": "e6bf08cd6d5456a8475df4f91314ae34084069ce7ef57717995ddd1e2c6bba14"
+      },
+      "source": {
+        "guest.py": "f9a8600e8e0384c8b9165b40f6545b7543e62f1a4920a311ebce6581d3738e52",
+        "probe.c": "215845f53f1129d669c7f5177c591beff85dee5c591c51eba381a3859a658103",
+        "services.sh": "7048e2d9e5e7df80a76685c92950765b79402392edd20a8a24fa3a117d9b4ce0"
+      },
+      "vmstat": [
+        "MemTotal:         252576 kB"
+      ],
+      "doses": [
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              705,
+              1,
+              180224
+            ],
+            [
+              66,
+              0,
+              16768
+            ]
+          ],
+          "ticks": [
+            124,
+            0,
+            49,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 98304,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 1536,
+            "total": 1662396,
+            "first_MiB": 19442,
+            "median": 1165,
+            "p95": 1354,
+            "p99": 1569,
+            "max": 2413
+          },
+          "guest_MiB_s": 57.748,
+          "busy_ticks_MiB": 1.8021,
+          "excess_kib": 192.0
+        },
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              193,
+              1,
+              73736
+            ],
+            [
+              122,
+              0,
+              123512
+            ]
+          ],
+          "ticks": [
+            112,
+            0,
+            47,
+            13,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 98304,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 1536,
+            "total": 1545507,
+            "first_MiB": 19628,
+            "median": 874,
+            "p95": 1603,
+            "p99": 1785,
+            "max": 2459
+          },
+          "guest_MiB_s": 62.116,
+          "busy_ticks_MiB": 1.6562,
+          "excess_kib": 320.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 291,
+            "grants": 160,
+            "first": 266288,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 286640,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              32
+            ],
+            [
+              49152,
+              64
+            ],
+            [
+              65536,
+              96
+            ],
+            [
+              81920,
+              128
+            ],
+            [
+              98304,
+              160
+            ]
+          ],
+          "nominal_kib": 81920
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              195,
+              0,
+              73728
+            ],
+            [
+              123,
+              0,
+              124032
+            ]
+          ],
+          "ticks": [
+            115,
+            0,
+            47,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 98304,
+          "step_kib": 64,
+          "time_us": {
+            "calls": 1536,
+            "total": 1552502,
+            "first_MiB": 19394,
+            "median": 873,
+            "p95": 1605,
+            "p99": 1795,
+            "max": 2489
+          },
+          "guest_MiB_s": 61.836,
+          "busy_ticks_MiB": 1.6875,
+          "excess_kib": 576.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 297,
+            "grants": 164,
+            "first": 266352,
+            "breaks": 3,
+            "conflicts": 0,
+            "other": 0,
+            "last": 286704,
+            "small": 8,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 1,
+            "maxgap": 128
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              36
+            ],
+            [
+              49152,
+              68
+            ],
+            [
+              65536,
+              100
+            ],
+            [
+              81920,
+              132
+            ],
+            [
+              98304,
+              164
+            ]
+          ],
+          "nominal_kib": 81920
+        },
+        {
+          "service": "local",
+          "mode": 0,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              149,
+              1,
+              198656
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            32,
+            0,
+            42,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 98304,
+          "step_kib": 1024,
+          "time_us": {
+            "calls": 96,
+            "total": 676475,
+            "first_MiB": 28780,
+            "median": 6584,
+            "p95": 7003,
+            "p99": 28653,
+            "max": 28653
+          },
+          "guest_MiB_s": 141.912,
+          "busy_ticks_MiB": 0.7708,
+          "excess_kib": 1024.0
+        },
+        {
+          "service": "local",
+          "mode": 3,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              149,
+              1,
+              198656
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            31,
+            0,
+            42,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 98304,
+          "step_kib": 1024,
+          "time_us": {
+            "calls": 96,
+            "total": 670704,
+            "first_MiB": 28314,
+            "median": 6606,
+            "p95": 6985,
+            "p99": 28186,
+            "max": 28186
+          },
+          "guest_MiB_s": 143.133,
+          "busy_ticks_MiB": 0.7604,
+          "excess_kib": 1024.0,
+          "final": {
+            "version": 3,
+            "mode": 3,
+            "hits": 97,
+            "grants": 0,
+            "first": 0,
+            "breaks": 97,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 95,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              0
+            ],
+            [
+              49152,
+              0
+            ],
+            [
+              65536,
+              0
+            ],
+            [
+              81920,
+              0
+            ],
+            [
+              98304,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        },
+        {
+          "service": "local",
+          "mode": 4,
+          "md_kib": 128,
+          "read_merge_sector": [
+            [
+              149,
+              1,
+              198656
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "ticks": [
+            30,
+            0,
+            43,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kib": 98304,
+          "step_kib": 1024,
+          "time_us": {
+            "calls": 96,
+            "total": 664873,
+            "first_MiB": 28401,
+            "median": 6603,
+            "p95": 6923,
+            "p99": 28271,
+            "max": 28271
+          },
+          "guest_MiB_s": 144.388,
+          "busy_ticks_MiB": 0.7604,
+          "excess_kib": 1024.0,
+          "final": {
+            "version": 3,
+            "mode": 4,
+            "hits": 97,
+            "grants": 0,
+            "first": 0,
+            "breaks": 97,
+            "conflicts": 0,
+            "other": 0,
+            "last": 0,
+            "small": 0,
+            "resumes": 0,
+            "gaps": 0,
+            "low": 0,
+            "busy": 0,
+            "md": 0,
+            "cap": 512,
+            "sync": 2,
+            "unexpected": 0,
+            "rejected": 95,
+            "maxgap": 0
+          },
+          "checkpoints_kib_grants": [
+            [
+              16384,
+              0
+            ],
+            [
+              32768,
+              0
+            ],
+            [
+              49152,
+              0
+            ],
+            [
+              65536,
+              0
+            ],
+            [
+              81920,
+              0
+            ],
+            [
+              98304,
+              0
+            ]
+          ],
+          "nominal_kib": 0
+        }
+      ]
+    }
+  },
+  "words": [
+    "version",
+    "mode",
+    "hits",
+    "grants",
+    "first",
+    "breaks",
+    "conflicts",
+    "other",
+    "last",
+    "small",
+    "resumes",
+    "gaps",
+    "low",
+    "busy",
+    "md",
+    "cap",
+    "sync",
+    "unexpected",
+    "rejected",
+    "maxgap"
+  ],
+  "scope": "ARM926 loopback, ext4 md0, verification included, no physical performance estimate",
+  "units": "4 KiB pages, sectors 512 B, ticks HZ100 /proc/stat (8 fields), client READ counts, cache rows KiB pgscan_kswapd pgscan_direct free inactive_file"
+}

@@ -1,5 +1,7 @@
 # Wiki di Revival OS
 
+[RAID1-READ-03](docs/testing/raid1-read-03.md) documenta il derivato sperimentale con p1 `464d73db`.
+
 **Candidata 1.91 · H3 e p1 `bfbc1f3f`.** [Registro dei blocchi difettosi](docs/testing/raid1-bbl-02.md) · [Changelog](docs/changelog.md) · [Registro e prova LCD-EVENT](docs/testing/h3-191.md#lcd-event) · [Porte eSATA](docs/testing/sata-01-r.md#scheda)
 
 **Base storica r5.** [Consegna dei campioni storage e recupero dopo contesa](docs/testing/sys-01-functional.md) · [Avvio e ripristino di Samba S1](docs/testing/samba-s1.md) · [Indice delle qualifiche](docs/testing/index.md).

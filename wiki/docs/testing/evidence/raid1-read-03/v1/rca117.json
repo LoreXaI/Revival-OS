@@ -1,0 +1,99 @@
+{
+  "raw_console_sha256": "8cf195311d1049060823ec4a902a4add9c483032d267c99b64cb3e515e311211",
+  "events_sha256": "fdd6178e887bc2ed9de17910ec1fb9e3f154e556ca3f481cca3ff0355210090a",
+  "page_bytes": 4096,
+  "scope": "ARM926 bridge3 only. NFSD return order, no timestamps or media throughput.",
+  "observed": {
+    "reads": 2117,
+    "max_inflight": 2,
+    "contiguous_in_order": true,
+    "read_return_backsteps": 28,
+    "grants_at_returned_MiB": {
+      "16": 0,
+      "96": 160,
+      "112": 192,
+      "116": 200,
+      "117": 202,
+      "118": 202,
+      "128": 202,
+      "192": 202,
+      "264": 202
+    },
+    "last_grant_page": 292016,
+    "returned_before_last_grant_B": 122290176,
+    "nominal_last_interval_pages": [
+      292048,
+      292176
+    ],
+    "first_visits_after_last": [
+      {
+        "worker": 0,
+        "read": [
+          292160,
+          292192
+        ],
+        "page": 292176,
+        "count": 16,
+        "expected": 0,
+        "next_page": 292144,
+        "grants": 202,
+        "decision": 4
+      },
+      {
+        "worker": 1,
+        "read": [
+          292128,
+          292160
+        ],
+        "page": 292144,
+        "count": 16,
+        "expected": 0,
+        "next_page": 0,
+        "grants": 202,
+        "decision": 4
+      },
+      {
+        "worker": 1,
+        "read": [
+          292192,
+          292224
+        ],
+        "page": 292192,
+        "count": 16,
+        "expected": 1,
+        "next_page": 0,
+        "grants": 202,
+        "decision": 4
+      },
+      {
+        "worker": 1,
+        "read": [
+          292192,
+          292224
+        ],
+        "page": 292208,
+        "count": 16,
+        "expected": 1,
+        "next_page": 0,
+        "grants": 202,
+        "decision": 5
+      }
+    ],
+    "tail_visits": 1253,
+    "tail_break_expected_false": 77,
+    "tail_break_other": 53,
+    "tail_runs": 40,
+    "max_run_start_and_delta_pages": [
+      313548,
+      3424
+    ],
+    "runs_reaching_delta_pages": {
+      "256": 30,
+      "512": 23,
+      "1024": 12,
+      "2048": 4,
+      "4096": 0
+    }
+  },
+  "limits": "Counts on a frozen trace. A new grant changes future visits. Sync vs async, prev_pos, memory pressure and physical overlap unobserved."
+}

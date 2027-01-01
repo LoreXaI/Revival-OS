@@ -1,0 +1,60 @@
+{
+  "forward": "d4018eef5d7da94d55a2e280cbea3ce65d42ac935290512ffef84feb2490732c",
+  "independent_files": 7,
+  "manifest": "865bcfd62d9b1d5141030f2c725bb9f6d855d63ddb12f3551404fa39a3433d82",
+  "negative_controls": 60,
+  "p1": "464d73db847e8dc7cf052d7cfb195f2ac49827eff6c28b15b79bf20a881fdd4a",
+  "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "scope": "symbolic vendor, protected sentinels, no physical operations",
+  "simulations": {
+    "00_forward": {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 258
+    },
+    "00_return": {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 258
+    },
+    "ff_forward": {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 258
+    },
+    "ff_return": {
+      "boundaries": {
+        "kernel_block": 14,
+        "kernel_erased": 14,
+        "kernel_partial": 14,
+        "root_block": 72,
+        "root_erased": 72,
+        "root_partial": 72
+      },
+      "exact_before_commit": 1,
+      "interrupted_recovery_cases": 258
+    }
+  },
+  "simulator": "c3ade1a09bf4d7a1b2cf98d91062a92d18df8f7415a3208f376f0f7e6837caaa"
+}
