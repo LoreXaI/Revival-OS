@@ -1,0 +1,106 @@
+{
+  "attachments": {
+    "continuity.json": "b305f6eed000a90d2c029dbe5cc0a9eaa3449043712decba255b666f3ab7def6",
+    "edges.json": "d69fd7db7d848f3cabeaaaf4e098cdf03783a880294b6432293bb4064af16c6d",
+    "markers.json": "d931c6d739cfce661db06d63ad67ac1542dabaee88d610a90806a7c67859835f",
+    "memory.json": "985a8e3278a4e2f94c451b932d69b89075d78dd5ec5fa84155cd2d80aa24d12a"
+  },
+  "conditions": "H3 Linux 6.12.119, MD128, sensibilità offline 160/256/512 MiB. Storico fisico DIAG v2. Autonomia SMART e client remoti fuori dal fit.",
+  "limits": "Geometria ideale, due soli avvii di sviluppo ARM926, nessuna previsione di servizio o selezione runtime.",
+  "reproduce": "cd tools/kirkwood-sim && python3 -B -m raid1read03b && python3 -B -m unittest discover -s raid1read03b -t .",
+  "sources": [
+    {
+      "commit": "b4dd4d751f2074f0e40f3396c31a3ef396e1eb08",
+      "path": "tools/kirkwood-sim/raid1read03b/PLAN.md",
+      "sha256": "60be46e74e58da5352920e97b742132e060a6c1dd999219790974c7e90e8278c"
+    },
+    {
+      "commit": "714c45bb0198ba18a447c24d4cd6e86ddc9de3c4",
+      "path": "tools/kirkwood-sim/raid1read03b/__init__.py",
+      "sha256": "e99af68991fa12b8a46b4da85b4e2b57d6cf5acb77077a0fb3a4ec5766397761"
+    },
+    {
+      "commit": "714c45bb0198ba18a447c24d4cd6e86ddc9de3c4",
+      "path": "tools/kirkwood-sim/raid1read03b/__main__.py",
+      "sha256": "580bdfb9e574f4708593dd73c7bec14db8c0dd6593ccc828d79b9e2cc44d8f5d"
+    },
+    {
+      "commit": "714c45bb0198ba18a447c24d4cd6e86ddc9de3c4",
+      "path": "tools/kirkwood-sim/raid1read03b/continuity.py",
+      "sha256": "93e1b66d971d39237e7fee2244e7f21ce925e9a1d2095a9907580e7cdc8480a6"
+    },
+    {
+      "commit": "714c45bb0198ba18a447c24d4cd6e86ddc9de3c4",
+      "path": "tools/kirkwood-sim/raid1read03b/markers.py",
+      "sha256": "896221a44c4839b39b712d9ae31854b0a3048db3ba0cf99e61761a5f9ef8307f"
+    },
+    {
+      "commit": "714c45bb0198ba18a447c24d4cd6e86ddc9de3c4",
+      "path": "tools/kirkwood-sim/raid1read03b/memory.py",
+      "sha256": "11cb96a1bc5bdb01f87f732095df8deca1c5bb7fd6e9b944a6cf02a156dcb125"
+    },
+    {
+      "commit": "714c45bb0198ba18a447c24d4cd6e86ddc9de3c4",
+      "path": "tools/kirkwood-sim/raid1read03b/test_continuity.py",
+      "sha256": "b0497ed1d66c108a8d403adace7a930fe914d4dfa7314aff77e1c271560b3b5b"
+    },
+    {
+      "commit": "714c45bb0198ba18a447c24d4cd6e86ddc9de3c4",
+      "path": "tools/kirkwood-sim/raid1read03b/test_markers.py",
+      "sha256": "b9b85fb5c936bfcaa824e11d0ff6bd2971b5dbd81ee42d6a174ebc47dd81dd80"
+    },
+    {
+      "commit": "714c45bb0198ba18a447c24d4cd6e86ddc9de3c4",
+      "path": "tools/kirkwood-sim/raid1read03b/test_memory.py",
+      "sha256": "a7309a97cef137845b0683bc4b52cdaedf7ca9351bcdcfd5c0465f9a2a10cbc7"
+    },
+    {
+      "commit": "5e69304c6b7815e435ad6936ad1b9271afe6c089",
+      "path": "tools/kirkwood-sim/sim09/readahead.py",
+      "sha256": "a1ea153692df47a130801c6bb41b1236e618aba403b618ea4e392e258a875d26"
+    },
+    {
+      "commit": "4acb27f9389edd4f12b175f3a5e0ca88bc3c6d87",
+      "path": "tools/kirkwood-sim/raid1read03/policy.py",
+      "sha256": "6c09196d0fd5ef9682fa53f5f3eb2955cb6cbc8d6ff85f3b176666b307b3551f"
+    },
+    {
+      "commit": "e4900741eeb1759d9df032aadc1db71b294d1749",
+      "path": "tools/kirkwood-sim/raid1read03/cache.py",
+      "sha256": "c4080f5864db99fd1a31b3db3bd7442a8c03460487f8bc79a2676cab4f9550b7"
+    },
+    {
+      "commit": "4acb27f9389edd4f12b175f3a5e0ca88bc3c6d87",
+      "path": "tools/kirkwood-sim/raid1read03/__main__.py",
+      "sha256": "4dfc2f9bb780f2d3c9c7f4950b886b4f6c355eed9c0230c2ed2fd6b27612de37"
+    },
+    {
+      "commit": "e4900741eeb1759d9df032aadc1db71b294d1749",
+      "path": "wiki/docs/testing/evidence/raid1-read-03/cache-v1/arms.json",
+      "sha256": "46fafdf2e7a6b6fa3e57e0589e4a84bc9541327419e2a6381a44d92c67d8526b"
+    },
+    {
+      "commit": "f1eec6b758b80f5f6c73a7e7eefeb4f3cbb611a4",
+      "path": "wiki/docs/testing/evidence/raid1-read-phy/local-v1/local.json",
+      "sha256": "0a964b85919774a18888645d1d0bd832bf2a9386c22af06a336bbc69f07633e1"
+    },
+    {
+      "commit": "f1eec6b758b80f5f6c73a7e7eefeb4f3cbb611a4",
+      "path": "wiki/docs/testing/evidence/raid1-read-phy/local-v1/stop16x64.json",
+      "sha256": "a90720e76ad592570bc1202f237fe55791bc5dc474d4b5e0d24261075e03e291"
+    },
+    {
+      "commit": "f1eec6b758b80f5f6c73a7e7eefeb4f3cbb611a4",
+      "path": "wiki/docs/testing/evidence/raid1-read-phy/nfs-v1/single.json",
+      "sha256": "370e92ac62c4f924d765a330bc2ff86254cb511e9049b2b6f9abdbfea2731280"
+    },
+    {
+      "commit": "f1eec6b758b80f5f6c73a7e7eefeb4f3cbb611a4",
+      "path": "wiki/docs/testing/evidence/raid1-read-phy/nfs-v1/tandem.json",
+      "sha256": "2f9422123da38dcb7a1fb672beb5949f5b066a5fb87610b12f5b95f7b3e5b17f"
+    }
+  ],
+  "topic": "raid1-read-03b",
+  "units": "KiB, MiB, MiB/s, us, pagine 4 KiB, conteggi, SHA256",
+  "version": "v1"
+}
