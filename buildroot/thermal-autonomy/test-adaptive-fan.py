@@ -119,7 +119,7 @@ thermal_sample() { status=ok; reading=33000; }
 fan_raid_healthy() { return 0; }
 sample_chassis() { [ "$1" = "$fan_level" ]; }
 fan_disk_path() {
-    case "$1" in 0) printf '%s\n' "$run/sda" ;; 1) printf '%s\n' "$run/sdb" ;; esac
+    case "$1" in 0) disk=$run/sda ;; 1) disk=$run/sdb ;; *) return 1 ;; esac
 }
 publish_sample() {
     printf '%s\n%s\n%s\n' "$1" "$2" "$3" >"$run/revival-storage-health/thermal"

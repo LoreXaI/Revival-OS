@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as work:
             check("stuck", "identify_power_unknown", (1, 2, 2), rc=4, wake=True)
             check("cooldown", "identify_cooldown")
             check("locked", "identify_busy")
-            for why in ("unknown", "ata_error", "untouched", "fault"):
+            for why in ("unknown", "ata_error", "untouched", "fault", "nv_down", "nv_up", "idle_a", "idle_b", "idle_c"):
                 check(why, "identify_power_unknown", (0, 1, 1), rc=4, wake=True)
             for why in ("degraded", "pending", "hold", "maintenance", "hot", "suspend", "busy"):
                 check(why, "identify_interlock")

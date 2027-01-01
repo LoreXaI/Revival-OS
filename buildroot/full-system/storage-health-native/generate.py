@@ -20,6 +20,11 @@ def generate(destination):
     verify((SOURCE / "storage-policy/defaults.tsv").read_bytes(),
            "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4", "defaults.tsv")
 
+    verify((SOURCE / "storage-policy/storage-settings.sh").read_bytes(),
+           "81d2448492383ea03b14347b3a2db9e93502655331a26664b2b7b65669ae6e47", "storage-settings.sh")
+    verify((SOURCE / "revival-state").read_bytes(),
+           "32f9f7ab30cd39b1dc9253fd9b2ae63245346fc066a6342466877d679927c57c", "revival-state")
+
     def section(start, end):
         first = code.index(start)
         return code[first:code.index(end, first)]

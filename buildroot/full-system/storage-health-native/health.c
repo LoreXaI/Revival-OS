@@ -183,6 +183,7 @@ static bool devnum(const char *s)
     size_t i=strspn(s,"0123456789");
     return i && s[i]==':' && digits(s+i+1) && i<=10;
 }
+#include "policy.h"
 static bool mounted(void)
 {
     FILE *f=fopen("/proc/self/mountinfo","re");
@@ -195,6 +196,7 @@ static bool mounted(void)
         *end=0;
         int n=FIELDS(buf,v);
         if (n<9) { ok=false; break; }
+        policy_mount(v,n);
         if (SAME(v[3],"/") && SAME(v[4],"/") && devnum(v[2])) {
             FORMAT(path,"/sys/dev/block/%s",v[2]);
             if (realpath(path,root) && !fnmatch("/sys/devices/*/usb[0-9]*/*",root,0)) {
@@ -273,9 +275,13 @@ static bool no_extra(const char *pattern)
     globfree(&g);
     return ok;
 }
+#include "identity.h"
 static void fingerprint(struct disk *d)
 {
     if (*d->wwid && !SAME(disks[0].wwid,disks[1].wwid)) {
+#ifdef HEALTH_NETTLE
+        REQ(!stopped && health_identity(d->wwid,d->id) && !stopped);
+#else
         int p[2]; char out[256];
         REQ(pipe(p)==0);
         size_t n=strlen(d->wwid);
@@ -286,6 +292,7 @@ static void fingerprint(struct disk *d)
         REQ(run(LIST("sha256sum"),out,sizeof(out),false)==0 && strspn(out,"0123456789abcdef")==64);
         REQ(dup2(in,0)==0); close(in);
         out[64]=0; FORMAT(d->id,"%s",out);
+#endif
         FORMAT(d->key,"w%s",d->id);
     } else FORMAT(d->key,"v%s",d->seq);
 }
@@ -362,21 +369,32 @@ static void notice(const char *key,const char *value,const char *priority)
 static number now,period=30,power_ticks,smart_ticks,started;
 static char timer[16]="default",code[8],raid_at[32]="null";
 static bool raid_quiet;
-static void load_policy(void)
+static bool load_policy(void)
 {
-    if (absent(STATE "/storage-standby") && absent(STATE "/storage-maintenance")) return;
-    char b[128]; char *v[2];
-    REQ(run(LIST("/bin/sh",LIB "health-policy.sh"),b,sizeof(b),false)==0 && strchr(b,'\n'));
-    *strchr(b,'\n')=0;
-    REQ(FIELDS(b,v)==2);
-    period=integer(v[0]); REQ(period>=5 && period<=120 && period%5==0);
-    FORMAT(timer,"%s",v[1]);
+    if (absent(STATE "/storage-standby") && absent(STATE "/storage-maintenance")) return false;
+    unsigned minutes;
+    char standby[5];
+    bool native=read_policy(&minutes,standby);
+    if (native) {
+        period=minutes;
+        if (!*standby) return true;
+        FORMAT(timer,"%s",standby);
+        notice("standby-policy","configured",NULL);
+    } else {
+        char b[128]; char *v[2];
+        REQ(run(LIST("/bin/sh",LIB "health-policy.sh"),b,sizeof(b),false)==0 && strchr(b,'\n'));
+        *strchr(b,'\n')=0;
+        REQ(FIELDS(b,v)==2);
+        period=integer(v[0]); REQ(period>=5 && period<=120 && period%5==0);
+        FORMAT(timer,"%s",v[1]);
+    }
     if (SAME(timer,"off")) FORMAT(code,"0");
     else if (!SAME(timer,"default") && !SAME(timer,"invalid")) {
         number minutes=integer(timer);
         REQ(minutes>=30 && minutes<=120 && minutes%30==0);
         FORMAT(code,"%lld",240+minutes/30);
     }
+    return native;
 }
 static void raid_activity(void)
 {
@@ -393,11 +411,18 @@ static void raid_activity(void)
     }
     record(RUN "/raid-io","%s %s %s %s %s\n",array,mdseq,v[0],v[4],raid_at);
 }
+#ifdef HEALTH_PASSIVE
+#include "passive.h"
+#endif
 static char *probe(struct disk *d)
 {
-    char out[8192],*save=NULL;
     REQ(unchanged(d));
     number t=ticks();
+#ifdef HEALTH_PASSIVE
+    char *result=health_passive(d);
+    REQ(!stopped);
+#else
+    char out[8192],*save=NULL;
     int rc=run(LIST("timeout","-k","1","4","smartctl","-d","sat,16","-n","standby,90,91",d->dev),
                out,sizeof(out),true);
     char *result="unknown";
@@ -408,6 +433,7 @@ static char *probe(struct disk *d)
              SAME(p,"Device is in IDLE mode") || SAME(p,"Device is in IDLE_A mode") ||
              SAME(p,"Device is in IDLE_B mode") || SAME(p,"Device is in IDLE_C mode"))) result="spinning";
     }
+#endif
     number end=ticks();
     if (t>=0 && end>=t) power_ticks+=end-t;
     REQ(unchanged(d));
