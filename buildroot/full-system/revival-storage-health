@@ -203,7 +203,7 @@ apply_timer() {
     [ "$(read_attribute "$path/diskseq")" = "$sequence" ] || return 1
     timer_attempted=yes
     output=$(storage_smart -s "standby,$timer_code" "$dev/$name" 2>&1) || status=$?
-    if [ "$(storage_smart_power "$status" "$output")" = standby ]; then
+    if [ "$status" = 90 ] && [ "$(storage_smart_power "$status" "$output")" = standby ]; then
         timer_result=standby
         return 0
     elif [ "$status" -eq 0 ] && printf '%s\n' "$output" |
@@ -777,7 +777,7 @@ sample_disk() {
             else
                 output=$(storage_smart -H -A -l error -l selftest "$dev/$name" 2>&1) || status=$?
             fi
-            if [ "$(storage_smart_power "$status" "$output")" = standby ]; then
+            if [ "$status" = 90 ] && [ "$(storage_smart_power "$status" "$output")" = standby ]; then
                 power=standby
                 result=standby
                 refresh=standby
@@ -839,9 +839,11 @@ sample_disk() {
     printf '%s %s %s %s %s %s %s %s %s %s %s %s %s %s %s\n' \
         "$sequence" "$stats" "$power" "$kernel_timeouts" "$failure_key" "$probe_at" "$quiet_from" \
         "$last_activity" "$last_attempt" "$acquisitions" "$deferred" "$wakes" "$wake_cause" "$power_probes" "$attempts" >"$current"
+    local post_notice=
+    if [ "$power" = spinning ]; then post_notice=$(read_attribute "$runtime/notice-probe-$role"); fi
     fan_temp=$temperature
     if [ "$power" = spinning ] && { [ "$result" = unavailable ] || [ "$last" = failed ] ||
-        [ "$(read_attribute "$runtime/notice-probe-$role")" = "$name unavailable" ]; }; then
+        [ "$post_notice" = "$name unavailable" ]; }; then
         fan_temp=null
     fi
     health=unknown firmware=unknown diagnostics='{"evidence":[],"attributes":[],"self_test":null,"error_count":null,"trends":[]}'
@@ -887,7 +889,7 @@ sample_disk() {
     # Older values remain visible in the dashboard and are useful in standby.
     attr=$sample_json
     if [ "$result" = unavailable ] || [ "$power" != spinning ] ||
-        [ "$(read_attribute "$runtime/notice-probe-$role")" = "$name unavailable" ]; then
+        [ "$post_notice" = "$name unavailable" ]; then
         attr=null
         fan_temp=null
     fi

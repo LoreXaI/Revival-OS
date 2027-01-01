@@ -118,6 +118,7 @@ def sharing(work, busybox, marker, members, write, sample, command_log):
     boot = "01234567-89ab-cdef-0123-456789abcdef"
     source = (HERE.parent / "storage-maintenance/revival-storage-maintenance").read_text()
     source = source[source.index("thermal_job()"):source.index("smart_log_result()")]
+    source = source.replace("ls -ldn -- ", f"{work}/bin/ls -ldn -- ")
     job = marker.parent
     root = work / "run/revival-storage-health"
     key = f"{boot} smart-long 2027-01 20 10 11 {role} 1700000000 6021"
