@@ -5,11 +5,11 @@
     "hash.json": "0f5f726f9bfa1067561172c67442920e72590388294dcc000aece3a6253a5215",
     "long.json": "c7e30b374a2454cab387ccca4b28b8d2788f7dd4b1aec93d0165b9163037f76a",
     "sensors2.json": "80f70dbc2d7844d7607a7642840dd43e4702fd8885a7e69adeb0292613b56dcc",
-    "smart.json": "b69ec715db1ae0081597bc39aa73869dbe0092b7b9400832cdb1616ddff5535f",
+    "smart.json": "db3c984683fdbb2362e620b4213094274b12fc4b21421cb96b2eb555eac51965",
     "startup.json": "1a2c018b3cf073db5dc82f0401dd8a829d70e819ef96c5e6e73ed20fba5e0186",
     "tests.txt": "e63be8256ceb8d22ee66c0bee9f30d1bb3491c1f9dd0e8071ce48b29279f419a"
   },
-  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "conditions": "1.91 H3 Linux 6.12.119. Guest and synthetic offline tests. long.json only from passive observations by B on the unmodified NAS.",
   "limits": "Guest synthetic, separate passive H3 data in long.json only, no RPM or scheduler cost",
   "reproduce": "tools/opt-04/README.md, replay with B 01 and 02, guest g3, kit r3",
   "sources": [
@@ -199,9 +199,9 @@
       "sha256": "890e9f9729d7582ced1c327263fb74fce9d43a07f609ff9081cb25cb309d92c5"
     },
     {
-      "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
+      "commit": "347485ec2f70b5d5a75317cd8d38c653c39bd963",
       "path": "tools/opt-04/startup/README.md",
-      "sha256": "ff176fa8dfc7cf77cac2407acb9e82dd9f66769d4bdc83f5fc4488ffa784e239"
+      "sha256": "fcf36e88e9ab93987317d9fdf899f10f94c045b4b18deb1ff93aa50f1c87d250"
     },
     {
       "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
@@ -224,14 +224,14 @@
       "sha256": "752690d3e76f0c26496e1094efa519f42354286283b1a55ff30ec8fa969cd928"
     },
     {
-      "commit": "c1f854a5ff214a9f98ca3ff2fec2883e61473f99",
+      "commit": "347485ec2f70b5d5a75317cd8d38c653c39bd963",
       "path": "tools/opt-04/startup/smart-data.h",
-      "sha256": "c7eb397d1100571480f9434d0e3566fb40cf17b29d119da2de6019d7a4d3a714"
+      "sha256": "e4b341bd830eaefc1f5c75d223ee333a15c1fd07710bdfbbcb7c8eb0857c60b6"
     },
     {
-      "commit": "4dcec9730f5a276439d14a08f27c8c5cfbc37825",
+      "commit": "347485ec2f70b5d5a75317cd8d38c653c39bd963",
       "path": "tools/opt-04/startup/smart.py",
-      "sha256": "95f208476ecb8f4f8eff4f9cc451f8455a2495068c20c907a7fe77ec6da1754d"
+      "sha256": "71b47f33dbff792406b0d55de605f93960f7030a44f9208aff20c8c82fb5bf9e"
     },
     {
       "commit": "80057b0b948e06622a54f99698ec8090c839f26b",
@@ -239,12 +239,12 @@
       "sha256": "6dcbdb4c9b15341c358b4d169fa14d6e0b4acd539fbcc8b46cbe5d2666149fc9"
     },
     {
-      "commit": "4dcec9730f5a276439d14a08f27c8c5cfbc37825",
+      "commit": "8010167fa6274feb4d23ae088b79ec618b9a7e1c",
       "path": "tools/opt-04/test_long.py",
-      "sha256": "d4d0ac914a475cb97ed635c8562e2b1a78d2d5875ce067c582743b481193812b"
+      "sha256": "c1b951e9f0d0e650d9c852e28f5aee77da049534ae44ca02129136d3ac5353b8"
     }
   ],
   "topic": "opt-04",
-  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "units": "KiB, MiB, ms, tick USER_HZ 100, seconds, degrees C, 512-byte sectors, SHA256",
   "version": "v1"
 }

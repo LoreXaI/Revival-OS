@@ -108,12 +108,16 @@ riscaldamento successivo del disco.
 
 ### Una temperatura a parità di richieste?
 
-[Dodici confronti ARM con risposte sintetiche](evidence/opt-04/v1/smart.json)
+[Ventiquattro confronti ARM con risposte sintetiche](evidence/opt-04/v1/smart.json)
 sullo stesso smartctl 7.4. Aggiungendo `-A` al controllo protetto
 `-H -c`, sul disco attivo si ottiene l'attributo 194 con gli stessi
 cinque comandi SAT16, stesse lunghezze e timeout. CHECK POWER MODE,
 IDENTIFY, SMART READ DATA, READ THRESHOLDS e RETURN STATUS sono già
-richiesti. Su 00, 01 e 02 rimane il solo controllo energetico con veto.
+richiesti. Nel verso inverso l'aggiunta di `-c` all'acquisizione completa
+di Health lascia sette comandi inclusi i due log standard e il medesimo
+risultato del decodificatore, rendendo visibile lo stato interno. Questa
+seconda possibilità non copre gli intervalli senza acquisizioni di Health.
+Su 00, 01 e 02 rimane il solo controllo energetico con veto.
 Il dato di avanzamento 247 è sintetico. La sequenza non riguarda la
 sonda passiva di Health, che non deve mai eseguire IDENTIFY.
 
