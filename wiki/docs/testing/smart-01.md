@@ -6,10 +6,95 @@ contenere una temperatura scaduta. Il raffreddamento al massimo è in quel caso
 il ripiego previsto. Lasciarlo intervenire e verificare separatamente il sensore,
 l'età della misura per baia, l'esito del test e lo stato della ventola.
 
-L'esperimento locale `experimental/smart-01` parte da `0e5b5064`.
+L'esperimento `experimental/smart-01` parte da `0e5b5064`.
 Le modifiche sono offline, separate da [OPT-03](opt-03.md), dalla
 sonda energetica OPT-04 e dalla [candidata](h3-191.md). Il riferimento
 del metodo è [main](https://github.com/LoreXaI/Revival-OS/blob/cde24dfb2c6046bbd2210ba141eaf0aff283e4ce/wiki/docs/testing/metodo-laboratorio.md).
+
+## Inventario delle tre composizioni
+
+**Ricognizione prima della qualifica fisica.** La candidata di riferimento
+è [1.91 H3](https://github.com/LoreXaI/Revival-OS/tree/0e5b5064e5a1bcd48c7fad2f4c060167e79d7d52),
+p1 `bfbc1f3f`. I nomi SMART-CORE, SMART-ADMIN e OPT-04 indicano tre
+consegne distinte. Nessuna delle tre è qui attestata come firmware completo.
+Il kit SMART per la revisione in RAM contiene il solo smartctl BUILTIN
+con custode. **Manca il kit BUILTIN + ADAPTIVE.**
+
+### SMART-CORE
+
+| Funzione | Stato verificato | Lavoro residuo |
+|---|---|---|
+| Tabella completa | La p1 usa la tabella esterna del pacchetto. [60b0e6ac](https://github.com/LoreXaI/Revival-OS/commit/60b0e6ac2111dfac1c3a54f4f5802aebee7199e2) cambia la ricetta Buildroot del profilo TS419. Smartctl e smartd compilati separatamente per ARM. | Ricomposizione pulita della p1, verifica degli altri consumatori e del ritorno. |
+| Apprendimento | Solo il [banco dei profili](https://github.com/LoreXaI/Revival-OS/blob/bc8b4590b4db7b2bc69443591159dfb6918a039b/tools/smart-01/profiles.sh) richiede esplicitamente la prima ricerca canonica con `LAB_PROFILE=learn` e FD 3. | Collegare il riconoscimento del membro a una pubblicazione atomica e verificata in RAM. |
+| Uso dei profili | `-B +cache` e l'indice diretto appartengono al laboratorio. Né il campionatore C né la shell di Health né il manutentore invocano il profilo. | Un percorso comune per le acquisizioni che cercano il modello. Tenere E5 fuori dal percorso dei profili. |
+| Invalidazione | Nel guest, modello e firmware esatti, tabella e regole locali discriminano riuso o ricerca completa. Il banco comanda la rigenerazione. | Invalidazione automatica su sostituzione, cambio firmware, versione, digest e precedenza delle sorgenti. Trattare anche i modelli sconosciuti. |
+| Campionamento e continuità | Patch sperimentali nei sorgenti installati di Health, compatibilità shell e manutenzione. A condivide la temperatura, B rinnova a 210 s e C riusa il solo stato in corso verificato. Il limite termico resta 300 s. | Verificare interferenza D0 e scadenze, ammissione, attestazione terminale, costi e ritorno sul sistema reale. Il decoder nativo D0 è solo sintetico. |
+| Dashboard, storico e durata | Presenti nella candidata le viste SMART, gli andamenti da cache e l'avanzamento per membri. La durata nominale da D0 è stata letta solo dal prototipo con dati sintetici. | Pubblicare durata con provenienza e disponibilità, distinguere avanzamento, storico del test e dati storici degli attributi. Nessuna durata nominale attestata per i dischi fisici. |
+
+Il profilo sperimentale `3e6042ea` è un eseguibile separato di laboratorio.
+Il binario privato del kit `6609ffb4` coincide con la build incorporata,
+con ritorno al riferimento `891514ae`. I [pin del custode](evidence/smart-01/unified-v1/ram.json)
+e i [tre script in revisione](evidence/smart-01/unified-v1/pins.json)
+riguardano due consegne diverse. La variante C non installa il decoder nativo.
+Il nuovo codice delle viste non è compreso in questi commit.
+
+### SMART-ADMIN
+
+| Funzione | Stato verificato | Lavoro residuo |
+|---|---|---|
+| Aggiornamento manuale | Nessuna procedura dashboard per drivedb. L'opzione incorporata rimuove anche l'aggiornatore del pacchetto. | Download ufficiale su richiesta, verifica della firma e della compatibilità prima di attivare, generazioni su USB, ritorno all'ultima valida e disponibilità del riferimento incorporato. |
+| Tabella completa su p2 | Possibilità verificata solo per la generazione offline di una regola da tabella separata. Il test usa un file sintetico, senza installazione su USB. | Archivio fuori dai percorsi letti automaticamente. Leggere la tabella per identificazione, assenza del profilo o cambio di generazione. Verificare anche DEFAULT, regole locali e ripiego sulla generazione corrente. |
+| Sospensione e persistenza | Esistono pianificazione, giornale su p2, recupero dei tentativi e conservazione di un membro completato fra due test. `stop_scheduler` e `park_smart` hanno funzioni specifiche. | Sospensione amministrativa persistente, ripresa controllata e riconciliazione dopo riavvio. Distinguere il rinvio di nuovi avvii dal trattamento di un autotest già attivo nel disco. |
+
+Collocare la tabella in `/etc/smart_drivedb.h` o fornirla a ogni comando
+con `-B` ripeterebbe il parsing. Il solo commento con l'impronta dentro al
+profilo non viene validato da smartctl. La versione attiva deve rimanere
+conosciuta anche in assenza della USB o durante una sostituzione interrotta.
+Una copia vecchia non deve precedere una nuova regola locale. Conservare
+l'autonomia del monitoraggio termico durante le operazioni amministrative.
+
+### OPT-04
+
+Il [ramo Thermal/Storage](https://github.com/LoreXaI/Revival-OS/blob/57502cc2a34a9f1dad0ee3502554d20d5699aa83/wiki/docs/testing/opt-04.md)
+parte dalla stessa base. I due rami modificano `storage-health-native/generate.py`.
+Prima di combinarli occorre riallineare il generatore con la sorgente shell,
+rigenerare la compatibilità e ripetere il confronto sui consumatori.
+
+| Intervento | Stato verificato |
+|---|---|
+| Policy storage e timer | Percorso nativo nel ramo OPT-04, variante ARM `ac7760bb` con custode dedicato. |
+| Energia | Primitiva condivisa per le baie e variante con worker SAT16 attivata tramite `HEALTH_PASSIVE`. Il kit `b3cc6ff2` include anche le policy. Nessuna sostituzione automatica del percorso shell durante la manutenzione. |
+| Temperature, identificativi e parsing | Modifiche alle letture dei sensori nel ramo. Nettle opzionale e confronti PIC, parser energetico e letture di stato separati dai due ELF. La lettura SMART DATA nativa rimane una prova a parte. |
+| Simulatore | [Tempi S7 e attività autonoma](https://github.com/LoreXaI/Revival-OS/blob/3a420b57305b421966016526fad8809edcd888ee/wiki/docs/testing/opt-04.md) descrivono il carico. Nessuna funzione del simulatore installata nel firmware. |
+
+### Controllo indipendente della composizione
+
+Al commit `f2ee3abe`, in una radice temporanea, i due installatori hanno
+prodotto cinque eseguibili ARM. Le impronte dei tre script coincidono con
+la prova C. Il campionatore C resta `bf751109`. Questa verifica riguarda
+gli installatori storage. Il pacchetto smartmontools è costruito da Buildroot
+in un altro passaggio. Per replicare dalla radice di questo ramo con il
+compilatore ARM e le librerie Jansson della candidata.
+
+```sh
+stage=$(mktemp -d)
+mkdir -p "$stage/etc/cron/crontabs"
+: >"$stage/etc/cron/crontabs/root"
+export REVIVAL_CONFIG_JANSSON
+sh buildroot/full-system/install-storage-health.sh "$stage" "$CC"
+sh buildroot/full-system/install-storage-automation.sh "$stage" "$CC"
+(cd "$stage" && find . -type f | LC_ALL=C sort | xargs sha256sum)
+```
+
+[Contenuto e impronte](evidence/smart-01/inventory-v1/stage.txt) ·
+[Manifesto della ricognizione](evidence/smart-01/inventory-v1/manifest.json) ·
+[Verifica del deposito](evidence/smart-01/inventory-v1/SHA256SUMS.txt)
+
+Per la revisione incrociata servono anche gli oggetti Git dei rami
+`experimental/opt-04` e `experimental/kirkwood-sim`. I tre rami sono separati
+da `candidate/1.91`. Il deposito pubblico esclude p1, eseguibili e registri
+privati. La decisione sulla composizione resta aperta alla revisione di A e B.
+La sintesi per main spetta al coordinamento di release dopo la selezione.
 
 ## Dove conviene intervenire per prima cosa?
 

@@ -1,0 +1,98 @@
+{
+  "attachments": {
+    "stage.txt": "17cfbf10dee968d84dfd998af2f24284f4fdb801117f122dda879fd5ec6c41a4"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Fresh staged directory, only the two installers. No firmware or NAS qualification. OPT-04 labs separate at 57502cc2.",
+  "reproduce": "See SMART-01 inventory. Stage buildroot/full-system/install-storage-health.sh and install-storage-automation.sh with ARM CC and private Jansson. Check unified-v1/pins.json and private RAM pins.",
+  "sources": [
+    {
+      "commit": "60b0e6ac2111dfac1c3a54f4f5802aebee7199e2",
+      "path": "buildroot/external.mk",
+      "sha256": "0e9597f481de5e7b1fbbd79bc1c077268ae408dc3bddc3d4e2563af073e944c5"
+    },
+    {
+      "commit": "9a8e73e16184e16a1b5879b95654eea0cff85bab",
+      "path": "buildroot/full-system/build-ext4-root.sh",
+      "sha256": "5ba8995133df54e92eabd6a9980ad21c4761b4369a050dbd5a87c62ef15dbd42"
+    },
+    {
+      "commit": "857cd0a4bfd96457a832a6a5ec7992f06a2c9d73",
+      "path": "buildroot/full-system/install-storage-health.sh",
+      "sha256": "21e4fb3695bef2cd2d4fb70605e12b96ae472b09c10f366f901c3cdaafb8de6c"
+    },
+    {
+      "commit": "9679191972e3b6a6bc9a1525c666c05b72f5219b",
+      "path": "buildroot/full-system/install-storage-automation.sh",
+      "sha256": "f1c88b2e82125633ff4852572b80ebe6f7ac12aa791da0bb90b8a7f0acbe2d4c"
+    },
+    {
+      "commit": "074e160018f8eeb11501d043e19d6fc8dd202f17",
+      "path": "buildroot/full-system/storage-maintenance/install-storage-maintenance.sh",
+      "sha256": "e34e2834730f6284e37d008936604120450cdd9b4ea2f32997df6bd38d770401"
+    },
+    {
+      "commit": "2a27c5e352ce8e16d203f7afea4156384c260d1d",
+      "path": "buildroot/full-system/storage-health-native/generate.py",
+      "sha256": "47a0a63b9c7b2a91cec6498678ff99f7aa0b256da386a27d8ea9b6778e0e2e27"
+    },
+    {
+      "commit": "c57ca277ef6c7e3086d1b7b58fa5806d03c79f98",
+      "path": "buildroot/full-system/storage-health-native/health.c",
+      "sha256": "2bb37f474de42a83220b94f2d6d64215b7ce983b4aa84aeeb673b98099b1c58e"
+    },
+    {
+      "commit": "2a27c5e352ce8e16d203f7afea4156384c260d1d",
+      "path": "buildroot/full-system/revival-storage-health",
+      "sha256": "6c8394f99a32db1fc73de22b12eb38855e2fa1e0829f46251481903d8750b36b"
+    },
+    {
+      "commit": "2a27c5e352ce8e16d203f7afea4156384c260d1d",
+      "path": "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+      "sha256": "57aa7da59f450755ad8d27bb67afc2d1006dead4fb3282002c7d3b846572793d"
+    },
+    {
+      "commit": "15850a19714bd41dd13674e608ebdb58d1ec97c7",
+      "path": "buildroot/full-system/storage-policy/storage-smart.sh",
+      "sha256": "ee251e3382e44386acc26b2757afba1db06acdc44a2119024721f43e7e70ca2e"
+    },
+    {
+      "commit": "9679191972e3b6a6bc9a1525c666c05b72f5219b",
+      "path": "buildroot/full-system/storage-events/storage-smart-trends.sh",
+      "sha256": "2b565043cf6a40f4a5ded8865e310229d31f033e4971493a016574cfbdf73fb5"
+    },
+    {
+      "commit": "8a5b391b6cf66c88f5856e6afa7e86045aa1368f",
+      "path": "ui/phase4/storage-smart.js",
+      "sha256": "5bc7d0de650bb5bbbc3fe0d04411347070cbd83391db2919fae6086dd6985c1b"
+    },
+    {
+      "commit": "61669050b6a4af1d491499d61904c88c036679b8",
+      "path": "ui/phase4/view-storage-maintenance.js",
+      "sha256": "00134acb9b9cb1875613bff00d5e214fcdf7e679775c3b3c3a49f0d988ad44b0"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/adaptive.inc",
+      "sha256": "921b15e26d5d94d8afb432d1b16e4af322ee65efe1ac3c7f6283643334fb1c81"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/profiles.sh",
+      "sha256": "66e224ea7297c0c0be27e1f3d238259433bd205108a3a08c945531bfb882f719"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/db.py",
+      "sha256": "e5bce5c07fc441e42f3752c3054cfc8774072dc1740cef1c57139352ba821873"
+    },
+    {
+      "commit": "bc8b4590b4db7b2bc69443591159dfb6918a039b",
+      "path": "tools/smart-01/data.h",
+      "sha256": "ba1d2e767799dcb524cbbf7c09006a6a951327d53acb0ae55a28bc51490bfc4c"
+    }
+  ],
+  "topic": "smart-01",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "inventory-v1"
+}

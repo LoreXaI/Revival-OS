@@ -1,0 +1,53 @@
+Offline staging f2ee3abefd4dc0a8476f6d5e48189502719e7272
+arm-buildroot-linux-gnueabi
+13.3.0
+PASS health-compat.sh 527a7a1e4a0784b1f8fe6a16951cf8ce12d19e176a45c0430f3dbd8fd9367630
+PASS revival-storage-health 6c8394f99a32db1fc73de22b12eb38855e2fa1e0829f46251481903d8750b36b
+PASS revival-storage-maintenance 57aa7da59f450755ad8d27bb67afc2d1006dead4fb3282002c7d3b846572793d
+PASS smartctl 6609ffb4771cd889980979397c28eb992680d311c32928e9cb8e183002c49d78
+PASS keeper 38753c25d6c0e2859209f741c60d2041132237146acf679771c890e8be76eb8d
+PASS policy ac7760bba50b55c562015b34e6aa74466b38b9f02f9a5e5517f544be452b67e5
+PASS keeper eb26b31f2921e9df249ebbac6e06b68e9b78102ae9c810c918979e142dedd640
+PASS energy b3cc6ff231292ba1e85a91c9a68b28fa63cc5edf5051501fdcd3bf0c2cd75039
+PASS keeper 9df63ccd9a0819485f48801aead2fe1a77e8eb10473d9ad9c3d89602c6fae1dc
+ARM usr/sbin/revival-storage-health-c
+ARM usr/libexec/revival/storage-maintenance-sync
+ARM usr/libexec/revival/storage-maintenance-md
+ARM usr/libexec/revival/workload-observe
+ARM usr/libexec/revival/storage-protection
+*/5 * * * * /usr/sbin/revival-storage-health sample
+* * * * * /usr/sbin/revival-storage-events sample
+1-59/5 * * * * /usr/sbin/revival-storage-maintenance tick
+d36843976eeb7c07d33fc302c2bf70631aa4e90691a4483d3fb961317a0ff956  ./etc/cron/crontabs/root
+c2994591293237567e403dcfe06d1a48527b8588df8e164411b3216fcfdbf887  ./etc/init.d/S43revival-storage-health
+f7cca3673ec07823f903b69ca7791b60ba798e2e46db237de6c9cf0d1fd04717  ./etc/init.d/S44revival-storage-events
+019b82ecfaf190879eae35f58aee27546fe1208503a8490e5182adea8df999b6  ./etc/init.d/S46revival-storage-maintenance
+e7bfa17fc742782915db69c5b3a4ea0e0ae81133170241e12e0b8e5eafd55d79  ./usr/lib/revival/storage-alert-cache.sh
+40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4  ./usr/lib/revival/storage-defaults.tsv
+2db6d8cd48858f9c49624aec4abacee96620ea54c66344317cec90e782f26807  ./usr/lib/revival/storage-events-lib.sh
+acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91  ./usr/lib/revival/storage-protection.sh
+81d2448492383ea03b14347b3a2db9e93502655331a26664b2b7b65669ae6e47  ./usr/lib/revival/storage-settings.sh
+45e8ece56e965cfa8a79a473b2f2d943a627b49f92343c754e7a77e7222493f2  ./usr/lib/revival/storage-smart-decode.awk
+d14684329ffd33e2ad2893741f93b4f855c5f1139b77a44e729bab73130b85fc  ./usr/lib/revival/storage-smart-history.awk
+2b565043cf6a40f4a5ded8865e310229d31f033e4971493a016574cfbdf73fb5  ./usr/lib/revival/storage-smart-trends.sh
+ee251e3382e44386acc26b2757afba1db06acdc44a2119024721f43e7e70ca2e  ./usr/lib/revival/storage-smart.sh
+70437b8831879d7c023b4252a6779f4a5fffd4db6a31c77c5784cbe220eb5cea  ./usr/lib/revival/storage-topology.sh
+54e33b432ba2f5b7083c7c26c8884f85de62f316f4b91637051499dbc03257c8  ./usr/libexec/revival/config/adapters/maintenance
+49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07  ./usr/libexec/revival/config/adapters/storage-protection
+f1200eea22b8c403871523640e5222556f3753b1a1fd6fa25b29f371ae25d954  ./usr/libexec/revival/config/domains/maintenance.json
+d109a4a71af06ea6d76be40ad409c7181734e49268f1e6870413d5f945cf5b2d  ./usr/libexec/revival/config/domains/storage-protection.json
+527a7a1e4a0784b1f8fe6a16951cf8ce12d19e176a45c0430f3dbd8fd9367630  ./usr/libexec/revival/health-compat.sh
+78b5040a3b10ca9ae5bc125bedbfac4151693a5b0a807d11db35e36edf1860b3  ./usr/libexec/revival/health-policy.sh
+ced04fbffff31457984f31b3d66a5b4ca1e3da5212e3cc153c1d90278571837b  ./usr/libexec/revival/storage-alert-ack
+2e01b45b0c78d047bf16d025fb5e8dc5108f0048caa85d6caaafa9064f4b269b  ./usr/libexec/revival/storage-event
+13a4fcc138998798f449eacc2e2539b9a337619fd5384485e633da6c23304d60  ./usr/libexec/revival/storage-maintenance-md
+ac7bf95cec800e53c6127e7d9ca0a2253b9f3269f690640b1d733f468284fd95  ./usr/libexec/revival/storage-maintenance-sync
+b76c376f2cc6bfee144490cf9ab6e0d567674f20d01e73f4b04e0233f079d993  ./usr/libexec/revival/storage-md-event
+d61f54989c245134c970d3b92cca89a37bf4debf76c0e67c987d5a1aaf679801  ./usr/libexec/revival/storage-protection
+fd04e32f62dc28a7e853475f8a20f4d8baad24ca9b797af676246a9077d13efc  ./usr/libexec/revival/storage-protection-actions
+5ac386f713b93e0410ed787fce908324cf7d15a292f1b5a86cfd5f1f61b945ae  ./usr/libexec/revival/storage-raid-common.sh
+3be57d78cf3bf07549c757967722e10a0148c6a4fe3d2fe941f3c02f8e3d7f70  ./usr/libexec/revival/workload-observe
+881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10  ./usr/sbin/revival-storage-events
+6c8394f99a32db1fc73de22b12eb38855e2fa1e0829f46251481903d8750b36b  ./usr/sbin/revival-storage-health
+bf751109fa786de2a3cd0d9a63ae887ef85ac87bc130437e458d03cdc8fc7a2e  ./usr/sbin/revival-storage-health-c
+57aa7da59f450755ad8d27bb67afc2d1006dead4fb3282002c7d3b846572793d  ./usr/sbin/revival-storage-maintenance
