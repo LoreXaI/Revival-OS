@@ -20,10 +20,11 @@ observer=/usr/libexec/revival/workload-observe
 
 primary_only=no
 case "$#:${1:-}" in
+    2:pause|2:resume|2:paused) action=$1; case "$2" in smart-short|smart-long) selected=$2 ;; *) exit 2 ;; esac ;;
     1:stop-primary) action=stop primary_only=yes ;;
     1:status) exec cat "$runtime/status.json" ;;
     1:start|1:stop|1:tick) action=$1 ;;
-    *) printf '%s\n' 'Usage: revival-storage-maintenance {start|stop|tick|status}' >&2; exit 2 ;;
+    *) printf '%s\n' 'Usage: revival-storage-maintenance {start|stop|tick|status} | {pause|resume|paused} {smart-short|smart-long}' >&2; exit 2 ;;
 esac
 [ "$(id -u)" = 0 ] || exit 1
 
@@ -68,9 +69,9 @@ if [ "$action" = stop ]; then
         let_count=$((let_count + 1))
     done
 else
-    flock -n 8 || exit 0
+    flock -n 8 || { [ -z "${selected:-}" ] || exit 75; exit 0; }
     if [ "$action" = start ]; then rm -f -- "$runtime/stopping"; fi
-    [ ! -e "$runtime/stopping" ] || exit 0
+    [ ! -e "$runtime/stopping" ] || { [ -z "${selected:-}" ] || exit 75; exit 0; }
 fi
 
 coverage_needed=no coverage_ready=no storage_locked=no
@@ -262,6 +263,7 @@ finish() {
         if [ "$p_schedule" = disabled ]; then clear_pending; fi
         write_plan "$job" || return 1
     fi
+    smart_trace_finish "$result" || :
     save_line "$journal/last" "$job $result $result_stamp $sectors" &&
         clear_active && make_last "$job" "$result" "$result_stamp" "$sectors" || return 1
     if [ "$sectors" != '-' ] && [ "$sectors" != 0 ]; then
@@ -659,6 +661,21 @@ smart_status() {
         }
         END {exit !(found==1)}
     ') || { printf unsupported; return 0; }
+    if [ "${2:-}" = prepare ] && [ "${volume:-}" = primary ]; then
+        # smartctl -c already resolves the extended (>255 min) firmware field.
+        local minutes
+        minutes=$(printf '%s\n' "$output" | awk -v kind="$job" '
+            /^(Short|Extended) self-test routine[[:space:]]*$/ {
+                if ((kind=="smart-short") == ($1=="Short")) { entries++; want=NR+1 }
+            }
+            NR==want && /^recommended polling time:[[:space:]]*\([[:space:]]*[0-9]+\) minutes\.$/ {
+                sub(/^[^(]*\([[:space:]]*/, ""); n=$0+0
+            }
+            END { if (entries==1 && n>0 && n<=65535) print n }') || minutes=
+        printf '%s\n' "${minutes:--} $(observation_key)" > "$runtime/nominal" || :
+    elif [ "${2:-}" = watch ] && [ "$rc" = 0 ] && [ "$code" -ge 240 ] && [ "$code" -le 249 ]; then
+        printf '%s\n' "$code $(observation_key)" > "$runtime/short-code" || :
+    fi
     if [ "$code" -ge 240 ]; then
         if [ "${2:-}" = share ] && [ "$rc" = 0 ] && [ "$code" -le 249 ]; then
             local degrees
@@ -917,7 +934,7 @@ start_smart() {
         rm -f -- "$temporary"
         return 1
     fi
-    case "$(smart_status "$disk")" in
+    case "$(smart_status "$disk" prepare)" in
         passed|interrupted|failed) ;;
         *) finish unverified; return ;;
     esac
@@ -942,6 +959,7 @@ start_smart() {
         return
     fi
     phase=running
+    smart_trace_start || :
     save_active || return 1
     if thermal_job; then thermal_offer "$disk" - - || :; fi
     publish running "$job"
@@ -962,7 +980,7 @@ poll_smart() {
         if thermal_job; then
             status=$(poll_running "$disk")
         else
-            status=$(smart_status "$disk")
+            status=$(smart_status "$disk" watch)
         fi
         case "$status" in
             standby) rm -f -- "$runtime/active" || return 1 ;;
@@ -978,6 +996,7 @@ poll_smart() {
         fi
         case "$status" in
             running)
+                smart_sample || :
                 if [ "$age" -ge "$limit" ]; then publish running "$job" slow_smart; else publish running "$job"; fi
                 ;;
             standby)
@@ -1430,6 +1449,7 @@ plan_job() {
         if [ "$next" = null ] || [ "$future" -lt "$next" ]; then next=$future next_job="\"$name\""; fi
     fi
     eval "appointment_$index=\$future"
+    if job_paused "$name"; then return 0; fi
     if [ "$clock_ready" != yes ] || [ "$enabled" != true ] || [ "$p_due" = 0 ] ||
         [ "$active_job" = "$name" ] || pending_attention "$name"; then return 0; fi
     if [ "$stamp" -lt "$p_due" ]; then queue_reason "$name" clock; return 0; fi
@@ -1537,6 +1557,100 @@ render_coverage() {
     printf '[%s]' "$result"
 }
 
+# The side records never certify a pass by themselves. One live attempt and
+# the latest outcome per role and test type. No periodic writes to p2.
+smart_primary() {
+    [ "$volume:$level:$member_count" = primary:raid1:2 ] && [ "$1" != raid-check ]
+}
+job_paused() {
+    [ "$volume" = primary ] && [ "$1" != raid-check ] &&
+        { [ -e "$journal/pause-$1" ] || [ -L "$journal/pause-$1" ]; }
+}
+smart_trace_start() {
+    local minutes=- key value extra now
+    smart_primary "$job" && coverage_snapshot && [ "$expected" = "$generation" ] || return 0
+    coverage_ready=yes
+    if [ -f "$runtime/nominal" ] && read -r value key < "$runtime/nominal" && [ "$key" = "$(observation_key)" ] &&
+        number "$value" && [ "$value" -gt 0 ] && [ "$value" -le 65535 ]; then minutes=$value; fi
+    read -r now extra < "$proc/uptime" && number "${now%%.*}" || return 0
+    save_line "$journal/trace" "1 $coverage_md $job $role $boot $started $started_uptime $due $minutes ${now%%.*}"
+}
+trace_matches() {
+    local version type slot_number session epoch since appointment extra
+    private_file "$journal/trace" &&
+        read -r version trace_md type slot_number session epoch since appointment nominal accepted extra < "$journal/trace" &&
+        [ "$version:$type:$slot_number:$session:$epoch:$since:$appointment:$extra" = "1:$1:$role:$old_boot:$started:$started_uptime:$2:" ] &&
+        number "$accepted" && { [ "$nominal" = - ] || { number "$nominal" && [ "$nominal" -le 65535 ]; }; }
+}
+smart_trace_finish() {
+    local trace_md nominal accepted now at key tail lo=null hi=null when=$stamp
+    [ "$volume" = primary ] && [ "$job" != raid-check ] && [ "$phase" = running ] &&
+        trace_matches "$job" "$due" || return 0
+    if [ "$old_boot" = "$boot" ] && read -r now tail < "$proc/uptime" &&
+        number "${now%%.*}" && [ "${now%%.*}" -ge "$uptime" ] && [ "$accepted" -ge "$started_uptime" ]; then
+        when=$((stamp + ${now%%.*} - uptime))
+        if [ "$1" = passed ] || [ "$1" = failed ]; then
+            # Integer uptime brackets the ATA command and the polling interval.
+            lo=0 hi=$((${now%%.*} - started_uptime + 1))
+            if [ -f "$runtime/sample" ] && read -r at key < "$runtime/sample" &&
+                [ "$key" = "$(observation_key)" ] && number "$at" &&
+                [ "$at" -gt "$accepted" ] && [ "$at" -le "$uptime" ]; then lo=$((at - accepted - 1)); fi
+        fi
+    fi
+    save_line "$journal/history-$job-$role" "1 $trace_md $started $when $lo $hi $nominal $1" || return 1
+    rm -f -- "$journal/trace"
+    coverage_needed=yes
+}
+# RAM-only sample. Accept an observation made by Health only at its original
+# monotonic timestamp; a cache hit must not refresh age or invent progress.
+smart_sample() {
+    local at=$uptime code=- temp=- b j s a x y r st up gen mount id origin captured rest
+    smart_primary "$job" || return 0
+    if thermal_job && [ -f "$runtime/smart-thermal" ] &&
+        read -r b j s a x y r st up gen mount id at code temp origin captured rest < "$runtime/smart-thermal" &&
+        [ "$b $j $s $a $x $y $r $st $up" = "$(observation_key)" ] &&
+        [ "$gen:$mount" = "$expected:$array_mount_id" ] && number "$at" && [ "$at" -le "$uptime" ]; then :
+    elif [ "$job" = smart-short ] && [ -f "$runtime/short-code" ] &&
+        read -r code rest < "$runtime/short-code" && [ "$rest" = "$(observation_key)" ]; then :
+    else return 0; fi
+    printf '%s\n' "$at $(observation_key)" > "$runtime/sample"
+    printf '%s\n' "$at $code $temp $(observation_key)" > "$runtime/progress"
+}
+render_telemetry() {
+    local type=$1 paused=false member=null began=null observed=null percent=null degrees=null minutes=null rows=
+    local trace_md nominal accepted at code temp key n file version hash begin end lo hi result extra
+    job_paused "$type" && paused=true
+    if [ "$coverage_ready" = yes ] && smart_primary "$type"; then
+        if [ "$active_job" = "$type" ] && [ "$old_boot" = "$boot" ] &&
+            [ "$phase" = running ] && [ "$generation" = "$expected" ] &&
+            trace_matches "$type" "$active_due" && [ "$trace_md" = "$coverage_md" ]; then
+            member=$role began=$started
+            [ "$nominal" = - ] || minutes=$nominal
+            if [ -f "$runtime/progress" ] && read -r at code temp key < "$runtime/progress" &&
+                [ "$key" = "$(observation_key)" ] && number "$at" &&
+                [ "$at" -le "$uptime" ] && [ "$((uptime-at))" -le 300 ]; then
+                observed=$((stamp - uptime + at))
+                case "$code" in 24[0-9]) percent=$(((code-240)*10)) ;; esac
+                case "$temp" in [1-9]|[1-9][0-9]) degrees=$temp ;; esac
+            fi
+        fi
+        for n in 0 1; do
+            file=$journal/history-$type-$n
+            [ -f "$file" ] && private_file "$file" &&
+                read -r version hash begin end lo hi nominal result extra < "$file" &&
+                [ "$version:$hash:$extra" = "1:$coverage_md:" ] && number "$begin" &&
+                number "$end" && result_name "$result" || continue
+            if [ "$lo:$hi" != null:null ]; then
+                number "$lo" && number "$hi" && [ "$lo" -le "$hi" ] || continue
+            fi
+            if [ "$nominal" = - ]; then nominal=null; else number "$nominal" && [ "$nominal" -le 65535 ] || continue; fi
+            rows="${rows:+$rows,}{\"role\":$n,\"started\":$begin,\"observed\":$end,\"duration_min_seconds\":$lo,\"duration_max_seconds\":$hi,\"recommended_minutes\":$nominal,\"result\":\"$result\"}"
+        done
+    fi
+    printf ',"paused":%s,"telemetry":{"now":%s,"uptime_seconds":%s,"role":%s,"started":%s,"observed":%s,"remaining_percent":%s,"temperature":%s,"recommended_minutes":%s,"history":[%s]}' \
+        "$paused" "$stamp" "$uptime" "$member" "$began" "$observed" "$percent" "$degrees" "$minutes" "$rows"
+}
+
 render_job() {
     local name=$1 status=$2 owner=${3:-} guard=${4:-} mode=scheduled why=null preferred=null overdue_at=null overdue=false
     local retry=null appointment progress=null members=null last_attempt last_verified active_member=- admission_json=null
@@ -1591,7 +1705,8 @@ render_job() {
         if [ "$result_due" = 0 ]; then result_due=$p_attempt_due; fi
         set --
         if load_members "$name" && [ "$member_due" = "$result_due" ] &&
-            { [ "$p_due" = 0 ] || [ "$member_boot" = "$boot" ]; }; then
+            { [ "$p_due" = 0 ] || [ "$member_boot" = "$boot" ] ||
+                { job_paused "$name" && parked_proof "$name"; }; }; then
             set -- $member_results
             total=$#
         fi
@@ -1612,8 +1727,10 @@ render_job() {
             members="[$row]"
         fi
     fi
-    printf '{"job":"%s","enabled":%s,"state":"%s","reason":%s,"due":%s,"preferred_until":%s,"overdue_at":%s,"overdue":%s,"admission":%s,"next_appointment":%s,"next_retry":%s,"last_attempt":%s,"last_verified":%s,"last_success":%s,"progress":%s,"members":%s,"current_coverage":%s}' \
-        "$name" "$enabled" "$mode" "$why" "$(json_time "$p_due")" "$preferred" "$overdue_at" "$overdue" "$admission_json" \
+    local telemetry=
+    if [ "$volume" = primary ] && [ "$name" != raid-check ]; then telemetry=$(render_telemetry "$name"); fi
+    printf '{"job":"%s"%s,"enabled":%s,"state":"%s","reason":%s,"due":%s,"preferred_until":%s,"overdue_at":%s,"overdue":%s,"admission":%s,"next_appointment":%s,"next_retry":%s,"last_attempt":%s,"last_verified":%s,"last_success":%s,"progress":%s,"members":%s,"current_coverage":%s}' \
+        "$name" "$telemetry" "$enabled" "$mode" "$why" "$(json_time "$p_due")" "$preferred" "$overdue_at" "$overdue" "$admission_json" \
         "$appointment" "$retry" "$last_attempt" "$last_verified" "$(json_time "$p_success")" "$progress" "$members" "$(render_coverage "$name")"
 }
 json_member() {
@@ -1625,6 +1742,11 @@ render_jobs() {
     [ "$render_plans" = yes ] || return 0
     # A busy inventory leaves coverage unknown. Never wait for the storage
     # lock, read ATA, or start a job to refresh this display-only information.
+    if [ "$volume" = primary ]; then
+        for name in "$journal"/history-smart-* "$journal/trace" "$journal"/pause-smart-*; do
+            if [ -f "$name" ]; then coverage_needed=yes; break; fi
+        done
+    fi
     if [ "$coverage_needed" = yes ] && ! layout_held; then
         if [ "$storage_locked" != yes ]; then
             exec 9>"$run/revival-raid-startup.lock"
@@ -1687,6 +1809,7 @@ parked_smart() {
 park_smart() {
     if [ "$phase" = between ]; then role=0; fi
     record_member passed && load_plan "$job" || return 1
+    smart_trace_finish passed || :
     p_attempt=in_progress p_attempt_time=$started p_attempt_due=$due p_attempt_sectors=-
     if [ "$action" != stop ]; then
         job_policy "$job"
@@ -1698,6 +1821,10 @@ park_smart() {
     if [ "$enabled" = false ]; then
         p_attempt=interrupted p_attempt_time=$stamp
         clear_pending
+    fi
+    if [ "$enabled" = true ] && smart_primary "$job" && coverage_snapshot && [ "$generation" = "$expected" ]; then
+        coverage_ready=yes
+        save_line "$journal/park-$job" "1 $coverage_md $p_schedule $started $due $boot $array_id $disk_id0 $disk_id1 passed -" || return 1
     fi
     write_plan "$job" && clear_active || return 1
     rm -f -- "$runtime/quiet-$job"
@@ -1963,6 +2090,88 @@ if [ "$job" != raid-check ] && matching_members && [ "$completed_members" -lt "$
 fi
 if [ "$job" = raid-check ]; then start_check; else start_smart; fi
 )
+
+parked_proof() {
+    local seal=$journal/park-$1
+    [ "$coverage_ready" = yes ] && [ "$p_attempt" = in_progress ] &&
+        [ "$p_due" != 0 ] && [ "$p_due" = "$p_attempt_due" ] && [ "$p_schedule" = "$schedule" ] &&
+        [ "$stamp" -ge "$p_due" ] && [ "$((stamp-p_due))" -lt "$soft_limit" ] &&
+        [ "$member_due:$member_results" = "$p_due:passed -" ] &&
+        private_file "$seal" &&
+        [ "$(read_attribute "$seal")" = "1 $coverage_md $schedule $p_attempt_time $member_due $member_boot $member_array $member_id0 $member_id1 passed -" ]
+}
+# Re-bind a parked pass only on explicit resume and with its exact original
+# turn, ordered disk identities and MD UUID. Ordinary boot checks stay intact.
+rebind_park() {
+    local seal=$journal/park-$selected after
+    [ "$p_attempt" = in_progress ] || return 0
+    # The current disk still owns an active attempt (possibly on role 1).
+    if [ -e "$journal/active" ] || [ -L "$journal/active" ]; then
+        local active
+        private_file "$journal/active" && read -r active _ < "$journal/active" || return 1
+        [ "$active" != "$selected" ] || return 0
+    fi
+    if ! load_members "$selected" || ! parked_proof "$selected"; then
+        # The old turn is no longer reusable, even on the same boot.
+        rm -f -- "$runtime/members-$selected"
+        return
+    fi
+    after="$p_due $boot $current_array $id0 $id1 passed -"
+    save_line "$journal/members-$selected" "$after" &&
+        save_line "$seal" "1 $coverage_md $schedule $p_attempt_time $after" &&
+        printf '%s\n' "$generation" > "$runtime/members-$selected" && sync_journal
+}
+smart_admin() {
+    local f=$journal/pause-$selected reply flag temp
+    /usr/sbin/revival-state require >/dev/null && private_dir "$journal" || return 1
+    if [ "$action" = paused ]; then
+        if job_paused "$selected"; then printf 'true\n'; else printf 'false\n'; fi
+        return 0
+    fi
+    exec 9>"$run/revival-raid-startup.lock"
+    flock -n 9 || return 75
+    exec 4<"$state"
+    flock -sn 4 || return 75
+    ! layout_held && load_storage_settings && load_plan "$selected" &&
+        coverage_snapshot && smart_primary "$selected" || return 1
+    coverage_ready=yes
+    job_policy "$selected"
+    rm -f -- "$runtime/quiet-$selected" || return 1
+    if [ "$action" = pause ]; then
+        [ "$enabled" = true ] || return 1
+        if job_paused "$selected"; then
+            private_file "$f" && [ "$(read_attribute "$f")" = "1 $coverage_md" ] || return 1
+        else
+            # A parked v1 turn can be attested before a reboot only while
+            # its original boot and volatile generation are both available.
+            if [ "$p_attempt" = in_progress ] && [ "$p_attempt_due" = "$p_due" ] &&
+                [ "$p_due" != 0 ] && [ "$p_schedule" = "$schedule" ] &&
+                [ ! -e "$journal/active" ] && [ ! -L "$journal/active" ] &&
+                [ ! -e "$journal/park-$selected" ] && [ ! -L "$journal/park-$selected" ] &&
+                load_members "$selected" && [ "$member_results" = "passed -" ] &&
+                [ "$member_due:$member_boot:$member_array:$member_id0:$member_id1" = "$p_due:$boot:$current_array:$id0:$id1" ] &&
+                [ "$(read_attribute "$runtime/members-$selected")" = "$generation" ]; then
+                save_line "$journal/park-$selected" "1 $coverage_md $schedule $p_attempt_time $p_due $boot $current_array $id0 $id1 passed -" || return 1
+            fi
+            save_line "$f" "1 $coverage_md" && sync_journal || return 1
+        fi
+        flag=true reply=paused
+    else
+        private_file "$f" && [ "$(read_attribute "$f")" = "1 $coverage_md" ] || return 1
+        rebind_park || return 1
+        rm -f -- "$f" || return 1
+        if ! sync_journal; then save_line "$f" "1 $coverage_md" || :; return 1; fi
+        flag=false reply=resumed
+    fi
+    # Refresh the pause bit only. A CLI command never advances a tick.
+    if [ -f "$runtime/status.json" ]; then
+        temp=$(mktemp "$runtime/status.XXXXXX") || return 1
+        sed "s/\"job\":\"$selected\",\"paused\":[a-z]*/\"job\":\"$selected\",\"paused\":$flag/" "$runtime/status.json" > "$temp" &&
+            chmod 0644 "$temp" && mv -fT -- "$temp" "$runtime/status.json" || { rm -f -- "$temp"; return 1; }
+    fi
+    printf '%s\n' "$reply"
+}
+case "$action" in pause|resume|paused) smart_admin; exit ;; esac
 
 # Obtain the mounted set without touching ATA. Include interrupted work on a
 # volume that has vanished so it cannot be confused with a future mount.

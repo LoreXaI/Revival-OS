@@ -156,6 +156,8 @@ save_active() { mark_active; printf '%s\\n' "$phase" >> "$PWD/trace"; }
 finish() { printf 'result %s\\n' "$1" >> "$PWD/trace"; }
 notice() { printf 'notice %s %s\\n' "$1" "$2" >> "$PWD/trace"; }
 publish() { printf 'status %s%s\\n' "$1" "${3:+ $3}" >> "$PWD/trace"; }
+smart_trace_start() { :; }
+smart_sample() { :; }
 park_smart() { printf 'parked\\n' >> "$PWD/trace"; }
 storage_smart() {
     case "$1" in

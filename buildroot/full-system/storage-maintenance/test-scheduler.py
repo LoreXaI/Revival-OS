@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 
@@ -27,7 +28,7 @@ def executable(path, body):
     write(path, "#!/bin/sh\nset -eu\n" + body, 0o700)
 
 
-def exercise(work, busybox, volume_tests=False):
+def exercise(work, busybox, volume_tests=False, rollback=False):
     run = work / "run"
     state = work / "state"
     array = work / "sys/class/block/md_prova"
@@ -102,7 +103,7 @@ test "$1" = bbl && test -d "$2" || exit 4
 if test -f '{work}/bbl-rc'; then exit "$(cat '{work}/bbl-rc')"; fi
 exit 0
 """)
-    script = fixture_source("scheduler", HERE / "revival-storage-maintenance", [
+    substitutions = [
         ("/usr/sbin/revival-storage-health-c", work / "bbl"),
         ("run=/run", f"run={run}"), ("sys=/sys", f"sys={work}/sys"),
         ("dev=/dev", f"dev={work}/dev"), ("proc=/proc", f"proc={work}/proc"),
@@ -128,7 +129,16 @@ exit 0
         echo snapshot >'{work}/observation-race'
     fi
 """),
-    ])
+    ]
+    script = fixture_source("scheduler", HERE / "revival-storage-maintenance", substitutions)
+    if rollback:
+        v1 = subprocess.check_output(["git", "show",
+            "32ab10b0c83cac16a5feedd59edd013185afb8ad:buildroot/full-system/storage-maintenance/revival-storage-maintenance"],
+            cwd=HERE)
+        assert hashlib.sha256(v1).hexdigest() == "57aa7da59f450755ad8d27bb67afc2d1006dead4fb3282002c7d3b846572793d"
+        (work / "v1").write_bytes(v1)
+        new_script = script
+        old_script = script = fixture_source("scheduler-v1", work / "v1", substitutions)
     executable(work / "require", f'test "$1" = require && test -f "{work}/verified"\n')
     # Keep the production major:minor check. Only ls sees synthetic block
     # numbers, so the node and sysfs can disagree during a hotplug race.
@@ -271,6 +281,8 @@ case "$mode" in
     *) exit 2 ;;
 esac
 printf '%s\n' 'SMART overall-health self-assessment test result: PASSED'
+printf '%s\n' 'Short self-test routine' 'recommended polling time:        (   2) minutes.' \
+    'Extended self-test routine' 'recommended polling time:        ( 471) minutes.'
 if [ "$code" = 249 ] && [ "${{3:-}}" = -A ]; then
     printf '%s\n' '194 Temperature_Celsius 0x0022 105 105 000 Old_age Always - 33'
     printf 'Self-test execution status:      ( 249) Self-test routine in progress...\n'
@@ -278,6 +290,11 @@ if [ "$code" = 249 ] && [ "${{3:-}}" = -A ]; then
 fi
 printf 'Self-test execution status:     ( %s) fixture\n' "$code"
 """)
+
+    def admin(op, result, rc=0):
+        proc = subprocess.run([busybox, "sh", script, op, "smart-short"], capture_output=True, text=True,
+                              timeout=10, env=os.environ | {"data_mountpoint": "/srv/fixture/secondary"})
+        assert (proc.returncode, proc.stdout.strip()) == (rc, result), proc
 
     def read_lines():
         return trace.read_text().splitlines() if trace.exists() else []
@@ -695,7 +712,19 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert calls() == ["-t short sdb"]
     assert read_lines().index("sync") < read_lines().index("-t short sdb")
     assert (runtime / "active").exists()
+    if rollback:
+        assert not (journal / "trace").exists()
+        script = new_script
+    else:
+        assert job(first_start, "smart-short")["telemetry"]["recommended_minutes"] == 2, first_start
     assert tick()["status"] == "running" and calls() == ["-t short sdb"]
+    before = smart_calls()
+    with (runtime / "lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        admin("pause", "", 75)
+    admin("pause", "paused")
+    admin("paused", "true")
+    assert smart_calls() == before and job(json.loads(status.read_text()), "smart-short")["paused"] is True
     active_record = (journal / "active").read_text()
     unconfirmed = active_record.replace(" 0 running ", " 0 intent ")
     assert unconfirmed != active_record
@@ -734,6 +763,33 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     replayed = tick()
     assert job(replayed, "smart-short")["members"] == ["passed", None], replayed
     assert not (journal / "active").exists() and not (runtime / "active").exists()
+    history = job(replayed, "smart-short")["telemetry"]["history"]
+    if rollback:
+        assert not history
+    else:
+        entry, = history
+        assert entry["role"] == 0 and entry["result"] == "passed" and entry["recommended_minutes"] == 2, entry
+        assert 0 < entry["duration_min_seconds"] < entry["duration_max_seconds"]
+    before = smart_calls()
+    # An already parked v1 turn has neither side record. Attest it only
+    # against the still-live matching RAM generation before the reboot.
+    (journal / "pause-smart-short").unlink()
+    proof = (journal / "park-smart-short").read_bytes()
+    (journal / "park-smart-short").unlink()
+    admin("pause", "paused")
+    assert (journal / "park-smart-short").read_bytes() == proof
+    reboot("e1b2c3d4-0102-4344-8192-010203040506")
+    (runtime / "members-smart-short").unlink()
+    assert job(tick(), "smart-short")["paused"]
+    parked_after_boot = job(tick(), "smart-short")
+    assert parked_after_boot["paused"] and parked_after_boot["members"] == ["passed", None], parked_after_boot
+    assert not (runtime / "quiet-smart-short").exists()
+    identify(*reversed(original_ids))
+    admin("resume", "", 1)
+    identify(*original_ids)
+    admin("resume", "resumed")
+    admin("paused", "false")
+    assert smart_calls() == before
     # A previous removal can leave the volatile marker behind.
     write(runtime / "active", "smart-short\n")
     assert tick()["reason"] == "standby"
@@ -741,6 +797,9 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     write(work / "sdb-mode", "passed\n")
     assert tick()["reason"] == "settling" and calls() == ["-t short sdb"]
     assert tick()["status"] == "running" and calls() == ["-t short sdb", "-t short sdc"]
+    if rollback:
+        assert (journal / "trace").exists()
+        script = old_script
     write(work / "sdc-mode", "passed\n")
     completed = tick()
     short = job(completed, "smart-short")
@@ -750,6 +809,10 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert not (runtime / "active").exists()
 
     assert short["current_coverage"] == [True, True], short
+    if rollback:
+        assert calls() == ["-t short sdb", "-t short sdc"]
+        print("PASS v1 start, RAM upgrade, certified resume after reboot, RAM rollback, v1 coverage")
+        return
     saved_plan = journal / "plan-smart-short"
     recorded = saved_plan.read_text()
     assert recorded.startswith("1 ") and len(recorded.split()) == 20 and len(recorded) <= 256
@@ -823,6 +886,9 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     offer = (runtime / "smart-thermal").read_text()
     assert offer.startswith((runtime / "smart-before").read_text().splitlines()[0] + " ")
     assert offer.endswith(" 249 33\n"), offer
+    live = job(continuing, "smart-long")["telemetry"]
+    assert live["role"] == 0 and live["temperature"] == 33 and live["recommended_minutes"] == 471, live
+    assert live["remaining_percent"] == 90 and live["observed"] == wall, live
     assert job(continuing, "raid-check")["due"] == monthly_due, continuing
     assert (work / "busy-cpu").exists() and (work / "network-plan").exists()
     (work / "busy-cpu").unlink()
@@ -1246,6 +1312,10 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
 if __name__ == "__main__":
     busybox = shutil.which("busybox")
     assert busybox, "BusyBox is required"
+    if sys.argv[1:] == ["--ram-rollback"]:
+        with tempfile.TemporaryDirectory(prefix="revival-smart-rollback-") as fixture:
+            exercise(Path(fixture), busybox, rollback=True)
+        sys.exit(0)
     with tempfile.TemporaryDirectory(prefix="revival-storage-maintenance-") as fixture:
         exercise(Path(fixture), busybox)
     with tempfile.TemporaryDirectory(prefix="revival-per-volume-") as fixture:
