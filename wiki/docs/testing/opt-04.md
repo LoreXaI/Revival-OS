@@ -131,11 +131,11 @@ della ventilazione sulla base di questa prova.
 
 ### Cosa si osserva sulla H3 in uso?
 
-[Due campioni passivi di B](evidence/opt-04/v1/long.json) del 1 gennaio 2027,
-turno SMART esteso sul ruolo 0, ruolo 1 in standby. Alle due osservazioni il
-manutentore indica in corso e il segnale di carico è quiet. Le finestre
+[Tre campioni passivi di B](evidence/opt-04/v1/long.json) del 1 gennaio 2027,
+turno SMART esteso sul ruolo 0, ruolo 1 in standby. Alle tre osservazioni il
+manutentore indica in corso e il segnale di carico è quiet. Le prime due finestre
 workload di 301 e 300 s hanno occupazione e coda dei membri a zero.
-Fra le acquisizioni trascorrono 307,4 s, zero settori letti e scritti,
+Fra le prime due acquisizioni trascorrono 307,4 s, zero settori letti e scritti,
 zero flush e discard sui due dischi e 3997 nascite globali compresa la
 raccolta. Le nascite non identificano la composizione del ciclo S7.
 
@@ -148,19 +148,28 @@ non determinabile. Il controllo del manutentore è esterno a quei contatori.
 L'assenza di risvegli registrati non esclude transizioni tra due campioni.
 
 I 33 e 27 °C memorizzati risalgono a 4534 e poi 4857 s prima delle
-pubblicazioni. Solo il secondo bordo ha telemetria termica. SoC 34,495 °C,
+pubblicazioni. La prima telemetria termica è al secondo bordo. SoC 34,495 °C,
 livello full, richiesta submitted e stato PIC normal. Mancano RPM e
 temperatura corrente del disco. Il comportamento è compatibile con il
 ripiego osservato in replay sia sulla base originaria sia sulla variante.
 Non dimostra da solo la causa del comando, la curva durante il test o
 l'esito finale della scansione.
 
+**Controprova sul terzo bordo.** In altri 306,73 s ancora zero I/O
+di blocco e zero risvegli osservati. Nella finestra Health di 292 s,
+nove sonde per membro e 339 tick complessivi, 188,33 ms CPU per sonda.
+Nessun tentativo SMART di Health. Ancora full e submitted, SoC
+33,761 °C. Il riscontro istantaneo della ventola è unknown, l'ultimo
+stato noto normal. Non convertire il secondo valore in una conferma
+corrente. Su 38 sonde la media ponderata è 188,68 ms CPU. La vicinanza
+dei due valori non consente di separare i costi per membro.
+
 ## Riproduzione e rientro
 
 Nella radice di experimental/opt-04 seguire tools/opt-04/README.md
 e HANDOFF.md. La cartella privata opt-04/c custodisce g3 e r3.
-Il replay di long_test.py usa diag-v3-final/b/smart-monitor/sample-01
-e sample-02. Verifica gli originali tramite ricevute e restituisce
+Il replay di long_test.py usa diag-v3-final/b/smart-monitor/sample-01,
+sample-02 e sample-03. Verifica gli originali tramite ricevute e restituisce
 l'estratto senza identità dei dischi. La versione di riferimento di
 fan-sensors.sh, fan-policy.sh e thermal-checkpoint.sh è identica alla
 p1. I guasti del custode e l'uscita a scadenza sono prove sintetiche.

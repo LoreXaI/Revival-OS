@@ -130,6 +130,79 @@
       "uptime_s": 128632.15,
       "workload_age_s": 219.15,
       "workload_window_s": 300
+    },
+    {
+      "cooling": {
+        "thermal-chassis": {
+          "age_s": 2.88,
+          "fan": "unknown",
+          "fan_last": "normal",
+          "uptime_s": "128936"
+        },
+        "thermal-state": {
+          "age_s": 2.88,
+          "fan-write": "submitted",
+          "level": "full",
+          "mC": "33761",
+          "sensor": "ok",
+          "uptime_s": "128936"
+        }
+      },
+      "cpu_pct": 8,
+      "disks": [
+        {
+          "attribute_age_at_health_s": 5149,
+          "cached_c": 33,
+          "counts": {
+            "observed_wakes": 1,
+            "power_probes": 4129,
+            "smart_acquisitions": 388,
+            "smart_attempts": 388
+          },
+          "power": "spinning",
+          "power_age_at_edge_s": 25.88,
+          "refresh": "maintenance"
+        },
+        {
+          "attribute_age_at_health_s": 5149,
+          "cached_c": 27,
+          "counts": {
+            "observed_wakes": 1,
+            "power_probes": 3994,
+            "smart_acquisitions": 388,
+            "smart_attempts": 388
+          },
+          "power": "standby",
+          "power_age_at_edge_s": 25.88,
+          "refresh": "standby"
+        }
+      ],
+      "health_s": 128913,
+      "host_signal": "quiet",
+      "members": [
+        {
+          "busy_pct": 0,
+          "in_flight": 0,
+          "queue_milli": 0
+        },
+        {
+          "busy_pct": 0,
+          "in_flight": 0,
+          "queue_milli": 0
+        }
+      ],
+      "publication_utc_s": 1798793164,
+      "receipt": "8aa78d9702045586fb524ac6ba2482f68e197889df38c8214da4bec660feddbf",
+      "scheduled_role": 0,
+      "system_processes": 1975974,
+      "ticks": {
+        "cache_and_policy_ticks": 186049,
+        "power_probe_ticks": 146229,
+        "smart_acquisition_ticks": 43713
+      },
+      "uptime_s": 128938.88,
+      "workload_age_s": 225.88,
+      "workload_window_s": 300
     }
   ],
   "limits": "HZ100 Health only. Separate uptime and Health edges. No scheduler cost, PID tree or continuous power trace.",
@@ -179,6 +252,52 @@
       "ticks": {
         "cache_and_policy_ticks": 752,
         "power_probe_ticks": 378,
+        "smart_acquisition_ticks": 0
+      }
+    },
+    {
+      "counts": [
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        },
+        {
+          "observed_wakes": 0,
+          "power_probes": 9,
+          "smart_acquisitions": 0,
+          "smart_attempts": 0
+        }
+      ],
+      "elapsed_s": 306.73,
+      "health_span_s": 292,
+      "host_io": [
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        },
+        {
+          "busy_ms": 0,
+          "discards": 0,
+          "flushes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "writes": 0,
+          "written_sectors": 0
+        }
+      ],
+      "power_cpu_ms_per_probe": 188.333,
+      "smart_cpu_ms_per_attempt": null,
+      "system_births": 3959,
+      "ticks": {
+        "cache_and_policy_ticks": 683,
+        "power_probe_ticks": 339,
         "smart_acquisition_ticks": 0
       }
     }
