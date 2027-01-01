@@ -719,6 +719,13 @@ sample_disk() {
                 fresh=yes
             fi
         fi
+        # A concurrent PM transition invalidates this cycle. Publish the
+        # unavailable member so the thermal pair fails closed immediately.
+        if [ "$fresh" = yes ] && [ -n "$job_key" ] &&
+            [ "$(read_attribute "$disk/device/power/runtime_status")" != active ]; then
+            fresh=no power=host-suspended refresh=power-unknown
+            result=unavailable quiet_until=-
+        fi
         if [ "$fresh" = yes ]; then
             [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 0
             last_attempt=$uptime
@@ -727,7 +734,6 @@ sample_disk() {
             if [ "$cpu_started" = yes ] && storage_cpu_ticks; then phase_cpu=$cpu_ticks; fi
             status=0
             if [ -n "$job_key" ]; then
-                [ "$(read_attribute "$disk/device/power/runtime_status")" = active ] || return 0
                 output=$(storage_smart -H -A -c -l error -l selftest "$dev/$name" 2>&1) || status=$?
             else
                 output=$(storage_smart -H -A -l error -l selftest "$dev/$name" 2>&1) || status=$?

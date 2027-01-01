@@ -2,6 +2,7 @@
 """Replay the existing synthetic RAID tests with only the thermal producer replaced."""
 from hashlib import sha256
 from pathlib import Path
+import os
 import shutil
 import subprocess
 import tempfile
@@ -169,7 +170,10 @@ if [ "$4" = start ]; then thermal_offer "$3" - -; else smart_status "$3" share; 
         return sample(at, action)["disks"][role]
 
     timeout = work / "bin/timeout"
-    timeout.write_text(timeout.read_text().replace('if [ "$#" = 1 ]; then', r'''if [ "$1:$2:$3" = "-H:-c:-A" ]; then
+    timeout.write_text(timeout.read_text().replace('if [ "$#" = 1 ]; then', r'''if [ "$#" = 1 ] && [ -f "$W/${target##*/}-pm-loss" ]; then
+    echo suspending > "$W/sys/block/${target##*/}/device/power/runtime_status"
+fi
+if [ "$1:$2:$3" = "-H:-c:-A" ]; then
     cat "$W/reply"
     exit "$(cat "$W/status")"
 fi
@@ -237,7 +241,6 @@ if [ "$#" = 1 ]; then'''))
         return subprocess.run([busybox, "sh", "-c", script, "fan", fan, work, str(now)]).returncode == 0
     assert accepted(6995) and not accepted(6996)
     hint.unlink()
-    import os
     os.mkfifo(hint)
     assert tick(7220)["energy"]["smart_refresh"] == "maintenance"
     assert accepted(7220) and not accepted(7221)
@@ -246,6 +249,23 @@ if [ "$#" = 1 ]; then'''))
     poll(7230, temp.replace("33 ", "48 "))
     assert tick(7250)["energy"]["smart_refresh"] == "acquired"
     assert thermal() == ["31", "7250"]
+    poll(7440, None)
+    veto = work / (disk.name + "-pm-loss")
+    write(veto, "")
+    calls = command_log()
+    suspended = tick(7460)
+    assert suspended["power_state"] == "host-suspended" and not accepted(7460)
+    assert command_log() == calls
+    veto.unlink()
+    write(disk / "device/power/runtime_status", "active\n")
+    # Fail the SMART acquisition, not the initial power probe.
+    write(work / (disk.name + "-output"), "no usable response\n")
+    write(work / (disk.name + "-exit"), "2\n")
+    assert tick(7490)["energy"]["smart_refresh"] == "failed"
+    assert not accepted(7490) and len(command_log()) == len(calls)+1
+    assert tick(7520)["energy"]["smart_refresh"] == "maintenance"
+    assert not accepted(7520) and len(command_log()) == len(calls)+1
+    print(f"PASS role {role}, runtime PM loss, acquisition error, no immediate retry")
     print(f"PASS role {role}, age bound, 3 guarded Health renewals + 2 polls, FIFO, hot, stale")
     print(f"PASS role {role}, acknowledged, progress, temperature, cron, rejects, exit, standby peer")
 
