@@ -1,0 +1,1043 @@
+{
+  "available": [
+    "before",
+    "after_reserve",
+    "min_end_round",
+    "after_release"
+  ],
+  "complete": true,
+  "control": "31980df9ba4d0b7fae0fd9d5f683b934b80aa695fa3f0099706cb8f37e78be83",
+  "guest": "RXRA512 ARM926 loopback NFSv3 TCP N256 tmpfs",
+  "kernel": "d2a61275bc016df67ca51d699e5b4fc31f1dbc2b2b69f77c2a484829698d25bb",
+  "mem": [
+    "before_arm",
+    "after_work",
+    "after_disarm"
+  ],
+  "nfsd": "7f1d43b7851540af1f35eb37e6f56a1efd2abe5e1bc05c4a17006e73667fbdd5",
+  "raid1": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+  "runs": {
+    "ab": {
+      "passes": [
+        {
+          "available_KiB": [
+            193956,
+            28896,
+            25240,
+            200756
+          ],
+          "held_B": 177209344,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              192124,
+              200912,
+              201596
+            ],
+            "MemFree": [
+              172140,
+              180728,
+              195880
+            ],
+            "SUnreclaim": [
+              2780,
+              3124,
+              2896
+            ],
+            "Shmem": [
+              33444,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 0,
+          "reads_other_MiB": 384,
+          "rounds": 48,
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 128,
+            "oom_kill": 0,
+            "pgscan_direct": 11642,
+            "pgscan_kswapd": 86913,
+            "pgsteal_direct": 11641,
+            "pgsteal_kswapd": 86782,
+            "workingset_refault_file": 90257
+          },
+          "writes_MiB": 288
+        },
+        {
+          "available_KiB": [
+            203108,
+            28760,
+            24772,
+            199592
+          ],
+          "held_B": 177209344,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              201596,
+              201396,
+              201288
+            ],
+            "MemFree": [
+              195880,
+              180180,
+              195808
+            ],
+            "SUnreclaim": [
+              2896,
+              3128,
+              2900
+            ],
+            "Shmem": [
+              33448,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 23,
+          "reads_other_MiB": 384,
+          "rounds": 48,
+          "stats": [
+            73728,
+            49152,
+            24576,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 511,
+            "oom_kill": 0,
+            "pgscan_direct": 30047,
+            "pgscan_kswapd": 64562,
+            "pgsteal_direct": 30047,
+            "pgsteal_kswapd": 64562,
+            "workingset_refault_file": 90307
+          },
+          "writes_MiB": 288
+        }
+      ],
+      "rejected_omissions": 6,
+      "seal": {
+        "console": "0ece128baf0429496b1d542e009e42ab958f17c24b36a265bb815bbf52a55a6d",
+        "start.json": "8b9d5cefb55a3775104df02a708ff38459e68f713c5ca34327e96880c8a7e377"
+      }
+    },
+    "ba": {
+      "passes": [
+        {
+          "available_KiB": [
+            195280,
+            30220,
+            25428,
+            202924
+          ],
+          "held_B": 177209344,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              193444,
+              202960,
+              203884
+            ],
+            "MemFree": [
+              173460,
+              179176,
+              201060
+            ],
+            "SUnreclaim": [
+              2788,
+              3164,
+              2932
+            ],
+            "Shmem": [
+              33444,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 23,
+          "reads_other_MiB": 384,
+          "rounds": 48,
+          "stats": [
+            73728,
+            49152,
+            24576,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 253,
+            "oom_kill": 0,
+            "pgscan_direct": 14644,
+            "pgscan_kswapd": 82859,
+            "pgsteal_direct": 14642,
+            "pgsteal_kswapd": 82719,
+            "workingset_refault_file": 90097
+          },
+          "writes_MiB": 288
+        },
+        {
+          "available_KiB": [
+            205460,
+            29192,
+            24964,
+            199424
+          ],
+          "held_B": 177209344,
+          "mem_KiB": {
+            "Dirty": [
+              0,
+              0,
+              0
+            ],
+            "MemAvailable": [
+              203884,
+              201380,
+              200552
+            ],
+            "MemFree": [
+              201060,
+              179864,
+              197724
+            ],
+            "SUnreclaim": [
+              2932,
+              3164,
+              2936
+            ],
+            "Shmem": [
+              33448,
+              33448,
+              33448
+            ],
+            "Writeback": [
+              0,
+              0,
+              0
+            ]
+          },
+          "mode": 0,
+          "reads_other_MiB": 384,
+          "rounds": 48,
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "vm_delta": {
+            "allocstall_normal": 250,
+            "oom_kill": 0,
+            "pgscan_direct": 15593,
+            "pgscan_kswapd": 78219,
+            "pgsteal_direct": 15593,
+            "pgsteal_kswapd": 78219,
+            "workingset_refault_file": 90307
+          },
+          "writes_MiB": 288
+        }
+      ],
+      "rejected_omissions": 6,
+      "seal": {
+        "console": "6775e6f46d5508ad6a955c41b9db8105d6b5199d9e2bf8b0c3fa79aa6afcaaf1",
+        "start.json": "e52e83dc0b9d2a2785d852cc37a442625d29c4652aec604009e20ac3b64a6347"
+      }
+    },
+    "drain": {
+      "console_sha256": "719cf359584fa579f8f2cc85c1344e2aa17574d5a4915f8a7c0f209704e4c9ef",
+      "counters": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          640,
+          640,
+          0,
+          0,
+          0
+        ],
+        [
+          640,
+          640,
+          0,
+          0,
+          0
+        ]
+      ],
+      "start_sha256": "229e67e373f31f7be916f033eed1fe1de014a30e06b1848318dfdc7323a2f263"
+    },
+    "errors": {
+      "checks": [
+        "CLOSE 0",
+        "ENOSPC OK",
+        "PREFIX OK",
+        "RESET OK",
+        "CONTROL oddverify OK",
+        "CONTROL duoverify OK"
+      ],
+      "console_sha256": "2c38c70e9406226e1d08a72f24dcf5c2f870fb9e053c2ed7a72c2cf12e23be5e",
+      "counters": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          96,
+          32,
+          0,
+          2,
+          0
+        ],
+        [
+          128,
+          32,
+          32,
+          2,
+          0
+        ],
+        [
+          640,
+          544,
+          32,
+          2,
+          0
+        ]
+      ],
+      "start_sha256": "776d7d26cc5855b457ee77298e6528a04f85e2fc6b0a65e4d688a345b7333727"
+    },
+    "live": {
+      "checks": [
+        "TWO-FILES OK",
+        "OTHER OK",
+        "LIVE OK"
+      ],
+      "console_sha256": "2cf528e0eaffcb209309434b88c11071046c0b867e7e861a8f8bc43b56545789",
+      "counters": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1024,
+          1024,
+          0,
+          0,
+          0
+        ],
+        [
+          2560,
+          2560,
+          0,
+          0,
+          0
+        ]
+      ],
+      "start_sha256": "240f9a52e472910e42327dd7e9a593e552adec6e6c2fb9b8421eb36d23acf524"
+    },
+    "mixed": {
+      "console_sha256": "dd5490f3c00530766c7286c8056da154c5c6f39b6d3506ac7642bec8400a30c3",
+      "rows": [
+        {
+          "busy_ticks": 41,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4032,
+            64,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 406945000
+        },
+        {
+          "busy_ticks": 33,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 331990000
+        }
+      ],
+      "start_sha256": "070dbad911b461d230580472480c82a6ad5dc931be6aba35e76541bea14347d6"
+    },
+    "pair": {
+      "console_sha256": "bfde536b70d91a3ee03bef41545cfcde40e44bf56d4267e5eaaa97613583a486",
+      "rows": [
+        {
+          "busy_ticks": 45,
+          "mode": 0,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            44,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 442233000
+        },
+        {
+          "busy_ticks": 35,
+          "mode": 0,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 353604000
+        },
+        {
+          "busy_ticks": 40,
+          "mode": 20,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 397987000
+        },
+        {
+          "busy_ticks": 34,
+          "mode": 20,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 339045000
+        },
+        {
+          "busy_ticks": 38,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 375743000
+        },
+        {
+          "busy_ticks": 33,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            1,
+            0,
+            32,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 324238000
+        },
+        {
+          "busy_ticks": 38,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 385280000
+        },
+        {
+          "busy_ticks": 33,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 329821000
+        },
+        {
+          "busy_ticks": 40,
+          "mode": 20,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            39,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 399214000
+        },
+        {
+          "busy_ticks": 34,
+          "mode": 20,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            32,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 335014000
+        },
+        {
+          "busy_ticks": 40,
+          "mode": 0,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 404095000
+        },
+        {
+          "busy_ticks": 35,
+          "mode": 0,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 357805000
+        }
+      ],
+      "start_sha256": "9eae4e0219c9827009205bb23bbe41f4b6850dca457a9c46e20786e680b39c88"
+    },
+    "refill2": {
+      "console_sha256": "8e669271e0ccd4e8697e1802b4be77fa7003d800304d22ff7e3cf2d7678e48f6",
+      "native": "d2a61275bc016df67ca51d699e5b4fc31f1dbc2b2b69f77c2a484829698d25bb",
+      "nfsd.ko": "7f1d43b7851540af1f35eb37e6f56a1efd2abe5e1bc05c4a17006e73667fbdd5",
+      "rows": [
+        {
+          "busy_ticks": 42,
+          "mode": 20,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 422376000
+        },
+        {
+          "busy_ticks": 34,
+          "mode": 20,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 345144000
+        },
+        {
+          "busy_ticks": 38,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            37,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 381325000
+        },
+        {
+          "busy_ticks": 35,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            34,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 344911000
+        }
+      ],
+      "start_sha256": "1f7fc83402db080d73268df086c0b2fed78ab291d4b3dfdc51d2dd49c7e1021d",
+      "sunrpc.ko": "0a7fc445c39c97a0e9a619a11630c4fed342ba0d48a867e08d93d9d0ffa194c1",
+      "test_events": [
+        "holes=64",
+        "prefix=9",
+        "no-progress",
+        "recovered=67/67 phase=2"
+      ]
+    },
+    "retry": {
+      "console_sha256": "393e29ad0131bf8d637ca05fb59db3ebb9734dcd303333a22b890efdf4b80a91",
+      "major_timeouts": 0,
+      "native": "d2a61275bc016df67ca51d699e5b4fc31f1dbc2b2b69f77c2a484829698d25bb",
+      "nfsd.ko": "2bf5158f967e6d9d8e4da2bb5910c1db3b009fed62260dedc46d91e8d391d56f",
+      "operations": 130,
+      "rows": [
+        {
+          "busy_ticks": 40,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 403722000
+        },
+        {
+          "busy_ticks": 34,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            34,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 339196000
+        }
+      ],
+      "start_sha256": "b9eb0d23abacc66852b2a3d4ccf3a9e6ff1bcec903dd7fd195f8c9984681160e",
+      "sunrpc.ko": "b2902bc31c4052db725d9341d5406d9fd91be91653733ff56cf60eca407fd052",
+      "test_events": [
+        "cut=4224 pad=3968",
+        "close-after-adoption",
+        "cached-WRITE",
+        "retry-same-xid"
+      ],
+      "transmissions": 145
+    },
+    "short": {
+      "console_sha256": "ae3b5da045164684846f2b612ce435425ceb809cf099a0496442eb8c60c52a69",
+      "rows": [
+        {
+          "busy_ticks": 43,
+          "mode": 20,
+          "part": "first",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            1,
+            0,
+            40,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 422344000
+        },
+        {
+          "busy_ticks": 37,
+          "mode": 20,
+          "part": "rewrite",
+          "stats": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            36,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 361546000
+        },
+        {
+          "busy_ticks": 42,
+          "mode": 23,
+          "part": "first",
+          "stats": [
+            4096,
+            4096,
+            0,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 419374000
+        },
+        {
+          "busy_ticks": 34,
+          "mode": 23,
+          "part": "rewrite",
+          "stats": [
+            4096,
+            0,
+            4096,
+            0,
+            0
+          ],
+          "ticks": [
+            0,
+            0,
+            34,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "write_ns": 337153000
+        }
+      ],
+      "start_sha256": "373e0af973d9e516382ca0be2bf42e3a7fa515d08b0b7541c3b32b89f6efe7de"
+    }
+  },
+  "stats": [
+    "offered",
+    "adopted",
+    "cache",
+    "errors",
+    "noslot"
+  ],
+  "sunrpc": "e560f73ade97d6ce4e4b936fbc4e6ffef226aafd0abe1272ac68e5de94b0029c"
+}

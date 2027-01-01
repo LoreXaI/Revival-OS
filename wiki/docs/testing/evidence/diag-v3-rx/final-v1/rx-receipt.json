@@ -1,0 +1,136 @@
+{
+  "abi": {
+    "modversions": false,
+    "original_modules": 48,
+    "sources": {
+      "drivers/net/ethernet/marvell/mv643xx_eth.c": "5be7adfc92b8653a3341250ee696b39ffbf6da9f5a81b7847852eecf5f91a6fe",
+      "fs/ext4/inode.c": "998a3dbe506278adbc9670b81780fb06c5f49bfb5d399b97e743043bdba17cfa",
+      "fs/nfsd/vfs.c": "5ee47fbf6bc2204567245c7aab9de8f49b96c42e379189b5ee3cf70718cd9bf8",
+      "include/linux/revival_rxpage.h": "0520722f60a5e7660894cf85c973d29b7e4615a9f3574bb1778bc035fe9251a6",
+      "include/linux/sunrpc/svcsock.h": "749c36b361076169367b62295c211b4a0c56f635a63602ef87a84980946f2264",
+      "mm/filemap.c": "76d81bbb6be88b250c6f21bd7903f54fbaf73b684165460c2e2ca9a44a8e809a",
+      "mm/shmem.c": "641aa7076ba6c599471a77f4b811e0c7f8b0404cde9a9859449c5ceca7b2d2f4",
+      "net/sunrpc/svcsock.c": "7d197788483131dc64811b452b19e39a8ed20b455e8e41163ce17ffdc7b876c4"
+    },
+    "svcsock_cmd": [
+      "fs/lockd/.svc.o.cmd",
+      "fs/nfsd/.nfsctl.o.cmd",
+      "fs/nfsd/.nfsfh.o.cmd",
+      "fs/nfsd/.nfssvc.o.cmd",
+      "net/sunrpc/.clnt.o.cmd",
+      "net/sunrpc/.stats.o.cmd",
+      "net/sunrpc/.sunrpc_syms.o.cmd",
+      "net/sunrpc/.svc.o.cmd",
+      "net/sunrpc/.svc_xprt.o.cmd",
+      "net/sunrpc/.svcauth.o.cmd",
+      "net/sunrpc/.svcauth_unix.o.cmd",
+      "net/sunrpc/.svcsock.o.cmd",
+      "net/sunrpc/.xprt.o.cmd",
+      "net/sunrpc/.xprtsock.o.cmd",
+      "net/sunrpc/auth_gss/.auth_gss.o.cmd",
+      "net/sunrpc/auth_gss/.gss_mech_switch.o.cmd",
+      "net/sunrpc/auth_gss/.svcauth_gss.o.cmd"
+    ]
+  },
+  "bbl_manifest": "050f36e8e10500c3e620e74d6f56d7d0edd504376300dca81ec94338b9f8de6f",
+  "before_rootfs_free_B": 5078384,
+  "builds": 2,
+  "changed_modules": {
+    "fs/nfsd/nfsd.ko": "f354a6573d35211f4c053befd1d162872ded137ea02c6eb7e837bae6ae72a662",
+    "net/sunrpc/sunrpc.ko": "f40c588ce4001e929ceaf089ad7c36733777a152d1778f7580b5f3500c72b14a"
+  },
+  "checked_files": 33,
+  "compared_modules": 50,
+  "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "cpio": {
+    "catalogued": 25,
+    "gzip_free_B": 3486965,
+    "rescue_only_deltas": {
+      "drivers/crypto/marvell/cesa/marvell-cesa.ko": "01da445cada7adc181c48cdfb3e3b4083affcbe9f05d0de64abeaace95c3346c",
+      "drivers/md/md-mod.ko": "212c0b97a5dd1718cb6ec135deccc915ffec3f81f4b0984e01f4b6c5f502131c",
+      "drivers/md/raid1.ko": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073",
+      "fs/nfsd/nfsd.ko": "770e957fa7024952429f6393a0db0e2cd52ee700df0ec577841ee7f86fb6a8de",
+      "net/sunrpc/sunrpc.ko": "41a21b99d0fc95c3b902a0928396172b90d4ca7a06072ad79eb398d66f0f380c"
+    },
+    "usb_root": [
+      "drivers/scsi/scsi_common.ko",
+      "block/bsg.ko",
+      "drivers/scsi/scsi_mod.ko",
+      "drivers/scsi/sd_mod.ko",
+      "fs/jbd2/jbd2.ko",
+      "fs/mbcache.ko",
+      "fs/ext4/ext4.ko",
+      "drivers/usb/common/usb-common.ko",
+      "drivers/usb/core/usbcore.ko",
+      "drivers/usb/host/ehci-hcd.ko",
+      "drivers/usb/host/ehci-orion.ko",
+      "drivers/usb/storage/usb-storage.ko"
+    ]
+  },
+  "data_crc32": "d059d89d",
+  "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "exports": [
+    "revival_rx_vector",
+    "shmem_rx_register",
+    "shmem_rx_withdraw"
+  ],
+  "ext4": "bb83c1c65ca43caaa930206fa53558539f88d9eb3cc4db311fcdf47e1a9c1672",
+  "forward": "2f45427c715b53544a657cfcb807973103d0021385a28df3930d58b5128dbbf5",
+  "forward_prefix": "9168f52b450857f8a563e5f57ad472bc4740c12ae176d3b4326a627a16ec8cdc",
+  "forward_prefix_00": "8d918cbc2633c80a156b1de197e94d14cd7ea9455872b2e628646ca9d9b2b5e1",
+  "header_crc32": "797d3d2a",
+  "image_B": 1666788,
+  "image_delta_B": 1584,
+  "installed": false,
+  "label": "Revival 1.91 DIAG v3-RX2R-BBL02",
+  "mac": "eebbb8d80aa6f98a6f4d57ecbd9bb486cb56fb95de71ebd134a950b32c3c5344",
+  "module_notes": {
+    "ext4": "9e2653b62820d3b97f886b68106b17245468333d46e970cbbfe2be3ae40d30e4",
+    "md-mod": "e2596268d2cb9911c125c72182c0b9fe8adc410ea15e6b3b598b8712a3b33fc7",
+    "nfsd": "8b29ce4dc0ff548041a7a86ad1769fffbbe951280d46617fa4fb1537ae661f55",
+    "raid1": "6cbc134af8dbddfa50e0f93d826de271336d80b4566bed4c97a055c8a6916566",
+    "sunrpc": "6078c1506872eb3a5185d82af61b74c853f2e5159f169e804fe6ea515bfb014c"
+  },
+  "modules_digest": "21bad3709d81e80495a5f31758b9989ce499bbb545ba87c3e045cc564e6c0091",
+  "notes": "f2e2fa4a9c2641580061d56da91de86a7d1001b1282cb65337777528b9ca5704",
+  "p1": "ffc2a5b8af106fba87c2a8c783717bf0d2b7201e8de6ec0b500f6b6fbfc92744",
+  "p1_build": {
+    "allocated_blocks": [
+      29823
+    ],
+    "bytes": {
+      "fs/nfsd/nfsd.ko": 131628,
+      "net/sunrpc/sunrpc.ko": 296624
+    },
+    "changed_blocks": 92,
+    "e2fsck": true,
+    "free_blocks": 2944,
+    "p1": "ffc2a5b8af106fba87c2a8c783717bf0d2b7201e8de6ec0b500f6b6fbfc92744",
+    "return_p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe"
+  },
+  "p1_catalogued": 49,
+  "p1_manifest": "42d8a90ad7cd193f60cb4dcc28a77e09c9270cb56c45ff31f31a75495b438207",
+  "p1_replicas": 2,
+  "physical_authorization": false,
+  "prefix_free_B": 168220,
+  "profile": "v3-rx2r-bbl02",
+  "receipt": "0b33a75c963e9f0d0a5f426ee0b5aa8a09bfcf69bc55ac720d7ae2a55d13dbb4",
+  "resident_B": 5374608,
+  "resident_delta_B": 16416,
+  "return_modules_digest": "feb25f6a9d438df54959ee269281cd6dfedeb10ecaa60f70a02724cc4bbd0d5c",
+  "return_notes": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+  "return_p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+  "return_prefix": "14ecc302d29d981ea879c03fb5c6a5e3fdcb8db4d3e8495861af7a7b0fe6d539",
+  "return_rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "return_symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+  "rollback": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+  "rootfs_change": false,
+  "rootfs_copies": 2,
+  "schema": 5,
+  "signed_for_device": false,
+  "symvers": "979193a4bf34feb3e12be1c0af20f7ae49c62c9f7a17dbb1dc5dc3b5207a1042",
+  "uImage": "4db5d850fc3229fed5bdd4e977fb07cc62e9e75915b82f5d9a009336519c9f09",
+  "vmlinux": "56cf051a0818960fd2d9128d4d694caeac4984097b53023a03f989e859d9e3fa",
+  "zImage": "cdafa50499f899d43227621e33c1c972f52481b72a4a5e60002f6992d2b76037"
+}

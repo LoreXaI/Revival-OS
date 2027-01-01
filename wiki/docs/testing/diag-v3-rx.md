@@ -1,5 +1,60 @@
 # DIAG-V3-RX · Conviene cedere le pagine di una WRITE?
 
+## Scelta per DIAG-V3-FINAL
+
+**Proposta ad A e B del 1 gennaio 2027 per la 1.91 H3 BBL-02.**
+Usare RXRA512 se superano la revisione indipendente sia il pacchetto
+sia il percorso di recupero. RX2R rimane l'alternativa per il solo RX.
+Entrambi conservano ext4 e RootFS1 originali. Le precedenti RX1 e
+RX2 estesa restano distinte. Nessuna autorizzazione al banco.
+
+| Immagine | Manifesto | Note | Coppia NOR | p1 | Margine prefisso |
+|---|---|---|---|---|---:|
+| RXRA512 | a838e544 | 24c2bbed | a57a0ecf | ffc2a5b8 | 167684 B |
+| RX2R | 0b33a75c | f2e2fa4a | 2f45427c | ffc2a5b8 | 168220 B |
+| Rientro H3 | ordinario | ae6beb31 | ec53dde3 | bfbc1f3f | riferimento |
+
+Due build per profilo, due confezionamenti indipendenti. L'unificato
+costa 536 B di uImage e 32 B residenti in più rispetto a RX2R. Cambiano
+solo SUNRPC e NFSD fra 50 moduli. Tre simboli GPL aggiunti. Verificare
+le note del kernel e dei moduli, catalogo, p1, GPT e ritorno. Rifiutare
+le coppie intermedie. RootFS1 217a0435 identica nelle immagini finali
+richiede comunque ripristino completo dopo il passaggio vendor TFTP.
+I controlli su copie non qualificano il writer reale.
+
+Nel kit unico esistono `/proc/revival_ra` e `/proc/revival_rx2r` disarmati.
+Sono assenti `/proc/revival_hr` e `/proc/revival_v3`. Verificare passivamente
+prima di aprire un controllo. Un solo custode alla volta. RA accetta
+solo 0 e 3. RX ammette 0, 20, 23, 31 e 32. Prima REF, ALIGN e tmpfs.
+Per CB128 qualificare FULL prima di PREFIX, separando copia e manutenzione
+cache. Restano esclusi il vecchio RX-SYNC e la cessione a ext4.
+Rilasciare anche i descrittori duplicati e attendere il drenaggio
+indipendente prima di cambiare profilo. Nessun cambio a RAID1.
+
+I due guest superano ciascuno dieci casi comprendenti integrità, riscrittura,
+file misto, pressione, sovrapposizioni, arresto anomalo e ripresa.
+Il guest unificato verifica anche esclusione reciproca e ultimo close.
+G13 verifica la p1 comune con il kernel Virtio-SCSI del laboratorio.
+I 14061 casi di copia ARM e le 6659 coppie map/unmap del modello
+non dimostrano la coerenza fisica sul Feroceon. La sequenza GROW512
+del guest lungo si interrompe dopo circa 117 MiB. Vedere
+[discontinuità e verifica fisica](https://github.com/LoreXaI/Revival-OS/blob/5960c6d3a4bf040732bc73f93204359e8d761b7b/wiki/docs/testing/diag-v3.md).
+Misurare la durata separatamente dalle prestazioni.
+
+[Riproduzione](https://github.com/LoreXaI/Revival-OS/tree/4aca7fb1548f019a783bf138128936eb5928cdda/tools/diag-v3-rx/unified) ·
+[Ricevuta RXRA512](evidence/diag-v3-rx/final-v1/one-receipt.json) ·
+[ARM926 unificato](evidence/diag-v3-rx/final-v1/one-arm926.json) ·
+[DMA unificato](evidence/diag-v3-rx/final-v1/one-dma-host.json) ·
+[Ricevuta RX2R](evidence/diag-v3-rx/final-v1/rx-receipt.json) ·
+[ARM926 RX2R](evidence/diag-v3-rx/final-v1/rx-arm926.json) ·
+[DMA RX2R](evidence/diag-v3-rx/final-v1/rx-dma-host.json) ·
+[Esclusione](evidence/diag-v3-rx/final-v1/isolation.txt) ·
+[G13](evidence/diag-v3-rx/final-v1/g13.json) ·
+[Manifesto](evidence/diag-v3-rx/final-v1/manifest.json) ·
+[Impronte](evidence/diag-v3-rx/final-v1/SHA256SUMS.txt)
+
+## Consegna storica RX2 estesa
+
 **RX2-BBL è pronta per la revisione indipendente del pacchetto.** Il
 primo confronto sul banco proposto a B resta NFSv3 su tmpfs, con i modi
 0, 20 e 23. La nuova immagine include anche il profilo ext4 su volume

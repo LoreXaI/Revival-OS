@@ -1,0 +1,140 @@
+{
+  "attachments": {
+    "g13.json": "44cfcf0df8c1edf5b8b7ad5981734788f87338821e723645a64775aac4b1504c",
+    "isolation.txt": "ad48c7ae31f519f8773d87f9ef85080b810697bd0d4a6f4bfea355caa8ba8df3",
+    "one-arm926.json": "b4ce72025409c092ac5d4cb8479183f90bfafdf93e8b784da8bcf0e3a4bf863c",
+    "one-dma-host.json": "5b169efa4dc8ca4ab28c870c11d49e2903d79cb30180e3f4dc52244bfa0ff401",
+    "one-receipt.json": "46f1ce96b2294a2d71a050a026e21098b850ab1b0ed8727117048b4de2e0cbca",
+    "rx-arm926.json": "41b59e391e5830cf3a543459ab76cead07a8d6ef804f6aff33465db8ff0a8994",
+    "rx-dma-host.json": "f987be19635a192145f373a5ba57d56835c76629006ebdf6282d1a3849ee6315",
+    "rx-receipt.json": "189a18c824c8bceeecd875a4ba7d86d5ba7288734d300e2202ce00e145ae8a34"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Offline, nessuna misura Marvell. G13 con zImage propria. Conservare separati gli avvii e le p1.",
+  "reproduce": "tools/diag-v3-rx/unified/README.md, reduced/GUEST.md e pack3/README.md. G13 dal simulatore 39d42d49 con p1 ffc2a5b8. Console di esclusione 6e5fac31.",
+  "sources": [
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/pack3/README.md",
+      "sha256": "6fcb914bc555d80125d0ee093b8d17ef6037b8f71d81fef60c5ae87aa50da4ad"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/pack3/check.py",
+      "sha256": "abc00acded07c582f7abeb06471b7aded866422fb9af09dbe1ed4ada81fe6ddd"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/pack3/package.py",
+      "sha256": "8269bdebb8b08fd8c5e05de2ac68c4d399c4ef3628dbfe691c903a7e1abaa7ba"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/pack3/volume.py",
+      "sha256": "db40775123a32d4445d6f7d841838e26926cd0b6155e0cd7afbb19e9891783d1"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/reduced/GUEST.md",
+      "sha256": "5343b68804cb125af7c3178d4249a67f134136bb4bb7f9870a0c4dab39b47ff6"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/reduced/apply.py",
+      "sha256": "a56f1bcf4a1ebedac1a500d563ab874c5464598652eb4d17fe7f8c19a7415c23"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/reduced/build.sh",
+      "sha256": "3e0b301e267c30d158c9dc2932af3ff628b33e9072e78021ea04bee2788c9a75"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/reduced/control.c",
+      "sha256": "38bd4b5aabd9eb05a0974d90493562615dea8f0033a1e7a29bf104625317a1b7"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/reduced/dma_replay.py",
+      "sha256": "0229270ad4bee9336a1aeaf698b231550fbaa77cbc587f4a8f846fe86bdd942b"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/reduced/gate.inc",
+      "sha256": "89cdf472b1a69a9f569fdbdfce8398116f77c1b9877ec7689fc77e0a2eabc38e"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/reduced/guest.sh",
+      "sha256": "5e6aab8623520014bc312f6df8e9b26a5b9b4e7c3052a0d341380ab00bcca09e"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/reduced/replay.py",
+      "sha256": "dec20fdff174824293b1f605450817ff5934b40d8aa872f2c85f0863f2782285"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/reduced/stage.sh",
+      "sha256": "602208493f1a127bce1976d20c7e32929c705ac1e0a26f0a21aaec03d6a964c5"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/README.md",
+      "sha256": "e9c54e747f7d8777e4134997a882f69e230bc2ef5971b4261079bc682563af1b"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/apply.py",
+      "sha256": "4448f3bb2b9c241dd0fe639acf1492fe77ac94fe73b15d3eb7cd4bfb632b9889"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/check.c",
+      "sha256": "38335a26c9495e9d886643ea61da3b0f656f3e76e400045d68bbf145805e7707"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/grow.inc",
+      "sha256": "415b4d4b88eb70926f7efedbaa60d80d8c142c5cdc0a40937022c0a1da3a43f6"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/guest.sh",
+      "sha256": "6eba195662819d24e025a220384e04ea7fee39b4c52e00baa9aa65213568eba3"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/long.py",
+      "sha256": "7142eb94b4fe987cd61b13271e9681de55189b98e291a17fda1ad31185a92bad"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/marker_test.py",
+      "sha256": "693110f1bba4be2ed1a43dfeb5d2c786b71edbf8a4560c73e02f37917c6d917d"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/observe.py",
+      "sha256": "18361b3cd3ad371d53c9d8542c0109aa2a9cea96bfab6406fb5e3f0a5a379b71"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/observe.sh",
+      "sha256": "a4887c87cb99998cfb6068fba93c8778a4a587d72690ec9627941a7b1dac8633"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/prepare.py",
+      "sha256": "89f2db726fc7aedc0502c3a681131aa5d6ac3077151bc0e1e24ae653eff77d8d"
+    },
+    {
+      "commit": "4aca7fb1548f019a783bf138128936eb5928cdda",
+      "path": "tools/diag-v3-rx/unified/timeline.py",
+      "sha256": "fa28c154d4af85ceadaf9cd04e631b0cf511c16ad2318c0421cff5090bcce8c9"
+    }
+  ],
+  "topic": "diag-v3-rx",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "final-v1"
+}

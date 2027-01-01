@@ -1,0 +1,63 @@
+PASS-UNIFIED
+PASS-RA-UNIFIED
+UNIFIED owner=RA duplicate=ok close=ok
+UNIFIED owner=RA SIGKILL=ok opposite=ok reopen=ok
+UNIFIED owner=RX duplicate=ok close=ok
+UNIFIED owner=RX SIGKILL=ok opposite=ok reopen=ok
+RA mode=0 hits=0 grant=0 first=0 breaks=0 conflicts=0 other=0
+RA mode=0 hits=0 grant=0 first=0 breaks=0 conflicts=0 other=0
+RA mode=0 hits=0 grant=0 first=0 breaks=0 conflicts=0 other=0
+RA mode=3 hits=129 grant=0 first=0 breaks=2 conflicts=0 other=0
+RA mode=0 hits=129 grant=0 first=0 breaks=2 conflicts=0 other=0
+OK stop16
+RA mode=0 hits=129 grant=0 first=0 breaks=2 conflicts=0 other=0
+RA mode=3 hits=129 grant=0 first=0 breaks=2 conflicts=0 other=0
+RA mode=3 hits=131 grant=1 first=4128 breaks=2 conflicts=0 other=0
+RA mode=0 hits=131 grant=1 first=4128 breaks=2 conflicts=0 other=0
+OK plus
+RA mode=0 hits=131 grant=1 first=4128 breaks=2 conflicts=0 other=0
+RA mode=3 hits=195 grant=0 first=0 breaks=5 conflicts=0 other=32
+RA mode=0 hits=195 grant=0 first=0 breaks=5 conflicts=0 other=32
+OK jump
+RA mode=0 hits=195 grant=0 first=0 breaks=5 conflicts=0 other=32
+RA mode=3 hits=129 grant=0 first=0 breaks=2 conflicts=0 other=0
+RA mode=3 hits=170 grant=40 first=4128 breaks=2 conflicts=0 other=0
+RA mode=0 hits=170 grant=40 first=4128 breaks=2 conflicts=0 other=0
+RA mode=0 hits=170 grant=40 first=4128 breaks=2 conflicts=0 other=0
+RA mode=0 hits=170 grant=40 first=4128 breaks=2 conflicts=0 other=0
+RA mode=0 hits=170 grant=40 first=4128 breaks=2 conflicts=0 other=0
+RA mode=3 hits=0 grant=0 first=0 breaks=0 conflicts=0 other=0
+RA mode=0 hits=0 grant=0 first=0 breaks=0 conflicts=0 other=0
+OK return
+RA mode=0 hits=0 grant=0 first=0 breaks=0 conflicts=0 other=0
+RA mode=3 hits=129 grant=0 first=0 breaks=2 conflicts=0 other=0
+RA mode=3 hits=180 grant=47 first=4128 breaks=2 conflicts=0 other=0
+RA mode=0 hits=180 grant=47 first=4128 breaks=2 conflicts=0 other=0
+OK eof
+RA mode=0 hits=180 grant=47 first=4128 breaks=2 conflicts=0 other=0
+RA mode=3 hits=131 grant=0 first=0 breaks=5 conflicts=0 other=0
+RA mode=3 hits=173 grant=40 first=4192 breaks=5 conflicts=0 other=0
+RA mode=0 hits=173 grant=40 first=4192 breaks=5 conflicts=0 other=0
+RA mode=0 hits=173 grant=40 first=4192 breaks=5 conflicts=0 other=0
+RA mode=0 hits=173 grant=40 first=4192 breaks=5 conflicts=0 other=0
+RA mode=0 hits=173 grant=40 first=4192 breaks=5 conflicts=0 other=0
+RA mode=3 hits=0 grant=0 first=0 breaks=0 conflicts=0 other=0
+RA mode=0 hits=0 grant=0 first=0 breaks=0 conflicts=0 other=0
+OK nfs
+RA mode=0 hits=0 grant=0 first=0 breaks=0 conflicts=0 other=0
+RA mode=3 hits=176 grant=46 first=4128 breaks=2 conflicts=0 other=0
+RA mode=3 hits=177 grant=47 first=4128 breaks=2 conflicts=0 other=0
+RA mode=3 hits=178 grant=47 first=4128 breaks=2 conflicts=0 other=0
+BOUNDARY marker=10016 remaining=160 grants=47
+RA mode=0 hits=178 grant=47 first=4128 breaks=2 conflicts=0 other=0
+OK equal
+RA mode=0 hits=178 grant=47 first=4128 breaks=2 conflicts=0 other=0
+RA mode=3 hits=176 grant=46 first=4128 breaks=2 conflicts=0 other=0
+RA mode=3 hits=177 grant=46 first=4128 breaks=2 conflicts=0 other=0
+RA mode=3 hits=180 grant=46 first=4128 breaks=2 conflicts=0 other=0
+BOUNDARY marker=10016 remaining=159 grants=46
+RA mode=0 hits=180 grant=46 first=4128 breaks=2 conflicts=0 other=0
+OK short
+RA-RESTORED 128
+VERIFIED LDMIA-U services raid1 2 1.0
+FINISH rc=0
