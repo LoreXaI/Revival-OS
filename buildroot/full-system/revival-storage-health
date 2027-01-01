@@ -645,6 +645,10 @@ sample_disk() {
         esac
         if [ "$primary_maintenance" = yes ] && [ "$role" -lt 2 ]; then
             long_observation || :
+            # A new hot observation needs the existing full confirmation,
+            # including thresholds, logs and protection, with the same backoff.
+            if [ "$job_at" -gt "$stamp" ] && [ "$job_temp" != - ] &&
+                [ "$((uptime-job_at))" -le 300 ] && [ "$job_temp" -ge 35 ]; then hot=yes; fi
         fi
         # Cooling may be requested ten degrees below an administrator's
         # critical threshold, whose lowest supported value is 45 °C.
@@ -682,6 +686,15 @@ sample_disk() {
             # A confirmed wake warrants a new temperature even when the I/O
             # counters did not move in this sampling cycle.
             fresh=yes
+        elif [ -n "$job_key" ] && [ "$action:$thermal_io" = thermal:no ] &&
+            [ "$retry_age" -ge 210 ] && { [ "$sample_json" = null ] || [ "$elapsed" -ge 210 ]; } &&
+            { [ "$job_temp" = - ] || [ "$((uptime-job_at))" -ge 210 ] ||
+              [ "$sample_json" = null ] || [ "$temperature" = null ] ||
+              [ "$last" = failed ] || [ "$smart_failure" = yes ] ||
+              [ "$(read_attribute "$runtime/notice-probe-$role")" = "$name unavailable" ]; }; then
+            # A five-minute poll cannot guarantee delivery inside five minutes.
+            # Use only the already probed spinning member. Do not infer host IO.
+            fresh=yes
         elif [ "$maintenance" = yes ] && { [ "$action" != thermal ] ||
             { [ "$role" -lt 2 ] && [ "$thermal_io" = no ]; }; }; then
             # Preserve the primary quiet window. Additional disks have no
@@ -714,6 +727,7 @@ sample_disk() {
             if [ "$cpu_started" = yes ] && storage_cpu_ticks; then phase_cpu=$cpu_ticks; fi
             status=0
             if [ -n "$job_key" ]; then
+                [ "$(read_attribute "$disk/device/power/runtime_status")" = active ] || return 0
                 output=$(storage_smart -H -A -c -l error -l selftest "$dev/$name" 2>&1) || status=$?
             else
                 output=$(storage_smart -H -A -l error -l selftest "$dev/$name" 2>&1) || status=$?

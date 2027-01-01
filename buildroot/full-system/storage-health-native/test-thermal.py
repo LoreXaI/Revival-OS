@@ -65,6 +65,8 @@ def mixed(work, busybox, marker, members, write, sample, command_log):
     """No disk activity from the host, internal test on a single member."""
     role = int(work.name[-1])
     peer = 1 - role
+    write(work / "state/storage-standby", "60\n")
+    assert all(d["timer_state"] == "applied" for d in sample(6021)["disks"])
     write(marker, "smart-long\n")
     write(work / (members[peer].name + "-mode"), "standby\n")
     baseline = command_log()
@@ -98,6 +100,7 @@ def mixed(work, busybox, marker, members, write, sample, command_log):
             assert target(6321) == "full"
     assert stats == [(m / "stat").read_bytes() for m in members]
     marker.unlink()
+    (work / "state/storage-standby").unlink()
     d = sample(6380, "thermal")["disks"]
     assert d[role]["sampled_uptime_seconds"] == 6380
     assert d[peer]["power_state"] == "standby" and d[peer]["sampled_uptime_seconds"] == 6020
@@ -117,6 +120,8 @@ def sharing(work, busybox, marker, members, write, sample, command_log):
     job = marker.parent
     root = work / "run/revival-storage-health"
     key = f"{boot} smart-long 2027-01 20 10 11 {role} 1700000000 6021"
+    write(work / "state/storage-standby", "60\n")
+    assert all(d["timer_state"] == "applied" for d in sample(6021)["disks"])
     write(marker, "smart-long\n")
     write(work / (members[peer].name + "-mode"), "standby\n")
     write(work / "proc/sys/kernel/random/boot_id", boot + "\n")
@@ -201,6 +206,47 @@ if [ "$#" = 1 ]; then'''))
     poll(6293, status=2)
     assert not hint.exists()
     assert len(command_log()) == initial + 6
+    # Confirmed start with no fresh shared temperature. Then 300 s polls
+    # cover a 30 s consumer at a 15 s phase offset, in both role orders.
+    poll(6300, None)
+    first = len(command_log())
+    observed = []
+    for at in range(6320, 6950, 30):
+        if at in (6410, 6710):
+            poll(at-15)
+        d = tick(at)
+        assert d["energy"]["mode"] == "ata-native", d
+        if d["energy"]["smart_refresh"] == "acquired":
+            observed.append(at)
+        degrees, stamp = thermal()
+        assert 0 <= at-int(stamp) <= 210 and int(degrees) in (31, 33), (at, thermal(), d)
+    assert observed == [6320, 6620, 6920], observed
+    traffic = command_log()[first:]
+    assert len(traffic) == 5 and all(c.endswith("/" + disk.name) for c in traffic), traffic
+    assert (root / "smart-progress").read_text().endswith(" 6920 248\n")
+    # Require the production consumer to reject a stalled publisher and
+    # a missing producer. No additional intervention after proof expires.
+    fan = HERE.parents[1] / "thermal-autonomy/stable"
+    def accepted(now):
+        script = """
+        set -eu
+        . "$1/fan-sensors.sh"
+        production=0 run=$2/run sys=$2/sys md=$2/sys/class/block/md7/md
+        fan_cached_pair "$3"
+        """
+        return subprocess.run([busybox, "sh", "-c", script, "fan", fan, work, str(now)]).returncode == 0
+    assert accepted(6995) and not accepted(6996)
+    hint.unlink()
+    import os
+    os.mkfifo(hint)
+    assert tick(7220)["energy"]["smart_refresh"] == "maintenance"
+    assert accepted(7220) and not accepted(7221)
+    hint.unlink()
+    assert len(command_log()) == first+5
+    poll(7230, temp.replace("33 ", "48 "))
+    assert tick(7250)["energy"]["smart_refresh"] == "acquired"
+    assert thermal() == ["31", "7250"]
+    print(f"PASS role {role}, age bound, 3 guarded Health renewals + 2 polls, FIFO, hot, stale")
     print(f"PASS role {role}, acknowledged, progress, temperature, cron, rejects, exit, standby peer")
 
 
