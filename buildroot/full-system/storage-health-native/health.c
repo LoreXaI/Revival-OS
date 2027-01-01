@@ -406,11 +406,18 @@ static void raid_activity(void)
     }
     record(RUN "/raid-io","%s %s %s %s %s\n",array,mdseq,v[0],v[4],raid_at);
 }
+#ifdef HEALTH_PASSIVE
+#include "passive.h"
+#endif
 static char *probe(struct disk *d)
 {
-    char out[8192],*save=NULL;
     REQ(unchanged(d));
     number t=ticks();
+#ifdef HEALTH_PASSIVE
+    char *result=health_passive(d);
+    REQ(!stopped);
+#else
+    char out[8192],*save=NULL;
     int rc=run(LIST("timeout","-k","1","4","smartctl","-d","sat,16","-n","standby,90,91",d->dev),
                out,sizeof(out),true);
     char *result="unknown";
@@ -421,6 +428,7 @@ static char *probe(struct disk *d)
              SAME(p,"Device is in IDLE mode") || SAME(p,"Device is in IDLE_A mode") ||
              SAME(p,"Device is in IDLE_B mode") || SAME(p,"Device is in IDLE_C mode"))) result="spinning";
     }
+#endif
     number end=ticks();
     if (t>=0 && end>=t) power_ticks+=end-t;
     REQ(unchanged(d));

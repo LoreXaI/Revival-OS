@@ -1,0 +1,345 @@
+{
+  "emu": "fb33bdb2d95dcbe87c958c98edba56ff3370fac56b9d9555d1c7c09ca60e130c",
+  "medians": {
+    "builtin": {
+      "database_us": 0.0,
+      "to_target_us": 31194.0
+    },
+    "default": {
+      "database_us": 6444.0,
+      "to_target_us": 35671.5
+    },
+    "empty": {
+      "database_us": 924.5,
+      "to_target_us": 33324.5
+    },
+    "original": {
+      "database_us": 115806.0,
+      "to_target_us": 147340.0
+    },
+    "plus": {
+      "database_us": 116517.5,
+      "to_target_us": 147240.5
+    }
+  },
+  "observed": {
+    "builtin": {
+      "database_bytes": {},
+      "exit_status": 90,
+      "sg_io_enotty": 3
+    },
+    "default": {
+      "database_bytes": {
+        "/etc/default.h": 2970
+      },
+      "exit_status": 90,
+      "sg_io_enotty": 3
+    },
+    "empty": {
+      "database_bytes": {
+        "/etc/empty": 0
+      },
+      "exit_status": 90,
+      "sg_io_enotty": 3
+    },
+    "original": {
+      "database_bytes": {
+        "/usr/share/smartmontools/drivedb.h": 242321
+      },
+      "exit_status": 90,
+      "sg_io_enotty": 3
+    },
+    "plus": {
+      "database_bytes": {
+        "/etc/empty": 0,
+        "/usr/share/smartmontools/drivedb.h": 242321
+      },
+      "exit_status": 90,
+      "sg_io_enotty": 3
+    },
+    "version": {
+      "database_bytes": {},
+      "exit_status": 0,
+      "sg_io_enotty": 0
+    }
+  },
+  "p1": "bfbc1f3f0bfc10fc9ff207bb485934a61af4394a116b252335ed2ffcb13caebe",
+  "rounds": [
+    {
+      "database_open_to_close_us": {
+        "/usr/share/smartmontools/drivedb.h": 116805
+      },
+      "elapsed_us": 165965,
+      "profile": "original",
+      "round": 0,
+      "to_target_us": 147913
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 928,
+        "/usr/share/smartmontools/drivedb.h": 114475
+      },
+      "elapsed_us": 164026,
+      "profile": "plus",
+      "round": 0,
+      "to_target_us": 146702
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 954
+      },
+      "elapsed_us": 50314,
+      "profile": "empty",
+      "round": 0,
+      "to_target_us": 32113
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/default.h": 6381
+      },
+      "elapsed_us": 51914,
+      "profile": "default",
+      "round": 0,
+      "to_target_us": 35581
+    },
+    {
+      "database_open_to_close_us": {},
+      "elapsed_us": 47654,
+      "profile": "builtin",
+      "round": 0,
+      "to_target_us": 31001
+    },
+    {
+      "database_open_to_close_us": {},
+      "elapsed_us": 47206,
+      "profile": "builtin",
+      "round": 1,
+      "to_target_us": 30928
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/default.h": 6458
+      },
+      "elapsed_us": 51002,
+      "profile": "default",
+      "round": 1,
+      "to_target_us": 35733
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 903
+      },
+      "elapsed_us": 47764,
+      "profile": "empty",
+      "round": 1,
+      "to_target_us": 31607
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 896,
+        "/usr/share/smartmontools/drivedb.h": 114950
+      },
+      "elapsed_us": 163402,
+      "profile": "plus",
+      "round": 1,
+      "to_target_us": 146544
+    },
+    {
+      "database_open_to_close_us": {
+        "/usr/share/smartmontools/drivedb.h": 114789
+      },
+      "elapsed_us": 162710,
+      "profile": "original",
+      "round": 1,
+      "to_target_us": 145602
+    },
+    {
+      "database_open_to_close_us": {
+        "/usr/share/smartmontools/drivedb.h": 114379
+      },
+      "elapsed_us": 161718,
+      "profile": "original",
+      "round": 2,
+      "to_target_us": 145110
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 906,
+        "/usr/share/smartmontools/drivedb.h": 116383
+      },
+      "elapsed_us": 165532,
+      "profile": "plus",
+      "round": 2,
+      "to_target_us": 148691
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 912
+      },
+      "elapsed_us": 49762,
+      "profile": "empty",
+      "round": 2,
+      "to_target_us": 33670
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/default.h": 6430
+      },
+      "elapsed_us": 53756,
+      "profile": "default",
+      "round": 2,
+      "to_target_us": 37432
+    },
+    {
+      "database_open_to_close_us": {},
+      "elapsed_us": 48891,
+      "profile": "builtin",
+      "round": 2,
+      "to_target_us": 31596
+    },
+    {
+      "database_open_to_close_us": {},
+      "elapsed_us": 48001,
+      "profile": "builtin",
+      "round": 3,
+      "to_target_us": 31262
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/default.h": 6627
+      },
+      "elapsed_us": 51805,
+      "profile": "default",
+      "round": 3,
+      "to_target_us": 35610
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 937
+      },
+      "elapsed_us": 49158,
+      "profile": "empty",
+      "round": 3,
+      "to_target_us": 33245
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 895,
+        "/usr/share/smartmontools/drivedb.h": 116294
+      },
+      "elapsed_us": 164771,
+      "profile": "plus",
+      "round": 3,
+      "to_target_us": 147779
+    },
+    {
+      "database_open_to_close_us": {
+        "/usr/share/smartmontools/drivedb.h": 119894
+      },
+      "elapsed_us": 167970,
+      "profile": "original",
+      "round": 3,
+      "to_target_us": 150434
+    },
+    {
+      "database_open_to_close_us": {
+        "/usr/share/smartmontools/drivedb.h": 114807
+      },
+      "elapsed_us": 163874,
+      "profile": "original",
+      "round": 4,
+      "to_target_us": 146767
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 912,
+        "/usr/share/smartmontools/drivedb.h": 113934
+      },
+      "elapsed_us": 162763,
+      "profile": "plus",
+      "round": 4,
+      "to_target_us": 145140
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 908
+      },
+      "elapsed_us": 49553,
+      "profile": "empty",
+      "round": 4,
+      "to_target_us": 33404
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/default.h": 7138
+      },
+      "elapsed_us": 58586,
+      "profile": "default",
+      "round": 4,
+      "to_target_us": 41032
+    },
+    {
+      "database_open_to_close_us": {},
+      "elapsed_us": 49288,
+      "profile": "builtin",
+      "round": 4,
+      "to_target_us": 32565
+    },
+    {
+      "database_open_to_close_us": {},
+      "elapsed_us": 48135,
+      "profile": "builtin",
+      "round": 5,
+      "to_target_us": 31126
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/default.h": 6414
+      },
+      "elapsed_us": 51851,
+      "profile": "default",
+      "round": 5,
+      "to_target_us": 35528
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 1014
+      },
+      "elapsed_us": 51730,
+      "profile": "empty",
+      "round": 5,
+      "to_target_us": 35310
+    },
+    {
+      "database_open_to_close_us": {
+        "/etc/empty": 908,
+        "/usr/share/smartmontools/drivedb.h": 118008
+      },
+      "elapsed_us": 167130,
+      "profile": "plus",
+      "round": 5,
+      "to_target_us": 149575
+    },
+    {
+      "database_open_to_close_us": {
+        "/usr/share/smartmontools/drivedb.h": 118596
+      },
+      "elapsed_us": 166248,
+      "profile": "original",
+      "round": 5,
+      "to_target_us": 149345
+    }
+  ],
+  "schema": "opt04-startup-1",
+  "sha256": {
+    "/disk": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+    "/etc/default.h": "480b7f4a97911156bd67ae09726c41557f0d779265ee0fd4e2e15c97deb21a6f",
+    "/lib/ld-linux.so.3": "daaa066fce352eaee6434b2407a34c09c9dca7f5568fa939f8714a8803c23950",
+    "/lib/libc.so.6": "e30f3a0e7476f722a283f638ecdbf8d40d1e822db6651d0bc8e1e10f30522a25",
+    "/lib/libgcc_s.so.1": "83cd324f0eeedddadfd4e1fbab4f592cc4caca266e67e4796d50d55c5b582ef4",
+    "/lib/libm.so.6": "41968d94b99473f9f039be764040ba1ac313bb80001595c86f8de3e6c4854237",
+    "/usr/lib/libstdc++.so.6.0.32": "4b65b6840c38fd0215bf82217af8649fcfa25e5c014a6e4141afa2942c5a4753",
+    "/usr/sbin/smartctl": "891514aea4bbe8fc1a9dfdd3db46a4860349e6163c0e491c86d6d8c4c1bd2de6",
+    "/usr/share/smartmontools/drivedb.h": "c0afeb70783dec94d7c0bb130fe79bdca1316cf871366d7a2463a65bfdc758a8"
+  }
+}
