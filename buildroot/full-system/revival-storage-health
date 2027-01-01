@@ -425,6 +425,15 @@ job_record() {
     } <"$1"
 }
 
+# An offer may postpone a refresh only if the downstream consumer can
+# actually accept it. Read the bounded header only on the maintenance path.
+thermal_baseline() {
+    local seq fw state at complete extra
+    [ -f "$runtime/diagnostic-$role" ] && [ ! -L "$runtime/diagnostic-$role" ] &&
+        read -r seq fw state at complete extra <"$runtime/diagnostic-$role" &&
+        [ "$seq:$at:$complete:$extra" = "$sequence:$stamp:yes:" ]
+}
+
 # Optional job observation, written under the RAID lock after acknowledgement.
 # 375 bounds job liveness only. Temperature freshness always uses the disk stamp.
 long_observation() {
@@ -645,6 +654,7 @@ sample_disk() {
         esac
         if [ "$primary_maintenance" = yes ] && [ "$role" -lt 2 ]; then
             long_observation || :
+            if [ "$job_temp" != - ] && ! thermal_baseline; then job_temp=-; fi
             # A new hot observation needs the existing full confirmation,
             # including thresholds, logs and protection, with the same backoff.
             if [ "$job_at" -gt "$stamp" ] && [ "$job_temp" != - ] &&
@@ -721,7 +731,7 @@ sample_disk() {
         fi
         # A concurrent PM transition invalidates this cycle. Publish the
         # unavailable member so the thermal pair fails closed immediately.
-        if [ "$fresh" = yes ] && [ -n "$job_key" ] &&
+        if [ -n "$job_key" ] &&
             [ "$(read_attribute "$disk/device/power/runtime_status")" != active ]; then
             fresh=no power=host-suspended refresh=power-unknown
             result=unavailable quiet_until=-

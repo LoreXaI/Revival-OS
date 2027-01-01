@@ -249,7 +249,7 @@ if [ "$#" = 1 ]; then'''))
     poll(7230, temp.replace("33 ", "48 "))
     assert tick(7250)["energy"]["smart_refresh"] == "acquired"
     assert thermal() == ["31", "7250"]
-    poll(7440, None)
+    poll(7440, None if role == 0 else temp)
     veto = work / (disk.name + "-pm-loss")
     write(veto, "")
     calls = command_log()
@@ -265,6 +265,20 @@ if [ "$#" = 1 ]; then'''))
     assert not accepted(7490) and len(command_log()) == len(calls)+1
     assert tick(7520)["energy"]["smart_refresh"] == "maintenance"
     assert not accepted(7520) and len(command_log()) == len(calls)+1
+    # Simulate incomplete diagnostics with a plausible 194. The next valid
+    # maintenance-only sample cannot postpone a complete Health acquisition.
+    (work / (disk.name + "-output")).unlink()
+    (work / (disk.name + "-exit")).unlink()
+    poll(7680, None)
+    assert tick(7700)["energy"]["smart_refresh"] == "acquired"
+    diag = root / f"diagnostic-{role}"
+    head, body = diag.read_text().splitlines()
+    assert head.endswith("7700 yes")
+    write(diag, head[:-3] + "no\n" + body + "\n")
+    poll(7890)
+    assert tick(7910)["energy"]["smart_refresh"] == "acquired"
+    assert accepted(7910) and thermal() == ["31", "7910"]
+    print(f"PASS role {role}, incomplete diagnostic cannot postpone full renewal")
     print(f"PASS role {role}, runtime PM loss, acquisition error, no immediate retry")
     print(f"PASS role {role}, age bound, 3 guarded Health renewals + 2 polls, FIFO, hot, stale")
     print(f"PASS role {role}, acknowledged, progress, temperature, cron, rejects, exit, standby peer")
