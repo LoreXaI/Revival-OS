@@ -1,5 +1,7 @@
 # Revival OS
 
+**[RAID1-READ-03 · Quanto dura la crescita?](testing/raid1-read-03.md)** · GROW512 e ADAPTIVE fra letture lunghe, tagli e servizi.
+
 **[SIM-09 · Quali prove fare su DIAG v3?](testing/sim09.md)** · Fondo H3 e selezione delle prove TX, RA e RX.
 
 **[Kirkwood 1.91 · Tempi H3](testing/h3-timing.md)** · Sonde Ethernet, supervisore C e letture RAID1.

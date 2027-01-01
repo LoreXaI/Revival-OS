@@ -1,0 +1,70 @@
+{
+  "attachments": {
+    "inputs.json": "a9f92c247c024ffc331456850d91f8483617bac259617fd9d746bc1c3737ed07",
+    "matrix.json": "fb17431d2e968b229afc44faa35ef5cc39ba4289a4669600c220555eaa4b94dd",
+    "report.json": "f8e807b682a811837451f4faa4d8a4277bc5a2329d7ac5972b8eae1786e72da3"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "Sensibilità a finestre piene senza contesa salvo eventi imposti, nessuna misura 464d73db. Originali privati elencati con SHA in inputs.json, verificabili con --lab.",
+  "reproduce": "cd tools/kirkwood-sim && python3 -B -m raid1read03 && python3 -B -m unittest raid1read03.test_read03",
+  "sources": [
+    {
+      "commit": "4acb27f9389edd4f12b175f3a5e0ca88bc3c6d87",
+      "path": "tools/kirkwood-sim/raid1read03/__init__.py",
+      "sha256": "f91417dd68991e61668fcc17e90a86fa6edcc06d3325fbcf5c1b7233869d9210"
+    },
+    {
+      "commit": "4acb27f9389edd4f12b175f3a5e0ca88bc3c6d87",
+      "path": "tools/kirkwood-sim/raid1read03/__main__.py",
+      "sha256": "4dfc2f9bb780f2d3c9c7f4950b886b4f6c355eed9c0230c2ed2fd6b27612de37"
+    },
+    {
+      "commit": "4acb27f9389edd4f12b175f3a5e0ca88bc3c6d87",
+      "path": "tools/kirkwood-sim/raid1read03/policy.py",
+      "sha256": "6c09196d0fd5ef9682fa53f5f3eb2955cb6cbc8d6ff85f3b176666b307b3551f"
+    },
+    {
+      "commit": "4acb27f9389edd4f12b175f3a5e0ca88bc3c6d87",
+      "path": "tools/kirkwood-sim/raid1read03/test_read03.py",
+      "sha256": "767d796655df3c0ba73dc2c89db2fff1bb9200d7d18a576b5b283aef9c9e29c9"
+    },
+    {
+      "commit": "5e69304c6b7815e435ad6936ad1b9271afe6c089",
+      "path": "tools/kirkwood-sim/sim09/readahead.py",
+      "sha256": "a1ea153692df47a130801c6bb41b1236e618aba403b618ea4e392e258a875d26"
+    },
+    {
+      "commit": "0f941429c4636fd0c11ec1c071917b06cac20f10",
+      "path": "tools/kirkwood-sim/raid1read02/layout/layout.py",
+      "sha256": "d433794e29002fd3dd797f90e52b7f9f3b5eb990c4980e54c9ff33249c658b24"
+    },
+    {
+      "commit": "afdaf7cff7b06621ed8e48c1a7aab17e12e5df7d",
+      "path": "wiki/docs/testing/evidence/h3-timing/v1/storage.json",
+      "sha256": "2b63a1d184cda963d0b2d6ffc8b1169880eb3cdd4f2cd1744917f21bb11b2503"
+    },
+    {
+      "commit": "d79626c971ed77d9fec7925e97132ac8173b7560",
+      "path": "wiki/docs/testing/evidence/sim09/v1/idle.json",
+      "sha256": "7b42e173a563c6d71fb110890bb6db7ba7c34831eecd4853912eaebe7f632305"
+    },
+    {
+      "commit": "3b6de566cf1b388823bac6af80fc7c72c721c359",
+      "path": "wiki/docs/testing/evidence/opt-04/final-v1/replay.json",
+      "sha256": "b764bdc6bc89a2ba4888638c0071101b78ecaa2e4806a2f918c473d00e97c793"
+    },
+    {
+      "commit": "5960c6d3a4bf040732bc73f93204359e8d761b7b",
+      "path": "wiki/docs/testing/evidence/diag-v3/final-v1/duration.json",
+      "sha256": "2893a931316a26f23d80327804488f9811f5162dba919f277cd55eee1e695111"
+    },
+    {
+      "commit": "4acb27f9389edd4f12b175f3a5e0ca88bc3c6d87",
+      "path": "wiki/docs/testing/evidence/raid1-read-03/v1/inputs.json",
+      "sha256": "a9f92c247c024ffc331456850d91f8483617bac259617fd9d746bc1c3737ed07"
+    }
+  ],
+  "topic": "raid1-read-03",
+  "units": "pages 4 KiB, KiB, MiB, MiB/s, ms, ns, tick HZ100, IRQ, settori 512 B, SHA256",
+  "version": "v1"
+}
