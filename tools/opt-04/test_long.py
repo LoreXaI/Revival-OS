@@ -38,3 +38,21 @@ class LongTest(unittest.TestCase):
         self.right[1]['ticks']['power_probe_ticks'] = 1
         with self.assertRaises(ValueError):
             reduce([self.left, self.right])
+
+    def test_published_edges(self):
+        # Reconstruct the intervals from the two clocks, not the workload
+        # percentages. The private disk counters are verified by long_test.py.
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        data = json.loads((root/'wiki/docs/testing/evidence/opt-04/v1/long.json').read_bytes())
+        replay = reduce(('series', e, [{}, {}]) for e in data['edges'])
+        self.assertGreater(len(data['windows']), 0)
+        for actual, expected in zip(replay['windows'], data['windows'], strict=True):
+            for key, value in actual.items():
+                if key != 'host_io':
+                    self.assertEqual(value, expected[key])
+            for role in expected['host_io']:
+                self.assertEqual(set(role), {'reads','writes','flushes','discards',
+                                             'read_sectors','written_sectors','busy_ms'})
+                self.assertTrue(all(v >= 0 for v in role.values()))
