@@ -4,7 +4,7 @@ from copy import deepcopy
 from dataclasses import replace
 import unittest
 from .lab import Case
-from .__main__ import judge, pair, record, FRAME, T0
+from .overlap import judge, pair, record, FRAME, T0
 
 
 class Admission(unittest.TestCase):

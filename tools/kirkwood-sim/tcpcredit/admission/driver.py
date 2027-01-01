@@ -193,7 +193,7 @@ def run(case, policy, cost, recovery, wire):
     duplicates = sum(f.cnt['duplicates'] for f in flows)
     check(counts['fixed']+counts['retrans']==total_lost+duplicates,'copy accounting')
     check(losses==seen['overflow'] and len(wait)==144,'demand')
-    check(sum(n for _,_,n in bursts)==total_lost and len(wait)==144,'event totals')
+    check(sum(n for _,_,n in bursts)==total_lost,'event totals')
     return dict(per_reader_ns=[[first_copy[i],flows[i].crossings[1],m['completion_ns'],
                                 m['p99_ns'],m['max_ns']] for i,m in enumerate(metrics)],
                 query_end_ns=query_end,pause_polls=pause_polls,pause_drained=pause_drained,
