@@ -6,6 +6,17 @@ storage_smart() {
 # Parse only the result of a command with the standby guard above.
 storage_smart_power() {
     local status=$1 output=$2
+    # Recognize the canonical final line. Keep the original parser for
+    # additional diagnostics, alternate formatting and all uncertain states.
+    local lf='
+'
+    case "$status:${output##*"$lf"}" in
+        '0:Device is in ACTIVE or IDLE mode'|'0:Device is in ACTIVE_NV_UP mode'|\
+        '0:Device is in IDLE mode'|'0:Device is in IDLE_'[ABC]' mode')
+            printf spinning; return 0 ;;
+        '90:Device is in STANDBY mode, exit(90)'|'90:Device is in STANDBY_Y mode, exit(90)')
+            printf standby; return 0 ;;
+    esac
     case "$status" in
         0)
             if printf '%s\n' "$output" | grep -Eq '^Device is in (ACTIVE or IDLE|ACTIVE_NV_UP|IDLE(_[ABC])?) mode$'; then

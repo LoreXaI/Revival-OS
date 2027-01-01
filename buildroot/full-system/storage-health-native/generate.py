@@ -15,7 +15,7 @@ def verify(data, expected, name):
 
 def generate(destination):
     code = (SOURCE / "revival-storage-health").read_text()
-    verify(code.encode(), "6c8394f99a32db1fc73de22b12eb38855e2fa1e0829f46251481903d8750b36b",
+    verify(code.encode(), "213a3f28d402ab5e4dd46263d6bc9ed8028f78e5acc44072a7fb74b4eed30e7e",
            "revival-storage-health")
     verify((SOURCE / "storage-policy/defaults.tsv").read_bytes(),
            "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4", "defaults.tsv")
@@ -92,7 +92,7 @@ printf '\n%s\n' "$smart_cpu"
 '''
     for name, body, digest in (
         ("health-policy.sh", policy, "78b5040a3b10ca9ae5bc125bedbfac4151693a5b0a807d11db35e36edf1860b3"),
-        ("health-compat.sh", compat, "527a7a1e4a0784b1f8fe6a16951cf8ce12d19e176a45c0430f3dbd8fd9367630"),
+        ("health-compat.sh", compat, "c88549dd93e2978d4da1df9f1fe2f785a0f0adfd7c10c74bae1c5f52d03e5c8f"),
     ):
         verify(body.encode(), digest, name)
         (destination / name).write_text(body)

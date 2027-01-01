@@ -614,9 +614,17 @@ sample_disk() {
                 power=$previous_power
             else
                 if [ "$cpu_started" = yes ] && storage_cpu_ticks; then phase_cpu=$cpu_ticks; fi
-                output=$(storage_smart "$dev/$name" 2>&1) || status=$?
+                passive=no
+                if [ -x /usr/libexec/revival/storage-power ]; then passive=yes; fi
+                case "$passive:$role:$raid_state:$pm" in
+                    yes:[01]:healthy:active)
+                        /usr/libexec/revival/storage-power "$role" "$name" "$sequence" || status=$?
+                        case "$status" in 0) power=spinning ;; 90) power=standby ;; *) power=unknown ;; esac ;;
+                    *)
+                        output=$(storage_smart "$dev/$name" 2>&1) || status=$?
+                        power=$(storage_smart_power "$status" "$output") || power=unknown ;;
+                esac
                 power_probes=$((power_probes + 1))
-                power=$(storage_smart_power "$status" "$output") || power=unknown
                 if [ "$cpu_started" = yes ] && storage_cpu_ticks; then
                     power_cpu=$((power_cpu + cpu_ticks - phase_cpu))
                 fi

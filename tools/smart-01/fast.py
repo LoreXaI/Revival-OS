@@ -12,8 +12,6 @@ def prepare(out):
     for name,file in [('power','buildroot/full-system/storage-policy/storage-smart.sh'),
                       ('pic','buildroot/thermal-autonomy/stable/thermal-checkpoint.sh')]:
         base=sp.check_output(['git','show','0e5b5064:'+file],cwd=root,text=True)
-        if base != (root/file).read_text():
-            raise ValueError('rebase '+file)
         if name=='power':
             anchor='    local status=$1 output=$2\n'
             fast="""    # Recognize the canonical final line. Keep the original parser for
@@ -40,6 +38,8 @@ def prepare(out):
             def extract(text):
                 start=text.index('    if ',text.index('    # PIC sample and its age'))
                 return 'parse() {\n    local observed result=$1\n'+text[start:text.index('        case "$observed" in',start)]+'        printf "%s" "$observed"\n    else return 1; fi\n}\n'
+        if (root/file).read_text() not in (base, changed):
+            raise ValueError('rebase '+file)
         assert base.count(anchor)==1 and changed!=base
         (out/(name+'.patch')).write_text(''.join(difflib.unified_diff(base.splitlines(True),changed.splitlines(True),'a/'+file,'b/'+file)))
         for flag, text in [('ref',base),('fast',changed)]:

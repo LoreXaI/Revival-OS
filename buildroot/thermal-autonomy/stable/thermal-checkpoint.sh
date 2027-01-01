@@ -229,7 +229,9 @@ sample_chassis() {
 
     # A successful serial write is only transport evidence. Report the
     # PIC sample and its age separately from the storage readiness contract.
-    if observed=$(printf '%s\n' "$result" | awk '
+    if { [ "$result" = 'REVIVAL_PIC_EVENT read=sampled indicator=unchanged fan=normal power=0' ] ||
+         [ "$result" = 'REVIVAL_PIC_EVENT read=sampled indicator=unchanged fan=unknown power=0' ]; } &&
+        observed=$result || observed=$(printf '%s\n' "$result" | awk '
         NR==1 && NF==5 && $1=="REVIVAL_PIC_EVENT" &&
         $2~/^read=(sampled|failed)$/ && $3~/^indicator=(unchanged|submitted|failed)$/ &&
         $4~/^fan=(unknown|normal|fault)$/ && $5~/^power=[0-9]+$/ {print; valid=1}
