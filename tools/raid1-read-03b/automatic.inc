@@ -23,9 +23,16 @@ static void automatic(void)
         for(unsigned i=0;i<2;i++) chunk(f[i],BEGIN+pos,sizeof(buf));
     for(unsigned i=0;i<2;i++){
         unsigned end=BEGIN+24*M+2*sizeof(buf);
-        unsigned n=beyond(f[i],end);
-        printf("AUTOMATIC %u %u\n",i,n);
-        OK(n>64 && !close(f[i]));
+        unsigned maximum=0;
+        for(unsigned j=0;j<4;j++) {
+            unsigned n=beyond(f[i],end);
+            printf("TAIL %u %u %u\n",i,j,n);
+            if(n>maximum) maximum=n;
+            chunk(f[i],end,sizeof(buf));
+            end+=sizeof(buf);
+        }
+        printf("AUTOMATIC %u %u\n",i,maximum);
+        OK(maximum==128 && !close(f[i]));
         int other=open(names[i],O_RDONLY);
         OK(other>=0);
         chunk(other,BEGIN+32*M,sizeof(buf));

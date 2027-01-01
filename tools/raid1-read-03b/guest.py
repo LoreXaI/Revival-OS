@@ -26,7 +26,9 @@ def run(kernel, dest, case):
         return [f'{m} {ra} {k} {bs}' for m,ra in items]
     if case=='qualify':
         local=doses([(0,128),(0,512),(3,128),(8,128),(0,128)])
+        probe=probe.replace('264*M','544*M').replace('266*M','546*M')
         local+=doses([(8,128)],16384,64)
+        local+=doses([(0,128),(8,128),(3,128),(0,512),(0,128)],544*1024)
         nfs=doses([(0,128),(3,128),(8,128),(0,128),(8,128),(3,128),(0,128)])
     elif case in ('mini','flip'):
         pairs=[(0,128),(3,128),(8,128),(0,128)]

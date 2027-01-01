@@ -4,6 +4,14 @@ static void edges(void)
     span(0,22);
     unsigned g=status[3];
     OK(g);
+    OK(!posix_fadvise(fd,0,0,POSIX_FADV_RANDOM));
+    span(22,25);
+    OK(!posix_fadvise(fd,0,0,POSIX_FADV_NORMAL));
+    span(25,34);
+    OK(g==status[3]);
+    span(34,48);
+    OK(status[3]>g);
+    g=status[3];
     /* Independent jump and a stream of holes. No speculative enlargement. */
     for(unsigned i=60*M;i<104*M;i+=2*sizeof(buf))
         chunk(fd,BEGIN+i,sizeof(buf));

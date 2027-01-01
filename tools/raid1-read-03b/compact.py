@@ -10,6 +10,9 @@ def render(text, trial=False):
     if trial:
         text=old['render'](text,True)
         text=sub(text,'a[0] != V3_ADAPTIVE &&','a[0] != 8 && a[0] != V3_ADAPTIVE &&')
+        text=sub(text, 'if (do_forced_ra) {', '''if (do_forced_ra) {
+		if (unlikely(READ_ONCE(v3_mode) == 8))
+			v3_select(ractl, false, false, req_count);''')
         label='static noinline u32 v3_select('
         text=sub(text,label,inc+label)
         # Keep the stock 03 counter ABI. Only step, small and sync are observed.

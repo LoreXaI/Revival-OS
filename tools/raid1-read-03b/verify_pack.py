@@ -52,7 +52,8 @@ def verify(a):
     label = pkg.SMALL_LABEL if a.compact else pkg.LABEL
     if a.compact:
         check(d["profile"] == pkg.SMALL_PROFILE and d["compact_mode"] == 8
-              and d["modes"] == [0,1,3,4,8] and d["artifacts"][pkg.READ] == pkg.SMALL_OBJECT,
+              and d["modes"] == [0,1,3,4,8] and d["artifacts"][pkg.READ] == pkg.SMALL_OBJECT
+              and d["artifacts"]["notes"] == "5a688da9f33e72f2db282f38a2706d0ab676f5f4e0accd421f93f23c0c03e1d4",
               "COMPACT")
     else:
         check(d["profile"] == pkg.PROFILE and d["native512_mode"] == 5 and d["bounded_mode"] == 6
