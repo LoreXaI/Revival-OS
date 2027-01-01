@@ -1,6 +1,6 @@
 # Revival OS
 
-**1.91-rc2 · TS-419P+.** The installed H3 build (USB p1 `464d73db`, labelled RC1) completed the extended SMART test on both disks. RC2 changes only the release label. It includes [SMART-CORE, SMART-ADMIN and OPT-04 thermal policy](wiki/docs/testing/smart-final-01.md), [assisted RAID1 bad-block log setup](wiki/docs/testing/raid1-bbl-02.md), RAID1-BBL-01, LCD alerts and the SATA-01B device tree. Stable firmware remains 1.90. [Build and verification](wiki/docs/testing/h3-191.md) · [Changelog](wiki/docs/changelog.md) · [Physical eSATA checks still needed](wiki/docs/testing/sata-01-r.md#scheda) · [Archived branches](wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv)
+**1.91-rc2 · TS-419P+.** The installed H3 RC2 build (USB p1 `67d1d758`) retained both completed extended SMART test results after reboot. It includes [SMART-CORE, SMART-ADMIN and OPT-04 thermal policy](wiki/docs/testing/smart-final-01.md), [assisted RAID1 bad-block log setup](wiki/docs/testing/raid1-bbl-02.md), RAID1-BBL-01, LCD alerts and the SATA-01B device tree. Stable firmware remains 1.90. [Build and verification](wiki/docs/testing/h3-191.md) · [Changelog](wiki/docs/changelog.md) · [Physical eSATA checks still needed](wiki/docs/testing/sata-01-r.md#scheda) · [Archived branches](wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv)
 
 [Code signing policy](manager/docs/code-signing.md) · [Test results and limits](manager/docs/candidate-0.4.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
 

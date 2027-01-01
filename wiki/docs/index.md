@@ -8,7 +8,7 @@
 
 [Dashboard 1.91 e verifica delle baie](testing/console-191.md) · integrata nei sorgenti dopo la composizione 96
 
-**1.91 sul TS-419P+ · H3 e p1 `464d73db`.** [Registro dei blocchi difettosi](testing/raid1-bbl-02.md) · [Changelog](changelog.md) · [Integrità RAID1 e LCD](testing/raid1-bbl-01.md) · [Porte eSATA da qualificare](testing/sata-01-r.md#scheda) · [Base LDMIA-U](testing/raid1-191.md) · [CTR e MC-14](testing/opt-01.md) · [Storico P4](testing/p4.md)
+**1.91 sul TS-419P+ · H3 e p1 RC2 `67d1d758`.** [Registro dei blocchi difettosi](testing/raid1-bbl-02.md) · [Changelog](changelog.md) · [Integrità RAID1 e LCD](testing/raid1-bbl-01.md) · [Porte eSATA da qualificare](testing/sata-01-r.md#scheda) · [Base LDMIA-U](testing/raid1-191.md) · [CTR e MC-14](testing/opt-01.md) · [Storico P4](testing/p4.md)
 
 **Candidata 1.91 · Download Station.** [Aggiungere un magnet](flows/torrent-update.md) · [Avvio automatico e prove sul NAS](testing/rtorrent.md) · [Dischi e volumi nella dashboard](domains/dashboard.md#dischi-e-volumi)
 

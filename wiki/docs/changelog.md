@@ -4,7 +4,7 @@
 
 - **SMART-CORE** riconosce i dischi con DRIVEDB-ADAPTIVE, condivide i campioni termici e conserva la copertura dei singoli membri al riavvio certificato.
 - **SMART-ADMIN** aggiunge pausa e ripresa controllate, stato in dashboard e rinnovo verificato del certificato su richiesta. Il turno esteso fisico è passato da 1/2 a 2/2.
-- **OPT-04 Policy** riduce il lavoro di Health e dei controlli termici. Resta esclusa la variante energetica SAT16. La RC2 privata `67d1d758` differisce dalla p1 installata `464d73db` soltanto per la versione. G13 superata in ARM926.
+- **OPT-04 Policy** riduce il lavoro di Health e dei controlli termici. Resta esclusa la variante energetica SAT16. La RC2 `67d1d758` installata sul NAS differisce dalla precedente p1 `464d73db` soltanto per la versione. [Stato dopo il riavvio](testing/raid1-read-03.md). G13 superata in ARM926.
 
 ## Funzioni conservate dalle revisioni precedenti
 

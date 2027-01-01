@@ -1,6 +1,6 @@
 # SMART-FINAL-01 · Che cosa si può qualificare separatamente?
 
-**1.91 RC2 · 1 gennaio 2027.** Sul Feroceon la p1 combinata `464d73db` ha completato il turno SMART **2/2** attraverso l’aggiornamento. Mantiene l’etichetta RC1. La [p1 RC2](evidence/smart-final-01/rc2-v1/p1.json) cambia soltanto la versione. Due copie identiche e [G13](evidence/smart-final-01/rc2-v1/g13.json) superata su ARM926, tre avvii e nove osservazioni. La nuova immagine resta privata, senza firma per dispositivo e senza installazione.
+**1.91 RC2 · 1 gennaio 2027.** Sul Feroceon la p1 combinata `464d73db` ha completato il turno SMART **2/2** attraverso l’aggiornamento. Mantiene l’etichetta RC1. La [p1 RC2](evidence/smart-final-01/rc2-v1/p1.json) cambia soltanto la versione. Due copie identiche e [G13](evidence/smart-final-01/rc2-v1/g13.json) superata su ARM926, tre avvii e nove osservazioni. In seguito la coppia è stata firmata per il dispositivo. La RC2 `67d1d758` è stata [installata e riletta sul NAS](raid1-read-03.md). Il riavvio ha conservato i tre record di piano, membri e copertura. Rientro alla combinata RC1 provato in ARM926.
 
 ## Quali componenti sono entrati nella RC2?
 
