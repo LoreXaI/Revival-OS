@@ -1,0 +1,21 @@
+{
+  "topic": "grow512-191",
+  "version": "admission-v1",
+  "date": "2027-01-02",
+  "sources": [
+    {
+      "commit": "57ddd1e936bdc7f8054deec28b848eaaf5d40a73",
+      "path": "wiki/docs/testing/evidence/raid1-read-03/physical-v1/local.json",
+      "sha256": "9769817aff22b3e434d3463cda9f0f16122cc3394949737ef7292c33b26970cb"
+    }
+  ],
+  "attachments": {
+    "replay.py": "026272483a62b58baff46769502f09420199a63d0b50b2914d0f7e85dd1f6ab3",
+    "summary.json": "d689bb9c93d708f6f822f5499aca3041f8f6771328b49118c5d43dcc66c630d2"
+  },
+  "reproduce": "python3 -B replay.py | cmp - summary.json",
+  "conditions": "TS-419P+, READ-03B-C MD128, 264 MiB cold, 128 KiB, 0380 then 0830. No global512 controls in means.",
+  "units": "per dose reads, interrupts, KiB, ms, MiB/s, ms CPU per MiB, reduction percent",
+  "result": "Efficiency case for qualification on ordinary H3. 0 REF, 3 GROW512, 8 COMPACT.",
+  "limits": "Single boot. Global CPU includes other tasks and drain. No integrated service outcome. No independent IRQ benefit."
+}

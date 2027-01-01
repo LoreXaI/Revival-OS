@@ -1,5 +1,7 @@
 # RAID1-READ-03 · Conviene anticipare solo le letture lunghe?
 
+**Decisione successiva del 2 gennaio 2027.** Lore ha ammesso [GROW512 alla qualifica per efficienza](grow512-191.md). Il verdetto di banda e i criteri di questa campagna restano quelli originali.
+
 **TS-419P+ · 1.91 RC2 · 2 gennaio 2027.** Resta H3 con MD128 e NFS N256. Nelle quattordici letture locali sul Feroceon, GROW512 e COMPACT hanno ridotto il numero di richieste al disco ma il margine di banda di MD512 è rimasto sotto la dispersione dei riferimenti in entrambi gli ordini. La [prova precedente](raid1-read-phy.md) riguardava un altro avvio e resta separata.
 
 ## Cosa ha misurato il Feroceon?

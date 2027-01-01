@@ -27,7 +27,9 @@ MiB e il p99 nei due ordini. Con due lettori MD512 risparmia circa
 il 75% degli interrupt SATA, mentre la banda cambia segno fra gli ordini.
 Il parametro del firmware resta invariato.
 
-**[RAID1-READ-03 sul Feroceon](testing/raid1-read-03.md).** Confermato MD128. In 14 letture locali GROW512 e COMPACT hanno ridotto il numero di richieste al disco. Nei due ordini il margine di banda di MD512 è rimasto sotto la dispersione dei riferimenti. Nessuna modifica al firmware della candidata.
+**[RAID1-READ-03 sul Feroceon](testing/raid1-read-03.md).** Confermato MD128. In 14 letture locali GROW512 e COMPACT hanno ridotto il numero di richieste al disco. Nei due ordini il margine di banda di MD512 è rimasto sotto la dispersione dei riferimenti. Questa campagna si è chiusa senza modificare il firmware.
+
+**2 gennaio 2027 · [GROW512](testing/grow512-191.md).** Ammesso per efficienza alla qualifica ordinaria della 1.91. MD128 resta il riferimento. La variante aumenta selettivamente la lettura anticipata fino a 512 KiB. [Scheda per l’uso quotidiano](flows/grow512.md).
 
 **Integrità delle copie RAID1.** [RAID1-BBL-01](testing/raid1-bbl-01.md) distingue la sincronizzazione dai settori difettosi residui su RAID1 a due dischi e vincola protezioni, manutenzione e chiusura del ricambio alla verifica delle copie. Il pannello LCD riusa gli eventi attivi e mostra «Copia a rischio», «Rischio 2 copie» o «Verifica copie». La presa visione conserva i comandi esistenti. Non si aggiungono letture dei dischi o timer.
 

@@ -1,6 +1,6 @@
 # Wiki di Revival OS
 
-**Candidata 1.91 · H3 e p1 `bfbc1f3f`.** [Registro dei blocchi difettosi](docs/testing/raid1-bbl-02.md) · [Changelog](docs/changelog.md) · [Registro e prova LCD-EVENT](docs/testing/h3-191.md#lcd-event) · [Porte eSATA](docs/testing/sata-01-r.md#scheda)
+**Candidata 1.91 · H3 e p1 RC2 `67d1d758`.** [Qualifica GROW512](docs/testing/grow512-191.md) · [Registro dei blocchi difettosi](docs/testing/raid1-bbl-02.md) · [Changelog](docs/changelog.md) · [Registro e prova LCD-EVENT](docs/testing/h3-191.md#lcd-event) · [Porte eSATA](docs/testing/sata-01-r.md#scheda)
 
 **Base storica r5.** [Consegna dei campioni storage e recupero dopo contesa](docs/testing/sys-01-functional.md) · [Avvio e ripristino di Samba S1](docs/testing/samba-s1.md) · [Indice delle qualifiche](docs/testing/index.md).
 

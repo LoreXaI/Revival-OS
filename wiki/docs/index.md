@@ -1,5 +1,7 @@
 # Revival OS
 
+[GROW512 · Qualifica di efficienza](testing/grow512-191.md) · [Scheda di osservazione](flows/grow512.md)
+
 [SMART-FINAL-01 · RC2, termica e turno SMART completato](testing/smart-final-01.md)
 
 **candidate/1.91 · RC2** · [Inventario SMART-CORE, SMART-ADMIN e OPT-04](testing/smart-01.md) · [Wiki consolidata su main](https://github.com/LoreXaI/Revival-OS/tree/main/wiki/docs)
