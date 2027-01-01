@@ -1,0 +1,38 @@
+{
+  "attachments": {
+    "replay.json": "b764bdc6bc89a2ba4888638c0071101b78ecaa2e4806a2f918c473d00e97c793"
+  },
+  "conditions": "1.91 H3 Linux 6.12.119, offline",
+  "limits": "ARM926 SAT sintetico, campione H3 storico separato, nessuna previsione di CPU fisica.",
+  "reproduce": "tools/kirkwood-sim: python3 -B -m opt04.smart_final",
+  "sources": [
+    {
+      "commit": "34dc33b5c0936921194dc58e8854446c9f3d2984",
+      "path": "tools/kirkwood-sim/opt04/smart_final.py",
+      "sha256": "a5897e9732aeab445aee089f4a6701da706401efac58c11dd10407ba97e07eae"
+    },
+    {
+      "commit": "34dc33b5c0936921194dc58e8854446c9f3d2984",
+      "path": "tools/kirkwood-sim/opt04/smart_final_profiles.txt",
+      "sha256": "9fdc706cfe15fcce80d44e2f58afb43bce17c1e158e8f25def8a594c5c421811"
+    },
+    {
+      "commit": "34dc33b5c0936921194dc58e8854446c9f3d2984",
+      "path": "tools/kirkwood-sim/opt04/smart_final_cpu.txt",
+      "sha256": "073acc8d09dce604e1be90664ffbb8787dd6c308b35ad23e7b3fc812d4166591"
+    },
+    {
+      "commit": "34dc33b5c0936921194dc58e8854446c9f3d2984",
+      "path": "tools/kirkwood-sim/opt04/test_smart_final.py",
+      "sha256": "d07be78236b564d18787d159d8ed78189060559426740ea11e0c2432c833a8df"
+    },
+    {
+      "commit": "48b52642d40f74e6d7e265d890959c345a50e2b7",
+      "path": "tools/kirkwood-sim/opt04/sched.py",
+      "sha256": "63a11d292c4e3a107640c6dbf9cf1c3320170b185489d093263326a82d3ded54"
+    }
+  ],
+  "topic": "opt-04",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256",
+  "version": "final-v1"
+}

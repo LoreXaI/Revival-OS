@@ -72,3 +72,13 @@ Per i controlli eseguire `python3 -B -m unittest opt04.test_sched opt04.test_rep
 [Replay del turno](evidence/opt-04/smart-v1/sched-sim.json) ·
 [Manifesto SMART](evidence/opt-04/smart-v1/manifest.json) ·
 [Impronte SMART](evidence/opt-04/smart-v1/SHA256SUMS.txt)
+
+## Quanto resta da risparmiare in SMART-FINAL-01?
+
+Nel guest ARM926 su p1 CORE `8ca95588`, la lettura SMART completa a profilo già appreso richiede 30 ms CPU contro 120 ms con il solo database incorporato. Due ordini contrapposti, 8 processi per gruppo, risposte SAT sintetiche identiche. Le righe di costo contengono numero di acquisizioni, tick CPU a 100 Hz, nascite di task globali e tempo trascorso in ms. La sonda E5 semplice resta fuori dalla cache. Il beneficio sul Feroceon è da misurare.
+
+Il replay distingue quiete host, standby, attività interna, RAID e incertezza anche a ruoli invertiti. La finestra modellata di 1800 s a passo 30 s include le sonde passive. REF totalizza 150 comandi, A+B 192 e C con riuso entro 120 s 177, di cui 9 SMART READ DATA. C conserva il rinnovo Health a 210 s e la scadenza termica a 300 s. Una perdita prolungata dei tick lascia scadere la temperatura e richiede il ripiego. La riduzione a parità di copertura si valuta rispetto ad A+B. La traccia fisica del primo autotest con I/O host nullo rimane distinta da queste ipotesi.
+
+Da `tools/kirkwood-sim` eseguire `python3 -B -m opt04.smart_final` e `python3 -B -m unittest opt04.test_smart_final opt04.test_sched opt04.test_replay`. Occorrono nella stessa banca oggetti Git le origini fissate nel riduttore, incluso il ramo sperimentale SMART-FINAL. Gli argomenti facoltativi `--console` e `--cpu-console` verificano le console private 2 e 6 contro le estrazioni versionate. La misura di CPU riguarda solo la chiamata completa a caldo. Le osservazioni all'avvio o al termine del test, le finestre amministrative e la dashboard non entrano nella proiezione.
+
+[Replay e provenienza](evidence/opt-04/final-v1/replay.json) · [Manifesto](evidence/opt-04/final-v1/manifest.json) · [Impronte](evidence/opt-04/final-v1/SHA256SUMS.txt)
