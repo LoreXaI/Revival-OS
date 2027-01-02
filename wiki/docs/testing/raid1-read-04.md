@@ -1,6 +1,6 @@
 # RAID1-READ-04 · Quando serve il secondo disco?
 
-**2 gennaio 2027 · esperimento offline su TS-419P+, H3 6.12.119.** Conservare GROW512 e la scelta nativa di MD. Il ritardo della prima lettura merita una verifica separata. Il solo posizionamento di rd1 ha un margine trascurabile nel caso contiguo con una richiesta indivisibile per finestra. Per aumentare la banda servono due letture utili indipendenti.
+**2 gennaio 2027 · esperimento offline su TS-419P+, H3 6.12.119.** Conservare GROW512 e la scelta nativa di MD. Il ritardo della prima lettura merita una verifica separata. Il solo posizionamento di rd1 ha un margine trascurabile nel caso contiguo con una richiesta indivisibile per finestra. Per aumentare la banda servono due letture utili indipendenti. La [ripartizione per completamenti](#serve-conoscere-la-velocita-dei-dischi) aiuta con dischi diversi, ma può aumentare le pause.
 
 La base fisica è [READ-03, diagnostico 03B-C](https://github.com/LoreXaI/Revival-OS/blob/57ddd1e936bdc7f8054deec28b848eaaf5d40a73/wiki/docs/testing/raid1-read-03.md), p1 RC2 `67d1d758`. La [versione ordinaria esaminata](https://github.com/LoreXaI/Revival-OS/blob/96f90f578ba6656a7325d6fca952c9f0d5a06242/kernel/grow512-191/grow512.patch) conserva il passo di crescita, con stato per apertura e ammissione autonoma. Nessuna nuova misura sul NAS, modifica di firmware o richiesta di intervento. Restano distinti [03](raid1-read-03.md), [03B](raid1-read-03b.md) e [gli esperimenti sul selettore](diag-v3-storage.md).
 
@@ -79,6 +79,57 @@ MD rimane unico arbitro delle copie. Visitare il secondo membro può cambiare R1
 ### Scheda unica per una futura osservazione autorizzata
 
 Incrociare REF e GROW come primo profilo in due ordini sullo stesso avvio. Includere due REF interni con intervalli di circa 6–7 e 60–65 s, invertiti al ritorno, a custodia invariata e con tempo sufficiente per completare e rientrare. Conservare entrambi i tempi integrali. Tenere fissi file, offset, cache fredda verificata e servizi. Niente richieste di preriscaldamento. Rilevare ultimo I/O già disponibile, prima read, primo invio e completamento su entrambe le code, primo MiB, intervalli dei BIO e dei marcatori a regime sullo stesso clock, ove disponibili. Un ritardo dopo la lunga inattività interna smentirebbe la necessità del cambio lotto. Un primo invio tardivo con servizio breve sposterebbe l'indagine a monte del dispositivo. Richieste larghe indipendenti simultaneamente pronte oltre il bordo iniziale smentirebbero la barriera stretta. L'assenza di un indicatore lascia aperta solo la relativa attribuzione. Nessuna prova richiesta ora.
+
+## Serve conoscere la velocità dei dischi?
+
+**Per migliorare sul 50/50 basta talvolta osservare i completamenti. Per proteggere il lettore più lento manca ancora una garanzia.** Nel [confronto offline v2](evidence/raid1-read-04/v2/share.json) ogni gruppo di 4 MiB parte sul membro libero se l'altro ha lavoro pendente. In caso di parità si prosegue sul precedente. La scelta richiede i due stati correnti e un bit di memoria per flusso. Il credito limita la distanza dal consumatore. Le code del modello sono ideali, il conteggio dei pendenti di MD richiederebbe una verifica separata.
+
+Una lettura da 264 MiB, primo tratto su rd0, anticipo aggiuntivo di 4 MiB, salti di 10 ms, consumo senza limite. Banda integrale in MiB/s. La ripartizione informata arrotonda le velocità a sedicesimi su gruppi contigui da 512 KiB. La fase inizia al primo comando largo. Il p99 misura gli intervalli fra MiB dopo il primo.
+
+| HDD in MiB/s | Solo rd0 | Metà ciascuno | Proporzionale | Membro libero | Quota effettiva rd1 dopo crescita | p99 libero / solo rd0 in ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 100/100 | 98,32 | 149,75 | 149,75 | 149,02 | 50,79% | 10,4 / 10,4 |
+| 100/75 | 98,32 | 121,31 | 133,80 | 134,45 | 44,44% | 23,03 / 10,4 |
+| 100/50 | 98,32 | 87,92 | 118,80 | 108,22 | 41,27% | 29,7 / 10,4 |
+| 100/40 | 98,32 | 72,87 | 107,06 | 104,03 | 34,92% | 25,1 / 10,4 |
+
+Le quote includono la coda emessa. La variante che corregge la quota di un comando per ciclo usando il tempo di consumo dei due tratti si avvicina al 29% sul 100/40. Ottiene 100,70 MiB/s. Sul 100/100 scende a 141,26 con p99 di 20,1 ms. Il tempo del lettore risente anche dei dati che trova già pronti. Accantonare questo stato aggiuntivo.
+
+**Il rapporto dipende dall'anticipo e dal consumo.** Sul 100/40 il miglior valore di banda fra 17 quote fisse passa da 3/16 con +2 MiB a 4/16 con +4 MiB. Quest'ultimo dà 110,99 MiB/s con p99 di 19,8 ms. A +2 MiB la regola del membro libero dà 97,51 MiB/s. A +4 MiB con consumo di 153 MiB/s la stessa regola dà 85,14 contro 98,16 del singolo. Ridurre a 3/16 in quest'ultimo caso pare risolutivo a fase zero, 104,36 e 10,4 ms. Ruotando le assegnazioni di 512 KiB alla volta, soltanto 6 fasi su 16 conservano insieme banda e p99 del singolo. A 15 ms di salto nessuna. Questa verifica è successiva alla ricerca del massimo.
+
+Con sette richieste concorrenti sul secondo disco il massimo del concorrente passa da 11,30 a 36,45 ms sul 100/100. Ritirare la cooperazione al primo arrivo osservato lascia invariata la prima attesa sulle richieste già assegnate. Sul 100/40 si passa da 13,18 a 112,98 ms. Il limite di distanza in byte da solo non protegge la latenza.
+
+### Si possono anticipare meno dati?
+
+Spostando soltanto i primi tre comandi della regione seguente, distanza aggiuntiva 4 MiB, il picco logico scende da 4.736 a 2.176 KiB. Nei 128 arresti a passi di 64 KiB si sprecano da 1.664 a 2.112 KiB. Sul 100/100 senza limite di consumo si raggiungono 149,92 MiB/s. Impostando 153 MiB/s si scende a 84,46. Una finestra scorrevole ulteriore da 512 KiB recupera fino a 114,11. Il vantaggio senza limite dipende dall'avanzamento immediato attraverso i dati pronti. Conservare il controllo negativo a consumo finito.
+
+### Quanto possono ricevere due porte?
+
+La [prova TCP in RAM di ETH-06](eth06.md) usa un flusso per porta e 256 MiB per flusso, H3 P4, senza I/O MD. Il [record originale](evidence/eth06/turn84-v1/plateau-84a.json) dà 152,898 MiB/s fino all'ultimo completamento e 151,915468 fino al drenaggio. Il costo dei due processi trasmittenti è 3,782 ms/MiB. I contatori CPU globali si sovrappongono. A 153 MiB/s il core dispone di 6,54 ms/MiB complessivi. I due lettori locali GROW512 di READ-03 hanno richiesto 4,05 e 4,10 ms/MiB ciascuno nelle rispettive prove. Un percorso che pagasse per intero entrambi i costi supererebbe già il budget. Copie condivise, protocollo, softirq, filesystem e contesa del bus restano da determinare sul medesimo carico.
+
+| Consumo simulato MiB/s | Anticipo aggiunto MiB | Singolo | Regioni alternate v1 | Membro libero |
+|---|---:|---:|---:|---:|
+| 90 | 2 | 89,37 | 89,37 | 89,30 |
+| 110 | 2 | 98,09 | 107,97 | 107,39 |
+| 153 | 2 | 98,16 | 118,09 | 118,45 |
+| 153 | 4 | 98,16 | 143,22 | 142,48 |
+| 220 | 2 | 98,21 | 121,66 | 121,05 |
+| 220 | 4 | 98,21 | 145,15 | 144,41 |
+
+Tutte le bande della tabella sono simulate, su un solo flusso logico e HDD uguali. Con +4 MiB rimangono 4.480 KiB inutilizzati a fine dose, contro 384 originari. Il consumo sincrono di 64 KiB ritarda l'emissione successiva. Sul primo membro, sostituendo al tempo di servizio gli inviluppi dei due lettori READ-03, il secondo disco ipotetico e la scelta del membro libero danno 149,38 e 146,81 MiB/s senza limite di consumo. Le stesse tracce alimentano il modello e il riferimento.
+
+**Due file indipendenti** da 264 MiB ciascuno, idealmente uno per HDD, possono evitare tutti i salti fra fronti. A 76,5 MiB/s per lettore il modello dà 102,36 MiB/s complessivi col credito iniziale, 152,12 aggiungendo 512 KiB per lettore e ancora 152,12 raddoppiando il supplemento. Con dischi 100/40 si scende a 79,28 MiB/s sull'intero intervallo fino all'ultimo file completato. Questa geometria presuppone che i flussi rimangano separati e ignora la contesa del core. È il caso più economico da distinguere in futuro dal frazionamento di un unico file. Nessuna assegnazione forzata in MD.
+
+## La pausa può presentarsi dopo l'avvio?
+
+[Sì, nelle 12 letture NFS storiche DIAG v2](evidence/raid1-read-04/v2/startup.json). File e offset corrispondono alla geometria locale, con cache fredde lato server e client. Primo MiB in 15,29–21,28 ms. La prima pausa di almeno 350 ms dura 411–453 ms e cade al settimo MiB in nove dosi, all'ottavo in due e al decimo in una. Nessun timeout maggiore o ritrasmissione RPC READ registrata. Questo lascia aperta la dinamica TCP. In una dose concorrente due pause sommano circa 866 ms contro 440 ms di iowait globale. L'attesa aggregata non localizza il ritardo. Nei 3.696 passi locali READ-03 le quattro pause di questa classe sono tutte iniziali e il massimo successivo è 26,38 ms. Restano distinti boot e protocolli. Due acquisizioni parziali storiche servono solo per cronologia. Conservare la scheda di osservazione precedente.
+
+## Quanto codice si elimina?
+
+- Nel [primo confronto](evidence/raid1-read-04/v2/cost.json) i tre file del simulatore passano da 514 a 496 righe. Con il supporto alle nuove varianti [il confronto finale](evidence/raid1-read-04/v2/cost-final.json) conta 501 righe e 116 diramazioni contro 125. Mediana su quattro passaggi per versione, da 907,73 a 690,41 ms CPU del PC, picco Python circa 1,77 MB in entrambi. Uguali i risultati v1, 8.748 scelte e 80 prove supplementari. Il codice degli strumenti e delle nuove prove si aggiunge separatamente. Nessun risparmio CPU del NAS è deducibile.
+- Nel [confronto ARM](evidence/raid1-read-04/v2/arm.json) il riferimento riproduce byte per byte l'oggetto originale. La variante diretta usa il backing del superblocco dopo le esclusioni di GROW512 per file regolare ext4 su md0. In questo ramo `inode_to_bdi` restituirebbe lo stesso puntatore. Il testo di `readahead.o` passa da 3.420 a 3.416 byte e le chiamate statiche da cinque a quattro. Rinviare la ricerca in `ractl_max_pages` alle richieste oltre finestra lascia invece la dimensione invariata. Sulla funzione estratta con backing stabile, 2.117.680 confronti host coincidono e 530.448 evitano la ricerca. La distribuzione dei casi è sintetica. Nessuna prova del kernel completo o del costo sul silicio. Conservare le varianti riproducibili fuori dalla candidata. Mantenere le riletture di dimensione e i controlli contro cambiamenti concorrenti.
+
+[Codice e replay v2](https://github.com/LoreXaI/Revival-OS/tree/c3878804ff216645a0048ab4f825959dee407704/tools/kirkwood-sim/read04) · [Manifesto v2](evidence/raid1-read-04/v2/manifest.json) · [Impronte v2](evidence/raid1-read-04/v2/SHA256SUMS.txt). La replica dei dati pubblici richiede il clone con la storia dei rami indicati. Le cronologie di preparazione complete e gli oggetti Kbuild richiedono l'archivio privato. Il ritorno consiste nell'uso del codice v1, rimasto disponibile. Nessun cambio al dispositivo.
 
 ## Riproduzione
 

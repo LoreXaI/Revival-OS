@@ -1,0 +1,630 @@
+{
+  "archive": {
+    "captures": [
+      {
+        "client_gap_s": null,
+        "kind": "single",
+        "phase": "aa-05",
+        "position": 1
+      },
+      {
+        "client_gap_s": 11.504474391,
+        "kind": "single",
+        "phase": "aa-05",
+        "position": 2
+      },
+      {
+        "client_gap_s": null,
+        "kind": "single",
+        "phase": "final512-01",
+        "position": 1
+      },
+      {
+        "client_gap_s": 11.491794623,
+        "kind": "single",
+        "phase": "final512-01",
+        "position": 2
+      },
+      {
+        "client_gap_s": 10.980177343,
+        "kind": "single",
+        "phase": "final512-01",
+        "position": 3
+      },
+      {
+        "client_gap_s": 11.694558487,
+        "kind": "single",
+        "phase": "final512-01",
+        "position": 4
+      },
+      {
+        "client_gap_s": null,
+        "kind": "tandem",
+        "phase": "aa-01",
+        "position": 1
+      },
+      {
+        "client_gap_s": 12.541314005,
+        "kind": "tandem",
+        "phase": "aa-01",
+        "position": 2
+      },
+      {
+        "client_gap_s": null,
+        "kind": "tandem",
+        "phase": "final512-01",
+        "position": 1
+      },
+      {
+        "client_gap_s": 12.63523672,
+        "kind": "tandem",
+        "phase": "final512-01",
+        "position": 2
+      },
+      {
+        "client_gap_s": 12.037610394,
+        "kind": "tandem",
+        "phase": "final512-01",
+        "position": 3
+      },
+      {
+        "client_gap_s": 12.664807665,
+        "kind": "tandem",
+        "phase": "final512-01",
+        "position": 4
+      }
+    ],
+    "cold_server_and_client": true,
+    "excluded_partial_single_chronology_only": [
+      {
+        "peaks": [
+          {
+            "mib": 14,
+            "ms": 431.298162,
+            "preceding_ms": 145.7154
+          }
+        ],
+        "phase": "aa-02",
+        "position": 1
+      },
+      {
+        "peaks": [
+          {
+            "mib": 12,
+            "ms": 450.394553,
+            "preceding_ms": 208.018612
+          }
+        ],
+        "phase": "aa-03",
+        "position": 1
+      }
+    ],
+    "integrity_after_transfer": true,
+    "rc2_same_fixture_digest": true,
+    "same_v2_client_264_at_1024_mib": true,
+    "same_v2_fixture": true,
+    "source_sha256": {
+      "raid1-read-03/b-phy/read03-local-global512-02/plan.json": "9a94191f0a0bfa3fcdaeef5404b67f23639ddfaa22c8eaec0502f11a9801a068",
+      "raid1-read-phy/b/named-nfs-single-aa-02/client-1/client.jsonl": "d34b8b5c436eba1fe7b14dc87db3742325f2008a4bfb108aa163ad5aa19c3344",
+      "raid1-read-phy/b/named-nfs-single-aa-02/client-1/plan.json": "2c2f9f3f0d232bf98385036d8838458f66227c59cea627e97e17cf2490e339b8",
+      "raid1-read-phy/b/named-nfs-single-aa-02/plan.json": "465994676df6fa6858038ed53e6a4331650cfc915a5d359e4ef1c9e93bb8ef4d",
+      "raid1-read-phy/b/named-nfs-single-aa-02/reader-1-probe.json": "5f3ae7e8385293514de76591179508ca47587da7d666fa2115407975b87a3020",
+      "raid1-read-phy/b/named-nfs-single-aa-03/client-1/client.jsonl": "755ae5bec67acf3e60e9087ae6bfba2f6c22ba0bf0f9a28157761c62c7d03131",
+      "raid1-read-phy/b/named-nfs-single-aa-03/client-1/plan.json": "2c2f9f3f0d232bf98385036d8838458f66227c59cea627e97e17cf2490e339b8",
+      "raid1-read-phy/b/named-nfs-single-aa-03/plan.json": "465994676df6fa6858038ed53e6a4331650cfc915a5d359e4ef1c9e93bb8ef4d",
+      "raid1-read-phy/b/named-nfs-single-aa-03/reader-1-probe.json": "4009830f75c0b9abdac94d6d2bcea244156ca8e49a7e244bb3a198cb65b51bac",
+      "raid1-read-phy/b/named-nfs-single-aa-05/client-1/client.jsonl": "02b9a3481d1f5bb9899a3b284e9422f930bb08bcda6b3f59d8ed12aa9d74e9d9",
+      "raid1-read-phy/b/named-nfs-single-aa-05/client-1/plan.json": "2c2f9f3f0d232bf98385036d8838458f66227c59cea627e97e17cf2490e339b8",
+      "raid1-read-phy/b/named-nfs-single-aa-05/client-2/client.jsonl": "4dd02bb2b7392eca8ef23733772873b4406b8917355e2fbfa20da798a06096a9",
+      "raid1-read-phy/b/named-nfs-single-aa-05/client-2/plan.json": "2c2f9f3f0d232bf98385036d8838458f66227c59cea627e97e17cf2490e339b8",
+      "raid1-read-phy/b/named-nfs-single-aa-05/plan.json": "465994676df6fa6858038ed53e6a4331650cfc915a5d359e4ef1c9e93bb8ef4d",
+      "raid1-read-phy/b/named-nfs-single-aa-05/reader-1-probe.json": "2e55fabcf9227cd57a64d1e3a48102ed6e70f6f89a095d4dc3fc49cd9322ed65",
+      "raid1-read-phy/b/named-nfs-single-aa-05/reader-2-probe.json": "ba8acd077278539c9681f5c5e7d4ba556481dede8d1063993caf2ccf6e7978a3",
+      "raid1-read-phy/b/named-nfs-single-final512-01/client-1/client.jsonl": "8d915aafbc58001e3766a11aaa28490b7b0a01d1d3ff7b34f93021eea420d2f0",
+      "raid1-read-phy/b/named-nfs-single-final512-01/client-1/plan.json": "2c2f9f3f0d232bf98385036d8838458f66227c59cea627e97e17cf2490e339b8",
+      "raid1-read-phy/b/named-nfs-single-final512-01/client-2/client.jsonl": "34cac16a1ebe981215da71f3741282b479abec72529c547ce0fd42e8c63ce408",
+      "raid1-read-phy/b/named-nfs-single-final512-01/client-2/plan.json": "2c2f9f3f0d232bf98385036d8838458f66227c59cea627e97e17cf2490e339b8",
+      "raid1-read-phy/b/named-nfs-single-final512-01/client-3/client.jsonl": "f39ae716ba45ba561f6ed0cc144097c43031c5f66abb7df1af09e305c26025b8",
+      "raid1-read-phy/b/named-nfs-single-final512-01/client-3/plan.json": "2c2f9f3f0d232bf98385036d8838458f66227c59cea627e97e17cf2490e339b8",
+      "raid1-read-phy/b/named-nfs-single-final512-01/client-4/client.jsonl": "e990723fa53f33c485b2c20a72cbda6c536aa04dc5dac88d6d4b3d4d13e5f029",
+      "raid1-read-phy/b/named-nfs-single-final512-01/client-4/plan.json": "2c2f9f3f0d232bf98385036d8838458f66227c59cea627e97e17cf2490e339b8",
+      "raid1-read-phy/b/named-nfs-single-final512-01/plan.json": "3153f42b797c5b0609840f366873fd4ce36a5f2e2dbc4c7e6553ddd425566c71",
+      "raid1-read-phy/b/named-nfs-single-final512-01/reader-1-probe.json": "b9211a4fdea9ef8c5eb32d9d7aa0391cb5bd5f7348543e6d147b7cf4565cedc3",
+      "raid1-read-phy/b/named-nfs-single-final512-01/reader-2-probe.json": "a7b56026d234253a5c94f1f313a1a689102a605cfa439e4601571007b84ac8c8",
+      "raid1-read-phy/b/named-nfs-single-final512-01/reader-3-probe.json": "0bbdd2d324dff98ac5ce5d13b48e9db600d9a2c88046eb1a0605c87d50258c98",
+      "raid1-read-phy/b/named-nfs-single-final512-01/reader-4-probe.json": "df536a4933a8b8a6e4f3b1be77e465a11aba3d4bd507f1151c1d69af84e16943",
+      "raid1-read-phy/b/named-nfs-tandem-aa-01/client-1/client.jsonl": "3d76636d4c17d930b09c7f3b4be46a6f9d0e6c1a52bc02a8d8d4fad72230c914",
+      "raid1-read-phy/b/named-nfs-tandem-aa-01/client-1/plan.json": "6c7d9d931d7817e6e9f7557730f333d2cd86f4a8b37f489947a133b02e97b3de",
+      "raid1-read-phy/b/named-nfs-tandem-aa-01/client-2/client.jsonl": "d52f57659c1cdbfe88fa6f9f323840056432c4602b57868cb3275d0d420df839",
+      "raid1-read-phy/b/named-nfs-tandem-aa-01/client-2/plan.json": "6c7d9d931d7817e6e9f7557730f333d2cd86f4a8b37f489947a133b02e97b3de",
+      "raid1-read-phy/b/named-nfs-tandem-aa-01/plan.json": "0509be571724e7c9ee65c83184b0ff56c4b0810e8fe448f95ccfabd8349bab0e",
+      "raid1-read-phy/b/named-nfs-tandem-aa-01/reader-1-probe.json": "8f9d772a3ba4b9e35319029e1b272451de1d6d30cf6ca2bd54d7a86c2a57d7ae",
+      "raid1-read-phy/b/named-nfs-tandem-aa-01/reader-2-probe.json": "c102938e49b7ddf44c066e6be6d8014488d7908bb9d2d7fab91ddaad273ff8af",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/client-1/client.jsonl": "73632c35074ea56187eedaad4c81468bfa552e155ea82d3e6e6b1c15b5506967",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/client-1/plan.json": "6c7d9d931d7817e6e9f7557730f333d2cd86f4a8b37f489947a133b02e97b3de",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/client-2/client.jsonl": "836bf451254c9968f2b23d95a5edd2318d76c41b679ace8dafe6cedd858db15d",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/client-2/plan.json": "6c7d9d931d7817e6e9f7557730f333d2cd86f4a8b37f489947a133b02e97b3de",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/client-3/client.jsonl": "4416e6b1d19fdfc8b5cb5aee0dc434fe11d061153c2beef3d48ec24d9b22af21",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/client-3/plan.json": "6c7d9d931d7817e6e9f7557730f333d2cd86f4a8b37f489947a133b02e97b3de",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/client-4/client.jsonl": "63fed210570c49d1204f7aec75b832e52e288109a844659ac6115252983ddd0d",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/client-4/plan.json": "6c7d9d931d7817e6e9f7557730f333d2cd86f4a8b37f489947a133b02e97b3de",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/plan.json": "75ba182b981f302796eabe38526dc6515a039d15ea809de94bf5e8aa8d6e7775",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/reader-1-probe.json": "9beb734b24a1df09d634021e41a7c976273f8b1cdebbf4aa145d052868be7b6f",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/reader-2-probe.json": "b78dc365070a94e363bdc10c260380b32ee23004891c151bd82b9f2d789f7610",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/reader-3-probe.json": "474b7ad709ec6c9441148508e936fa500ae687c7d5bb429f2a44dad6225ab19b",
+      "raid1-read-phy/b/named-nfs-tandem-final512-01/reader-4-probe.json": "3da2d3b3d729870e9cad646e239bb9105dd3b25e7140a59168517e2eeaef6503",
+      "raid1-read-phy/b/raid1-read-phy-local-aa-02/plan.json": "63325430c16fca8560001e137b291dc8370dfd8589ee05a543449774fc720463"
+    },
+    "zero_mount_bytes_before": true
+  },
+  "fit_allowed": false,
+  "local_rc2": {
+    "n_first_long": 4,
+    "n_rest_long": 0,
+    "n_steps": 3696,
+    "rest_max_ms": 26.38037,
+    "rest_median_pearson_lag_mib": {
+      "1": -0.074112,
+      "10": -0.135315,
+      "11": 0.183064,
+      "12": -0.001552,
+      "13": -0.113103,
+      "14": -0.010963,
+      "15": 0.07742,
+      "16": -0.000291,
+      "17": -0.097185,
+      "18": 0.048315,
+      "19": 0.004352,
+      "2": -0.042567,
+      "20": -0.008001,
+      "21": -0.111956,
+      "22": 0.158948,
+      "23": -0.066255,
+      "24": -0.000275,
+      "25": -0.012007,
+      "26": 0.056737,
+      "27": -0.055725,
+      "28": -0.000971,
+      "29": 0.058798,
+      "3": 0.070438,
+      "30": 0.012994,
+      "31": -0.060695,
+      "32": -0.006286,
+      "4": 0.227923,
+      "5": -0.095062,
+      "6": -0.091878,
+      "7": 0.094468,
+      "8": 0.073159,
+      "9": -0.105856
+    }
+  },
+  "nfs_sha256": {
+    "single": "370e92ac62c4f924d765a330bc2ff86254cb511e9049b2b6f9abdbfea2731280",
+    "tandem": "2f9422123da38dcb7a1fb672beb5949f5b066a5fb87610b12f5b95f7b3e5b17f"
+  },
+  "nfs_v2": [
+    {
+      "arm": "AA1",
+      "first_ms": 15.290741,
+      "iowait_ms": 870,
+      "kind": "single",
+      "md_kib": 128,
+      "peaks": [
+        {
+          "mib": 10,
+          "ms": 446.254421,
+          "preceding_ms": 100.92202
+        },
+        {
+          "mib": 161,
+          "ms": 410.710159,
+          "preceding_ms": 2183.272471
+        }
+      ],
+      "rd0": {
+        "io_ms": 1450,
+        "read_ms": 1991,
+        "reads": 1325,
+        "sectors": 338816
+      },
+      "rd1": {
+        "io_ms": 1060,
+        "read_ms": 1497,
+        "reads": 791,
+        "sectors": 202496
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2113
+      },
+      "second_ms": null,
+      "shorter_peak_ms": 30.703074
+    },
+    {
+      "arm": "AA2",
+      "first_ms": 15.731495,
+      "iowait_ms": 430,
+      "kind": "single",
+      "md_kib": 128,
+      "peaks": [
+        {
+          "mib": 8,
+          "ms": 440.951619,
+          "preceding_ms": 91.689868
+        }
+      ],
+      "rd0": {
+        "io_ms": 2030,
+        "read_ms": 2727,
+        "reads": 2115,
+        "sectors": 541312
+      },
+      "rd1": {
+        "io_ms": 0,
+        "read_ms": 0,
+        "reads": 0,
+        "sectors": 0
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2113
+      },
+      "second_ms": null,
+      "shorter_peak_ms": 23.987688
+    },
+    {
+      "arm": "REF1",
+      "first_ms": 16.280022,
+      "iowait_ms": 430,
+      "kind": "single",
+      "md_kib": 128,
+      "peaks": [
+        {
+          "mib": 8,
+          "ms": 424.260562,
+          "preceding_ms": 80.068725
+        }
+      ],
+      "rd0": {
+        "io_ms": 1950,
+        "read_ms": 2648,
+        "reads": 2116,
+        "sectors": 541312
+      },
+      "rd1": {
+        "io_ms": 0,
+        "read_ms": 0,
+        "reads": 0,
+        "sectors": 0
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2113
+      },
+      "second_ms": null,
+      "shorter_peak_ms": 32.754465
+    },
+    {
+      "arm": "MD512a",
+      "first_ms": 19.367382,
+      "iowait_ms": 430,
+      "kind": "single",
+      "md_kib": 512,
+      "peaks": [
+        {
+          "mib": 7,
+          "ms": 414.896399,
+          "preceding_ms": 83.946764
+        }
+      ],
+      "rd0": {
+        "io_ms": 1890,
+        "read_ms": 2450,
+        "reads": 534,
+        "sectors": 542336
+      },
+      "rd1": {
+        "io_ms": 0,
+        "read_ms": 0,
+        "reads": 0,
+        "sectors": 0
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2113
+      },
+      "second_ms": null,
+      "shorter_peak_ms": 246.80109
+    },
+    {
+      "arm": "MD512b",
+      "first_ms": 21.281681,
+      "iowait_ms": 440,
+      "kind": "single",
+      "md_kib": 512,
+      "peaks": [
+        {
+          "mib": 7,
+          "ms": 451.525603,
+          "preceding_ms": 82.391488
+        }
+      ],
+      "rd0": {
+        "io_ms": 1990,
+        "read_ms": 2479,
+        "reads": 532,
+        "sectors": 542592
+      },
+      "rd1": {
+        "io_ms": 0,
+        "read_ms": 0,
+        "reads": 0,
+        "sectors": 0
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2113
+      },
+      "second_ms": null,
+      "shorter_peak_ms": 234.107705
+    },
+    {
+      "arm": "REF2",
+      "first_ms": 16.413993,
+      "iowait_ms": 430,
+      "kind": "single",
+      "md_kib": 128,
+      "peaks": [
+        {
+          "mib": 7,
+          "ms": 411.393685,
+          "preceding_ms": 68.806954
+        }
+      ],
+      "rd0": {
+        "io_ms": 2090,
+        "read_ms": 2643,
+        "reads": 2115,
+        "sectors": 541312
+      },
+      "rd1": {
+        "io_ms": 0,
+        "read_ms": 0,
+        "reads": 0,
+        "sectors": 0
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2113
+      },
+      "second_ms": null,
+      "shorter_peak_ms": 33.102729
+    },
+    {
+      "arm": "AA1",
+      "first_ms": 15.801611,
+      "iowait_ms": 890,
+      "kind": "tandem",
+      "md_kib": 128,
+      "peaks": [
+        {
+          "mib": 7,
+          "ms": 453.049798,
+          "preceding_ms": 68.676202
+        },
+        {
+          "mib": 17,
+          "ms": 433.186121,
+          "preceding_ms": 640.527054
+        }
+      ],
+      "rd0": {
+        "io_ms": 2230,
+        "read_ms": 2889,
+        "reads": 2116,
+        "sectors": 541568
+      },
+      "rd1": {
+        "io_ms": 400,
+        "read_ms": 1198,
+        "reads": 7,
+        "sectors": 1792
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2121
+      },
+      "second_ms": 442.942747,
+      "shorter_peak_ms": 229.464119
+    },
+    {
+      "arm": "AA2",
+      "first_ms": 15.79538,
+      "iowait_ms": 450,
+      "kind": "tandem",
+      "md_kib": 128,
+      "peaks": [
+        {
+          "mib": 7,
+          "ms": 418.906648,
+          "preceding_ms": 71.644723
+        }
+      ],
+      "rd0": {
+        "io_ms": 2020,
+        "read_ms": 2564,
+        "reads": 2115,
+        "sectors": 541312
+      },
+      "rd1": {
+        "io_ms": 410,
+        "read_ms": 404,
+        "reads": 8,
+        "sectors": 2048
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2121
+      },
+      "second_ms": 419.05205,
+      "shorter_peak_ms": 231.336876
+    },
+    {
+      "arm": "REF1",
+      "first_ms": 16.157594,
+      "iowait_ms": 440,
+      "kind": "tandem",
+      "md_kib": 128,
+      "peaks": [
+        {
+          "mib": 7,
+          "ms": 429.476933,
+          "preceding_ms": 70.417646
+        },
+        {
+          "mib": 136,
+          "ms": 436.714216,
+          "preceding_ms": 2134.811853
+        }
+      ],
+      "rd0": {
+        "io_ms": 1390,
+        "read_ms": 1987,
+        "reads": 1312,
+        "sectors": 335360
+      },
+      "rd1": {
+        "io_ms": 1050,
+        "read_ms": 1207,
+        "reads": 813,
+        "sectors": 208000
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2121
+      },
+      "second_ms": 25.104906,
+      "shorter_peak_ms": 50.390373
+    },
+    {
+      "arm": "MD512a",
+      "first_ms": 19.958764,
+      "iowait_ms": 840,
+      "kind": "tandem",
+      "md_kib": 512,
+      "peaks": [
+        {
+          "mib": 7,
+          "ms": 432.425041,
+          "preceding_ms": 83.599422
+        },
+        {
+          "mib": 18,
+          "ms": 387.649706,
+          "preceding_ms": 652.26381
+        }
+      ],
+      "rd0": {
+        "io_ms": 560,
+        "read_ms": 974,
+        "reads": 41,
+        "sectors": 37760
+      },
+      "rd1": {
+        "io_ms": 1860,
+        "read_ms": 2368,
+        "reads": 495,
+        "sectors": 506880
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2121
+      },
+      "second_ms": 29.969715,
+      "shorter_peak_ms": 227.259013
+    },
+    {
+      "arm": "MD512b",
+      "first_ms": 18.563469,
+      "iowait_ms": 450,
+      "kind": "tandem",
+      "md_kib": 512,
+      "peaks": [
+        {
+          "mib": 7,
+          "ms": 417.684621,
+          "preceding_ms": 84.823253
+        }
+      ],
+      "rd0": {
+        "io_ms": 1930,
+        "read_ms": 2433,
+        "reads": 532,
+        "sectors": 542592
+      },
+      "rd1": {
+        "io_ms": 10,
+        "read_ms": 8,
+        "reads": 4,
+        "sectors": 2048
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2121
+      },
+      "second_ms": 23.813102,
+      "shorter_peak_ms": 227.499776
+    },
+    {
+      "arm": "REF2",
+      "first_ms": 17.370947,
+      "iowait_ms": 480,
+      "kind": "tandem",
+      "md_kib": 128,
+      "peaks": [
+        {
+          "mib": 7,
+          "ms": 421.916923,
+          "preceding_ms": 69.346566
+        },
+        {
+          "mib": 129,
+          "ms": 443.989718,
+          "preceding_ms": 1824.667896
+        }
+      ],
+      "rd0": {
+        "io_ms": 2330,
+        "read_ms": 3618,
+        "reads": 1700,
+        "sectors": 434944
+      },
+      "rd1": {
+        "io_ms": 730,
+        "read_ms": 1241,
+        "reads": 424,
+        "sectors": 108416
+      },
+      "rpc_read": {
+        "extra_transmissions": 0,
+        "major_timeouts": 0,
+        "operations": 2121
+      },
+      "second_ms": 1641.083118,
+      "shorter_peak_ms": 230.195822
+    }
+  ],
+  "revision": "57ddd1e936bdc7f8054deec28b848eaaf5d40a73",
+  "threshold_ns": 350000000
+}

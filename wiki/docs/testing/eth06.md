@@ -295,7 +295,7 @@ P4 derivata, Linux 6.12.119 H3, avvio del turno 83. GE0 sulla LAN, GE1 diretta a
 | 64 MiB a 8 MiB/s | RX | 16,011 | 16,006 | 99,97% | 14 / 15,8 | 2 / 5 |
 | 64 MiB liberi | TX | 173,470 | 169,016 | 78,03% | — / — | 0 / 0 |
 | 64 MiB liberi | RX | 62,455 | 62,455 | 98,79% | 60 / — | 82 / 81 |
-| 256 MiB liberi | TX | 152,898 | 151,916 | 78,92% | 135 / — | 0 / 0 |
+| 256 MiB liberi | TX | 152,898 | 151,915 | 78,92% | 135 / — | 0 / 0 |
 | 256 MiB liberi | RX | 69,557 | 69,557 | 99,68% | 55 / 66,4 | 313 / 303 |
 
 Si dividono i byte utili per l'intervallo dal primo I/O positivo all'ultimo completamento sul clock del NAS. La colonna successiva prolunga la misura fino all'ultimo `drained_ns` locale. La sovrapposizione rapporta l'intersezione alla durata maggiore. I minimi usano avanzamenti per MiB sulle finestre mobili complete, con trattino quando il trasferimento dura meno della finestra. Sono tempi applicativi. A parità di metodo i singoli GE0/GE1 danno 112,148/112,319 MiB/s TX e 71,586/63,063 RX. La metrica nativa `body_MiB_s` riportata nei singoli dà risultati leggermente diversi. Per il confronto si usa sempre la stessa formula sull’intera dose.

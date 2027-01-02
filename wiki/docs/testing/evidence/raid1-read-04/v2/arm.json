@@ -1,0 +1,108 @@
+{
+  "compiler": "13.3.0",
+  "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "host_check": {
+    "cases": 2117680,
+    "host_long_bits": 64,
+    "skipped": 530448
+  },
+  "results": {
+    "both": {
+      "inode_to_bdi_sites": 4,
+      "object": "53a29284e51a0c96fe9c57d0c7e7fb6c315360c476e840e9ce0c00bd9c68bffb",
+      "source": "5ed7c5f63657fbc8551dd6911fa14a77bace9fa081536f9842fffefd559145ea",
+      "symbols": {
+        "__se_sys_readahead": 36,
+        "do_page_cache_ra": 80,
+        "file_ra_state_init": 56,
+        "folio_alloc_noprof.constprop.0": 32,
+        "folio_put": 56,
+        "force_page_cache_ra": 128,
+        "grow512": 600,
+        "ksys_readahead": 180,
+        "page_cache_async_ra": 400,
+        "page_cache_ra_order": 36,
+        "page_cache_ra_unbounded": 420,
+        "page_cache_sync_ra": 392,
+        "read_pages": 340,
+        "readahead_expand": 432,
+        "readahead_folio": 128,
+        "sys_readahead": 36
+      },
+      "text": 3416
+    },
+    "direct": {
+      "inode_to_bdi_sites": 4,
+      "object": "34c8846c69648c37f3cf8adce6d7b031bf6fafedb3ce0af716be87053cae6ed9",
+      "source": "b7c848c00ad502e1bc3dbe535d95269d22c7c3a9b04d1ef20b17a1563cf8d274",
+      "symbols": {
+        "__se_sys_readahead": 36,
+        "do_page_cache_ra": 80,
+        "file_ra_state_init": 56,
+        "folio_alloc_noprof.constprop.0": 32,
+        "folio_put": 56,
+        "force_page_cache_ra": 128,
+        "grow512": 600,
+        "ksys_readahead": 180,
+        "page_cache_async_ra": 400,
+        "page_cache_ra_order": 36,
+        "page_cache_ra_unbounded": 420,
+        "page_cache_sync_ra": 392,
+        "read_pages": 340,
+        "readahead_expand": 432,
+        "readahead_folio": 128,
+        "sys_readahead": 36
+      },
+      "text": 3416
+    },
+    "lazy": {
+      "inode_to_bdi_sites": 5,
+      "object": "735fd74c8bf1db27459fd45c8dc038938e80add1145dd34287fa1ebe38d82f18",
+      "source": "0ef381730efe39e07480fb633659c58553d8811e402a7c5399649922a2146528",
+      "symbols": {
+        "__se_sys_readahead": 36,
+        "do_page_cache_ra": 80,
+        "file_ra_state_init": 56,
+        "folio_alloc_noprof.constprop.0": 32,
+        "folio_put": 56,
+        "force_page_cache_ra": 128,
+        "grow512": 604,
+        "ksys_readahead": 180,
+        "page_cache_async_ra": 400,
+        "page_cache_ra_order": 36,
+        "page_cache_ra_unbounded": 420,
+        "page_cache_sync_ra": 392,
+        "read_pages": 340,
+        "readahead_expand": 432,
+        "readahead_folio": 128,
+        "sys_readahead": 36
+      },
+      "text": 3420
+    },
+    "ref": {
+      "inode_to_bdi_sites": 5,
+      "object": "f8d26b7a96200bfd774688a3f30af72c526e1af844b857e4eb8c0c7c1432bb04",
+      "source": "24098c65c64b1806d030283ae55d01679f986da3b61c9c47dff6a5fc217e9def",
+      "symbols": {
+        "__se_sys_readahead": 36,
+        "do_page_cache_ra": 80,
+        "file_ra_state_init": 56,
+        "folio_alloc_noprof.constprop.0": 32,
+        "folio_put": 56,
+        "force_page_cache_ra": 128,
+        "grow512": 604,
+        "ksys_readahead": 180,
+        "page_cache_async_ra": 400,
+        "page_cache_ra_order": 36,
+        "page_cache_ra_unbounded": 420,
+        "page_cache_sync_ra": 392,
+        "read_pages": 340,
+        "readahead_expand": 432,
+        "readahead_folio": 128,
+        "sys_readahead": 36
+      },
+      "text": 3420
+    }
+  },
+  "unit": "bytes, static call sites"
+}
