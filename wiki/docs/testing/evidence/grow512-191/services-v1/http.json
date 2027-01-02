@@ -1,0 +1,86 @@
+{
+  "http": {
+    "source_sha256": "ed0183c289118479646845d6f42b571f2dea979907eb29bc983277c0e605eb12",
+    "closure_sha256": "7b164f3a22517435857c1e7dec9462a57fd643a30b9edb1786e593ed5016ff24",
+    "rows": [
+      {
+        "label": "get",
+        "offset_ns": 0,
+        "first_body_ns": 1843199,
+        "elapsed_ns": 11085884,
+        "status": 200,
+        "received_B": 1048576,
+        "sha256_match": true
+      },
+      {
+        "label": "start",
+        "offset_ns": 11090984,
+        "first_body_ns": 1089272,
+        "elapsed_ns": 2463726,
+        "status": 206,
+        "received_B": 131072,
+        "sha256_match": true
+      },
+      {
+        "label": "forward",
+        "offset_ns": 13558070,
+        "first_body_ns": 1233332,
+        "elapsed_ns": 2837599,
+        "status": 206,
+        "received_B": 131072,
+        "sha256_match": true
+      },
+      {
+        "label": "backward",
+        "offset_ns": 16399509,
+        "first_body_ns": 986310,
+        "elapsed_ns": 2354594,
+        "status": 206,
+        "received_B": 131072,
+        "sha256_match": true
+      },
+      {
+        "label": "interrupt",
+        "offset_ns": 18758003,
+        "first_body_ns": 1275163,
+        "elapsed_ns": 2063541,
+        "status": 206,
+        "received_B": 65536,
+        "sha256_match": true
+      },
+      {
+        "label": "resume",
+        "offset_ns": 20825234,
+        "first_body_ns": 1266144,
+        "elapsed_ns": 3229764,
+        "status": 206,
+        "received_B": 196608,
+        "sha256_match": true
+      }
+    ]
+  },
+  "http-mixed": {
+    "source_sha256": "25f90d5c07887827c8eac2fce364466396e878c3a673a0c4e00e00818ff7cbdf",
+    "closure_sha256": "6dea9c223b57e1e44e8d9fe8be224f6b132eadcee27a31b3f38be34367dcc764",
+    "rows": [
+      {
+        "label": "get",
+        "offset_ns": 817177854,
+        "first_body_ns": 4071832,
+        "elapsed_ns": 22096397,
+        "status": 200,
+        "received_B": 1048576,
+        "sha256_match": true
+      },
+      {
+        "label": "start",
+        "offset_ns": 839278711,
+        "first_body_ns": 2175573,
+        "elapsed_ns": 6134683,
+        "status": 206,
+        "received_B": 131072,
+        "sha256_match": true
+      }
+    ]
+  }
+}

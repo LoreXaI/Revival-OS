@@ -1,0 +1,40 @@
+{
+  "topic": "grow512-191",
+  "version": "services-v1",
+  "sources": [
+    {
+      "commit": "50d6ea68756802343abf1d82e9e714cfa85f7694",
+      "path": "wiki/docs/testing/grow512-191.md",
+      "sha256": "564b80d2ec6972f896c20a1880db136524db7df43f845123a1b0e4bf8bdedfc1"
+    },
+    {
+      "commit": "50d6ea68756802343abf1d82e9e714cfa85f7694",
+      "path": "wiki/docs/testing/evidence/grow512-191/installed-v1/operation.json",
+      "sha256": "10106ecee0f7c2cb1f32f303382743ff13a24d911d2c9da2d2344f0101348fb0"
+    },
+    {
+      "commit": "50d6ea68756802343abf1d82e9e714cfa85f7694",
+      "path": "wiki/docs/testing/evidence/raid1-read-03/physical-v1/local.json",
+      "sha256": "9769817aff22b3e434d3463cda9f0f16122cc3394949737ef7292c33b26970cb"
+    },
+    {
+      "commit": "50d6ea68756802343abf1d82e9e714cfa85f7694",
+      "path": "kernel/grow512-191/grow512.patch",
+      "sha256": "08ccdc9a5d92f95678966b2bb2cf433a0e9936edf4267929c474e54f24cb6616"
+    }
+  ],
+  "attachments": {
+    "http.json": "47b11d555dbff6891f1180bf38f0186cb8ad931dbc1e828d41e6c46e35dba9e2",
+    "local.json": "5407daa452548afd5a5f06a71d409fa868e13721cc3d8573d73b297a354fdb22",
+    "nfs.json": "69365959f0f6ca2486d875d6825979f59a81d99ab85271fc49de6ea83e634e79",
+    "receipts.json": "adb24ebb954d3290440b20dbde0143abd3dedfffe3ea4df1e8819c4a3f2fcc51",
+    "replay.py": "13d91bb365debc0ec37136c1de0e097adbd7a61e074df7935832e7db30ec30d9",
+    "standby.json": "338b0dca3f4d9aa43f6f84023621258afe432b1b36ebef5c74d9e80938c52c25"
+  },
+  "conditions": "2027-01-02, TS-419P+, ordinary GROW512 and RC2, two HDD, MD128. Cold 5 GiB synthetic primary at 1 GiB. Separate 1 MiB file. Ordinary NFSv3 TCP rsize 256 KiB. PC offline work at low priority allowed.",
+  "units": "Binary KiB/MiB. Local step_ns is incremental per full MiB, tail_ns covers fractional remainder. NFS delivery_ns is cumulative per MiB. CPU raw ticks HZ100, Linux block stat deltas with 512 B sectors. IRQ sata_mv PCI. HTTP times in ns from operation start, offset from NFS reader start for mixed and first GET otherwise.",
+  "result": "Local mean thresholds met against historical REF. NFS and HTTP contents verified. Single-reader NFS pauses over 400 ms remain unresolved.",
+  "limits": "Different boots. No matched H3 service reference, no diagnostic grant counter. No SMB encrypted transfer or ReadyMedia playback. First NFS transfer excluded from client statistics. Private raw frames and identifiers kept outside Git.",
+  "transformation": "Subtract before from drained for disk, VM, RPC, IRQ and CPU counters. Exclude first MiB from nearest-rank p99. Keep only relative times, aggregate counters and source digests. Native status refers to samples at frame endpoints.",
+  "reproduce": "In services-v1 run sha256sum -c SHA256SUMS.txt and python3 -B replay.py with the original relative path to raid1-read-03/physical-v1. Raw verification requires private grow512-191/b/qual."
+}
