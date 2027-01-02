@@ -108,7 +108,16 @@ PAYLOAD='13075fc05c7ca998f5bae152157908855ed28ce2ad29928af69e78b57ed02f38'
 BIG='83f54a0d1be4eb2c3156baee703a88e3bda1ee710dfa3cb4322264db10f8780d'
 
 
-def markers(text, mode):
+def geometry(mode,events):
+    residue=64 if mode.startswith('E') else 32
+    expected=[[4128,4160,4288-residue]]
+    for base in range(4288,4864,128):
+        expected.append([base-residue,base,base+128-residue])
+    return expected,([[p,32] for p in range(3968,4160,32)]+
+                     [[p,128] for p in range(4160,4864,128)])
+
+
+def markers(text, mode, wide=geometry):
     result=check_console(text,'native-U',0,True,True)
     require('NEGATIVE-SHA\n' in text and 'NEGATIVE-ABI\n' in text and
             'IDENTITY LDMIA-U\n' in text,'module')
@@ -129,12 +138,8 @@ def markers(text, mode):
         completed=[a for e,a,b,c in events if e=='end' and not b]
         require(sorted(completed)==list(range(3968,4864,16)),'endio coverage')
         if phase in ('healthy','restored'):
-            residue=64 if mode.startswith('E') else 32
-            expected=[[4128,4160,4288-residue]]
-            for base in range(4288,4864,128):
-                expected.append([base-residue,base,base+128-residue])
-            require(grow==expected and bio==[[p,32] for p in range(3968,4160,32)]+
-                    [[p,128] for p in range(4160,4864,128)],phase)
+            expected,requests=wide(mode,events)
+            require(grow==expected and bio==requests,phase)
         else:
             require(not grow and bio==[[p,32] for p in range(3968,4864,32)],phase)
         result['buffered'][phase]=dict(sync_action=action,degraded=degraded,
@@ -142,7 +147,7 @@ def markers(text, mode):
     return result
 
 
-def reduce(out,mode):
+def reduce(out,mode,wide=geometry):
     trial=out/'run/fault0'
     pins=json.loads((out/'build.json').read_text())
     opts=json.loads((out/'run/options.json').read_text())
@@ -160,15 +165,16 @@ def reduce(out,mode):
             kit['fault.sh']==digest(out/'runner/retry.sh') and
             digest(out/'runner/buffer.sh')==digest(HERE/'md.sh'),'kit')
     text=(trial/'console').read_bytes().decode().replace('\r','')
-    checks=markers(text,mode)
+    checks=markers(text,mode,wide)
+    first=checks['buffered']['healthy']['grants'][0][0]
     negatives=['I/O error, dev sdb','rescheduling sector 32768','I/O error, dev sdd',
                '32768 128','BAD-RANGE-OK','SYNC 0 0','MEMBER sdc','REPLACEMENT-OK',
-               'GF-END recover','GF-END check','GF-END degraded',BIG,'grow 4128',
+               'GF-END recover','GF-END check','GF-END degraded',BIG,f'grow {first}',
                'GF-END restored','VERIFIED LDMIA-U']
     for witness in negatives:
         require(witness in text,witness)
         try:
-            markers(text.replace(witness,'missing',1),mode)
+            markers(text.replace(witness,'missing',1),mode,wide)
         except ValueError:
             continue
         raise ValueError('accepted omission '+witness)
