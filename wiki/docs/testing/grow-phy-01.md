@@ -252,7 +252,7 @@ Accettiamo la coda di latenza di P3 e il costo di P10. In P10 il confronto integ
 
 | Percorso | Riscontro sul NAS | Limite |
 |---|---|---|
-| HTTP e HTTPS | P6 da disco. TLS 1.3 AES-256-GCM, 264 MiB a 8,39 MiB/s, Range da 16 MiB, interruzione a 2 MiB e ripresa dei 6 MiB rimanenti | Contenuti sintetici verificati |
+| HTTP e HTTPS | P6 da disco. TLS 1.3 AES-256-GCM, 264 MiB a 8,39 MiB/s, Range da 16 MiB, interruzione a 2 MiB e ripresa dei 6 MiB rimanenti | Contenuti sintetici verificati. Il listener di prova usa AES-256-GCM. La dashboard [preferisce ChaCha20](grow512-191.md) |
 | SMB 3.1.1 | 264 MiB con firma AES-128-CMAC a 11,61 MiB/s e con cifratura AES-128-CCM a 6,07 MiB/s | Samba isolata, senza la variabile ordinaria `REVIVAL_CCM_LAB=afalg`. Nessun confronto di velocità con il percorso accelerato |
 | CIFS Linux | 264 MiB verificati, 3.1.1 con `seal`, 6,47 MiB/s | Mount privato in sola lettura, poi smontato |
 | ReadyMedia | Catalogo e listener confinati, servizio ordinario lasciato spento | Risposta 206 non attestata, limite già presente su G512. Riproduzione e seek non qualificati |

@@ -1,0 +1,117 @@
+{
+  "attachments": {
+    "checks.json": "ddcbd1dad7586485807dbb6d9a1df2b5fa847aa3e393e2ccba6a91f4af4865f5"
+  },
+  "campaign": "UID-191",
+  "conditions": {
+    "boots": {
+      "base": 2,
+      "groups": 4,
+      "users": 5
+    },
+    "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "kernel_sha256": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "legacy_groups_sha256": "6312a8a4bc722ce571069265bd9421e6bc6faec09405e3604b6743a8c306bcee",
+    "machine": "VersatilePB ARM926, 256 MiB, QEMU 10.2.1, no NIC, init=/bin/sh, synthetic p2",
+    "root_rc2_sha256": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa"
+  },
+  "exclusions": [
+    "Initial SFTP fixture lacked a group grant. The corrected test uses one legal group before varying UID.",
+    "Initial group rollback fixture used RC2 for the old root. RC2 already supports GID 3116. Only the corrected legacy 6312a8a4 replay counts."
+  ],
+  "limits": "No live account changes, service login, throughput measurement, power failure test or signed p1 deployment.",
+  "physical": false,
+  "private_sha256": {
+    "base-status": "dc7b5078bf1652c3320dc55f91b9a155b66ee56a0ae809d5c563bff92bb6e976",
+    "base-test.log": "1f7b58b52d29a15f55a51c01b7a2b90e1780e4b8d29b882fecc50fadba0dcb79",
+    "build.sh": "f9a6e936c531a3409d669aa470c68054feb711e50c5bf72eebff1db73728b6c3",
+    "check-web.c": "57b3ff72b0504eda2ad3a45ac4b15e0440ba05193bc577b11b8cf8a1c4554d8e",
+    "env": "95ced494efb1053a3e813bf16b6530792c5c1409853a65aef53d58fc8918e205",
+    "groups-status2": "37ff73ea989823bf634dd6cd9a54c1777e7ba5ae055f2cac82c2388078496d9b",
+    "guest.sh": "030021865b9592fb127a2e81856e397b7ebdee2f970410b3207c4cc13c512248",
+    "host-status-2": "f046a0034ccdf2337d06de6d24376305bf5c4879f5911d5ead87d0e3ed150194",
+    "r2.sha256": "85eb411faaac3aa5628d9c9d91f20157a33848fba505c813270a3ecc6a362be6",
+    "r3.sha256": "85eb411faaac3aa5628d9c9d91f20157a33848fba505c813270a3ecc6a362be6",
+    "sat-groups2.log": "fdc80729a04656138f59747c33472be1e510d29742e0601debed1ec988cf69fd",
+    "sat-users.log": "a766bc3b50880133c8f21882ad7aa66db109117d9bab21b2f08513f4392656ae",
+    "users-status": "7acb94ee08bb6f6000951d999f632cba2b1050ec09b7339762dfc49d68953246",
+    "web-status": "d11e0ad58efba694fefa876ca3c120826b91f1132f0cb8cdd6f0b7e6617f3b25"
+  },
+  "rebuild": {
+    "changed_4096_byte_blocks": 88,
+    "commit": "ba504abdd2e74cd846cfe2e8d6da7c9768060c0a",
+    "p1": "b87a22aaac4ffdcdbd29cf46bebe85b801e5c11dcce345d8e762ce94fc319df3"
+  },
+  "reproduce": [
+    "Run bash buildroot/full-system/access/test-group-ids.sh using native Jansson, OpenSSL and ASan/UBSan.",
+    "Run tools/uid-191/README.md at ba504abd with the original RC2 image and compare the four staged ELF hashes and p1 digest.",
+    "Overlay the four indicated ARM executables on a copy of RC2. Use test-native-accounts-qemu.py on disposable media as documented in testing/accounts.md. Use RC2 for --saturated-users, pre-extension r5 for --saturated-groups and no legacy option for base.",
+    "The additional managed_identity() unit check uses private host test check-web.c with synthetic NSS. Binary inputs, console logs and local scripts require the private UID-191 archive."
+  ],
+  "sources": [
+    {
+      "commit": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+      "path": "buildroot/full-system/access/native-ids.h",
+      "sha256": "02a639663335d85fb35c3a57a95732c621be77d96417e86d012a5c6645642f99"
+    },
+    {
+      "commit": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+      "path": "buildroot/full-system/access/revival-access.c",
+      "sha256": "b79cb5ad24832bfcc4537cdb6b5eb1d7482b29467dd4e0b1d44795d8ba0c58d4"
+    },
+    {
+      "commit": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+      "path": "buildroot/full-system/access/revival-accounts.c",
+      "sha256": "1e33dad9856601dd92bd24bbfee8da0029fa5afd53639bd2639a22a51c4958e3"
+    },
+    {
+      "commit": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+      "path": "buildroot/full-system/access/test-group-ids.c",
+      "sha256": "65fb68b8d526ea551296e18a7bf3e963080b0bdc6da444bd48a43f9b6a5af152"
+    },
+    {
+      "commit": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+      "path": "buildroot/full-system/access/test-native-accounts-qemu.py",
+      "sha256": "90baf7ad059ffd041827c418185792b8bb6ae3926bed1ad9d0dda824fd7824b8"
+    },
+    {
+      "commit": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+      "path": "buildroot/full-system/access/test-primary-permission.c",
+      "sha256": "cd29c59996d1f51dab6293244ceb0641aff256ee3bd8e7b2c5e31e7e41ff88c7"
+    },
+    {
+      "commit": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+      "path": "buildroot/full-system/remote-access/sftp-data.c",
+      "sha256": "89d2172e704f404732900038865487be5c12e6363119083215889588a5e5a2ec"
+    },
+    {
+      "commit": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+      "path": "buildroot/full-system/remote-access/test-sftp-group-ids.c",
+      "sha256": "5a632330daf063131dccf71739047771d7bd3dc2132fb52a3c810c2a9cb28d8b"
+    },
+    {
+      "commit": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+      "path": "buildroot/package/revival-lan-observer/web-session.c",
+      "sha256": "c8ea5264e80ee04d880424612a2fa74b55da0af27270207bc8e5878bd6a2fa9e"
+    },
+    {
+      "commit": "ba504abdd2e74cd846cfe2e8d6da7c9768060c0a",
+      "path": "tools/uid-191/build.sh",
+      "sha256": "03eee95ac50416d342674d977862bac8f418168f719a90c8aec287e1726e1b18"
+    },
+    {
+      "commit": "ba504abdd2e74cd846cfe2e8d6da7c9768060c0a",
+      "path": "tools/uid-191/compose-rc2.py",
+      "sha256": "ce5623e820f1bc1726e33f9a528628d6024b1e8d27bed86c8085f3fe68d2fd9c"
+    },
+    {
+      "commit": "ba504abdd2e74cd846cfe2e8d6da7c9768060c0a",
+      "path": "tools/smart-final-01/layer.py",
+      "sha256": "8d7f4e830cd968acf4a036f7a850c29293659add24baf2dd7046d1ed6e1c937e"
+    }
+  ],
+  "topic": "accounts",
+  "transform": "Keep PASS lines excluding root partition hashes, host status and file digests. No credentials or raw console logs.",
+  "units": "UID/GID, bytes, boot count",
+  "version": "uid-191-c-v1"
+}

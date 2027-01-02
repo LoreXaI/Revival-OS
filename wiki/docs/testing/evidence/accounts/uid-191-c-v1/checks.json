@@ -1,0 +1,43 @@
+{
+  "arm_sha256": {
+    "usr/libexec/revival-observer/admin-broker": "dcb92bd3444a1b8f3b727c9a87d8ae3263f3eb3c24c2089b42b509f4d96c5f6e",
+    "usr/sbin/revival-access": "d59a359502557334d3d4dede1348e60b629549d2a2c31557baaa748bf785c68e",
+    "usr/sbin/revival-accounts": "637a37c3925d1c14fa86f244796113e001f8685a3c66fe666aa50815c1664d35",
+    "usr/sbin/revival-sftp-data": "949536ed33a6c8934bf07e521a90904f6ab15fcaa2b67a313ede95390081a517"
+  },
+  "base-status": [
+    "PASS publication receipt, failed projection, drift, lock contention, bootstrap and revision revocation",
+    "PASS restart restores effective native files; retired UID held and technical accounts retained"
+  ],
+  "groups-status2": [
+    "PASS 2 live + 14 retired groups, GID 3116 publication, share policy and removal",
+    "PASS original p1 still publishes the same users, groups and primary grant after retirement",
+    "PASS restart preserves users, last administrator and policy, GID 3117 allocated without reuse"
+  ],
+  "host": [
+    "regular",
+    "PASS native users, locked vs retired, bit 63, UID gaps, ledger, exhaustion",
+    "PASS native group limits, retirement, interrupted reservation and malformed records",
+    "PASS Samba share policy validation, POSIX group grants and revocation",
+    "PASS SFTP native GID range, grant count and duplicate rejection",
+    "Access response, 16 SMB-only + 32 linked, single legacy GID: 7010/8192 bytes",
+    "PASS Samba primary policy, group renderer, read-only cap, unavailable identities and response budget",
+    "sanitized",
+    "PASS native users, locked vs retired, bit 63, UID gaps, ledger, exhaustion",
+    "PASS native group limits, retirement, interrupted reservation and malformed records",
+    "PASS Samba share policy validation, POSIX group grants and revocation",
+    "PASS SFTP native GID range, grant count and duplicate rejection",
+    "Access response, 16 SMB-only + 32 linked, single legacy GID: 7010/8192 bytes",
+    "PASS Samba primary policy, group renderer, read-only cap, unavailable identities and response budget"
+  ],
+  "users-status": [
+    "PASS old root reproduces account_limit with 4 active and 28 retired",
+    "PASS UID 3032, old identities, password, group membership and last admin",
+    "PASS reboot, missing/mismatched ledger refused, removal and reservation",
+    "PASS legacy after retirement can still write groups and publish admin",
+    "PASS extended root after rollback allocates UID 3033, never reuses 3032"
+  ],
+  "web-status": [
+    "PASS web managed_identity UID bounds, primary GID and administrator membership using synthetic NSS"
+  ]
+}

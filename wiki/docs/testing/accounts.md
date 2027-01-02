@@ -66,3 +66,33 @@ Le condivisioni ordinarie continuano a usare l’identità di servizio dove prev
 | Migrazione | Progettare prima il controllo in sola lettura delle differenze, poi una copia di prova con verifica di integrità, account tecnici e ritorno completo. Nessuna trasformazione automatica dei file esistenti. |
 
 Per dati esistenti verificare tutti i percorsi prima di modificare i permessi. L’area privata del collaudo SMB è disattivata e non costituisce un nuovo export NFS per le prove di trasporto.
+
+## Posti disponibili dopo la cancellazione di un utente
+
+**UID-191, candidata 1.91, [patch ac6e8980](https://github.com/LoreXaI/Revival-OS/commit/ac6e8980303b5e84f19c1f4f59add0d7d18420c3).** Una cancellazione libera un posto per un altro utente. Il blocco della password mantiene il posto occupato. Il limite simultaneo resta di 32 persone. Nome e UID ritirati restano riservati per impedire che il nuovo utente erediti file o concessioni. La versione precedente contava anche i ritirati nel limite di 32. Sul [banco E256-M16](grow-phy-01.md) erano presenti quattro utenti pubblicati e 28 prenotazioni ritirate.
+
+### Persistenza e ritorno
+
+Le prime 32 righe conservano gli UID da 3000 a 3031. Dopo l'ultima riga storica, il gestore riserva in ordine fino a 224 ulteriori identificativi da 3032 a 3255. Il registro è finito. Come per i [gruppi](samba-s1.md#gruppi-nativi-nella-r5-corretta), una creazione interrotta dopo la prenotazione può consumare un identificativo senza pubblicare l'utente. Il gestore conserva su p2 il file privato `user-ids` accanto ad `accounts/`, sotto il medesimo blocco di scrittura. La prenotazione viene sincronizzata prima della pubblicazione. Dopo la cancellazione di un utente esteso il suo nome resta nel registro. Ripristinare insieme l'intera p2, comprese prenotazioni, account e autorizzazioni. La perdita del solo registro dopo il ritiro di tutti gli utenti estesi è indistinguibile da una configurazione storica.
+
+Per la prima creazione estesa attendere che la p1 compatibile sia installata e confermata. Una sostituzione temporanea in RAM consente di verificare la lettura del vecchio stato. Al riavvio la RC2 originale `67d1d758` rifiuterebbe un registro con UID estesi attivi, con rischio di perdere anche l'accesso amministrativo. Per il ritorno programmato verificare prima che rimanga un amministratore valido fra gli utenti storici. Ritirare con le operazioni autorizzate le concessioni SMB e SFTP e le identità estese, verificare la pubblicazione, conservare `user-ids` sulla p2 e solo allora ripristinare la p1 precedente. In caso di impedimento mantenere la versione compatibile.
+
+### Prova riproducibile nel guest
+
+Su p2 sintetica la RC2 ha riprodotto il rifiuto con quattro utenti presenti e 28 ritirati. La patch ha assegnato 3032, conservato utenti e gruppi al riavvio e respinto un registro mancante o incoerente con l'identità attiva. Dopo il ritiro, la RC2 ha pubblicato l'amministratore e modificato i gruppi. Ripristinando la patch, il nome ritirato è rimasto indisponibile e l'UID successivo è stato 3033.
+
+Gli undici avvii ARM926 comprendono cinque per gli utenti, due di regressione ordinaria e quattro per i gruppi. Per questi ultimi il riferimento storico è la r5 `6312a8a4`. La RC2 comprende già i GID estesi. Le prove host includono limiti dei permessi SMB e SFTP, appartenenze, ultimo bit della maschera, record malformati e saturazione. Il controllo web usa identità sintetiche. Restano distinti l'avvio dei servizi reali e le misure di trasferimento.
+
+[Esiti e impronte ELF](evidence/accounts/uid-191-c-v1/checks.json) · [Manifesto, riproduzione ed esclusioni](evidence/accounts/uid-191-c-v1/manifest.json) · [Impronte](evidence/accounts/uid-191-c-v1/SHA256SUMS.txt)
+
+La [ricetta ba504abd](https://github.com/LoreXaI/Revival-OS/tree/ba504abdd2e74cd846cfe2e8d6da7c9768060c0a/tools/uid-191) ha riprodotto i quattro ELF e la p1 `b87a22aa` con 88 blocchi da 4 KiB modificati. Per ripetere la prova servono le immagini del manifesto, un disco di prova ARM926 con p2 vuota e i quattro eseguibili ARM nelle posizioni relative sotto `OVERLAY`. Usare copie di laboratorio. Il runner duplica il disco prima di preparare la fixture.
+
+~~~bash
+bash buildroot/full-system/access/test-group-ids.sh
+probe=buildroot/full-system/access/test-native-accounts-qemu.py
+args=(--qemu "$QEMU_ARM" --kernel "$KERNEL" --dtb "$DTB" --dtc "$DTC" --cc "$CC"
+      --disk "$TEST_DISK" --overlay "$OVERLAY" --root "$RC2")
+python3 -B "$probe" "${args[@]}" --log "$OUT/base.log"
+python3 -B "$probe" "${args[@]}" --log "$OUT/users.log" --saturated-users --legacy-root "$RC2"
+python3 -B "$probe" "${args[@]}" --log "$OUT/groups.log" --saturated-groups --legacy-root "$R5"
+~~~

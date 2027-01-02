@@ -1,10 +1,29 @@
 # Changelog 1.91 rispetto alla stabile 1.90
 
-**1.91-rc2 · 1 gennaio 2027** · [Tag sorgente](https://github.com/LoreXaI/Revival-OS/tree/v1.91-rc2) · [Composizione H3](testing/h3-191.md) · [Risultati e limiti](testing/smart-final-01.md). La [1.90](testing/v1.90.md) rimane stabile.
+## Dopo il tag 1.91-rc2
+
+**2 gennaio 2027 · ramo `candidate/1.91`**. [Differenze dal tag fino a ba504abd](https://github.com/LoreXaI/Revival-OS/compare/v1.91-rc2...ba504abdd2e74cd846cfe2e8d6da7c9768060c0a). Le modifiche seguenti sono successive al tag del 1° gennaio. La versione visualizzata resta 1.91-rc2. Per distinguere le immagini di sistema usare l’impronta della partizione USB p1.
+
+### Utenti e permessi
+
+- **[UID-191](testing/accounts.md#posti-disponibili-dopo-la-cancellazione-di-un-utente)** libera un posto quando si elimina un utente. Prima, quattro utenti presenti e 28 cancellati bastavano a bloccare ogni nuova creazione. Ora sono ammessi fino a 32 utenti contemporanei, inclusi quelli con password bloccata. Nome e UID ritirati restano riservati. Il gestore può assegnare altri 224 UID dopo i primi 32.
+- La [correzione ac6e8980](https://github.com/LoreXaI/Revival-OS/commit/ac6e8980303b5e84f19c1f4f59add0d7d18420c3) allinea gestione account, Samba, SFTP e accesso web. La [ricetta di composizione](https://github.com/LoreXaI/Revival-OS/tree/ba504abdd2e74cd846cfe2e8d6da7c9768060c0a/tools/uid-191) riproduce la p1 `b87a22aa` dalla `67d1d758` cambiando solo quattro programmi. Kernel e NOR invariati. [Prove con utenti sintetici e ritorno in ARM926](testing/evidence/accounts/uid-191-c-v1/checks.json).
+- **Prima di creare utenti con UID oltre 3031** occorre confermare l’avvio della p1 compatibile. La sola prova in RAM sulla vecchia p1 non garantisce la lettura del registro al riavvio. Per tornare alla versione precedente seguire la [procedura di ritiro](testing/accounts.md#persistenza-e-ritorno).
+
+### Letture sequenziali e servizi
+
+- **[GROW512](testing/grow512-191.md)** ha introdotto l’anticipo selettivo su ext4 e RAID1. Nel confronto locale con READ-03 le richieste al disco sono diminuite del 70,3% e il tempo CPU del lettore del 10,4%. L’anticipo ordinario MD resta a 128 KiB. [Uso quotidiano](flows/grow512.md).
+- **[E256-M16](testing/grow-phy-01.md)** è il profilo H3 promosso e installato dopo G512. Conserva la finestra da 512 KiB e la soglia da 16 MiB. Rinnova quando restano 256 KiB. Nelle prove fisiche del client NFS ordinario su 264 MiB la banda media è passata da 58,39 a 77,65 MiB/s, le letture da 1.075 a 747 e la CPU NAS da 15,97 a 10,95 ms/MiB. Il divario fra i tre profili è sceso da 36,87 a 14,11 MiB/s. G512 resta disponibile per il ritorno.
+- **Limiti osservati.** A bassa profondità il p99 è salito da 26,21 a 61,00 ms, con una sola apertura G512 e tre E256. Con cache parziale è aumentato il costo CPU, incluso il precarico. Le prove SMB con istanza isolata e HTTPS con AES-256-GCM verificano compatibilità e contenuto. Non misurano il percorso Samba ordinario con CESA né la preferenza ChaCha20 della dashboard.
+- **[NFS-READ-01 e 01B](testing/grow512-191.md#nfs-read-01b-quali-limiti-si-possono-rimuovere-sul-client)** hanno separato l’effetto del client da quello del NAS. Sul client Linux, portare l’anticipo da 128 a 256 KiB ha dimezzato le READ da 2.112 a 1.056 a parità di chiamate applicative. A cache calda la banda è passata da 106,79 a 111,35 MiB/s. Il parametro del PC è stato ripristinato. Nessun automatismo introdotto nel Manager.
+
+## Contenuto del tag 1.91-rc2
+
+**1 gennaio 2027** · [Tag sorgente](https://github.com/LoreXaI/Revival-OS/tree/v1.91-rc2) · [Composizione H3](testing/h3-191.md) · [Risultati e limiti](testing/smart-final-01.md). La [1.90](testing/v1.90.md) rimane stabile.
 
 - **SMART-CORE** riconosce i dischi con DRIVEDB-ADAPTIVE, condivide i campioni termici e conserva la copertura dei singoli membri al riavvio certificato.
 - **SMART-ADMIN** aggiunge pausa e ripresa controllate, stato in dashboard e rinnovo verificato del certificato su richiesta. Il turno esteso fisico è passato da 1/2 a 2/2.
-- **OPT-04 Policy** riduce il lavoro di Health e dei controlli termici. Resta esclusa la variante energetica SAT16. La RC2 `67d1d758` installata sul NAS differisce dalla precedente p1 `464d73db` soltanto per la versione. [Stato dopo il riavvio](testing/raid1-read-03.md). G13 superata in ARM926.
+- **OPT-04 Policy** riduce il lavoro di Health e dei controlli termici. Resta esclusa la variante energetica SAT16. La p1 iniziale della RC2 `67d1d758` differisce dalla precedente p1 `464d73db` soltanto per la versione. [Stato dopo il riavvio](testing/raid1-read-03.md). G13 superata in ARM926.
 
 ## Funzioni conservate dalle revisioni precedenti
 
@@ -14,8 +33,8 @@
 - **Registro dei blocchi difettosi.** [RAID1-BBL-02](testing/raid1-bbl-02.md) aggiunge in SMART la verifica di compatibilità e una procedura amministrativa distinta per predisporre il registro. Sul TS-419P+ sono state verificate due riserve da 4 KiB, predisposte dalla dashboard senza riavvio. La sola ispezione lascia invariati i metadati. L’attivazione sospende i servizi del volume e richiede un backup verificato.
 
 - **Verifica della p1 prima dell’ispezione BBL.** Un percorso duplicato poteva far restituire a `debugfs` un risultato vuoto con codice di uscita zero. Lo [strumento di verifica sul PC](testing/raid1-bbl-02.md#ispezione-del-raid-qnap-legacy) usa ora il percorso assoluto dell’immagine e controlla i messaggi di errore, il contenuto e l’impronta SHA-256 di `storage-protection.sh`. Sei test di regressione superati. La p1 ricomposta è identica a quella allora installata (`bfbc1f3f`).
-- **Servizi dopo l’attivazione BBL.** Le [prove separate SMB3 cifrato e NFSv3](testing/raid1-bbl-02.md#come-hanno-risposto-i-servizi-dopo-il-rimontaggio) hanno confermato lettura e scrittura sul RAID rimontato. L’account temporaneo non poteva accedere alla condivisione principale ed è stato rimosso. Resta da confermare la persistenza delle BBL al prossimo riavvio programmato.
-- **[CPU a riposo](testing/opt-03.md#quanto-assorbe-la-macchina-a-riposo).** Con dashboard chiusa il TS-419P+ ha registrato il 5,75% di CPU globale occupata in 120,45 s. Entrambi i dischi erano in standby ai cinque campioni, con contatori di I/O invariati.
+- **Servizi dopo l’attivazione BBL.** Le [prove separate SMB3 cifrato e NFSv3](testing/raid1-bbl-02.md#come-hanno-risposto-i-servizi-dopo-il-rimontaggio) hanno confermato lettura e scrittura sul RAID rimontato. L’account temporaneo non poteva accedere alla condivisione principale ed è stato rimosso. I [controlli di avvio successivi](testing/grow-phy-01.md#servizi-integrita-e-stato-finale) hanno confermato BBL senza allarmi e turno SMART esteso 2/2.
+- **[CPU a riposo](testing/opt-03.md#quanto-assorbe-la-macchina-a-riposo).** Sulla p1 RC2 `67d1d758` il TS-419P+ ha registrato il 5,12% a dashboard chiusa e il 5,47% con Panoramica aperta, in due finestre da 120,60 s nello stesso avvio con dischi in standby. Il precedente 5,75% si riferisce alla p1 `bfbc1f3f` in 120,45 s.
 
 **[LCD-EVENT sul Feroceon](testing/h3-191.md#lcd-event).** Dopo la rimozione del polling del monitor da 300 ms, il display ha segnalato la disconnessione Ethernet, rilevato il ritorno del collegamento e aggiornato l’indirizzo IP senza ritardo percepibile né intervento manuale sul servizio.
 
@@ -29,13 +48,9 @@ Il parametro del firmware resta invariato.
 
 **[RAID1-READ-03 sul Feroceon](testing/raid1-read-03.md).** Confermato MD128. In 14 letture locali GROW512 e COMPACT hanno ridotto il numero di richieste al disco. Nei due ordini il margine di banda di MD512 è rimasto sotto la dispersione dei riferimenti. Questa campagna si è chiusa senza modificare il firmware.
 
-**2 gennaio 2027 · [E256-M16](testing/grow-phy-01.md).** Promossa nella candidata con p1 RC2 invariata. NFS ordinario +33%, divario fra profili −61,7%. Conservato G512 per il ritorno. Accettati p99 superiore a bassa profondità e maggiore costo CPU con cache parziale.
-
-**2 gennaio 2027 · [GROW512](testing/grow512-191.md).** Integrato nella candidata e installato sul TS-419P+ con p1 RC2 invariata. Nel confronto locale con READ-03, richieste al disco −70,3% e CPU del lettore −10,4%. Trasferimenti NFS integri con pause superiori a 400 ms da chiarire. Verificati GET, Range, ripresa HTTP e standby di entrambi i dischi. MD128 resta il riferimento. La variante aumenta selettivamente la lettura anticipata fino a 512 KiB. [Scheda per l’uso quotidiano](flows/grow512.md).
-
 **Integrità delle copie RAID1.** [RAID1-BBL-01](testing/raid1-bbl-01.md) distingue la sincronizzazione dai settori difettosi residui su RAID1 a due dischi e vincola protezioni, manutenzione e chiusura del ricambio alla verifica delle copie. Il pannello LCD riusa gli eventi attivi e mostra «Copia a rischio», «Rischio 2 copie» o «Verifica copie». La presa visione conserva i comandi esistenti. Non si aggiungono letture dei dischi o timer.
 
-[Confronto dei sorgenti](https://github.com/LoreXaI/Revival-OS/compare/v1.90...f0ca9462f2025a7ade51371bb96d4a884a4598ff) · [Inventario](testing/evidence/h3-191/composizione-v1/changes.tsv) · [Composizione e prove residue](testing/h3-191.md)
+[Confronto storico dei sorgenti fino a f0ca946](https://github.com/LoreXaI/Revival-OS/compare/v1.90...f0ca9462f2025a7ade51371bb96d4a884a4598ff) · [Inventario](testing/evidence/h3-191/composizione-v1/changes.tsv) · [Composizione e prove residue](testing/h3-191.md)
 
 Il confronto tra `v1.90` e `f0ca946` comprende 965 file aggiunti, 186 modificati, 4 rimossi e 1 rinominato. L’inventario include anche prove e documentazione.
 
