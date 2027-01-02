@@ -12,6 +12,14 @@ int main(void)
         "{\"name\":\"Test\",\"directory\":\"Test\",\"groups\":[]}]}",0,NULL);
     assert(record);
     json_t *groups=json_object_get(json_array_get(json_object_get(record,"shares"),0),"groups");
+    json_t *users=json_object_get(record,"accounts");
+    assert(!json_array_append_new(groups,json_pack("{s:i,s:s}","gid",3101,"permission","read")));
+    for (int id=2999;id<=3256;id++) {
+        assert(!json_array_set_new(users,0,json_integer(id)));
+        assert(parse_policy(record,false,&policy)==(id>=3000 && id<=3255));
+    }
+    assert(!json_array_set_new(users,0,json_integer(3032)));
+    assert(!json_array_clear(groups));
     for (int id=3099;id<=3356;id++) {
         assert(!json_array_append_new(groups,json_pack("{s:i,s:s}","gid",id,"permission","read")));
         assert(parse_policy(record,false,&policy)==(id>=3100 && id<=3355));

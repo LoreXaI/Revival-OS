@@ -156,10 +156,10 @@ static void capacity(void)
     json_auto_t *record = json_pack("{s:i,s:i,s:[],s:[]}", "version", 2, "generation", 1, "users", "native");
     for (unsigned list = 0; list < 2; list++) {
         json_t *array = json_object_get(record, list ? "native" : "users");
-        unsigned count = list ? MAX_NATIVE_UID - MIN_NATIVE_UID + 1 : MAX_USERS;
+        unsigned count = list ? MAX_NATIVE_USERS : MAX_USERS;
         for (unsigned i = 0; i < count; i++) {
             char name[25];
-            unsigned uid = i + (list ? MIN_NATIVE_UID : FIRST_UID);
+            unsigned uid = list ? MAX_NATIVE_UID - i : FIRST_UID + i;
             assert(snprintf(name, sizeof(name), "fixture%017u", uid) == 24);
             json_t *item = json_pack("{s:s,s:i,s:s}", "name", name, "uid", (int)uid, "permission", list ? "groups" : "write");
             if (list) assert(!json_object_set_new(item, "syncing", json_false()));

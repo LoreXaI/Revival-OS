@@ -22,7 +22,7 @@ static bool ids(struct accounts *db,const char *text)
 {
     FILE *f=fmemopen((void *)text,strlen(text),"r");
     assert(f);
-    bool ok=read_ids(f,db);
+    bool ok=read_ids(f,db,false);
     assert(!fclose(f));
     return ok;
 }
@@ -113,8 +113,52 @@ static void interrupted_create(void)
     assert(!compatible_base(&db,"unrelated:x:3116:\n"));
 }
 
+static void user_slots(void)
+{
+    struct accounts db={0};
+    for (unsigned i=0;i<LEGACY_USERS+MAX_NATIVE_USERS;i++) {
+        struct person *p=&db.person[db.users++];
+        p->uid=FIRST_UID+i;
+        snprintf(p->name,sizeof(p->name),"user%u",p->uid);
+        strcpy(p->hash,i<LEGACY_USERS ? "!!" : "!");
+    }
+    assert(active_users(&db)==MAX_NATIVE_USERS);
+    assert(parse(&db,"revival-admin:x:3100:user3032,user3063\n"));
+    assert(db.group[0].membership==((UINT64_C(1)<<32)|(UINT64_C(1)<<63)));
+    change(&db,"account-create","excess","account_limit");
+    change(&db,"account-remove","user3032",NULL);
+    assert(db.group[0].membership==(UINT64_C(1)<<63));
+    struct accounts next={0};
+    for (enum file_kind kind=PW;kind<=SH;kind++) {
+        if (kind==GR) continue;
+        FILE *f=tmpfile();
+        assert(f && emit(f,kind,&db,false) && ftell(f)<=LIMIT);
+        rewind(f);
+        assert(kind==PW ? read_passwd(f,&next) : read_shadow(f,&next));
+        assert(!fclose(f));
+    }
+    assert(next.users==63 && active_users(&next)==31);
+    assert(who(&next,"user3063")==62 && next.person[62].uid==3063);
+    assert(who(&next,"user3032")==-1);
+    FILE *f=tmpfile();
+    assert(f && fprintf(f,"v1:224\n")>0);
+    for (int i=3032;i<=3255;i++) assert(fprintf(f,"%d:user%d\n",i,i)>0);
+    rewind(f);
+    assert(read_ids(f,&next,true) && !fclose(f));
+    assert(user_reserved(&next,"user3032") && user_reserved(&next,"user3255"));
+    change(&next,"account-create","beyond","account_limit");
+    const char *invalid[]={"v1:225\n","v1:1\n3032:user3001\n","v1:1\n3032:revival-admin\n",
+        "v1:1\n3033:gap\n","v1:2\n3032:a\n3033:a\n","v1:1\n3032:truncated"};
+    for (size_t i=0;i<sizeof(invalid)/sizeof(*invalid);i++) {
+        f=fmemopen((void *)invalid[i],strlen(invalid[i]),"r");
+        assert(f && !read_ids(f,&next,true) && !fclose(f));
+    }
+    puts("PASS native users, locked vs retired, bit 63, UID gaps, ledger, exhaustion");
+}
+
 int main(void)
 {
+    user_slots();
     lifecycle();
     interrupted_create();
     const char *bad[]={

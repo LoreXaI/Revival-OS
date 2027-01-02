@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "web-session.h"
+#include "../../full-system/access/native-ids.h"
 
 #include <crypt.h>
 #include <errno.h>
@@ -140,7 +141,7 @@ static bool managed_identity(const char *name, struct account_identity *identity
     struct group role, *group;
     char users[2048], groups[2048];
     if (getpwnam_r(name, &account, users, sizeof(users), &entry) || !entry ||
-        entry->pw_uid < 3000 || entry->pw_uid > 3031 || entry->pw_gid != 65534 ||
+        entry->pw_uid < MIN_NATIVE_UID || entry->pw_uid > MAX_NATIVE_UID || entry->pw_gid != 65534 ||
         strcmp(entry->pw_shell, "/bin/false") ||
         getgrnam_r("revival-admin", &role, groups, sizeof(groups), &group) ||
         !group || group->gr_gid != 3100)

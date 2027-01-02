@@ -69,8 +69,7 @@
 #define BASE RUNTIME "/access-passwd-base"
 #define OVERLAY RUNTIME "/access-passwd"
 #define MAX_USERS 16
-#define MIN_NATIVE_UID 3000
-#define MAX_NATIVE_UID 3031
+#include "native-ids.h"
 #define ACCESS_LIMIT 8192
 #define MAX_REQUEST 3072
 #define FIRST_UID 2000
@@ -183,7 +182,7 @@ static bool valid_record(json_t *record)
     }
     if (version == 2) {
         json_t *native = json_object_get(record, "native");
-        if (!json_is_array(native) || json_array_size(native) > MAX_NATIVE_UID - MIN_NATIVE_UID + 1)
+        if (!json_is_array(native) || json_array_size(native) > MAX_NATIVE_USERS)
             return false;
         json_array_foreach(native, index, user) {
             const char *name = field(user, "name");
@@ -795,7 +794,7 @@ static void emit_group_users(FILE *fp, const json_t *users, const struct share_e
     fprintf(fp, "\n    valid users = revival");
     size_t row;
     json_t *user;
-    const char *readers[MAX_NATIVE_UID - MIN_NATIVE_UID + 1];
+    const char *readers[MAX_NATIVE_USERS];
     size_t reader_count = 0;
     json_array_foreach(users, row, user) {
         const char *name = field(user, "name");

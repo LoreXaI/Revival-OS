@@ -32,9 +32,12 @@
 #define ACCESS "/usr/sbin/revival-access"
 #define SAMBA "/usr/sbin/revival-smb-read-only"
 #define SFTP_DATA "/usr/sbin/revival-sftp-data"
-#define MAX_USERS 32
+#include "native-ids.h"
+#define LEGACY_USERS 32
+#define USER_IDS "user-ids"
+#define LAST_LEGACY_UID (MIN_NATIVE_UID + LEGACY_USERS - 1)
 #define MAX_ACTIVE_GROUPS 16
-#define FIRST_UID 3000
+#define FIRST_UID MIN_NATIVE_UID
 #define FIRST_GID MANAGED_FIRST_GID
 #define LAST_LEGACY_GID 3115
 #define LEGACY_GROUPS (LAST_LEGACY_GID - FIRST_GID + 1)
@@ -45,21 +48,28 @@
 
 struct person {
     char name[25], hash[108];
+    unsigned uid;
 };
 struct role_group {
     char name[25];
     unsigned gid;
-    unsigned membership;
+    uint64_t membership;
     bool retired;
 };
 struct accounts {
     size_t users, groups;
-    struct person person[MAX_USERS];
+    /* Keep historical rows intact, including tombstones. Only active
+     * extensions occupy rows. Membership bits index rows, never UIDs. */
+    struct person person[LEGACY_USERS + MAX_NATIVE_USERS];
+    unsigned user_issued;
+    char user_reserved[MAX_NATIVE_UID - LAST_LEGACY_UID][25];
     struct role_group group[LEGACY_GROUPS + MAX_ACTIVE_GROUPS];
     unsigned issued;
     char reserved[MANAGED_LAST_GID - LAST_LEGACY_GID][25];
     char revision[65], generation[33];
 };
+
+_Static_assert(LEGACY_USERS + MAX_NATIVE_USERS <= 64, "membership mask");
 
 static const char *const paths[] = {"passwd", "group", "shadow"};
 enum file_kind { PW, GR, SH };
@@ -137,6 +147,22 @@ static int who(const struct accounts *db,const char *name)
     return -1;
 }
 
+static bool user_reserved(const struct accounts *db,const char *name)
+{
+    if (who(db,name)>=0) return true;
+    for (unsigned i=0;i<db->user_issued;i++)
+        if (!strcmp(db->user_reserved[i],name)) return true;
+    return false;
+}
+
+static size_t active_users(const struct accounts *db)
+{
+    size_t count=0;
+    for (size_t i=0;i<db->users;i++)
+        if (strcmp(db->person[i].hash,"!!")) count++;
+    return count;
+}
+
 static int which_group(const struct accounts *db,const char *name)
 {
     for (size_t i=0;i<db->groups;i++)
@@ -167,10 +193,16 @@ static bool read_passwd(FILE *fp,struct accounts *db)
 {
     char line[256], *field[7];
     while (fgets(line,sizeof(line),fp)) {
-        if (!split(line,field,7) || !valid_name(field[0]) || !strcmp(field[0],ADMIN) || who(db,field[0])>=0 || db->users>=MAX_USERS || strcmp(field[1],"x") ||
-            !digits(field[2],FIRST_UID+(unsigned)db->users) || strcmp(field[3],"65534") ||
+        if (!split(line,field,7) || !valid_name(field[0]) || !strcmp(field[0],ADMIN) || who(db,field[0])>=0 || db->users>=LEGACY_USERS+MAX_NATIVE_USERS || strcmp(field[1],"x") ||
+            strcmp(field[3],"65534") ||
             strcmp(field[4],"Revival account") || strcmp(field[5],"/") || strcmp(field[6],"/bin/false"))
             return false;
+        unsigned long uid=strtoul(field[2],NULL,10);
+        if (uid>MAX_NATIVE_UID || !digits(field[2],uid)) return false;
+        if (db->users<LEGACY_USERS) {
+            if (uid!=FIRST_UID+db->users) return false;
+        } else if (uid<=db->person[db->users-1].uid) return false;
+        db->person[db->users].uid=uid;
         strcpy(db->person[db->users++].name,field[0]);
     }
     return feof(fp);
@@ -185,9 +217,10 @@ static bool read_shadow(FILE *fp,struct accounts *db)
             strcmp(field[2],"1") || strcmp(field[3],"0") || strcmp(field[4],"99999") ||
             strcmp(field[5],"7") || *field[6] || *field[7] || *field[8])
             return false;
+        if (i>=LEGACY_USERS && !strcmp(field[1],"!!")) return false;
         strcpy(db->person[i].hash,field[1]);
     }
-    return fgetc(fp)==EOF && feof(fp);
+    return fgetc(fp)==EOF && feof(fp) && active_users(db)<=MAX_NATIVE_USERS;
 }
 
 static bool read_group(FILE *fp,struct accounts *db)
@@ -218,9 +251,9 @@ static bool read_group(FILE *fp,struct accounts *db)
             while ((member=strsep(&field[3],","))) {
                 int user=who(db,member);
                 if (user<0 || !strcmp(db->person[user].hash,"!!") ||
-                    (row->membership & (1U<<user)))
+                    (row->membership & (UINT64_C(1)<<user)))
                     return false;
-                row->membership|=1U<<user;
+                row->membership|=UINT64_C(1)<<user;
             }
         }
     }
@@ -236,7 +269,7 @@ static bool emit(FILE *fp,enum file_kind kind,const struct accounts *db,bool pub
             fprintf(fp,"%s:%s:%u:",g->name,g->retired ? "!" : "x",g->gid);
             bool first=true;
             for (size_t j=0;j<db->users;j++)
-                if (g->membership&(1U<<j)) {
+                if (g->membership&(UINT64_C(1)<<j)) {
                     fprintf(fp,"%s%s",first ? "" : ",",db->person[j].name);
                     first=false;
                 }
@@ -245,9 +278,9 @@ static bool emit(FILE *fp,enum file_kind kind,const struct accounts *db,bool pub
     } else {
         for (size_t i=0;i<db->users;i++) {
             const struct person *u=&db->person[i];
-            if (published && !strcmp(u->hash,"!!")) continue;
+            if ((published || i>=LEGACY_USERS) && !strcmp(u->hash,"!!")) continue;
             if (kind==PW)
-                fprintf(fp,"%s:x:%u:65534:Revival account:/:/bin/false\n",u->name,FIRST_UID+(unsigned)i);
+                fprintf(fp,"%s:x:%u:65534:Revival account:/:/bin/false\n",u->name,u->uid);
             else
                 fprintf(fp,"%s:%s:1:0:99999:7:::\n",u->name,u->hash);
         }
@@ -277,36 +310,50 @@ static bool revision(struct accounts *db)
 /* Old roots replace accounts/ as a unit. Keep permanent reservations beside
  * it, under the same state lock. Only live extended groups go into group.
  * The immutable legacy ceiling row prevents old roots allocating more names. */
-static bool read_ids(FILE *fp,struct accounts *db)
+static bool read_ids(FILE *fp,struct accounts *db,bool users)
 {
     char line[64], *part[2];
     if (!fgets(line,sizeof(line),fp) || !split(line,part,2) ||
         strcmp(part[0],"v1")) return false;
     unsigned long count=strtoul(part[1],NULL,10);
-    if (!count || count>MANAGED_LAST_GID-LAST_LEGACY_GID || !digits(part[1],count))
+    unsigned last=users ? LAST_LEGACY_UID : LAST_LEGACY_GID;
+    unsigned limit=users ? MAX_NATIVE_UID : MANAGED_LAST_GID;
+    char (*names)[25]=users ? db->user_reserved : db->reserved;
+    if (!count || count>limit-last || !digits(part[1],count))
         return false;
     for (unsigned i=0;i<count;i++) {
-        unsigned gid=LAST_LEGACY_GID+1+i;
+        unsigned id=last+1+i;
         if (!fgets(line,sizeof(line),fp) || !split(line,part,2) ||
-            !digits(part[0],gid) || !valid_name(part[1])) return false;
-        int idx=which_group(db,part[1]);
-        if (idx>=0 && db->group[idx].gid!=gid) return false;
+            !digits(part[0],id) || !valid_name(part[1]) || !strcmp(part[1],ADMIN)) return false;
+        int idx=users ? who(db,part[1]) : which_group(db,part[1]);
+        if (idx>=0 && (users ? db->person[idx].uid : db->group[idx].gid)!=id) return false;
         for (unsigned j=0;j<i;j++)
-            if (!strcmp(db->reserved[j],part[1])) return false;
-        strcpy(db->reserved[i],part[1]);
+            if (!strcmp(names[j],part[1])) return false;
+        strcpy(names[i],part[1]);
     }
-    db->issued=(unsigned)count;
+    if (users) db->user_issued=count;
+    else db->issued=count;
     return fgetc(fp)==EOF && feof(fp);
 }
 
-static bool load_ids(struct accounts *db,int state)
+static bool load_registry(struct accounts *db,int state,bool users)
 {
-    int fd=openat(state,GROUP_IDS,O_RDONLY|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC);
-    if (fd<0) return errno==ENOENT && db->group[db->groups-1].gid<=LAST_LEGACY_GID;
+    int fd=openat(state,users ? USER_IDS : GROUP_IDS,O_RDONLY|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC);
+    if (fd<0) return errno==ENOENT && (users ? db->users<=LEGACY_USERS :
+        db->group[db->groups-1].gid<=LAST_LEGACY_GID);
     FILE *fp=mode_owner(fd,S_IFREG,0600,LIMIT) ? fdopen(fd,"r") : NULL;
     if (!fp) { close(fd); return false; }
-    bool ok=read_ids(fp,db);
+    bool ok=read_ids(fp,db,users);
     if (fclose(fp) || !ok) return false;
+    if (users) {
+        if (db->users<LEGACY_USERS) return false;
+        for (size_t i=LEGACY_USERS;i<db->users;i++) {
+            const struct person *p=&db->person[i];
+            unsigned pos=p->uid-LAST_LEGACY_UID-1;
+            if (pos>=db->user_issued || strcmp(p->name,db->user_reserved[pos])) return false;
+        }
+        return true;
+    }
     bool ceiling=false;
     for (size_t i=0;i<db->groups;i++) {
         const struct role_group *g=&db->group[i];
@@ -318,23 +365,31 @@ static bool load_ids(struct accounts *db,int state)
     return ceiling;
 }
 
+static bool load_ids(struct accounts *db,int state)
+{
+    return load_registry(db,state,false) && load_registry(db,state,true);
+}
+
 /* Durable before the account swap. A failed create may burn an ID but can
  * never publish an unreserved one. Existing reservations are never edited. */
-static bool reserve_id(int state,const struct accounts *db)
+static bool reserve_id(int state,const struct accounts *db,bool users)
 {
-    char tmp[]=STATE "/.group-ids.XXXXXX";
+    unsigned count=users ? db->user_issued : db->issued;
+    unsigned last=users ? LAST_LEGACY_UID : LAST_LEGACY_GID;
+    const char (*names)[25]=users ? db->user_reserved : db->reserved;
+    char tmp[]=STATE "/.reserve-ids.XXXXXX";
     int fd=mkostemp(tmp,O_CLOEXEC);
     if (fd<0) return false;
     FILE *fp=fdopen(fd,"w");
     bool ok=false;
     if (fp) {
-        fprintf(fp,"v1:%u\n",db->issued);
-        for (unsigned i=0;i<db->issued;i++)
-            fprintf(fp,"%u:%s\n",LAST_LEGACY_GID+1+i,db->reserved[i]);
+        fprintf(fp,"v1:%u\n",count);
+        for (unsigned i=0;i<count;i++)
+            fprintf(fp,"%u:%s\n",last+1+i,names[i]);
         ok=!ferror(fp) && fflush(fp)==0 && fsync(fd)==0;
         if (fclose(fp)) ok=false;
     } else close(fd);
-    if (!ok || renameat(AT_FDCWD,tmp,state,GROUP_IDS)) {
+    if (!ok || renameat(AT_FDCWD,tmp,state,users ? USER_IDS : GROUP_IDS)) {
         unlink(tmp);
         return false;
     }
@@ -486,6 +541,9 @@ static bool identity_collisions(FILE *fp,enum file_kind kind,const struct accoun
             for (size_t i=0;i<db->users;i++)
                 if (!strcasecmp(row->sp_namp,db->person[i].name))
                     return false;
+            for (unsigned i=0;i<db->user_issued;i++)
+                if (!strcasecmp(row->sp_namp,db->user_reserved[i]))
+                    return false;
         }
     }
     return !ferror(fp) && fseek(fp,0,SEEK_SET)==0;
@@ -569,11 +627,11 @@ static bool effective_group(const struct accounts *db,const struct role_group *e
     struct group *group=getgrnam(expected->name);
     if (expected->retired) return group==NULL;
     if (!group || group->gr_gid!=expected->gid) return false;
-    unsigned membership=0;
+    uint64_t membership=0;
     for (char **member=group->gr_mem;*member;member++) {
         int id=who(db,*member);
-        if (id<0 || (membership&(1U<<id))) return false;
-        membership|=1U<<id;
+        if (id<0 || (membership&(UINT64_C(1)<<id))) return false;
+        membership|=UINT64_C(1)<<id;
     }
     return membership==expected->membership;
 }
@@ -590,7 +648,7 @@ static bool effective_accounts(const struct accounts *db)
             if (passwd || shadow) return false;
             continue;
         }
-        if (!passwd || passwd->pw_uid!=FIRST_UID+i || passwd->pw_gid!=65534 ||
+        if (!passwd || passwd->pw_uid!=person->uid || passwd->pw_gid!=65534 ||
             strcmp(passwd->pw_passwd,"x") || strcmp(passwd->pw_shell,"/bin/false") || strcmp(passwd->pw_dir,"/") ||
             !shadow || strcmp(shadow->sp_pwdp,person->hash) || shadow->sp_lstchg!=1 ||
             shadow->sp_min!=0 || shadow->sp_max!=99999 || shadow->sp_warn!=7 ||
@@ -812,14 +870,14 @@ static unsigned eligible_admins(const struct accounts *db)
 {
     unsigned total=0;
     for (size_t i=0;i<db->users;i++)
-        if ((db->group[0].membership&(1U<<i)) && db->person[i].hash[0]=='$')
+        if ((db->group[0].membership&(UINT64_C(1)<<i)) && db->person[i].hash[0]=='$')
             total++;
     return total;
 }
 
 static bool account_available(const struct accounts *db,const char *name,const char *probe)
 {
-    if (!strcmp(name,ADMIN) || who(db,name)>=0) return false;
+    if (!strcmp(name,ADMIN) || user_reserved(db,name)) return false;
     setpwent();
     struct passwd *entry;
     bool available=true;
@@ -848,23 +906,27 @@ static int modify(struct accounts *db,const char *action,json_t *request,const c
     int user=who(db,name),group=which_group(db,name);
     unsigned admins=eligible_admins(db);
     if (!strcmp(action,"account-create") && keys==2) {
-        if (db->users==MAX_USERS) {
+        unsigned uid=db->users<LEGACY_USERS ? FIRST_UID+db->users :
+            LAST_LEGACY_UID+1+db->user_issued;
+        if (active_users(db)>=MAX_NATIVE_USERS || uid>MAX_NATIVE_UID) {
             *error="account_limit";
             return 3;
         }
-        if (!account_available(db,name,"--legacy-reserved") || getpwuid(FIRST_UID+db->users)) {
+        if (!account_available(db,name,"--legacy-reserved") || getpwuid(uid)) {
             *error="identity_conflict";
             return 3;
         }
         struct person *row=&db->person[db->users++];
         strcpy(row->name,name);
+        row->uid=uid;
+        if (uid>LAST_LEGACY_UID) strcpy(db->user_reserved[db->user_issued++],name);
         strcpy(row->hash,"!");
     } else if ((!strcmp(action,"account-lock") || !strcmp(action,"account-remove")) && keys==2) {
         if (user<0 || !strcmp(db->person[user].hash,"!!")) return 2;
         bool retired=!strcmp(action,"account-remove");
         strcpy(db->person[user].hash,retired ? "!!" : "!");
         if (retired)
-            for (size_t i=0;i<db->groups;i++) db->group[i].membership &= ~(1U<<user);
+            for (size_t i=0;i<db->groups;i++) db->group[i].membership &= ~(UINT64_C(1)<<user);
     } else if (!strcmp(action,"account-password") && keys==3) {
         if (user<0 || !strcmp(db->person[user].hash,"!!")) return 2;
         if (!password_valid(field(request,"password"),false)) return 2;
@@ -903,15 +965,15 @@ static int modify(struct accounts *db,const char *action,json_t *request,const c
         }
     } else if (!strcmp(action,"group-members") && keys==3) {
         json_t *members=json_object_get(request,"members");
-        if (group<0 || db->group[group].retired || !json_is_array(members) || json_array_size(members)>MAX_USERS) return 2;
-        unsigned mask=0;
+        if (group<0 || db->group[group].retired || !json_is_array(members) || json_array_size(members)>MAX_NATIVE_USERS) return 2;
+        uint64_t mask=0;
         size_t index;
         json_t *item;
         json_array_foreach(members,index,item) {
             const char *member=json_string_value(item);
             int id=member && json_string_length(item)==strlen(member) ? who(db,member) : -1;
-            if (id<0 || !strcmp(db->person[id].hash,"!!") || (mask&(1U<<id))) return 2;
-            mask|=1U<<id;
+            if (id<0 || !strcmp(db->person[id].hash,"!!") || (mask&(UINT64_C(1)<<id))) return 2;
+            mask|=UINT64_C(1)<<id;
         }
         db->group[group].membership=mask;
     } else return 2;
@@ -928,13 +990,13 @@ static int report(const struct accounts *db,bool initialized,bool published)
     for (size_t i=0;i<db->users;i++) {
         if (!strcmp(db->person[i].hash,"!!")) continue;
         json_array_append_new(users,json_pack("{s:s,s:i,s:i,s:b}", "name",db->person[i].name,
-            "uid",FIRST_UID+(int)i,"gid",65534,"password_configured",db->person[i].hash[0]=='$'));
+            "uid",(int)db->person[i].uid,"gid",65534,"password_configured",db->person[i].hash[0]=='$'));
     }
     for (size_t i=0;i<db->groups;i++) {
         if (db->group[i].retired) continue;
         json_t *members=json_array();
         for (size_t j=0;j<db->users;j++)
-            if (db->group[i].membership&(1U<<j)) json_array_append_new(members,json_string(db->person[j].name));
+            if (db->group[i].membership&(UINT64_C(1)<<j)) json_array_append_new(members,json_string(db->person[j].name));
         json_array_append_new(groups,json_pack("{s:s,s:i,s:o}",
             "name",db->group[i].name,"gid",(int)db->group[i].gid,"members",members));
     }
@@ -981,7 +1043,7 @@ int main(int argc,char **argv)
     struct accounts db={0};
     bool present=false;
     if (!load(&db,state,&present)) return fail(4,"invalid_native_accounts");
-    if (reserved) return who(&db,argv[2])<0 ? 1 : 0;
+    if (reserved) return user_reserved(&db,argv[2]) ? 0 : 1;
     if (verify) return present ? verify_smb_password(&db,argv[2],dir) : 3;
     if (append) return emit(stdout,PW,&db,true) && fflush(stdout)==0 ? 0 : 4;
     if (check) {
@@ -1021,6 +1083,7 @@ int main(int argc,char **argv)
             hashed=hash_password(db.person[0].hash,"admin");
         }
         if (!hashed) return fail(4,"initial_admin_unavailable");
+        db.person[0].uid=FIRST_UID;
         db.users=1;
         db.group[0].membership=1;
     } else {
@@ -1059,7 +1122,9 @@ int main(int argc,char **argv)
     }
     if (!revision(&db)) return fail(4,"revision_unavailable");
     if (!strcmp(action,"group-create") && db.group[db.groups-1].gid>LAST_LEGACY_GID &&
-        !reserve_id(state,&db)) return fail(4,"group_reservation_unconfirmed");
+        !reserve_id(state,&db,false)) return fail(4,"group_reservation_unconfirmed");
+    if (!strcmp(action,"account-create") && db.users>LEGACY_USERS &&
+        !reserve_id(state,&db,true)) return fail(4,"user_reservation_unconfirmed");
     bool changed = strcmp(previous, db.revision) != 0;
     int smb_lifecycle = -1;
     if (changed && (!strcmp(action, "group-members") || !strcmp(action, "group-remove")) &&

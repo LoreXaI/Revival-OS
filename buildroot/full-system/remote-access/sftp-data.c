@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "../access/publication.h"
+#include "../access/native-ids.h"
 #include "../access/share-policy.h"
 #include <arpa/inet.h>
 #include <dirent.h>
@@ -225,7 +226,7 @@ static bool parse_policy(const json_t *record, bool request, struct policy *out)
     json_t *row;
     json_array_foreach(uids, i, row) {
         unsigned uid;
-        if (!extract_id(row, 3000, 3031, &uid)) return false;
+        if (!extract_id(row, MIN_NATIVE_UID, MAX_NATIVE_UID, &uid)) return false;
         for (size_t j = 0; j < i; ++j) if (out->uids[j] == uid) return false;
         out->uids[out->count++] = uid;
     }
@@ -844,7 +845,7 @@ static int report(json_t *raw, const struct policy *policy, json_t *accounts, co
     json_array_foreach(json_object_get(accounts, "users"), i, user) {
         unsigned uid;
         const char *name = string(user, "name");
-        if (!account_name(name) || !extract_id(json_object_get(user, "uid"), 3000, 3031, &uid))
+        if (!account_name(name) || !extract_id(json_object_get(user, "uid"), MIN_NATIVE_UID, MAX_NATIVE_UID, &uid))
             continue;
         bool enabled = false;
         for (size_t j = 0; j < policy->count; ++j) if (policy->uids[j] == uid) enabled = true;

@@ -254,6 +254,104 @@ def saturated_groups(args, disk, dtb, log):
         third.close(force=True)
 
 
+def saturated_users(args, disk, dtb, log):
+    """Same synthetic p2 across legacy, extended, rollback and restart."""
+    patched = disk.with_name("root.ext4")
+    release = runpy.run_path(str(HERE.parent / "test-release-qemu.py"))
+
+    def boot(root):
+        assert root.stat().st_size == 128 * 1024**2
+        subprocess.run(["dd", f"if={root}", f"of={disk}", "bs=1M", "seek=1",
+                        "conv=notrunc", "status=none"], check=True)
+        release["check_root"](root, disk)
+        g = start_guest(args, disk, dtb, log)
+        valid_boot(g)
+        return g
+
+    def stop(g):
+        shell(g, f"sync && umount {STATE}")
+        g.sendline("reboot -f")
+        g.expect(pexpect.EOF, timeout=15)
+
+    def rejected(g, name, reason):
+        assert change(g, "account-create", name=name, expected=3)["error"] == reason
+
+    g = boot(args.legacy_root)
+    try:
+        shell(g, f"{ACCOUNTS} --initial-web-admin")
+        # Populate only this disposable disk with three locked and 28 retired
+        # records. Do not fabricate the administrator or any credentials.
+        shell(g, f"cd {STATE}/accounts && i=3001; while test $i -lt 3032; do "
+              "echo old$i:x:$i:65534:Revival account:/:/bin/false >>passwd || break; "
+              "h='!!'; test $i -ge 3004 || h='!'; "
+              "echo old$i:$h:1:0:99999:7::: >>shadow || break; i=$((i+1)); done; "
+              f"cd / && test $i = 3032 && {ACCOUNTS} boot")
+        old = observed(g)
+        assert len(old["users"]) == 4 and old["published"]
+        rejected(g, "fresh", "account_limit")
+        print("PASS old root reproduces account_limit with 4 active and 28 retired")
+        stop(g)
+    finally:
+        g.close(force=True)
+
+    g = boot(patched)
+    try:
+        assert observed(g) == old
+        rejected(g, "old3031", "identity_conflict")
+        change(g, "account-create", name="fresh")
+        change(g, "account-password", name="fresh", password=secrets.token_urlsafe(18), secret=True)
+        change(g, "group-create", name="readers")
+        change(g, "group-members", name="readers", members=["fresh", "old3001"])
+        assert change(g, "account-remove", name="admin", expected=3)["error"] == "last_admin"
+        state = observed(g)
+        assert state["users"][:-1] == old["users"] and state["users"][-1]["uid"] == 3032
+        assert state["users"][-1]["password_configured"] and published(g) == state["revision"]
+        shell(g, f"test $(id -u fresh) = 3032 && id -Gn fresh | grep -qw readers && "
+              f"grep -qx '3032:fresh' {STATE}/user-ids && {ACCOUNTS} --published-admin")
+        print("PASS UID 3032, old identities, password, group membership and last admin")
+        stop(g)
+    finally:
+        g.close(force=True)
+
+    g = boot(patched)
+    try:
+        assert observed(g) == state
+        shell(g, f"cd {STATE} && mv user-ids saved && ! {ACCOUNTS} get && "
+              f"umask 077 && printf 'v1:1\\n3032:wrong\\n' >user-ids && ! {ACCOUNTS} get && "
+              f"mv saved user-ids && cd / && {ACCOUNTS} --published-admin")
+        change(g, "account-remove", name="fresh")
+        rejected(g, "fresh", "identity_conflict")
+        assert observed(g)["users"] == old["users"]
+        shell(g, f"! id fresh && {ACCOUNTS} --reserved fresh && "
+              "grep -qx 'readers:x:3101:old3001' /etc/group")
+        print("PASS reboot, missing/mismatched ledger refused, removal and reservation")
+        stop(g)
+    finally:
+        g.close(force=True)
+
+    g = boot(args.legacy_root)
+    try:
+        assert observed(g)["users"] == old["users"]
+        shell(g, f"{ACCOUNTS} --published-admin")
+        change(g, "group-create", name="extra")
+        rejected(g, "fresh", "account_limit")
+        print("PASS legacy after retirement can still write groups and publish admin")
+        stop(g)
+    finally:
+        g.close(force=True)
+
+    g = boot(patched)
+    try:
+        rejected(g, "fresh", "identity_conflict")
+        change(g, "account-create", name="later")
+        shell(g, f"test $(id -u later) = 3033 && ! id fresh && {ACCOUNTS} --published-admin")
+        assert observed(g)["users"][:-1] == old["users"]
+        print("PASS extended root after rollback allocates UID 3033, never reuses 3032")
+        stop(g)
+    finally:
+        g.close(force=True)
+
+
 def test(args, work):
     base = digest(args.disk)
     disk = stage(args, work)
@@ -263,8 +361,9 @@ def test(args, work):
     tree = tree.replace("\tchosen {", f"\tchosen {{\n\t\trng-seed = [{os.urandom(64).hex(' ')}];")
     subprocess.run([args.dtc, "-q", "-I", "dts", "-O", "dtb", "-o", dtb, "-"], input=tree, text=True, check=True)
     with args.log.open("w") as log:
-        if args.saturated_groups:
-            saturated_groups(args, disk, dtb, log)
+        if args.saturated_groups or args.saturated_users:
+            probe = saturated_groups if args.saturated_groups else saturated_users
+            probe(args, disk, dtb, log)
             assert digest(args.disk) == base
             return
         first = start_guest(args, disk, dtb, log)
@@ -381,10 +480,12 @@ if __name__ == "__main__":
     for option in ("qemu", "kernel", "dtb", "dtc", "root", "disk", "overlay", "log"):
         parser.add_argument(f"--{option}", required=True, type=lambda p: Path(p).absolute())
     parser.add_argument("--cc", type=lambda p: Path(p).absolute(), required=True)
-    parser.add_argument("--saturated-groups", action="store_true", help="exercise the legacy 16-row boundary")
-    parser.add_argument("--legacy-root", type=Path, help="128 MiB p1 for the group rollback test")
+    limit = parser.add_mutually_exclusive_group()
+    limit.add_argument("--saturated-users", action="store_true", help="exercise the legacy 32-row boundary")
+    limit.add_argument("--saturated-groups", action="store_true", help="exercise the legacy 16-row boundary")
+    parser.add_argument("--legacy-root", type=Path, help="128 MiB p1 for the rollback test")
     args = parser.parse_args()
-    if args.saturated_groups != bool(args.legacy_root):
-        parser.error("--saturated-groups and --legacy-root must be supplied together")
+    if (args.saturated_groups or args.saturated_users) != bool(args.legacy_root):
+        parser.error("saturation tests require --legacy-root and vice versa")
     with tempfile.TemporaryDirectory(prefix="revival-native-accounts-") as temporary:
         test(args, Path(temporary))
