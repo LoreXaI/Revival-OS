@@ -1,5 +1,7 @@
 # ALIGN-01 · Quale configurazione conviene per la 1.91?
 
+[ALIGN-01B](align-01b.md) approfondisce le zero crescite da 128 KiB. Prima di qualsiasi confronto sul kernel privilegiare il solo controllo di ordine sulla candidata invariata descritto in ALIGN-01B.
+
 **Conservare H3 GROW512, MD128, NFSD N256 con due worker e il trasporto attuale.** Per un lettore Linux controllabile, la prima opzione è chiedere 256 KiB alla volta. Il riscontro più solido è il dimezzamento delle RPC. Non c'è ancora una modifica generalista del NAS con guadagno dimostrato e continuità verificata. Per il kernel tenere come prima controprova W256, che cambia due costanti. Il solo p99 simulato non autorizza alcuna promozione.
 
 Laboratorio del 2 gennaio 2027, [candidata documentata a 48dbb568](https://github.com/LoreXaI/Revival-OS/blob/48dbb568ffedd322ef8634f4c25f8de92a6c4c49/wiki/docs/testing/grow512-191.md), p1 RC2 67d1d758, Linux 6.12.119. [PIPELINE-01](pipeline-01.md) al 2603869b, [strumenti e protocollo](https://github.com/LoreXaI/Revival-OS/tree/9dcf5a44b5010cf8470ce6d1ddbf00554ff9dc71/tools/kirkwood-sim/align01). Feroceon per i dati storici, ARM926 per la semantica, PC per la ricerca. Nessun contatto con il NAS o modifica alla candidata.

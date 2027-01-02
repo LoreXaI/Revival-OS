@@ -1,5 +1,7 @@
 # Collaudi
 
+**[ALIGN-01B · Perché GROW può restare a zero?](align-01b.md)** · Ordine delle READ, credito per apertura, cache condivisa e rinnovo.
+
 **[ALIGN-01 · Quale configurazione conviene per la 1.91?](align-01.md)** · Frontiere a domanda fissa, p99 fisico e simulato, regressioni ARM e scheda per A e B.
 
 **[PIPELINE-01 · Dove si perde la sovrapposizione fra disco e rete?](pipeline-01.md)** · GROW512, cache parziale, NFS, SMB e consegna su due porte.
