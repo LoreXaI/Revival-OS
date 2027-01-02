@@ -1,6 +1,6 @@
 # Laboratorio e ricerca
 
-**TS-419P+ · 1 gennaio 2027.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
+**TS-419P+ · 2 gennaio 2027.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
 
 **Quale intervento provare per primo?** Il [registro delle opportunità](opportunita.md) collega le due sessioni PHY-01, le simulazioni e le dipendenze fra servizi alle modifiche minime, ai criteri di esclusione e alle prove mancanti.
 
@@ -14,7 +14,7 @@ Sul Feroceon la p1 `464d73db` ha completato il turno esteso **2/2** dopo migrazi
 
 [Misure fisiche](evidence/laboratorio/rc2-v1/feroceon.json) · [Metodo e limiti](https://github.com/LoreXaI/Revival-OS/blob/v1.91-rc2/wiki/docs/testing/smart-final-01.md) · [Archivio](evidence/laboratorio/rc2-v1/rami.json) · [Manifesto](evidence/laboratorio/rc2-v1/manifest.json) · [Impronte](evidence/laboratorio/rc2-v1/SHA256SUMS.txt). Usare `sha256sum -c SHA256SUMS.txt` nella cartella. I tick a 100 Hz misurano il lavoro locale di Health. Mancano l’attribuzione puntuale del processo OPT e la conferma PIC finale di BUILTIN.
 
-**Prossima campagna** · [RAID1-READ-03](https://github.com/LoreXaI/Revival-OS/blob/9ebaf4a66dc27cc995234d1dca9040ff2ba38622/wiki/docs/testing/raid1-read-03.md) sostituisce DIAG-V3. In guest ADAPTIVE riduce le richieste ma peggiora il p99 rispetto a GROW512. La doppia cache del loopback limita il trasferimento dei risultati al NAS. Misurare tutta la coda NFS su client esterno, mantenere MD128 fino alla decisione. TX guard resta differita in attesa di una prova dell’ordine MMIO. Restano aperte le due prese eSATA.
+**RAID1-READ-03 conclusa.** [Confronto sul Feroceon](https://github.com/LoreXaI/Revival-OS/blob/3fa8a98bbdd8ae2d7852976672845b712a0b2b8a/wiki/docs/testing/raid1-read-03.md). Mantenuto MD128. La qualifica [G512](https://github.com/LoreXaI/Revival-OS/blob/3fa8a98bbdd8ae2d7852976672845b712a0b2b8a/wiki/docs/testing/grow512-191.md) ha poi dimostrato una riduzione del 70,3% delle richieste locali rispetto al riferimento READ-03. TX guard resta differita in attesa di una prova dell’ordine MMIO. Restano aperte le due prese eSATA.
 
 **Rami attivi** · main, candidate/1.91, maintenance/1.90, experimental/kirkwood-sim e experimental/raid1-read-03. Le altre otto linee pubbliche sono conservate con tag `archive/191-rc2/experimental/<nome>`. Per riprendere una linea usare un nuovo ramo dal tag corrispondente. I riferimenti sotto questa tabella descrivono le campagne alle rispettive date.
 
@@ -28,6 +28,20 @@ Sul Feroceon la p1 `464d73db` ha completato il turno esteso **2/2** dopo migrazi
 | opt-04 | [`57502cc2`](https://github.com/LoreXaI/Revival-OS/tree/57502cc2a34a9f1dad0ee3502554d20d5699aa83/wiki/docs/testing) | Integrata Policy termica. Il worker SAT16 separato resta da valutare. |
 | smart-01 | [`f49370ff`](https://github.com/LoreXaI/Revival-OS/tree/f49370ff1db56f94e2a255de70dd01f41d271619/wiki/docs/testing) | Conservati i confronti ATA e il caso del raffreddamento massimo con attributi scaduti. |
 | smart-final-01 | [`d2abdafc`](https://github.com/LoreXaI/Revival-OS/tree/d2abdafc9f0daf34566bde141fb039defd1ebacf/wiki/docs/testing) | Integrati CORE e ADMIN con rinnovo, recupero protetto e prove di migrazione. |
+
+## GROW-PHY-01 · Quale profilo usa la candidata? {#grow-phy-01}
+
+**E256-M16 è installata e consolidata nella candidata 1.91.** [Dossier e matrice P1–P10](https://github.com/LoreXaI/Revival-OS/blob/3fa8a98bbdd8ae2d7852976672845b712a0b2b8a/wiki/docs/testing/grow-phy-01.md) e [ricetta 525409f2](https://github.com/LoreXaI/Revival-OS/commit/525409f2193589d8c03b05f03f9f53f520c4fd98). La stabile 1.90 resta invariata. Finestra di 512 KiB, coda asincrona di 256 KiB e credito di 16 MiB. Il ritorno G512 usa la stessa p1 RC2 e richiede il ripristino presidiato della NOR.
+
+Sul TS-419P+ con RAID1 MD128, NFSv3 TCP N256 e due worker, il client ordinario con letture da 128 KiB è passato da 58,39 a 77,65 MiB/s (+33% su 264 MiB, due aperture per profilo). Con chiamate da 256 KiB il guadagno medio è 16,8% con maggiore dispersione. Il divario fra le medie dei tre profili P2, P4 e P5 scende da 36,87 a 14,11 MiB/s. Le letture fisiche locali passano da 628 a 627. Il concorrente da 1 MiB completa in meno di 18 ms nei due sfasamenti P7 e P8.
+
+Compromessi accettati. In P3 il p99 medio di consegna di un MiB sale da 26,21 a 61,00 ms, con una sola apertura G512 pulita e tre E256. In P10 CPU globale per MiB +31,7% includendo il precarico. A parità di pagine residenti lo spostamento di 128 KiB coincide con 595 → 961 letture. La pausa di circa 400 ms resta al MiB 249. L'origine meccanica e il momento del cambio di membro restano ipotesi. Digest validi per le copie SMB isolate, CIFS cifrata e HTTPS. ReadyMedia 206 e File Manager autenticato restano senza prova completa.
+
+### Ricalcolo locale
+
+Scaricare gli allegati nella stessa cartella, eseguire `sha256sum -c SHA256SUMS.txt`, poi `python3 -B matrix.py` e `python3 -B latency.py`. I tempi cumulativi sono in ns. Il confronto ordinario esclude le letture NFS con archiviazione PC concorrente. Per la trasformazione iniziale servono i grezzi privati GROW-PHY-01. Le istruzioni e le impronte delle due immagini sono nel dossier.
+
+[E256-P10.json](evidence/grow-phy-01/v1/E256-P10.json) · [E256.json](evidence/grow-phy-01/v1/E256.json) · [G512-clean.json](evidence/grow-phy-01/v1/G512-clean.json) · [G512-rsync.json](evidence/grow-phy-01/v1/G512-rsync.json) · [SHA256SUMS.txt](evidence/grow-phy-01/v1/SHA256SUMS.txt) · [compare.py](evidence/grow-phy-01/v1/compare.py) · [latency.py](evidence/grow-phy-01/v1/latency.py) · [matrix.py](evidence/grow-phy-01/v1/matrix.py) · [reduce.py](evidence/grow-phy-01/v1/reduce.py) · [series.py](evidence/grow-phy-01/v1/series.py) · [services.json](evidence/grow-phy-01/v1/services.json)
 
 ## Candidata 1.91 · H3 installata sul TS-419P+ {#h3-191}
 

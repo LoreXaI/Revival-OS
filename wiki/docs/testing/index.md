@@ -1,5 +1,7 @@
 # Collaudi e qualifiche
 
+[1.91 · GROW-PHY-01, scelta E256-M16 e allegati](laboratorio.md#grow-phy-01)
+
 | Ambito | Dove trovare le prove |
 | --- | --- |
 | Stabile 1.90 | [Aggiornamento dalla RC25 sul TS-419P+ e prove in QEMU](v1.90.md) |
