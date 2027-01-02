@@ -20,3 +20,4 @@ for item in challenge robust clients mixed paired offsets network smb; do
     check "$item" "$item"
 done
 check summary robust "$out"
+check tails tails "$out"

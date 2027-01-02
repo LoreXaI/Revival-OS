@@ -25,7 +25,7 @@ Il metodo di main 0be6f890 e il simulatore 2603869b precedono questa estensione.
 
 ## Riproduzione
 
-Dalla radice del worktree sperimentale, con storia Git comprensiva di 48dbb568 e sorgenti dell'albero, usare Python 3 con NumPy (prova con 2.3.5), GCC con OpenMP e shell POSIX. Il replay compila solo il calendario in una directory temporanea. Usa fino a sei thread per la ricerca e confronta gli undici JSON pubblici byte per byte.
+Dalla radice del worktree sperimentale, con storia Git comprensiva di 48dbb568 e sorgenti dell'albero, usare Python 3 con NumPy (prova con 2.3.5), GCC con OpenMP e shell POSIX. Il replay compila solo il calendario in una directory temporanea. Usa fino a sei thread per la ricerca e confronta i dodici JSON pubblici byte per byte.
 
 ~~~sh
 cd tools/kirkwood-sim
@@ -50,3 +50,15 @@ python3 -c 'import json,sys; print(json.load(sys.stdin)["patch"],end="")' < ../.
 ~~~
 
 Base Linux 6.12.119 con GROW512 già applicata. Solo oggetti separati, nessuna immagine da installare. La strumentazione del guest resta separata dalla patch. Il rientro è l'uscita dal guest e il riuso della build H3 originale. Per riprodurre lo stato precedente del simulatore usare 2603869b. I file privati restano nel deposito align-01. Il trasferimento dei risultati a main compete ad A al consolidamento.
+
+## P99 e ordine delle scelte
+
+[tails.py](tails.py) è una riduzione retrospettiva separata, applicata dopo il congelamento dei confronti. Legge soltanto validation.json, challenge.json e i quattro archivi originali tramite Git. Da tools/kirkwood-sim
+
+~~~sh
+python3 -B -m align01.tails ../../wiki/docs/testing/evidence/align-01/v1
+~~~
+
+Gli intervalli sono differenze fra traguardi da 1 MiB. Il p99 è al rango superiore di 0,99 × 263, cioè 261 in ordine crescente, con primo MiB a parte. Controllo alternativo lineare all'indice 259,38 in base zero. Il campo after16 considera i 248 intervalli dal 17º al 264º, without_over350 omette solo gli intervalli oltre 350 ms e ricalcola il rango. Sono controlli descrittivi. Si decide sulla dose originale. I 5 massimi riportano MiB finale e durata.
+
+Segno dell'errore uguale a modello meno dato, percentuale sul dato. Per la banda delle quattro fasi si pubblicano entrambi gli estremi del residuo e la distanza minima, ottimistica. La stessa regola vale per l'inviluppo a orologi ruotati. Non si presume nota la fase del singolo trasferimento. Per ordinare A e B serve che il minimo di B superi il massimo di A o viceversa. Tutte le coppie della stessa classe di input sono indistinguibili. I confronti primari di NFS-READ-01 usano esattamente i riferimenti di chiusura del dossier. Le 12 combinazioni fra classi riutilizzano le stesse sette dosi. Non sono repliche indipendenti. Nessuna regressione sui residui e nessuna nuova simulazione.
