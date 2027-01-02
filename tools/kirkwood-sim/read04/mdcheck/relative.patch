@@ -1,0 +1,14 @@
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -732 +732 @@
+-			       unsigned int pending, bool retry)
++			       unsigned int pending, bool retry, struct r1bio *r1_bio)
+@@ -756,0 +757,5 @@
++		/* First whole BIO starting in each relative group. */
++		if (mirror->next_seq_sect != r1_bio->sector ||
++		    ((r1_bio->sector - mirror->seq_start) & (opt_iosize - 1)) >=
++		    r1_bio->sectors)
++			return false;
+@@ -829 +834 @@
+-			if (!should_choose_next(conf, disk, pending, retry))
++			if (!should_choose_next(conf, disk, pending, retry, r1_bio))

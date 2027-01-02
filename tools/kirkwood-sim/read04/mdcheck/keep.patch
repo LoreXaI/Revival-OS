@@ -1,0 +1,45 @@
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -731 +731,2 @@
+-static bool should_choose_next(struct r1conf *conf, int disk)
++static bool should_choose_next(struct r1conf *conf, int disk,
++			       unsigned int pending, bool retry)
+@@ -737,0 +739 @@
++		struct md_rdev *other;
+@@ -739 +741 @@
+-		if (!kib || kib < 128 || kib > 8192 || !is_power_of_2(kib) ||
++		if (!pending || retry || kib < 128 || kib > 8192 || !is_power_of_2(kib) ||
+@@ -745,0 +748,8 @@
++		other = conf->mirrors[!disk].rdev;
++		if (!other || test_bit(FailFast, &mirror->rdev->flags) ||
++		    test_bit(FailFast, &other->flags) ||
++		    !test_bit(In_sync, &mirror->rdev->flags) ||
++		    !test_bit(In_sync, &other->flags) ||
++		    READ_ONCE(mirror->rdev->badblocks.count) ||
++		    READ_ONCE(other->badblocks.count))
++			return false;
+@@ -784 +794,2 @@
+-static int choose_best_rdev(struct r1conf *conf, struct r1bio *r1_bio)
++static int choose_best_rdev(struct r1conf *conf, struct r1bio *r1_bio,
++			    bool retry)
+@@ -785,0 +797 @@
++	bool hdd_recheck = false;
+@@ -808 +820,2 @@
+-		if (ctl.readable_disks++ == 1)
++		/* A visit past the native HDD return must not arm fail-fast. */
++		if (ctl.readable_disks++ == 1 && !hdd_recheck)
+@@ -816 +829 @@
+-			if (!should_choose_next(conf, disk))
++			if (!should_choose_next(conf, disk, pending, retry))
+@@ -817,0 +831 @@
++			hdd_recheck = !test_bit(Nonrot, &rdev->flags);
+@@ -881 +895 @@
+-			int *max_sectors)
++			int *max_sectors, bool retry)
+@@ -891 +905 @@
+-	disk = choose_best_rdev(conf, r1_bio);
++	disk = choose_best_rdev(conf, r1_bio, retry);
+@@ -1381 +1395,2 @@
+-	rdisk = read_balance(conf, r1_bio, &max_sectors);
++	rdisk = read_balance(conf, r1_bio, &max_sectors,
++			     err_path || r1bio_existed);

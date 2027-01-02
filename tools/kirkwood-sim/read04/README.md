@@ -87,3 +87,22 @@ Le impronte delle console, i tempi e il lavoro di cache dipendono dall'esecuzion
 In `physical.json` i vettori server sono differenze delle righe block stat e CPU, uptime in centesimi di secondo. `client.pages` sono pagine NFS da 4 KiB, `readpages` gli ingressi VFS, `req_u` la somma del numero di RPC in volo campionato agli invii di qualunque classe. `series.json` conserva la consegna cumulativa del riscontro indipendente NFS-READ-01. In `analysis.json` i bordi sono in MiB da 1, con finestre fino a quattro consegne per lato. `replace_max` e `replace_all_long` sostituiscono rispettivamente il massimo e gli intervalli da almeno 350 ms con la mediana dell'intera dose. Nessun intervallo viene sottratto dalla banda reale. `guest` segue lo stesso ordine delle righe di `guest.json`. Le profondità stimano medie di finestra. Per le righe con payload variabile il prodotto di medie ignora la covarianza dimensione/durata. La pressione dei due lettori corti è compresa nei contatori tandem.
 
 `schedules` riusa Pair e realizza quattro ordini sintetici su due copie leggibili. La prima posizione sequenziale, la discontinuità di 3 MiB e il predecessore ancora in volo al salto sono ipotesi. La quantità in ciascun intervallo rispetta settori e conteggi scegliendo BIO da 64, 128 e 512 KiB e consentendo le fusioni su coppie da 128. Nessuna simulazione del plug, delle latenze di quel dispositivo o della corrispondenza fra LBA e file reali. Il limite sul numero di BIO oltre 128 assume massimo 512 e assenza di split ulteriori.
+
+## Il selettore nativo può replicare la politica per completamenti?
+
+Usare gli stessi percorsi del replay N256 e i [dettagli della fixture](mdcheck/README.md). TREE è la directory privata grow512-191/build/target2. Le prime due righe usano solo il repository. Il confronto con Linux richiede i sorgenti locali verificati. L'ultima riga richiede anche il comando Kbuild di quella build e compila oggetti isolati senza generare un modulo.
+
+```sh
+E=../../wiki/docs/testing/evidence/raid1-read-04/selector-v1
+python3 -B -m read04.native_matrix | cmp - "$E/matrix.json"
+python3 -B -m unittest read04.test_native_matrix
+MD="$TREE/src/drivers/md"
+python3 -B -m read04.mdcheck.replay "$MD" | cmp - "$E/check.json"
+python3 -B -m read04.check_decisions "$MD" "$E/matrix.json" | cmp - "$E/decisions.json"
+python3 -B -m read04.arm_objects "$TREE" "$OUT/objects" | cmp - "$E/arm.json"
+```
+
+- La chiave dello scenario termina con l'anticipo supplementare in KiB. Stesso calendario di v2, condizioni predefinite in front.py. Pressione simulata da 96 MiB consumati. Il secondo lettore genera sette richieste da 128 KiB sul secondo membro, esterne al selettore. L'esperimento conserva l'effetto sul carico e sulla posizione del disco. Due file aperti intercalati sul medesimo md0 potrebbero cambiare anche la storia di sequenzialità.
+- `native`, `next`, `keep`, `rr` usano la soglia storica di 4 MiB dove applicabile. RR-LBA usa la parità della regione assoluta come riferimento di distribuzione ideale. Si impone il prefisso comune fino al primo invio da 512 KiB. Le versioni `_g` allineano la soglia al supplemento, minimo 512 KiB anche a credito zero. `edge` controlla il bordo assoluto, `relative` il bordo da seq_start. `_open` permette la decisione dall'apertura. `wide_open` la limita alle BIO da 512 KiB. Le rotazioni cambiano la fase assoluta a passi di 128 KiB. Nessuna modellazione di standby o bilancio CPU.
+- `failfast` e `extra_failfast` in matrix sono visite con bit grezzo nella ricostruzione Python senza correzione. Il replay C separato verifica i bit protetti. `decisions` alimenta il C con le distanze logiche e le occupazioni di v2. Per il tratto contiguo si può traslare l'LBA perché conta la distanza dall'inizio della sequenza. Sono confrontate tutte le scelte larghe con l'impronta di Idle e le metriche complete. Il prefisso resta su rd0. Il modello non alloca uno stato di flusso nel kernel.
+- Sotto pressione v2 fissa rd0 dopo il taglio. `withdraw` isola la differenza con il vero ritorno al selettore nativo. Chiavi supplemento-velocità_rd1-disarmo. Il calendario riduce il credito nello stesso punto, lasciando la rivalutazione disponibile (0) o azzerandola (1). Il membro in corso non viene forzato. Il confronto riguarda la domanda ridotta, senza modellare il costo del reclaim.

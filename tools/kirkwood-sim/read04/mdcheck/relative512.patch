@@ -1,0 +1,6 @@
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -758 +758,2 @@
+-		if (mirror->next_seq_sect != r1_bio->sector ||
++		if (r1_bio->sectors != 1024 ||
++		    mirror->next_seq_sect != r1_bio->sector ||
