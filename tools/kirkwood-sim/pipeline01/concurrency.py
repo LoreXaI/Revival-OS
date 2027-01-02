@@ -26,18 +26,21 @@ def occupy(now, work, interrupt):
 
 def run(*, extra=0, queue=0, step=Q, ports=2, rate=76.5, seek=10, first=10,
         delay_us=0, sizes=(264,264), pressure=None, peer=100, same=False, retire_queue=False,
-        cpu=(0,0), interrupt_us=0, bus=0, passes=(2,2), pace=(0,0), wait_cpu=False):
+        cpu=(0,0), interrupt_us=0, bus=0, passes=(2,2), pace=(0,0), wait_cpu=False,
+        schedule=grants, speed=100):
     """Two independent file states, optionally same physical data from offset zero.
     queue is the transport backlog allowing more consumption, before a new quantum.
     cpu costs per useful MiB, bus in MiB/s, pressure removes extra after N MiB.
+    schedule and speed optionally inject a different trigger plan and first drive rate.
     """
+    assert speed>0 and peer>0
     assert step>0 and Q%step==0 and queue>=0 and queue%step==0
     assert ports in (1,2) and 0<=interrupt_us<10000 and min(sizes)>0
     assert delay_us>=0 and first>=0 and seek>=0 and min(cpu)>=0 and min(pace)>=0
     begin = [0,round(delay_us*1000)]
     cut = pressure*M if pressure is not None else None
     size = [x*M for x in sizes]
-    plans = [iter(grants(extra,4096,0,False,x,cut)) for x in size]
+    plans = [iter(schedule(extra,4096,0,False,x,cut)) for x in size]
     grant = [next(x) for x in plans]
     md = Pair()
     md.reset(0)
@@ -69,7 +72,7 @@ def run(*, extra=0, queue=0, step=Q, ports=2, rate=76.5, seek=10, first=10,
                 d = md.issue(2*key,2*width,0)
                 jump = head[d] is not None and head[d]!=key
                 cost = first if head[d] is None else seek*jump
-                end = max(t,busy[d])+round(cost*MS)+50000+duration(width,(100,peer)[d])
+                end = max(t,busy[d])+round(cost*MS)+50000+duration(width,(speed,peer)[d])
                 if len(issue[i])<2:
                     issue[i].append([round(t/1000,3),d])
                 heappush(disk_jobs,(end,d,2*(key+width)))

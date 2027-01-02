@@ -1,5 +1,7 @@
 # Kirkwood su un core · fase 4
 
+**[ALIGN-01](align01/README.md)** · Frontiere a domanda fissa e variabile, controlli ARM e riproduzione con `sh align01/replay.sh`.
+
 **[PIPELINE-01](pipeline01/README.md)** · Page cache, richieste NFS e consegne al trasporto. Replay con `python3 -B -m pipeline01.replay`.
 
 **[RAID1-READ-04](read04/README.md)** · 14 letture fisiche, 3.696 passi da 1 MiB e confronto fra posizionamento e anticipo utile. `python3 -B -m read04.front`.
