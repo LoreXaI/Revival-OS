@@ -1,5 +1,7 @@
 # Kirkwood su un core · fase 4
 
+**[GROW-PHY-01 · 1.91 H3](../../wiki/docs/testing/grow-threshold-01.md#grow-phy-01)** · E256-M16 fisica, G512 di ritorno e scarti dalle previsioni congelate. Da questa cartella eseguire `python3 -B -m growfinal.physical`.
+
 **[ALIGN-01](align01/README.md)** · Frontiere a domanda fissa e variabile, controlli ARM e riproduzione con `sh align01/replay.sh`.
 
 **[PIPELINE-01](pipeline01/README.md)** · Page cache, richieste NFS e consegne al trasporto. Replay con `python3 -B -m pipeline01.replay`.

@@ -1,5 +1,7 @@
 # Dataset Kirkwood v1
 
+**[GROW-PHY-01](../../../wiki/docs/testing/grow-threshold-01.md#grow-phy-01)** · Il riferimento fisico 1.91 è E256-M16. Dalla radice del simulatore, con OUT nuovo fuori dal repository, eseguire `python3 -B -m growfinal.physical --dataset "$OUT"`. Con `--extract` si verificano anche le fonti della candidata 3fa8a98b in Git. Senza questo flag bastano gli allegati pubblicati sul ramo. Dataset v1 con 43 aperture e 86 finestre applicative, primo MiB e successivi 263. Per le misure NAS usare `matrix.tsv` e `timeline.jsonl` con lo stesso run_id. I contatori comprendono il drenaggio e non si assegnano alle finestre del client. Lo split train raggruppa misure già esaminate, escluse da fit e validazione indipendente. La tabella pubblicata usa il riferimento G512-clean ove presente. G512-rsync è separata e le tre repliche E256-P10 restano fuori dal confronto principale.
+
 **[Letture locali di RAID1-READ-03](../read04/FIRST.md)** · Importare le 14 dosi di sviluppo con `python3 -B -m read04.dataset03 "$OUT"` dalla radice del simulatore. Conservare il gruppo e i divieti di fit e validazione.
 
 La [specifica JSON Schema](../schemas/v1.json) descrive il manifest e ogni riga

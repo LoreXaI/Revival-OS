@@ -25,9 +25,15 @@ def read():
 
 
 def windows(row):
+    require(row["request_KiB"] == 128, "dose")
+    return delivery_windows(row)
+
+
+def delivery_windows(row):
+    """Two application windows for a 264 MiB transfer at any request size."""
     end = row["elapsed_ns"]
     first = round(row["first_ms"] * 1e6)
-    require(row["MiB"] == 264 and row["request_KiB"] == 128 and 0 < first < end, "dose")
+    require(row["MiB"] == 264 and 0 < first < end, "delivery")
     times = {key: round(row[key+"_ms"]*1e6) for key in ("p50", "p95", "p99", "p100")}
     return [
         dict(window_id="first", start_ns=0, end_ns=first, denominators=dict(useful_bytes=M),

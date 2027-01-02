@@ -1,6 +1,6 @@
 # GROW-THRESHOLD-01 · Quale soglia portare al confronto con G512?
 
-**Solo E256-M2** per la verifica di A e B. [Dossier e decisione](../../../wiki/docs/testing/grow-threshold-01.md) · [Delta unico su G512](patches/M2.patch) · [Oggetto ARM](THRESHOLD_ARM.md) · [Arresti e Pareto](GRID.md) · [Secondo lettore](PEER.md) · [MD e doppia Gigabit](MD_THRESHOLD.md).
+**[Esito fisico GROW-PHY-01](../../../wiki/docs/testing/grow-threshold-01.md#grow-phy-01)** · La candidata usa E256-M16. La procedura M2 qui sotto riproduce solo il confronto storico. [Dossier e decisione](../../../wiki/docs/testing/grow-threshold-01.md) · [Delta unico su G512](patches/M2.patch) · [Oggetto ARM](THRESHOLD_ARM.md) · [Arresti e Pareto](GRID.md) · [Secondo lettore](PEER.md) · [MD e doppia Gigabit](MD_THRESHOLD.md).
 
 ## Applicazione e rientro
 

@@ -1,5 +1,7 @@
 # GROW-FINAL-01 · Dalla patch al confronto
 
+**[Esito GROW-PHY-01](../../../wiki/docs/testing/grow-threshold-01.md#grow-phy-01)** · E256 semplice è la M16 qualificata sulla candidata. Per le build correnti usare la ricetta della candidata. Gli esperimenti seguenti rimangono riferiti alla base G512.
+
 Esperimento esclusivamente lato NAS per Linux 6.12.119 H3 UP a pagine da 4 KiB. [Decisione e scheda A/B](../../../wiki/docs/testing/grow-final-01.md), [modello](MODEL.md), [costo A32](COST.md), [guasti MD](md.md).
 
 ## Applicazione e ritorno
