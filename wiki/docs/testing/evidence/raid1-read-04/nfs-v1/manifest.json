@@ -1,0 +1,125 @@
+{
+  "attachments": {
+    "analysis.json": "01efe881f8c4aa380239c3180ecd850ae8b12c9e86bd5d31c0d74d48f13c489f",
+    "guest.json": "91d06dc24d5d423ba16a9dc6318c88d3f4d4b246f709f430635f7e55c48b2f9f",
+    "physical.json": "4c8950f7c8ea699801593c7c532b553f3e53d517ac7192d31c7c12c1a67c9332",
+    "series.json": "baa1547823d8110b83ecd49d87bd38f13afc108da5d7c8e22dcfaefdb32006fd"
+  },
+  "code": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+  "conditions": "H3 RC2 GROW512 NFSv3 TCP N256 p1 67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa; OPT-02-PHY RAM p1 f831bdda; DIAG v2; independent NFS-READ-01; 4 ARM926 boots with synthetic RAID1 + tmpfs, guest only",
+  "kernel": {
+    "fs/nfs/read.c": "33a4abc078f5d5b0cd0ca8991cb0f5f812bc6c603336a59ba7fd2c8709576235",
+    "fs/nfs/super.c": "12757d6e7fbf6019342d538eaa77f59ed94ca02c4d7c5809e116e35461aa0284",
+    "fs/nfsd/vfs.c": "5773234262d2aeadb686c0e199e7e3e5faa4aa089dc225c890ec59276e5b1508",
+    "include/linux/nfs_iostat.h": "e6e4627c4244a3d962e05609729c6ebc8bff95924d33a49e3c45c6d62b99b4db",
+    "mm/fadvise.c": "c7faa9480f0beb53566a127362ba4900e7bf77d40fd09da08eee0717ea027f01",
+    "mm/filemap.c": "2e04581da2ab2538601716d8262078a90b059d078dadf03c020caa22f0e7a3df",
+    "mm/readahead.c": "24098c65c64b1806d030283ae55d01679f986da3b61c9c47dff6a5fc217e9def",
+    "net/sunrpc/stats.c": "b1544b9339e26c7e015220f859834607a7232665a9e0f9e8f1b909c30fca5211",
+    "net/sunrpc/xprt.c": "ca2a22afa3d8fc1b8830f4cac1dfad2aa63961f8794d9f2039e00aa5fb6ea2ce"
+  },
+  "limits": "Medie di contatori e ordini possibili. Nessuna sequenza temporale di MD. Il loopback ARM926 non misura la rete fisica.",
+  "main": "0be6f890bb5ad52147177849425460348bf6c5d6",
+  "private": "out/lab-results/raid1-read-04/nfs-c",
+  "readers": {
+    "grow512-191/b/qual/nfs.py": "91c7666d8c82a96f02ece6030ac81676de8a88f70aad21a11deb74072ffac6ac",
+    "opt-02-phy/b/nfs-ram-client/client.py": "e44f5beb9d61471e14dd7bc21a964228cac05ec0d0b29ff9a0e04c6e55a53724",
+    "raid1-read-02/a/nfs/v4/reader.py": "12016d014dbdf901ba536e771e48483026805832cf4290b9a2df9953de4d39e1"
+  },
+  "reproduce": "da tools/kirkwood-sim, python3 -B -m read04.rpc ../../wiki/docs/testing/evidence/raid1-read-04/nfs-v1 | cmp - ../../wiki/docs/testing/evidence/raid1-read-04/nfs-v1/analysis.json. Estrazione e guest in read04/README.md",
+  "sources": [
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/README.md",
+      "sha256": "5b1167db48c5f25d75a91cdd99d7702d7b49ef0f0d77daba550daf72df3761dc"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/first.py",
+      "sha256": "96a892e696fa35753069918bd0e0c4f28dce760e07d51e4f1de3a651d0aebb4c"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/__main__.py",
+      "sha256": "38dce2669242dfd98508c80e71cb7f47e3bc27b8e86f76f252aa07eb138787f1"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/analysis.py",
+      "sha256": "52be1367f19d005ca9a24bf68b2c9b4c229b341bec38ce0887500431bd117885"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/capture.py",
+      "sha256": "106b484f8d9e21a0d9a9cb53493d0cc4c1e4ba729657eeb522aae0fd3ff63b9d"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/guest.py",
+      "sha256": "762df58392ea0e72775db44903411471705ddc76abdadc27df237f418a39ad4b"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/probe.c",
+      "sha256": "f3c410260d554f5b6510096df08e4611b55aac258f3790162053b941a39cf6cc"
+    },
+    {
+      "commit": "045afb83f701c51a395758f7098761395b080829",
+      "path": "tools/kirkwood-sim/read04/selector.py",
+      "sha256": "9a8beb9734ad3fc20d5936bed53d8edc75b8194e24f561da7879c5a10feb8cc4"
+    },
+    {
+      "commit": "c3878804ff216645a0048ab4f825959dee407704",
+      "path": "tools/kirkwood-sim/read04/startup.py",
+      "sha256": "b8b04684e32c355ddca3255c79df942f9905c2a3f75d2ad3eb8b2410234e0689"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/test_rpc.py",
+      "sha256": "68f31d902275b1881efa24b230c21154ca36b6e842c3e362b7553f76481e7638"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "wiki/docs/testing/evidence/opt-02-phy/v6/results.json",
+      "sha256": "f6d07b465198580ef0e59468b39a1ae3b3537b10d643acc071f8a60da2a82b45"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "wiki/docs/testing/evidence/opt-02-phy/v6/manifest.json",
+      "sha256": "db012abe1a3a35aafa8c70378d41cdf7d54544062474a39cf3d423620a367be5"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "wiki/docs/testing/evidence/grow512-191/services-v1/local.json",
+      "sha256": "5407daa452548afd5a5f06a71d409fa868e13721cc3d8573d73b297a354fdb22"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "wiki/docs/testing/evidence/grow512-191/services-v1/nfs.json",
+      "sha256": "69365959f0f6ca2486d875d6825979f59a81d99ab85271fc49de6ea83e634e79"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "wiki/docs/testing/evidence/raid1-read-phy/local-v1/local.json",
+      "sha256": "0a964b85919774a18888645d1d0bd832bf2a9386c22af06a336bbc69f07633e1"
+    },
+    {
+      "commit": "57ddd1e936bdc7f8054deec28b848eaaf5d40a73",
+      "path": "wiki/docs/testing/evidence/raid1-read-phy/nfs-v1/single.json",
+      "sha256": "370e92ac62c4f924d765a330bc2ff86254cb511e9049b2b6f9abdbfea2731280"
+    },
+    {
+      "commit": "57ddd1e936bdc7f8054deec28b848eaaf5d40a73",
+      "path": "wiki/docs/testing/evidence/raid1-read-phy/nfs-v1/tandem.json",
+      "sha256": "2f9422123da38dcb7a1fb672beb5949f5b066a5fb87610b12f5b95f7b3e5b17f"
+    }
+  ],
+  "topic": "raid1-read-04",
+  "units": "KiB, MiB, ms, tick HZ100, SHA256; ns, MiB/s, 512 B/sector, 4 KiB/page",
+  "version": "nfs-v1"
+}

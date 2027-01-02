@@ -4,6 +4,8 @@
 
 La base fisica è [READ-03, diagnostico 03B-C](https://github.com/LoreXaI/Revival-OS/blob/57ddd1e936bdc7f8054deec28b848eaaf5d40a73/wiki/docs/testing/raid1-read-03.md), p1 RC2 `67d1d758`. La [versione ordinaria esaminata](https://github.com/LoreXaI/Revival-OS/blob/96f90f578ba6656a7325d6fca952c9f0d5a06242/kernel/grow512-191/grow512.patch) conserva il passo di crescita, con stato per apertura e ammissione autonoma. Nessuna nuova misura sul NAS, modifica di firmware o richiesta di intervento. Restano distinti [03](raid1-read-03.md), [03B](raid1-read-03b.md) e [gli esperimenti sul selettore](diag-v3-storage.md).
 
+Le estensioni su [geometria RPC](#perche-n256-consegna-due-taglie-diverse) e [rivalutazione nativa](#si-puo-riusare-il-selettore-di-linux) separano la dimensione delle richieste del client dal lavoro svolto per ciascuna lettura.
+
 ## Dove si perdono circa 400 ms?
 
 Quattro confronti a parità di lettore REF, 264 MiB dall'offset 1 GiB di un file di 5 GiB, chiamate da 128 KiB. Scarti iniziale meno finale in ms. [Dosi, preparazione e contatori](evidence/raid1-read-04/v1/first.json).
@@ -123,6 +125,95 @@ Tutte le bande della tabella sono simulate, su un solo flusso logico e HDD ugual
 ## La pausa può presentarsi dopo l'avvio?
 
 [Sì, nelle 12 letture NFS storiche DIAG v2](evidence/raid1-read-04/v2/startup.json). File e offset corrispondono alla geometria locale, con cache fredde lato server e client. Primo MiB in 15,29–21,28 ms. La prima pausa di almeno 350 ms dura 411–453 ms e cade al settimo MiB in nove dosi, all'ottavo in due e al decimo in una. Nessun timeout maggiore o ritrasmissione RPC READ registrata. Questo lascia aperta la dinamica TCP. In una dose concorrente due pause sommano circa 866 ms contro 440 ms di iowait globale. L'attesa aggregata non localizza il ritardo. Nei 3.696 passi locali READ-03 le quattro pause di questa classe sono tutte iniziali e il massimo successivo è 26,38 ms. Restano distinti boot e protocolli. Due acquisizioni parziali storiche servono solo per cronologia. Conservare la scheda di osservazione precedente.
+
+## Perché N256 consegna due taglie diverse?
+
+**Il lettore e l'anticipo del client determinano quanta domanda arriva a NFSD.** Con lo stesso server e lo stesso limite si può dimezzare il numero di READ cambiando la richiesta o il consiglio sul singolo descrittore. La serie fisica successiva conferma la geometria. Le pause possono ancora annullare il vantaggio su un trasferimento intero.
+
+| Finestra fisica | READ completate | KiB medi | Risposta media ms | Profondità stimata | KiB pendenti stimati | MiB/s |
+|---|---:|---:|---:|---:|---:|---:|
+| OPT-02-PHY RAM 2 | 128 | 256 | 4,367 | 1,939 | 496 | 110,99 |
+| OPT-02-PHY RAM 5 | 128 | 256 | 4,422 | 1,925 | 493 | 108,85 |
+| GROW512 singolo A | 2.112 | 128 | 4,665 | 1,859 | 238 | 49,80 |
+| GROW512 tandem 1 | 2.120 | 128 | 3,247 | 1,933 | 247 | 74,11 |
+| GROW512 tandem 2 | 2.120 | 128 | 3,328 | 1,943 | 249 | 72,70 |
+| GROW512 singolo B | 2.112 | 128 | 4,888 | 1,935 | 248 | 49,48 |
+| GROW512 mista | 2.112 | 128 | 3,649 | 1,942 | 249 | 66,51 |
+
+Gli originali [RAM v6](https://github.com/LoreXaI/Revival-OS/tree/6b9db256/wiki/docs/testing/evidence/opt-02-phy/v6) e [GROW512 services-v1](https://github.com/LoreXaI/Revival-OS/tree/6b9db256/wiki/docs/testing/evidence/grow512-191/services-v1) usano NFSv3 TCP, rsize 262.144 B. Cambiano anche p1, montaggio, carico, dose ed EOF. Il primo client privato legge con `readv` a passi di 1 MiB fino a 32 MiB. Il secondo esegue `preadv` da 128 KiB sul montaggio ordinario a partire da 1 GiB di un file di 5 GiB. Nei tandem le RPC includono il secondo lettore da 1 MiB, la banda è del principale. Esclusa la prima finestra senza verifica client. I vecchi archivi non registrano il BDI del PC.
+
+**Contabilità.** La somma dei tempi di risposta READ divisa per il tempo utile stima le richieste in volo. Moltiplicare per i byte medi stima il volume, con incertezza ai bordi e per taglie miste. La risposta include lavoro server e ritorno. Il contatore di esecuzione include anche attese RPC. `req_u/sends` campiona tutte le RPC agli invii, circa 1,97 nei singoli. Il massimo di slot già allocati non dà la profondità di quel tratto. Nel singolo A il client registra 2.113 invii e 2.112 ricezioni, 2.113 ingressi VFS in readahead e 67.616 pagine. Il server ha letto 264 MiB più 128 KiB. Alla successiva osservazione iniziale compare una READ ulteriore da 128 KiB senza altri byte richiesti dall'applicazione. Stesso saldo fra tutte le quattro coppie di bordi. Per l'ultima dose manca il bordo client successivo. Il replay storico con drenaggio includeva la 2.113ª. Le medie fisiche non rivelano la taglia di ogni singola RPC quando questa è sotto il massimo.
+
+### Quale meccanismo lo spiega?
+
+Nel sorgente 6.12.119 del guest, `fs/nfs/super.c` assegna `io_pages` dalle pagine negoziate. `mm/readahead.c` con `ractl_max_pages()` permette di superare l'anticipo ordinario per una richiesta maggiore, fino al minimo fra richiesta e dimensione I/O. `mm/fadvise.c` raddoppia l'anticipo di quell'apertura con SEQUENTIAL. `fs/nfs/read.c` costruisce e chiude un descrittore di aggregazione per chiamata di readahead. Una finestra grande può generare più RPC limitate da rsize. Due finestre distinte da 128 KiB non si fondono automaticamente. Per il PC la dimostrazione è comportamentale.
+
+**Quattro avvii ARM926, 75 dosi verificate byte per byte.** Linux 6.12.119 con p1 RC2, 256 MiB RAM, due worker NFSD, loopback, stesso MD128 e GROW512. A 32 MiB con EOF, sia su tmpfs sia su ext4 RAID1, il percorso 128 → 256 → 1.024 KiB → SEQUENTIAL da 128 → readv da 1.024 → ritorno 128 dà 256 → 128 → 128 → 128 → 128 → 256 RPC. A offset 1 GiB senza EOF l'anticipo continua oltre i byte utili. Su disco a 264 MiB si osservano 2.116 e 2.121 READ ai due controlli da 128, 1.058 a 256, 1.059 con SEQUENTIAL e 1.061 a 1.024. La verifica intermedia ogni 32 MiB interrompe il flusso. La coda e il ricambio della cache possono influire sul conteggio. Le cause delle singole differenze restano aperte.
+
+**Profondità separata dalla taglia.** A EOF, disco, passo 256, BDI NFS 128, il primo controllo di volume stima 141 KiB in volo. Con BDI 1.024, 485 e 477 KiB nei due ordini, ancora 128 READ ma solo 33 ingressi VFS. Sul tmpfs dello stesso guest le stime corrispondenti sono 284 e 343 KiB a BDI 1.024. L'esperimento modifica solo il client isolato e ritorna a 128. Il clock di un guest che serve anche se stesso non predice la rete del Feroceon. La prova senza EOF registra fino a 1 MiB ulteriore già a BDI 1.024.
+
+**Riscontro indipendente NFS-READ-01 di B**, client Linux 7.0.0-56, BDI invariato a 128 KiB e 264 MiB a 1 GiB. L256 e L1024 danno 1.056 READ e circa 490 e 494 KiB pendenti a 92,70 e 80,77 MiB/s. SEQUENTIAL sul descrittore da 128 KiB dà 1.057 READ nei due ordini, circa 489 e 467 KiB. Primo confronto 93,95 contro 73,73, inverso 70,70 contro 72,02. Al 3° e 5° MiB dell'inverso cadono pause di 405 e 415 ms. Dopo i primi 16 MiB restano 89,92 contro 71,33. Il taglio descrive il regime, non sostituisce il totale. I conteggi di entrambe le taglie includono una coda ancora pendente agli invii anche quando il payload completato è esatto.
+
+### Le pause coincidono con il cambio di disco?
+
+| Singolo | MiB rd0 / rd1 | MiB del massimo | Pausa ms | 16 MiB prima / dopo in MiB/s | Sostituendo il solo massimo con la mediana |
+|---|---:|---:|---:|---:|---:|
+| A | 177,0625 / 87,375 | 178 | 469,32 | 55,29 / 40,12 | 54,49 MiB/s |
+| B | 94,9375 / 169,5 | 95 | 417,86 | 41,03 / 95,38 | 53,54 MiB/s |
+
+Entrambe le coincidenze aritmetiche reggono. Ammettendo un solo cambio e attribuendo da zero a tutti i 448 KiB aggiuntivi al primo tratto, con rd0 iniziale il bordo sarebbe al MiB 177–178 oppure 95. Con rd1 iniziale sarebbe 87–88 oppure 170. Un esempio con due cambi in A produce confini a 51,25 e 138,625 MiB. Il selettore nativo su discontinuità sintetiche permette tutti e quattro gli ordini in ciascun singolo. Contatori aggregati e consegne al client non identificano la cronologia MD. Anche le pagine anticipate e le letture di metadati possono spostare i bordi.
+
+- In A il primo MiB impiega già 424 ms. Dopo il massimo, 91 e 40 ms per i due MiB seguenti. In B seguono 10,75 e 10,15 ms. Senza primo MiB né massimo, prima e dopo si osservano 58,80 / 60,82 in A e 36,15 / 73,65 in B. La fase lenta può precedere il presunto cambio.
+- rd1 non registra altre letture o scritture fra la fine di A e l'inizio di B, compresi i tandem. L'inattività del block layer non identifica lo stato meccanico. Nella serie indipendente, durante la prova inversa con due pause rd1 registra una sola lettura da 64 KiB, 396 ms. In L256 rd1 serve invece oltre 260 MiB senza una pausa da 350 ms. Il caso misto precedente perde 413 ms all'8° MiB su solo rd0 prima dell'HTTP. Manca l'ordine di emissione per attribuire una singola pausa al primo accesso a rd1 o a un risveglio.
+- Nelle sei singole storiche MD128/512 la prima pausa lunga cade ai MiB 10, 8, 8, 7, 7 e 7. Nei sei tandem cade al 7°. MD1024 è disponibile solo localmente, prime consegne di 36,66 e 38,34 ms senza altri picchi da 350 ms. In GROW512 locale il primo MiB costa 426,76 e 20,50 ms, poi 98,03 e 97,98 MiB/s. Le finestre precedenti e successive a ogni picco restano nel replay.
+- Nei singoli A e B i 1.452 e 1.200 ingressi MD, contro 631 per il primo locale, mostrano aggregazione variabile. Nessuno stall di allocazione o scansione diretta nei cinque intervalli. Le CPU globali di 4,02 e 4,90 s coprono finestre di 6,29 e 6,48 s, più lunghe dei trasferimenti. Nessun contatore dei marcatori. Un callback da oltre 32 pagine azzera il credito GROW512, ma la quantità residua passata da filemap al marcatore può essere minore della READ. I 634 ingressi MD nella migliore SEQUENTIAL smentiscono la necessità di una frammentazione sistematica con RPC grandi.
+
+**Sovrapposizione.** A 100 MiB/s locali e 110,99 MiB/s su RAM, serializzare 264 MiB costerebbe 5,02 s, sovrapporre idealmente le due fasi 2,64 s. I tandem richiederebbero circa 1,46 e 1,39 s di sovrapposizione netta in quel modello. Nei singoli mancano ancora 0,28 e 0,32 s oltre la somma. Sono sensibilità a costi fissati, non tempi di sovrapposizione misurati. Con 1,94 richieste in volo, per 100 MiB/s servirebbero risposte medie entro 2,425 ms a 128 KiB oppure 4,85 ms a 256 KiB. La risposta stessa cambia al crescere della taglia. Due download lunghi restano un caso distinto.
+
+**Decisione.** Per un client sotto controllo privilegiare il consiglio per apertura o una richiesta più grande nelle prove di lettura sequenziale. Nessuna modifica globale del BDI. Il NAS può preparare prima la cache e ridurre la latenza, ma non aumentare unilateralmente il conteggio richiesto da una READ del client. Conservare N256 e MD128. Prima di ampliare il limite GROW512 o preattivare rd1 servirebbe distinguere primo I/O per membro, marcatori e tempi RPC sullo stesso asse, con osservazione del costo sul core.
+
+[Contatori](evidence/raid1-read-04/nfs-v1/physical.json) · [Guest](evidence/raid1-read-04/nfs-v1/guest.json) · [Serie indipendente](evidence/raid1-read-04/nfs-v1/series.json) · [Analisi](evidence/raid1-read-04/nfs-v1/analysis.json) · [Manifesto](evidence/raid1-read-04/nfs-v1/manifest.json) · [Impronte](evidence/raid1-read-04/nfs-v1/SHA256SUMS.txt).
+
+## Si può riusare il selettore di Linux?
+
+**Sì, per la sequenza contigua simulata.** La variante sperimentale `relative512` ottiene le stesse scelte della distribuzione per completamenti senza una nuova struttura per flusso. **Conservare il selettore originale sulla candidata.** Con l'anticipo corrente manca trasferimento utile simultaneo sui dischi uguali. Con anticipo largo si può perdere continuità o restare sul disco lento quando il credito si riduce.
+
+### Che cosa basta riusare?
+
+In Linux 6.12.119 `should_choose_next()` esclude gli HDD dalla rivalutazione sequenziale. La [sonda storica](https://github.com/LoreXaI/Revival-OS/blob/bc2a6497/tools/kirkwood-sim/diagv3/hdd/next/hdd-next.patch) riapre questa scelta su due membri rotazionali di md0. `choose_best_rdev()` conosce già il conteggio delle operazioni pendenti. Se il sequenziale è libero lo si può mantenere, anche quando sono entrambi liberi. Questo evita scambi superflui ma lascia la soglia attiva su tutte le BIO successive. Due invii nella stessa raffica bastano per divergere dalla politica a gruppi.
+
+Il [prototipo a confine relativo](https://github.com/LoreXaI/Revival-OS/tree/bc2a6497/tools/kirkwood-sim/read04/mdcheck) usa la distanza da `seq_start` del membro, oltre la prima soglia. Se la BIO da 512 KiB comincia entro i primi 512 KiB di un gruppo e il settore coincide con `next_seq_sect`, il membro sequenziale occupato lascia che la scansione in corso cerchi un'alternativa libera. La maschera del gruppo è una potenza di due meno uno. Rimangono un parametro di prova disarmato, variabili locali e controlli di idoneità. Nessuna seconda scansione o stima della velocità. Il limite viene scelto all'esterno nel modello. MD non conosce il credito futuro del lettore, la provenienza di una BIO larga o lo standby. Una sequenza condivisa da più aperture, un salto di extent o lo split di una BIO può cambiare questa equivalenza.
+
+### Quanto si guadagna a pari domanda?
+
+Banda totale simulata in MiB/s, 264 MiB utili, salvo gli stop separati. GROW512 con supplemento indicato, 10 ms di riposizionamento. Le tre colonne centrali impiegano regioni da 4 MiB dopo lo stesso prefisso. L'ultima coppia usa gruppo pari al supplemento con minimo 512 KiB. La matrice contiene anche le soglie allineate, le rotazioni di fase e l'applicazione dall'apertura. I valori sono di servizio senza limite di consumo salvo indicazione.
+
+| Dischi e supplemento | Linux | HDD storico | Conserva se libero | RR-LBA | Completamenti e relativa |
+|---|---:|---:|---:|---:|---:|
+| 100/100, zero | 98,32 | 79,91 | 98,00 | 80,12 | 98,00 |
+| 100/100, 512 KiB | 98,32 | 88,12 | 88,12 | 88,38 | 67,41 |
+| 100/100, 1 MiB | 98,32 | 98,22 | 98,22 | 98,54 | 98,27 |
+| 100/100, 2 MiB | 98,32 | 127,44 | 127,44 | 127,97 | 127,44 |
+| 100/100, 4 MiB | 98,32 | 149,02 | 149,02 | 149,75 | 149,02 |
+| 100/75, 4 MiB | 98,32 | 122,52 | 127,48 | 121,31 | 134,45 |
+| 100/50, 4 MiB | 98,32 | 88,55 | 92,61 | 87,92 | 108,22 |
+| 100/40, 4 MiB | 98,32 | 73,31 | 76,73 | 72,87 | 104,03 |
+| 100/40, 4 MiB, consumo 153 | 98,16 | 71,23 | 73,16 | 71,29 | 85,14 |
+
+- **85 scenari.** Con `wide_open`, le 28.477 decisioni larghe passate al C estratto da Linux corrispondono una per una a Idle v2. Le 11.125 corte restano sul primo membro. Si proiettano sulla singola decisione la distanza e i bit di occupazione, senza ricostruire la concorrenza del kernel. Le 240 rotazioni separano l'ancoraggio al settore assoluto da quello relativo.
+- **Tempi.** A +4 MiB su 100/100 si sovrappongono 908 ms di trasferimento utile e restano 4.480 KiB inutilizzati. Su 100/40 il p99 per MiB dopo il primo sale da 10,40 a 25,10 ms. Su dischi uguali il massimo per l'altro lettore sale da 11,30 a 36,45 ms. È un carico breve sul secondo disco, separato da MD. Con un consumatore da 90 MiB/s il nativo e la relativa raggiungono entrambi 89,37.
+- **Stop.** Applicare la rivalutazione relativa anche alle BIO iniziali riduce la banda da 90,70 a 79,01 a 16 MiB con +4 MiB. A +192 KiB dal punto di arresto si passa da 90,43 a 75,71. Il vincolo di 512 KiB conserva entrambi i riferimenti. A 19 MiB rimangono già 2.944 KiB inutilizzati, con banda 86,64 contro 90,22.
+- **Pressione.** Il controllo v2 fissa rd0 dopo il taglio a 96 MiB. Il nuovo replay ritira lo stesso credito lasciando che MD continui sul membro corrente. A 100/40 con +4 MiB il taglio avviene su rd1. Il totale scende da 104,03 senza taglio a 50,98 MiB/s anche disarmando la rivalutazione. Lo spegnimento restituisce la logica di Linux e conserva la storia acquisita. È una prova di ritiro della domanda, senza simulazione di reclaim.
+
+### Le protezioni rimangono identiche?
+
+La patch storica **non è equivalente**. Con rd0 sequenziale e FailFast, entrambi occupati, una visita in più può armare `R1BIO_FailFast` anche scegliendo ancora rd0. Nel caso `fast0-1-3-1` cambia il flag trasmesso e su errore di una lettura `REQ_RAHEAD` si passa al retry. Il controllo dei flag precede il ripiego per questo tipo di lettura. Su 2.816 stati sintetici per variante, la storica differisce 384 volte sul bit, 160 sul flag applicato e 120 sulla decisione di ritentare.
+
+Le nuove forme conservano il bit della decisione originale a parità di stato iniziale, escludendo fra l'altro membri FailFast, retry, BBL popolata, recupero, degrado e sostituzione. Il replay include prefissi leggibili, entrambe le copie difettose, WriteMostly e ripiego nativo. Per la relativa da 512 KiB cambiano solo 16 scelte ordinarie. Nessuno scarto di lunghezza, flag o decisione su errore. Ulteriori 5.824 casi di bordo per ciascuna forma relativa. Il confronto non copre la durata degli oggetti sotto mutazione, il retry eseguito, il recupero su guasti reali o la persistenza dei blocchi difettosi. Le evidenze virtio-scsi precedenti riguardano altre varianti.
+
+**Costo ARM.** Due compilazioni isolate di `raid1.o` riproducono il riferimento H3 e gli oggetti sperimentali. Incrementi di testo in byte secondo GNU size, più 4 B di BSS per ciascuna variante. Storica 258, conservazione protetta 458, relativa 530, relativa da 512 KiB 558, RR-LBA 664. Il risparmio rispetto a RR-LBA si riduce a 106 byte con le protezioni provate. Nessun nuovo modulo collegato o caricato. Riaprire solo con domanda larga effettiva, ritiro sostenibile e tutela del secondo utente. Nessuna modifica a LDMIA-U, al NAS, ai kit o alla candidata. Per il ritorno basta conservare i binari ordinari.
+
+[Matrice](evidence/raid1-read-04/selector-v1/matrix.json) · [Decisioni e pressione](evidence/raid1-read-04/selector-v1/decisions.json) · [Protezioni](evidence/raid1-read-04/selector-v1/check.json) · [Oggetti ARM](evidence/raid1-read-04/selector-v1/arm.json) · [Manifesto](evidence/raid1-read-04/selector-v1/manifest.json) · [Impronte](evidence/raid1-read-04/selector-v1/SHA256SUMS.txt) · [Istruzioni per entrambe le estensioni](https://github.com/LoreXaI/Revival-OS/tree/bc2a6497/tools/kirkwood-sim/read04).
 
 ## Quanto codice si elimina?
 
