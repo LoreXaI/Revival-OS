@@ -1,0 +1,64 @@
+{
+  "topic": "grow512-191",
+  "version": "nfs-read-01b-v1",
+  "sources": [
+    {
+      "commit": "bc7a3b1f844c0ef3cffd6396bf0c8ddff237568b",
+      "path": "wiki/docs/testing/evidence/grow512-191/nfs-read-01-v1/nfs.json",
+      "sha256": "a0bf70805d33bf9b41944d37920035286fd61c41e20b09cc1b1ad53e292be743"
+    },
+    {
+      "commit": "bc7a3b1f844c0ef3cffd6396bf0c8ddff237568b",
+      "path": "wiki/docs/testing/grow512-191.md",
+      "sha256": "ac1dfb1b0ec7b4d45157fbf88f060f36bad910caa29c588f245f0db2bcd07849"
+    },
+    {
+      "commit": "bc7a3b1f844c0ef3cffd6396bf0c8ddff237568b",
+      "path": "wiki/docs/testing/evidence/grow512-191/installed-v1/operation.json",
+      "sha256": "10106ecee0f7c2cb1f32f303382743ff13a24d911d2c9da2d2344f0101348fb0"
+    },
+    {
+      "commit": "bc7a3b1f844c0ef3cffd6396bf0c8ddff237568b",
+      "path": "wiki/docs/testing/evidence/grow512-191/services-v1/nfs.json",
+      "sha256": "69365959f0f6ca2486d875d6825979f59a81d99ab85271fc49de6ea83e634e79"
+    },
+    {
+      "commit": "bc7a3b1f844c0ef3cffd6396bf0c8ddff237568b",
+      "path": "kernel/grow512-191/grow512.patch",
+      "sha256": "08ccdc9a5d92f95678966b2bb2cf433a0e9936edf4267929c474e54f24cb6616"
+    },
+    {
+      "commit": "bc7a3b1f844c0ef3cffd6396bf0c8ddff237568b",
+      "path": "buildroot/full-system/smb-read-only.conf",
+      "sha256": "b9922de9845e861bb8856266f6cadcb72f7a7dfec91b49655ebe72aabd1c980b"
+    },
+    {
+      "commit": "bc7a3b1f844c0ef3cffd6396bf0c8ddff237568b",
+      "path": "buildroot/full-system/remote-access/sftp-data.c",
+      "sha256": "d4b420dfcfb1c0d0de7d60a0c2764f8ec5bcce31977a5f0b8b541d9fcbaa2ea9"
+    },
+    {
+      "commit": "bc7a3b1f844c0ef3cffd6396bf0c8ddff237568b",
+      "path": "buildroot/package/revival-lan-observer/lighttpd.conf",
+      "sha256": "cb42adf218c146995f03e665f330a62c3d59f14f822f051091e4c1ad2b4edc83"
+    },
+    {
+      "commit": "bc7a3b1f844c0ef3cffd6396bf0c8ddff237568b",
+      "path": "docs/evidence/protocol-efficiency/samba.md",
+      "sha256": "da77d9e453c29ec882f96772a4c03c7c550ad3ac30d7d6e13d4bb2a80d19df10"
+    }
+  ],
+  "attachments": {
+    "closure.json": "6fbba2df2db9f67a5998ccaefad0f80ef2a01dc892d5fd5b35e3f02a4a4ee5e3",
+    "data.json": "16e310cf0a85d82a2bb3c09a334f5687886b958e435ca63950e2f4367c6ad4ce",
+    "health.json": "8da05d8dfb67192431cd9c4bf3027ac8a1d04be80d73400488d55e32f4bf5498",
+    "replay.py": "5af3a9ad7ff5bd8777a3624b0303315f49c38c9ea72b7e8a3927ccad7c62e22a"
+  },
+  "campaign": "NFS-READ-01B",
+  "conditions": "2027-01-02. TS-419P+, ordinary H3 GROW512 6.12.119, MD128, p1 RC2 67d1d758. Linux 7.0.0-56-generic, NFSv3 TCP sec=sys N256 BDI 128/256/256/128 KiB, preadv 128 KiB ordinary. Synthetic file 264 MiB offset zero, verified. No update, reboot or kernel probe.",
+  "units": "MiB/s, KiB. Cumulative delivery_ns at each MiB. NAS uptime seconds. members are Linux block stat deltas fields 1-11, sectors of 512 B. cpu is /proc/stat in ticks of 10 ms, daemon user + system ticks if available, irq SATA, tcp host RetransSegs. Health samples in publication order, attribute and wake deltas relative to first sample of each series.",
+  "result": "BDI256 halves RPCs in both orders. Pauses included. N256, GROW512 and client defaults retained.",
+  "limits": "No grant trace. Different disk residency across transfers. Global NAS counters include unrelated work, windows extend beyond application times. No cause inferred from cumulative samples.",
+  "transformation": "Preserve cumulative application times, integrity outcome and negotiated profile when available. Subtract mountstats and frame counters end minus start. Busy includes user nice system irq softirq steal. First MiB separate for steady rates, nearest rank p99 of subsequent gaps. Keep coalesced Health changes, omit identities. SHA256 binds private source records.",
+  "reproduce": "Run sha256sum -c SHA256SUMS.txt and python3 -B replay.py from this directory. Raw frames, mountstats and service receipts require the private nfs-read-01/b-addendum archive."
+}

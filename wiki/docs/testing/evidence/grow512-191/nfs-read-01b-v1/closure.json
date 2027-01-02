@@ -1,0 +1,98 @@
+{
+  "bdi": {
+    "native_read_ahead_kib": 128,
+    "reported_restored": true,
+    "setup_admitted": true,
+    "temporary_helper_rc": 0
+  },
+  "file": {
+    "size_B": 276824064,
+    "sha256": "3a7afdeb6e24b1ba2cbd1d20f6b5e1f7aff6a1cf54fe9af7975f70e204364bd5"
+  },
+  "scopes": {
+    "smb-first-recovered/recovery.json": {
+      "restored": true,
+      "sftp_disabled_inactive": true
+    },
+    "smb/receipt.json": {
+      "restored": true,
+      "primary_denied": true
+    },
+    "smb-acl-veto/receipt.json": {
+      "restored": true,
+      "primary_denied": true
+    },
+    "smb-group-mode-veto/receipt.json": {
+      "restored": true,
+      "primary_denied": true
+    },
+    "smb-final/receipt.json": {
+      "restored": true,
+      "primary_denied": true
+    }
+  },
+  "cifs": "First private mount produced no validated copy. Subsequent local authorization expired.",
+  "hashes": {
+    "bdi-restore.json": "22d53b02a7da1bd6fefe7769701f7882651993aabfef7559e644768f51156c83",
+    "fixture.json": "2f8433c86cf3630328cdf2e15c4e56eb06b23de64f0b788c11924a262096795d",
+    "http-followup/evict-before-http.json": "ba10deeb7d1be73080a3bb5f823e393169e6abdbabb1d803be4d97585876e449",
+    "http-followup/evict-before-https.json": "1d862c960fe388f21784a6165e4359b3baca0df5f75a8c12e6538c6ee67fa291",
+    "retirement/last-frame.json": "d953114879b87a823e9740536eaeeb9a67c714ba172a8561984cca99d3e4ee8e",
+    "retirement/ordinary.json": "27056f8b22a8fadb5145c67a9787466a695a1c7ab005f475217516d149e9d069",
+    "retirement/retire.json": "426d72e20346c226387b8167e19401d99de30b4efc9c6c30dad468545055656e",
+    "smb/receipt.json": "a057dcde765f3b5882dc25f2eef7d595ac919e75f3be47a2f207982ca635081b",
+    "smb-acl-veto/receipt.json": "f573f88950e6dfbfb578597ecceede477cef2677d1f1b7d2d0e71a63069a90e5",
+    "smb-final/receipt.json": "3fba594aad4536b366306a82f9022fa3665c6f20ef0e693c05bc9c900ddc149d",
+    "smb-first-recovered/receipt.json": "f9eb8383a04eb812f2a12193ac83fbcffda4b8e5ac00bacb710200f3614d97a2",
+    "smb-first-recovered/recovery.json": "0ce47415b956ca325c79d513733366e8dedc7fcacb40730b688dfc728dd9eb0c",
+    "smb-group-mode-veto/receipt.json": "846f5245f4cd9711feaae42602ca039aa83d52c5b6bd97334e8dff16aeda00ad",
+    "smb-preflight-render-veto/receipt.json": "61c241e98e9ed570410f56b6b6adb43140c209de5449e642e7c1ce46b488e509",
+    "retirement/post-only.json": "96ce6f72fb7575a804e6b928da02d7187841e537d2f7a4c31e082e263aadec76",
+    "media-directory-mode-veto/closure.json": "ec2e16e62e076f5071d7998ab344492236675f38ee0b486a59524fd9f98fa198",
+    "http-readiness-veto/closure.json": "7bf30ddfdfdc159df4c5d91e34e764f1f50c56b83a0fd40149ff6e770003ecce",
+    "http-readiness-veto-02/closure.json": "e29eecdbb26e7c2e0495a8f18981709af11c0bd75344670af655616880f161dc",
+    "http/closure.json": "241bb2ea6e3245c1a26bb441fdbb977565b8e590e6d9d2036414b573b0bdec80",
+    "media/closure.json": "ac89200d33eaf5b3d9fc1a1c444ff2afffd81ca1672e34e36d30d41f6f51e439",
+    "media-tcp6-veto/closure.json": "d96e0d32fc6d0e6cfa055ccdd0f36d4b7e31cfd7625c5f2b1f40ecb7145def96",
+    "http-followup/closure.json": "8865e5ec97b8e633fa3c32c88734a6b9fe24d56523ebc95c3393c6b3df688c32",
+    "retirement/after-media.json": "95442ab268c5161936e2f15684c63bebae4979c02c3d1def0d283980d92adb98",
+    "retirement/frame-after-media.json": "6d8c915a89b68abe5899bbe72c54eaaa4e918958351f0598e141e65d42e569dc",
+    "media/initial-range-before.json": "c56879cd8c401e9d9763efcbe2fb510da5819537eacf1cfd440c63eec1418442",
+    "HANDOFF.md": "e24ceb483b3564259467698693316f80f26ea760dc2dd899920b165fb5bcceeb"
+  },
+  "post": [
+    "128",
+    "clean",
+    "idle",
+    "SERVICE_LISTENERS 2",
+    "INACTIVE_GID_RESERVATIONS 5",
+    "TEST_IDENTITIES_ABSENT"
+  ],
+  "retired": {
+    "http": [
+      "HTTP_SCOPE_RETIRED"
+    ],
+    "http-followup": [
+      "HTTP_SCOPE_RETIRED"
+    ],
+    "http-readiness-veto": [
+      "HTTP_SCOPE_RETIRED"
+    ],
+    "http-readiness-veto-02": [
+      "HTTP_SCOPE_RETIRED"
+    ],
+    "media": [
+      "MEDIA_SCOPE_RETIRED"
+    ],
+    "media-directory-mode-veto": [
+      "MEDIA_SCOPE_RETIRED"
+    ],
+    "media-tcp6-veto": [
+      "MEDIA_SCOPE_RETIRED"
+    ],
+    "retirement": [
+      "SYNTHETIC_FIXTURE_RETIRED"
+    ]
+  },
+  "media": "Isolated listener and synthetic catalog verified. Initial 206 unconfirmed, no streaming result."
+}
