@@ -1,0 +1,58 @@
+{
+  "topic": "grow512-191",
+  "version": "nfs-read-01-v1",
+  "sources": [
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "wiki/docs/testing/grow512-191.md",
+      "sha256": "80f4007b5267de98e8f10966c5786aa74f4a5a118de35399e8b46452f0f96fc6"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "wiki/docs/testing/evidence/grow512-191/installed-v1/operation.json",
+      "sha256": "10106ecee0f7c2cb1f32f303382743ff13a24d911d2c9da2d2344f0101348fb0"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "wiki/docs/testing/evidence/grow512-191/services-v1/nfs.json",
+      "sha256": "69365959f0f6ca2486d875d6825979f59a81d99ab85271fc49de6ea83e634e79"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "kernel/grow512-191/grow512.patch",
+      "sha256": "08ccdc9a5d92f95678966b2bb2cf433a0e9936edf4267929c474e54f24cb6616"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "buildroot/full-system/smb-read-only.conf",
+      "sha256": "b9922de9845e861bb8856266f6cadcb72f7a7dfec91b49655ebe72aabd1c980b"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "buildroot/full-system/remote-access/sftp-data.c",
+      "sha256": "d4b420dfcfb1c0d0de7d60a0c2764f8ec5bcce31977a5f0b8b541d9fcbaa2ea9"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "buildroot/package/revival-lan-observer/lighttpd.conf",
+      "sha256": "cb42adf218c146995f03e665f330a62c3d59f14f822f051091e4c1ad2b4edc83"
+    },
+    {
+      "commit": "6b9db256eefe0e75e19de2f74c36213de58c1291",
+      "path": "docs/evidence/protocol-efficiency/samba.md",
+      "sha256": "da77d9e453c29ec882f96772a4c03c7c550ad3ac30d7d6e13d4bb2a80d19df10"
+    }
+  ],
+  "attachments": {
+    "nfs.json": "a0bf70805d33bf9b41944d37920035286fd61c41e20b09cc1b1ad53e292be743",
+    "receipts.json": "6735840ec03f607c47c19f66523b4c037b364381537cd75fde65342f06482d15",
+    "replay.py": "20fb8b31c6b1640cf74c9340e0046727b1ea22951edd9556e4fd0ef7db4aa2a1"
+  },
+  "campaign": "NFS-READ-01",
+  "conditions": "2027-01-02. TS-419P+, ordinary H3 GROW512 6.12.119, MD128, p1 RC2 67d1d758. Linux 7.0.0-56-generic, NFSv3 TCP sec=sys, rsize 262144 B, BDI 128 KiB. File 5 GiB, offset 1 GiB, 264 MiB per open. One buffered preadv reader. New opens, cold primary on both systems.",
+  "units": "MiB/s, KiB, ns. Cumulative delivery_ns at each MiB. Mount READ response_ms is summed. Members in order read operations, read sectors, write operations, write sectors of 512 B.",
+  "result": "7/7 contents match. SEQ128 almost halves READ calls twice. Full speed benefit not repeated. The mount and BDI were not modified.",
+  "limits": "Only SEQ128 vs REF repeated. File data after 16 MiB descriptive. No direct GROW512 grant counters, no new physical tests of other services. Private inputs retained under nfs-read-01/b.",
+  "transformation": "Mountstats READ differences from each dose before checksum. Use server_read byte delta, excluding RPC headers. Per member subtract pre from drained. Extract timing, sizes, counters, checks and input digests, omit identifiers.",
+  "reproduce": "Run sha256sum -c SHA256SUMS.txt and python3 -B replay.py from this directory. The private laboratory archive is necessary to verify the original frame and mountstats counters."
+}
