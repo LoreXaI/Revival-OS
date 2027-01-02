@@ -298,8 +298,7 @@ static bool restore_legacy_values(struct domain *domain, json_t *values)
 {
     if (valid_values(domain, values))
         return true;
-    int revisions = !strcmp(domain->name, "rtorrent") ? 3 :
-                    (!strcmp(domain->name, "thermal") || !strcmp(domain->name, "samba")) ? 1 : 0;
+    int revisions = !strcmp(domain->name, "rtorrent") ? 3 : !strcmp(domain->name, "thermal") ? 1 : 0;
     if (!revisions || !json_is_object(values))
         return false;
 

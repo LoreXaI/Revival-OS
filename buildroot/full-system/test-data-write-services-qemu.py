@@ -157,7 +157,7 @@ def blocked_samba_changes(guest, policy, accounts):
         adapter=/usr/libexec/revival/config/adapters/samba
         native=$("$adapter" read | awk '$1=="@native" {print $2}')
         test -n "$native"
-        if printf 'share_name\tdata\nshare_directory\t.\ncipher_preference\tgcm\ncesa\tfalse\nencryption_policy\tif_required\n' |
+        if printf 'share_name\tdata\nshare_directory\t.\ncipher_preference\tgcm\ncesa\tfalse\n' |
             REVIVAL_CONFIG_EXPECTED_NATIVE="$native" "$adapter" apply 2>/run/adapter-error; then exit 1; fi
         grep -q 'expected the owned writable RAID mount' /run/adapter-error
         test ! -e /var/lib/revival-state/samba/settings

@@ -166,7 +166,7 @@ prepare_runtime() {
                         END {exit nested}
                     ' /proc/self/mountinfo || fail 'share directory is absent or crosses a mount'
             fi
-            policy_samba_render "$config" "$state" "$share_read_only" "$temporary" "$smb_encryption" ||
+            policy_samba_render "$config" "$state" "$share_read_only" "$temporary" ||
                 fail 'could not render persistent Samba settings'
             if [ "$operation" = provision ]; then
                 policy_samba_check "$temporary" "$runtime/state" || fail 'invalid generated Samba config'

@@ -114,51 +114,31 @@ esac
     samba_original = read("samba")
     assert samba_original["share_name"] == "data"
     assert samba_original["cesa"] == "false"
-    assert samba_original["encryption_policy"] == "if_required"
-    samba = ("share_name\tmedia\nshare_directory\tVideo Archive\ncipher_preference\tgcm\ncesa\ttrue\n"
-             "encryption_policy\tif_required\n")
+    samba = "share_name\tmedia\nshare_directory\tVideo Archive\ncipher_preference\tgcm\ncesa\ttrue\n"
     call("samba", "validate", samba)
     assert not (state / "samba/settings").exists()
     for invalid in (samba.replace("media", "global"), samba.replace("Video Archive", "../data"),
                     samba.replace("Video Archive", "A\\B"), samba + "cesa\tfalse\n",
                     samba.encode().replace(b"Video Archive", b"Video\0Archive"), samba[:-1],
-                    samba.replace("gcm", "gcm\tunsafe"), samba.replace("if_required", "off"),
-                    samba + "signing_policy\toff\n", samba + "#" * 4097):
+                    samba.replace("gcm", "gcm\tunsafe"), samba + "#" * 4097):
         call("samba", "apply", invalid, succeed=False, exit_code=2)
     call("samba", "apply", samba, expected=samba_original["@native"])
     samba_new = read("samba")
     assert samba_new["cipher_preference"] == "gcm" and samba_new["cesa"] == "true"
-    assert samba_new["encryption_policy"] == "if_required"
-    assert "encryption_policy" not in (state / "samba/settings").read_text()
     assert samba_new["@native"] != samba_original["@native"]
     assert (state / "samba/passdb-sentinel").read_text() == "credential data\n"
     samba_rendered = (root / "samba-rendered").read_text()
     assert "    path = /srv/revival/data/Video Archive\n" in samba_rendered
-    assert "    server smb encrypt = if_required\n" in samba_rendered.split("[media]", 1)[0]
-    assert "    server signing = mandatory\n" in samba_rendered.split("[media]", 1)[0]
     assert "    server smb encrypt = required\n" in samba_rendered
     assert "    server smb3 encryption algorithms = AES-128-GCM, AES-128-CCM," in samba_rendered
     assert "    server smb3 signing algorithms = AES-128-CMAC, AES-128-GMAC, HMAC-SHA256\n" in samba_rendered
     call("samba", "apply", samba, succeed=False, expected=samba_original["@native"])
     write(commands / "samba-active", "read-only\n")
     write(commands / "fail-next", "")
-    required = samba.replace("if_required", "required")
-    call("samba", "apply", required, succeed=False, expected=samba_new["@native"])
+    call("samba", "apply", samba.replace("media", "videos"), succeed=False, expected=samba_new["@native"])
     assert read("samba") == samba_new
     assert (commands / "samba-log").read_text() == "stop\nstart read-only\nstart read-only\n"
     assert (commands / "samba-active").read_text() == "read-only\n"
-    call("samba", "apply", required, expected=samba_new["@native"])
-    encrypted = read("samba")
-    assert encrypted["encryption_policy"] == "required"
-    assert encrypted["@native"] != samba_new["@native"]
-    assert "encryption_policy\trequired\n" in (state / "samba/settings").read_text()
-    assert "signing_policy" not in (state / "samba/settings").read_text()
-    global_config, share_config = (root / "samba-rendered").read_text().split("[media]", 1)
-    assert "    server smb encrypt = required\n" in global_config
-    assert "    server signing = mandatory\n" in global_config
-    assert "    server smb encrypt = required\n" in share_config
-    call("samba", "apply", samba, expected=encrypted["@native"])
-    assert read("samba") == samba_new
     (state / "samba/settings").unlink()
     (state / "samba/settings").symlink_to(state / "samba/passdb-sentinel")
     call("samba", "read", succeed=False)
