@@ -1,0 +1,24 @@
+{
+  "cmd": "5642215c781e527adf83f194b808d6c645160999aa68ed940e0c5242dc405d9f",
+  "compiler": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+  "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+  "patch": "--- a/mm/readahead.c\n+++ b/mm/readahead.c\n@@ -645,7 +645,7 @@\n \t\tgoto reset;\n \n \t/* The first hit earns the next 32 pages. Require 128 full gaps. */\n-\tif (credit < 4096) {\n+\tif (credit < 4096 || (credit == 4096 && !(index & 32))) {\n \t\tWRITE_ONCE(ra->grow_pages, credit + 32);\n \t\treturn false;\n \t}\n",
+  "phase": {
+    "binary": "0e291ff1fd2ee248726e6f2e3154efd8448cda137265bf062fe94a104557bf87",
+    "bss": 0,
+    "data": 44,
+    "disasm": "525d33ef2009d93b3ccc2c23db848d838777b6772ea07c79bb29d9ca136181d0",
+    "source": "9966de7c7b872dce3dbb62a3f9191b1d37d7f481dd453351f6d09136f237e66c",
+    "static_bcond": 87,
+    "text": 3436
+  },
+  "ref": {
+    "binary": "f8d26b7a96200bfd774688a3f30af72c526e1af844b857e4eb8c0c7c1432bb04",
+    "bss": 0,
+    "data": 44,
+    "disasm": "cd2ed2d0cfb04c76e0be3fb2963dacf79385f87941d78bb1ff08cdf6f7714294",
+    "source": "24098c65c64b1806d030283ae55d01679f986da3b61c9c47dff6a5fc217e9def",
+    "static_bcond": 84,
+    "text": 3420
+  }
+}

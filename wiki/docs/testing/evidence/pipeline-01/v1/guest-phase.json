@@ -1,0 +1,354 @@
+{
+  "build": {
+    ".config": "50f26a7e27e617bc6f9913e99f226516609c309c1306256485e9d561942123c0",
+    "filemap.c": "85d4eeef395267c8ac81c1b67851b586270d1fd98e07c830adf49da19d777391",
+    "native": "c060287a0ae566d37b7468404d68fcc05582476581e130224a41433207ef889b",
+    "readahead.c": "8887b24b0e4d3af30275656f77a8b5ca52cf3c967fd93dc507ff12a66eb4e284",
+    "readpage.c": "778b6d970227efb64741312c34e6c2023772930a329310ce78bc8006fc7e0a03",
+    "splice.c": "16030e075c71dd8d25c530aabb9c5510d98ff7907c74b7eaaa94509e73cd85bd"
+  },
+  "runs": [
+    {
+      "files": {
+        "guest.py": "79d1e771cc8e388b439fa970ff4b2e061079e2ab3b36d5bd14b337ad016a6059",
+        "probe.c": "77f397ec682d302c27c39d89d33422f8c6cf9266d57a7f6d589e665e0b37d428",
+        "services.sh": "88c7382b30452b4cf9a7424c238e15174ed20aede3c8bc976ff96d0825252a05",
+        "trial/console": "ac875ea400fdd6cfa42b41406c947ca2c859d5b469c94616e089fe6ed8f98890",
+        "trial/end.json": "1e8c74dfa843788f23a40eb2b452bf0d39d333dd700361e60c2ec63bfb2cc1de",
+        "trial/start.json": "68ae4b24423d8da788ff00d056852f30a7bfffe1b0ca530dcbf11df68ffbffef"
+      },
+      "id": 1,
+      "limit_mib_s": null,
+      "offset_kib": 0,
+      "rows": [
+        {
+          "actor_left_kib": null,
+          "first_grow": 4128,
+          "grants": 6,
+          "kib": 128,
+          "markers": 11,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "local",
+          "previous384": 5,
+          "req_pages": [
+            32
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 5,
+          "tail_seen": 5,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": null,
+          "first_grow": null,
+          "grants": 0,
+          "kib": 256,
+          "markers": 14,
+          "mature": 0,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "local",
+          "previous384": 0,
+          "req_pages": [
+            64
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 0,
+          "tail_seen": 0,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 128,
+          "first_grow": 4128,
+          "grants": 6,
+          "kib": 128,
+          "markers": 11,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "drain",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 5,
+          "tail_seen": 4,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 128,
+          "first_grow": 4128,
+          "grants": 6,
+          "kib": 256,
+          "markers": 11,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "drain",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 5,
+          "tail_seen": 5,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 128,
+          "first_grow": 4128,
+          "grants": 6,
+          "kib": 128,
+          "markers": 11,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "queue",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 5,
+          "tail_seen": 4,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 128,
+          "first_grow": 4128,
+          "grants": 6,
+          "kib": 256,
+          "markers": 11,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "queue",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 5,
+          "tail_seen": 5,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 128,
+          "first_grow": 4128,
+          "grants": 6,
+          "kib": 128,
+          "markers": 11,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "nfs",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 5,
+          "tail_seen": 5,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 128,
+          "first_grow": 4128,
+          "grants": 6,
+          "kib": 256,
+          "markers": 11,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "nfs",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 5,
+          "tail_seen": 5,
+          "wait": 0
+        }
+      ],
+      "rpc_read": [
+        161,
+        81
+      ]
+    },
+    {
+      "files": {
+        "guest.py": "79d1e771cc8e388b439fa970ff4b2e061079e2ab3b36d5bd14b337ad016a6059",
+        "probe.c": "c3230b54ffdc6fe02619ddfd80b92f480f3fb7515f9c5c7d708161557face2b4",
+        "services.sh": "88c7382b30452b4cf9a7424c238e15174ed20aede3c8bc976ff96d0825252a05",
+        "trial/console": "ba88b29cbdb1d04c9d51de118404538b322266a66f18acd0f7e5bbb0d6256d56",
+        "trial/end.json": "d115c73eb2c6815417d7b2e039a2ac06db034c1b83d160974949dc19f8f829d9",
+        "trial/start.json": "4898ed78c7804a9574766fd7946d92021c7cec35a59539ae15b5c39cd207213f"
+      },
+      "id": 3,
+      "limit_mib_s": null,
+      "offset_kib": 128,
+      "rows": [
+        {
+          "actor_left_kib": null,
+          "first_grow": 4192,
+          "grants": 6,
+          "kib": 128,
+          "markers": 13,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "local",
+          "previous384": 5,
+          "req_pages": [
+            32
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 4,
+          "tail_seen": 4,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": null,
+          "first_grow": null,
+          "grants": 0,
+          "kib": 256,
+          "markers": 14,
+          "mature": 0,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "local",
+          "previous384": 0,
+          "req_pages": [
+            64
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 0,
+          "tail_seen": 0,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 64,
+          "first_grow": 4208,
+          "grants": 6,
+          "kib": 128,
+          "markers": 13,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "drain",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 4,
+          "tail_seen": 4,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 192,
+          "first_grow": 4208,
+          "grants": 6,
+          "kib": 256,
+          "markers": 13,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "drain",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 4,
+          "tail_seen": 4,
+          "wait": 3
+        },
+        {
+          "actor_left_kib": 64,
+          "first_grow": 4208,
+          "grants": 6,
+          "kib": 128,
+          "markers": 13,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "queue",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 4,
+          "tail_seen": 3,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 192,
+          "first_grow": 4208,
+          "grants": 6,
+          "kib": 256,
+          "markers": 13,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "queue",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 4,
+          "tail_seen": 4,
+          "wait": 1
+        },
+        {
+          "actor_left_kib": 64,
+          "first_grow": 4592,
+          "grants": 3,
+          "kib": 128,
+          "markers": 22,
+          "mature": 2,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "nfs",
+          "previous384": 2,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 1,
+          "tail_seen": 1,
+          "wait": 0
+        },
+        {
+          "actor_left_kib": 192,
+          "first_grow": 4208,
+          "grants": 6,
+          "kib": 256,
+          "markers": 13,
+          "mature": 5,
+          "not_ready": 0,
+          "not_ready_mature": 0,
+          "path": "nfs",
+          "previous384": 5,
+          "req_pages": [
+            16
+          ],
+          "submit_before_wait": 0,
+          "tail_pairs": 4,
+          "tail_seen": 4,
+          "wait": 5
+        }
+      ],
+      "rpc_read": [
+        161,
+        81
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "http-followup/http-cold": {
+    "first_in_16": {
+      "elapsed_pct": 18.492,
+      "max_ms": 436.429,
+      "median_ms": 10.519,
+      "min_ms": 9.314,
+      "n": 17
+    },
+    "marks_at_least_350ms": [
+      1
+    ],
+    "min_already_received_mib_at_first_mark_of_each_8": 0.0,
+    "ninth_in_16": {
+      "elapsed_pct": 4.998,
+      "max_ms": 18.721,
+      "median_ms": 10.216,
+      "min_ms": 8.982,
+      "n": 16
+    },
+    "other": {
+      "elapsed_pct": 76.51,
+      "max_ms": 24.239,
+      "median_ms": 10.423,
+      "min_ms": 9.066,
+      "n": 231
+    }
+  },
+  "http-followup/https-aes-cold": {
+    "first_in_16": {
+      "elapsed_pct": 7.115,
+      "max_ms": 252.836,
+      "median_ms": 117.249,
+      "min_ms": 116.066,
+      "n": 17
+    },
+    "marks_at_least_350ms": [],
+    "min_already_received_mib_at_first_mark_of_each_8": 0.0,
+    "ninth_in_16": {
+      "elapsed_pct": 5.751,
+      "max_ms": 126.415,
+      "median_ms": 117.366,
+      "min_ms": 115.858,
+      "n": 16
+    },
+    "other": {
+      "elapsed_pct": 87.135,
+      "max_ms": 328.693,
+      "median_ms": 117.264,
+      "min_ms": 115.766,
+      "n": 231
+    }
+  },
+  "http-followup/https-chacha": {
+    "first_in_16": {
+      "elapsed_pct": 7.001,
+      "max_ms": 134.449,
+      "median_ms": 38.849,
+      "min_ms": 38.705,
+      "n": 17
+    },
+    "marks_at_least_350ms": [],
+    "min_already_received_mib_at_first_mark_of_each_8": 0.0,
+    "ninth_in_16": {
+      "elapsed_pct": 5.908,
+      "max_ms": 49.119,
+      "median_ms": 38.849,
+      "min_ms": 38.64,
+      "n": 16
+    },
+    "other": {
+      "elapsed_pct": 87.091,
+      "max_ms": 120.443,
+      "median_ms": 39.017,
+      "min_ms": 38.547,
+      "n": 231
+    }
+  },
+  "http/http-get": {
+    "first_in_16": {
+      "elapsed_pct": 10.615,
+      "max_ms": 120.413,
+      "median_ms": 9.018,
+      "min_ms": 8.828,
+      "n": 17
+    },
+    "marks_at_least_350ms": [],
+    "min_already_received_mib_at_first_mark_of_each_8": 0.0,
+    "ninth_in_16": {
+      "elapsed_pct": 5.745,
+      "max_ms": 9.022,
+      "median_ms": 8.838,
+      "min_ms": 8.825,
+      "n": 16
+    },
+    "other": {
+      "elapsed_pct": 83.64,
+      "max_ms": 15.739,
+      "median_ms": 8.838,
+      "min_ms": 8.812,
+      "n": 231
+    }
+  },
+  "http/https-get": {
+    "first_in_16": {
+      "elapsed_pct": 6.565,
+      "max_ms": 181.194,
+      "median_ms": 115.253,
+      "min_ms": 114.463,
+      "n": 17
+    },
+    "marks_at_least_350ms": [],
+    "min_already_received_mib_at_first_mark_of_each_8": 0.0,
+    "ninth_in_16": {
+      "elapsed_pct": 6.131,
+      "max_ms": 201.781,
+      "median_ms": 115.02,
+      "min_ms": 114.307,
+      "n": 16
+    },
+    "other": {
+      "elapsed_pct": 87.304,
+      "max_ms": 292.509,
+      "median_ms": 115.607,
+      "min_ms": 113.22,
+      "n": 231
+    }
+  },
+  "smb-final/encrypt": {
+    "first_in_16": {
+      "elapsed_pct": 92.795,
+      "max_ms": 1622.221,
+      "median_ms": 1017.488,
+      "min_ms": 548.018,
+      "n": 17
+    },
+    "marks_at_least_350ms": [
+      1,
+      17,
+      33,
+      49,
+      65,
+      81,
+      97,
+      113,
+      129,
+      145,
+      161,
+      177,
+      193,
+      209,
+      225,
+      241,
+      257
+    ],
+    "min_already_received_mib_at_first_mark_of_each_8": 6.648,
+    "ninth_in_16": {
+      "elapsed_pct": 6.812,
+      "max_ms": 107.403,
+      "median_ms": 79.152,
+      "min_ms": 76.584,
+      "n": 16
+    },
+    "other": {
+      "elapsed_pct": 0.393,
+      "max_ms": 0.574,
+      "median_ms": 0.314,
+      "min_ms": 0.251,
+      "n": 231
+    }
+  },
+  "smb-final/sign": {
+    "first_in_16": {
+      "elapsed_pct": 94.22,
+      "max_ms": 2337.604,
+      "median_ms": 1193.323,
+      "min_ms": 627.082,
+      "n": 17
+    },
+    "marks_at_least_350ms": [
+      1,
+      17,
+      33,
+      49,
+      65,
+      81,
+      97,
+      113,
+      129,
+      145,
+      161,
+      177,
+      193,
+      209,
+      225,
+      241,
+      257
+    ],
+    "min_already_received_mib_at_first_mark_of_each_8": 6.657,
+    "ninth_in_16": {
+      "elapsed_pct": 5.446,
+      "max_ms": 92.763,
+      "median_ms": 79.158,
+      "min_ms": 74.98,
+      "n": 16
+    },
+    "other": {
+      "elapsed_pct": 0.334,
+      "max_ms": 0.601,
+      "median_ms": 0.324,
+      "min_ms": 0.252,
+      "n": 231
+    }
+  }
+}

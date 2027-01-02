@@ -1,0 +1,203 @@
+{
+ "bdi-1-128": {
+  "allocstall": 1,
+  "compatible": [
+   {
+    "cold_KiB": 26604,
+    "fresh_markers": 0,
+    "histogram_KiB": {
+     "124": 133,
+     "128": 79
+    },
+    "requests": 212,
+    "wide_windows": 0
+   },
+   {
+    "cold_KiB": 26604,
+    "fresh_markers": 82,
+    "histogram_KiB": {
+     "120": 51,
+     "124": 31,
+     "128": 130
+    },
+    "requests": 212,
+    "wide_windows": 82
+   }
+  ],
+  "full512_max": 50,
+  "irq": 212,
+  "md_reads": 212,
+  "mean_KiB": 125.49056603773585,
+  "merges": 0,
+  "pages": 6651,
+  "random_runs_expected": 5996.57,
+  "reads": 212,
+  "refault": 6651,
+  "sectors": [
+   53208,
+   0
+  ],
+  "stalls": [
+   [
+    1,
+    421.8252
+   ]
+  ],
+  "steal_direct": 48,
+  "steal_kswapd": 5972,
+  "tcp": 0,
+  "writes": [
+   0,
+   0
+  ]
+ },
+ "bdi-2-256": {
+  "allocstall": 0,
+  "compatible": [
+   {
+    "cold_KiB": 58844,
+    "fresh_markers": 0,
+    "histogram_KiB": {
+     "108": 213,
+     "112": 320
+    },
+    "requests": 533,
+    "wide_windows": 0
+   },
+   {
+    "cold_KiB": 58844,
+    "fresh_markers": 403,
+    "histogram_KiB": {
+     "104": 330,
+     "108": 73,
+     "128": 130
+    },
+    "requests": 533,
+    "wide_windows": 403
+   }
+  ],
+  "full512_max": 111,
+  "irq": 533,
+  "md_reads": 533,
+  "mean_KiB": 110.4015009380863,
+  "merges": 0,
+  "pages": 14711,
+  "random_runs_expected": 11509.08,
+  "reads": 533,
+  "refault": 14711,
+  "sectors": [
+   59632,
+   58056
+  ],
+  "stalls": [
+   [
+    28,
+    404.8179
+   ]
+  ],
+  "steal_direct": 0,
+  "steal_kswapd": 14446,
+  "tcp": 0,
+  "writes": [
+   0,
+   0
+  ]
+ },
+ "bdi-3-256": {
+  "allocstall": 0,
+  "full512_max": 0,
+  "irq": 0,
+  "md_reads": 0,
+  "mean_KiB": null,
+  "merges": 0,
+  "pages": 0,
+  "reads": 0,
+  "refault": 0,
+  "sectors": [
+   0,
+   0
+  ],
+  "stalls": [],
+  "steal_direct": 0,
+  "steal_kswapd": 0,
+  "tcp": 0,
+  "writes": [
+   0,
+   0
+  ]
+ },
+ "bdi-4-128": {
+  "allocstall": 0,
+  "full512_max": 0,
+  "irq": 0,
+  "md_reads": 0,
+  "mean_KiB": null,
+  "merges": 0,
+  "pages": 0,
+  "reads": 0,
+  "refault": 0,
+  "sectors": [
+   0,
+   0
+  ],
+  "stalls": [],
+  "steal_direct": 0,
+  "steal_kswapd": 0,
+  "tcp": 0,
+  "writes": [
+   0,
+   0
+  ]
+ },
+ "http-followup/http-cold": {
+  "allocstall": 0,
+  "full512_max": 527,
+  "irq": 627,
+  "md_reads": 631,
+  "mean_KiB": 431.1578947368421,
+  "merges": 4,
+  "pages": 67584,
+  "reads": 627,
+  "refault": 0,
+  "sectors": [
+   540672,
+   0
+  ],
+  "stalls": [
+   [
+    1,
+    436.4292
+   ]
+  ],
+  "steal_direct": 0,
+  "steal_kswapd": 0,
+  "tcp": 0,
+  "writes": [
+   0,
+   0
+  ]
+ },
+ "http-followup/https-aes-cold": {
+  "allocstall": 0,
+  "full512_max": 527,
+  "irq": 647,
+  "md_reads": 633,
+  "mean_KiB": 429.78696343402225,
+  "merges": 4,
+  "pages": 67584,
+  "reads": 629,
+  "refault": 0,
+  "sectors": [
+   540672,
+   0
+  ],
+  "stalls": [],
+  "steal_direct": 0,
+  "steal_kswapd": 0,
+  "tcp": 0,
+  "writes": [
+   58,
+   58
+  ]
+ }
+}
