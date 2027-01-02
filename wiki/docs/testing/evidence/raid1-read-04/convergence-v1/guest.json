@@ -1,0 +1,115 @@
+{
+  "build": {
+    ".config": "40c6b42afb721b6415a9e351ccfe3e964e6c00c9941252000629cb3216f27a93",
+    "note": "91994e0e639a884d83bd9f974ef29646dc02193f4904bfcdffd1357e6553b7d1",
+    "raid1.c": "6b85623ca69621f8643d4f66056cde64432db71dac777c444e433ba40ecb0349",
+    "raid1.ko": "4adbec00b71e910c71416d81305a760add0c58fef4fe674504a35f29ae592b4d",
+    "relative512-relative512.c": "5d2ac87febf07859bbd74a12f22f4c559648e72a3a47c37eee1a5ce192077b97",
+    "zImage": "089543d3dc5bfa39f57cace94f0481e9a987b3eeb7d23a5d3a631102072fde1a"
+  },
+  "fault": {
+    "bbl_sectors": [
+      [
+        32768,
+        128
+      ],
+      [
+        32896,
+        128
+      ],
+      [
+        33024,
+        128
+      ],
+      [
+        33152,
+        128
+      ],
+      [
+        33280,
+        128
+      ],
+      [
+        33408,
+        128
+      ],
+      [
+        33536,
+        128
+      ],
+      [
+        33664,
+        128
+      ],
+      [
+        33792,
+        128
+      ],
+      [
+        33920,
+        128
+      ],
+      [
+        34048,
+        128
+      ],
+      [
+        34176,
+        128
+      ],
+      [
+        34304,
+        128
+      ],
+      [
+        34432,
+        128
+      ],
+      [
+        34560,
+        128
+      ]
+    ],
+    "delivered": [
+      "I/O error, dev sdb, sector 34816 op 0x0:(READ)",
+      "I/O error, dev sdd, sector 34816 op 0x1:(WRITE)"
+    ],
+    "inputs": {
+      "fault/run/fault0/console": "9126a21d259d0a81aff591bf88681cc756c4a562c694b9bacd100d50d4b10c49",
+      "fault/run/fault0/end.json": "7aba31dbfcdd71e622fed877807f3f429cf2de274430c625d6eb69046813f2b5",
+      "fault/run/fault0/start.json": "7bf9e3fd78e068c8b769a2a7cb800c057bfbe0bc741f600a8edeeb2a9e8f2bce",
+      "fault/run/options.json": "d331884faa2eb976bc160ffed93b591493d1d54e9d101215d294a55812bb151d",
+      "fault/run/trace": "94425aa28a394236312ddb2c9f4827027945fb8e6d6ca8d2d659ed222947ce9b"
+    },
+    "member_sha256": "79991f8a22f6055ffebff01b06dfcd701484f82bc3e98b0a1dff85953837d0c1",
+    "selection": [
+      "R4 pick lba=32768 len=8 slot=0 retry=0 ff=1",
+      "R4 pick lba=32768 len=8 slot=0 retry=1 ff=1"
+    ],
+    "sentinel_sha256": "470d1b89fc75293c6793ec18ae42d29a06e47c26fde262729975d35de66bc5b1"
+  },
+  "hdd_next_kib": 512,
+  "p1": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+  "profile": "relative512",
+  "triple": {
+    "bbl_sectors": [],
+    "delivered": [
+      "I/O error, dev sdc, sector 34816 op 0x0:(READ)"
+    ],
+    "inputs": {
+      "triple/run/fault1/console": "a851b754e9aa0db156e659e996fb5021040821e6d2a9833004e356192e006142",
+      "triple/run/fault1/end.json": "f154433d1e30636b50a2f338c423d126677c9cbef8a7e445183c966717a3f5f3",
+      "triple/run/fault1/start.json": "6fb353681ab5a89c5fc40741c1a6b72cec0094d5cfcda47cfcd468906b4982c9",
+      "triple/run/options.json": "3956945b0e8751d5cf8e215536269cc2df2e8fc4707757a749aa3c3d0e5a0956"
+    },
+    "member_sha256": "79991f8a22f6055ffebff01b06dfcd701484f82bc3e98b0a1dff85953837d0c1",
+    "selection": [
+      "R4 pick lba=31744 len=1024 slot=0 retry=0",
+      "R4 entry pending=1 seq=31744 next=32768 recovery=0 degraded=0 rotmix=0",
+      "R4 check lba=32768 source=0 pending=1",
+      "R4 pick lba=32768 len=1024 slot=1 retry=0 ff=0",
+      "R4 pick lba=32768 len=1024 slot=0 retry=1 ff=1"
+    ],
+    "sentinel_sha256": "470d1b89fc75293c6793ec18ae42d29a06e47c26fde262729975d35de66bc5b1"
+  }
+}

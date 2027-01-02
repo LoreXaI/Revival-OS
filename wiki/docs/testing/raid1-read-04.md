@@ -1,6 +1,6 @@
 # RAID1-READ-04 · Quando serve il secondo disco?
 
-**2 gennaio 2027 · esperimento offline su TS-419P+, H3 6.12.119.** Conservare GROW512 e la scelta nativa di MD. Il ritardo della prima lettura merita una verifica separata. Il solo posizionamento di rd1 ha un margine trascurabile nel caso contiguo con una richiesta indivisibile per finestra. Per aumentare la banda servono due letture utili indipendenti. La [ripartizione per completamenti](#serve-conoscere-la-velocita-dei-dischi) aiuta con dischi diversi, ma può aumentare le pause.
+**2 gennaio 2027 · esperimento offline su TS-419P+, H3 6.12.119.** Conservare GROW512 e la scelta nativa di MD. Il ritardo della prima lettura merita una verifica separata. Il solo posizionamento di rd1 ha un margine trascurabile nel caso contiguo con una richiesta indivisibile per finestra. Per aumentare la banda servono due letture utili indipendenti. La [ripartizione per completamenti](#serve-conoscere-la-velocita-dei-dischi) aiuta con dischi diversi, ma può aumentare le pause. [La revisione 04B](#04b-conviene-modificare-md) conferma la scelta del nativo e aggiunge le prove di errore ARM926.
 
 La base fisica è [READ-03, diagnostico 03B-C](https://github.com/LoreXaI/Revival-OS/blob/57ddd1e936bdc7f8054deec28b848eaaf5d40a73/wiki/docs/testing/raid1-read-03.md), p1 RC2 `67d1d758`. La [versione ordinaria esaminata](https://github.com/LoreXaI/Revival-OS/blob/96f90f578ba6656a7325d6fca952c9f0d5a06242/kernel/grow512-191/grow512.patch) conserva il passo di crescita, con stato per apertura e ammissione autonoma. Nessuna nuova misura sul NAS, modifica di firmware o richiesta di intervento. Restano distinti [03](raid1-read-03.md), [03B](raid1-read-03b.md) e [gli esperimenti sul selettore](diag-v3-storage.md).
 
@@ -236,3 +236,61 @@ python3 -B -m read04.path "$E/path.json"
 python3 -B -m read04.dataset03 "$OUT"
 python3 -B -m unittest read04.test_front read04.test_first read04.test_path read04.test_dataset03
 ```
+
+## 04B · Conviene modificare MD?
+
+**No per la 1.91.** Nel simulatore un solo HDD può già alimentare un lettore vicino a 98 MiB/s se la lettura prosegue mentre il trasporto consegna i dati. Per due flussi Linux può scegliere spontaneamente copie distinte. Relative512 ha ancora un vantaggio teorico per un flusso molto veloce, ma il ritiro del credito sul disco lento può dimezzare la banda. Non proporre una nuova immagine o un turno fisico per questa variante.
+
+Il riesame parte da `66537d67`. Restano intatti i replay precedenti. Il [confronto dei precedenti](https://github.com/LoreXaI/Revival-OS/blob/06968de63fa0d7334d99c067a80df70df58658a9/tools/kirkwood-sim/read04/REVIEW04B.md) e la [revisione sui lettori](https://github.com/LoreXaI/Revival-OS/blob/06968de63fa0d7334d99c067a80df70df58658a9/tools/kirkwood-sim/read04/STREAMS04B.md) riportano fonti, licenze, costi e limiti. MD RAID10 valuta le copie secondo il layout. OpenZFS e GEOM tengono conto del costo di perdere la continuità. L'affinità per processo di Btrfs è fragile con worker condivisi. Le politiche multipath su profondità e tempo di servizio confrontano percorsi verso un dispositivo. Il trasferimento a due testine indipendenti richiederebbe di valutare anche i salti.
+
+### Dove si forma il divario fra 60 e 98 MiB/s?
+
+[Replay della consegna e della meccanica](evidence/raid1-read-04/convergence-v1/cost.json). Un lettore, 264 MiB, HDD da 100 MiB/s, 50 µs per comando, consumatore a 110 MiB/s. La soglia ordinaria si incontra dopo 384 KiB della finestra da 512. Se la consegna blocca il lettore, a regime ogni mezzo MiB costa 5,05 ms di disco più 3,409 ms di trasmissione prima del marcatore successivo. Il prefisso con BIO più piccole porta il totale a 60,34 MiB/s. Il modello cambia se il produttore può affidare dati al trasporto prima della consegna finale.
+
+| Marcatore anticipato di (KiB) | Consegna ammessa in coda (KiB) | MiB/s | p99 dopo il primo MiB (ms) | Comandi | Coda disco inutilizzata (KiB) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 60,337 | 16,92 | 627 | 384 |
+| 384 | 0 | 98,092 | 10,40 | 628 | 896 |
+| 128 | 256 | 98,237 | 10,40 | 627 | 384 |
+| 0 | 384 | 98,279 | 10,40 | 627 | 384 |
+
+Il tempo include la consegna dell'ultimo byte. Il credito di trasporto è lavoro pendente, potenzialmente sulle stesse pagine della cache. Sommarlo come memoria fisica separata può contare due volte gli stessi dati. In Linux [filemap_get_pages](https://github.com/gregkh/linux/blob/v6.12.119/mm/filemap.c#L2536-L2588) può incontrare un marcatore prima di attendere il completamento della pagina. Il replay non attesta il punto di avanzamento di NFSD. I dati [NFS](#perche-n256-consegna-due-taglie-diverse) restano misure distinte.
+
+### Quando si ammortizza il secondo disco?
+
+- Con due HDD da 100 MiB/s, consumatore senza limite e gruppi da 1, 2 o 4 MiB, il primo supplemento che migliora la banda di almeno il 5% rispetto al singolo a pari anticipo è 384, 1.408 o 2.432 KiB rispettivamente per salti da 2, 10 o 20 ms. Sono punti di una griglia a passo 128 KiB. A 10 ms con gruppo da 2 MiB e +1.408 KiB si ottengono 127,44 contro 98,32 MiB/s, 610 ms di dati simultanei e 1.920 KiB inutilizzati. Il 5% è una discriminante del modello.
+- A +4 MiB con gruppo da 4 MiB si arriva a 149,02 MiB/s e 908,45 ms di dati simultanei. Con 400 ms aggiuntivi al primo uso di rd1 il primo vantaggio fra gli arresti provati si sposta da 24 a 144 MiB. Con 4 s ipotetici passa a 1.536 MiB. **A 110 MiB/s di consumo**, i tre esiti diventano 32 MiB, 512 MiB e nessun vantaggio entro 1.536 MiB. Su 264 MiB il margine di 236,38 ms diventa una perdita di 163,62 ms con 400 ms aggiunti.
+- L'archivio fisico misura lo scarto iniziale soprattutto su rd0. Trasferirlo a rd1 o ripeterlo dopo inattività è una prova di sensibilità. Non identifica parcheggio o standby. Sette accessi concorrenti da 128 KiB in rotazione costano fino a 36,45 ms contro 11,30 sul disco libero. Un membro in standby o di stato ignoto resta escluso dal lavoro facoltativo.
+
+### Si può ritirare il credito senza restare sul disco lento?
+
+Nel caso 100/40 MiB/s con +4 MiB, senza taglio si raggiungono 104,03 MiB/s. A 96 MiB la sequenza è su rd1. La revoca immediata preserva le operazioni in corso, torna al marcatore ordinario e lascia la sequenza sul disco lento, a 50,98 MiB/s. Non occorre allocare nulla di supplementare per rinunciare al credito.
+
+| Controprova del modello | Risultato in MiB/s | Limite |
+|---|---:|---|
+| Ridurre di 512 KiB per finestra e continuare la rivalutazione | 97,65 | A 99 MiB scende a 51,89 |
+| Tornare a rd0 al primo punto libero per entrambi | 96,75 | Invertendo i dischi scende a 49,33 contro 91,60 proseguendo su rd1 |
+| Preferire il membro con più KiB assegnati dopo il prefisso | 96,75 | A 17 MiB il solo rd1 ha ricevuto 1.536 KiB e si scende a 41,16 |
+| Evitare l'ingresso, rd0 da 100, senza supplemento e senza limite di consumo | 98,32 circa | Si rinuncia al massimo teorico con due dischi uguali |
+
+I ritorni forzati sono controlli ideali del modello. Il conteggio degli incarichi confonde assegnazione e velocità. SCHED-01 non deve imporre una destinazione o ritardare la revoca per cercare un confine migliore.
+
+Nel [guest 03C](https://github.com/LoreXaI/Revival-OS/blob/6b7ffb755453a87fcba8f433d2cdf6e2d044fb03/wiki/docs/testing/evidence/raid1-read-03/opportunity-v1/contrast.json) togliere solo `__GFP_DIRECT_RECLAIM` alle posizioni supplementari di COMPACT, comprese le inserzioni in cache, lascia le prime 32 pagine ordinarie. In quattro confronti il p99 scende di 133–734 µs ma aumentano le richieste storage e in un caso anche il reclaim diretto complessivo. La rinuncia è locale. In 04B la perdita sintetica del marcatore dopo 80 MiB di crescita, con prefisso ottenuto da 0 a 512 KiB e nuovo avviamento, conserva la copertura logica. Con 384 KiB pendenti al trasporto rimangono circa 98 MiB/s. Con il solo anticipo supplementare di 384 KiB si scende a circa 71. Nessuna prova VM nuova o modifica di GROW512.
+
+### Servono due membri per due lettori?
+
+[Replay dei flussi](evidence/raid1-read-04/convergence-v1/streams.json). Su due corsie da 76,5 MiB/s e +512 KiB per lettore il selettore nativo raggiunge 152,12 MiB/s con due file distinti, oppure con lo stesso file a distanza di 384 MiB. A posizioni coincidenti una sola copia fisica basta, con 271.232 KiB letti anziché 542.464. Senza supplemento storage, 320 KiB di consegna pendente per lettore permettono 152,50 MiB/s su file distinti. Su una porta condivisa da 110 MiB/s il supplemento da 512 KiB cambia il totale da 109,61 a 109,68.
+
+Sfasando le aperture di 11, 12 e 13 ms si ottengono 151,64, 106,52 e 151,55 MiB/s, con 0, 135 e 0 salti. A 12 ms il primo comando è già completato ed entrambi i membri sono liberi. Il secondo lettore breve da 1 MiB richiede 54,62 o 26,15 ms iniziando a 500 o 501 ms. I risultati dipendono da tempi e riuso. I due collegamenti non raddoppiano il core. Le ipotesi su worker, frammentazione e cache non simulano gli stack NFS, Samba cifrato, HTTP e ReadyMedia.
+
+### Quanto risparmiano le protezioni semplificate?
+
+[Oggetti e differenziale](evidence/raid1-read-04/convergence-v1/arm.json). Small riusa il selettore senza modificare `should_choose_next`. Coincide con Relative512 su 156.672 decisioni e 5.824 bordi. Sul primo insieme cambiano 108 destinazioni rispetto al nativo e nessuna lunghezza, indicazione FailFast o decisione di retry. Se entrambe le copie risultano sequenziali, può essere scelta la seconda anche se occupata. Una BIO corta può oltrepassare il confine utile.
+
+L'incremento GNU text scende da 558 a 526 B, la sezione eseguibile da +432 a +400 B, il saldo dei predicati da 24 a 22. I siti condizionali ARM passano da +20 a +22. BSS +4 B per entrambe. Il riuso del contatore delle copie leggibili ne altera il significato interno. Risparmio del 5,7%, nessun dimezzamento o risparmio di cicli dimostrato.
+
+[Due boot ARM926 Virtio-SCSI](evidence/raid1-read-04/convergence-v1/guest.json) esercitano **Relative512 con sonde**, 256 MiB, p1 RC2 in sola lettura e RAID1 1.0 sintetico. Tre BIO dirette da 512 KiB provocano la rivalutazione da rd0 occupato a rd1 al settore MD 32.768. L'errore effettivo su rd1 al settore 34.816 è seguito dal retry su rd0 con dati corretti. Nel secondo boot un errore da 4 KiB è seguito da retry sullo stesso slot. Un errore di scrittura sul ricambio lascia `[UU]` con 15 intervalli difettosi. Un nuovo ricambio ripristina le due copie. Entrambi i boot terminano con dati attesi, zero mismatch, verifica ext4 e riassemblaggio. Dodici omissioni controllate sono respinte. Il bit R1BIO_FailFast osservato nel guest va distinto dal flag FailFast dei membri. Il guest non esercita Small, né tutti i casi buffered o le corse durante il cambio di stato.
+
+**Decisione per A e B.** Conservare i binari correnti. Per riaprire serve osservare una carenza di domanda simultanea dopo aver distinto attesa della pagina e consegna al trasporto, dimostrare il rientro nei due ordini dei dischi e proteggere il lettore breve. Un futuro SCHED-01 può ammettere o ritirare solo lavoro facoltativo per volume. Restano a Linux la domanda necessaria, la scelta della copia e il recupero. Nessun vantaggio di selezione trasferito a RAID0/5/6. Nessun nuovo timer, worker o stato nella candidata.
+
+[Manifesto e replay](evidence/raid1-read-04/convergence-v1/manifest.json) · [Impronte](evidence/raid1-read-04/convergence-v1/SHA256SUMS.txt) · [Codice e ricette](https://github.com/LoreXaI/Revival-OS/tree/06968de63fa0d7334d99c067a80df70df58658a9/tools/kirkwood-sim/read04).

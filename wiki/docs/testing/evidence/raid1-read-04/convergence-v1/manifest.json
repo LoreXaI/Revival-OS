@@ -1,0 +1,341 @@
+{
+  "attachments": {
+    "arm.json": "64b5b88ab61ca30c102abef4d04f8417502bc4d577ea03ac537ab250d4a04cdd",
+    "cost.json": "4dcd7424a3d63d1a0d1ec79fc4915517d8ed025af7211a57cf2ad58aa5fb0e0a",
+    "guest.json": "cb855690f7225d5aa9f13f78d40f5db3c9b7f66fd0471fb56e62acbfa1467013",
+    "streams.json": "eefd6dc0ec06b7031578d0fdd96a18273a8d9cb4889cac6958d568ac8c05434e"
+  },
+  "conditions": "H3 6.12.119, READ-04 66537d673b4c955e9b1efcd7b1068058bb68b9f7, Metodo 1.1 main 0be6f890bb5ad52147177849425460348bf6c5d6. Modello di lettura 264 MiB offset 1 GiB, primo accesso e salto 10 ms, 50 µs per comando salvo variazioni indicate. Guest ARM926 256 MiB p1 RC2 in sola lettura, MD 1.0, due guasti di lettura in boot distinti.",
+  "limits": "Modello senza costo CPU o simulazione del firmware HDD. Due oggetti H3 ricostruiti per variante. Guest funzionale sul solo Relative512 con sonde, nessun accesso al banco.",
+  "reproduce": "Da tools/kirkwood-sim eseguire python3 -B -m read04.opportunity e python3 -B -m read04.streams04b. Per arm.json e guest.json seguire read04/small04b e read04/virt04b. Deposito privato raid1-read-04/{small-b,guest-b}.",
+  "sources": [
+    {
+      "commit": "7f2037a3cbd8ba70682b41e28a44754f651edac1",
+      "path": "tools/kirkwood-sim/diagv3/hdd/layouts/replay.py",
+      "sha256": "a929e3a575f33b5b70b8c6346ca19df2999ad9fed1e9a4d18f00813e7a9d447e"
+    },
+    {
+      "commit": "1ddb6004b37dfdc35d816e016cf5732d61f30a70",
+      "path": "tools/kirkwood-sim/diagv3/hdd/next/hdd-next.patch",
+      "sha256": "0aa7e9178e0530a98bb4ca96c63d1d5399cdaaeb26083e6cb3c2792da0929764"
+    },
+    {
+      "commit": "93b0d882ce35dea002680ccca0845412b309ce4e",
+      "path": "tools/kirkwood-sim/diagv3/virtio/recipe.py",
+      "sha256": "8eb7bb7971e20cb8b0a1ed7371507c70e72e08f18471f8e336b60a95b92446be"
+    },
+    {
+      "commit": "88ac6c93b94515082d8214d193e15dbd98edf6ff",
+      "path": "tools/kirkwood-sim/raid1read/md/RR-LBA.patch",
+      "sha256": "a739f33542e5c62194d48df776120ed30c1e446a128287f685a10e468bb01d1b"
+    },
+    {
+      "commit": "88ac6c93b94515082d8214d193e15dbd98edf6ff",
+      "path": "tools/kirkwood-sim/raid1read/mech/model.py",
+      "sha256": "f7dcd25e5f8d192e90e3240fc4a63111258189ac9e23f139353879e4099f104c"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/ATA.md",
+      "sha256": "cde5644ea71bb58fb17911504197b17f9dc301320f993b0bed381a319037aa5d"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/FIRST.md",
+      "sha256": "f2f14350fff9b9169447ab2dc393dba26e8f1a1134da02f41bac14d2f6f8db2a"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/PATH.md",
+      "sha256": "fe25917814c9139480f44a090716c5918d8c837e0256c9a6f4488b6bdf92499d"
+    },
+    {
+      "commit": "f591c2559d9f443dde0252720cc4386e8e19c1cb",
+      "path": "tools/kirkwood-sim/read04/PLAN.md",
+      "sha256": "8c76e19e27ee63f3251c83671a331291289b5ce6a8c2ee8e71dd4bc7cba34bf4"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/PRECEDENTS.md",
+      "sha256": "c8661ecaa8965f75f9ea41610b9d195fcc4b0f1b0dff3beb93afe8685a1b8e66"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/README.md",
+      "sha256": "0db6ba215247ff5d3ad7ffa53a4820e6a7c388a791f5fb860dc3f29737cc5105"
+    },
+    {
+      "commit": "045afb83f701c51a395758f7098761395b080829",
+      "path": "tools/kirkwood-sim/read04/RESIDUAL.md",
+      "sha256": "403308d3cc62e3a23bde455538c84af8fc6ecddb030830cf5a73ea449049c395"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/REVIEW04B.md",
+      "sha256": "cbc591d1ad1ef25c3020c44830aeb8ff2f9343e73c9f4faab7e70e0351ca9ef8"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/STREAMS04B.md",
+      "sha256": "213f10f678708a3408ace3339643e181e47d48af3b0b909f80cc8e4aff4a3b10"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/arm_objects.py",
+      "sha256": "fb8af2b63211fa4fdc84c12f28ab896d25bcd48b4f4b0578702624edcb754ad2"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/check_decisions.py",
+      "sha256": "9455cd4a2ceeea616472108b09586432a6e4203dfa58946fed1082b90a0f84a3"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/dataset03.py",
+      "sha256": "58ba287526e1cdcab9eebfc24e074455be893d2a486b599b802ff74c1fa70152"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/first.py",
+      "sha256": "96a892e696fa35753069918bd0e0c4f28dce760e07d51e4f1de3a651d0aebb4c"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/front.py",
+      "sha256": "0ebdcd1cd9f93416220f99787e537ae2673148d7d22fbd40c12762123b2b7cb6"
+    },
+    {
+      "commit": "c3878804ff216645a0048ab4f825959dee407704",
+      "path": "tools/kirkwood-sim/read04/limits.c",
+      "sha256": "f4e17bfffc8b2a0498bd693c55825120e6139afbc8336582c503a4d6b6a70d51"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/mdcheck/README.md",
+      "sha256": "7a82daa0c70aa1cc3cb22c2ed32922048d43061aece093f65a4d997531454217"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/mdcheck/check.inc",
+      "sha256": "4833813b1cd8de0f898d8ac4781c5e9a478b221047e252b24e9972ba21a23ac1"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/mdcheck/fixture.h",
+      "sha256": "8c8afa84ec67e8e056c74c555de36c51fee9fc5287e4258cd18ab6114189b112"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/mdcheck/keep.patch",
+      "sha256": "1761dd3b7b971cda280a467a66d7dceb42fd05fc47d4c3ce90ffb85a7d39f040"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/mdcheck/relative.patch",
+      "sha256": "d844527630a2f551e1563e251f9cc94d89d002c734ec3f625ade4c3a5b7816db"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/mdcheck/relative512.patch",
+      "sha256": "d2e0071087f000d7c3586b403fc43fe8edf8046d72c9b79e805d56f4a04201d5"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/mdcheck/replay.py",
+      "sha256": "82b2a4b75e17dff55f1048b569513df7162d425406c810ae0ad6e66f6a567e7b"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/measured.py",
+      "sha256": "c3e5740aa94234291a9c304c0123f38ea82a9bacb56e3630201ed215f8adf720"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/native_matrix.py",
+      "sha256": "848db2fe18c0ade1b20f6a757234e3a1a8a22414a5abd0b51e4e4e9996311761"
+    },
+    {
+      "commit": "c3878804ff216645a0048ab4f825959dee407704",
+      "path": "tools/kirkwood-sim/read04/object_arm.py",
+      "sha256": "8825d832b2d41318f2b17d768fec437fe36919b15ffd9c0c666b2f8ab366f83d"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/opportunity.py",
+      "sha256": "11c1e869275f3c8ddd2d1614b24fdddf0e8e79a16b3d86dbe604372a6a79213e"
+    },
+    {
+      "commit": "045afb83f701c51a395758f7098761395b080829",
+      "path": "tools/kirkwood-sim/read04/path.py",
+      "sha256": "7f7a101520c3b2f42606e7d97e58a73c2413fe95a384992b8d051075d587575d"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/__main__.py",
+      "sha256": "38dce2669242dfd98508c80e71cb7f47e3bc27b8e86f76f252aa07eb138787f1"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/analysis.py",
+      "sha256": "52be1367f19d005ca9a24bf68b2c9b4c229b341bec38ce0887500431bd117885"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/capture.py",
+      "sha256": "106b484f8d9e21a0d9a9cb53493d0cc4c1e4ba729657eeb522aae0fd3ff63b9d"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/guest.py",
+      "sha256": "762df58392ea0e72775db44903411471705ddc76abdadc27df237f418a39ad4b"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/rpc/probe.c",
+      "sha256": "f3c410260d554f5b6510096df08e4611b55aac258f3790162053b941a39cf6cc"
+    },
+    {
+      "commit": "045afb83f701c51a395758f7098761395b080829",
+      "path": "tools/kirkwood-sim/read04/selector.py",
+      "sha256": "9a8beb9734ad3fc20d5936bed53d8edc75b8194e24f561da7879c5a10feb8cc4"
+    },
+    {
+      "commit": "c3878804ff216645a0048ab4f825959dee407704",
+      "path": "tools/kirkwood-sim/read04/share.py",
+      "sha256": "7f2738c0db8db61ab206c88f778c1f18ef2ce1e248e3015cd1da7d23b02fb3ae"
+    },
+    {
+      "commit": "045afb83f701c51a395758f7098761395b080829",
+      "path": "tools/kirkwood-sim/read04/simplify.py",
+      "sha256": "22e1f3a7fd37d33b480f5f8eb286065c22c9b317a995c54058e7521b00b72c29"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/small04b/README.md",
+      "sha256": "9407956f50bcef631d0493f206113dc09d39479357ea446f827abe71d271e468"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/small04b/__init__.py",
+      "sha256": "df27c3c73735bf160a930231d5c138d848653d0820e870bb7544223afa3c6b7f"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/small04b/replay.py",
+      "sha256": "4f86e977801221b94834e9bcb795a233d49af4174933a7a9c90938575837a129"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/small04b/small.patch",
+      "sha256": "c7927f56679a810f56b85bf0f65977cf70be9d6294ae624584f72f3f47bab6dc"
+    },
+    {
+      "commit": "c3878804ff216645a0048ab4f825959dee407704",
+      "path": "tools/kirkwood-sim/read04/startup.py",
+      "sha256": "b8b04684e32c355ddca3255c79df942f9905c2a3f75d2ad3eb8b2410234e0689"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/streams04b.py",
+      "sha256": "84a4c455ac979625ecb081f5fdd6189729d87b2b9060776f0539a4a1d783a7f6"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/test_dataset03.py",
+      "sha256": "d6c7d800bdb8ceab537cea67793a46371a95c52f8305704d6bc918fb71cbd41c"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/test_first.py",
+      "sha256": "7e658df7ac451e510a59d4ddbd05f367849732910dcdad3889752f619e0c0efa"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/test_front.py",
+      "sha256": "1413cd13eec6a5097f9e92ed32ef0fdec5f5e78c0c6333947d9ce17b6ec7bf2a"
+    },
+    {
+      "commit": "bc2a6497d3a3c6d2302465b7dee05928e77981fd",
+      "path": "tools/kirkwood-sim/read04/test_native_matrix.py",
+      "sha256": "c1970b3dce8f7c6a625dc7ad1b0939b7d0bc7afd26e8c5193f418c50c27716b5"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/test_opportunity.py",
+      "sha256": "13bfb0a7eae7b49f3978752c9c5fe7d2dbc1ae881707b4c92cea0cc013dcc49c"
+    },
+    {
+      "commit": "27ba01dc509fcb42d31f310f5d34a8d2f78e4c88",
+      "path": "tools/kirkwood-sim/read04/test_path.py",
+      "sha256": "232aad53103275ee22ab528f8eeaf660f13be1ccb8ecbcea318e0b56cf6e6eb3"
+    },
+    {
+      "commit": "0f12f7472400fa79a12db42fd2b2b908fdde5ec9",
+      "path": "tools/kirkwood-sim/read04/test_rpc.py",
+      "sha256": "68f31d902275b1881efa24b230c21154ca36b6e842c3e362b7553f76481e7638"
+    },
+    {
+      "commit": "c3878804ff216645a0048ab4f825959dee407704",
+      "path": "tools/kirkwood-sim/read04/test_share.py",
+      "sha256": "95c2c2d58bfaeb0e477ffb53f53b1dab613474cf66be1ad04bd64aef998e283a"
+    },
+    {
+      "commit": "c3878804ff216645a0048ab4f825959dee407704",
+      "path": "tools/kirkwood-sim/read04/test_startup.py",
+      "sha256": "6a976de41e4f5c434460c902aad6f19aab03492cbfa1a8ad0d40dc7e9db430f5"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/test_streams04b.py",
+      "sha256": "c2f31b3dfdfb65777db7f81608ac4d8997b3cd8afc114f96d9a1ee35c0fac254"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/virt04b/README.md",
+      "sha256": "8f2e0ffc0b2227e0b5c1f5c8a263403074a8a3bdcf8cddc65f5b9de031c3c7e1"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/virt04b/build.py",
+      "sha256": "7f7af57931981a984c646b9bf6adcec56e39aaf15c61c510fff4cd2686ca9df6"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/virt04b/guest.py",
+      "sha256": "5a3f7859316e8ed75d0a4a558d523adb2365fec56325024cbb59b9166178aa41"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/virt04b/pair.c",
+      "sha256": "fba607e4b761779ea1a957afd462a753a6fbd09cc929cbb9dcb51f9692793568"
+    },
+    {
+      "commit": "06968de63fa0d7334d99c067a80df70df58658a9",
+      "path": "tools/kirkwood-sim/read04/virt04b/reduce.py",
+      "sha256": "cae8a241a02e32ed4eea073871361d971ed321f9be12cca7833911a4d647e893"
+    },
+    {
+      "commit": "6b7ffb755453a87fcba8f433d2cdf6e2d044fb03",
+      "path": "wiki/docs/testing/evidence/raid1-read-03/opportunity-v1/contrast.json",
+      "sha256": "c3d117af876f4120c9f2c4387b54bca047eefa9f881fde72e6eaa0683c8fd633"
+    },
+    {
+      "commit": "93b0d882ce35dea002680ccca0845412b309ce4e",
+      "path": "tools/kirkwood-sim/diagv3/hdd/__init__.py",
+      "sha256": "9c1ed4d4ef10f76d02cc199ece8f5379702548a318a4541e2c1ece3ea95d375f"
+    }
+  ],
+  "topic": "raid1-read-04",
+  "units": "KiB, MiB, MiB/s, ms, settori da 512 B, oggetti ARM in byte, SHA256. Unità READ-03C in cost.json/read03c/units.",
+  "version": "convergence-v1"
+}
