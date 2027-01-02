@@ -24,6 +24,7 @@ def use(text):
 
 
 def row(k,b,m,large):
+    credit = 256*int(m[1:]) if m.startswith('M') else 4096
     p,n=k.split()
     n=int(n)
     size=20*M
@@ -49,7 +50,7 @@ def row(k,b,m,large):
             require((x.size,x.tail) in [(32,32),(128,NATIVE[m])] and
                     x.index==x.start+x.size-x.tail and x.start+x.size+128<=(272 if large else 40)*256,k)
         else:
-            require(x.index==x.start and x.size==x.tail==32 and x.credit in ((256,288) if m=='M1' else (4096,4128)),k)
+            require(x.index==x.start and x.size==x.tail==32 and x.credit in (credit,credit+32),k)
     g=[x.index for x in grants]
     d=dict(bytes=size,counts=c,ns=elapsed,self_us=cpu,member_ios=c[1]+c[4],
            extra_KiB=(c[3]+c[6])/2-size/1024,grants=g,events=dict(Counter(x.kind for x in v)),
@@ -83,12 +84,12 @@ def row(k,b,m,large):
         d['veto']=[x.index for x in v if x.kind=='L']
         require(d['veto'],k)
         if k=='edge 14':
-            require(d['veto'][0]==dict(NE=128,NG=160,G512=4256,E256=4224,M1=384)[m],k)
-            require(g[1]==(192 if m in NATIVE else 704 if m=='M1' else 8384),'resumption')
+            require(d['veto'][0]==dict(NE=128,NG=160,G512=4256).get(m,credit+128),k)
+            require(g[1]==(192 if m in NATIVE else 2*credit+192),'resumption')
         else:
             require(not any(4160<=i<4480 for i in g),'writer')
     if p=='brief' and n in (4,64,128,132,16384):
-        require(bool(g)==((m in NATIVE and n>128) or (m=='M1' and n>1152)),k)
+        require(bool(g)==((m in NATIVE and n>128) or (m.startswith('M') and n>credit*4+128)),k)
     if k=='local 256':
         require(not g,'already large')
     return d

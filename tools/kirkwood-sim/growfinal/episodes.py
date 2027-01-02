@@ -29,7 +29,7 @@ def event(line):
     return Event(kind,*map(int,vals))
 
 
-def summary(seq, lo, hi, windows, gaps):
+def summary(seq, lo, hi, windows, gaps, threshold):
     here = [x for x in seq if lo <= x.index < hi]
     # Nominal union, not the number of submitted or ultimately resident pages.
     end = lo
@@ -42,7 +42,7 @@ def summary(seq, lo, hi, windows, gaps):
     for x,y in zip(seq,seq[1:]):
         if lo<=x.index<hi and x.kind not in 'CG' and x.credit and y.credit==0:
             drops[x.kind] += 1
-            if x.credit<4096:
+            if x.credit<threshold:
                 discarded += (x.credit&~3)//32
     # Application intervals are indexed by useful MiB, independent of the
     # marker clock. No wall-clock attribution of a pause to a given event.
@@ -54,7 +54,7 @@ def summary(seq, lo, hi, windows, gaps):
                 elapsed_ns=sum(segment),max_gap_ns=max(segment))
 
 
-def episode(seq, early, gaps):
+def episode(seq, early, gaps, threshold=4096):
     check(len({x.fd for x in seq})==1 and seq[0].kind=='I' and
           sum(x.kind=='I' for x in seq)==1,'single server state')
     check(all(0 <= x.index < STOP for x in seq),'outside dose')
@@ -70,17 +70,17 @@ def episode(seq, early, gaps):
         last,v=chunk[-1]
         following=seq[last+1] if last+1<len(seq) else None
         if kind=='C':
-            check(all(x.credit==u.credit+i*32 and x.credit<4096 and
+            check(all(x.credit==u.credit+i*32 and x.credit<threshold and
                       x.index==u.index+i*32 for i,(_,x) in enumerate(chunk)),'increment')
             pre.append([u.index,len(chunk),u.credit,following.kind if following else '-'])
             continue
-        check(u.credit==4096,'fresh grant')
+        check(u.credit==threshold,'fresh grant')
         prev=None
         for _,x in chunk:
             check(x.pages==x.size==x.tail==32 and x.index==x.start and
                   0<=x.index-x.prev<=32 and 1<=x.req<=32,'shape')
-            check(x.credit==(4128 if early and prev else 4096),'wide state')
-            start=x.index+(64 if x.credit==4128 else 32)
+            check(x.credit==(threshold+32 if early and prev else threshold),'wide state')
+            start=x.index+(64 if x.credit==threshold+32 else 32)
             if prev:
                 check(start==prev,'continuous issuance')
             prev=start+128
@@ -88,7 +88,7 @@ def episode(seq, early, gaps):
         row=dict(first=u.index,last=v.index,grants=len(chunk))
         if following:
             x=following
-            check(x.credit>=4096,'maturity')
+            check(x.credit>=threshold,'maturity')
             row['loss']=dict(kind=x.kind,index=x.index,req=x.req,start=x.start,prev=x.prev,
                              same_worker=x.pid==v.pid,credit=x.credit,
                              delta_from_last_issue=x.index-(prev-128),
@@ -100,7 +100,7 @@ def episode(seq, early, gaps):
         a['reentry_pages']=b['first']-a['loss']['index']
     if 'loss' in runs[-1]:
         runs[-1]['censored_pages']=STOP-runs[-1]['loss']['index']
-    before,after=[summary(seq,lo,hi,windows,gaps) for lo,hi in PHASES]
+    before,after=[summary(seq,lo,hi,windows,gaps,threshold) for lo,hi in PHASES]
     # Guard counters include zeroes to distinguish evidence from omission.
     branches=Counter(x.kind for x in seq)
     check(sum(v['grants'] for v in runs)==branches['G'],'coverage')

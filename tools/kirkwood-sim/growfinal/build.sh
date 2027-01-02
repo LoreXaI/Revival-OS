@@ -19,6 +19,12 @@ tools="$r/out/lab-results/eth-06/a/f6-92/inverse/tools/usr"
 if [[ -x $tools/bin/flex ]]; then
     export M4="$tools/bin/m4" PATH="$tools/bin:$PATH" BISON_PKGDATADIR="$tools/share/bison"
 fi
+profiles=(G512 G512-R E256 E256-R return)
+case ${3:-original} in
+    original) ;;
+    M2) profiles=(G512 M2 return) ;;
+    *) exit 2 ;;
+esac
 mkdir "$out"
 bash "$recipe" "$r/out/kernel-sources/linux-6.12.119.tar.xz" "$base/obj/.config" "$out/tree"
 cd "$out/tree"
@@ -34,7 +40,7 @@ restore() {
     cmp "$base/obj/mm/readahead.o" obj/mm/readahead.o
 }
 restore
-for m in G512 G512-R E256 E256-R return; do
+for m in "${profiles[@]}"; do
     if [[ $m != G512 ]]; then
         if [[ $m != return ]]; then
             patch --batch --forward --fuzz=0 -p1 -d src < "$patches/$m.patch"

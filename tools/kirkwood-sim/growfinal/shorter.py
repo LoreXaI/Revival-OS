@@ -9,22 +9,31 @@ from .previews import run
 from .variants import sub, guest, phase
 
 
+def threshold(s, steps):
+    """E256 text, steps of 32 pages each, including the unmodified reference."""
+    if type(steps) is not int or not 8 <= steps <= 128:
+        raise ValueError('threshold steps')
+    pages = steps * 32
+    s=sub(s,'credit < 4096',f'credit < {pages}')
+    s=sub(s,'credit == 4096',f'credit == {pages}')
+    s=sub(s,'grow_pages, 4128',f'grow_pages, {pages+32}')
+    s=sub(s,'credit == 4128',f'credit == {pages+32}')
+    return sub(s,'Require 128 full gaps',f'Require {steps} full gaps')
+
+
 def one(s):
-    s=sub(s,'credit < 4096','credit < 256')
-    s=sub(s,'credit == 4096','credit == 256')
-    s=sub(s,'grow_pages, 4128','grow_pages, 288')
-    s=sub(s,'credit == 4128','credit == 288')
-    return sub(s,'Require 128 full gaps','Require 8 full gaps')
+    return threshold(s,8)
 
 
-def guest_source(src,long):
+def guest_source(src,long,steps=8):
     if long:
         useful.probe(src,'E256')
     else:
         native.test_kernel(src,'E256')
     f=src/'mm/readahead.c'
-    s=one(f.read_text())
-    f.write_text(sub(s,'index > 4128 && index < 4300','index > 288 && index < 400'))
+    s=threshold(f.read_text(),steps)
+    marker=steps*32+32
+    f.write_text(sub(s,'index > 4128 && index < 4300',f'index > {marker} && index < {marker+112}'))
 
 
 if __name__=='__main__':
