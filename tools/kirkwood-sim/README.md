@@ -1,5 +1,7 @@
 # Kirkwood su un core · fase 4
 
+**[RAID1-READ-04](read04/README.md)** · 14 letture fisiche, 3.696 passi da 1 MiB e confronto fra posizionamento e anticipo utile. `python3 -B -m read04.front`.
+
 **[RAID1-READ-03](../../wiki/docs/testing/raid1-read-03.md)** · Confronto fra GROW512 e ADAPTIVE, interruzioni e costo dei servizi. Replay locale con `python3 -B -m raid1read03`.
 
 **[Riscontro PHY-01 sulla 96](transfer96/README.md)** · Replay dei due versi, accumulo pre-GRO, costo per READ e geometria TCP. [Esiti](../../wiki/docs/testing/phy01.md).

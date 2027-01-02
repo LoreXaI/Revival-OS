@@ -1,5 +1,7 @@
 # Dataset Kirkwood v1
 
+**[Letture locali di RAID1-READ-03](../read04/FIRST.md)** · Importare le 14 dosi di sviluppo con `python3 -B -m read04.dataset03 "$OUT"` dalla radice del simulatore. Conservare il gruppo e i divieti di fit e validazione.
+
 La [specifica JSON Schema](../schemas/v1.json) descrive il manifest e ogni riga
 dei sei file JSON Lines UTF-8. Il nome della tabella seleziona la definizione
 in `$defs`. Il validatore Python usa il sottoinsieme del vocabolario presente

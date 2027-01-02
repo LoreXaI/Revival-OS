@@ -1,5 +1,7 @@
 # Collaudi
 
+**[RAID1-READ-04 · Quando serve il secondo disco?](raid1-read-04.md)** · Primo MiB, credito della page cache, testine e domanda simultanea.
+
 **[RAID1-READ-03B · Quanto costa anticipare il marcatore?](raid1-read-03b.md)** · NATIVE512, BOUNDED e previsione della continuità.
 
 **[RAID1-READ-03 · Quanto dura la crescita?](raid1-read-03.md)** · GROW512 e ADAPTIVE fra letture lunghe, tagli e servizi.
