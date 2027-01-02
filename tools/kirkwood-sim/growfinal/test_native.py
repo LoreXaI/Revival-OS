@@ -7,7 +7,7 @@ import unittest
 
 from .native_results import LARGE, SMALL, use
 
-OUT = Path(__file__).resolve().parents[3] / 'wiki/docs/testing/evidence/grow-final-01/v2'
+OUT = Path(__file__).resolve().parents[3] / 'wiki/docs/testing/evidence/grow-final-02/v1'
 ALL = ('G512', 'E256', 'NG', 'NE', 'M1')
 
 
