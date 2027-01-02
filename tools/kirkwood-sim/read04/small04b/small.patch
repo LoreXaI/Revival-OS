@@ -1,0 +1,112 @@
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -27,6 +27,7 @@
+ #include <linux/delay.h>
+ #include <linux/blkdev.h>
+ #include <linux/module.h>
++#include <linux/major.h>
+ #include <linux/seq_file.h>
+ #include <linux/ratelimit.h>
+ #include <linux/interval_tree_generic.h>
+@@ -718,6 +719,11 @@
+ 	       conf->mirrors[disk].head_position == r1_bio->sector;
+ }
+ 
++/* Offline probe only. Zero keeps the original rotational policy. */
++static unsigned int hdd_next_kib;
++module_param(hdd_next_kib, uint, 0600);
++MODULE_PARM_DESC(hdd_next_kib, "md0 only, 128..8192 KiB powers of two, 0 native");
++
+ /*
+  * If buffered sequential IO size exceeds optimal iosize, check if there is idle
+  * disk. If yes, choose the idle disk.
+@@ -736,6 +742,35 @@
+ 	       mirror->next_seq_sect - opt_iosize >= mirror->seq_start;
+ }
+ 
++static bool hdd_eligible(struct md_rdev *rdev)
++{
++	unsigned long mask = BIT(In_sync) | BIT(FailFast) | BIT(Nonrot);
++
++	return rdev && (READ_ONCE(rdev->flags) & mask) == BIT(In_sync) &&
++	       !READ_ONCE(rdev->badblocks.count);
++}
++
++static bool hdd_edge(struct r1conf *conf, struct raid1_info *m,
++		     struct r1bio *bio)
++{
++	unsigned int kib = READ_ONCE(hdd_next_kib);
++	sector_t start, pos = bio->sector;
++	unsigned int group = kib << 1;
++
++	if (kib < 128 || kib > 8192 || !is_power_of_2(kib) ||
++	    pos != READ_ONCE(m->next_seq_sect))
++		return false;
++	start = READ_ONCE(m->seq_start);
++	if (pos <= group || pos - group < start ||
++	    ((pos - start) & (group - 1)) >= 1024)
++		return false;
++	return conf->raid_disks == 2 && conf->mddev->unit == MKDEV(MD_MAJOR, 0) &&
++	       !READ_ONCE(conf->nonrot_disks) && !READ_ONCE(conf->mddev->degraded) &&
++	       !READ_ONCE(conf->mddev->recovery) &&
++	       !conf->mirrors[2].rdev && !conf->mirrors[3].rdev &&
++	       hdd_eligible(conf->mirrors[0].rdev) && hdd_eligible(conf->mirrors[1].rdev);
++}
++
+ static bool rdev_readable(struct md_rdev *rdev, struct r1bio *r1_bio)
+ {
+ 	if (!rdev || test_bit(Faulty, &rdev->flags))
+@@ -764,7 +799,8 @@
+ 	int readable_disks;
+ };
+ 
+-static int choose_best_rdev(struct r1conf *conf, struct r1bio *r1_bio)
++static int choose_best_rdev(struct r1conf *conf, struct r1bio *r1_bio,
++			    bool retry)
+ {
+ 	int disk;
+ 	struct read_balance_ctl ctl = {
+@@ -796,8 +832,13 @@
+ 
+ 		/* Don't change to another disk for sequential reads */
+ 		if (is_sequential(conf, disk, r1_bio)) {
+-			if (!should_choose_next(conf, disk))
+-				return disk;
++			if (!should_choose_next(conf, disk)) {
++				if (!pending || retry || r1_bio->sectors != 1024 ||
++				    !hdd_edge(conf, &conf->mirrors[disk], r1_bio))
++					return disk;
++				/* Past the native return, skip the FailFast trigger. */
++				ctl.readable_disks = 2;
++			}
+ 
+ 			/*
+ 			 * Add 'pending' to avoid choosing this disk if
+@@ -861,7 +902,7 @@
+  * The rdev for the device selected will have nr_pending incremented.
+  */
+ static int read_balance(struct r1conf *conf, struct r1bio *r1_bio,
+-			int *max_sectors)
++			int *max_sectors, bool retry)
+ {
+ 	int disk;
+ 
+@@ -871,7 +912,7 @@
+ 				    r1_bio->sectors))
+ 		return choose_first_rdev(conf, r1_bio, max_sectors);
+ 
+-	disk = choose_best_rdev(conf, r1_bio);
++	disk = choose_best_rdev(conf, r1_bio, retry);
+ 	if (disk >= 0) {
+ 		*max_sectors = r1_bio->sectors;
+ 		update_read_sectors(conf, disk, r1_bio->sector,
+@@ -1361,7 +1402,8 @@
+ 	 * make_request() can abort the operation when read-ahead is being
+ 	 * used and no empty request is available.
+ 	 */
+-	rdisk = read_balance(conf, r1_bio, &max_sectors);
++	rdisk = read_balance(conf, r1_bio, &max_sectors,
++			     err_path || r1bio_existed);
+ 	if (rdisk < 0) {
+ 		/* couldn't find anywhere to read from */
+ 		if (r1bio_existed)

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """READ-04. Dependency model, 64 KiB accounting units, integral ns. No device I/O."""
 import json
+from collections import deque
 from heapq import heappush, heappop
 from pathlib import Path
 from diagv3.hdd import overlap
@@ -35,12 +36,12 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
             lead=0, region=4096, phase=0, unit=512, boundary=False,
             stop=END, cap=0, gap=0, shared=False, competitor=False, clock=None,
             zone=False, delay1=0, pressure_at=None, pick=None, schedule=None,
-            pick_primer=False):
+            pick_primer=False, queue_kib=0, idle_cost=None):
     """Cold contiguous baseline. Cost of local service includes a fixed per-command term
     unless replaced by an empirical end-to-end envelope for rd0. No CPU/IRQ prediction."""
     assert mode in ('native','next','rr','perfect_seek','split','one')
-    assert not stop%Q and 16*M <= stop <= END and unit in (128,256,512)
-    assert 0 <= lead <= region and lead%512 == 0 and not phase%128
+    assert not stop%Q and 16*M <= stop <= (END if clock else 1536*M) and unit in (128,256,512)
+    assert 0 <= lead <= region and lead%Q == 0 and not phase%128
     assert not competitor or mode in ('one','rr')
     assert not lead or mode in ('one','rr')
     pair = Pair()
@@ -53,19 +54,34 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
     t = consumed = peak = admitted = hits = 0
     tick = duration(Q,cap) if cap else 0
     times = [0]
+    assert queue_kib >= 0 and not queue_kib%Q
+    pipe = deque()
+    finish = 0
+    idle_events = [0,0]
 
     def advance(limit):
-        nonlocal t, consumed
+        nonlocal t, consumed, finish
         while consumed < limit:
-            t = max(t, done[consumed//Q]) + tick
+            t = max(t, done[consumed//Q])
+            finish = max(finish,t) + tick
+            pipe.append(finish)
+            if len(pipe)>queue_kib//Q:
+                t = max(t,pipe.popleft())
             consumed += Q
             if not consumed%M:
-                times.append(t)
+                times.append(finish)
+
+    def idle_delay(d, at):
+        if idle_cost and last[d] is not None and at-busy[d]>=idle_cost[0]*MS:
+            idle_events[d] += 1
+            return idle_cost[1]*MS
+        return 0
 
     def serve_other(until):
         while arrivals and arrivals[0] <= until:
             a = arrivals.pop(0)
-            busy[1] = max(busy[1], a) + seek*MS + 50000 + duration(128,peer)
+            travel = (startup+delay1 if last[1] is None else seek)*MS if idle_cost else seek*MS
+            busy[1] = max(busy[1], a) + travel + idle_delay(1,a) + 50000 + duration(128,peer)
             other.append(busy[1]-a)
             last[1] = -1
 
@@ -106,6 +122,7 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
                 d = (lba//region)%2 if off >= START and (pressure_at is None or marker<pressure_at) else 0
             jump = last[d] is not None and last[d]!=lba
             travel = (startup+d*delay1 if last[d] is None else seek*jump)*MS
+            travel += idle_delay(d,t)
             earliest = max(t,busy[d])
             # Oracle, no command overhead for placement, no head drift.
             begin = max(busy[d],t-travel,0) if mode=='perfect_seek' else earliest
@@ -138,6 +155,7 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
             pieces = [max(pieces)]*len(pieces)
         done[off//Q:(off+width)//Q] = pieces
     advance(stop)
+    t = finish  # user-visible completion includes the transport tail
     drain = max(0,max(b for _,_,b in pend)-t)
     serve_other(10**14)
     both = overlap(useful,t)['both_ns']
@@ -149,7 +167,8 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
     assert admitted-hits == sum(sizes) == stop+waste-Q*done[:stop//Q].count(0)
     pending = overlap(pend,t)['both_ns']
     assert both <= pending
-    return dict(total_ms=ms(t), MiB_s=round(stop*10**9/(M*t),3), first_ms=ms(times[1]),
+    return dict(**(dict(idle_events=idle_events) if idle_cost else {}),
+                total_ms=ms(t), MiB_s=round(stop*10**9/(M*t),3), first_ms=ms(times[1]),
                 rest_MiB_s=round((stop-M)*10**9/(M*(t-times[1])),3),
                 rest_p99_MiB_ms=ms(gaps[(99*len(gaps)-1)//100]), rest_max_MiB_ms=ms(gaps[-1]),
                 pending_both_ms=ms(pending), data_both_ms=ms(both),

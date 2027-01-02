@@ -2,6 +2,8 @@
 
 H3 6.12.119, MD128, GROW512, gennaio 2027. Analisi di archivio e controprove offline. [Decisione e scheda unica](../../../wiki/docs/testing/raid1-read-04.md) · [Piano](PLAN.md) · [Primo MiB e dataset](FIRST.md) · [Percorso e recupero](PATH.md) · [ATA](ATA.md) · [Mirror in altri sistemi](PRECEDENTS.md).
 
+[READ-04B · precedenti e replay](REVIEW04B.md) · [Due lettori](STREAMS04B.md) · [Riduzione ARM](small04b/README.md) · [Guasti ARM926](virt04b/README.md)
+
 ## Riprodurre
 
 Dalla radice del simulatore, con Python standard e i commit indicati in path.py disponibili nel clone completo. Usare una directory nuova esterna al checkout per OUT.
