@@ -9,6 +9,11 @@ def layer(lab,stage,output):
     require(sha(src)==BASE,'p1')
     for f,h in H3.items():
         require(sha(lab/'eth-06/a/napi96'/f)==h,f)
+    compose_image(src,stage,output,BASE,dict(h3=H3))
+
+
+def compose_image(src,stage,output,base,metadata):
+    require(src.is_file() and sha(src)==base,'source p1')
     before=verify_tree(src)
     after=before.copy()
     stamp=str(struct.unpack_from('<I',src.read_bytes(),1024+48)[0])
@@ -59,11 +64,11 @@ def layer(lab,stage,output):
         if raw[i:i+4096]!=original[i:i+4096]:
             raw[i:i+4096]=original[i:i+4096]
             blocks+=1
-    require(hashlib.sha256(raw).hexdigest()==BASE and sha(src)==BASE,'rollback')
+    require(hashlib.sha256(raw).hexdigest()==base and sha(src)==base,'rollback')
     stats=debug(image,'stats').decode()
     free=int(stats.split('Free blocks:')[1].split()[0])
-    obj=dict(variant=stage.name,source=BASE,p1=sha(image),rollback=BASE,delta=delta,
-             changed_blocks=blocks,free_bytes=free*4096,signed_for_device=False,h3=H3)
+    obj=dict(variant=stage.name,source=base,p1=sha(image),rollback=base,delta=delta,
+             changed_blocks=blocks,free_bytes=free*4096,signed_for_device=False,**metadata)
     print(stage.name,obj['p1'],len(delta),obj['free_bytes'])
     (output/'p1.json').write_text(json.dumps(obj,sort_keys=True,indent=2)+'\n')
 if __name__=='__main__':
