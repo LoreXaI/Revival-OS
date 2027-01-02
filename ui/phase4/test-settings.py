@@ -65,12 +65,13 @@ class Fixture(BaseHTTPRequestHandler):
     }}
     state = {
         "domain": "samba", "title": "Samba", "revision": "a" * 64,
-        "values": {"share_name": "dati", "cesa": True, "limit": 3, "cipher": "ccm"},
+        "values": {"share_name": "dati", "cesa": True, "limit": 3, "cipher": "ccm", "encryption_policy": "if_required"},
         "fields": [
             {"key": "share_name", "label": "Condivisione", "type": "string"},
             {"key": "cesa", "label": "CESA", "type": "boolean"},
             {"key": "limit", "label": "Limite", "type": "integer", "min": 1, "max": 15},
             {"key": "cipher", "label": "Cifratura", "type": "string", "options": ["ccm", "gcm"]},
+            *json.loads((HERE.parent.parent / "buildroot/full-system/config/domains/samba.json").read_text())["fields"][-1:],
         ],
         "dirty": False, "drift": False, "can_rollback": False,
     }
@@ -1937,7 +1938,62 @@ def exercise_amule(run):
     Fixture.amule_summary = (200, {"installed": False})
 
 
-def exercise(driver, browser_url, screenshots=None, amule_only=False):
+def exercise_samba(run):
+    run("location.hash = 'settings'")
+    eventually(lambda: run("return document.querySelector('#configurations')?.hidden === false && "
+                           "document.querySelector('#settings')?.hidden === true && "
+                           "document.querySelector('#settings-catalog a[href=\"#settings/system\"]') !== null"))
+    assert all(domain is None for domain in Fixture.config_reads)
+    run("document.querySelector('#settings-catalog a[href=\"#settings/system\"]').click()")
+    eventually(lambda: run("return !document.querySelector('#settings-form').hidden && "
+                           "document.querySelector('#settings-heading').textContent === 'Identità e orario'"))
+    run("history.back()")
+    eventually(lambda: run("return !document.querySelector('#configurations').hidden && "
+                           "document.querySelector('#settings').hidden"))
+    run("document.querySelector('#settings-catalog a[href=\"#settings/samba\"]').click()")
+    eventually(lambda: run("return document.querySelectorAll('#settings-fields input').length === 3"))
+    assert run("return !document.querySelector('.settings-nav').hidden && "
+               "getComputedStyle(document.querySelector('[data-settings-action=rollback]')).display === 'none'")
+    run("const form = document.querySelector('#settings-form');"
+        "const [share, cesa, limit, cipher, encryption] = form.querySelectorAll('#settings-fields input,#settings-fields select');"
+        "share.value = 'archivio'; cesa.checked = false; limit.value = '11'; cipher.selectedIndex = 1;"
+        "encryption.selectedIndex = 1;"
+        "share.dispatchEvent(new Event('input', {bubbles: true}));"
+        "form.querySelector('[data-settings-action=save]').click();")
+    eventually(lambda: "Modifiche salvate" in run("return document.querySelector('#settings-message').textContent"))
+    assert Fixture.actions == [("save", {"revision": "a" * 64,
+                                        "values": {"share_name": "archivio", "cesa": False, "limit": 11,
+                                                   "cipher": "gcm", "encryption_policy": "required"}})]
+    run("document.querySelector('[data-settings-action=apply]').click();")
+    eventually(lambda: "Modifiche applicate" in run("return document.querySelector('#settings-message').textContent"))
+    assert Fixture.actions[-1] == ("apply", {"revision": "b" * 64})
+
+    Fixture.state.update(revision="c" * 64, values={**Fixture.state["values"], "share_name": "enterprise"})
+    run("const share = document.querySelector('#settings-field-0'); share.value = 'offline';"
+        "share.dispatchEvent(new Event('input', {bubbles:true}));"
+        "document.querySelector('[data-settings-action=save]').click();")
+    eventually(lambda: run("return document.querySelector('#settings-message').textContent") == CONFIG_CONFLICT)
+    assert run("return document.querySelector('#settings-field-0').value") == "offline"
+    run("window.confirm = () => true; document.querySelector('#settings-reload').click();")
+    eventually(lambda: run("return document.querySelector('#settings-field-0').value") == "enterprise")
+    data = {"schema": 1, "domain": "samba", "values": {**Fixture.state["values"], "share_name": "importato"}}
+    del data["values"]["encryption_policy"]
+    run("const input = document.querySelector('#settings-import-file'); const transfer = new DataTransfer();"
+        f"transfer.items.add(new File([{json.dumps(json.dumps(data))}], 'revival-samba.json'));"
+        "input.files = transfer.files; input.dispatchEvent(new Event('change'));" )
+    eventually(lambda: run("return document.querySelector('#settings-field-0').value") == "importato")
+    assert run("return document.querySelector('#settings-field-4').selectedOptions[0].textContent") == "Secondo la condivisione"
+    assert Fixture.state["values"]["share_name"] == "enterprise"
+    exported = run("const click = HTMLAnchorElement.prototype.click;"
+                   "HTMLAnchorElement.prototype.click = function () {window.download = this.download};"
+                   "URL.createObjectURL = blob => {window.exported = blob; return 'blob:test'};"
+                   "document.querySelector('#settings-export').click();"
+                   "HTMLAnchorElement.prototype.click = click; return window.exported.text();")
+    assert json.loads(exported) == {"schema": 1, "domain": "samba", "values": Fixture.state["values"]}
+    assert run("return window.download") == "revival-samba.json"
+
+
+def exercise(driver, browser_url, screenshots=None, amule_only=False, samba_only=False):
     session = browser_request(driver, "/session", {"capabilities": {"alwaysMatch": {
         "browserName": "firefox", "acceptInsecureCerts": True, "moz:firefoxOptions": {
             "args": ["-headless"], "prefs": {"network.proxy.type": 0},
@@ -1958,6 +2014,11 @@ def exercise(driver, browser_url, screenshots=None, amule_only=False):
         browser_request(driver, path + "/url", {"url": browser_url})
         eventually(lambda: run("return document.querySelector('#connection-state').dataset.state === 'online' && "
                                "!document.querySelector('.settings-nav').hidden"))
+        if samba_only:
+            exercise_samba(run)
+            if screenshots:
+                (screenshots / "samba.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
+            return
         if amule_only:
             exercise_amule(run)
             return
@@ -2533,54 +2594,7 @@ def exercise(driver, browser_url, screenshots=None, amule_only=False):
         eventually(lambda: run("return !document.querySelector('[data-page=disks]').hidden && "
                                "!document.querySelector('#storage-hardware-alert').hidden && "
                                "document.querySelector('#storage-hardware-feedback').textContent === 'Presa visione registrata'"))
-        run("location.hash = 'settings'")
-        eventually(lambda: run("return document.querySelector('#configurations')?.hidden === false && "
-                               "document.querySelector('#settings')?.hidden === true && "
-                               "document.querySelector('#settings-catalog a[href=\"#settings/system\"]') !== null"))
-        assert all(domain is None for domain in Fixture.config_reads)
-        run("document.querySelector('#settings-catalog a[href=\"#settings/system\"]').click()")
-        eventually(lambda: run("return !document.querySelector('#settings-form').hidden && "
-                               "document.querySelector('#settings-heading').textContent === 'Identità e orario'"))
-        run("history.back()")
-        eventually(lambda: run("return !document.querySelector('#configurations').hidden && "
-                               "document.querySelector('#settings').hidden"))
-        run("document.querySelector('#settings-catalog a[href=\"#settings/samba\"]').click()")
-        eventually(lambda: run("return document.querySelectorAll('#settings-fields input').length === 3"))
-        assert run("return !document.querySelector('.settings-nav').hidden && "
-                   "getComputedStyle(document.querySelector('[data-settings-action=rollback]')).display === 'none'")
-        run("const form = document.querySelector('#settings-form');"
-            "const [share, cesa, limit, cipher] = form.querySelectorAll('input,select');"
-            "share.value = 'archivio'; cesa.checked = false; limit.value = '11'; cipher.selectedIndex = 1;"
-            "share.dispatchEvent(new Event('input', {bubbles: true}));"
-            "form.querySelector('[data-settings-action=save]').click();")
-        eventually(lambda: "Modifiche salvate" in run("return document.querySelector('#settings-message').textContent"))
-        assert Fixture.actions == [("save", {"revision": "a" * 64,
-                                            "values": {"share_name": "archivio", "cesa": False, "limit": 11, "cipher": "gcm"}})]
-        run("document.querySelector('[data-settings-action=apply]').click();")
-        eventually(lambda: "Modifiche applicate" in run("return document.querySelector('#settings-message').textContent"))
-        assert Fixture.actions[-1] == ("apply", {"revision": "b" * 64})
-
-        Fixture.state.update(revision="c" * 64, values={**Fixture.state["values"], "share_name": "enterprise"})
-        run("const share = document.querySelector('#settings-field-0'); share.value = 'offline';"
-            "share.dispatchEvent(new Event('input', {bubbles:true}));"
-            "document.querySelector('[data-settings-action=save]').click();")
-        eventually(lambda: run("return document.querySelector('#settings-message').textContent") == CONFIG_CONFLICT)
-        assert run("return document.querySelector('#settings-field-0').value") == "offline"
-        run("window.confirm = () => true; document.querySelector('#settings-reload').click();")
-        eventually(lambda: run("return document.querySelector('#settings-field-0').value") == "enterprise")
-        data = {"schema": 1, "domain": "samba", "values": {**Fixture.state["values"], "share_name": "importato"}}
-        run("const input = document.querySelector('#settings-import-file'); const transfer = new DataTransfer();"
-            f"transfer.items.add(new File([{json.dumps(json.dumps(data))}], 'revival-samba.json'));"
-            "input.files = transfer.files; input.dispatchEvent(new Event('change'));" )
-        eventually(lambda: run("return document.querySelector('#settings-field-0').value") == "importato")
-        assert Fixture.state["values"]["share_name"] == "enterprise"
-        exported = run("const click = HTMLAnchorElement.prototype.click;"
-                       "HTMLAnchorElement.prototype.click = function () {window.download = this.download};"
-                       "URL.createObjectURL = blob => {window.exported = blob; return 'blob:test'};"
-                       "document.querySelector('#settings-export').click();"
-                       "HTMLAnchorElement.prototype.click = click; return window.exported.text();")
-        assert json.loads(exported) == {"schema": 1, "domain": "samba", "values": Fixture.state["values"]}
-        assert run("return window.download") == "revival-samba.json"
+        exercise_samba(run)
         Fixture.state.update(drift=True, dirty=True)
         run("document.querySelector('#settings-reload').click();")
         eventually(lambda: "diverge" in run("return document.querySelector('#settings-runtime').textContent"))
@@ -2699,7 +2713,8 @@ def exercise(driver, browser_url, screenshots=None, amule_only=False):
         assert run("return document.querySelector('#access-share').textContent") == "media-privata"
         assert Fixture.actions[commands:] == [
             ("save", {"revision": "e" * 64,
-                      "values": {"share_name": "media-privata", "cesa": False, "limit": 11, "cipher": "gcm"}}),
+                      "values": {"share_name": "media-privata", "cesa": False, "limit": 11, "cipher": "gcm",
+                                 "encryption_policy": "required"}}),
             ("apply", {"revision": "b" * 64}),
         ]
         run("const form = document.querySelector('#access-create-form');"
@@ -3835,20 +3850,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--screenshots", type=Path, help="directory for browser screenshots using fixture data")
     parser.add_argument("--public", type=Path, help="web assets extracted from a release image")
-    parser.add_argument("--amule-only", action="store_true", help="exercise only the aMule lifecycle card")
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument("--samba-only", action="store_true", help="exercise Samba configuration and legacy imports")
+    subset.add_argument("--amule-only", action="store_true", help="exercise only the aMule lifecycle card")
     args = parser.parse_args()
     if args.public:
-        exercise_public(args.public, args.screenshots, args.amule_only)
+        exercise_public(args.public, args.screenshots, args.amule_only, args.samba_only)
     else:
         with TemporaryDirectory(prefix="revival-dashboard-fixture-") as directory:
             public = Path(directory)
             build_public(public, packages=True, media=True)
-            exercise_public(public, args.screenshots, args.amule_only)
-    print("PASS Firefox aMule lifecycle" if args.amule_only else
+            exercise_public(public, args.screenshots, args.amule_only, args.samba_only)
+    print("PASS Firefox Samba settings" if args.samba_only else
+          "PASS Firefox aMule lifecycle" if args.amule_only else
           "PASS Firefox navigation, telemetry, settings, users, HTTPS/TLS, IPv4, logs, storage, power, remote access, rTorrent, aMule, packages and Revival Media")
 
 
-def exercise_public(public, screenshots, amule_only=False):
+def exercise_public(public, screenshots, amule_only=False, samba_only=False):
     Fixture.public = public
     if screenshots:
         screenshots.mkdir(parents=True, exist_ok=True)
@@ -3867,7 +3885,7 @@ def exercise_public(public, screenshots, amule_only=False):
                         return False
 
                 eventually(ready)
-                exercise(driver, f"http://127.0.0.1:{fixture.server_port}/", screenshots, amule_only)
+                exercise(driver, f"http://127.0.0.1:{fixture.server_port}/", screenshots, amule_only, samba_only)
             finally:
                 process.terminate()
                 fixture.shutdown()

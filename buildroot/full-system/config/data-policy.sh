@@ -31,13 +31,18 @@ policy_parse() {
     [ "$(wc -c < "$1")" -le 4096 ] &&
         tr -d '\000' < "$1" | cmp -s - "$1" &&
         [ "$(tail -c 1 "$1" | wc -l)" -eq 1 ] &&
-        LC_ALL=C awk -F '\t' -v keys="$2" '
-            BEGIN {count=split(keys, order, " "); for(i=1;i<=count;i++) allowed[order[i]]=1}
+        LC_ALL=C awk -F '\t' -v keys="$2" -v optional="${4:-}" -v fallback="${5:-}" '
+            BEGIN {
+                count=split(keys, order, " ")
+                for(i=1;i<=count;i++) allowed[order[i]]=1
+                if (optional != "") allowed[optional]=1
+            }
             NF!=2 || !($1 in allowed) || ($1 in values) || $2 ~ /[^ -~]/ {bad=1; next}
             {values[$1]=$2}
             END {
-                if (bad || NR!=count) exit 1
+                if (bad || NR!=count+(optional in values)) exit 1
                 for(i=1;i<=count;i++) print values[order[i]]
+                if (optional != "") print ((optional in values) ? values[optional] : fallback)
             }
         ' "$1" > "$3"
 }
@@ -53,21 +58,23 @@ policy_bool() {
 
 policy_samba_values() {
     printf '%s\n' "$smb_share" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$' || return 1
-    # These names have special Samba semantics and may change the share policy.
     case "$(printf '%s' "$smb_share" | tr A-Z a-z)" in global|homes|printers|ipc|admin) return 1 ;; esac
     { [ "$smb_directory" = . ] ||
         printf '%s\n' "$smb_directory" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$'; } ||
         return 1
     case "$smb_directory" in *' ') return 1 ;; esac
-    [ "$smb_cipher" = ccm ] || [ "$smb_cipher" = gcm ]
+    { [ "$smb_cipher" = ccm ] || [ "$smb_cipher" = gcm ]; } &&
+        { [ "$smb_encryption" = if_required ] || [ "$smb_encryption" = required ]; }
 }
 
 policy_samba_read() {
-    smb_share=data smb_directory=. smb_cipher=ccm
+    smb_share=data smb_directory=. smb_cipher=ccm smb_encryption=if_required
     if policy_exists "$1"; then
         policy_regular "$1" &&
-            policy_parse "$1" 'share_name share_directory cipher_preference' "$2" &&
-            { IFS= read -r smb_share && IFS= read -r smb_directory && IFS= read -r smb_cipher; } < "$2" ||
+            policy_parse "$1" 'share_name share_directory cipher_preference' "$2" \
+                encryption_policy if_required &&
+            { IFS= read -r smb_share && IFS= read -r smb_directory &&
+                IFS= read -r smb_cipher && IFS= read -r smb_encryption; } < "$2" ||
             return 1
     fi
     policy_samba_values
@@ -82,7 +89,8 @@ policy_samba_render() {
         gcm) ciphers='AES-128-GCM, AES-128-CCM, AES-256-GCM, AES-256-CCM' ;;
         *) return 1 ;;
     esac
-    sed -e "s|^    private dir = .*|    private dir = $private_base/private|" \
+    sed -e "/^\[global\]$/,/^\[data\]$/s|^    server smb encrypt = if_required$|    server smb encrypt = $5|" \
+        -e "s|^    private dir = .*|    private dir = $private_base/private|" \
         -e "s|^    state directory = .*|    state directory = $private_base/state|" \
         -e "s|^    read only = yes$|    read only = $3|" \
         -e "s|^\[data\]$|[$smb_share]|" \
@@ -92,9 +100,16 @@ policy_samba_render() {
         grep -Fxq "[$smb_share]" "$4" &&
         grep -Fxq "    path = $rendered_directory" "$4" &&
         grep -Fxq "    server smb3 encryption algorithms = $ciphers" "$4" &&
-        grep -Fxq '    server signing = mandatory' "$4" &&
-        grep -Fxq '    server smb encrypt = if_required' "$4" &&
-        grep -Fxq '    server smb encrypt = required' "$4" &&
+        grep -Fxq "    server signing = mandatory" "$4" &&
+        awk -v global_policy="$5" -v share="[$smb_share]" '
+            /^\[/ {section=$0}
+            /^    server smb encrypt = / {
+                if (section == "[global]" && $0 == "    server smb encrypt = " global_policy) global++
+                else if (section == share && $0 == "    server smb encrypt = required") primary++
+                else bad=1
+            }
+            END {exit (bad || global != 1 || primary != 1)}
+        ' "$4" &&
         grep -Fxq '    guest ok = no' "$4" &&
         grep -Fxq "    private dir = $private_base/private" "$4" &&
         grep -Fxq "    state directory = $private_base/state" "$4" &&
