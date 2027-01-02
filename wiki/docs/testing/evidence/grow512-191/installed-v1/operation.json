@@ -1,0 +1,108 @@
+{
+  "boot_early": {
+    "maintenance": "deferred/clock",
+    "smart_long": "2/2",
+    "uptime_s": 58.96
+  },
+  "firmware": {
+    "fdt_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+    "gpt_equal": true,
+    "kernel_notes_sha256": "39159db86542cdb0f9f3ec6d9d7c7e9945bc2efc80619943ee9e1891a181007b",
+    "p1_sha256": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+    "p2_uuid_equal": true,
+    "profile": "grow512-191",
+    "usb_write": false
+  },
+  "nor": {
+    "blocks_256_KiB": {
+      "kernel": 7,
+      "rootfs1": 36
+    },
+    "identical_readbacks": 2,
+    "model_sha256": "6418b2927b32f0334fb139d6ea824e241eba1e596a5abf44aa46f7098c895010",
+    "rootfs1_final_sha256": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+    "temporary_tftp_removed": true,
+    "verified_bytes": 16777216
+  },
+  "raw_sha256": {
+    "admission": "974ccf0f2a6337c37656daba74a675109285694d7deea81501eb8fafb2d20c2a",
+    "before": "d1e0711b8f836514fcc45889312aef028dd37d9812ac554d34e497194b647b74",
+    "boot_early": "e1ac9cabf4d79a03905f0399755e2c9858848efcf4f1000a168d0e69979dc2b2",
+    "installed_after": "9831a4d878ae79c372eabe02a493b0d9a5f204d16cb8e1cef0b41b28a7d80f9f",
+    "installed_before": "434d5cfd23fdcaf8ba5a3bcb8b26bbf1f0def08264d4c1a9c7595754d46cab18",
+    "kit": "53ed06b8b247f3efa6d2560e7b8ead2c6affec423b49f94a957e7d386d8dc6ed",
+    "model": "3fe7756fff69bfba748ba878ebee8f8b2b813718dabc9330af3432299f3674fa",
+    "pair": "236ec58457be86452a66429ef987e677fa0fcdfc2d30940d3a14352a2c177413",
+    "previous_service_check": "99fb2e8b96718ff528de5b3f9b812a21ba7cfddf971187d27806596009281ffb",
+    "rescue": "64f94a5eb042686c86eb61138ecf6493d7456b35f5cf1615dffd29cff112ac06",
+    "router": "f78dd798421c4d5fc08938058c4253659104003d1c789dcb0f55b20a3f245ff3",
+    "written": "8360e9d64c371953aaf7da296f5ef170f2530fc85c0a08f816f40fcb066ca7df"
+  },
+  "services": {
+    "before_authenticated": false,
+    "before_http_login": 200,
+    "before_tcp445": true,
+    "post": "guarded"
+  },
+  "storage": {
+    "after": {
+      "raid-check": {
+        "reason": "rescheduled",
+        "state": "scheduled"
+      },
+      "smart-long": {
+        "members": [
+          "passed",
+          "passed"
+        ],
+        "reason": "activation",
+        "state": "scheduled"
+      },
+      "smart-short": {
+        "reason": "retry_exhausted",
+        "state": "attention"
+      }
+    },
+    "bbl": {
+      "affected": 0,
+      "flags": [
+        0,
+        0
+      ],
+      "overlap": 0,
+      "pending": [
+        0,
+        0
+      ],
+      "sectors": [
+        0,
+        0
+      ],
+      "status": "clear",
+      "unknown": 0
+    },
+    "before": {
+      "raid-check": {
+        "reason": "rescheduled",
+        "state": "scheduled"
+      },
+      "smart-long": {
+        "members": [
+          "passed",
+          "passed"
+        ],
+        "reason": "activation",
+        "state": "scheduled"
+      },
+      "smart-short": {
+        "reason": "retry_exhausted",
+        "state": "attention"
+      }
+    },
+    "md_KiB": 128,
+    "members_same": true,
+    "raid": "healthy",
+    "smart_journal_unchanged": 4,
+    "sync_action": "idle"
+  }
+}

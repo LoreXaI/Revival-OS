@@ -1,0 +1,21 @@
+{
+  "topic": "grow512-191",
+  "version": "installed-v1",
+  "sources": [
+    {
+      "commit": "96f90f578ba6656a7325d6fca952c9f0d5a06242",
+      "path": "wiki/docs/testing/evidence/grow512-191/arm-v1/kit.json",
+      "sha256": "53ed06b8b247f3efa6d2560e7b8ead2c6affec423b49f94a957e7d386d8dc6ed"
+    }
+  ],
+  "attachments": {
+    "operation.json": "10106ecee0f7c2cb1f32f303382743ff13a24d911d2c9da2d2344f0101348fb0",
+    "replay.py": "46d16f947726acc47dd578f37ed17f16a8febabb67534bf4788117592d916dcd"
+  },
+  "conditions": "TS-419P+, 2027-01-02. Signed campaign manifest verified on PC. QNAP recovery, diskless boot and ordinary RC2.",
+  "units": "bytes, KiB, seconds, SHA-256",
+  "result": "Installed GROW512. Operational return only.",
+  "limits": "Private NOR dumps, device-specific signed pair, identifiers and raw receipts remain offline. No post-install service benchmark or standby measurement.",
+  "transformation": "Check two complete NOR pairs against the current session model. Compare kernel notes, p1, p2 UUID, GPT, SMART journal, disk identities, RAID and BBL from the admission and boot receipts. Export only counts, states and digests.",
+  "reproduce": "sha256sum -c SHA256SUMS.txt and python3 -B replay.py from this directory. Raw verification needs the private lab archive grow512-191."
+}

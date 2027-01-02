@@ -1,6 +1,6 @@
 # Come osservare le letture nell’uso quotidiano
 
-**Revival OS 1.91 · solo dopo conferma dell’installazione GROW512.** Usa il NAS come al solito. Non occorre creare file, tenere aperta la dashboard o controllare i grafici.
+**Revival OS 1.91 · GROW512 installato sul TS-419P+ il 2 gennaio 2027.** Usa il NAS come al solito. Non occorre creare file, tenere aperta la dashboard o controllare i grafici.
 
 | Quando | Cosa vale la pena segnalare |
 |---|---|
