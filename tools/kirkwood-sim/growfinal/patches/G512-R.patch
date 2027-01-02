@@ -1,0 +1,80 @@
+--- a/mm/readahead.c
++++ b/mm/readahead.c
+@@ -540,6 +540,35 @@
+ 	return max_pages;
+ }
+ 
++/*
++ * An adjacent pair can arrive in either order on a shared splice
++ * reader. Freeze (never earn) credit until both markers have arrived.
++ * Low bits: 1 gap, 2 short tail seen, 3 late marker seen.
++ */
++static inline unsigned int grow_pair(struct file_ra_state *ra, pgoff_t index,
++				     unsigned long req, unsigned int c, char event)
++{
++	unsigned int tag = c & 3;
++	pgoff_t prev = (u64)ra->prev_pos >> PAGE_SHIFT;
++	pgoff_t start = ra->start;
++
++	if (!c || c >= 4096 || ra->size != 32 || ra->ra_pages != 32)
++		return 0;
++	if (event == 'S' && !tag && req == 16 && ra->async_size == 32 &&
++	    prev == start && index > start && index - start == 32)
++		return c | 1;
++	if (event == 'A' && req == 1 && ra->async_size == 1 &&
++	    index > start && index - start == 31 && prev == start + 16)
++		return tag == 1 ? c + 1 : tag == 3 ? c - 3 : 0;
++	if (event == 'X' && req == 16 && start > index) {
++		if (tag == 1 && ra->async_size == 1 && start - index == 32 && prev == index)
++			return c + 2;
++		if (tag == 2 && ra->async_size == 32 && start - index == 64 && prev == start)
++			return c - 2;
++	}
++	return 0;
++}
++
+ void page_cache_sync_ra(struct readahead_control *ractl,
+ 		unsigned long req_count)
+ {
+@@ -548,6 +577,7 @@
+ 	struct file_ra_state *ra = ractl->ra;
+ 	unsigned long max_pages, contig_count;
+ 	pgoff_t prev_index, miss;
++	unsigned int credit = READ_ONCE(ra->grow_pages);
+ 
+ 	WRITE_ONCE(ra->grow_pages, 0);
+ 
+@@ -569,6 +599,10 @@
+ 		force_page_cache_ra(ractl, req_count);
+ 		return;
+ 	}
++
++	if (unlikely(credit && credit < 4096 && req_count == 16))
++		WRITE_ONCE(ra->grow_pages,
++			   grow_pair(ra, index, req_count, credit, 'S'));
+ 
+ 	max_pages = ractl_max_pages(ractl, req_count);
+ 	prev_index = (unsigned long long)ra->prev_pos >> PAGE_SHIFT;
+@@ -634,6 +668,10 @@
+ 	pgoff_t index = readahead_index(rac);
+ 	unsigned int credit = READ_ONCE(ra->grow_pages);
+ 
++	if (unlikely(credit & 3)) {
++		WRITE_ONCE(ra->grow_pages, grow_pair(ra, index, req, credit, 'A'));
++		return 0;
++	}
+ 	if (sb->s_dev != MKDEV(MD_MAJOR, 0) || sb->s_magic != EXT4_SUPER_MAGIC ||
+ 	    !S_ISREG(inode->i_mode) || !rac->file || ra != &rac->file->f_ra ||
+ 	    file_inode(rac->file) != inode || mapping_min_folio_order(rac->mapping) ||
+@@ -704,7 +742,10 @@
+ 	expected = round_down(ra->start + ra->size - ra->async_size,
+ 			1UL << order);
+ 	if (order || index != expected) {
+-		WRITE_ONCE(ra->grow_pages, 0);
++		unsigned int credit = READ_ONCE(ra->grow_pages);
++
++		WRITE_ONCE(ra->grow_pages, order || !(credit & 3) ? 0 :
++			   grow_pair(ra, index, req_count, credit, 'X'));
+ 	} else if (grow512(ractl, req_count)) {
+ 		ractl->_index = index + 32;
+ 		ra->start = index + 128;

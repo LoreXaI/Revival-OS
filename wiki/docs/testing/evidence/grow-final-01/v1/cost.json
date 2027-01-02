@@ -1,0 +1,596 @@
+{
+  "E256": {
+    "A": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 17,
+      "memory_ops": 37,
+      "predicate_true": 97,
+      "skipped_nonbranch": 4,
+      "slots": 113
+    },
+    "C": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 22,
+      "memory_ops": 43,
+      "predicate_true": 117,
+      "skipped_nonbranch": 4,
+      "slots": 139
+    },
+    "S": {
+      "calls": {
+        "inode_to_bdi": 1,
+        "page_cache_prev_miss": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 6,
+      "memory_ops": 18,
+      "predicate_true": 57,
+      "skipped_nonbranch": 4,
+      "slots": 63
+    },
+    "S0": {
+      "calls": {
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 6,
+      "memory_ops": 17,
+      "predicate_true": 52,
+      "skipped_nonbranch": 3,
+      "slots": 57
+    },
+    "T": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 17,
+      "memory_ops": 37,
+      "predicate_true": 97,
+      "skipped_nonbranch": 4,
+      "slots": 113
+    },
+    "X": {
+      "calls": {
+        "inode_to_bdi": 1,
+        "page_cache_next_miss": 1
+      },
+      "conditional_B": 5,
+      "memory_ops": 17,
+      "predicate_true": 47,
+      "skipped_nonbranch": 3,
+      "slots": 53
+    },
+    "first": {
+      "calls": {
+        "do_page_cache_ra": 1,
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "strcmp": 1
+      },
+      "conditional_B": 34,
+      "memory_ops": 65,
+      "predicate_true": 158,
+      "skipped_nonbranch": 4,
+      "slots": 193
+    },
+    "ordered_264_MiB": {
+      "conditional_B": 19703,
+      "memory_ops": 36808,
+      "predicate_true": 92998,
+      "slots": 113690
+    },
+    "other": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 8,
+      "memory_ops": 29,
+      "predicate_true": 77,
+      "skipped_nonbranch": 4,
+      "slots": 84
+    },
+    "pressure": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "page_cache_ra_order": 1,
+        "strcmp": 1
+      },
+      "conditional_B": 39,
+      "memory_ops": 77,
+      "predicate_true": 181,
+      "skipped_nonbranch": 6,
+      "slots": 222
+    },
+    "prev": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 19,
+      "memory_ops": 40,
+      "predicate_true": 109,
+      "skipped_nonbranch": 4,
+      "slots": 127
+    },
+    "renew": {
+      "calls": {
+        "do_page_cache_ra": 1,
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "strcmp": 1
+      },
+      "conditional_B": 34,
+      "memory_ops": 63,
+      "predicate_true": 157,
+      "skipped_nonbranch": 5,
+      "slots": 193
+    },
+    "swap_three_events": {
+      "conditional_B": 28,
+      "memory_ops": 72,
+      "predicate_true": 201,
+      "slots": 229
+    }
+  },
+  "E256-R": {
+    "A": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 18,
+      "memory_ops": 37,
+      "predicate_true": 104,
+      "skipped_nonbranch": 4,
+      "slots": 120
+    },
+    "C": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 23,
+      "memory_ops": 43,
+      "predicate_true": 123,
+      "skipped_nonbranch": 4,
+      "slots": 145
+    },
+    "S": {
+      "calls": {
+        "grow_pair": 1,
+        "inode_to_bdi": 1,
+        "page_cache_prev_miss": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 13,
+      "memory_ops": 33,
+      "predicate_true": 111,
+      "skipped_nonbranch": 8,
+      "slots": 127
+    },
+    "S0": {
+      "calls": {
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 7,
+      "memory_ops": 20,
+      "predicate_true": 62,
+      "skipped_nonbranch": 4,
+      "slots": 67
+    },
+    "T": {
+      "calls": {
+        "grow512": 1,
+        "grow_pair": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 15,
+      "memory_ops": 38,
+      "predicate_true": 124,
+      "skipped_nonbranch": 9,
+      "slots": 144
+    },
+    "X": {
+      "calls": {
+        "grow_pair": 1,
+        "inode_to_bdi": 1,
+        "page_cache_next_miss": 1
+      },
+      "conditional_B": 17,
+      "memory_ops": 29,
+      "predicate_true": 102,
+      "skipped_nonbranch": 12,
+      "slots": 125
+    },
+    "first": {
+      "calls": {
+        "do_page_cache_ra": 1,
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "strcmp": 1
+      },
+      "conditional_B": 35,
+      "memory_ops": 65,
+      "predicate_true": 163,
+      "skipped_nonbranch": 4,
+      "slots": 198
+    },
+    "ordered_264_MiB": {
+      "conditional_B": 20329,
+      "memory_ops": 36811,
+      "predicate_true": 96263,
+      "slots": 116955
+    },
+    "other": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 9,
+      "memory_ops": 29,
+      "predicate_true": 84,
+      "skipped_nonbranch": 4,
+      "slots": 91
+    },
+    "pressure": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "page_cache_ra_order": 1,
+        "strcmp": 1
+      },
+      "conditional_B": 40,
+      "memory_ops": 77,
+      "predicate_true": 188,
+      "skipped_nonbranch": 6,
+      "slots": 229
+    },
+    "prev": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 20,
+      "memory_ops": 40,
+      "predicate_true": 116,
+      "skipped_nonbranch": 4,
+      "slots": 134
+    },
+    "renew": {
+      "calls": {
+        "do_page_cache_ra": 1,
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "strcmp": 1
+      },
+      "conditional_B": 35,
+      "memory_ops": 63,
+      "predicate_true": 162,
+      "skipped_nonbranch": 5,
+      "slots": 198
+    },
+    "swap_three_events": {
+      "conditional_B": 45,
+      "memory_ops": 100,
+      "predicate_true": 337,
+      "slots": 396
+    }
+  },
+  "G512": {
+    "A": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 16,
+      "memory_ops": 36,
+      "predicate_true": 92,
+      "skipped_nonbranch": 4,
+      "slots": 107
+    },
+    "C": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 22,
+      "memory_ops": 43,
+      "predicate_true": 115,
+      "skipped_nonbranch": 4,
+      "slots": 136
+    },
+    "S": {
+      "calls": {
+        "inode_to_bdi": 1,
+        "page_cache_prev_miss": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 6,
+      "memory_ops": 18,
+      "predicate_true": 57,
+      "skipped_nonbranch": 4,
+      "slots": 63
+    },
+    "S0": {
+      "calls": {
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 6,
+      "memory_ops": 17,
+      "predicate_true": 52,
+      "skipped_nonbranch": 3,
+      "slots": 57
+    },
+    "T": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 16,
+      "memory_ops": 36,
+      "predicate_true": 92,
+      "skipped_nonbranch": 4,
+      "slots": 107
+    },
+    "X": {
+      "calls": {
+        "inode_to_bdi": 1,
+        "page_cache_next_miss": 1
+      },
+      "conditional_B": 5,
+      "memory_ops": 17,
+      "predicate_true": 47,
+      "skipped_nonbranch": 3,
+      "slots": 53
+    },
+    "first": {
+      "calls": {
+        "do_page_cache_ra": 1,
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "strcmp": 1
+      },
+      "conditional_B": 33,
+      "memory_ops": 61,
+      "predicate_true": 149,
+      "skipped_nonbranch": 3,
+      "slots": 182
+    },
+    "ordered_264_MiB": {
+      "conditional_B": 19206,
+      "memory_ops": 35813,
+      "predicate_true": 88768,
+      "slots": 107844
+    },
+    "other": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 7,
+      "memory_ops": 28,
+      "predicate_true": 70,
+      "skipped_nonbranch": 4,
+      "slots": 78
+    },
+    "pressure": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "page_cache_ra_order": 1,
+        "strcmp": 1
+      },
+      "conditional_B": 35,
+      "memory_ops": 70,
+      "predicate_true": 167,
+      "skipped_nonbranch": 7,
+      "slots": 204
+    },
+    "prev": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 18,
+      "memory_ops": 39,
+      "predicate_true": 103,
+      "skipped_nonbranch": 4,
+      "slots": 120
+    },
+    "renew": {
+      "calls": {
+        "do_page_cache_ra": 1,
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "strcmp": 1
+      },
+      "conditional_B": 33,
+      "memory_ops": 61,
+      "predicate_true": 149,
+      "skipped_nonbranch": 3,
+      "slots": 182
+    },
+    "swap_three_events": {
+      "conditional_B": 27,
+      "memory_ops": 71,
+      "predicate_true": 196,
+      "slots": 223
+    }
+  },
+  "G512-R": {
+    "A": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 17,
+      "memory_ops": 36,
+      "predicate_true": 101,
+      "skipped_nonbranch": 4,
+      "slots": 116
+    },
+    "C": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 23,
+      "memory_ops": 43,
+      "predicate_true": 123,
+      "skipped_nonbranch": 4,
+      "slots": 144
+    },
+    "S": {
+      "calls": {
+        "grow_pair": 1,
+        "inode_to_bdi": 1,
+        "page_cache_prev_miss": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 13,
+      "memory_ops": 33,
+      "predicate_true": 111,
+      "skipped_nonbranch": 8,
+      "slots": 127
+    },
+    "S0": {
+      "calls": {
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 7,
+      "memory_ops": 20,
+      "predicate_true": 62,
+      "skipped_nonbranch": 4,
+      "slots": 67
+    },
+    "T": {
+      "calls": {
+        "grow512": 1,
+        "grow_pair": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 15,
+      "memory_ops": 38,
+      "predicate_true": 123,
+      "skipped_nonbranch": 9,
+      "slots": 143
+    },
+    "X": {
+      "calls": {
+        "grow_pair": 1,
+        "inode_to_bdi": 1,
+        "page_cache_next_miss": 1
+      },
+      "conditional_B": 17,
+      "memory_ops": 29,
+      "predicate_true": 102,
+      "skipped_nonbranch": 12,
+      "slots": 125
+    },
+    "first": {
+      "calls": {
+        "do_page_cache_ra": 1,
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "strcmp": 1
+      },
+      "conditional_B": 35,
+      "memory_ops": 61,
+      "predicate_true": 159,
+      "skipped_nonbranch": 3,
+      "slots": 192
+    },
+    "ordered_264_MiB": {
+      "conditional_B": 20328,
+      "memory_ops": 35816,
+      "predicate_true": 94771,
+      "slots": 113847
+    },
+    "other": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 8,
+      "memory_ops": 28,
+      "predicate_true": 79,
+      "skipped_nonbranch": 4,
+      "slots": 87
+    },
+    "pressure": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "page_cache_ra_order": 1,
+        "strcmp": 1
+      },
+      "conditional_B": 37,
+      "memory_ops": 70,
+      "predicate_true": 176,
+      "skipped_nonbranch": 6,
+      "slots": 213
+    },
+    "prev": {
+      "calls": {
+        "grow512": 1,
+        "inode_to_bdi": 1,
+        "page_cache_ra_order": 1
+      },
+      "conditional_B": 19,
+      "memory_ops": 39,
+      "predicate_true": 112,
+      "skipped_nonbranch": 4,
+      "slots": 129
+    },
+    "renew": {
+      "calls": {
+        "do_page_cache_ra": 1,
+        "grow512": 1,
+        "inode_to_bdi": 2,
+        "strcmp": 1
+      },
+      "conditional_B": 35,
+      "memory_ops": 61,
+      "predicate_true": 159,
+      "skipped_nonbranch": 3,
+      "slots": 192
+    },
+    "swap_three_events": {
+      "conditional_B": 45,
+      "memory_ops": 100,
+      "predicate_true": 336,
+      "slots": 395
+    }
+  }
+}
