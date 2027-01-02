@@ -336,7 +336,7 @@ async function configurationRequest(domain, action, body) {
     const values = data.values;
     if (Object.keys(values).length === entries.length &&
         entries.every(([key, control]) => Object.hasOwn(values, key) && compatible(control, values[key]))) return values;
-    if (current.domain !== "rtorrent" || previous.length === entries.length ||
+    if ((current.domain !== "rtorrent" && current.domain !== "samba") || previous.length === entries.length ||
         Object.keys(values).length !== previous.length ||
         !previous.every(([key, control]) => Object.hasOwn(values, key) && compatible(control, values[key]))) return null;
     return Object.fromEntries(entries.map(([key, {field}]) =>

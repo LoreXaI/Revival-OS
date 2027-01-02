@@ -65,12 +65,13 @@ class Fixture(BaseHTTPRequestHandler):
     }}
     state = {
         "domain": "samba", "title": "Samba", "revision": "a" * 64,
-        "values": {"share_name": "dati", "cesa": True, "limit": 3, "cipher": "ccm"},
+        "values": {"share_name": "dati", "cesa": True, "limit": 3, "cipher": "ccm", "encryption_policy": "if_required", "signing_policy": "mandatory"},
         "fields": [
             {"key": "share_name", "label": "Condivisione", "type": "string"},
             {"key": "cesa", "label": "CESA", "type": "boolean"},
             {"key": "limit", "label": "Limite", "type": "integer", "min": 1, "max": 15},
             {"key": "cipher", "label": "Cifratura", "type": "string", "options": ["ccm", "gcm"]},
+            *json.loads((HERE.parent.parent / "buildroot/full-system/config/domains/samba.json").read_text())["fields"][-2:],
         ],
         "dirty": False, "drift": False, "can_rollback": False,
     }
@@ -2549,13 +2550,15 @@ def exercise(driver, browser_url, screenshots=None, amule_only=False):
         assert run("return !document.querySelector('.settings-nav').hidden && "
                    "getComputedStyle(document.querySelector('[data-settings-action=rollback]')).display === 'none'")
         run("const form = document.querySelector('#settings-form');"
-            "const [share, cesa, limit, cipher] = form.querySelectorAll('input,select');"
+            "const [share, cesa, limit, cipher, encryption, signing] = form.querySelectorAll('#settings-fields input,#settings-fields select');"
             "share.value = 'archivio'; cesa.checked = false; limit.value = '11'; cipher.selectedIndex = 1;"
+            "encryption.selectedIndex = 1; signing.selectedIndex = 0;"
             "share.dispatchEvent(new Event('input', {bubbles: true}));"
             "form.querySelector('[data-settings-action=save]').click();")
         eventually(lambda: "Modifiche salvate" in run("return document.querySelector('#settings-message').textContent"))
         assert Fixture.actions == [("save", {"revision": "a" * 64,
-                                            "values": {"share_name": "archivio", "cesa": False, "limit": 11, "cipher": "gcm"}})]
+                                            "values": {"share_name": "archivio", "cesa": False, "limit": 11,
+                                                       "cipher": "gcm", "encryption_policy": "required", "signing_policy": "default"}})]
         run("document.querySelector('[data-settings-action=apply]').click();")
         eventually(lambda: "Modifiche applicate" in run("return document.querySelector('#settings-message').textContent"))
         assert Fixture.actions[-1] == ("apply", {"revision": "b" * 64})
@@ -2569,10 +2572,14 @@ def exercise(driver, browser_url, screenshots=None, amule_only=False):
         run("window.confirm = () => true; document.querySelector('#settings-reload').click();")
         eventually(lambda: run("return document.querySelector('#settings-field-0').value") == "enterprise")
         data = {"schema": 1, "domain": "samba", "values": {**Fixture.state["values"], "share_name": "importato"}}
+        del data["values"]["encryption_policy"]
+        del data["values"]["signing_policy"]
         run("const input = document.querySelector('#settings-import-file'); const transfer = new DataTransfer();"
             f"transfer.items.add(new File([{json.dumps(json.dumps(data))}], 'revival-samba.json'));"
             "input.files = transfer.files; input.dispatchEvent(new Event('change'));" )
         eventually(lambda: run("return document.querySelector('#settings-field-0').value") == "importato")
+        assert run("return document.querySelector('#settings-field-4').selectedOptions[0].textContent") == "Secondo la condivisione"
+        assert run("return document.querySelector('#settings-field-5').selectedOptions[0].textContent") == "Obbligatoria"
         assert Fixture.state["values"]["share_name"] == "enterprise"
         exported = run("const click = HTMLAnchorElement.prototype.click;"
                        "HTMLAnchorElement.prototype.click = function () {window.download = this.download};"
@@ -2699,7 +2706,8 @@ def exercise(driver, browser_url, screenshots=None, amule_only=False):
         assert run("return document.querySelector('#access-share').textContent") == "media-privata"
         assert Fixture.actions[commands:] == [
             ("save", {"revision": "e" * 64,
-                      "values": {"share_name": "media-privata", "cesa": False, "limit": 11, "cipher": "gcm"}}),
+                      "values": {"share_name": "media-privata", "cesa": False, "limit": 11, "cipher": "gcm",
+                                 "encryption_policy": "required", "signing_policy": "default"}}),
             ("apply", {"revision": "b" * 64}),
         ]
         run("const form = document.querySelector('#access-create-form');"

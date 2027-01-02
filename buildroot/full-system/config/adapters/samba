@@ -4,7 +4,7 @@ umask 077
 export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 . /usr/lib/revival/config-data-policy.sh
 
-fields='share_name share_directory cipher_preference cesa'
+fields='share_name share_directory cipher_preference cesa encryption_policy signing_policy'
 cfg_files='samba/settings samba/cesa-enabled'
 read_service=/usr/sbin/revival-smb-read-only
 
@@ -29,8 +29,8 @@ policy_samba_read "$cfg_work/old/1" "$cfg_work/native_values" &&
     { policy_error 'Unsupported content in the native Samba settings.'; exit 1; }
 if [ "$1" = read ]; then
     cfg_revision
-    printf 'share_name\t%s\nshare_directory\t%s\ncipher_preference\t%s\ncesa\t%s\n' \
-        "$smb_share" "$smb_directory" "$smb_cipher" "$marker"
+    printf 'share_name\t%s\nshare_directory\t%s\ncipher_preference\t%s\ncesa\t%s\nencryption_policy\t%s\nsigning_policy\t%s\n' \
+        "$smb_share" "$smb_directory" "$smb_cipher" "$marker" "$smb_encryption" "$smb_signing"
     exit
 fi
 
@@ -40,9 +40,11 @@ cfg_input "$fields"
     IFS= read -r smb_directory
     IFS= read -r smb_cipher
     IFS= read -r cesa
+    IFS= read -r smb_encryption
+    IFS= read -r smb_signing
 } < "$cfg_work/values"
 policy_samba_values && policy_bool "$cesa" ||
-    policy_invalid 'Invalid share name, directory, cipher preference or CESA selection.'
+    policy_invalid 'Invalid share name, directory, encryption policy, cipher preference or CESA selection.'
 if policy_exists "$cfg_state/samba/shares.json" || policy_exists "$cfg_state/samba/private-areas-v1.json"; then
     /usr/sbin/revival-access --shares-validate "$smb_share" "$smb_directory" ||
         policy_invalid 'The primary Samba settings and the saved group shares are incompatible.'
@@ -52,7 +54,7 @@ if [ "$cesa" = true ]; then
         [ -f /usr/share/revival/samba-cesa/SHA256SUMS ] ||
         { policy_error 'Samba CESA package is unavailable.'; exit 1; }
 fi
-policy_samba_render /etc/revival/smb-read-only.conf "$cfg_state/samba" yes "$cfg_work/smb.conf" &&
+policy_samba_render /etc/revival/smb-read-only.conf "$cfg_state/samba" yes "$cfg_work/smb.conf" "$smb_encryption" "$smb_signing" &&
     policy_samba_check "$cfg_work/smb.conf" "$cfg_work" ||
     { policy_error 'Generated Samba policy failed validation.'; exit 1; }
 [ "$1" = apply ] || exit 0
@@ -60,9 +62,14 @@ cfg_expected
 
 # Keep existing state and credential directories. The settings file contains
 # only fields managed here and is parsed by the existing smbd launcher.
-if [ "$smb_share:$smb_directory:$smb_cipher" != data:.:ccm ] || [ -f "$cfg_work/old/1" ]; then
-    printf 'share_name\t%s\nshare_directory\t%s\ncipher_preference\t%s\n' \
-        "$smb_share" "$smb_directory" "$smb_cipher" > "$cfg_work/new/1"
+if [ "$smb_share:$smb_directory:$smb_cipher:$smb_encryption:$smb_signing" != data:.:ccm:if_required:mandatory ] ||
+    [ -f "$cfg_work/old/1" ]; then
+    {
+        printf 'share_name\t%s\nshare_directory\t%s\ncipher_preference\t%s\n' \
+            "$smb_share" "$smb_directory" "$smb_cipher"
+        if [ "$smb_encryption" = required ]; then printf 'encryption_policy\trequired\n'; fi
+        if [ "$smb_signing" != mandatory ]; then printf 'signing_policy\t%s\n' "$smb_signing"; fi
+    } > "$cfg_work/new/1"
 fi
 if [ "$cesa" = true ]; then : > "$cfg_work/new/2"; fi
 if [ -f "$cfg_work/new/1" ] || [ -f "$cfg_work/new/2" ]; then

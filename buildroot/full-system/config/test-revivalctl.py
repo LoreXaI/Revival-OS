@@ -284,6 +284,26 @@ cat '{native_thermal}'
         assert not migrated_thermal["drift"] and not migrated_thermal["dirty"] and migrated_thermal["can_rollback"]
         assert json.loads(thermal_record.read_text()) == old_thermal
 
+        shutil.copyfile(HERE / "domains/samba.json", fixture / "domains/samba.json")
+        samba_native = fixture / "native-samba"
+        legacy_samba = {"share_name": "dati", "share_directory": ".", "cipher_preference": "ccm", "cesa": False}
+        samba_values = legacy_samba | {"encryption_policy": "if_required", "signing_policy": "mandatory"}
+        samba_native.write_text("".join(f"{key}\t{json.dumps(value) if isinstance(value, bool) else value}\n"
+                                        for key, value in samba_values.items()))
+        samba_adapter = fixture / "adapters/samba"
+        samba_adapter.write_text(adapter.read_text().replace(str(native), str(samba_native)))
+        samba_adapter.chmod(0o700)
+        samba_fingerprint = subprocess.check_output(["sha256sum", samba_native], text=True).split()[0]
+        samba_record = state / "config/samba.json"
+        old_samba = {"generation": 4, "native": samba_fingerprint, "desired": legacy_samba,
+                     "applied": legacy_samba, "previous": legacy_samba | {"cipher_preference": "gcm"}, "pending": None}
+        samba_record.write_text(json.dumps(old_samba))
+        samba_record.chmod(0o600)
+        migrated_samba = run("get", domain="samba")
+        assert migrated_samba["values"] == migrated_samba["effective"] == samba_values
+        assert not migrated_samba["drift"] and not migrated_samba["dirty"] and migrated_samba["can_rollback"]
+        assert json.loads(samba_record.read_text()) == old_samba
+
         (state / "config/test-service.json").unlink()
         (state / "config/test-service.json").symlink_to(native)
         run("get", expected=4)

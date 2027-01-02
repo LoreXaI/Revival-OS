@@ -15,7 +15,13 @@ Le voci della tabella seguono le etichette della dashboard nel sorgente corrente
 
 ## Samba e permessi per cartella
 
-Samba espone SMB 3.1.1 sulla porta TCP 445, richiede la firma e rifiuta l’accesso ospite. La configurazione preferisce AES-128-CMAC per la firma e conserva AES-128-GMAC e HMAC-SHA256 fra gli algoritmi negoziabili. La cifratura del traffico è una scelta per condivisione. Quando è richiesta, la sessione usa una modalità compatibile fra quelle offerte dal client e dal server. [Configurazione Samba](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/smb-read-only.conf#L1-L33) · [Generazione delle condivisioni](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/access/revival-access.c#L718-L770)
+Samba espone SMB 3.1.1 sulla porta TCP 445 e rifiuta l’accesso ospite. La configurazione predefinita richiede la firma. La configurazione preferisce AES-128-CMAC per la firma e conserva AES-128-GMAC e HMAC-SHA256 fra gli algoritmi negoziabili. Quando è richiesta la cifratura, la sessione usa una modalità compatibile fra quelle offerte dal client e dal server. [Configurazione Samba](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/smb-read-only.conf#L1-L33) · [Generazione delle condivisioni](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/access/revival-access.c#L718-L770)
+
+Nel sorgente della candidata 1.91, **File e accessi → Samba (SMB)** distingue firma e cifratura. Questi controlli non sono presenti nel tag originale `v1.91-rc2`.
+
+**Firma SMB** prevede **Obbligatoria** e **Facoltativa (negoziata)**. Il valore predefinito è **Obbligatoria** (`mandatory`) anche per le configurazioni precedenti prive del campo. Se la firma è facoltativa, il server non garantisce che ogni connessione non cifrata sia firmata. La scelta della firma non modifica i requisiti di cifratura delle condivisioni.
+
+**Cifratura globale SMB** offre **Secondo la condivisione** (`if_required`) e **Obbligatoria per tutti** (`required`). La prima voce è il valore predefinito e conserva le regole impostate in **Permessi per cartella**. La seconda richiede la cifratura anche per le condivisioni che la offrono su richiesta e rifiuta i client che non la supportano. **Salva** registra la scelta e **Applica** la rende effettiva nella configurazione generata da Revival. Per tornare alle regole delle singole condivisioni, seleziona e applica **Secondo la condivisione**. [Semantica della direttiva Samba](https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#SERVERSMBENCRYPT)
 
 Nella [candidata 1.91](../testing/accounts.md) la colonna **Concessione Samba** mostra l'esito della regola della principale tenendo conto del volume. Per verificarla segui la [procedura di controllo](../flows/share-folder.md#verificare-un-account-samba).
 
