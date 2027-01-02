@@ -1,0 +1,41 @@
+{
+  "guest_native_samba": [
+    "debugfs 1.47.2 (1-Jan-2025)",
+    "PASS owner compatibility, account creation, stale revision, authentic read, and RAID read-only protection",
+    "PASS native Samba read/write permissions on disposable writable fixture",
+    "PASS native user selection, UID continuity, encrypted share access, guarded permissions and common rotation",
+    "PASS write interrupted after passdb, grant suspended, old SMB users available, retry and independent revoke",
+    "PASS reconstructed identities, permission changes, password rotation, revocation and preserved owner"
+  ],
+  "private_sha256": {
+    "b/ram-read.json": "e656b7c5bd2214d232fa813d8f6bfe10052f00161464d1d9748dbd6eeaec06c8",
+    "b/sign-once/pair.json": "cb875db3e8cbca97a83744321bbf7a6f7a7b6e6fc8839462551296174026df90",
+    "b/sign-once/receipt.json": "75330a0ce9daddee9451d53e5216d5cb9f772fa1fff72febfdde44979dfcddb8",
+    "c/linked-status": "8eb34471f476deea8014378abcec05cd2bac05d7e268b28e25fec8a6a499815e",
+    "c/linked.log": "2e7c39a6a862bb5a0a59ca08ec4672e97889cb2aa19e16e01f000af4795bf292",
+    "c/linked.py": "34fca480059d9c49f3b34d0f0dc4e6e6d10f1e568c7167a209766791d74eef4b",
+    "c/linked.sh": "d659331e848426265aa4f6fcf83d15dc7299f7b5286b797daed73f3592b1ff42"
+  },
+  "ram_read": {
+    "private_ram_removed": true,
+    "same_admin": true,
+    "state_unchanged": true,
+    "users": 4
+  },
+  "routes": {
+    "RC2-UID191": {
+      "bytes": 79455744,
+      "p2_min_kib": 171571,
+      "source_p1_sha256": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+      "target_p1_sha256": "b87a22aaac4ffdcdbd29cf46bebe85b801e5c11dcce345d8e762ce94fc319df3",
+      "verified_by_ordinary_signer": true
+    },
+    "UID191-RC2": {
+      "bytes": 79455744,
+      "p2_min_kib": 171571,
+      "source_p1_sha256": "b87a22aaac4ffdcdbd29cf46bebe85b801e5c11dcce345d8e762ce94fc319df3",
+      "target_p1_sha256": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+      "verified_by_ordinary_signer": true
+    }
+  }
+}

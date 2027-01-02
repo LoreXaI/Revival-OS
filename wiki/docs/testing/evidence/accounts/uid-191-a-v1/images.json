@@ -1,0 +1,64 @@
+{
+  "campaign": "UID-191",
+  "code": "ac6e8980303b5e84f19c1f4f59add0d7d18420c3",
+  "image": {
+    "changed_blocks": 88,
+    "delta": {
+      "/usr/libexec/revival-observer/admin-broker": [
+        "a8f69a5e4a6c322b71a6b0519223bb3c72a802d38399fb1db2dfc6e7c78c1a7a",
+        "dcb92bd3444a1b8f3b727c9a87d8ae3263f3eb3c24c2089b42b509f4d96c5f6e"
+      ],
+      "/usr/sbin/revival-access": [
+        "649dd53cbb085fe607d1a43d711a72276985ddf18f35e79df74eef1aabc5ea8f",
+        "d59a359502557334d3d4dede1348e60b629549d2a2c31557baaa748bf785c68e"
+      ],
+      "/usr/sbin/revival-accounts": [
+        "5273350f40525626b256af974256f6a1293cd4638086c94f0edeb071aa357eb6",
+        "637a37c3925d1c14fa86f244796113e001f8685a3c66fe666aa50815c1664d35"
+      ],
+      "/usr/sbin/revival-sftp-data": [
+        "318db5620b350fbd61e13fd3e7aa33b8ccdd9779c707dbbc21c7a5c958ed3455",
+        "949536ed33a6c8934bf07e521a90904f6ab15fcaa2b67a313ede95390081a517"
+      ]
+    },
+    "free_bytes": 8704000,
+    "p1": "b87a22aaac4ffdcdbd29cf46bebe85b801e5c11dcce345d8e762ce94fc319df3",
+    "return_version": "1.91-rc2",
+    "rollback": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+    "signed_for_device": false,
+    "source": "67d1d758be6438b27b4cd1c7557769adea70c3e721fdeed8bbe7e27ac8203bfa",
+    "variant": "uid-191",
+    "version": "1.91-rc2"
+  },
+  "offline_boot": [
+    "PASS root partition SHA-256 unchanged",
+    "PASS old root reproduces account_limit with 4 active and 28 retired",
+    "PASS root partition SHA-256 unchanged",
+    "PASS UID 3032, old identities, password, group membership and last admin",
+    "PASS root partition SHA-256 unchanged",
+    "PASS reboot, missing/mismatched ledger refused, removal and reservation",
+    "PASS root partition SHA-256 unchanged",
+    "PASS legacy after retirement can still write groups and publish admin",
+    "PASS root partition SHA-256 unchanged",
+    "PASS extended root after rollback allocates UID 3033, never reuses 3032"
+  ],
+  "offline_writer": {
+    "console": "80a1ff5dd80c6cad5327302f65bd286b0459bd4dd7c104b386f3f527f72c86ea",
+    "kernel": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d",
+    "rejected_ed25519": 1,
+    "rejected_mounted_p2": 2,
+    "rootfs1": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+    "verdict": "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+    "verified_writes": 2
+  },
+  "private_inputs": {
+    "exact.sh": "396ec84da8b6e02efb56f18cdee19970d1a40bb337311073869c56313ea874ff",
+    "forward/receipt.json": "fc54a407d0af14d513c676903f45534c7ac9681b012b8c09f344dd0d2428bc86",
+    "pair.py": "042c608c18c8f0f69b26a4b29d1b79bbd77af7f49cea05888e0b1f4e7254b970",
+    "release/p1.json": "2b65257d3948dde171449ac69a7bb1f15b563609c0e766ee0d150891bbbae8c2",
+    "replay.CgYu72ri/exact.log": "54542b82b29233a19c27d1ca2f1480993eec19b3c2600ea158c3812a7e54e6e7",
+    "replay.CgYu72ri/exact.status": "6eddb99d77fff0ae6d78d57515296fdf61aa43b89b061c285adbd0935f2dbdd0",
+    "replay.CgYu72ri/inputs": "caa90a9d6f03ead64b7984e8991cd1038e0acd71f91c970163b84bee0444d476"
+  },
+  "recipe": "ba504abdd2e74cd846cfe2e8d6da7c9768060c0a"
+}

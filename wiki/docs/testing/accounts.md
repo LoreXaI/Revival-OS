@@ -96,3 +96,21 @@ python3 -B "$probe" "${args[@]}" --log "$OUT/base.log"
 python3 -B "$probe" "${args[@]}" --log "$OUT/users.log" --saturated-users --legacy-root "$RC2"
 python3 -B "$probe" "${args[@]}" --log "$OUT/groups.log" --saturated-groups --legacy-root "$R5"
 ~~~
+
+### UID-191 sul TS-419P+
+
+La p1 di laboratorio e quella preparata per il NAS hanno la stessa impronta `b87a22aa`. L'etichetta `1.91-rc2` da sola non distingue la variante dalla p1 originale `67d1d758`. Il [manifesto delle immagini](evidence/accounts/uid-191-a-v1/images.json) riporta i quattro file cambiati, le prove di avvio e il ritorno. Su ARM926 il programma di scrittura ha completato andata e inversa con p2 e GPT invariate. Ha rifiutato la firma errata e la p2 montata.
+
+Il [riscontro Samba e RAM](evidence/accounts/uid-191-a-v1/checks.json) distingue due prove. Nel guest, con quattro utenti e 28 prenotazioni storiche, la copia con UID 3032 ha restituito i byte attesi. La prova copre anche la rotazione della credenziale, il recupero dopo interruzione della scrittura di passdb e la revoca. Sul NAS, prima di aggiornare, il programma eseguito in RAM ha letto gli stessi quattro utenti e confermato lo stesso amministratore. Il registro è rimasto invariato. La prova di lettura non sostituisce il riavvio del broker con la nuova p1.
+
+Il 2 gennaio 2027, dopo il riavvio ordinario, la [verifica fisica](evidence/accounts/uid-191-a-v1/physical.json) ha confermato la p1 completa, la fase `installed`, il kernel E256-M16, gli stessi quattro utenti, RAID1 con read-ahead MD di 128 KiB, BBL libera, SMART esteso 2/2 e servizi attivi. Le 28 identità ritirate restano riservate. Escluderle dal conteggio degli utenti attivi evita di riassegnare la proprietà di file preesistenti.
+
+### Quanto rende un download SMB ordinario?
+
+**13,14 MiB/s** su una singola lettura cifrata di 264 MiB in 20,091 s. Con la nuova p1 è stato possibile creare una quinta identità permanente senza privilegio amministrativo e con un solo gruppo dedicato alla lettura. Il servizio Samba ordinario ha riportato SMB 3.1.1, cifratura AES-128-CCM e campo firma AES-128-CMAC. Il digest SHA-256 del contenuto ricevuto coincide con quello della sorgente. Al termine è stato rimosso il file sintetico.
+
+Per riprodurre la misura usare la condivisione di prova e un file noto da 276.824.064 byte. A sessione aperta, inviare un solo GET con `smbclient` 4.23.6 in modalità cifrata, raccogliere i dati in RAM sul PC e misurare con orologio monotono fino all'ultimo byte. La [serie cumulativa per MiB](evidence/accounts/uid-191-a-v1/smb.json) conserva le pause. Calcolare la banda dividendo 264 per il tempo finale in secondi. Il tempo esclude autenticazione, scrittura sul disco del PC e verifica finale del digest. La prova non identifica il motore crittografico usato, non controlla la residenza in cache e non misura la dispersione. Non confrontarla direttamente con l'istanza privata di [GROW-PHY-01](grow-phy-01.md).
+
+Verificare le [impronte degli estratti](evidence/accounts/uid-191-a-v1/SHA256SUMS.txt) con `sha256sum -c SHA256SUMS.txt` nella directory degli allegati. I riferimenti `private_sha256` rimandano alle ricevute e ai programmi locali, necessari per ricostruire gli estratti originali. Identità e credenziali sono escluse dalla pubblicazione.
+
+I 264 intervalli mostrano consegne a raffiche. Per evitare che il solo svuotamento del buffer venga interpretato come velocità di rete, raggruppare i tempi cumulativi in 16 blocchi consecutivi da 16 MiB. Per ogni blocco calcolare `16 × 10⁹ / (t[fine] − t[inizio])`, con tempi in ns e origine zero. La mediana è 13,71 MiB/s. Il minimo di 9,84 MiB/s ricade tra gli offset 64 e 80 MiB, il massimo di 14,29 tra 80 e 96 MiB. Gli ultimi 8 MiB raggiungono 13,24 MiB/s e rientrano nella media complessiva. Gli estremi descrivono questa copia alla scala scelta.
