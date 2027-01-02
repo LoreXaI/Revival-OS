@@ -1,0 +1,38 @@
+# RAID1-READ-04 · Quando serve un secondo HDD?
+
+H3 6.12.119, MD128, GROW512, gennaio 2027. Analisi di archivio e controprove offline. [Decisione e scheda unica](../../../wiki/docs/testing/raid1-read-04.md) · [Piano](PLAN.md) · [Primo MiB e dataset](FIRST.md) · [Percorso e recupero](PATH.md) · [ATA](ATA.md) · [Mirror in altri sistemi](PRECEDENTS.md).
+
+## Riprodurre
+
+Dalla radice del simulatore, con Python standard e i commit indicati in path.py disponibili nel clone completo. Usare una directory nuova esterna al checkout per OUT.
+
+```sh
+E=../../wiki/docs/testing/evidence/raid1-read-04/v1
+(cd "$E" && sha256sum -c SHA256SUMS.txt)
+python3 -B -m read04.front | cmp - "$E/front.json"
+python3 -B -m read04.path "$E/path.json"
+python3 -B -m read04.dataset03 "$OUT"
+python3 -B -m unittest read04.test_front read04.test_path read04.test_first read04.test_dataset03
+```
+
+Per l'estrazione dai grezzi privati di 03, CAND punta alla directory wiki/docs/testing/evidence della candidata e LAB al deposito privato. La verifica del primo comando usa solo i file pubblici della candidata.
+
+```sh
+python3 -B -m read04.first "$CAND" --verify "$E/first.json"
+python3 -B -m read04.first "$CAND" --lab "$LAB" | cmp - "$E/first.json"
+python3 -B -m read04.measured "$CAND" "$LAB" | cmp - "$E/traces.json"
+```
+
+## Due modi di usare le misure
+
+1. `read04.measured.load()` rilegge le 14 sequenze nell'ordine dei quattro lotti. Ogni riga lega impronta del lettore, 264 durate in ns, contatori di dose originali (CPU lettore e globale, membri, IRQ, softirq, TCP, marcatori disponibili). La durata globale di CPU fra frame include lavoro esterno al lettore. Non ricavarne una percentuale sulla durata interna. `budgets` usa le differenze del clock ai confini logici 24, 28, …, 260 MiB. Il primo confine valutato lascia 4 MiB interi dopo la salita. Nessuna interpolazione. Le 60 posizioni nella stessa lettura non sono repliche indipendenti.
+2. Nelle sole due righe GROW512, `Clock` interpola linearmente entro ciascun MiB e assegna a rd0 una durata equivalente alla differenza degli estremi logici del lavoro. Sostituisce anche l'overhead di comando, con accesso iniziale incluso. L'ultimo comando che serve il lettore esaurisce il tempo fino al bordo misurato. Per la sola coda extra si prolunga l'ultimo passo. Si riproducono per costruzione primo e totale sul singolo. Il p99 può cambiare per quantizzazione a BIO intere. La cronologia originale resta sempre disponibile. rd1 indipendente a 100 MiB/s con costo di comando 50 µs, accesso iniziale nullo e salti da 10 ms. Esercizio di sensibilità favorevole al secondo disco. Nessuna identificazione di velocità del piatto o di tempi CPU sovrapponibili. Le altre dodici righe restano comparatori distinti.
+
+## Cosa calcola front.py
+
+- La riproduzione storica riusa il motore a barriera e controlla esattamente 36 vettori contro l'estrazione C pubblicata. `Pair` riproduce la sola scelta su due membri rotazionali sani. Nessuna emulazione di flag o recupero in questo motore. Vedi path.py per le controprove separate.
+- La nuova geometria usa offset iniziale 1 GiB, richiesta 128 KiB, grana di contabilità 64 KiB, regioni da 4096 KiB, 100 MiB/s ciascuno, 50 µs per comando, accesso iniziale e riposizionamento di 10 ms ciascuno, variati nei casi nominati. LBA contiguo sintetico, fase o discontinuità di 3 MiB ogni 8 MiB dalla prima finestra larga. Assunzioni di default nella firma di service. I confronti iniziano con rd0 fino a 16,375 MiB. next attiva la soglia conservando la storia del prefisso, rr usa la regione del primo settore. In split si dividono solo le BIO larghe, con completamento del padre dopo entrambe le metà. perfect_seek è descritto in ATA.md.
+- Il lettore matura credito al marcatore. La prima coda da 16 pagine è rappresentata alla sua posizione logica, il batch della read potrebbe anticiparne l'osservazione. Lo scorrimento slide anticipa il marcatore di 512 KiB per MiB dopo la prima concessione fino al credito aggiuntivo. edge lo anticipa solo per il tratto iniziale della nuova regione. Ordine per soglia poi offset. Sul singolo edge può distruggere la contiguità, quindi confrontare anche slide della stessa ampiezza. Ogni membro serve in ordine di emissione. Nessuna riordinazione NCQ o previsione di cache interna. Il drenaggio include tutta la coda emessa, il lettore termina al primo prefisso sufficiente. Nessuna conoscenza anticipata dello stop. Il massimo di byte concessi oltre il consumo include il tratto condiviso. Non misura memoria fisica o reclaim.
+- shared salta una finestra residente ogni otto e concede ottimisticamente la prosecuzione dei marcatori. pressure ritira a 96 MiB solo il credito ulteriore e l'assegnazione sperimentale, conserva i lavori già emessi e forza poi rd0. zone riduce entrambe le velocità del 20% dalla prima richiesta a partire da 128 MiB. stagger ritarda di 200 ms il primo accesso a rd1. busy aggiunge sette richieste indipendenti su rd1 da 128 KiB ogni 300 ms, salto incluso, in ordine di arrivo. occupied usa anche rd1 lento.
+- cap aggiunge il tempo di consumo dopo che ogni 64 KiB sono pronti. È un consumatore sincrono artificiale. N256_cap, one_link_cap e two_link_cap rappresentano ipotesi da 90, 110 e 220 MiB/s. Nessun replay di RPC, socket o NIC e nessuna aggregazione di due porte per una singola connessione. Confrontare lo stesso cap e la stessa politica di emissione. Le pause sono intervalli fra MiB dopo il primo, p99 per rango superiore. Il prefisso attende solo ciò che manca alla consegna. L'intersezione dei pendenti include coda e posizionamento. L'intersezione dei trasferimenti esclude i byte inutili e i salti. Le durate di posizionamento nascoste includono il primo accesso e sono confrontate col solo trasferimento utile del pari.
+- Budget e settori si conservano fra uno e due membri a pari calendario. Un comando simulato non equivale necessariamente a una richiesta nel driver o a un IRQ. Nessuna deduzione su CPU o IRQ futuri. Stop, servizio concorrente, pressione e fasi forniscono controesempi alla promozione generale.

@@ -1,0 +1,1059 @@
+{
+  "cold_KiB": {
+    "count": 496,
+    "end": 270720,
+    "first_marker": 16640,
+    "first_start": 16768,
+    "last_marker": 270080,
+    "offset": 1048576,
+    "step": 512,
+    "tail": 128
+  },
+  "conditional": {
+    "aligned": {
+      "by_disk_KiB": [
+        270720,
+        0
+      ],
+      "ext4": 627,
+      "grants_both_pending": 0,
+      "md": 631,
+      "switches": 0
+    },
+    "break_before_tail": {
+      "by_disk_KiB": [
+        17152,
+        253568
+      ],
+      "ext4": 628,
+      "grants_both_pending": 1,
+      "md": 632,
+      "switches": 1
+    },
+    "shifted_128KiB": {
+      "by_disk_KiB": [
+        270720,
+        0
+      ],
+      "ext4": 627,
+      "grants_both_pending": 0,
+      "md": 627,
+      "switches": 0
+    }
+  },
+  "measured_03": [
+    {
+      "irq": 627,
+      "lot": "read03-local-order-a-02",
+      "rd0": [
+        627,
+        4,
+        541440
+      ]
+    },
+    {
+      "irq": 627,
+      "lot": "read03-local-order-b-01",
+      "rd0": [
+        627,
+        4,
+        541440
+      ]
+    }
+  ],
+  "observed_guest": {
+    "control0-MD128": {
+      "MD": {
+        "both_ns": 0,
+        "counts": [
+          [
+            257,
+            65792
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "depth": 1,
+        "peak_end_minus_prefix_sectors": 256,
+        "peak_pending_sectors": 256,
+        "sizes_sectors": {
+          "256": 257
+        },
+        "union_ns": 61711000
+      },
+      "SCSI": {
+        "both_ns": 0,
+        "counts": [
+          [
+            257,
+            65792
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "depth": 1,
+        "peak_end_minus_prefix_sectors": 256,
+        "peak_pending_sectors": 256,
+        "sizes_sectors": {
+          "256": 257
+        },
+        "union_ns": 47526000
+      },
+      "extents": 5,
+      "first_change": null,
+      "reasons": {
+        "idle": 4,
+        "sequential": 253
+      },
+      "switches": 0
+    },
+    "control1-MD128": {
+      "MD": {
+        "both_ns": 0,
+        "counts": [
+          [
+            257,
+            65792
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "depth": 1,
+        "peak_end_minus_prefix_sectors": 256,
+        "peak_pending_sectors": 256,
+        "sizes_sectors": {
+          "256": 257
+        },
+        "union_ns": 50390000
+      },
+      "SCSI": {
+        "both_ns": 0,
+        "counts": [
+          [
+            257,
+            65792
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "depth": 1,
+        "peak_end_minus_prefix_sectors": 256,
+        "peak_pending_sectors": 256,
+        "sizes_sectors": {
+          "256": 257
+        },
+        "union_ns": 36837000
+      },
+      "extents": 5,
+      "first_change": null,
+      "reasons": {
+        "idle": 4,
+        "sequential": 253
+      },
+      "switches": 0
+    },
+    "direct-GROW1024": {
+      "MD": {
+        "adjacent_overlaps": 0,
+        "both_ns": 423000,
+        "counts": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "depth": 2,
+        "min_gap_ns": 6158000,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1536": 1,
+          "2048": 15,
+          "256": 130,
+          "512": 1
+        },
+        "union_ns": 43950000
+      },
+      "SCSI": {
+        "adjacent_overlaps": 0,
+        "both_ns": 287000,
+        "counts": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "depth": 2,
+        "min_gap_ns": 6212000,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1536": 1,
+          "2048": 15,
+          "256": 130,
+          "512": 1
+        },
+        "union_ns": 35865000
+      },
+      "extents": 5,
+      "first_change": {
+        "delta": 4096,
+        "extent": [
+          2,
+          3
+        ],
+        "flags": 2,
+        "head": [
+          80386,
+          9000
+        ],
+        "i": 138,
+        "lba": 86018,
+        "logical": [
+          47616,
+          49152
+        ],
+        "n": 512,
+        "next": [
+          81922,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "reasons": {
+        "idle": 4,
+        "sequential": 143
+      },
+      "switches": 1
+    },
+    "direct-MD1024": {
+      "MD": {
+        "both_ns": 613000,
+        "counts": [
+          [
+            42,
+            40960
+          ],
+          [
+            23,
+            28416
+          ]
+        ],
+        "depth": 3,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1672": 1,
+          "1792": 1,
+          "2048": 19,
+          "256": 7,
+          "376": 1,
+          "512": 11,
+          "768": 25
+        },
+        "union_ns": 21787000
+      },
+      "SCSI": {
+        "both_ns": 184000,
+        "counts": [
+          [
+            42,
+            40960
+          ],
+          [
+            23,
+            28416
+          ]
+        ],
+        "depth": 3,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1672": 1,
+          "1792": 1,
+          "2048": 19,
+          "256": 7,
+          "376": 1,
+          "512": 11,
+          "768": 25
+        },
+        "union_ns": 18935000
+      },
+      "extents": 5,
+      "first_change": {
+        "delta": 8192,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          32514,
+          9000
+        ],
+        "i": 20,
+        "lba": 40962,
+        "logical": [
+          12032,
+          12288
+        ],
+        "n": 768,
+        "next": [
+          32770,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "reasons": {
+        "idle": 4,
+        "sequential": 61
+      },
+      "switches": 3
+    },
+    "direct-MD512": {
+      "MD": {
+        "both_ns": 678000,
+        "counts": [
+          [
+            58,
+            40960
+          ],
+          [
+            34,
+            26368
+          ]
+        ],
+        "depth": 2,
+        "peak_end_minus_prefix_sectors": 1024,
+        "peak_pending_sectors": 1024,
+        "sizes_sectors": {
+          "1000": 1,
+          "1024": 40,
+          "24": 1,
+          "256": 25,
+          "512": 1,
+          "768": 24
+        },
+        "union_ns": 28724000
+      },
+      "SCSI": {
+        "both_ns": 371000,
+        "counts": [
+          [
+            58,
+            40960
+          ],
+          [
+            34,
+            26368
+          ]
+        ],
+        "depth": 2,
+        "peak_end_minus_prefix_sectors": 1024,
+        "peak_pending_sectors": 1024,
+        "sizes_sectors": {
+          "1000": 1,
+          "1024": 40,
+          "24": 1,
+          "256": 25,
+          "512": 1,
+          "768": 24
+        },
+        "union_ns": 24586000
+      },
+      "extents": 5,
+      "first_change": {
+        "delta": 8192,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          32514,
+          9000
+        ],
+        "i": 25,
+        "lba": 40962,
+        "logical": [
+          12032,
+          12288
+        ],
+        "n": 768,
+        "next": [
+          32770,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "reasons": {
+        "idle": 4,
+        "sequential": 88
+      },
+      "switches": 3
+    },
+    "frag-GROW1024": {
+      "MD": {
+        "adjacent_overlaps": 0,
+        "both_ns": 2056000,
+        "counts": [
+          [
+            143,
+            55296
+          ],
+          [
+            8,
+            10752
+          ]
+        ],
+        "depth": 2,
+        "min_gap_ns": 5631000,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1536": 5,
+          "2048": 11,
+          "256": 130,
+          "512": 5
+        },
+        "union_ns": 38105000
+      },
+      "SCSI": {
+        "adjacent_overlaps": 0,
+        "both_ns": 1451000,
+        "counts": [
+          [
+            143,
+            55296
+          ],
+          [
+            8,
+            10752
+          ]
+        ],
+        "depth": 2,
+        "min_gap_ns": 5703000,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1536": 5,
+          "2048": 11,
+          "256": 130,
+          "512": 5
+        },
+        "union_ns": 29665000
+      },
+      "extents": 14,
+      "first_change": {
+        "delta": 2048,
+        "extent": [
+          6,
+          7
+        ],
+        "flags": 2,
+        "head": [
+          76290,
+          9000
+        ],
+        "i": 134,
+        "lba": 79874,
+        "logical": [
+          39424,
+          40960
+        ],
+        "n": 512,
+        "next": [
+          77826,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "reasons": {
+        "idle": 12,
+        "sequential": 139
+      },
+      "switches": 5
+    },
+    "frag-MD1024": {
+      "MD": {
+        "both_ns": 2463000,
+        "counts": [
+          [
+            39,
+            38656
+          ],
+          [
+            31,
+            30720
+          ]
+        ],
+        "depth": 3,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1272": 1,
+          "1792": 8,
+          "2048": 14,
+          "256": 18,
+          "512": 7,
+          "768": 21,
+          "776": 1
+        },
+        "union_ns": 25456000
+      },
+      "SCSI": {
+        "both_ns": 962000,
+        "counts": [
+          [
+            39,
+            38656
+          ],
+          [
+            31,
+            30720
+          ]
+        ],
+        "depth": 3,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1272": 1,
+          "1792": 8,
+          "2048": 14,
+          "256": 18,
+          "512": 7,
+          "768": 21,
+          "776": 1
+        },
+        "union_ns": 20594000
+      },
+      "extents": 14,
+      "first_change": {
+        "delta": 2048,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          24322,
+          9000
+        ],
+        "i": 11,
+        "lba": 26626,
+        "logical": [
+          5888,
+          6144
+        ],
+        "n": 768,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "reasons": {
+        "idle": 13,
+        "sequential": 57
+      },
+      "switches": 12
+    },
+    "frag-MD512": {
+      "MD": {
+        "both_ns": 2438000,
+        "counts": [
+          [
+            53,
+            36864
+          ],
+          [
+            43,
+            30464
+          ]
+        ],
+        "depth": 2,
+        "peak_end_minus_prefix_sectors": 1024,
+        "peak_pending_sectors": 1024,
+        "sizes_sectors": {
+          "1024": 36,
+          "256": 30,
+          "512": 1,
+          "768": 29
+        },
+        "union_ns": 28727000
+      },
+      "SCSI": {
+        "both_ns": 1185000,
+        "counts": [
+          [
+            53,
+            36864
+          ],
+          [
+            43,
+            30464
+          ]
+        ],
+        "depth": 2,
+        "peak_end_minus_prefix_sectors": 1024,
+        "peak_pending_sectors": 1024,
+        "sizes_sectors": {
+          "1024": 36,
+          "256": 30,
+          "512": 1,
+          "768": 29
+        },
+        "union_ns": 23461000
+      },
+      "extents": 14,
+      "first_change": {
+        "delta": 2048,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          24322,
+          9000
+        ],
+        "i": 13,
+        "lba": 26626,
+        "logical": [
+          5888,
+          6144
+        ],
+        "n": 768,
+        "next": [
+          24578,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "reasons": {
+        "idle": 12,
+        "sequential": 84
+      },
+      "switches": 11
+    },
+    "reverse-GROW1024": {
+      "MD": {
+        "adjacent_overlaps": 0,
+        "both_ns": 437000,
+        "counts": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "depth": 2,
+        "min_gap_ns": 6259000,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1536": 1,
+          "2048": 15,
+          "256": 130,
+          "512": 1
+        },
+        "union_ns": 36437000
+      },
+      "SCSI": {
+        "adjacent_overlaps": 0,
+        "both_ns": 300000,
+        "counts": [
+          [
+            138,
+            49152
+          ],
+          [
+            9,
+            16896
+          ]
+        ],
+        "depth": 2,
+        "min_gap_ns": 6311000,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1536": 1,
+          "2048": 15,
+          "256": 130,
+          "512": 1
+        },
+        "union_ns": 28655000
+      },
+      "extents": 5,
+      "first_change": {
+        "delta": 4096,
+        "extent": [
+          2,
+          3
+        ],
+        "flags": 2,
+        "head": [
+          80386,
+          9000
+        ],
+        "i": 138,
+        "lba": 86018,
+        "logical": [
+          47616,
+          49152
+        ],
+        "n": 512,
+        "next": [
+          81922,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "reasons": {
+        "idle": 4,
+        "sequential": 143
+      },
+      "switches": 1
+    },
+    "reverse-MD1024": {
+      "MD": {
+        "both_ns": 616000,
+        "counts": [
+          [
+            42,
+            40960
+          ],
+          [
+            23,
+            28416
+          ]
+        ],
+        "depth": 3,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1232": 1,
+          "1792": 1,
+          "2048": 19,
+          "256": 7,
+          "512": 11,
+          "768": 25,
+          "816": 1
+        },
+        "union_ns": 26183000
+      },
+      "SCSI": {
+        "both_ns": 197000,
+        "counts": [
+          [
+            42,
+            40960
+          ],
+          [
+            23,
+            28416
+          ]
+        ],
+        "depth": 3,
+        "peak_end_minus_prefix_sectors": 2048,
+        "peak_pending_sectors": 2048,
+        "sizes_sectors": {
+          "1232": 1,
+          "1792": 1,
+          "2048": 19,
+          "256": 7,
+          "512": 11,
+          "768": 25,
+          "816": 1
+        },
+        "union_ns": 23297000
+      },
+      "extents": 5,
+      "first_change": {
+        "delta": 8192,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          32514,
+          9000
+        ],
+        "i": 20,
+        "lba": 40962,
+        "logical": [
+          12032,
+          12288
+        ],
+        "n": 768,
+        "next": [
+          32770,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "reasons": {
+        "idle": 4,
+        "sequential": 61
+      },
+      "switches": 3
+    },
+    "reverse-MD512": {
+      "MD": {
+        "both_ns": 680000,
+        "counts": [
+          [
+            60,
+            40960
+          ],
+          [
+            34,
+            26368
+          ]
+        ],
+        "depth": 2,
+        "peak_end_minus_prefix_sectors": 1024,
+        "peak_pending_sectors": 1024,
+        "sizes_sectors": {
+          "1024": 38,
+          "128": 1,
+          "256": 27,
+          "512": 1,
+          "768": 26,
+          "896": 1
+        },
+        "union_ns": 26543000
+      },
+      "SCSI": {
+        "both_ns": 357000,
+        "counts": [
+          [
+            60,
+            40960
+          ],
+          [
+            34,
+            26368
+          ]
+        ],
+        "depth": 2,
+        "peak_end_minus_prefix_sectors": 1024,
+        "peak_pending_sectors": 1024,
+        "sizes_sectors": {
+          "1024": 38,
+          "128": 1,
+          "256": 27,
+          "512": 1,
+          "768": 26,
+          "896": 1
+        },
+        "union_ns": 22387000
+      },
+      "extents": 5,
+      "first_change": {
+        "delta": 8192,
+        "extent": [
+          0,
+          1
+        ],
+        "flags": 2,
+        "head": [
+          32514,
+          9000
+        ],
+        "i": 25,
+        "lba": 40962,
+        "logical": [
+          12032,
+          12288
+        ],
+        "n": 768,
+        "next": [
+          32770,
+          9000
+        ],
+        "pending": [
+          1,
+          0
+        ],
+        "to": 1,
+        "why": "idle"
+      },
+      "reasons": {
+        "idle": 4,
+        "sequential": 90
+      },
+      "switches": 3
+    }
+  },
+  "ordinary_guest": {
+    "ref": {
+      "local": [
+        [
+          2113,
+          0
+        ],
+        [
+          540928,
+          0
+        ]
+      ],
+      "nfs": [
+        [
+          1884,
+          284
+        ],
+        [
+          469800,
+          71536
+        ]
+      ]
+    },
+    "trial": {
+      "local": [
+        [
+          389,
+          241
+        ],
+        [
+          295680,
+          245760
+        ]
+      ],
+      "nfs": [
+        [
+          1512,
+          120
+        ],
+        [
+          469072,
+          72280
+        ]
+      ]
+    }
+  },
+  "prefix_KiB": {
+    "128": 384,
+    "256": 512,
+    "512": 512
+  },
+  "source_sha256": {
+    "43c79e936bd99b57562567f2199ead1624ae84f0": {
+      "tools/kirkwood-sim/diagv3/fronts/review.py": "5176f09d42c6231462806a35c1653a4ed41274c2bf503aa492319fa9c8cfe37a",
+      "wiki/docs/testing/evidence/diag-v3/v2/events.json": "f188d100b868dc79ba6aa2d977ea89f7d72bc8758a247f509b4223df4a823b7c",
+      "wiki/docs/testing/evidence/diag-v3/v2/residual.json": "096af4e6331a1d0760281631707cd4c2a5eeb13778ee20e2bfee2746cfe5b8fe",
+      "wiki/docs/testing/evidence/diag-v3/v2/sequence.json": "fe282225a2eb2a6f43d1640af033b3076c6f008f22ac9613296f8e60e211fea1",
+      "wiki/docs/testing/evidence/diag-v3/v2/virtio.json": "1a547ded091cc141d3b291ae103f53f4c27b895401db67ac6517b1dc310633a5"
+    },
+    "57ddd1e936bdc7f8054deec28b848eaaf5d40a73": {
+      "wiki/docs/testing/evidence/raid1-read-03/physical-v1/local.json": "9769817aff22b3e434d3463cda9f0f16122cc3394949737ef7292c33b26970cb"
+    },
+    "6b7ffb755453a87fcba8f433d2cdf6e2d044fb03": {
+      "tools/raid1-read-03/probe.c": "11d0d422e095ab82fcce686985fee69aa980753dc22f7f707f95ebefd12e52a3"
+    },
+    "96f90f578ba6656a7325d6fca952c9f0d5a06242": {
+      "buildroot/board/ts419/patches/linux/0010-raid1-check-ldmia.patch": "8013b70a65a06f8870f90886b1ef957a19a0cde21c16399ed2826c48d96c6470",
+      "kernel/grow512-191/grow512.patch": "08ccdc9a5d92f95678966b2bb2cf433a0e9936edf4267929c474e54f24cb6616",
+      "wiki/docs/testing/evidence/grow512-191/arm-v1/guest.json": "12dcbc658ffa3e01ab2478e575ba95103022c48c4c356932ab7211f354293774",
+      "wiki/docs/testing/evidence/raid1-read-03/physical-v1/local.json": "9769817aff22b3e434d3463cda9f0f16122cc3394949737ef7292c33b26970cb"
+    }
+  },
+  "virtio": {
+    "read_eio_write_eio_rr": {
+      "g05": [
+        "sdb",
+        null,
+        0
+      ],
+      "g06": [
+        "sdc",
+        null,
+        1
+      ],
+      "g08": [
+        "sdc",
+        null,
+        null
+      ],
+      "g09": [
+        "sdb",
+        null,
+        null
+      ],
+      "g10": [
+        "sdb",
+        "sdd",
+        0
+      ],
+      "g11": [
+        "sdb",
+        "sdd",
+        0
+      ]
+    },
+    "residual_sectors": [
+      32768,
+      34688
+    ]
+  }
+}
