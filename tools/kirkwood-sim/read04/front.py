@@ -11,7 +11,7 @@ from .measured import ROOT, Clock, load, budgets
 M, Q, START, END, MS = 1024, 64, 16768, 264*1024, 10**6
 
 
-def grants(lead, region, phase, boundary, stop):
+def grants(lead, region, phase, boundary, stop, pressure_at=None):
     # Ordered by consumption threshold, then by file offset. No new credit
     # until growth. Boundary mode advances only the head of the next region.
     out = []
@@ -22,7 +22,8 @@ def grants(lead, region, phase, boundary, stop):
         marker = off if off < 256 else (192 if off == 256 else off-128)
         if wide:
             credit = min(lead, ((off-START)//1024)*512)
-            if not boundary or (off+phase)%region < credit:
+            if (not boundary or (off+phase)%region < credit) and (
+                    pressure_at is None or marker-credit < pressure_at):
                 marker -= credit
         if marker < stop:
             out.append((marker,off,size))
@@ -45,17 +46,17 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
     pair.reset(0)
     # First user in this sensitivity owns rd0 up to growth for split.
     busy, last, sizes, jumps, counts = [0,0], [None,None], [0,0], [0,0], [0,0]
-    jobs, pend, useful, move, done, other = [], [], [], [], {}, []
+    jobs, pend, useful, move, other = [], [], [], [], []
+    done = [None] * ((stop + lead + 640)//Q)
     arrivals = list(range(300*MS,2101*MS,300*MS)) if competitor else []
-    t = consumed = wait = peak = issued = hits = 0
+    t = consumed = peak = admitted = hits = 0
+    tick = duration(Q,cap) if cap else 0
     times = [0]
 
     def advance(limit):
-        nonlocal t, consumed, wait
+        nonlocal t, consumed
         while consumed < limit:
-            ready = done[consumed]
-            wait += max(0,ready-t)
-            t = max(t,ready) + (duration(Q,cap) if cap else 0)
+            t = max(t, done[consumed//Q]) + tick
             consumed += Q
             if not consumed%M:
                 times.append(t)
@@ -67,15 +68,10 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
             other.append(busy[1]-a)
             last[1] = -1
 
-    schedule = grants(lead,region,phase,boundary,stop)
-    if pressure_at is not None:
-        # Keep committed bytes. On pressure, stop extra authorisations, not
-        # native progress. One-way withdrawal in this sensitivity only.
-        assert mode in ('one','rr') and not boundary
-        keep = [x for x in schedule if x[0]<pressure_at]
-        high = max(o+w for _,o,w in keep)
-        schedule = keep + [x for x in grants(0,region,phase,False,stop) if x[1]>=high]
-    for marker, off, width in schedule:
+    assert pressure_at is None or (mode in ('one','rr') and not boundary)
+    for marker, off, width in grants(lead,region,phase,boundary,stop,pressure_at):
+        admitted += width
+        peak = max(peak, admitted - marker)
         advance(marker)
         serve_other(t)
         while jobs and jobs[0][0] <= t:
@@ -87,9 +83,7 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
             pair.threshold = region*2
         if shared and off >= START and (off-START)%4096 == 0:
             hits += width
-            peak = max(peak, issued + hits - consumed)
-            for p in range(off,off+width,Q):
-                done[p] = 0
+            done[off//Q:(off+width)//Q] = [0]*(width//Q)
             continue
         chunk = min(width,256 if mode=='split' else unit)
         pieces = []
@@ -130,15 +124,12 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
             counts[d] += 1
             if mode in ('native','next'):
                 heappush(jobs,(b,d,(lba+chunk)*2))
-            pieces.append((pos,b))
+            pieces.extend([b]*(chunk//Q))
         # GEOM-like inner split: same parent completion. Independent upper
         # BIOs of 'unit' KiB, on the other hand, release their own pages.
-        for pos, ready in pieces:
-            for p in range(pos,pos+chunk,Q):
-                assert p not in done
-                done[p] = max(x[1] for x in pieces) if mode=='split' else ready
-        issued += width
-        peak = max(peak, issued + hits - consumed)
+        if mode=='split':
+            pieces = [max(pieces)]*len(pieces)
+        done[off//Q:(off+width)//Q] = pieces
     advance(stop)
     drain = max(0,max(b for _,_,b in pend)-t)
     serve_other(10**14)
@@ -147,14 +138,15 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
                  for d in (0,1))
     gaps = sorted(y-x for x,y in zip(times[1:],times[2:]))
     ms = lambda ns: round(ns/MS,4)
-    waste = sum(Q for p in done if p>=stop and done[p]>0)
-    assert issued == sum(sizes) == stop+waste-sum(Q for p in done if p<stop and not done[p])
-    assert both <= overlap(pend,t)['both_ns']
+    waste = Q*sum(bool(b) for b in done[stop//Q:])
+    assert admitted-hits == sum(sizes) == stop+waste-Q*done[:stop//Q].count(0)
+    pending = overlap(pend,t)['both_ns']
+    assert both <= pending
     return dict(total_ms=ms(t), MiB_s=round(stop*10**9/(M*t),3), first_ms=ms(times[1]),
                 rest_MiB_s=round((stop-M)*10**9/(M*(t-times[1])),3),
                 rest_p99_MiB_ms=ms(gaps[(99*len(gaps)-1)//100]), rest_max_MiB_ms=ms(gaps[-1]),
-                pending_both_ms=ms(overlap(pend,t)['both_ns']), data_both_ms=ms(both),
-                positioning_hidden_ms=ms(hidden), prefix_wait_ms=ms(wait), drain_ms=ms(drain),
+                pending_both_ms=ms(pending), data_both_ms=ms(both),
+                positioning_hidden_ms=ms(hidden), prefix_wait_ms=ms(t-stop//Q*tick), drain_ms=ms(drain),
                 sectors=[v*2 for v in sizes], commands=counts, jumps=jumps,
                 max_ahead_KiB=peak, unused_KiB=waste, resident_hit_KiB=hits,
                 other_max_ms=ms(max(other)) if other else None)

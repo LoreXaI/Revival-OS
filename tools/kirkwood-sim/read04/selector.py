@@ -9,6 +9,24 @@ ARCHIVE = Path(__file__).resolve().parents[3] / 'wiki/docs/testing/evidence/diag
 PIN = '23040e7362db969b975bd8dad0ff95de715dcefd0d6143bc0dfc42b2bb2dacd9'
 
 
+def choose(x, nxt, head, pending, threshold=0, start=None):
+    """Member and R1BIO_FailFast on a pair of readable HDDs. Ties take first."""
+    seq = idle = None
+    for d in (0, 1):
+        if x in (nxt[d],head[d]):
+            if not (threshold and start[d] is not None and
+                    nxt[d] > threshold and nxt[d]-start[d] >= threshold):
+                return d, bool(d)
+            seq = d  # Linux adds one to pending here, so d cannot be idle.
+        elif not pending[d] and idle is None:
+            idle = d
+    if idle is not None:
+        return idle, True
+    if seq is not None:
+        return seq, True
+    return min((0,1),key=lambda d:abs(head[d]-x)), True
+
+
 class Pair:
     def reset(self, threshold, *unused):
         self.threshold = threshold * 2
@@ -17,25 +35,10 @@ class Pair:
         self.pending = [0, 0]
         self.head = [0, 0]
 
-    def choose(self, pos):
-        n = self.pending.copy()
-        seq = None
-        for d in (0, 1):
-            if pos in (self.next[d], self.head[d]):
-                if not (self.threshold and self.start[d] is not None and
-                        self.next[d] > self.threshold and self.next[d]-self.start[d] >= self.threshold):
-                    return d
-                n[d] += 1
-                seq = d
-        if not min(n):
-            return n.index(0)
-        if seq is not None:
-            return seq
-        return min((0, 1), key=lambda d: abs(pos-self.head[d]))
-
     def issue(self, pos, sectors, rr, skip=-1):
         assert skip == -1
-        d = (pos // (2*rr)) % 2 if rr else self.choose(pos)
+        d = (pos // (2*rr)) % 2 if rr else choose(
+            pos,self.next,self.head,self.pending,self.threshold,self.start)[0]
         self.pending[d] += 1
         if self.next[d] != pos:
             self.start[d] = pos

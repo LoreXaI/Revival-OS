@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from .selector import choose
 from diagv3.fronts.review import check, locate, reduce_arm
 
 
@@ -53,20 +54,6 @@ def child_bios(x, length):
         x = nxt
 
 
-def choose(x, nxt, head, pending):
-    # Only for the healthy two-HDD path, raid1.c:767-842. Ties take first.
-    for i in range(2):
-        if x in (nxt[i],head[i]):
-            return i, bool(i)  # second readable candidate sets R1BIO_FailFast
-    if not min(pending):
-        return pending.index(0), True
-    return min(range(2),key=lambda d:abs(head[d]-x)), True
-
-
-def native(x, nxt, head, pending):
-    return choose(x,nxt,head,pending)[0]
-
-
 def replay_layout(split=None, phase=0):
     """Separate (ext4 parent) vs chained (MD child) completion. No disk timings."""
     marks, grants = windows()
@@ -86,7 +73,7 @@ def replay_layout(split=None, phase=0):
             base = 1024*M+phase+a+(4*M if split and a>=split else 0)
             for x,length in child_bios(base,b-a):
                 children += 1
-                d = native(x,nxt,head,pending)
+                d,_ = choose(x,nxt,head,pending)
                 switches += prev is not None and d!=prev
                 prev = d
                 nxt[d] = x+length
@@ -148,7 +135,7 @@ def observed(order,r):
     a=reduce_arm(r,order['ext'])
     check(a['clean'] and not a['after_choice_mismatch'] and not a['outside_sectors'],'selector')
     dec=[e for e in r['events'] if e[1]==1]
-    check(all(native(e[2],e[7:9],e[9:11],e[11:13])==e[4] for e in dec),'decision')
+    check(all(choose(e[2],e[7:9],e[9:11],e[11:13])[0]==e[4] for e in dec),'decision')
     def item(layer,enter):
         b=a[layer]
         return dict(**depth(r['events'],order['ext'],enter,r['growth']),
