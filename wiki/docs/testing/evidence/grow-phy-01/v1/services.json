@@ -1,0 +1,98 @@
+{
+  "CHIUSURA.md": {
+    "sha256": "e44c3a131c3d0f6e81a167e76674da388d0957ab822d5a806e815065b0817aba"
+  },
+  "E256/services/dashboard-borders.json": {
+    "sha256": "b7b92e31ac2594cd27c2bed5fe5c8f50b5bd4624dda00ff3061f30af11c43d47"
+  },
+  "E256/services/http/closure.json": {
+    "sha256": "e584e4e026bd67ab16113acde5d91e8c795b7be04d080f2027a4f40b8159270a"
+  },
+  "E256/services/http/https-get/dose.json": {
+    "MiB_s": 8.394547885839627,
+    "cipher": [
+      "TLS_AES_256_GCM_SHA384",
+      "TLSv1.3",
+      256
+    ],
+    "delivered_B": 276824064,
+    "sha256": "ff8164500181c1465b2c166777122191fe133f6e72e1a4f524beca04069be608",
+    "status": 200,
+    "verified": true
+  },
+  "E256/services/http/https-interrupted/dose.json": {
+    "MiB_s": 8.183613342960918,
+    "cipher": [
+      "TLS_AES_256_GCM_SHA384",
+      "TLSv1.3",
+      256
+    ],
+    "delivered_B": 2097152,
+    "sha256": "2eafbe03c1166b66ade7ca46faa1a86f0998e855b7c1ae24227f4f713ffdacc8",
+    "status": 206,
+    "verified": true
+  },
+  "E256/services/http/https-range/dose.json": {
+    "MiB_s": 8.560213691781668,
+    "cipher": [
+      "TLS_AES_256_GCM_SHA384",
+      "TLSv1.3",
+      256
+    ],
+    "delivered_B": 16777216,
+    "sha256": "01b48ab700fcd32db85635fa38afac6a0957d64aa437b7617dab1e46443420fd",
+    "status": 206,
+    "verified": true
+  },
+  "E256/services/http/https-resumed/dose.json": {
+    "MiB_s": 2.949262546116789,
+    "cipher": [
+      "TLS_AES_256_GCM_SHA384",
+      "TLSv1.3",
+      256
+    ],
+    "delivered_B": 6291456,
+    "sha256": "75f9888a0b422edaa6d542841a0abe55bffbc229d62bfe2b838265c88462bd8e",
+    "status": 206,
+    "verified": true
+  },
+  "E256/services/media/closure.json": {
+    "sha256": "5ca8f89349345fb2cd831b039cd0db183b1c376e885af1d25292de1fc6ff7bf4"
+  },
+  "E256/services/retirement/retire.json": {
+    "sha256": "fc5f3a27cfa3a718f140676c50dc682a837994acd78c3b71b87335e02211557f"
+  },
+  "E256/services/smb-private/cifs/dose.json": {
+    "MiB_s": 6.4700888857274625,
+    "delivered_B": 276824064,
+    "dialect": "3.1.1",
+    "only_private": true,
+    "seal": true,
+    "sha256": "f33d6f541295b3f65d488a4f695e3b373c97c4aa1e46be906e4bd7bb9a3d5788",
+    "unmounted": true,
+    "verified": true
+  },
+  "E256/services/smb-private/encrypt/dose.json": {
+    "MiB_s": 6.072185746285673,
+    "delivered_B": 276824064,
+    "dialect": "SMB3_11",
+    "encryption": "AES-128-CCM",
+    "profile_verified": true,
+    "sha256": "325d9d3f3ddb7e44697734922798402283c81030a598343693257105790d350a",
+    "signing": "AES-128-CMAC",
+    "verified": true
+  },
+  "E256/services/smb-private/sign/dose.json": {
+    "MiB_s": 11.608033054773218,
+    "delivered_B": 276824064,
+    "dialect": "SMB3_11",
+    "encryption": "-",
+    "profile_verified": true,
+    "sha256": "1a2163cb775fed0e5cdaae5443d1f0e6fffea43b44559d1ae1aebf1dc94b3887",
+    "signing": "AES-128-CMAC",
+    "verified": true
+  },
+  "nor/forward/installed.json": {
+    "sha256": "a3c03879658d780f770715359b58ef3843f9266fef7a9a66226aba91f9fc46f0"
+  }
+}
