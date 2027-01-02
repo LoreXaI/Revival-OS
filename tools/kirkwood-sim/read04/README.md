@@ -36,3 +36,26 @@ python3 -B -m read04.measured "$CAND" "$LAB" | cmp - "$E/traces.json"
 - shared salta una finestra residente ogni otto e concede ottimisticamente la prosecuzione dei marcatori. pressure ritira a 96 MiB solo il credito ulteriore e l'assegnazione sperimentale, conserva i lavori già emessi e forza poi rd0. zone riduce entrambe le velocità del 20% dalla prima richiesta a partire da 128 MiB. stagger ritarda di 200 ms il primo accesso a rd1. busy aggiunge sette richieste indipendenti su rd1 da 128 KiB ogni 300 ms, salto incluso, in ordine di arrivo. occupied usa anche rd1 lento.
 - cap aggiunge il tempo di consumo dopo che ogni 64 KiB sono pronti. È un consumatore sincrono artificiale. N256_cap, one_link_cap e two_link_cap rappresentano ipotesi da 90, 110 e 220 MiB/s. Nessun replay di RPC, socket o NIC e nessuna aggregazione di due porte per una singola connessione. Confrontare lo stesso cap e la stessa politica di emissione. Le pause sono intervalli fra MiB dopo il primo, p99 per rango superiore. Il prefisso attende solo ciò che manca alla consegna. L'intersezione dei pendenti include coda e posizionamento. L'intersezione dei trasferimenti esclude i byte inutili e i salti. Le durate di posizionamento nascoste includono il primo accesso e sono confrontate col solo trasferimento utile del pari.
 - Budget e settori si conservano fra uno e due membri a pari calendario. Un comando simulato non equivale necessariamente a una richiesta nel driver o a un IRQ. Nessuna deduzione su CPU o IRQ futuri. Stop, servizio concorrente, pressione e fasi forniscono controesempi alla promozione generale.
+
+## Come verificare la ripartizione asimmetrica?
+
+[Ipotesi e criteri iniziali](RESIDUAL.md). Nel replay v2 ogni settore viene servito da un solo membro. Dopo il prefisso di 131 richieste da 128 KiB si contano comandi da 512 KiB, inclusa la coda inutilizzata. Tutte le velocità sono in MiB/s. Le chiavi delle serie indicano prima il credito aggiuntivo in KiB.
+
+- `cases` confronta il singolo, 8/16, quota proporzionale arrotondata, scelta del membro libero e inseguimento del tempo di consumo. Ciclo di 16 comandi allineato alla prima richiesta larga. La quota proporzionale usa le velocità a priori. `idle` campiona solo due bit a ogni gruppo di dimensione pari al credito aggiuntivo. Se lo stato è identico mantiene il membro. `guard` evita nuove assegnazioni al secondo dopo la prima domanda concorrente osservata. `feedback` conserva la ripartizione di ogni ciclo già aperto, varia di un solo comando la quota futura in base al tempo impiegato a consumare le due parti del ciclo completato. Il marcatore include anche l'attesa del lettore.
+- `sweep` elenca banda e p99 del MiB dopo il primo in ms per ciascuna quota da 0 a 16. `phases` ruota a posteriori il caso 3/16 su 100/40 a +4 MiB per tutte le 16 fasi, chiavi consumo-salto in ms. Nessuna selezione del massimo per la produzione.
+- `caps` mantiene la fase LBA assoluta v1, distinta da 8/16. Zero indica consumatore senza limite. `heads` sposta solo i primi n comandi della regione seguente, confrontati allo stesso ordine sul singolo e al singolo contiguo di caps. `floor512` aggiunge un passo di anticipo ordinario prima dello spostamento. `unused_by_phase_KiB` include 128 stop a passi di 64 KiB per configurazione senza floor.
+- `two_files` ipotizza la separazione ideale di due letture sincrone da 264 MiB su dischi distinti. Chiavi velocità rd1, consumo per lettore, credito per lettore. Termine dopo il più lento. Nessuna contesa di CPU o bus. `eth06` conserva la finestra TCP in RAM separatamente.
+- `object_arm.py` accetta solo un albero Kbuild privato fidato con `src` e `obj`, compilatore originale e checkout di GROW512. Genera le patch `lazy`, `direct` e `both`, disassemblati e confronto del solo oggetto. `limits.c` verifica sul PC la funzione estratta con backing stabile, senza simulare la concorrenza del kernel. Nessun link di firmware.
+
+Da tools/kirkwood-sim, clone completo con le revisioni di startup e simplify, OUT nuova directory privata esterna al checkout.
+
+```sh
+E=../../wiki/docs/testing/evidence/raid1-read-04/v2
+python3 -B -m read04.share | cmp - "$E/share.json"
+python3 -B -m read04.startup --verify "$E/startup.json"
+python3 -B -m read04.simplify > "$OUT/cost.json"
+python3 -B -m unittest read04.test_share read04.test_startup
+# Archivio e oggetti privati richiesti solo per queste due righe
+python3 -B -m read04.startup --lab "$LAB" | cmp - "$E/startup.json"
+python3 -B read04/object_arm.py "$LAB/grow512-191/build/target2" "$OUT/arm" | cmp - "$E/arm.json"
+```

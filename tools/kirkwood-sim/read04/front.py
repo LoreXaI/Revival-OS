@@ -34,7 +34,7 @@ def grants(lead, region, phase, boundary, stop, pressure_at=None):
 def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
             lead=0, region=4096, phase=0, unit=512, boundary=False,
             stop=END, cap=0, gap=0, shared=False, competitor=False, clock=None,
-            zone=False, delay1=0, pressure_at=None):
+            zone=False, delay1=0, pressure_at=None, pick=None, schedule=None):
     """Cold contiguous baseline. Cost of local service includes a fixed per-command term
     unless replaced by an empirical end-to-end envelope for rd0. No CPU/IRQ prediction."""
     assert mode in ('native','next','rr','perfect_seek','split','one')
@@ -69,7 +69,9 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
             last[1] = -1
 
     assert pressure_at is None or (mode in ('one','rr') and not boundary)
-    for marker, off, width in grants(lead,region,phase,boundary,stop,pressure_at):
+    if schedule is None:
+        schedule = grants(lead,region,phase,boundary,stop,pressure_at)
+    for marker, off, width in schedule:
         admitted += width
         peak = max(peak, admitted - marker)
         advance(marker)
@@ -91,6 +93,9 @@ def service(mode='native', *, rate=100, peer=100, seek=10, startup=10,
             lba = 1024*M + pos + phase + ((pos-START)//(8*M)*gap if pos>=START else 0)
             if mode in ('next','native'):
                 d = pair.issue(lba*2,chunk*2,0)
+            elif pick is not None and pos >= START and (pressure_at is None or marker<pressure_at):
+                # Only expose completions already observed, never future service.
+                d = pick(pos, marker, t, busy[0]>t, busy[1]>t, bool(other))
             elif mode=='one':
                 d = 0
             elif mode=='split':
