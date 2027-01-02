@@ -1,4 +1,10 @@
-# GROW512 ordinario su H3
+# H3 E256-M16 e ritorno G512
+
+La [ricetta ordinaria](../../tools/grow512-191/build/README.md) applica prima [G512](grow512.patch), poi la [variante E256-M16](e256-m16.patch) che modifica il solo `mm/readahead.c` da `24098c65` a `bbdfa329a59a22837a0883a230870dbc50c900f33958b9ded2f003b8f7c1c269`. Per il ritorno usare la coppia G512 attestata. Il profilo storico resta riproducibile con `GROW_PROFILE=G512`.
+
+La soglia rimane 16 MiB tra marcatori validi e MD rimane a 128 KiB. Al primo supplemento il kernel parte 32 pagine oltre il marcatore, poi 64. Richiede sempre 128 pagine e anticipa il marcatore lasciandone 64 asincrone. Il primo nuovo marcatore è a +96 pagine, i successivi a +128. Il margine EOF richiesto vale 192 pagine. Il credito 4128 identifica la coda larga. Quando il controllo del supplemento la ritira su un marcatore atteso con finestra e coda native da 32, corregge la posizione di 32 pagine prima dell'avanzamento ordinario. La struttura per apertura e i controlli di pressione restano invariati.
+
+## Profilo storico G512
 
 [Patch autonoma](grow512.patch) per il kernel ARM 6.12.119 di Revival 1.91 RC2. Il punto di partenza è il [modo 3 di READ-03B-C](../../wiki/docs/testing/raid1-read-03.md) del kit `1f98ffba`. La decisione del 2 gennaio 2027 valuta l'efficienza. Banda e qualità dei servizi vanno verificate nella composizione integrata.
 
@@ -14,7 +20,7 @@ La sintesi del commento `@async_size` mantiene l’header a 3827 righe come H3 e
 
 1. BDI e limite della singola apertura devono valere entrambi 32 pagine da 4 KiB. Servono un folio di ordine zero, richiesta da 1 a 32 pagine, finestra e coda native di 32 pagine, indice atteso e distanza di 0–32 pagine da `prev_pos`. Sono esclusi RANDOM, NOREUSE e aperture scrivibili.
 2. Il primo marcatore valido accredita il successivo. Servono 128 intervalli validi, quindi il primo supplemento arriva al 129º marcatore, 16 MiB dopo il primo. La distanza dall'inizio della lettura dipende dalla fase. Un arresto a 16 MiB + 192 KiB può precedere la crescita.
-3. Al marcatore `i` la coda corrente copre 32 pagine. Se l'EOF ammette altre 128 pagine complete, `do_page_cache_ra` prova a leggere da `i + 32` a `i + 159`. Il nuovo marcatore atteso cade a `i + 128`. Il valore di `ra->start` conserva tale indice. Restano 32 pagine di coda nel predittore e il credito satura a 4096. Il BDI rimane MD128.
+3. Nel profilo storico G512, al marcatore `i` la coda corrente copre 32 pagine. Se l'EOF ammette altre 128 pagine complete, `do_page_cache_ra` prova a leggere da `i + 32` a `i + 159`. Il nuovo marcatore atteso cade a `i + 128`. Il valore di `ra->start` conserva tale indice. Restano 32 pagine di coda nel predittore e il credito satura a 4096. Il BDI rimane MD128.
 4. Si riparte da zero dopo miss sincrono, marcatore inatteso, congestione, writeback del marcatore, consiglio passato a `generic_fadvise` o mancata idoneità osservata. RANDOM e SEQUENTIAL seguono la politica nativa. La riduzione del limite dopo EIO impedisce il supplemento. I controlli MD, degli scrittori, delle mappature scrivibili, del margine EOF e della pressione si eseguono quando il credito consentirebbe di crescere.
 
 ## Quali sono i limiti?
@@ -23,7 +29,7 @@ Il credito descrive i marcatori osservati. Un salto interamente in cache, o un a
 
 La crescita si arresta se le pagine libere scendono sotto la riserva più 256 pagine **e** la cache file inattiva scende sotto un trentaduesimo della RAM più pagine sporche e in scrittura. È una precauzione euristica. Rimangono attivi i flag GFP standard, incluso il reclaim diretto quando ammesso. La modifica 03C resta fuori. Un supplemento può trovare pagine già presenti, incontrare pressione, oppure risultare inutilizzato. Le richieste ai dischi per byte utile, la latenza, i settori eccedenti e il comportamento dei concorrenti distinguono questi effetti sul banco.
 
-## Applicazione e rientro
+## Applicazione e rientro della sola base G512
 
 Nella radice di una copia isolata delle sorgenti H3, dopo verifica degli ingressi, usare `git apply --check "$PATCH"`, quindi `git apply "$PATCH"`. Sullo stesso albero pulito la sola inversione sorgente è `git apply -R "$PATCH"`. Il rientro fisico richiede la coppia H3 attestata e la procedura presidiata. Il comando Git riguarda solo il sorgente.
 

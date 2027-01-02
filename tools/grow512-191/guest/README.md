@@ -4,6 +4,8 @@ Linux 6.12.119 VersatilePB, 256 MiB, p1 RC2 `67d1d758`, md0 ext4 su RAID1 1.0 LD
 
 ## Riproduzione
 
+Il trial predefinito usa E256-M16. Per riprodurre G512 esportare `GROW_PROFILE=G512` prima della build. Il generatore legge `e256.sha256` accanto alla directory kernel e conserva il limite storico di 160 pagine per G512. E256-M16 consente fino a 192 pagine in corrispondenza del marcatore largo. Restano invariati i controlli su REF e le altre esclusioni. I risultati storici sotto si riferiscono a G512.
+
 Dalla radice della candidata con il deposito privato di laboratorio. Servono gli ingressi di [READ-03B-C](https://github.com/LoreXaI/Revival-OS/tree/6b7ffb755453a87fcba8f433d2cdf6e2d044fb03/tools/raid1-read-03b), i worktree READ-03, Kirkwood Simulator e RAID1-OPT-02 e la toolchain originale. Destinazione nuova sul disco locale. I programmi generati appartengono esclusivamente al guest usa e getta. La suite stress simula un errore in entrambi i membri del guest e non va eseguita direttamente sul sistema ospitante o sul NAS.
 
 ```sh

@@ -55,6 +55,13 @@ def run(kernel, dest, suite):
         local += ['0 128 4 128']
         if suite == 'trial':
             local += ['0 128 5 128','0 64 6 128']
+    # Read the profile from the guest build, independently of the caller's environment.
+    phase = Path(kernel).parent / 'e256.sha256'
+    bound = 160
+    if phase.exists():
+        assert phase.read_text().split()[0] == '8613ab9758b9ad1a82442fd40146c19b71ecc2bf10493716c92e4bbd4ccf6d1c'
+        bound = 192
+    probe += f'#define GROW_BOUND {bound}\n'
     probe += '#define GROW '+str(int(suite!='ref'))+'\n'+(HERE/'resident.inc').read_text()
     if suite == 'severe':
         probe = probe.replace('bytes=218*M','bytes=228*M')

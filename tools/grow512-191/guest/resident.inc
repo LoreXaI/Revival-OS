@@ -30,7 +30,7 @@ static void check(int fd, unsigned pos, const char *why, unsigned limit, int gre
 static void edges(int fd)
 {
     span(fd,0,20);
-    check(fd,20,"long",GROW?160:64,GROW);
+    check(fd,20,"long",GROW?GROW_BOUND:64,GROW);
     span(fd,40,44);
     check(fd,44,"jump",64,0);
     int w=open(PATH,O_WRONLY);
@@ -49,7 +49,7 @@ static void edges(int fd)
     }
     OK(!posix_fadvise(fd,0,0,POSIX_FADV_NORMAL));
     span(fd,156,178);
-    check(fd,178,"normal",GROW?160:64,GROW);
+    check(fd,178,"normal",GROW?GROW_BOUND:64,GROW);
     int other=open(PATH,O_RDONLY);
     OK(other>=0);
     check(other,180,"reopen",64,0);
@@ -67,8 +67,8 @@ static void second(int fd)
         chunk(fd,BEGIN+i,sizeof(buf));
         chunk(s,BEGIN+i,sizeof(buf));
     }
-    check(fd,22,"reader-a",160,1);
-    check(s,22,"reader-b",160,1);
+    check(fd,22,"reader-a",GROW_BOUND,1);
+    check(s,22,"reader-b",GROW_BOUND,1);
     int w=open("/tmp/data/second",O_WRONLY);
     OK(w>=0 && !ftruncate(w,BEGIN+23*M) && !close(w));
     for(unsigned i=22*M+M/2;i<23*M;i+=sizeof(buf)) chunk(s,BEGIN+i,sizeof(buf));
@@ -87,11 +87,11 @@ static void pressure(int fd)
     OK(mem!=MAP_FAILED);
     for(unsigned i=0;i<bytes;i+=4096) mem[i]=(i>>12)^0x5a;
     span(fd,0,72);
-    check(fd,72,"pressure",160,0);
+    check(fd,72,"pressure",GROW_BOUND,0);
     for(unsigned i=0;i<bytes;i+=4096) OK(mem[i]==(unsigned char)((i>>12)^0x5a));
     OK(!munmap((void*)mem,bytes));
     span(fd,76,100);
-    check(fd,100,"released",160,1);
+    check(fd,100,"released",GROW_BOUND,1);
 }
 int main(int argc,char **argv)
 {
@@ -123,7 +123,7 @@ int main(int argc,char **argv)
         OK(pread(fd,buf,4096,BEGIN+8*M)==-1 && errno==EIO);
         span(fd,12,36); check(fd,36,"eio",64,0);
         OK(!posix_fadvise(fd,0,0,POSIX_FADV_NORMAL));
-        span(fd,48,72); check(fd,72,"after-eio",160,1);
+        span(fd,48,72); check(fd,72,"after-eio",GROW_BOUND,1);
         break;
     case 4: edges(fd); break;
     case 5: second(fd); break;
@@ -135,7 +135,7 @@ int main(int argc,char **argv)
             unsigned n=beyond(fd,BEGIN+kib*1024);
             printf("TAIL %u %u\n",kib,n);
             if(!GROW || kib<=16576) OK(n<=64);
-            else if(kib==270336) OK(n>64 && n<=160);
+            else if(kib==270336) OK(n>64 && n<=GROW_BOUND);
         }
     }
     OK(!close(fd));

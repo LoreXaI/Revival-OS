@@ -18,7 +18,7 @@ cp --remove-destination original.h source/include/linux/fs.h
 cp -L source/mm/fadvise.c clean.c
 cp --remove-destination clean.c source/mm/fadvise.c
 case "$2" in
-  trial) patch -d source -p1 --fuzz=0 < "$R/kernel/grow512-191/grow512.patch" ;;
+  trial) bash "$R/tools/grow512-191/build/profile.sh" "$dest/source" "$dest" ;;
   ref) ;;
   *) exit 2 ;;
 esac
