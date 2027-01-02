@@ -71,6 +71,8 @@ def reduce_row(row):
     for q in (95,99):
         check[f'p{q}_ms']=ordered[ceil(q*len(gaps)/100)-1]/1e6
     require(all(isclose(r[k],v,rel_tol=1e-10) for k,v in check.items()),'reduction')
+    if p=='P6':
+        require(r['status']==206,'P6 HTTP range')
     if p=='P2':
         require((r['READ'],r['request_KiB'],r['client_B'],r['bdi_KiB'],r['advice'])==
                 (2112,128,264*M,128,'ordinary'),'P2 geometry')
@@ -86,6 +88,7 @@ def group(rows):
 
 
 def report(lots):
+    require(lots.keys()==LOTS.keys(),'physical series only')
     profiles = {}
     for p in SCOPES:
         groups = {k:[r for r in v if r['profile']==p] for k,v in lots.items()}
@@ -120,7 +123,12 @@ def report(lots):
             results[field] = dict(model_G512=x,model_M16=y,model_delta=y-x,
                                   measured_delta=measured,measured_minus_model=measured-(y-x))
         comparisons[p] = dict(proxy=key, metrics=results)
+    # The service annex has different listeners and startup policies. Never
+    # substitute those rates for production SMB or dashboard TLS measurements.
+    exclusions = dict(smb_cesa='isolated smbd without REVIVAL_CCM_LAB=afalg',
+                      https_chacha20='test listener negotiated TLS_AES_256_GCM_SHA384')
     return dict(candidate=REV,active=CURRENT,profiles=profiles,spread_P2_P4_P5=spreads,
+                excluded_as_performance_reference=exclusions,
                 diagnostic_only=comparisons,additional_P10=[r['test'] for r in lots['E256-P10']])
 
 

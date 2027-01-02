@@ -57,6 +57,13 @@ class GrowPhysical(unittest.TestCase):
         self.assertEqual(len({r['run_id'] for r in rows}),43)
         self.assertEqual(len(data['matrix.tsv'].splitlines()),44)
 
+    def test_isolated_services_are_not_production_baselines(self):
+        self.assertEqual(set(self.results['excluded_as_performance_reference']),
+                         {'smb_cesa','https_chacha20'})
+        self.assertEqual(phy.SCOPES['P6'],'http_range')
+        with self.assertRaisesRegex(ValueError,'physical series only'):
+            phy.report(dict(self.lots,services=[]))
+
     def test_invalid_archive(self):
         with patch.object(phy.Path,'read_bytes',return_value=b'{}'):
             with self.assertRaisesRegex(ValueError,'physical archive'):

@@ -107,6 +107,10 @@
       "proxy": "long 256/2/50"
     }
   },
+  "excluded_as_performance_reference": {
+    "https_chacha20": "test listener negotiated TLS_AES_256_GCM_SHA384",
+    "smb_cesa": "isolated smbd without REVIVAL_CCM_LAB=afalg"
+  },
   "profiles": {
     "P1": {
       "G512": {
