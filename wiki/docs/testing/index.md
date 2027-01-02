@@ -1,5 +1,7 @@
 # Collaudi
 
+**[GROW-FINAL-01 · Conviene rinnovare a metà finestra?](grow-final-01.md)** · Confronto delle quattro build H3, stabilità del credito e criterio di qualifica.
+
 **[ALIGN-01B · Perché GROW può restare a zero?](align-01b.md)** · Ordine delle READ, credito per apertura, cache condivisa e rinnovo.
 
 **[ALIGN-01 · Quale configurazione conviene per la 1.91?](align-01.md)** · Frontiere a domanda fissa, p99 fisico e simulato, regressioni ARM e scheda per A e B.

@@ -1,5 +1,7 @@
 # ALIGN-01B · Perché GROW può restare a zero con READ da 128 KiB?
 
+[GROW-FINAL-01](grow-final-01.md) confronta le quattro configurazioni compilate, la persistenza oltre la RAM e il rischio per il lettore concorrente. Per la decisione di qualifica usare la sua scheda aggiornata.
+
 **Mantenere G512, MD128, N256 e due worker sulla 1.91.** ARM926 riproduce sia l'ingresso sia lo zero a parità di 160 READ da 128 KiB. Basta invertire due richieste adiacenti prima della soglia per perdere il credito accumulato. Anche una seconda apertura che popola le pagine del prossimo marcatore provoca uno zero, pur mantenendo l'ordine. La continuità del credito e il momento del rinnovo richiedono decisioni separate.
 
 Riferimenti di laboratorio sul ramo `experimental/kirkwood-sim`. [ALIGN-01](align-01.md) a 758cf9e8, [PIPELINE-01](pipeline-01.md), [GROW512 della candidata](https://github.com/LoreXaI/Revival-OS/blob/48dbb568ffedd322ef8634f4c25f8de92a6c4c49/kernel/grow512-191/grow512.patch), Linux 6.12.119 H3 e p1 RC2 67d1d758. Metodo 1.1 di main a 0be6f890. Nessuna modifica alla candidata, al banco o alla stabile.
