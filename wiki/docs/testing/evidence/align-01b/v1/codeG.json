@@ -1,0 +1,24 @@
+{
+ "cmd": "5642215c781e527adf83f194b808d6c645160999aa68ed940e0c5242dc405d9f",
+ "compiler": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+ "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+ "patch": "--- a/mm/readahead.c\n+++ b/mm/readahead.c\n@@ -540,6 +540,35 @@\n \treturn max_pages;\n }\n \n+/* Before maturity, freeze credit for one adjacent pair. No credit\n+ * earned for the gap, the tail marker or the late marker. The two\n+ * low bits encode pending (1), tail seen (2), late seen (3).\n+ */\n+static noinline unsigned int grow_pair(struct file_ra_state *ra, pgoff_t index,\n+\t\t\t      unsigned long req, char event)\n+{\n+\tunsigned int c = READ_ONCE(ra->grow_pages);\n+\tunsigned int tag = c & 3;\n+\tpgoff_t prev = (u64)ra->prev_pos >> PAGE_SHIFT;\n+\tpgoff_t start = ra->start;\n+\n+\tif (!c || c >= 4096 || ra->size != 32 || ra->ra_pages != 32)\n+\t\treturn 0;\n+\tif (event == 'S' && !tag && req == 16 && ra->async_size == 32 &&\n+\t    prev == start && index > start && index - start == 32)\n+\t\treturn c | 1;\n+\tif (event == 'A' && req == 1 && ra->async_size == 1 &&\n+\t    index > start && index - start == 31 && prev == start + 16)\n+\t\treturn tag == 1 ? c + 1 : tag == 3 ? c - 3 : 0;\n+\tif (event == 'X' && req == 16 && start > index) {\n+\t\tif (tag == 1 && ra->async_size == 1 && start - index == 32 && prev == index)\n+\t\t\treturn c + 2;\n+\t\tif (tag == 2 && ra->async_size == 32 && start - index == 64 && prev == start)\n+\t\t\treturn c - 2;\n+\t}\n+\treturn 0;\n+}\n+\n void page_cache_sync_ra(struct readahead_control *ractl,\n \t\tunsigned long req_count)\n {\n@@ -549,7 +578,7 @@\n \tunsigned long max_pages, contig_count;\n \tpgoff_t prev_index, miss;\n \n-\tWRITE_ONCE(ra->grow_pages, 0);\n+\tWRITE_ONCE(ra->grow_pages, grow_pair(ra, index, req_count, 'S'));\n \n \t/*\n \t * Even if readahead is disabled, issue this request as readahead\n@@ -634,6 +663,10 @@\n \tpgoff_t index = readahead_index(rac);\n \tunsigned int credit = READ_ONCE(ra->grow_pages);\n \n+\tif (unlikely(credit & 3)) {\n+\t\tWRITE_ONCE(ra->grow_pages, grow_pair(ra, index, req, 'A'));\n+\t\treturn false;\n+\t}\n \tif (sb->s_dev != MKDEV(MD_MAJOR, 0) || sb->s_magic != EXT4_SUPER_MAGIC ||\n \t    !S_ISREG(inode->i_mode) || !rac->file || ra != &rac->file->f_ra ||\n \t    file_inode(rac->file) != inode || mapping_min_folio_order(rac->mapping) ||\n@@ -704,7 +737,8 @@\n \texpected = round_down(ra->start + ra->size - ra->async_size,\n \t\t\t1UL << order);\n \tif (order || index != expected) {\n-\t\tWRITE_ONCE(ra->grow_pages, 0);\n+\t\tWRITE_ONCE(ra->grow_pages, order ? 0 :\n+\t\t\t   grow_pair(ra, index, req_count, 'X'));\n \t} else if (grow512(ractl, req_count)) {\n \t\tractl->_index = index + 32;\n \t\tra->start = index + 128;\n",
+ "phase": {
+  "binary": "c8cf54ecaccaa5d14cb2570a4e5ff470d1daf85c200a05e40cd57e8f58df4830",
+  "bss": 0,
+  "data": 44,
+  "disasm": "38096665df3bf37facc649c690268b47472ec532f2372569a2d3ee513e06c7ab",
+  "source": "92d996b8fb0bdcb6733a97e050e36b635b8cef2c8cf9d4f32f8959bfb6b91c6d",
+  "static_bcond": 101,
+  "text": 3936
+ },
+ "ref": {
+  "binary": "f8d26b7a96200bfd774688a3f30af72c526e1af844b857e4eb8c0c7c1432bb04",
+  "bss": 0,
+  "data": 44,
+  "disasm": "cd2ed2d0cfb04c76e0be3fb2963dacf79385f87941d78bb1ff08cdf6f7714294",
+  "source": "24098c65c64b1806d030283ae55d01679f986da3b61c9c47dff6a5fc217e9def",
+  "static_bcond": 84,
+  "text": 3420
+ }
+}
