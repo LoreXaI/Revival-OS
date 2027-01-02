@@ -1,5 +1,7 @@
 # Collaudi
 
+**[GROW-FINAL-02 · Serve ancora il credito da 16 MiB?](grow-final-02.md)** · Controprove senza credito, costo delle anteprime e scelta per la 1.91.
+
 **[GROW-FINAL-01 · Conviene rinnovare a metà finestra?](grow-final-01.md)** · Confronto delle quattro build H3, stabilità del credito e criterio di qualifica.
 
 **[ALIGN-01B · Perché GROW può restare a zero?](align-01b.md)** · Ordine delle READ, credito per apertura, cache condivisa e rinnovo.
