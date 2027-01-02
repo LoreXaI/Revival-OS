@@ -28,6 +28,34 @@
       13.80794378583108
     ]
   },
+  "cesa": {
+    "actual_hardware_use_per_transfer_proven": false,
+    "daemon_predates_copy_worker": true,
+    "observations": [
+      "BACKEND isolated GnuTLS (S1 TX eligible)",
+      "DAEMON /usr/libexec/revival/samba-s1/smbd",
+      "AFALG_ENV yes",
+      "GNUTLS /usr/lib/revival/samba-cesa/libgnutls.so.30",
+      "S1_BRIDGE 1",
+      "S1_TRACE_PRESENT no"
+    ],
+    "providers": {
+      "cbc(aes)": [
+        {
+          "driver": "mv-cbc-aes",
+          "priority": 300,
+          "selftest": "passed"
+        }
+      ],
+      "ecb(aes)": [
+        {
+          "driver": "mv-ecb-aes",
+          "priority": 300,
+          "selftest": "passed"
+        }
+      ]
+    }
+  },
   "client": "smbclient 4.23.6",
   "clock": "CLOCK_MONOTONIC, GET to final byte, cumulative per MiB",
   "dose": {
@@ -309,6 +337,7 @@
   "ordinary_service": true,
   "private_sha256": {
     "nfs-read-01/b-addendum/smb_scope.py": "15baac8312805ab49551fa011fb45c4a4bd3ebe59747c0e0f05e6e5b783d78eb",
+    "uid-191/b/revtest-once/cesa-read.json": "a8eaff75bbb70a3223e53f16ce2001a8461b580b4730b838972960517ad1846e",
     "uid-191/b/revtest-once/encrypt/dose.json": "ed0d47c9a014af0b8df49c1d4e2c94ec8b7c90ae3275e8535ac680d82edff8c4",
     "uid-191/b/revtest-once/encrypt/negotiated.json": "b538958bc8ed729e4e0b641d11f85e901775ef7f47bff850e1d7d4545d386101",
     "uid-191/b/revtest-once/fixture.json": "e1ecbb75cff522b37a0dcbf7c64259f7936c053a74d3588a88130f3bd90ce4c9",
