@@ -1,5 +1,7 @@
 # GROW-FINAL-02 · Serve ancora il credito da 16 MiB?
 
+**Aggiornamento** · [GROW-THRESHOLD-01](grow-threshold-01.md) sostituisce la raccomandazione storica con la sola E256-M2 per la qualifica.
+
 **Per la qualifica fisica raccomandiamo solo E256 con il credito originale.** Linux riconosce già il marcatore sequenziale. Quel segnale non distingue un'anteprima da una lettura che continuerà. Anticipare da subito costa fino a 384 KiB in più già alla prima concessione. In compenso, dopo una perturbazione il credito attuale può dimezzare l'efficienza di aggregazione. Il compromesso è concreto. Il valore esatto di 16 MiB resta una scelta di politica.
 
 GROW-NATIVE-01 su `experimental/kirkwood-sim`, Linux 6.12.119 H3, pagine da 4 KiB, ext4 md0 RAID1, MD128. Base [GROW512 della 1.91](https://github.com/LoreXaI/Revival-OS/blob/48dbb568ffedd322ef8634f4c25f8de92a6c4c49/kernel/grow512-191/grow512.patch), RC2 p1 `67d1d758`. Metodo 1.1 main `0be6f890`. Esperimento offline. La candidata conserva G512. Nessuna nuova misura sul NAS.
