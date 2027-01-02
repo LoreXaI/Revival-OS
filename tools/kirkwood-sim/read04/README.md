@@ -59,3 +59,31 @@ python3 -B -m unittest read04.test_share read04.test_startup
 python3 -B -m read04.startup --lab "$LAB" | cmp - "$E/startup.json"
 python3 -B read04/object_arm.py "$LAB/grow512-191/build/target2" "$OUT/arm" | cmp - "$E/arm.json"
 ```
+
+## N256, domanda e cambio di membro
+
+Da `tools/kirkwood-sim`, clone completo con oggetti della candidata 6b9db256 e 57ddd1e9 disponibili. Il replay pubblico usa solo estratti e Git locale. Il confronto con le acquisizioni successive di B è separato, senza modifica dei parametri. Nella verifica privata LAB indica il deposito locale out/lab-results e OUT una directory privata nuova esterna al repository già creata.
+
+```sh
+E=../../wiki/docs/testing/evidence/raid1-read-04/nfs-v1
+python3 -B -m read04.rpc "$E" | cmp - "$E/analysis.json"
+python3 -B -m unittest read04.test_rpc
+# Solo con gli originali privati
+python3 -B -m read04.rpc "$OUT/inputs" --extract "$LAB" | cmp - "$E/analysis.json"
+for f in physical guest series; do cmp "$OUT/inputs/$f.json" "$E/$f.json"; done
+```
+
+Per ripetere i soli guest, ROOT è la radice locale Revival con trial02, runner e toolchain attestati. Python è quello dell'ambiente smb-191-server. Usare un OUT diverso dal deposito originale. Ogni avvio usa due membri sintetici e rete locale al guest. Nessuna modifica alle impostazioni dell'host.
+
+```sh
+for k in cross depth long volume; do
+    nice -n 19 "$ROOT/out/smb-191-server/env/bin/python" -B read04/rpc/guest.py "$ROOT" "$OUT/$k" "$k" || exit 1
+done
+python3 -B -c 'from read04.rpc.capture import guest,Path; import sys,json; print(json.dumps(guest(Path(sys.argv[1])),indent=2))' "$OUT"
+```
+
+Le impronte delle console, i tempi e il lavoro di cache dipendono dall'esecuzione. La riproduzione funzionale richiede contenuti identici, ripristino, stessa geometria su entrambe le sorgenti a fine file e ritorno al controllo. `cross` alterna letture con e senza consiglio SEQUENTIAL, a zero e a 1 GiB. Nel secondo caso resta 1 MiB dopo la dose. `depth` cambia solo il BDI NFS del guest a file aperto nuovamente per ogni dose. `volume` isola il carico pendente senza coda oltre EOF. `long` usa 264 MiB in nove gruppi verificati separatamente. La somma dei tempi delle letture esclude quei confronti intermedi, quindi non è una stima continua della profondità. Nessuna delle durate QEMU stima il Feroceon.
+
+In `physical.json` i vettori server sono differenze delle righe block stat e CPU, uptime in centesimi di secondo. `client.pages` sono pagine NFS da 4 KiB, `readpages` gli ingressi VFS, `req_u` la somma del numero di RPC in volo campionato agli invii di qualunque classe. `series.json` conserva la consegna cumulativa del riscontro indipendente NFS-READ-01. In `analysis.json` i bordi sono in MiB da 1, con finestre fino a quattro consegne per lato. `replace_max` e `replace_all_long` sostituiscono rispettivamente il massimo e gli intervalli da almeno 350 ms con la mediana dell'intera dose. Nessun intervallo viene sottratto dalla banda reale. `guest` segue lo stesso ordine delle righe di `guest.json`. Le profondità stimano medie di finestra. Per le righe con payload variabile il prodotto di medie ignora la covarianza dimensione/durata. La pressione dei due lettori corti è compresa nei contatori tandem.
+
+`schedules` riusa Pair e realizza quattro ordini sintetici su due copie leggibili. La prima posizione sequenziale, la discontinuità di 3 MiB e il predecessore ancora in volo al salto sono ipotesi. La quantità in ciascun intervallo rispetta settori e conteggi scegliendo BIO da 64, 128 e 512 KiB e consentendo le fusioni su coppie da 128. Nessuna simulazione del plug, delle latenze di quel dispositivo o della corrispondenza fra LBA e file reali. Il limite sul numero di BIO oltre 128 assume massimo 512 e assenza di split ulteriori.
