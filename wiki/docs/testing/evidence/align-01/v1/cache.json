@@ -1,0 +1,214 @@
+{
+ "inputs": {
+  "guest.py": "79d1e771cc8e388b439fa970ff4b2e061079e2ab3b36d5bd14b337ad016a6059",
+  "probe.c": "e378864b8600f6e1a363b2c75ac5a59988a8c0529604f8f56ef30941820483c0",
+  "services.sh": "661315c4bd8a53951ed8c938820e10d55731bf4241c19fd63dbb0690d45bf791",
+  "trial/console": "980e74ec88e2f525f5b0f6a95f08fe727cf1006da25322726c6df24d83707fc8",
+  "trial/end.json": "d6d5caeefade46dadf2dff039338af3df67360d1c6cf090f77bdec8c187b0473",
+  "trial/start.json": "5da8b3a4d93d2fe5d618fcc113123817719d76f7806f3ef7e65281e5d5054719"
+ },
+ "kernel": "5396fcd48e41d8d7d2ddf7684d3e81b134094880b067d348de427a4ade6a2134",
+ "raid1": "6ec4adcdeb62b21182223669dc932e86866b778ee35932636e97f1283a3676b6",
+ "rows": [
+  {
+   "bio_kib": {
+    "128": 6,
+    "512": 6
+   },
+   "cold_pages_in_window": 896,
+   "grant_pages": [
+    4128,
+    4192,
+    4320,
+    4448,
+    4576,
+    4704,
+    4832
+   ],
+   "markers": 12,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 128,
+   "resident_pages": 0,
+   "start_mib": 0,
+   "stride_kib": 0
+  },
+  {
+   "bio_kib": {
+    "128": 6,
+    "512": 6
+   },
+   "cold_pages_in_window": 896,
+   "grant_pages": [
+    4128,
+    4192,
+    4320,
+    4448,
+    4576,
+    4704,
+    4832
+   ],
+   "markers": 12,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 256,
+   "resident_pages": 0,
+   "start_mib": 0,
+   "stride_kib": 0
+  },
+  {
+   "bio_kib": {
+    "128": 16
+   },
+   "cold_pages_in_window": 512,
+   "grant_pages": [],
+   "markers": 16,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 128,
+   "resident_pages": 512,
+   "start_mib": 16,
+   "stride_kib": 128
+  },
+  {
+   "bio_kib": {
+    "128": 16
+   },
+   "cold_pages_in_window": 512,
+   "grant_pages": [],
+   "markers": 16,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 256,
+   "resident_pages": 512,
+   "start_mib": 16,
+   "stride_kib": 128
+  },
+  {
+   "bio_kib": {
+    "128": 16
+   },
+   "cold_pages_in_window": 512,
+   "grant_pages": [],
+   "markers": 16,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 128,
+   "resident_pages": 512,
+   "start_mib": 16,
+   "stride_kib": 512
+  },
+  {
+   "bio_kib": {
+    "128": 16
+   },
+   "cold_pages_in_window": 512,
+   "grant_pages": [],
+   "markers": 16,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 256,
+   "resident_pages": 512,
+   "start_mib": 16,
+   "stride_kib": 512
+  },
+  {
+   "bio_kib": {
+    "128": 14,
+    "256": 1,
+    "512": 1
+   },
+   "cold_pages_in_window": 640,
+   "grant_pages": [
+    4128,
+    4192,
+    4320,
+    4448,
+    4576,
+    4704,
+    4832
+   ],
+   "markers": 12,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 128,
+   "resident_pages": 384,
+   "start_mib": 17,
+   "stride_kib": 128
+  },
+  {
+   "bio_kib": {
+    "128": 14,
+    "256": 1,
+    "512": 1
+   },
+   "cold_pages_in_window": 640,
+   "grant_pages": [
+    4128,
+    4192,
+    4320,
+    4448,
+    4576,
+    4704,
+    4832
+   ],
+   "markers": 12,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 256,
+   "resident_pages": 384,
+   "start_mib": 17,
+   "stride_kib": 128
+  },
+  {
+   "bio_kib": {
+    "128": 12,
+    "256": 2,
+    "512": 1
+   },
+   "cold_pages_in_window": 640,
+   "grant_pages": [
+    4128,
+    4192,
+    4320
+   ],
+   "markers": 14,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 128,
+   "resident_pages": 384,
+   "start_mib": 17,
+   "stride_kib": 512
+  },
+  {
+   "bio_kib": {
+    "128": 12,
+    "256": 2,
+    "512": 1
+   },
+   "cold_pages_in_window": 640,
+   "grant_pages": [
+    4128,
+    4192,
+    4320
+   ],
+   "markers": 14,
+   "req_pages": [
+    16
+   ],
+   "request_kib": 256,
+   "resident_pages": 384,
+   "start_mib": 17,
+   "stride_kib": 512
+  }
+ ]
+}

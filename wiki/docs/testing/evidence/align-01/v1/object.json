@@ -1,0 +1,24 @@
+{
+ "cmd": "5642215c781e527adf83f194b808d6c645160999aa68ed940e0c5242dc405d9f",
+ "compiler": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+ "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+ "patch": "--- a/mm/readahead.c\n+++ b/mm/readahead.c\n@@ -707,8 +707,8 @@\n \t\tWRITE_ONCE(ra->grow_pages, 0);\n \t} else if (grow512(ractl, req_count)) {\n \t\tractl->_index = index + 32;\n-\t\tra->start = index + 128;\n-\t\tdo_page_cache_ra(ractl, 128, 32);\n+\t\tra->start = index + 64;\n+\t\tdo_page_cache_ra(ractl, 64, 32);\n \t\treturn;\n \t}\n \tif (index == expected) {\n",
+ "phase": {
+  "binary": "61cb721a9cce71eb4a0c913b3284d34d40e5a07c14bd39923aaafe961947e6f9",
+  "bss": 0,
+  "data": 44,
+  "disasm": "735c2f4a23b96ff3bdfd72e31a01d59c0c8df2f5fcc7f7ab58cc2e5a11f3cd2f",
+  "source": "66de125cf592d92f1a8010052733b44d000317ae3e0de2f1b02eba0f31886342",
+  "static_bcond": 84,
+  "text": 3420
+ },
+ "ref": {
+  "binary": "f8d26b7a96200bfd774688a3f30af72c526e1af844b857e4eb8c0c7c1432bb04",
+  "bss": 0,
+  "data": 44,
+  "disasm": "cd2ed2d0cfb04c76e0be3fb2963dacf79385f87941d78bb1ff08cdf6f7714294",
+  "source": "24098c65c64b1806d030283ae55d01679f986da3b61c9c47dff6a5fc217e9def",
+  "static_bcond": 84,
+  "text": 3420
+ }
+}

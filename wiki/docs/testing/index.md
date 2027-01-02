@@ -1,5 +1,7 @@
 # Collaudi
 
+**[ALIGN-01 · Quale configurazione conviene per la 1.91?](align-01.md)** · Frontiere a domanda fissa, p99 fisico e simulato, regressioni ARM e scheda per A e B.
+
 **[PIPELINE-01 · Dove si perde la sovrapposizione fra disco e rete?](pipeline-01.md)** · GROW512, cache parziale, NFS, SMB e consegna su due porte.
 
 **[RAID1-READ-04 · Quando serve il secondo disco?](raid1-read-04.md)** · Primo MiB, credito della page cache, testine e domanda simultanea. [04B](raid1-read-04.md#04b-conviene-modificare-md) approfondisce il ritiro del credito e il recupero su errore.

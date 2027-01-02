@@ -1,0 +1,24 @@
+{
+ "cmd": "5642215c781e527adf83f194b808d6c645160999aa68ed940e0c5242dc405d9f",
+ "compiler": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+ "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+ "patch": "--- a/mm/readahead.c\n+++ b/mm/readahead.c\n@@ -624,7 +624,7 @@\n static_assert(PAGE_SIZE == 4096 && offsetof(struct file_ra_state, grow_pages) == 20 &&\n \t      offsetof(struct file_ra_state, prev_pos) == 24 && sizeof(struct file_ra_state) == 32);\n \n-static noinline bool grow512(struct readahead_control *rac, unsigned long req)\n+static noinline unsigned int grow512(struct readahead_control *rac, unsigned long req)\n {\n \tstruct file_ra_state *ra = rac->ra;\n \tstruct inode *inode = rac->mapping->host;\n@@ -660,16 +660,21 @@\n \t    READ_ONCE(md->raid_disks) != 2 || READ_ONCE(md->degraded) ||\n \t    test_bit(MD_RECOVERY_RUNNING, &md->recovery) ||\n \t    inode_is_open_for_write(inode) || mapping_writably_mapped(rac->mapping) ||\n-\t    i_size_read(inode) < ((loff_t)index + 160) << PAGE_SHIFT ||\n+\t    i_size_read(inode) < ((loff_t)index + 224) << PAGE_SHIFT ||\n \t    (nr_free_pages() < READ_ONCE(totalreserve_pages) + 256 &&\n \t     global_node_page_state(NR_INACTIVE_FILE) < totalram_pages() / 32 +\n \t     global_node_page_state(NR_FILE_DIRTY) + global_node_page_state(NR_WRITEBACK)))\n \t\tgoto reset;\n-\treturn true;\n+\t/* The first wide grant follows 32 pages, later ones follow 96. */\n+\tif (credit == 4096) {\n+\t\tWRITE_ONCE(ra->grow_pages, 4128);\n+\t\treturn 32;\n+\t}\n+\treturn 96;\n \n reset:\n \tWRITE_ONCE(ra->grow_pages, 0);\n-\treturn false;\n+\treturn 0;\n }\n \n void page_cache_async_ra(struct readahead_control *ractl,\n@@ -679,6 +684,7 @@\n \tstruct file_ra_state *ra = ractl->ra;\n \tpgoff_t index = readahead_index(ractl);\n \tpgoff_t expected, start;\n+\tunsigned int tail;\n \tunsigned int order = folio_order(folio);\n \n \t/* no readahead */\n@@ -705,10 +711,10 @@\n \t\t\t1UL << order);\n \tif (order || index != expected) {\n \t\tWRITE_ONCE(ra->grow_pages, 0);\n-\t} else if (grow512(ractl, req_count)) {\n-\t\tractl->_index = index + 32;\n-\t\tra->start = index + 128;\n-\t\tdo_page_cache_ra(ractl, 128, 32);\n+\t} else if ((tail = grow512(ractl, req_count))) {\n+\t\tractl->_index = index + tail;\n+\t\tra->start = ractl->_index + 32;\n+\t\tdo_page_cache_ra(ractl, 128, 96);\n \t\treturn;\n \t}\n \tif (index == expected) {\n",
+ "phase": {
+  "binary": "2a192c04e7cb6de902602d6a0553c33f2cbbc7b44ae0bafa34f88b52f06dae93",
+  "bss": 0,
+  "data": 44,
+  "disasm": "d2b6ffc31d735dbe9b6fc25b7675de02078166d5726d173180fb1fa28bd4793b",
+  "source": "2488622e623f000e9d6ce63b246a09dce6217eb9387891ed8662d5422d4ddd21",
+  "static_bcond": 85,
+  "text": 3456
+ },
+ "ref": {
+  "binary": "f8d26b7a96200bfd774688a3f30af72c526e1af844b857e4eb8c0c7c1432bb04",
+  "bss": 0,
+  "data": 44,
+  "disasm": "cd2ed2d0cfb04c76e0be3fb2963dacf79385f87941d78bb1ff08cdf6f7714294",
+  "source": "24098c65c64b1806d030283ae55d01679f986da3b61c9c47dff6a5fc217e9def",
+  "static_bcond": 84,
+  "text": 3420
+ }
+}
