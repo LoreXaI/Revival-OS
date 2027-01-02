@@ -1,6 +1,74 @@
 # GROW-THRESHOLD-01 · Quando concedere 512 KiB?
 
-**Portare al banco solo E256-M2 contro G512 installata.** Dopo 2 MiB di credito, M2 anticipa 512 KiB e rinnova con 256 KiB ancora da consumare. Protegge le anteprime fino a 2 MiB e recupera 84 dei 90 invii evitabili sulla sequenza ideale lunga rispetto a M16. Nel guest a 128 KiB riduce le operazioni sui membri del 35,2% rispetto a G512. **Nessuna promozione automatica.** Una domanda poco profonda può perdere banda. Il secondo utente può attendere più a lungo.
+**E256-M16 è il riferimento fisico della candidata 1.91 H3.** Il confronto sul NAS ha sostituito la precedente preferenza sperimentale per M2. G512 rimane il profilo di ritorno. Il simulatore conserva la previsione originaria per misurarne gli scarti.
+
+## GROW-PHY-01 · Dove migliora la candidata? {#grow-phy-01}
+
+[Decisione ufficiale su main](https://github.com/LoreXaI/Revival-OS/blob/569532eaa125dbfdd57ebed330b013f5e410e85b/wiki/docs/testing/laboratorio.md#grow-phy-01) · [Dossier della candidata](https://github.com/LoreXaI/Revival-OS/blob/3fa8a98bbdd8ae2d7852976672845b712a0b2b8a/wiki/docs/testing/grow-phy-01.md) · [Osservazioni per apertura](evidence/grow-threshold-01/phy-v1/observations.json) · [Confronti e scarti](evidence/grow-threshold-01/phy-v1/summary.json) · [Manifesto](evidence/grow-threshold-01/phy-v1/manifest.json) · [Impronte](evidence/grow-threshold-01/phy-v1/SHA256SUMS.txt).
+
+La candidata [525409f2](https://github.com/LoreXaI/Revival-OS/blob/525409f2193589d8c03b05f03f9f53f520c4fd98/tools/grow512-191/build/profile.sh) seleziona E256-M16. Credito di 16 MiB, finestra di 512 KiB, rinnovo con 256 KiB residui. La patch coincide con E256 semplice. La stabile 1.90 è distinta. La selezione privilegia banda e uniformità a domanda invariata, preservando la protezione degli accessi brevi. M2 rimane un confronto di laboratorio senza misure fisiche.
+
+**P2 ordinario.** Due aperture per profilo, da 264 MiB a offset 1 GiB su un file da 5 GiB, NFSv3 TCP, rsize 256 KiB, BDI e chiamate da 128 KiB, due worker NFSD, RAID1 MD128. La profondità apparente media passa da 1,86 a 1,79. È un rapporto temporale, non una profondità configurata.
+
+| Misura fisica P2 | G512 | E256-M16 | Variazione |
+|---|---:|---:|---:|
+| Banda integrale MiB/s | 58,39 | 77,65 | +33,0% |
+| Dopo 32 MiB, MiB/s | 56,38 | 78,70 | +39,6% |
+| READ client / NFSD nella finestra NAS | 2.112 / 2.113 | 2.112 / 2.113 | invariato |
+| Settori letti da 512 B | 541.696 | 541.696 | invariato |
+| Operazioni sui membri | 1.075 | 747 | −30,5% |
+| KiB per operazione, rapporto dei totali | 251,95 | 362,58 | +43,9% |
+| IRQ SATA | 1.087 | 747 | −31,3% |
+| CPU NAS globale ms/MiB | 15,97 | 10,95 | −31,4% |
+| Primo MiB, ms | 27,12 | 16,26 | −40,1% |
+| p95 / p99, ms per MiB | 32,66 / 45,94 | 15,18 / 25,45 | −53,5% / −44,6% |
+| Massimo dopo il primo MiB, ms | 201,54 | 41,43 | −79,4% |
+
+In media il saldo letture meno byte utili resta 512 KiB. Le letture sono più grandi a parità di volume totale. Il saldo comprende anche i metadati. I contatori da soli non identificano quante concessioni siano avvenute, quale frazione del risparmio CPU dipenda dalle IRQ o quanto abbiano lavorato simultaneamente i dischi. La decisione poggia sulla banda a regime in entrambi gli ordini. La media del p99 è descrittiva. Nessuna correzione delle pause.
+
+**Uniformità.** Fra P2, P4 (richieste da 256 KiB) e P5 (128 KiB con SEQUENTIAL), il divario fra le bande medie integrali scende da 36,87 a 14,11 MiB/s (−61,7%). Dopo 32 MiB passa da 39,55 a 21,34 (−46,0%). Queste sono tre geometrie fisiche. Il confronto a quattro profondità e dimensioni del simulatore ha un altro denominatore.
+
+### Dove fallisce la previsione?
+
+[Calendari congelati](evidence/grow-threshold-01/v1/replay.json) · [Importatore e confronto](https://github.com/LoreXaI/Revival-OS/blob/7dec751fe5560d57da6116f64e5c23afa5b37d0c/tools/kirkwood-sim/growfinal/physical.py).
+
+Differenze E256-M16 meno G512. I calendari simulati usano episodi ARM926 con cache condivisa, due worker, costo ipotizzato di 50 µs per operazione. Si associa a P2 la geometria 128 D2, a P3 la 128 D1 e a P4 la 256 D2. Sono confronti diagnostici. Il modello non vede i marcatori reali del NAS.
+
+| Profilo | Δ MiB/s modello / fisico | Δ letture modello / fisico | Δ CPU ms/MiB modello / fisico | Δ p99 ms modello / fisico |
+|---|---:|---:|---:|---:|
+| P2 ordinario | +6,79 / +19,26 | +6 / −328 | +0,001 / −5,02 | −1,80 / −20,49 |
+| P3 poco profondo | +5,92 / −2,18 | +6 / 0 | +0,001 / +1,14 | −2,49 / +34,79 |
+| P4 richieste larghe | +0,07 / +12,94 | −23 / −56 | −0,004 / +1,17 | −0,01 / −2,74 |
+
+La previsione P2 sottostima il guadagno di 12,46 MiB/s. I 1.520 e 1.526 I/O erano contatori del guest riutilizzati come ingressi, non un modello predittivo di aggregazione sul Feroceon. La frequenza delle concessioni emulata non si trasferisce automaticamente. Per P3 il segno sbaglia anche sulla continuità. Non correggere il simulatore con un fattore globale. Per confronti futuri usare le aperture misurate per profilo e distinguere sempre il percorso attivo. Nessuna ritaratura su queste dosi.
+
+### Quali limiti restano?
+
+- P1 locale conserva il regime (98,30 → 98,46 MiB/s) e l'aggregazione (628 → 627 letture). Una pausa iniziale incide sul totale. P4 include una pausa G512 da 418 ms e P5 una iniziale E256 da 446 ms.
+- P3, accesso in ordine con advice RANDOM, rimane vicino a 52 MiB/s a regime. Il p99 passa da 26,21 a 61,00 ms, una apertura G512 pulita e tre E256. Conservare il costo anche nelle due aperture senza scritture. P7 e P8 migliorano in banda, il p99 del primario sale. Il lettore breve da 1 MiB passa da 17,50 a 17,93 ms a 480 ms e da 18,29 a 15,98 ms a 500 ms. P9 include la pausa deliberata.
+- P10 con 16 MiB precaricati ha 1.048 operazioni G512 e 1.860 / 1.074 E256. La finestra NAS comprende preparazione e drenaggio. Le tre ulteriori prove E256-P10 rimangono separate. Non attribuire i picchi al solo marcatore o al disco.
+- P6 è HTTP parziale 206. Le prove HTTPS sul listener di test hanno negoziato TLS 1.3 AES-256-GCM. La [configurazione della dashboard](https://github.com/LoreXaI/Revival-OS/blob/3fa8a98bbdd8ae2d7852976672845b712a0b2b8a/buildroot/package/revival-lan-observer/lighttpd.conf#L20-L31) preferisce ChaCha20-Poly1305 e richiede certificato client. La [controprova storica](https://github.com/LoreXaI/Revival-OS/blob/3fa8a98bbdd8ae2d7852976672845b712a0b2b8a/wiki/docs/testing/grow512-191.md#quanto-pesa-la-scelta-tls) aveva già mostrato il peso della suite a caldo.
+- L'istanza SMB isolata era priva di `REVIVAL_CCM_LAB=afalg`, impostata dal [lanciatore quando seleziona il demone accelerato](https://github.com/LoreXaI/Revival-OS/blob/3fa8a98bbdd8ae2d7852976672845b712a0b2b8a/buildroot/full-system/revival-smb-read-only#L269-L324). La negoziazione CCM non identifica il provider. SMB isolata, CIFS e HTTPS restano verifiche dei percorsi esercitati, escluse dai riferimenti prestazionali ordinari. Per attribuire un confronto a quei percorsi occorrono configurazione effettiva del processo e parametri negoziati della sessione. Questo limite riguarda i rispettivi indicatori.
+
+### Replay del dataset Kirkwood
+
+Da `tools/kirkwood-sim` su `experimental/kirkwood-sim`. Senza oggetti Git della candidata omettere `--extract`. Il replay pubblico usa gli estratti locali. L'opzione di estrazione ricontrolla le 43 aperture e le impronte delle fonti della candidata, corrispondenti agli allegati di main 569532ea.
+
+~~~sh
+set -eu
+i=../../wiki/docs/testing/evidence/grow-threshold-01/phy-v1
+(cd "$i" && sha256sum -c SHA256SUMS.txt)
+out=$(mktemp -d)
+python3 -B -m growfinal.physical --extract --dataset "$out/dataset" > "$out/summary.json"
+cmp "$out/summary.json" "$i/summary.json"
+python3 -B -m unittest growfinal.test_physical read04.test_dataset03
+~~~
+
+Quattordici aperture G512 con archiviazione sul PC, nove a PC libero, diciassette E256 e tre approfondimenti P10. Per ogni profilo si usa la serie pulita G512 se presente. P1, P6, P9 e P10 hanno solo il riferimento con archiviazione. Nessuna media fra i due lotti. I p95 e p99 si calcolano per apertura su 263 intervalli con rango superiore. Il massimo è il peggiore fra le aperture. Le 86 finestre del dataset separano primo MiB e successivi. La tabella `matrix.tsv` e il file `timeline.jsonl` collegano per run_id i dati della finestra NAS senza assegnarne il tempo CPU alla sola consegna. Per le coppie si usa il volume di entrambi i file. Il gruppo fisico è già stato esaminato e resta escluso da fit e validazione indipendente.
+
+## Confronto di laboratorio precedente alla qualifica
+
+**La prima raccomandazione del laboratorio era M2.** Dopo 2 MiB di credito, M2 anticipa 512 KiB e rinnova con 256 KiB ancora da consumare. Protegge le anteprime fino a 2 MiB e recupera 84 dei 90 invii evitabili sulla sequenza ideale lunga rispetto a M16. Nel guest a 128 KiB riduce le operazioni sui membri del 35,2% rispetto a G512. **Nessuna promozione automatica.** Una domanda poco profonda può perdere banda. Il secondo utente può attendere più a lungo.
 
 Revival OS 1.91 H3, Linux 6.12.119, pagine 4 KiB, ext4 md0 RAID1 a due membri, MD128. Base [48dbb568](https://github.com/LoreXaI/Revival-OS/blob/48dbb568ffedd322ef8634f4c25f8de92a6c4c49/kernel/grow512-191/grow512.patch), simulatore 3538fee9, Metodo 1.1 main 0be6f890. Solo laboratorio. Nessuna modifica alla candidata, al NAS, ai servizi o al selettore RAID1.
 
@@ -131,9 +199,9 @@ Per il secondo lettore breve M2 peggiora di oltre 1 ms in 26 delle 84 aperture a
 * ARM926, 13 nuovi avvii. Per M2/M4/M8, 52 dosi brevi e cinque estese ciascuna. Si aggiungono dieci arresti per ciascuna delle cinque M, per 221 dosi nuove fuori dalla suite guasti. Per G512, M16 e M1 si è controllata nuovamente l'identità delle riduzioni originali. Dati confrontati con sequenza ripetuta di 8 MiB, con il limite che lo scambio di periodi interi è invisibile. Controlli su buffered, splice, queue, pressione, advice, ritiro e ripresa, scrittura, mapping, troncamento, offset e concorrenza. Sul codice di produzione tutte le M superano anche 20 veti e 36 combinazioni di pressione.
 * Due avvii Virtio-SCSI dedicati a M1 e M2. EIO effettivo in lettura diretta, retry, BBL e ripristino. Nella regione osservata sette concessioni da sano, zero durante check, degrado e ricostruzione e sette al ritorno. Dati, riassemblaggio e filesystem verificati. Trenta omissioni di testimoni respinte. Nessuna iniezione sulla BIO speculativa stessa. M4 e M8 senza replica autonoma dei guasti.
 * Testo ARM di readahead.o in byte, G512 3.420, M16 3.520, altre quattro 3.508. Rispettivamente 84, 88 e 88 salti condizionali statici. A32 a 264 MiB ordinati p32, 109.014 posizioni percorse G512, 114.860 M16, 108.475 M8, 105.283 M4, 103.687 M2 e 102.889 M1. Sono posizioni in cammini verificati del disassemblato, inclusi predicati falsi. Nessuna equivalenza con cicli. Dati 44 B e BSS nullo, file_ra_state invariato a 32 B. Nessun timer, worker o stato aggiuntivo.
-* H3 senza sonde ricostruita da sorgente. Oggetto M2 identico alla build singola. zImage M2 1.654.024 B contro 1.653.584 B, configurazione, simboli e 50 moduli identici. Applicazione inversa e ricompilazione restituiscono sorgente, oggetto e zImage G512 identici. Il laboratorio conserva i binari privatamente. Il pacchetto da banco richiede la revisione indipendente di A.
+* H3 senza sonde ricostruita da sorgente. Oggetto M2 identico alla build singola. zImage M2 1.654.024 B contro 1.653.584 B, configurazione, simboli e 50 moduli identici. Applicazione inversa e ricompilazione restituiscono sorgente, oggetto e zImage G512 identici. Il laboratorio conserva i binari privatamente. La build M2 resta sperimentale.
 
-## Scheda minima per A e B
+## Scheda M2 storica, superata dalla scelta fisica di M16
 
 1. **A** controlla base, delta unico, argomenti 128/64, credito 512/544, revoca e limiti. Conservare RootFS1, DTB, p1, moduli e ritorno alla coppia installata verificata. Nessun cambio BDI obbligatorio. Le verifiche di packaging devono riconoscere la nuova geometria prima della transizione.
 2. **B** confronta G512 e M2 sullo stesso file e intervallo, dischi naturalmente in rotazione, stato cache e manutenzione registrati. Ripetere i due ordini delle dosi sulla stessa immagine. Usare locale 16 MiB e NFS N256 da 264 MiB a chiamate 128 KiB. Distinguere le READ effettive dal limite di mount. Quando già disponibile, usare il profilo a READ da 256 KiB come controllo. Registrare primo MiB, regime, pause e p99 con identica finestra, CPU globale, settori e operazioni per membro, operazioni RPC, retry e integrità.

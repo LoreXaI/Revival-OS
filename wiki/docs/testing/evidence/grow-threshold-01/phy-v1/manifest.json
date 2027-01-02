@@ -1,0 +1,157 @@
+{
+  "attachments": {
+    "observations.json": "9cdc5976f42e64df0de24cbe62e2a47e62aee1fbc1c6dc73e66e3bb739222542",
+    "summary.json": "234ee1c9fd44fd6d34e822eef360a3538215e3bbfabf2cb7348814a865e15c00"
+  },
+  "campaign": "GROW-PHY-01",
+  "code": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+  "conditions": "1.91 H3 RC2, Kirkwood 88F6282, RAID1 MD128, G512 ed E256-M16, 43 aperture da 264 MiB in quattro serie.",
+  "limits": "Serie separate per carico PC e replica P10, latenze di consegna per MiB, contatori NAS su finestra più ampia. Nessun fit o uso come validazione indipendente. Le verifiche isolate Samba, CIFS e TLS non caratterizzano CESA o la dashboard ChaCha20.",
+  "reproduce": "Da tools/kirkwood-sim eseguire python3 -B -m growfinal.physical --extract e confrontare con summary.json. Senza gli oggetti Git della candidata omettere --extract. Valutazione retrospettiva. Per le misure grezze serve il deposito privato grow-phy-01/b.",
+  "result": "E256-M16 promossa nella candidata. G512 conservata per ritorno. Limiti P3, P7/P8 e P10.",
+  "sources": [
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/E256-P10.json",
+      "sha256": "5733384bbdcd3dfb46ef59ded9b77618f42045d14335c8e8b52f0e6b27e8d455"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/E256.json",
+      "sha256": "7f3084b5fdadde712b2cc2465f69a77d26434ff8565914e483d58a1bfe23b5c2"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/G512-clean.json",
+      "sha256": "af6a0553eb5fdef7ac48a446ee5d9ff4d1e561d4de486e89df4f17b5ccbbc7d9"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/G512-rsync.json",
+      "sha256": "3ecaf14ee3abec8f3e04b75a118584feee658b7cfd7ff5d41e86014dabbaff22"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/SHA256SUMS.txt",
+      "sha256": "69f984035f3e8f0dedfc9b4b1bb2c1930348deff02e95ab8686e55fea29cfd2f"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/compare.py",
+      "sha256": "0340df5f11e9135c1956ca779090d2213b5c7a4df5654d4999b7b28a4006040d"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/latency.py",
+      "sha256": "b877a35938dba268b7598e51775df7f0877801ba5f9ace0bb0041a8f92c28344"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/matrix.py",
+      "sha256": "aa1a62b9c71ed433fc5b70e4319013f3f736322dac472b0ca8be28967df03eea"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/reduce.py",
+      "sha256": "948737b284f69acfd0ee8740a0afbdf508a324a77bfd03c2486e7eb22045a308"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/series.py",
+      "sha256": "59e21ab1abbe9788c41cacba1de609879517ab9e6714cac397b2c9e212add80d"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/evidence/grow-phy-01/v1/services.json",
+      "sha256": "870215d2474ce883b9b01704c60fc96849b779d45e3c1499667f86a69dd0e955"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/grow-phy-01.md",
+      "sha256": "adb902708276683ce179975ea61354865ef2c0590b6ae3df3ec871e0d70ef0aa"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "kernel/grow512-191/e256-m16.patch",
+      "sha256": "8613ab9758b9ad1a82442fd40146c19b71ecc2bf10493716c92e4bbd4ccf6d1c"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "tools/grow512-191/build/profile.sh",
+      "sha256": "915cb2d17918739d8182e3fdffc2845fe73af3ef6066a66adf600f7fbb3bdab8"
+    },
+    {
+      "commit": "569532eaa125dbfdd57ebed330b013f5e410e85b",
+      "path": "wiki/docs/testing/laboratorio.md",
+      "sha256": "a780422dce259c3312d4fcc224afa0efb30fc586a30d4cc99e5c8b32e5a46f2c"
+    },
+    {
+      "commit": "c49149dca44d045139b0e56aae1422a9b59db891",
+      "path": "wiki/docs/testing/evidence/grow-threshold-01/v1/replay.json",
+      "sha256": "184e7a4dfa5b808ed70543e19cdfcd26d38eed74b5f081e7912d94a52d673b39"
+    },
+    {
+      "commit": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+      "path": "tools/kirkwood-sim/growfinal/physical.py",
+      "sha256": "85ae272fd3e1b6e36f8e6466dcb1e91e37938338bbe86d4569dae34cb87936be"
+    },
+    {
+      "commit": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+      "path": "tools/kirkwood-sim/growfinal/test_physical.py",
+      "sha256": "9dd10e0c142b1f3278ad68648d2074c2874ae5f731367c834994d284e6495496"
+    },
+    {
+      "commit": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+      "path": "tools/kirkwood-sim/read04/dataset03.py",
+      "sha256": "40de9e1bbed3625db2ecab83ade2043f98c12bbf7a8ecdc7e93c6b4e3a7f274e"
+    },
+    {
+      "commit": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+      "path": "tools/kirkwood-sim/read04/first.py",
+      "sha256": "96a892e696fa35753069918bd0e0c4f28dce760e07d51e4f1de3a651d0aebb4c"
+    },
+    {
+      "commit": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+      "path": "tools/kirkwood-sim/growfinal/patches/E256.patch",
+      "sha256": "8613ab9758b9ad1a82442fd40146c19b71ecc2bf10493716c92e4bbd4ccf6d1c"
+    },
+    {
+      "commit": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+      "path": "tools/kirkwood-sim/schemas/v1.json",
+      "sha256": "aa72a61c4d8747993ce874f86af94d22caee211489d94a6d3ca91ec323112b0e"
+    },
+    {
+      "commit": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+      "path": "tools/kirkwood-sim/dataset/__init__.py",
+      "sha256": "f07b37aad4a1c9bf868bdb2b0a53a2a924d28daa15eff592faa853b92bb9b802"
+    },
+    {
+      "commit": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+      "path": "tools/kirkwood-sim/dataset/views.py",
+      "sha256": "60381becb9efa42d8e7fd5511e600bf02e0b0f0aa05bd100882aca31e25d1bd3"
+    },
+    {
+      "commit": "7dec751fe5560d57da6116f64e5c23afa5b37d0c",
+      "path": "tools/kirkwood-sim/dataset/rules.py",
+      "sha256": "45a0e54818cb00a5635659e962392e281f73b2bdf283ba44bdf2c6fcf11e5c7f"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "buildroot/full-system/revival-smb-read-only",
+      "sha256": "89b0fd128b0a2cbf700affd051338cfddb42c1b8876996e7ace31bdd66494fe3"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "buildroot/package/revival-lan-observer/lighttpd.conf",
+      "sha256": "cb42adf218c146995f03e665f330a62c3d59f14f822f051091e4c1ad2b4edc83"
+    },
+    {
+      "commit": "3fa8a98bbdd8ae2d7852976672845b712a0b2b8a",
+      "path": "wiki/docs/testing/grow512-191.md",
+      "sha256": "8dd920cf9ef5da2419be7b2ad0b40702473d7533760cfaee23623478c27b196f"
+    }
+  ],
+  "topic": "grow-threshold-01",
+  "units": "MiB/s, ms, tick 100 Hz, ms/MiB, settori da 512 B, KiB, ns, percentuali.",
+  "version": "phy-v1"
+}

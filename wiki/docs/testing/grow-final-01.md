@@ -1,8 +1,10 @@
 # GROW-FINAL-01 · Conviene rinnovare a metà finestra?
 
+**[GROW-PHY-01 · E256-M16 installata e consolidata nella candidata](grow-threshold-01.md#grow-phy-01)** · Misure fisiche H3, confronto con G512 e limiti del simulatore.
+
 **[GROW-FINAL-02 · Serve ancora il credito da 16 MiB?](grow-final-02.md)** · Controprove senza credito, costo delle anteprime e scelta per la 1.91.
 
-**Portare al confronto con G512 solo E256 semplice. Conservare G512 nella 1.91 fino all'esito sul silicio.** E256 anticipa il rinnovo di 128 KiB mantenendo invii da 512 KiB. Costa 100 byte di testo ARM e nessun nuovo stato per apertura. Il recupero R corregge un'inversione precisa, ma il vantaggio si perde in altre geometrie. Con memoria contesa anche E256-R può smettere di crescere.
+**Selezione iniziale di E256 semplice.** E256 anticipa il rinnovo di 128 KiB mantenendo invii da 512 KiB. Costa 100 byte di testo ARM e nessun nuovo stato per apertura. Il recupero R corregge un'inversione precisa, ma il vantaggio si perde in altre geometrie. Con memoria contesa anche E256-R può smettere di crescere.
 
 Esperimento del ramo `experimental/kirkwood-sim` su Linux 6.12.119 H3, [GROW512 della candidata 48dbb568](https://github.com/LoreXaI/Revival-OS/blob/48dbb568ffedd322ef8634f4c25f8de92a6c4c49/wiki/docs/testing/grow512-191.md), p1 RC2 `67d1d758`. Metodo 1.1 di main `0be6f890`. Riuso di [READ-04B](raid1-read-04.md#04b-conviene-modificare-md), [PIPELINE-01](pipeline-01.md), [ALIGN-01](align-01.md) e [ALIGN-01B](align-01b.md). Nessuna nuova acquisizione fisica, modifica alla candidata, alla stabile o al NAS.
 

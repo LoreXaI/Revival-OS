@@ -1,6 +1,8 @@
 # Collaudi
 
-**[GROW-THRESHOLD-01 · Quando concedere 512 KiB?](grow-threshold-01.md)** · Scelta M2, credito osservato, confronto READ-04B e prova A/B.
+**[GROW-PHY-01 · E256-M16 installata e consolidata nella candidata](grow-threshold-01.md#grow-phy-01)** · Misure fisiche H3, confronto con G512 e limiti del simulatore.
+
+[GROW-THRESHOLD-01 · Confronto delle soglie, READ-04B e doppia Gigabit](grow-threshold-01.md)
 
 **[GROW-FINAL-02 · Serve ancora il credito da 16 MiB?](grow-final-02.md)** · Controprove senza credito, costo delle anteprime e scelta per la 1.91.
 
